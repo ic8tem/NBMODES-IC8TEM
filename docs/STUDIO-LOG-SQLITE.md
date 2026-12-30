@@ -130,6 +130,9 @@ riconosciuti. Prima vanno tolti. Da Log4OM i vecchi sono riconosciuti, ma la fre
 
 Inoltre l'importatore legge CQRLOG solo da MySQL: per i file `.cqrlog` della 4.0 resta la voce SQLite generica.
 
+**Aggiunta del 30/12 (voce 846, revisione):** fino alla 1.17.0 nessuna delle due vie funzionava con un CQRLOG vero. Dal file
+`.cqrlog` si leggeva la tabella `qslmgr` invece dei QSO; da MySQL la richiesta dava errore per le virgolette. Corrette tutte e due.
+
 Chi ha già importato da questi due programmi ha i valori sbagliati nel log di NBMODES: serve decidere se offrire una
 correzione.
 

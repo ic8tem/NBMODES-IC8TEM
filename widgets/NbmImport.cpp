@@ -72,7 +72,7 @@ namespace
         t = QDateTime::fromString (s, QString::fromLatin1 (f));
         if (t.isValid ()) {t.setTimeSpec (Qt::UTC); return t;}
       }
-    // IC8TEM-Claude (30/12): solo la data (CQRLOG, PyQSO): giorno UTC. Con ISODate era mezzanotte locale, in Italia le 23 o le 22
+    // IC8TEM-Claude (30/12, voce 846): solo la data (CQRLOG, PyQSO): giorno UTC. Con ISODate era mezzanotte locale, in Italia le 23 o le 22
     // del giorno prima, e l'ora della colonna a parte non si leggeva piu'
     for (auto const& f : {"yyyy-MM-dd", "yyyyMMdd"})
       {
@@ -84,14 +84,36 @@ namespace
     return {};
   }
 
-  // IC8TEM-Claude (30/12): ora in una colonna a parte: «hhmm», «hhmmss» e anche «h:mm», «hh:mm», «hh:mm:ss» (CQRLOG scrive
-  // «12:34»: con i due punti non si leggeva e il QSO finiva alle 00:00)
+  // IC8TEM-Claude (30/12, voce 846): ora in una colonna a parte: «hhmm», «hhmmss» e anche «h:mm», «hh:mm», «hh:mm:ss» (CQRLOG
+  // scrive «12:34»: con i due punti non si leggeva e il QSO finiva alle 00:00)
   QTime parseTime (QVariant const& v)
   {
     auto s = v.toString ().trimmed ();
-    if (s.indexOf (':') == 1) s.prepend ('0');
-    s.remove (':');
+    if (s.contains (':'))
+      {
+        QString digits;
+        for (auto const& part : s.split (':')) digits += part.left (2).rightJustified (2, '0');
+        s = digits;
+      }
+    else if (s.size () == 3 || s.size () == 5) s.prepend ('0');   // colonna numerica: «105» e' 01:05, non 10:50
     return QTime::fromString (s.left (6).leftJustified (6, '0'), "hhmmss");
+  }
+
+  // IC8TEM-Claude (30/12, voce 846): MHz da un database di Log4OM, che scrive in kHz. Un programma esterno puo' averci messo MHz o
+  // Hz: se la banda («20m», «70cm», «6mm») dice chiaro che e' cosi' si crede alla banda, altrimenti sono kHz
+  double log4omMhz (double f, QString const& band)
+  {
+    static QRegularExpression const re {QStringLiteral ("^([0-9.]+) *(mm|cm|m)$"), QRegularExpression::CaseInsensitiveOption};
+    auto const m = re.match (band);
+    double const length = m.captured (1).toDouble ();
+    if (length > 0)
+      {
+        auto const unit = m.captured (2).toLower ();
+        double const middle = 300. / (length * (unit == QLatin1String ("mm") ? 1e-3 : unit == QLatin1String ("cm") ? 1e-2 : 1.));
+        for (double const scale : {1e-3, 1., 1e-6})
+          if (f * scale > middle / 1.3 && f * scale < middle * 1.3) return f * scale;
+      }
+    return f * 1e-3;
   }
 }
 
@@ -121,20 +143,29 @@ namespace
       case K::Log4OM:  return {"Log", "log", "QSO", "qso"};
       case K::KLog:    return {"log", "log_1"};
       case K::Cqrlog:  return {"cqrlog_main"};
-      default:         return {};   // PyQSO / SqliteOther: tabella trovata dal campo nominativo
+      // IC8TEM-Claude (30/12, voce 846): i file .cqrlog della 4.0 si aprono come «altro SQLite»
+      case K::SqliteOther: return {"cqrlog_main"};
+      default:         return {};   // PyQSO: tabella trovata dal campo nominativo
       }
   }
 
   // legge la tabella dei QSO da un database gia' aperto e accoda i record ADIF
-  // freqInKhz: Log4OM 2 salva la frequenza in kHz (14074), gli altri in MHz o in Hz
-  void readQsoTable (QSqlDatabase & db, QStringList const& candidates, bool freqInKhz,
+  void readQsoTable (QSqlDatabase & db, nbm::ImportKind kind,
                      nbm::ImportResult & r, QStringList & records, std::atomic_bool const * stop)
   {
+    QStringList const calls {"callsign", "call"};
+    QStringList const dates {"start_time", "qsodate", "qso_date", "datetime", "date"};
     QString table;
-    for (auto const& t : candidates) if (db.tables ().contains (t, Qt::CaseInsensitive)) {table = t; break;}
-    if (table.isEmpty ())
-      for (auto const& t : db.tables ())
-        if (column (db.record (t), {"callsign", "call"}) >= 0) {table = t; break;}
+    for (auto const& t : tableCandidates (kind)) if (db.tables ().contains (t, Qt::CaseInsensitive)) {table = t; break;}
+    // IC8TEM-Claude (30/12, voce 846): prima una tabella che abbia anche la data: CQRLOG 4 ha «qslmgr» (nominativo e manager)
+    // prima dei QSO, e si leggeva quella saltando tutto
+    for (bool const dated : {true, false})
+      if (table.isEmpty ())
+        for (auto const& t : db.tables ())
+          {
+            auto const fields = db.record (t);
+            if (column (fields, calls) >= 0 && (!dated || column (fields, dates) >= 0)) {table = t; break;}
+          }
     if (table.isEmpty ())
       {
         r.error = QCoreApplication::translate ("NbmImport", "No QSO table found in the database");
@@ -143,15 +174,16 @@ namespace
     r.source += QStringLiteral (" · ") + table;
     QSqlQuery q {db};
     q.setForwardOnly (true);
-    if (!q.exec (QStringLiteral ("SELECT * FROM \"%1\"").arg (table)))
+    // IC8TEM-Claude (30/12, voce 846): per MySQL fra virgolette doppie c'e' un testo, non una tabella: da CQRLOG non si leggeva niente
+    if (!q.exec ((kind == nbm::ImportKind::Cqrlog ? QStringLiteral ("SELECT * FROM `%1`") : QStringLiteral ("SELECT * FROM \"%1\"")).arg (table)))
       {
         r.error = q.lastError ().text ();
         return;
       }
     auto const rec = q.record ();
-    int const cCall = column (rec, {"callsign", "call"});
-    int const cStart = column (rec, {"start_time", "qsodate", "qso_date", "datetime", "date"});
-    int const cTime = column (rec, {"time_on", "qsotime", "time"});
+    int const cCall = column (rec, calls);
+    int const cStart = column (rec, dates);
+    int const cTime = column (rec, {"time_on", "qsotime", "time", "timeon"});
     int const cBand = column (rec, {"band"});
     int const cMode = column (rec, {"mode"});
     int const cSub = column (rec, {"submode"});
@@ -159,6 +191,8 @@ namespace
     int const cFreq = column (rec, {"freq", "frequency"});
     int const cRstS = column (rec, {"rst_sent", "rstsent", "rst_s"});
     int const cRstR = column (rec, {"rst_rcvd", "rstrcvd", "rst_r"});
+    // IC8TEM-Claude (30/12, voce 846): Log4OM si riconosce anche se il file si apre come «altro SQLite»
+    bool const log4om = kind == nbm::ImportKind::Log4OM || (column (rec, {"qsoid"}) >= 0 && column (rec, {"qsodate"}) >= 0);
     while (q.next ())
       {
         if (stop && stop->load ()) return;   // voce 517: il programma si chiude, il chiamante dice «interrotta»
@@ -182,7 +216,8 @@ namespace
         if (cFreq >= 0)
           {
             double f = q.value (cFreq).toDouble ();
-            if (freqInKhz) f /= 1e3;   // IC8TEM-Claude (30/12): 14074 kHz finiva nel log come 14074 MHz
+            // IC8TEM-Claude (30/12, voce 846): 14074 kHz finiva nel log come 14074 MHz
+            if (log4om) f = log4omMhz (f, cBand >= 0 ? q.value (cBand).toString ().trimmed () : QString {});
             else if (f > 1e5) f /= 1e6;   // alcuni log salvano Hz, ADIF vuole MHz
             if (f > 0) line += adifField ("FREQ", QString::number (f, 'f', 6));
           }
@@ -301,7 +336,7 @@ nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, Q
               }
             else
               {
-                readQsoTable (db, tableCandidates (kind), kind == ImportKind::Log4OM, r, records, stop);
+                readQsoTable (db, kind, r, records, stop);
                 db.close ();
               }
           }
