@@ -1630,6 +1630,7 @@ private:
   bool nbmMaEnqueueClicked (DecodedText const&);   // clic manuale su un segnale -> in coda MA (come MSHV MAP)
   bool nbmMaReplyTo (NbmMaEntry const& e);           // 6/12: risposta seriale (Tx1 se cliccato e non mi chiamava)
   void nbmMaAnswerNow (int row, QString const& how);   // 6/12: «rispondi subito» (tacca o doppio clic nell'elenco)
+  void nbmMaTxCheck (QString const& file);   // voce 843, prova senza schermo (ctest test_wsjtx_ma_tx)
   bool nbmMaComplete ();               // true se ha gia' deciso la prossima trasmissione
   // voci 693-695 (IU1DOF, 22/12): stazione scelta dall'operatore con la Multi Answer accesa
   void nbmMaClickServe (QString const& call, bool txWasOff);
@@ -1651,7 +1652,11 @@ private:
   QMessageBox * nbmMaSplitBox (QString const& text, QString const& dir);
   void nbmMaPartner73 (QString const& call, QsoCompletion * context);   // voce 677: il 73 del DX ferma l'RRR ripetuto
   void nbmMaPeriodDone (QDateTime const& start);   // voce 677: Q65, periodo senza nessuna riga
-  void nbmMaQsoAdvance (QString const& call);  // voce 538: fuori il QSO finito, poi coda o CQ
+  void nbmMaQsoAdvance (QString const& call, bool count = true);  // voce 538: fuori il QSO finito, poi coda o CQ
+  void nbmMaFinalAgain ();   // voce 843: RR73/73 ripetuto a un QSO gia' chiuso, il CQ deve ripartire lo stesso
+  void nbmMaTxOffNote ();    // voce 843: Multi Answer accesa e TX ferma: la causa nel registro, una riga per stop
+  bool m_nbmMaTxOffNoted {true};
+  std::string m_nbmTxOffWhy;   // voce 843: chi ha fermato la TX l'ultima volta (solo per il registro)
   void nbmMaDropFromTx (QString const& call);   // tacca/coda: via subito i messaggi per quel nominativo
   void nbmMaRemoveQueued (int row, QString const& how);   // voce 445 (1.2): «togli dalla coda», una sola strada
   void nbmMaTxStarted (qint64 atMs = -1);

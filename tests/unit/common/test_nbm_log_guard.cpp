@@ -80,6 +80,16 @@ class TestNbmLogGuard : public QObject
 
 private Q_SLOTS:
   // V11: stesso nominativo, banda e modo entro 10 minuti -> una volta sola
+  void two_finals_in_a_row ()   // voce 843
+  {
+    auto const w = [] (char const * m) {return QString::fromLatin1 (m).split (' ');};
+    QVERIFY (otherPartner (w ("JA2ORW IC8TEM RR73"), w ("JH1HEJ IC8TEM RR73")));
+    QVERIFY (!otherPartner (w ("JA2ORW IC8TEM RR73"), w ("JA2ORW IC8TEM RR73")));
+    QVERIFY (!otherPartner (w ("<JA2ORW/P> IC8TEM RR73"), w ("JA2ORW IC8TEM 73")));
+    QVERIFY (!otherPartner (w ("TNX 73 GL"), w ("JH1HEJ IC8TEM RR73")));
+    QVERIFY (!otherPartner (w ("73"), w ("JH1HEJ IC8TEM RR73")));
+  }
+
   void sameQsoWithinTenMinutesLogsOnce ()
   {
     QHash<QString, qint64> g;
