@@ -166,7 +166,9 @@ posto non esce niente (WS scrive `RR73`), e `ON8WR LB0XJ -11` delle 09:23:15, al
 si perde. Con tre processori, sui due gruppi più grandi, si toglie solo quella di R6OJ.
 
 **Attenzione a chi rifà le prove.** Il risultato cambia di qualche riga con il numero di processori che il programma vede: sullo stesso
-decoder, fra due e tre, fino a 6 righe in un senso e 6 nell'altro su 12700. Prima e dopo si confrontano solo a parità di processori.
+decoder, fra due e tre, fino a 6 righe in un senso e 6 nell'altro su 12700. Prima e dopo si confrontano solo a parità di processori. Anche così
+può cambiare una riga: `CQ F6FBI IN96`, contata qui sopra fra le nuove della terza correzione, non esce più rifacendo il giro con lo
+stesso decoder. Il motivo non l'ho trovato.
 
 ## Costo
 
