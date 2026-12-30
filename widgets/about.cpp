@@ -160,7 +160,7 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     // iz1dnq»): Fabrizio, IZ1DNQ (TX nella sotto-banda CW con HRD e «Fake It»)
     // IC8TEM-Claude (17/12, IC8TEM: «IK0LYL GAETANO, IU6PPX CRISTIAN, IW2DNI JOHAN», «iu2slb davide», «lui è pierluigi, ex iu0dhv»):
     // nomi aggiunti ai nominativi già presenti; Gaetano, IK0LYL nuovo (voci 479 e 481); poi «carmelo it9rwb, claudio iu8ryq,
-    // gianni iu8mhg, ermanno ik3bno, mauro ik0chu, simona iu5hiu (anche per i programmi su linux), erwin dk5ew, davide iw1dqs,
+    // gianni iu8mhg, emiliano ik3bno, mauro ik0chu, simona iu5hiu (anche per i programmi su linux), erwin dk5ew, davide iw1dqs,
     // tamata iu1tkt (poi «iu1tkt tamara»), giuseppe it9ftp, luca ik5aeq, simone iz0btv, francesco iz7auh, angelo ik3jlt»: Gianni, IU8MHG nuovo
     // IC8TEM-Claude (19/12, IC8TEM: «la richiesta delle impostazioni sul server tci è richiesta da stefano ik2jug, che va nei
     // ringraziamenti», «non dimenticare nei ringraziamenti anche salvo it9svj»): Stefano, IK2JUG (voce 525); Salvo, IT9SVJ (voce 527, ALC); Oreste, IZ8EDJ (voce 529)
