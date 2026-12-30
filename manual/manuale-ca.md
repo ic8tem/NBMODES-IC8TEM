@@ -466,7 +466,7 @@ Els colors segueixen JTDX: **el color s'aplica sempre a tota la línia**.
 - El **text** diu el tipus de missatge: CQ en negre, missatges per a tu en vermell i negreta, línies del teu DX amb altres en gris.
 - El **fons** diu què és nou: DXCC, quadrícula, prefix, indicatiu, també «a la banda» o «al grup de bandes».
 - **Ja treballats**: ratllats.
-- Els colors només es fan servir a les línies per treballar (CQ, 73, qui et crida), per evitar un efecte «arlequí».
+- Els colors es fan servir a totes les línies, també als informes, RRR i RR73.
 
 L'ordre de prioritat i els colors es canvien a **Configuració › Colors**, per a totes les bandes o per grups (HF, VHF, UHF, Up).
 
@@ -799,6 +799,6 @@ Un agraïment especial als **beta testers**:
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK
 
 i a tots els radioaficionats que proven les versions de prova i envien els seus registres.

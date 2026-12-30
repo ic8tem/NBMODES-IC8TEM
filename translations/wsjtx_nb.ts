@@ -26351,6 +26351,10 @@ Eksempel: radio på 144 MHz for å vise 10368 MHz → offset −10224 MHz.</tran
         <translation>RX- og TX-linjer: ingen, heller ingen etiketter</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Frekvensskala med RX- og TX-merkene: øverst</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Tid: til venstre</translation>
     </message>

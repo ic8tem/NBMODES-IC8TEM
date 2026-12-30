@@ -27695,6 +27695,10 @@ Ejemplo: radio en 144 MHz para mostrar 10368 MHz -&gt; desplazamiento -10224 MHz
         <translation>Líneas de RX y TX: ninguna, tampoco etiquetas</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Escala de frecuencias con las marcas de RX y TX: arriba</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Hora: a la izquierda</translation>
     </message>

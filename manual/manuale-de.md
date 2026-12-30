@@ -466,7 +466,7 @@ Die Farben folgen JTDX: **Die Farbe gilt immer für die ganze Zeile**.
 - Der **Text** zeigt die Nachrichtenart: CQ schwarz, Nachrichten an dich rot und fett, Zeilen deines DX mit anderen grau.
 - Der **Hintergrund** zeigt, was neu ist: DXCC, Feld, Präfix, Rufzeichen, auch «auf dem Band» oder «in der Bandgruppe».
 - **Bereits gearbeitet**: durchgestrichen.
-- Farben gibt es nur für die zu arbeitenden Zeilen (CQ, 73, wer dich ruft), um einen «Harlekin»-Effekt zu vermeiden.
+- Farben gibt es für alle Zeilen, auch für Rapporte, RRR und RR73.
 
 Reihenfolge und Farben änderst du in **Einstellungen › Farben**, für alle Bänder oder nach Gruppen (KW, VHF, UHF, Up).
 
@@ -803,6 +803,6 @@ Besonderer Dank an die **Betatester**:
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK
 
 und an alle Funkamateure, die die Testversionen ausprobieren und ihre Protokolle schicken.

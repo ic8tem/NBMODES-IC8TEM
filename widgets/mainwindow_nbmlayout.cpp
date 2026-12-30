@@ -5107,6 +5107,26 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       // IC8TEM-Claude (7/12): impostazioni di serie; non sul tema «WSJT-X classico» (colori di WSJT-X)
       if (!nbm::themeStyleSheet (m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ()).isEmpty ())
         nbmApplyDefaults ();
+      // IC8TEM-Claude (30/12, voce 847, IC8TEM: «accendila anche per chi aggiorna, come Emiliano»): una volta sola per
+      // profilo completo (ognuno ha le sue impostazioni, e quelli vecchi l'hanno spenta), senza alzare la revisione di
+      // serie (rimetterebbe anche i colori scelti dall'operatore).
+      // Chi poi la spegne la ritrova spenta
+      if (!m_settings->value ("NBM/ColorEveryLineOnce", false).toBool ())
+        {
+          m_settings->setValue ("NBM/ColorEveryLine", true);
+          m_settings->setValue ("NBM/ColorEveryLineOnce", true);
+          LOG_INFO ("Colori: «Colore su tutte le righe» acceso una volta per chi aggiorna (voce 847)");
+          nbmApplyWorkedStyle ();
+        }
+      // voce 850: verde del «gia' lavorato» dei temi scuri, se e' ancora quello vecchio di serie
+      {
+        auto const theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
+        if (int const n = nbm::notifyColors::renewDarkWorkedGreen (*m_settings, nbm::themeStyleSheet (theme).isEmpty ()))
+          {
+            LOG_INFO ("Colori: verde del gia' lavorato dei temi scuri rinnovato, " << n << " chiavi (voce 850)");
+            nbmApplyWorkedStyle ();
+          }
+      }
     }
 
   // opzione FT8 Activity del mercoledi' (ft8activity.it) nel menu Strumenti
@@ -15840,8 +15860,12 @@ void MainWindow::nbmApplyDefaults ()
   }
   auto const me = QMetaEnum::fromType<DecodeHighlightingModel::Highlight> ();
   QStringList changed;
+  // voce 847: chi parte da «WSJT-X classico» non ha ancora avuto le impostazioni di serie; passando a un altro tema non
+  // deve ritrovare accesa «Colore su tutte le righe» se l'aveva spenta
+  bool const everyLineChosen = m_settings->value ("NBM/ColorEveryLineOnce", false).toBool ();
   for (auto const& e : file.entries)
     {
+      if (everyLineChosen && e.key == QLatin1String ("NBM/ColorEveryLine")) continue;
       QVariant const want = nbm::defaults::typed (e.value);
       QString const appliedKey = QStringLiteral ("NBM/Defaults/Applied/") + e.key;
       QVariant const last = m_settings->value (appliedKey);
@@ -15932,6 +15956,7 @@ void MainWindow::nbmApplyDecodeColors (QString const& theme)
   // colori del bozzetto Colori.dc, una volta per tipo di tema: le modifiche fatte poi
   // dall'utente in Impostazioni › Colori restano finche' non si passa da tema chiaro a scuro
   if (nbm::themeStyleSheet (theme).isEmpty ()) return;   // "WSJT-X classico": colori di WSJT-X
+  nbm::notifyColors::leaveClassicWorkedGreen (*m_settings);   // voce 850
   bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
   // v5 (1/12, IC8TEM: «colori solo per le cose da lavorare, altrimenti e' un arlecchino»): colori solo sulle
   // righe lavorabili (CQ, 73, chi mi chiama), «nuovo nominativo» spento, gia' lavorato senza sfondo (solo barrato)
@@ -15975,10 +16000,11 @@ void MainWindow::nbmApplyDecodeColors (QString const& theme)
     }
   if (!had.endsWith ("-v5") && !had.endsWith ("-v6"))
     {
-      m_settings->setValue ("NBM/ColorEveryLine", false);
+      // voce 847 (IK3BNO): di serie si colorano tutte le righe; se l'operatore ha gia' avuto la scelta, resta la sua
+      if (!m_settings->value ("NBM/ColorEveryLineOnce", false).toBool ()) m_settings->setValue ("NBM/ColorEveryLine", true);
       m_settings->setValue ("NBM/WorkedBackground", false);
       m_settings->setValue ("NBM/WorkedStrike", true);
-      LOG_INFO ("Colori v5: solo le righe da lavorare, nuovo nominativo spento, gia' lavorato solo barrato");
+      LOG_INFO ("Colori v5: nuovo nominativo spento, gia' lavorato solo barrato");
     }
   m_config.apply_nbm_decode_colors (dark);
   m_settings->setValue ("NBM/DecodeColors", want);
@@ -15989,7 +16015,7 @@ void MainWindow::nbmApplyWorkedStyle ()
   auto& st = nbm::workedStyle ();
   auto const theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
   bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
-  st.everyLine = m_settings->value ("NBM/ColorEveryLine", false).toBool ();
+  st.everyLine = m_settings->value ("NBM/ColorEveryLine", true).toBool ();
   st.background = m_settings->value ("NBM/WorkedBackground", false).toBool ();
   st.strike = m_settings->value ("NBM/WorkedStrike", true).toBool ();
   st.underline = !st.strike && m_settings->value ("NBM/WorkedUnderline", false).toBool ();
@@ -16014,7 +16040,7 @@ void MainWindow::nbmApplyWorkedStyle ()
   st.markPartner = st.markMyCall && m_settings->value ("NBM/Notify/MarkQsoPartner", false).toBool ();
   st.hideHint = m_settings->value ("NBM/Notify/HideHint", false).toBool ();
   // IC8TEM-Claude (8/12, log 1.4.1: «altri false» con MarkOtherStd acceso): il segno vale anche senza «colora
-  // ogni riga» (spento di serie), come in JTDX: le novita' dei rapporti finiscono nel carattere di controllo
+  // ogni riga», come in JTDX: le novita' dei rapporti finiscono nel carattere di controllo
   st.markOther = m_settings->value ("NBM/Notify/MarkOtherStd", false).toBool ();
   // N2 (30/11 sera, IC8TEM): in aria le righe segnate dubbie erano troppe e, controllate, buone:
   // la regola e' tolta. La rete resta solo nel registro (righe «N2 DUBBIA») per riaddestrarla sui dati veri.

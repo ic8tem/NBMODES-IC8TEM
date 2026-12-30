@@ -466,7 +466,7 @@ Krāsas ir kā JTDX: **krāsa vienmēr attiecas uz visu rindu**.
 - **Teksts** pasaka ziņojuma veidu: CQ melns, ziņojumi tev sarkani un treknrakstā, tava DX rindas ar citiem pelēkas.
 - **Fons** pasaka, kas ir jauns: DXCC, kvadrāts, prefikss, izsaukuma signāls, arī «joslā» vai «joslu grupā».
 - **Jau nostrādāti**: pārsvītroti.
-- Krāsas lieto tikai rindām, ar kurām strādāt (CQ, 73, kas tevi sauc), lai izvairītos no «arlekīna» efekta.
+- Krāsas lieto visām rindām, arī raportiem, RRR un RR73.
 
 Prioritāšu secību un krāsas maina izvēlnē **Iestatījumi › Krāsas**, visām joslām vai pa grupām (HF, VHF, UHF, Up).
 
@@ -799,6 +799,6 @@ NBMODES-IC8TEM ir **IC8TEM** brīvā programmatūra (GPL-3.0), kas balstās uz:
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK
 
 un visiem radioamatieriem, kas izmēģina testa versijas un sūta savus žurnālus.

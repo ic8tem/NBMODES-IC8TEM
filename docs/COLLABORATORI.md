@@ -32,7 +32,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IU8RYQ | Claudio | QO-100 a 13 cm, offset con il segno sbagliato | 92 |
 | IU1DOF | Mario | registro sul motore sensibile e sul doppio NB, «Chi mi riceve» in tabella | 808 |
 | IK0CHU | Mauro | dimensione dei caratteri nelle finestre | — |
-| IK3BNO | Ermanno | divisore bloccato nella vista JTDX, Auto Seq in compatta | 405 |
+| IK3BNO | Emiliano | divisore bloccato nella vista JTDX, Auto Seq in compatta; «Colore su tutte le righe» acceso di serie (voce 847) | 405 |
 | IK5AEQ | Luca | MSK144 contro MSHV, chiamata split e TX CQ | 416, 420 |
 | IZ0BTV | Simone | richiesta di accendere e spegnere la radio dal programma; TX da riabilitare in Multi Answer | 413, 843 |
 | IK3JLT | Angelo | spettro sui monitor 4:3 | 426 |
@@ -59,6 +59,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IZ8ESX | Davide | Caccia W&P+ su stati USA e quadrati nuovi, con l'elenco di quelli cercati | 804 |
 | IK0XBX | Francesco | capitolo del manuale e scheda PDF su come collegare l'IC-7610 come SDR | 826 |
 | IW0QOX | Andrea | 73 al posto dell'RR73 in chiusura nella Multi Answer a più slot; ROS con più slot | 831 |
+| IC8AIK | Mario | scala della cascata coi segni RX e TX in alto, a scelta | 848 |
 | IK0XBX | Francesco | capitolo del manuale e scheda PDF su come collegare l'IC-7610 come SDR; scelta automatica del driver dell'IC-7610 | 826, 833 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)

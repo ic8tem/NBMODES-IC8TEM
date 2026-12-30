@@ -26354,6 +26354,10 @@ Exemplu: radio pe 144 MHz pentru a afișa 10368 MHz -&gt; decalaj -10224 MHz.</t
         <translation>Linii RX și TX: niciuna, nici etichete</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Scala de frecvențe cu marcajele RX și TX: sus</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Ora: la stânga</translation>
     </message>

@@ -153,6 +153,7 @@ private:
   QMenu * m_nbmLook {nullptr};
   QPushButton * m_nbmLookBtn {nullptr};
   bool m_barsOnTop {false};
+  bool m_scaleOnTop {false};   // IC8TEM-Claude (30/12, voce 848, IC8AIK)
   QCheckBox * m_nbmScale {nullptr};
   bool m_bScale {false};
   bool m_nbmControlsReady {false};

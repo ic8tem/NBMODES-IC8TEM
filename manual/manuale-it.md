@@ -478,7 +478,8 @@ Vedi «Registro e LoTW» nel capitolo **Impostazioni**.
   - In tutte le viste il **tasto destro sul pulsante della Caccia** (nella JTDX **Ricercati**) apre le sue opzioni.
 - **Linee e ora della cascata, a scelta** (voce 657, CE3SX): le linee verde (RX) e rossa (TX) possono correre lungo tutta la
   cascata, come prima, oppure stare **solo in alto**; l'ora può andare **a destra**. Si sceglie nella finestra **Spettro** col
-  pulsante **Linee e ora** e, da ogni vista, in **☰ › Vista › Linee e ora del waterfall**.
+  pulsante **Linee e ora** e, da ogni vista, in **☰ › Vista › Linee e ora del waterfall**. Nello stesso elenco puoi portare
+  **in alto** la scala delle frequenze coi segni RX e TX (voce 848, IC8AIK).
 - **Pulsante AP nel blocco di ascolto** (voce 567, IK0NHT), in tutte le viste: accende e spegne **Abilita AP** con un
   clic. È grigio dove il decoder decide da solo, e il fumetto dice se lì l'AP è sempre acceso o sempre spento. Con il tasto
   destro si apre il menu **AP e media di più periodi**, con i parametri AP. La stessa scelta ora si chiama allo stesso modo
@@ -2596,6 +2597,7 @@ stazione non si decodifica più, e tutti spariscono se cambi banda, modo o frequ
 | **Linee RX e TX: intere** (di serie) | le linee verde (RX) e rossa (TX) lungo tutta la cascata |
 | **Linee RX e TX: solo in alto** | un segno corto accanto alle etichette RX e TX; restano i segni sulla scala delle frequenze, quelli della Multi Answer e le finestre di F Tol |
 | **Linee RX e TX: nessuna, neanche le etichette** | cascata pulita, senza neppure i segni della Multi Answer e le finestre di F Tol: è la casella **Barre** dei comandi dello spettro, spenta |
+| **Scala delle frequenze coi segni RX e TX: in alto** (spenta di serie; voce 848, chiesta da Mario, IC8AIK) | la scala, col segno rosso (TX) e quello verde (RX), sta sopra la cascata, come in WSJT-X; da spenta sta sotto lo spettro |
 | **Ora: a sinistra**, **a destra** o **nessuna** | dove si scrivono ora e banda di ogni periodo: è la tendina **Time stamp** dei comandi. Vale dal periodo dopo, le righe già disegnate non cambiano |
 
 Sulla cascata il clic destro resta la frequenza TX, come in WSJT-X.
@@ -3742,7 +3744,7 @@ I colori seguono JTDX: **il colore riguarda sempre l'intera riga**.
 - **Chi ti chiama è sempre rosso** (dalla 1.11.0): ogni riga indirizzata al tuo nominativo (anche con /P o con un prefisso) ha **sfondo rosso e testo nero in grassetto**, prima di ogni altro colore (nuovo, già lavorato, evidenziazioni). Vale in tutte le viste e in tutte le finestre delle decodifiche: Attività di banda, Frequenza RX, ascolto a banda larga, lista dei ping MS, righe SuperFox. Non si regola.
 - Lo **sfondo** dice che cosa è nuovo: DXCC, quadrato, prefisso, nominativo (anche zona CQ, zona ITU, stato), sia «in assoluto» sia «sulla banda/modo». La riga con una novità è anche in **grassetto**.
 - **Già lavorato**: di serie la riga ha lo **sfondo verde** (colore «Già lavorato»); in **Vista › Aspetto › Già lavorato** puoi scegliere invece **Barrato** o **Sottolineato**.
-- Di serie i colori delle novità valgono solo per le righe da lavorare (CQ, 73 e chi ti chiama), così Attività di banda non diventa un arlecchino. Per colorare anche rapporti, R-xx, RRR e RR73 accendi **Vista › Aspetto › Già lavorato › Colore su tutte le righe (CQ, rapporti, RRR, 73)**: è la stessa scelta di **Evidenzia anche gli altri messaggi standard** in **Impostazioni › Notifiche**.
+- Di serie i colori valgono per tutte le righe, anche rapporti, R-xx, RRR e RR73. Per colorare solo le righe da lavorare (CQ, 73 e chi ti chiama) spegni **Vista › Aspetto › Già lavorato › Colore su tutte le righe (CQ, rapporti, RRR, 73)**: è la stessa scelta di **Evidenzia anche gli altri messaggi standard** in **Impostazioni › Notifiche**.
 
 **Niente rosso sul DX e blu sul locatore** (dalla 1.11.0, voce 502). Le evidenze **rossa** (sul nominativo del DX) e
 **blu** (sul suo locatore) che NBMODES ereditava da WSJT-X Improved non ci sono più, in nessuna vista: le due caselle
@@ -8303,7 +8305,7 @@ Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic
 
 **Un grazie speciale** a Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX; Francesco, IK0XBX; Andrea, IW0QOX.
+**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Emiliano, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX; Francesco, IK0XBX; Andrea, IW0QOX; Mario, IC8AIK.
 
 **Idee per il QO-100**: PA1HD (frequenza RX nel log calcolata con l'audio RX, frequenza TX nella finestra Log QSO, contatore dei QSO e dei quadrati per modo; idee riscritte per NBMODES).
 

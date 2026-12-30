@@ -26390,6 +26390,10 @@ Piemērs: radio uz 144 MHz, lai parādītu 10368 MHz -&gt; nobīde -10224 MHz.</
         <translation>RX un TX līnijas: nav, arī etiķešu nav</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Frekvenču skala ar RX un TX atzīmēm: augšā</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Laiks: pa kreisi</translation>
     </message>

@@ -24,6 +24,7 @@
 //  - blockedRadioRestarts e stuckCloseRestarts: la chiusura del cambio si ferma (radio che non risponde piu', o altro oltre i 60 s
 //    della voce 652). NBMODES esce e riparte da solo, una volta sola, col profilo scelto e senza perdere niente. Solo su Windows.
 // NBM_AUDIO_PROGRAM, NBM_AUDIO_PLUGIN, NBM_AUDIO_APP e NBM_AUDIO_KEEP: come in test_nbm_audio_card
+#include <QColor>
 #include <QtTest>
 
 #include <QDir>
@@ -396,6 +397,7 @@ namespace
 
     bool launch (QStringList const& arguments = {})
     {
+      commands_.clear ();   // voce 847: un secondo avvio della stessa stazione non rifa' i comandi del primo
       write (QStringLiteral ("schede"), {QStringLiteral ("in 0 ") + kOtherCard, QStringLiteral ("in ") + kInputA,
                                          QStringLiteral ("in ") + kInputB, QStringLiteral ("out 0 ") + kOtherCard,
                                          QStringLiteral ("out ") + kInputA, QStringLiteral ("out ") + kInputB});
@@ -493,8 +495,9 @@ namespace
     // avvio finito: la finestra risponde e per 4 s nessuna scheda si apre e nessun elenco si legge
     bool ready ()
     {
+      int const from = log ().size ();   // voce 847: al secondo avvio non vale la risposta del primo
       command (QStringLiteral ("pronta"));
-      if (!wait (QStringLiteral ("COMANDO pronta"), 120)) return false;
+      if (!wait (QStringLiteral ("COMANDO pronta"), 120, from)) return false;
       for (int i = 0; i < 30; ++i)
         {
           int const lines = log ().size ();
@@ -608,6 +611,24 @@ namespace
     {
       QSettings const s {ini_, QSettings::IniFormat};
       return s.value (key).toString ();
+    }
+    // voce 847: l'operatore cambia il tema a programma chiuso. Solo quella riga del file: QSettings, qui, non conosce i tipi del
+    // programma (@Variant) e riscrivendo tutto il .ini li perderebbe
+    bool saveTheme (QString const& name)
+    {
+      QFile in {ini_};
+      if (!in.open (QIODevice::ReadOnly)) return false;
+      auto lines = in.readAll ().split ('\n');
+      in.close ();
+      int changed = 0;
+      bool inGroup = false;
+      for (auto& line : lines)
+        {
+          if (line.startsWith ('[')) inGroup = "[NBM]" == line.trimmed ();
+          else if (inGroup && line.startsWith ("Theme=")) {line = "Theme=" + name.toLatin1 () + (line.endsWith ('\r') ? "\r" : ""); ++changed;}
+        }
+      QSaveFile out {ini_};
+      return 1 == changed && out.open (QIODevice::WriteOnly) && out.write (lines.join ('\n')) > 0 && out.commit ();
     }
     // split e PTT sono tipi del programma (@Variant): qui si guarda il testo del file. profile vuoto = quello in uso
     bool savedSplit (QString const& profile, char const * mode) const {return savedType (profile, "SplitMode", mode);}
@@ -1094,6 +1115,120 @@ private Q_SLOTS:
       }
     CHECK (s.silent ());
     CHECK (s.close ());
+  }
+
+  // IC8TEM-Claude (30/12, voce 847, IK3BNO): «Colore su tutte le righe» acceso di serie e, una volta sola, per chi aggiorna
+  // (IC8TEM: «accendila anche per chi aggiorna, come Emiliano»); chi poi la spegne la ritrova spenta, anche cambiando tema
+  // o in un profilo completo nuovo. Ogni stazione di prova e' un'istanza a parte (--rig-name) col suo .ini
+  void everyLineOnOnce () {everyLine (false);}
+  void everyLineClassicTheme () {everyLine (true);}
+
+private:
+  void everyLine (bool classicTheme)
+  {
+    QString const key = QStringLiteral ("NBM/ColorEveryLine"), theme = QStringLiteral ("NBM/Theme");
+    QString const classic = QStringLiteral ("WSJT-X classico");
+    auto fresh = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14074000);
+    fresh.remove (QStringLiteral ("NBM/Defaults/Revision"));   // un'installazione nuova: le impostazioni di serie passano davvero
+    auto updated = fresh;   // la 1.17.0: impostazioni di serie gia' passate, opzione spenta
+    updated.insert (key, false);
+    updated.insert (theme, QStringLiteral ("Chiaro"));
+    updated.insert (QStringLiteral ("NBM/DecodeColors"), QStringLiteral ("chiaro-v6"));
+    updated.insert (QStringLiteral ("NBM/Defaults/Revision"), 2);
+    auto classicOld = fresh;
+    classicOld.insert (key, false);
+    classicOld.insert (theme, classic);
+    auto classicNew = fresh;
+    classicNew.insert (theme, classic);
+    int round {classicTheme ? 2 : 0};
+    for (auto const& ini : (classicTheme ? QList<QVariantMap> {classicOld, classicNew} : QList<QVariantMap> {fresh, updated}))
+      {
+        Station s {QStringLiteral ("PROFCOLORI%1").arg (++round)};
+        CHECK (s.prepare (ini, {}));
+        // un avvio: com'e' l'opzione nel registro, poi l'eventuale clic sul menu, e che cosa resta nel .ini
+        auto const run = [&] (bool wanted, bool click) {
+            int const from = s.log ().size ();
+            qint64 const position = s.verboseEnd ();
+            if (!s.launch () || !s.wait (kListening + kInputA, 120, from) || !s.ready ())
+              {
+                qWarning ().noquote () << "non parte:" << s.log (from).join (QLatin1Char ('\n'));
+                return false;
+              }
+            auto const state = [&] {
+                auto const lines = s.verbose (position).filter (QStringLiteral ("Colori: tutte le righe "));
+                return lines.isEmpty () ? QString {} : lines.last ().section (QStringLiteral ("tutte le righe "), 1).section (QLatin1Char (','), 0, 0);
+              };
+            if (state () != (wanted ? QStringLiteral ("true") : QStringLiteral ("false")))
+              {
+                qWarning ().noquote () << "opzione attesa" << wanted << "nel registro:" << s.verbose (position).filter (QStringLiteral ("Colori")).join (QLatin1Char ('\n'));
+                return false;
+              }
+            if (click)
+              {
+                if (!s.done (QStringLiteral ("azione ") + key)) return false;
+                if (!s.waitFor ([&] {return state () == (wanted ? QStringLiteral ("false") : QStringLiteral ("true"));}, 30)) return false;
+              }
+            bool const closed = s.close ();
+            auto const kept = s.saved (key);
+            if (closed && kept == (wanted != click ? QStringLiteral ("true") : QStringLiteral ("false"))) return true;
+            qWarning ().noquote () << "chiuso" << closed << "opzione nel .ini" << kept;
+            return false;
+          };
+        CHECK (run (true, true));     // accesa; poi l'operatore la spegne
+        CHECK (run (false, false));   // al riavvio resta spenta
+        // cambio di tema: dal chiaro allo scuro, e dal classico, che non ha ancora avuto le impostazioni di serie
+        if (1 != round)
+          {
+            CHECK (s.saveTheme (2 == round ? QStringLiteral ("Notte") : QStringLiteral ("Chiaro")));
+            CHECK (run (false, false));
+          }
+        if (2 == round)
+          {
+            CHECK (run (false, true));    // e si riaccende quando vuole
+            CHECK (run (true, false));
+          }
+      }
+  }
+
+private Q_SLOTS:
+  // un profilo completo nuovo e' una copia: tiene la scelta fatta, e passarci non la cambia
+  void everyLineProfiles ()
+  {
+    QString const key = QStringLiteral ("NBM/ColorEveryLine");
+    auto updated = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14074000);
+    updated.insert (key, false);
+    // voce 850: tema scuro col verde del «gia' lavorato». Nel primo e' quello vecchio di serie, nel secondo lo ha scelto l'operatore
+    QString const green = QStringLiteral ("NBM/WorkedColor"), mine = QStringLiteral ("#128034");
+    updated.insert (QStringLiteral ("NBM/Theme"), QStringLiteral ("Notte"));
+    updated.insert (QStringLiteral ("NBM/DecodeColors"), QStringLiteral ("scuro-v6"));
+    updated.insert (green, QStringLiteral ("#00bf00"));
+    auto chosen = updated;
+    chosen.insert (QStringLiteral ("NBM/ColorEveryLineOnce"), true);
+    updated.insert (green, mine);
+    auto const renewed = [] (Station const& s) {return s.verbose ().filter (QStringLiteral ("dei temi scuri rinnovato, 1 chiavi (voce 850)")).size ();};
+    Station s {QStringLiteral ("PROFCOLORI9")};
+    CHECK (s.start (chosen, {{kSecond, updated}}));   // il secondo non e' ancora stato aperto con la 1.18.0
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    SAME (s.saved (key), QStringLiteral ("false"));
+    SAME (renewed (s), 1);
+    CHECK (s.shows (QStringLiteral ("azione nbmActProfManage"), QStringLiteral ("[nbmFullProfilesDialog]")));
+    CHECK (s.shows (QStringLiteral ("clic nbmFullProfNew"), QStringLiteral ("[nbmFullProfName]")));
+    CHECK (s.done (QStringLiteral ("scrivi nbmFullProfNameEdit Terzo")));
+    CHECK (s.done (QStringLiteral ("clic nbmFullProfNow")));
+    CHECK (s.shows (QStringLiteral ("ok"), QStringLiteral ("[nbmFullProfilesDialog]")));
+    SAME (s.savedProfile (QStringLiteral ("Terzo")).value (key).toString (), QStringLiteral ("false"));
+    CHECK (s.done (QStringLiteral ("clic nbmFullProfClose")));
+    CHECK (!s.switchTo (QStringLiteral ("Terzo")).isEmpty ());
+    CHECK (!s.switchTo (kSecond).isEmpty ());
+    CHECK (s.silent ());
+    CHECK (s.close ());
+    SAME (s.savedProfile (QStringLiteral ("Terzo")).value (key).toString (), QStringLiteral ("false"));
+    SAME (s.savedProfile (kHome).value (key).toString (), QStringLiteral ("false"));
+    SAME (s.saved (key), QStringLiteral ("true"));   // il secondo si accende la prima volta che si apre
+    SAME (s.saved (green), mine);                    // e il suo colore resta
+    SAME (renewed (s), 1);
+    SAME (s.savedProfile (kHome).value (green).value<QColor> ().name (), QStringLiteral ("#1a441a"));
   }
 
   void newRenameDelete ()

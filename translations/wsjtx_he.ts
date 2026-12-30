@@ -26351,6 +26351,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <translation>קווי RX ו-TX: ללא, גם ללא תוויות</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>סולם התדרים עם סימוני RX ו-TX: למעלה</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>זמן: משמאל</translation>
     </message>

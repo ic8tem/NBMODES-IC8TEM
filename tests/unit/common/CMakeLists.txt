@@ -1447,6 +1447,7 @@ set_tests_properties (test_nbm_jtdx_full_import PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (7/12): due serie di colori della scheda Notifiche
 add_executable (test_nbm_notify_colors test_nbm_notify_colors.cpp)
 target_include_directories (test_nbm_notify_colors PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_notify_colors PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_link_libraries (test_nbm_notify_colors wsjt_qt Qt5::Test)
 add_test (NAME test_nbm_notify_colors COMMAND test_nbm_notify_colors)
 set_tests_properties (test_nbm_notify_colors PROPERTIES TIMEOUT 30)

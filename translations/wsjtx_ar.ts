@@ -26363,6 +26363,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <translation>خطوط RX وTX: لا شيء، ولا ملصقات</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>مقياس التردد مع علامتي RX وTX: في الأعلى</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>الوقت: على اليسار</translation>
     </message>
