@@ -224,11 +224,28 @@ namespace
           || messageContainsCall(messageWords, snapshot.hisCall));
   }
 
+  // IC8TEM-Claude (30/12, voce 856, IZ7NLJ via IC8TEM: «il click su e21eic non sia andato a buon fine», registro 18:10 UTC):
+  // «IU5SEY/7 <E21EIC> 73» non e' nel formato standard e passava per un saluto a testo libero: il doppio clic teneva il DX di
+  // prima e gli mandava il 73 («F1PBZ IZ7NLJ 73»), o si fermava col Tx5 vuoto. Due nominativi e un 73 o RR73, non diretti a
+  // me, sono la chiusura del QSO di altri. Un nominativo non risolto (<...>) conta come nominativo
+  bool isForeignCompoundSignoff(DecodedText const& message, QsoReactionSnapshot const& snapshot)
+  {
+    if (message.isStandardMessage()) return false;
+    auto const fields = parseDecodedMessage(message.message());
+    auto const call = [] (QString const& word) {return word == "..." || Radio::is_callsign(word);};
+    return (fields.exchange == "73" || fields.exchange == "RR73")
+      && call(fields.destination) && call(fields.sender)
+      && !sameStation(fields.destination, snapshot.baseCall);
+  }
+
   bool isAcceptableFreeText73(DecodedText const& message, QStringList const& messageWords,
                               QsoReactionSnapshot const& snapshot)
   {
     bool const is73 = messageWords.filter(QRegularExpression {"^(73|RR73)$"}).size();
     if (!is73 || snapshot.qsoProgress < QsoProgress::RogerReport) return false;
+    // voce 856: il 73 fra altri due vicino alla mia frequenza non chiude il mio QSO, se non lo manda il mio DX
+    if (isForeignCompoundSignoff(message, snapshot)
+        && !sameStation(parseDecodedMessage(message.message()).sender, snapshot.dxCall)) return false;
     if (!message.isStandardMessage()) return snapshot.mode != "MSK144";
 
     return messageWords.contains(snapshot.baseCall)
@@ -249,6 +266,7 @@ namespace
     QString qsoPartnerBaseCall;
     QString hisBaseCall;
     bool is73 {false};
+    bool freeText73 {false};   // 73 a testo libero: vale per il DX di adesso e non ne propone un altro
   };
 
   EntryAnalysis analyzeEntry(DecodedText const& message, QsoReactionSnapshot const& snapshot,
@@ -321,7 +339,8 @@ namespace
     }
 
     message.deCallAndGrid(analysis.hisCall, analysis.hisGrid);
-    if (message.isStandardMessage() && analysis.hisCall == "...") {
+    if (analysis.hisCall == "..." && (message.isStandardMessage()
+        || (isExplicitStationSelection(snapshot.selectionOrigin) && isForeignCompoundSignoff(message, snapshot)))) {
       analysis.reason = "structured message has unresolved sender";
       return analysis;
     }
@@ -353,6 +372,8 @@ namespace
     }
 
     analysis.is73 = analysis.messageWords.filter(QRegularExpression {"^(73|RR73)$"}).size();
+    analysis.freeText73 = analysis.is73 && !message.isStandardMessage()
+      && !(isExplicitStationSelection(snapshot.selectionOrigin) && isForeignCompoundSignoff(message, snapshot));   // voce 856
     // IC8TEM-Claude (11/12, IK0NHT: «Quando la stazione compare tra <> ... la chiamata con il doppio click non si
     // avvia», 10/12 HC1MD/2 su 10 m): un nominativo composto non entra nel CQ «diretto» standard, cosi' «CQ DX HC1MD/2»
     // arriva come testo libero e il doppio clic non faceva nulla. Scelto dall'operatore, un testo libero che e' un CQ
@@ -423,7 +444,7 @@ namespace
                          EntryAnalysis const& analysis, QsoProgress progress,
                          QsoReactionPlan& plan)
   {
-    bool const freeText73 = analysis.is73 && !message.isStandardMessage();
+    bool const freeText73 = analysis.freeText73;
     if (snapshot.autoReply) {
       appendBoolEffect(plan, QsoReactionEffect::Kind::SetCallingCq, progress == QsoProgress::Calling);
     }
@@ -578,7 +599,7 @@ namespace DecodedMessageReaction
       || dtext.contains(" " + snapshot.baseCall + "/")
       || analysis.firstCall == "DE";
 
-    if (analysis.is73 && !message.isStandardMessage()) {
+    if (analysis.freeText73) {
       selectMessage(plan, 5);
       setProgress(plan, progress, QsoProgress::Signoff);
       reacted = true;
