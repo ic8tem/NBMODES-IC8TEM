@@ -351,7 +351,7 @@ private Q_SLOTS:
     NbmIqLaunch::current ().quiet = true;
     s.setValue ("NbmSource/CenterMHz", 50.270);  // voce 851: l'altra volta era in 6 m, si riparte dai 2 m
     s.sync ();
-    nbm::IqSource source {ini (), IqProgram::Mskmap, {}, true};
+    nbm::IqSource source {s.fileName (), IqProgram::Mskmap, {}, true};  // ini () darebbe un file nuovo
     source.start ();
     s.sync ();
     QCOMPARE (s.value ("NbmSource/CenterMHz").toDouble (), 144.350);
