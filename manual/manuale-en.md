@@ -258,7 +258,7 @@ The chapters that follow tell what changed version by version, from the newest t
 - **MAP65 and QMAP with more receivers:** RTL-SDR, Airspy, HackRF, SoapySDR and HPSDR, also with two antennas. Linrad works as before. They follow the radio even with the SDR on its IF output.
 - **Wide band in tabs** (IK0NHT): HF and 50 MHz, VHF with a transverter, MAP65 and QMAP, each with its own channels.
 - **MSKMAP, experimental:** a separate program that decodes MSK144 over the whole width of the SDR.
-- **Profiles** (DK5EW): callsign and locator are already filled in, and a button makes the profile for another radio.
+- **Profiles** (DK5EW): callsign and locator are already filled in, and a button makes the profile for another radio. **Turn into a profile for one radio…** gives its own radio and audio to a profile that changed only the callsign, and the lists show the radio of each profile.
 
 ## Network and log
 
@@ -1676,9 +1676,31 @@ them all in the menu, under **«Radio, audio and settings»**, with their names.
 4. When the window is open again go to **File › Settings**, choose radio, port and sound cards, then press **OK**. From
    now on what you change in the Settings applies only to this profile.
 
+### Turning a sub-profile into a profile for one radio
+
+A sub-profile changes **only** callsign and locator, even if you called it «IC-9700»: radio and audio stay the same. If you
+made one for each radio (it happened to DK5EW, item 845):
+
+1. Switch to the sub-profile of the radio you want.
+2. Open the profiles menu, with the left or the **right button**, and choose **Turn into a profile for one radio…**.
+3. The name is already there: press **OK**. The new profile is a copy of NBMODES as it is now; choose its radio and its audio
+   in the Settings.
+4. Do the same for the other radio.
+
+The log, the QSOs waiting to go to QRZ, Club Log or Wavelog and the passwords stay as they are. The sub-profile leaves the
+list; if it was the last one with that callsign it stays, with the callsign as its name.
+
+**The notice in the Settings.** If you have two or more sub-profiles and a single full profile, the first time you change
+radio, CAT port, PTT or sound card NBMODES reminds you that they apply to all the sub-profiles. From there **Turn into a
+profile for one radio…** gives its own profile to the radio you have just chosen and gives the previous profile back the
+radio and the audio it had. **Leave as it is** changes nothing. The notice shows only once, never while transmitting or
+during a QSO.
+
 ### Switching from one full profile to another
 
-Choose the name in the menu, under **«Radio, audio and settings»**. The notice **«Changing profile»** appears: NBMODES
+Choose the name in the menu, under **«Radio, audio and settings»**: next to it there is its radio, for example «IC-9700 · Icom
+IC-9700». With two or more full profiles this group comes first; those under **«Callsign and grid locator (same radio)»** do
+not change the radio. The notice **«Changing profile»** appears: NBMODES
 closes the radio and the audio of before, opens those of the chosen profile and in a few seconds it is listening again
 (old PCs take longer). You can also do it from the window **«Profiles: radio, audio and settings»**, with the **Switch to
 this profile** button or a double click on the name.

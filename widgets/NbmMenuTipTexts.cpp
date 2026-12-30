@@ -331,6 +331,7 @@ namespace nbm
         {"nbmActAlcCal", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sets the audio level using Tune and the ALC of the radio. Transmits."), nullptr, false, false},
         {"nbmActProfNew", QT_TRANSLATE_NOOP ("NbmMenuTips", "Creates another profile, for example portable or a special callsign."), nullptr, false, false},
         {"nbmActProfEdit", QT_TRANSLATE_NOOP ("NbmMenuTips", "Changes name and callsign of the profile in use."), nullptr, false, false},
+        {"nbmActProfToRadio", QT_TRANSLATE_NOOP ("NbmMenuTips", "Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay."), nullptr, false, false},
         {"nbmActProfHeadLight", QT_TRANSLATE_NOOP ("NbmMenuTips", "These profiles change only callsign and locator, at once: radio, audio and settings stay as they are."), nullptr, false, false},
         {"nbmActProfHeadFull", QT_TRANSLATE_NOOP ("NbmMenuTips", "These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds."), nullptr, false, false},
         {"nbmActManual", QT_TRANSLATE_NOOP ("NbmMenuTips", "The NBMODES manual."), nullptr, false, false},

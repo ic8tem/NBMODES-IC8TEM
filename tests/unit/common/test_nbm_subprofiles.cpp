@@ -50,6 +50,32 @@ private Q_SLOTS:
     QCOMPARE (problem ({"Nuovo", "XX", "JN35"}, all), QString {"call"});
     QCOMPARE (problem ({"Nuovo", "IU1TKT", "XX"}, all), QString {"grid"});
   }
+  // voce 845, DK5EW: due profili leggeri coi nomi delle radio e lo stesso nominativo
+  void labels ()
+  {
+    QList<Profile> const radios {{"IC-9700", "DK5EW", "JN48MB"}, {"FTDX10", "DK5EW", "JN48mb"}};
+    QCOMPARE (label (radios, 0, 1), QString {"IC-9700"});          // un solo profilo completo: come prima
+    QCOMPARE (label (radios, 1, 2), QString {"DK5EW"});            // il nome della radio lo dice il completo
+    QList<Profile> const places {{"Casa", "IC8TEM", "JN70"}, {"Monte", "ic8tem", "JN71"}, {"Club", "IQ8XX", "JN70"}};
+    QCOMPARE (label (places, 1, 2), QString {"Monte"});            // stesso nominativo, altro locatore: serve il nome
+    QCOMPARE (label (places, 2, 2), QString {"IQ8XX"});
+    QCOMPARE (label ({{"Senza", "", ""}}, 0, 3), QString {"Senza"});
+    QCOMPARE (label (places, 7, 2), QString {});
+  }
+  void turnedIntoFull ()
+  {
+    QList<Profile> list {{"IC-9700", "DK5EW", "JN48MB"}, {"FTDX10", "DK5EW", "JN48MB"}, {"Club", "DL0XX", "JN48"}};
+    QCOMPARE (movedToFull (list, 0), 0);
+    QCOMPARE (list, (QList<Profile> {{"FTDX10", "DK5EW", "JN48MB"}, {"Club", "DL0XX", "JN48"}}));
+    // l'ultimo con quel nominativo resta: lo usano ancora gli altri profili
+    QCOMPARE (movedToFull (list, 0), 0);
+    QCOMPARE (list, (QList<Profile> {{"DK5EW", "DK5EW", "JN48MB"}, {"Club", "DL0XX", "JN48"}}));
+    QCOMPARE (movedToFull (list, 5), 5);
+    QCOMPARE (list.size (), 2);
+    list = {{"DL0XX", "IQ8XX", "JN70"}, {"Club", "DL0XX", "JN48"}};
+    QCOMPARE (movedToFull (list, 1), 1);
+    QCOMPARE (list[1].name, QString {"DL0XX (2)"});                // il nome e' gia' di un altro
+  }
   void saveAndReload ()
   {
     QTemporaryDir dir;

@@ -110,6 +110,16 @@ namespace nbm
       return name;
     }
 
+    // nome proposto per il profilo completo fatto da un leggero (voce 845): «IC8TEM/P» non puo' essere il nome di un gruppo del .ini
+    inline QString nameFrom (QString const& light, QStringList const& stored)
+    {
+      QStringList taken;
+      for (auto const& n : stored) taken << shown (n);
+      auto name = light.trimmed ();
+      name.replace (QLatin1Char ('/'), QLatin1Char ('-')).replace (QLatin1Char ('\\'), QLatin1Char ('-'));
+      return freeName (name.left (kMaxName - 5).trimmed (), taken);
+    }
+
     // perche' un nome scritto dall'operatore non va («» = va bene). I nomi sono gruppi del .ini, che su Windows non
     // distingue maiuscole e minuscole; reserved = chiavi di [MultiSettings] e gruppi che non sono profili
     inline QString nameProblem (QString const& typed, QStringList const& taken, QStringList const& reserved)
@@ -209,6 +219,90 @@ namespace nbm
       for (auto const& k : {"CATSerialPort", "CATNetworkPort", "CATTCIPort", "CATUSBPort"})
         r.insert (QLatin1String (k), s.value (QLatin1String ("Configuration/") + QLatin1String (k)).toString ());
       return r;
+    }
+
+    // IC8TEM-Claude (30/12, voce 845, DK5EW: «when I switch from Profile 2 to Profile 1, it says IC-9700, but the CAT settings are still
+    // set to the FTDX10»): aveva due profili leggeri e ha impostato la seconda radio nelle Impostazioni, che valgono per tutti e due.
+    // Impostazioni che sono di una radio (gruppo Configuration): le ultime si restituiscono con le altre, ma da sole non contano
+    inline QStringList radioKeys ()
+    {
+      return {QStringLiteral ("Rig"), QStringLiteral ("CATNetworkPort"), QStringLiteral ("CATTCIPort"), QStringLiteral ("CATUSBPort"),
+              QStringLiteral ("CATSerialPort"), QStringLiteral ("CATSerialRate"), QStringLiteral ("PTTMethod"), QStringLiteral ("PTTport"),
+              QStringLiteral ("SoundInName"), QStringLiteral ("SoundOutName"),
+              QStringLiteral ("CATTCIPort1"), QStringLiteral ("CATTCIPort2"), QStringLiteral ("CATDataBits"), QStringLiteral ("CATStopBits"),
+              QStringLiteral ("CATHandshake"), QStringLiteral ("CATForceDTR"), QStringLiteral ("DTR"), QStringLiteral ("CATForceRTS"),
+              QStringLiteral ("RTS"), QStringLiteral ("DataMode"), QStringLiteral ("TXAudioSource"), QStringLiteral ("Polling"),
+              QStringLiteral ("SplitMode"), QStringLiteral ("TCIAudio"), QStringLiteral ("TCIAudioTX"), QStringLiteral ("AudioInputChannel"),
+              QStringLiteral ("AudioOutputChannel"), QStringLiteral ("RigPower"), QStringLiteral ("RigPower_off"), QStringLiteral ("PWRandSWR"),
+              QStringLiteral ("CheckSWR"), QStringLiteral ("IcomLanCivPort"), QStringLiteral ("IcomLanAudioPort"),
+              QStringLiteral ("IcomLanUser"), QStringLiteral ("IcomLanAudio")};
+    }
+    // con la radio torna la sua frequenza (Common/DialFreq): con «Monitor returns to last used frequency» una FTDX10 avrebbe avuto 144 MHz
+    constexpr char const * kRadioDial = "DialFreq";
+    constexpr int kRadioTelling = 10;   // le prime: cambiarne una vuol dire un'altra radio, un'altra porta o un'altra scheda
+
+    // valore non valido = la chiave non c'e'
+    inline QVariantMap radioOf (QSettings const& s)
+    {
+      QVariantMap r;
+      for (auto const& k : radioKeys ()) r.insert (k, s.value (QStringLiteral ("Configuration/") + k));
+      return r;
+    }
+
+    // l'operatore ha cambiato radio, porta CAT, PTT o scheda audio? Una chiave prima vuota la riempie anche il programma da solo: non
+    // conta, tranne la radio. Senza CAT, ne' prima ne' adesso, le porte non dicono niente
+    inline bool radioChanged (QVariantMap const& before, QVariantMap const& now)
+    {
+      auto const text = [] (QVariantMap const& m, QString const& k) {
+          auto const t = m.value (k).toString ();
+          return QLatin1String ("Rig") == k && t.isEmpty () ? QStringLiteral ("None") : t;
+        };
+      QString const rig {QStringLiteral ("Rig")};
+      if (text (before, rig) != text (now, rig)) return true;
+      bool const noCat = QLatin1String ("None") == text (now, rig);
+      auto const keys = radioKeys ();
+      for (int i = 0; i < kRadioTelling; ++i)
+        {
+          if (noCat && keys[i].startsWith (QLatin1String ("CAT"))) continue;
+          auto const old = text (before, keys[i]);
+          if (!old.isEmpty () && old != text (now, keys[i])) return true;
+        }
+      return false;
+    }
+
+    // la radio di prima torna al profilo che si lascia. Chiudendosi il programma riscrive le impostazioni di adesso: quelle di prima
+    // aspettano nel gruppo comune (anche se riparte da solo) e la finestra nuova le rimette nel profilo lasciato
+    constexpr char const * kRadioBack = "NbmMultiSettingsShared/RadioBack";
+    inline void holdRadio (QSettings& s, QString const& profile, QVariantMap const& radio)
+    {
+      QString const group {QLatin1String (kRadioBack)};
+      s.remove (group);
+      if (profile.isEmpty () || radio.isEmpty ()) return;
+      s.setValue (group + QStringLiteral ("/Profile"), profile);
+      for (auto i = radio.constBegin (); i != radio.constEnd (); ++i) s.setValue (group + QStringLiteral ("/Keys/") + i.key (), i.value ());
+    }
+
+    // nome del profilo a cui e' tornata la sua radio; «» = nessuno. Mai quello in uso: vuol dire che il cambio non e' avvenuto
+    inline QString returnRadio (QSettings& s)
+    {
+      QString const group {QLatin1String (kRadioBack)};
+      auto const profile = s.value (group + QStringLiteral ("/Profile")).toString ();
+      if (profile.isEmpty ()) return {};
+      bool const there = profile != currentName (s) && names (s).contains (profile);
+      if (there)
+        for (auto const& k : radioKeys ())
+          {
+            auto const from = group + QStringLiteral ("/Keys/") + k;
+            if (!s.contains (from)) continue;
+            auto const value = s.value (from);
+            auto const to = groupOf (profile) + QStringLiteral ("/Configuration/") + k;
+            if (value.isValid ()) s.setValue (to, value); else s.remove (to);
+          }
+      auto const dial = s.value (group + QStringLiteral ("/Keys/") + QLatin1String (kRadioDial));
+      if (there && dial.toULongLong () > 0) s.setValue (groupOf (profile) + QStringLiteral ("/Common/DialFreq"), dial);
+      s.remove (group);
+      s.sync ();
+      return there ? profile : QString {};
     }
 
     // la frequenza di adesso resta solo se la radio e il modo sono gli stessi (14,074 MHz non ha senso sulla radio dei 2 m ne' in

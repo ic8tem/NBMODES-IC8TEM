@@ -22904,6 +22904,31 @@ Avvio?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>%1 (same radio)</source>
+        <translation>%1 (stessa radio)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Trasforma in profilo per una radio…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>La radio e l&apos;audio che hai appena scelto valgono per tutti questi profili: %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Cambiano solo nominativo e locatore. Per dare a questa radio un profilo suo premi «%1»: gli altri profili riprendono la radio di prima.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Leave as it is</source>
+        <translation>Lascia così</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Profile for another radio…</source>
         <translation>Profilo per un&apos;altra radio…</translation>
     </message>
@@ -41708,6 +41733,11 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
 </context>
 <context>
     <name>NbmMenuTips</name>
+    <message>
+        <location filename="../widgets/NbmMenuTipTexts.cpp" line="1"/>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Dal profilo in uso ne fa uno con radio, audio e impostazioni sue. Restano il registro, i QSO da mandare e le password.</translation>
+    </message>
     <message>
         <source>Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists.</source>
         <translation>Mostra o nasconde le righe Modo e Banda; nascoste, la barra blu ha le tendine Modo e Banda.</translation>
