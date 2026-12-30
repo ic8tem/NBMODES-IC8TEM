@@ -136,6 +136,30 @@ private:
     QCOMPARE (decide (s, a, 0), Action::None);
   }
 
+  // voce 842 (IK0NHT): clic su FT8 o FT4 con la radio in un altro modo, Abilita TX spento
+  Q_SLOT void modeClickRestoresOnce ()
+  {
+    for (auto m : {Mode::Lsb, Mode::Cw, Mode::Am, Mode::Fm, Mode::Usb})
+      {
+        auto s = rx (m);
+        s.enableTx = false;
+        QVERIFY (clickRestores (s, true));
+        QVERIFY (clickRestores (s, false));   // radio gia' cosi' all'avvio: controllo non ancora ceduto
+        QVector<qint64> a;
+        QCOMPARE (decide (s, a, 0), Action::None);   // senza clic la radio resta dove l'ha messa l'operatore
+        s.transmitting = true;
+        QVERIFY (!clickRestores (s, true));
+        s.transmitting = false;
+        s.catControlsMode = false;   // Mode = None
+        QVERIFY (!clickRestores (s, true));
+      }
+    auto s = rx (Mode::Data);
+    s.enableTx = false;
+    QVERIFY (!clickRestores (s, false));   // gia' a posto: niente comandi in piu'
+    s.wanted = s.observed = Mode::Usb;
+    QVERIFY (!clickRestores (s, false));
+  }
+
   Q_SLOT void neverDuringTx ()
   {
     auto s = rx (Mode::Cw);

@@ -3931,6 +3931,7 @@ private:
   void nbmMemGuardCheck ();                                        // x86 oltre 1,5 GB: «Libera e avvisa»
   nbm::memguard::Guard m_nbmMemGuard;
   bool nbmRigModeFix ();                                           // modo sbagliato: «Rimetto io il modo giusto»
+  void nbmModeClickRigMode ();                                     // voce 842: clic su un modo, la radio torna in USB/DATA
   void nbmRigModeRestoreAfterTx (int tries);                       // modo rimandato a PTT abbassato
   bool nbmRigBusy () const;                                        // TX in corso, in partenza o in chiusura
   QVector<qint64> m_nbmRigModeAttempts;                            // tentativi (ms), al massimo 2 in 10 minuti
