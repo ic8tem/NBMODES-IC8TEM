@@ -33,7 +33,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 
 **Decoder FT8** (IC8TEM: «fammi 16 domande per ottimizzazione e miglioramento decoder ft8»). Priorità: «Più segnali deboli», fino al 25% di CPU in più sui PC veloci, niente in più sui PC vecchi. Ogni voce entra solo con righe vere in più e nessuna falsa in più, misurate.
 
-- **[DA FARE] 888**, metrica di Bessel in aggiunta alla fase tardiva, automatica sui PC veloci (dalla 762).
+- **[1.19, FATTA il 30/12, non provata in aria] 888**, metrica di Bessel in aggiunta alla fase tardiva, automatica sui PC veloci (dalla 762).
 - **[DA FARE] 889**, fase tardiva anche sull'audio ripulito: altre misure, poi decide IC8TEM (dalla 762).
 - **[DA FARE] 890**, segnali sovrapposti: sottrazione più precisa, studio e misure.
 - **[DA FARE] 763**, passaggio coerente: si comincia dal QO-100.
@@ -59,9 +59,9 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 
 **Correzione d'errore (LDPC)** (IC8TEM: «fammi 4 domande su ldpc per migliorare decode»). Si comincia dall'FT8; entro il 25% di CPU in più, solo PC veloci; le righe di oggi restano tutte. Niente codice di Decodium (757).
 
-- **[DA FARE] 909**, FT8: passo profondo (OSD) anche lontano dalla frequenza RX, sui candidati migliori rimasti non letti. Prova con misure, entra se le false non aumentano.
+- **[1.19, FATTA con la 888] 909**, FT8: passo profondo (OSD) anche lontano dalla frequenza RX, sui candidati migliori rimasti non letti. Prova con misure, entra se le false non aumentano.
 - **[DA FARE] 910**, messaggi al limite trovati dal passo profondo: riga grigia con «?», mai nelle risposte automatiche né a PSK Reporter.
-- **[DA FARE] 911**, FT8 e FT4: più modi di pesare i bit (normale, Bessel, fase seguita) uniti prima della correzione, solo dove oggi non si legge niente. Insieme alle 888 e 763.
+- **[1.19, FT8 fatto con la 888; FT4 DA FARE] 911**, FT8 e FT4: più modi di pesare i bit (normale, Bessel, fase seguita) uniti prima della correzione, solo dove oggi non si legge niente. Insieme alle 888 e 763.
 - **[DA FARE] 912**, passo veloce (BP): continua solo se sta migliorando, si ferma prima se è inutile; se fallisce si ripete con pesi diversi prima del passo profondo.
 - **[DA FARE] 913**, secondo tentativo che pesa meno i pezzi coperti da scariche o da altri segnali, e di più i momenti forti (QSB).
 - **[DA FARE] 914**, DX in QSO: confronto diretto col segnale delle risposte possibili (rapporto, RR73, 73), sigla AP e «?» se al limite. Può mandare avanti il QSO solo sopra una soglia severa, ricavata dalle misure.

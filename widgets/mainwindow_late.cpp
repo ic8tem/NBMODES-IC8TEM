@@ -222,6 +222,9 @@ void MainWindow::nbmLateMaybeStart ()
     if (env.isEmpty ()) env = QProcessEnvironment::systemEnvironment ();
     env.insert ("NBM_HASHCALLS",
                 QDir::toNativeSeparators (m_config.writeable_data_dir ().absoluteFilePath ("nbm_hashcalls.txt")));
+    // voce 888: passaggio in piu' sull'audio ripulito, solo se il PC ha margine
+    env.insert ("NBM_FT8_PHASE", QString::number (nbm::late::phaseSeconds (ft4, QThread::idealThreadCount (), finalMs,
+                                                                           m_nbmLateProc->property ("ms").toLongLong ())));
     m_nbmLateProc->setProcessEnvironment (env);
   }
   // voce 484 (revisione): banda della decodifica finale appena conclusa, per la protezione dei lotti in nbmLateIngest
@@ -327,6 +330,7 @@ void MainWindow::nbmLateFinished ()
 {
   if (!m_nbmLateProc) return;
   qint64 const ms = QDateTime::currentMSecsSinceEpoch () - m_nbmLateStartMs;
+  m_nbmLateProc->setProperty ("ms", ms);   // voce 888
   auto const utc = m_nbmLateProc->property ("utc").toString ();
   auto const out = QString::fromLocal8Bit (m_nbmLateProc->readAllStandardOutput ());
   if (ms > 10000)

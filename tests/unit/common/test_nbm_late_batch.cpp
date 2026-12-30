@@ -282,6 +282,19 @@ private slots:
   }
 
   // voce 541: la fase tardiva passava a jt9 -x/-g ma non -f, quindi la a8 cercava il QSO a 1500 Hz
+  // voce 888: il passaggio a fase seguita gira solo sui PC veloci e solo in FT8
+  void phasePassOnlyOnFastPcs ()
+  {
+    using nbm::late::phaseSeconds;
+    QCOMPARE (phaseSeconds (false, 8, 900, 4000), 1.);
+    QCOMPARE (phaseSeconds (false, 4, 900, 4000), 1.);
+    QCOMPARE (phaseSeconds (false, 2, 900, 4000), 0.);    // PC a 2 core
+    QCOMPARE (phaseSeconds (false, 8, 3000, 4000), 0.);   // decodifica finale lenta
+    QCOMPARE (phaseSeconds (false, 8, 900, 7000), 0.);    // beta8 lenta
+    QCOMPARE (phaseSeconds (false, 8, 900, 0), 0.);       // primo periodo: non si sa ancora
+    QCOMPARE (phaseSeconds (true, 8, 900, 4000), 0.);     // FT4
+  }
+
   void beta8ArgsCarryRxFrequency ()
   {
     auto const a = nbm::late::beta8Args (false, "IC8TEM", "JN70ab", " K1ABC ", "FN42xx", 1234, "D", "T", "w.wav");

@@ -270,6 +270,8 @@ un solo thread (`:135-143`). Due fonti:
 - **MSHV**, dentro NBMODES (`:155-186`);
 - **WSJT-X beta8**, `nbmodes-decoder` con profondità 3 e senza multithread (`:309-337`). Pausa di 4 periodi oltre 10 s
   (`:348-352`).
+  Sui PC con almeno 4 thread e tempo libero, in coda, il **passaggio a fase seguita** (`lib/ft8/nbm_ft8_phase_pass.f90`,
+  voce 888) sull'audio ripulito, 1 s al massimo: `docs/STUDIO-888-PASSAGGIO-FASE-FT8.md`.
 
 Le righe nuove portano «(L)» (`Decoder/DecoderAnnotations.hpp:32`). Doppioni: confronto sulle prime 3 parole
 (`mainwindow_late.cpp:52-61`), memoria di 2 minuti (`:467-494`). Anti-falsi: ogni nominativo deve essere in

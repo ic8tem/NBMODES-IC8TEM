@@ -172,6 +172,16 @@ inline QStringList beta8Args (bool ft4, QString const& myCall, QString const& my
   return args;
 }
 
+// IC8TEM-Claude (30/12, voci 888, 909 e 911, IC8TEM: «fino al 25% di CPU in piu' sui PC veloci, niente in piu' sui PC vecchi»):
+// secondi al massimo per il passaggio a fase seguita in coda alla beta8 tardiva, 0 = non si fa. Solo FT8, con almeno 4
+// thread, decodifica finale svelta e l'ultima beta8 finita in meno di 6 s (lastBeta8Ms: 0 = ancora nessuna, si aspetta).
+// La beta8 tardiva costa circa 4 s di CPU a periodo in banda affollata: 1 s al massimo e' il 25%
+inline double phaseSeconds (bool ft4, int threads, qint64 finalMs, qint64 lastBeta8Ms)
+{
+  if (ft4 || threads < 4 || finalMs > 2500 || lastBeta8Ms <= 0 || lastBeta8Ms > 6000) return 0.;
+  return 1.;
+}
+
 // IC8TEM-Claude (22/12, voce 522, dal registro di IW2DNI del 19/12): fino a quattro righe a periodo («avviata» e una per
 // fonte) anche quando non c'era niente di nuovo. Ora una sola, quella di «avviata», scritta alla partenza: se NBMODES si
 // chiude di colpo si vede che la fase tardiva era partita (cosi' si e' trovato il crash di IU1DOF, voce 559). Se era in

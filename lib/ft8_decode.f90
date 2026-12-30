@@ -2,6 +2,7 @@ module ft8_decode
   use packjt77, only: pack77_state
   use nbm_srcstat, only: nbm_src_note   ! IC8TEM-Claude (6/12): benchmark dei decoder (passate 1-3)
   use nbm_plaus, only: nbm_plaus_ok     ! IC8TEM-Claude (16/12): righe false di b8 in aggiunta
+  use nbm_ft8_phase_pass, only: fp_pass,fp_line,FP_MAXNEW   ! voce 888
   use nbm_blank, only: nbm_blank_real   ! voce 370: impulsi azzerati o riparati, comune a FT8, FT4 e Q65
   use decoder_engine_types, only: ft8_signal_evidence
 
@@ -178,6 +179,8 @@ contains
     integer itone(NN)
     type(ft8_signal_evidence) :: evidence
     type(pack77_state), pointer :: codec
+    type(fp_line), allocatable :: fpl(:)   ! voce 888
+    integer :: nfpl
     real, allocatable :: dd_p2(:)          ! IC8TEM-Claude (9/12, voce 1): residuo all'inizio della passata 2
     call this%initialize()
     associate(dd=>this%dd,dd1=>this%dd1,nutc0=>this%nutc0, &
@@ -478,9 +481,42 @@ contains
       endif
    endif
 
+   ! IC8TEM-Claude (30/12, voci 888, 909 e 911): in coda a tutto, sull'audio ripulito, il passaggio a fase seguita. Solo righe
+   ! nuove: quelle di sopra sono gia' uscite. Lo accende la fase tardiva sui PC veloci (NBM_FT8_PHASE = secondi al massimo)
+   if(nzhsym.eq.50 .and. .not.nagain .and. .not.this%extra_mode .and. ndepth.ge.3 .and.                 &
+        ncontest.ne.6 .and. ncontest.ne.7 .and. nbm_phase_seconds().gt.0.) then
+      allocate(fpl(FP_MAXNEW))
+      call timer('ft8phase',0)
+      call fp_pass(dd,nfa,nfb,nfqso,allmessages,ndecodes,codec,fpl,nfpl,nbm_phase_seconds())
+      call timer('ft8phase',1)
+      do i=1,nfpl
+         if(.not.associated(this%callback)) exit
+         xdt=fpl(i)%dt-0.5
+         if(emedelay.ne.0) xdt=xdt+2.0
+         call this%callback(fpl(i)%sync,nint(fpl(i)%snr),xdt,fpl(i)%freq,fpl(i)%msg,0,1.0,fpl(i)%evidence)
+         call ft8_a7_save(jseq,xdt,fpl(i)%freq,fpl(i)%msg)
+      enddo
+   endif
+
    end associate
    return
 end subroutine decode
+
+! IC8TEM-Claude (30/12, voce 888): secondi al massimo per il passaggio a fase seguita, 0 = spento (di serie)
+real function nbm_phase_seconds()
+  real, save :: sec=-1.
+  character(len=16) :: ev
+  integer :: st,ios
+  if(sec.lt.0.) then
+     sec=0.
+     call get_environment_variable('NBM_FT8_PHASE',ev,status=st)
+     if(st.eq.0) then
+        read(ev,*,iostat=ios) sec
+        if(ios.ne.0 .or. .not.(sec.ge.0. .and. sec.le.60.)) sec=0.
+     endif
+  endif
+  nbm_phase_seconds=sec
+end function nbm_phase_seconds
 
 ! IC8TEM-Claude (16/12, voce 439, revisione 2.1/2.6/2.7): da chiamare prima dei giri di b8 in aggiunta, con le righe
 ! gia' emesse nel periodo (multithread, NB2). Ruota la tabella a7 una volta per periodo e solo se la tabella corrente
