@@ -1109,6 +1109,19 @@ private slots:
     QVERIFY(!decision.reason.isEmpty());
   }
 
+  // voce 844: togliere il finto mittente JN61 non deve nascondere righe che prima si vedevano
+  void experimentalFilterKeepsLocatorLines()
+  {
+    DecodeOutputPlan::ExperimentalFilterContext context;
+    context.mode = "FT8";
+    context.reduceFalseDecodes = true;
+    context.allCallsigns = "W1AW K1ABC";
+    for (auto const * text : {"IZ0DZX JN61", "IZ0DZX RR73", "CQ JN61", "I0ABC JN61 73", "I0ABC JN61 TNX", "TNX JN61"}) {
+      DecodedText const message {QString {"060500 -24  0.3 1500 ~  "} + text};
+      QVERIFY2(!DecodeOutputPlan::decideExperimentalFilter(message, context).filtered, text);
+    }
+  }
+
   void routesNearDecodeToRightWindow()
   {
     DecodedText const message {"060500 -10  0.3 1500 ~  CQ W1AW FN31"};

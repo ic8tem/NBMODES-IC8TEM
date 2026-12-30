@@ -10,6 +10,7 @@
 #include <QRegularExpression>
 #include <QtMath>
 
+#include <algorithm>
 #include <cstring>
 
 namespace
@@ -295,7 +296,9 @@ namespace DecodeOutputPlan
         || word.left(3).contains(QRegularExpression {"\\d\\w\\d"})
         || word.left(3).contains(QRegularExpression {"\\w\\w\\d"});
     };
-    if (deCall != "TNX" && deCall != "73" && deCall != "GL" && deCall != "HNY"
+    // voce 844: «CQ JN61», «IZ0DZX RR73»: senza mittente perche' la seconda parola e' un locatore. La riga resta, come prima
+    bool const locatorOnly = deCall.isEmpty() && std::any_of(words.begin(), words.end(), isLocatorWord);
+    if (!locatorOnly && deCall != "TNX" && deCall != "73" && deCall != "GL" && deCall != "HNY"
         && !(plausiblePrefix(deCall) || deCall.left(4).contains("/")
              || message.string().contains("<...>"))) {
       decision.filtered = true;

@@ -62,7 +62,9 @@ namespace nbm
     QString const c1 = words.value (0);
     QString const c2 = words.value (1);
     QString const last = words.isEmpty () ? QString {} : words.last ();
-    QString const sender = iscq ? c1 : c2;
+    // voce 844: in «IZ0DZX JN61» la stazione e' la prima parola, il locatore non e' un nominativo giapponese
+    bool const callGrid = !iscq && w.size () == 2 && c2 != QLatin1String ("RR73") && gridRe.match (c2).hasMatch ();
+    QString const sender = iscq || callGrid ? c1 : c2;
     bool const std1 = stdRe.match (bare (c1)).hasMatch ();
     bool const std2 = !c2.isEmpty () && stdRe.match (bare (c2)).hasMatch ();
     bool const hasgrid = gridRe.match (last).hasMatch () && last != QLatin1String ("RR73");

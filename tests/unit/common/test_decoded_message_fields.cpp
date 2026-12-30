@@ -44,6 +44,26 @@ void TestDecodedMessageFields::parsesMessage_data()
   QTest::newRow ("later-grid") << "K1ABC W1AW R 520001 FN31AA" << "K1ABC" << "W1AW" << "FN31AA" << false;
   QTest::newRow ("incomplete") << "CQ TEST" << "CQ" << "TEST" << "" << true;
   QTest::newRow ("free-text") << "HELLO WORLD" << "HELLO" << "WORLD" << "" << false;
+  // voce 844 (IZ7NLJ, 30/12 14:29:30 UTC, 15 m FT8): testo libero «nominativo locatore». Trasmette il nominativo
+  QTest::newRow ("call-grid") << "IZ0DZX JN61" << "" << "IZ0DZX" << "JN61" << false;
+  QTest::newRow ("call-grid-uncertain") << "IZ0DZX JN61                         ?" << "" << "IZ0DZX" << "JN61" << false;
+  QTest::newRow ("portable-call-grid") << "IC8TEM/P JN70" << "" << "IC8TEM/P" << "JN70" << false;
+  QTest::newRow ("prefix-call-grid") << "EA8/K1A IL18" << "" << "EA8/K1A" << "IL18" << false;
+  QTest::newRow ("japanese-call-grid") << "JN1ABC PM95" << "" << "JN1ABC" << "PM95" << false;
+  QTest::newRow ("cq-grid") << "CQ JN61" << "CQ" << "" << "" << true;
+  QTest::newRow ("de-grid") << "DE JN61" << "DE" << "" << "" << false;
+  QTest::newRow ("word-grid") << "TNX JN61" << "TNX" << "" << "" << false;
+  QTest::newRow ("power-grid") << "100W JN61" << "100W" << "" << "" << false;
+  QTest::newRow ("call-grid-more") << "I0ABC JN61 73" << "I0ABC" << "" << "" << false;
+  QTest::newRow ("call-rr73") << "IZ0DZX RR73" << "IZ0DZX" << "" << "" << false;
+  QTest::newRow ("cq-call-grid") << "CQ IZ0DZX JN61" << "CQ" << "IZ0DZX" << "JN61" << true;
+  QTest::newRow ("directed-call-grid") << "IZ7NLJ IZ0DZX JN61" << "IZ7NLJ" << "IZ0DZX" << "JN61" << false;
+  QTest::newRow ("directed-rr73") << "IZ7NLJ IZ0DZX RR73" << "IZ7NLJ" << "IZ0DZX" << "" << false;
+  QTest::newRow ("japanese-sender") << "IZ0DZX JN1ABC" << "IZ0DZX" << "JN1ABC" << "" << false;
+  QTest::newRow ("japanese-sender-grid") << "IZ0DZX JN1ABC PM95" << "IZ0DZX" << "JN1ABC" << "PM95" << false;
+  QTest::newRow ("japanese-short-sender") << "IZ0DZX JN6A -10" << "IZ0DZX" << "JN6A" << "" << false;
+  QTest::newRow ("hashed-sender") << "IZ0DZX <JN1ABC/P> PM95" << "IZ0DZX" << "JN1ABC/P" << "PM95" << false;
+  QTest::newRow ("special-call") << "IZ0DZX HB50VC" << "IZ0DZX" << "HB50VC" << "" << false;   // non e' un locatore a 6 lettere
 }
 
 void TestDecodedMessageFields::parsesMessage()
@@ -59,6 +79,15 @@ void TestDecodedMessageFields::parsesMessage()
   QCOMPARE (fields.sender, sender);
   QCOMPARE (fields.grid, grid);
   QCOMPARE (fields.cq, cq);
+
+  // voce 844: colori, filtri e paese leggono da deCallAndGrid: stesso mittente, in FT8, FT4 e MSK144
+  for (auto const * marker : {"~", "+", "&"})
+    {
+      QString call, wanted;
+      DecodedText {QString {"142930  -9  0.5 2635 %1  %2"}.arg (marker, message)}.deCallAndGrid (call, wanted);
+      QCOMPARE (call, sender);
+      if (sender.isEmpty ()) QCOMPARE (wanted, QString {});
+    }
 }
 
 void TestDecodedMessageFields::classifiesReceivedHashedMessages_data()

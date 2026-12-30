@@ -4,6 +4,7 @@
 #include <QStringList>
 #include <QRegularExpression>
 #include <QDebug>
+#include <algorithm>
 #include "qt_helpers.hpp"
 
 extern "C" {
@@ -50,6 +51,47 @@ namespace
   QRegularExpression const angle_bracket_re {"[<>]"};
   QRegularExpression const cq_qrz_re {"^(CQ|QRZ)\\s"};
   QRegularExpression const grid_re {R"(^(?!RR73$)[A-R]{2}[0-9]{2}(?:[A-X]{2})?$)"};
+
+  // forma di un nominativo, anche con prefisso o suffisso: «TNX» e «100W» no
+  bool looksLikeCall (QString const& word)
+  {
+    static QRegularExpression const re {
+      R"(^(?:[A-Z0-9]+/)?(?:[A-Z]{1,2}|[A-Z][0-9]|[0-9][A-Z]{1,2})[0-9]{1,4}[A-Z]{1,5}(?:/[A-Z0-9]+)?$)"};
+    return re.match (word).hasMatch ();
+  }
+
+  // IC8TEM-Claude (30/12, voce 844, IZ7NLJ: «142930 -9 0.5 2635 ~ IZ0DZX JN61   Japan»): la seconda parola non e' sempre chi
+  // trasmette. Nel testo libero «nominativo locatore» JN61 passava per una stazione giapponese (difetto di WSJT-X). Un
+  // locatore non e' mai una stazione: se il messaggio e' tutto li' trasmette il nominativo, che non chiama nessuno; con altro
+  // testo, o senza un nominativo davanti, chi trasmette non si sa e resta vuoto
+  struct LocatorSecond
+  {
+    bool found {false};
+    QString call;      // chi trasmette, se si sa
+  };
+
+  LocatorSecond locatorSecond (QRegularExpressionMatch const& match, QString const& message)
+  {
+    if (!isLocatorWord (match.captured ("word2"))) return {};
+    auto const& word = match.captured ("word1");
+    auto const rest = message.mid (match.capturedEnd ("word2"));
+    bool const alone = std::none_of (rest.begin (), rest.end (), [] (QChar c) {return c.isLetterOrNumber ();});   // il «?» in fondo si'
+    bool const known = alone && match.captured ("dual").isEmpty () && match.captured ("word2") != QLatin1String ("RR73")
+      && looksLikeCall (word);
+    return {true, known ? word : QString {}};
+  }
+}
+
+bool isLocatorWord (QString const& word)
+{
+  static QRegularExpression const re {"^[A-R]{2}[0-9]{2}$"};
+  return re.match (word).hasMatch ();
+}
+
+bool isCallLocatorText (QString const& message)
+{
+  auto const fields = parseDecodedMessage (message);
+  return fields.destination.isEmpty () && !fields.sender.isEmpty () && !fields.grid.isEmpty ();
 }
 
 DecodedMessageFields parseDecodedMessage (QString message)
@@ -65,6 +107,18 @@ DecodedMessageFields parseDecodedMessage (QString message)
   fields.exchange = match.captured ("word3");
   fields.cq = fields.destination == "CQ" || fields.destination == "CQDX"
     || fields.destination.startsWith ("CQ ");
+  auto const second = locatorSecond (match, message);   // voce 844
+  if (second.found)
+    {
+      fields.sender = second.call;
+      fields.exchange.clear ();
+      if (!second.call.isEmpty ())
+        {
+          fields.destination.clear ();
+          fields.exchange = fields.grid = match.captured ("word2");
+        }
+      return fields;
+    }
   for (auto const& name : {"word3", "word4", "word5"}) {
     auto const candidate = match.captured (name);
     if (grid_re.match (candidate).hasMatch ()) {
@@ -260,6 +314,12 @@ void DecodedText::deCallAndGrid(/*out*/QString& call, QString& grid) const
   call = match.captured ("word2");
   grid = match.captured ("word3");
   if ("R" == grid) grid = match.captured ("word4");
+  auto const second = locatorSecond (match, msg);   // voce 844
+  if (second.found)
+    {
+      call = second.call;
+      grid = call.isEmpty () ? QString {} : match.captured ("word2");
+    }
 }
 
 unsigned DecodedText::timeInSeconds() const

@@ -89,6 +89,38 @@ private Q_SLOTS:
     QDir {data_directory ()}.removeRecursively ();
   }
 
+  // voce 844 (IZ7NLJ: «142930 -9 0.5 2635 ~ IZ0DZX JN61   Japan»): un locatore non e' una stazione. Il paese e' quello del
+  // nominativo; una riga senza nominativo non ha paese
+  void locatorIsNotAStation ()
+  {
+    for (auto const * mode : {"FT8", "FT4"})
+      {
+        auto const c = decode ("IZ0DZX JN61", "142930", mode);
+        QCOMPARE (c.sender, QString {"IZ0DZX"});
+        QCOMPARE (c.grid, QString {"JN61"});
+        QVERIFY (c.entity);
+        QCOMPARE (c.entity->dxcc.name, QString {"Italy"});
+        QVERIFY (!c.gridDoubt);
+        QVERIFY (decode ("IZ0DZX PM95", "142930", mode).gridDoubt);   // voce 840: vale anche qui
+      }
+    QCOMPARE (decode ("JN1ABC PM95").entity->dxcc.name, QString {"Japan"});
+    QCOMPARE (decode ("IZ0DZX JN1ABC PM95").entity->dxcc.name, QString {"Japan"});
+    QCOMPARE (decode ("CQ IZ0DZX JN61").entity->dxcc.name, QString {"Italy"});
+    for (auto const * m : {"CQ JN61", "TNX JN61", "IZ0DZX RR73"})
+      {
+        auto const c = decode (m);
+        QVERIFY2 (c.sender.isEmpty () && !c.entity && c.highlights.empty (), m);
+      }
+    // il testo libero non insegna il locatore (memoria, CALL3 imparati, voto dei locatori) e non fa spot, come prima
+    for (auto const * m : {"IZ0DZX JN61", "I/K1ABC JN61"}) QVERIFY2 (isCallLocatorText (m), m);
+    for (auto const * m : {"CQ IZ0DZX JN61", "IZ7NLJ IZ0DZX JN61", "CQ JN61", "TNX JN61", "IZ0DZX RR73", "IZ0DZX JN1ABC", "", "TNX 73"})
+      QVERIFY2 (!isCallLocatorText (m), m);
+    DecodedGridHistory history;
+    history.observe (DecodedText {"142930  -9  0.5 2635 ~  IZ0DZX JN61"});
+    QVERIFY (history.lookup ("IZ0DZX").isEmpty ());
+    QVERIFY (history.lookup ("JN61").isEmpty ());
+  }
+
   // la ricerca e' binaria: la tabella deve restare in ordine, con campi validi
   void tableSorted ()
   {

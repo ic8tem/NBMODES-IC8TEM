@@ -2,6 +2,7 @@
 #include "widgets/NbmAddressedToMe.hpp"
 #include "NbmMenuTips.hpp"
 #include "widgets/NbmWideWatch.hpp"
+#include "Decoder/decodedtext.h"
 #include "widgets/NbmWideTabs.hpp"
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmWideModes.hpp"
@@ -411,6 +412,13 @@ namespace nbm
     // "CQ DX CALL", "CQ POTA CALL GRID": se la seconda parola non e' un nominativo si prende la terza
     int const ci = w[0] == "CQ" && w.size () >= 3 && !isCall (w[1]) ? 2 : 1;
     auto const c = w.value (ci);
+    // voce 844: «IZ0DZX JN61» (testo libero): la stazione e' IZ0DZX, non JN61. Il locatore resta vuoto: da un testo libero
+    // non deve partire uno spot a PSK Reporter
+    if (isLocatorWord (c))
+      {
+        call = parseDecodedMessage (message.simplified ()).sender;
+        return;
+      }
     if (!isCall (c)) return;
     call = c;
     static QRegularExpression const gridRe {"^[A-R]{2}[0-9]{2}$"};

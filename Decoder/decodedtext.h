@@ -22,6 +22,13 @@ struct DecodedMessageFields
 
 DecodedMessageFields parseDecodedMessage (QString message);
 
+// IC8TEM-Claude (30/12, voce 844): vero per un locatore di 4 caratteri (JN61) e per RR73, che ha la stessa forma: finiscono
+// con due cifre, un nominativo mai
+bool isLocatorWord (QString const& word);
+// testo libero «NOMINATIVO LOCATORE», senza CQ ne' destinatario: paese e colori si', ma non e' un messaggio standard, quindi
+// niente spot, niente memoria dei locatori e niente conto dell'apertura (come prima della voce 844)
+bool isCallLocatorText (QString const& message);
+
 /*
 012345678901234567890123456789012345678901
 ^    ^    ^   ^    ^  ^
