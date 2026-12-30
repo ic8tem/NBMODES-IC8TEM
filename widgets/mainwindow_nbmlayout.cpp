@@ -16521,7 +16521,8 @@ void MainWindow::nbmImportQsosDialog (int kind)
     case 6:
       k = nbm::ImportKind::SqliteOther;
       path = QFileDialog::getOpenFileName (this, tr ("SQLite logbook"), QDir::homePath (),
-                                           tr ("SQLite database (*.db *.sqlite *.dat);;All files (*)"));
+                                           // voce 846: anche i file di CQRLOG 4; aggiunti qui, il testo da tradurre resta quello
+                                           tr ("SQLite database (*.db *.sqlite *.dat);;All files (*)").replace ("*.dat", "*.dat *.cqrlog"));
       break;
     case 3:
       {
