@@ -51,13 +51,13 @@ quello che non è migliorato.
   uguale byte per byte in 3 giri di fila e su 72 file sporcati apposta. L'indice ha un margine di 128 kB: le voci nuove non ne fanno
   più copiare 20 MB nel thread della finestra.
 - **30/12, PSK Reporter:** l'elenco dei nominativi si pulisce una volta al minuto e non a ogni spot; gli spot mandati sono gli stessi.
+- **30/12, striscia «chi mi chiama»:** si rifà una volta per riga scritta e non fino a tre (`callsMeStripStaysVisible`).
 
 ## 6. Trovato dalla lettura del 30/12, da fare
 - **Ridisegni lenti** (296-386 ms sul PC di sviluppo, registro del 29/12; tutti nei primi secondi dopo l'avvio):
   `nbmFitMainArrangement` rimisura le 15 forme della scheda a ogni cambio della chiave `fitKey`, che contiene la larghezza della scritta
   «TX 00/30» e ricorda solo l'ultima misura. Quindi rimisura anche passando da pari a dispari o tornando a un modo già visto. Rimedio:
   la larghezza maggiore dei due testi nella chiave e le misure ricordate per chiave. Dopo l'unione della 819.
-- Striscia «chi mi chiama» (`displaytext.cpp`, `updateReturnToLiveButton`): fino a tre rifacimenti per riga; basta uno a fine giro.
 - Fumetti delle viste compatta e MSHV: HTML convertito in testo ogni 500 ms anche se non cambia.
 - Evidenza dei nominativi: risale il periodo riga per riga a ogni nominativo.
 - Giro da 2 s della scheda anche con la finestra ridotta a icona.
