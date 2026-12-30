@@ -27,13 +27,15 @@ void MainWindow::nbmMaTxCheck (QString const& file)
           .arg (m_nbmMaQueue.size ()).arg (m_nbmMaHalt ? "si" : "no").arg (int (m_QSOProgress));
     };
   // una passata del decoder: prima la Multi Answer e poi l'auto-sequenza per ogni riga, poi nbmMaComplete
-  auto pass = [this, st] (QStringList const& messages, bool final) {
+  auto const first = std::make_shared<bool> (false);   // voce 857: scelta automatica «First»
+  auto pass = [this, st, first] (QStringList const& messages, bool final) {
       m_nbmDecodeFinalPass = final;
       for (auto const& m : messages)
         {
           DecodedText const d {QTime {12, 0}.addSecs (30 * st->period + 15).toString (QStringLiteral ("hhmmss"))
                                + QStringLiteral (" -10  0.2 1500 ~  ") + m.leftJustified (37)};
           nbmMaCollect (d);
+          if (*first) tryAutomaticSelection (d);
           auto_sequence (d, 25, 50);
         }
       nbmMaComplete ();
@@ -138,22 +140,30 @@ void MainWindow::nbmMaTxCheck (QString const& file)
         check (QStringLiteral ("causa nel registro: Arresta TX"), m_nbmMaTxOffNoted && m_nbmTxOffWhy.find ("Arresta TX") == 0);
       };
 
-  // voce 857 (IZ0BTV, 1.17.0, 30/12 dalle 19:10:00: RR73 a EA5ASM, lui ripete R-11 gia' nella prima passata, RR73 di nuovo, lui 73):
-  // la TX restava spenta. Con il 73 e anche senza
-  for (bool const with73 : {true, false})
+  // voce 857 (IZ0BTV, 1.17.0, 30/12 dalle 19:10:00: RR73 a EA5ASM, lui ripete R-11, RR73 di nuovo, lui 73): la TX restava
+  // spenta. Con una passata sola non e' la MA a riprenderlo: la scelta automatica «First» (updateRespondTarget) riaccende la
+  // TX prima dell'auto-sequenza, e la MA lo adotta col segno «torna al CQ» del primo RR73 ancora acceso
+  for (int k = 0; k < 4; ++k)
     {
-      QString const call = with73 ? QStringLiteral ("EA5ASM") : QStringLiteral ("EA5XYZ");
-      *steps << [=] {cq (); send ();};
+      bool const with73 = k % 2 == 0;
+      QString const call = QStringLiteral ("EA5AS") + QChar ('M' + k);
+      *steps << [=] {m_nbmMa.skipWorked = false; cq (); send ();};
       qso (call, QStringLiteral ("IM98"));
       *steps << [=] {
+            m_nbmMa.skipWorked = k > 1;
+            *qsos = m_nbmMaQsos;
+            *first = true;
             period ({QStringLiteral ("IC8TEM %1 R-09").arg (call)});
-            check (call + QStringLiteral (" ripete R-09: RR73 di nuovo"), m_auto && m_ntx == 4);
+            *first = false;
+            check (call + QStringLiteral (" ripete R-09: RR73 di nuovo"), m_auto && m_ntx == 4 && m_nbmMaTarget == call);
             send ();
           }
              << [=] {
             heldOver ();
             period ({with73 ? QStringLiteral ("IC8TEM %1 73").arg (call) : QStringLiteral ("CQ DL1ABC JO31")});
-            check (call + (with73 ? QStringLiteral (" manda 73: torno al CQ") : QStringLiteral (" non si sente piu': torno al CQ")), onCq ());
+            check (call + (with73 ? QStringLiteral (" manda 73: torno al CQ") : QStringLiteral (" non si sente piu': torno al CQ"))
+                   , onCq () && m_nbmMaQsos == *qsos);
+            m_nbmMa.skipWorked = false;
             send ();
           };
     }
