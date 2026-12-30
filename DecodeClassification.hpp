@@ -13,6 +13,7 @@
 #include "logbook/BandGroups.hpp"
 #include "logbook/NbmLists.hpp"
 #include "logbook/NbmNotify.hpp"
+#include "logbook/NbmUsState.hpp"
 #include "widgets/NbmGridCountry.hpp"
 
 namespace nbm
@@ -40,6 +41,7 @@ struct DecodeClassification
 
   QString sender;
   QString grid;
+  QString state;                               // voce 841: stato USA, «OH» o «OH-PA» se incerto; vuoto = non e' negli Stati Uniti
   std::optional<AD1CCty::Record> entity;
   std::optional<WorkedBefore> worked;
   std::optional<WorkedBefore> workedOnBand;
@@ -148,10 +150,10 @@ inline DecodeClassification classifyDecode (DecodedText const& decoded, QString 
       add (pick (nbm::NotifyCQZone, true).cqZone, Highlight::CQZoneBand);
       add (pick (nbm::NotifyITUZone, true).ituZone, Highlight::ITUZoneBand);
     }
-  // stato dal locatore (tabella di JTDX); i colori per gruppo di bande sono tolti (30/11)
-  if (!result.grid.isEmpty ())
+  // stato dal locatore (tabella di JTDX); i colori per gruppo di bande sono tolti (30/11). Voce 841: e da CALL3
+  if (!result.grid.isEmpty () && nbm::usStateFamily (result.entity->dxcc.primary_prefix))
     {
-      auto const state = logbook.countries ()->findState (result.grid);
+      auto const state = result.state = nbm::usState (*logbook.countries (), result.sender, result.grid);
       if (!state.isEmpty ())
         {
           auto const& wb = logbook.worked_before ();

@@ -45,6 +45,7 @@
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
 #include "WorkedBeforeLoadState.hpp"
+#include "NbmUsState.hpp"     // voce 841
 #include "NbmOtherAdif.hpp"   // IC8TEM-Claude (22/12, voce 560): lettura che non blocca il file dell'altro programma
 #include "widgets/NbmSafeResult.hpp"   // IC8TEM-Claude (22/12, voce 551)
 #include "pimpl_impl.hpp"
@@ -60,7 +61,7 @@ struct worked_entry
 {
   explicit worked_entry (QString const& call, QString const& grid, QString const& band
                          , QString const& mode, AD1CCty::Record const& entity
-                         , QDate const& date = {}, bool confirmed = false)
+                         , QDate const& date = {}, bool confirmed = false, quint8 state = 0)
     : call_ {call}
     , grid_ {grid}
     , band_ {band}
@@ -70,6 +71,7 @@ struct worked_entry
     , continent_ {entity.continent}
     , CQ_zone_ {entity.CQ_zone}
     , ITU_zone_ {entity.ITU_zone}
+    , state_ {state}
   {
     add_date (date);
     confirmed_ = confirmed ? 1 : 0;
@@ -106,6 +108,9 @@ struct worked_entry
   // IC8TEM-Claude (22/12, voce 560): vista in un file aggiuntivo. Non fa parte dell'identita'; sta nello spazio che
   // restava vuoto prima di dates_, la voce non cresce.
   mutable bool history_ {false};
+  // voce 841: stato USA (nbm::usStates), anche lui fuori dall'identita' e nello stesso spazio vuoto. Lo stesso nominativo
+  // nello stesso quadrato, banda e modo da due stati diversi tiene il primo
+  mutable quint8 state_ {0};
 
   // Every QSO_DATE seen for this entry, sorted, no repeats (empty if the
   // records had none). Not part of the entry's identity or of any index, so
@@ -352,6 +357,7 @@ namespace
         result.first->qsos_ += entry.qsos_;
         result.first->confirmed_ += entry.confirmed_;
         if (entry.history_) result.first->history_ = true;
+        if (!result.first->state_ || result.first->state_ == nbm::usStateUnknown) result.first->state_ = entry.state_;
       }
   }
 
@@ -384,7 +390,7 @@ namespace
   bool used_adif_field (QString const& name)
   {
     return name == "CALL" || name == "BAND" || name == "MODE" || name == "SUBMODE"
-      || name == "GRIDSQUARE" || name == "QSO_DATE" || name == "TIME_ON"
+      || name == "GRIDSQUARE" || name == "STATE" || name == "QSO_DATE" || name == "TIME_ON"
       // NBMODES (1/12, come JTDX): filtro del log per nominativo usato
       || name == "STATION_CALLSIGN" || name == "OPERATOR"
       // NBMODES: conferme LoTW (finestra Locatori e DXCC, «solo confermati»)
@@ -1053,9 +1059,12 @@ namespace
                               || record.fields.contains ("APP_LOTW_MODEGROUP");
                             bool const confirmed = record.fields.value ("LOTW_QSL_RCVD").trimmed ().toUpper ().startsWith ('Y')
                               || (lotwReport && record.fields.value ("QSL_RCVD").trimmed ().toUpper ().startsWith ('Y'));
+                            auto const& entity = prefixes->lookup (call);
                             worked_entry e {call.toUpper (), shared (record.fields.value ("GRIDSQUARE").left (4).toUpper ()),
-                              shared (record.fields.value ("BAND").toUpper ()), shared (record.mode ()), prefixes->lookup (call),
-                              nbm::adiftime::date (record.fields.value ("QSO_DATE")), confirmed};
+                              shared (record.fields.value ("BAND").toUpper ()), shared (record.mode ()), entity,
+                              nbm::adiftime::date (record.fields.value ("QSO_DATE")), confirmed,
+                              nbm::loggedUsState (*prefixes, entity.dxcc.primary_prefix, record.fields.value ("STATE"),
+                                                  record.fields.value ("GRIDSQUARE"))};   // voce 841
                             if (lotwReport) e.qsos_ = 0;
                             else if (keys) keys->take (record, e, count_repeats);   // voce 560
                             e.history_ = foreign;
@@ -1697,6 +1706,7 @@ public:
   // NBMODES: stati gia' lavorati (dal locatore, tabella di JTDX), ricostruiti quando il log cambia
   mutable QHash<QString, QSet<QString>> state_cache_;
   mutable std::size_t state_cache_size_ {std::size_t (-1)};
+  mutable int state_cache_call3_ {0};   // voce 841: rilettura di CALL3 da cui vengono gli stati
   nbm::qsocount::Log counter_;   // voce 818
   bool counter_ready_ {false};
   struct added_entry {quint64 key; worked_entry entry; nbm::qsocount::Contact contact;};
@@ -2244,6 +2254,9 @@ bool WorkedBefore::add (QString const& call
       quint64 key {0};
       std::atomic_bool const no_stop {false};
       auto const record = inspect_adif_record (QString::fromUtf8 (ADIF_record), no_stop);
+      // voce 841: lo stato come lo leggera' la prossima apertura del log
+      entry.state_ = nbm::loggedUsState (m_->prefixes_, entity.dxcc.primary_prefix, record.fields.value ("STATE"), grid);
+      if (entry.state_) m_->state_cache_size_ = std::size_t (-1);
       if (m_->keys_ || loading)   // voce 560: con un file aggiuntivo, che puo' avere gia' lo stesso QSO
         key = qso_keys::key (record);
       // voce 818: letto dal record, come fara' la prossima lettura del log. Senza nominativo o di un altro nominativo: niente
@@ -2388,16 +2401,22 @@ bool WorkedBefore::call_worked (QString const& call, QString const& mode, QStrin
 bool WorkedBefore::state_worked (QString const& state, QString const& mode, QString const& band) const
 {
   if (state.isEmpty ()) return true;   // stato sconosciuto: niente da segnalare
-  if (m_->state_cache_size_ != m_->worked_.size ())
+  // IC8TEM-Claude (30/12, voce 841): stato incerto («OH-PA»): e' nuovo solo se nessuno di quelli elencati e' gia' lavorato
+  if (state.size () > 2)
+    for (auto const& one : state.split ('-', Qt::SkipEmptyParts))
+      if (one.size () == 2 && state_worked (one, mode, band)) return true;
+  if (m_->state_cache_size_ != m_->worked_.size () || m_->state_cache_call3_ != nbm::call3LocatorRevision ())
     {
       m_->state_cache_.clear ();
       for (worked_entry const& w : m_->worked_)
         {
-          if (w.grid_.size () < 4) continue;
-          auto const st = m_->prefixes_.findState (w.grid_);
+          if (!w.state_) continue;   // voce 841: non e' una stazione USA. Prima un canadese in FN03 dava New York lavorato
+          auto const st = w.state_ == nbm::usStateUnknown ? nbm::usState (m_->prefixes_, w.call_, w.grid_)
+            : nbm::usStates ().value (w.state_);
           if (!st.isEmpty ()) m_->state_cache_[st].insert (w.mode_ + '|' + w.band_);
         }
       m_->state_cache_size_ = m_->worked_.size ();
+      m_->state_cache_call3_ = nbm::call3LocatorRevision ();
     }
   auto const it = m_->state_cache_.constFind (state);
   if (it == m_->state_cache_.cend ()) return false;

@@ -23353,8 +23353,7 @@ void MainWindow::nbmHuntComplete ()
               {
                 c.newGrid = has (Highlight::Grid);
                 c.newGridOnBand = has (Highlight::GridBand);
-                if (facts.entity && m_logBook.countries ())
-                  c.state = nbm::sureUsState (facts.entity->dxcc.primary_prefix, m_logBook.countries ()->findState (facts.grid));
+                if (facts.entity) c.state = nbm::sureUsState (facts.entity->dxcc.primary_prefix, facts.state);   // voce 841
                 c.newState = !c.state.isEmpty () && has (Highlight::State);
                 c.newStateBand = !c.state.isEmpty () && has (Highlight::StateBand);
               }

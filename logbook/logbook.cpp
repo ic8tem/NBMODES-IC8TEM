@@ -1,5 +1,6 @@
 #include "logbook.h"
 #include "logbook/NbmAdifState.hpp"   // IC8TEM-Claude (11/12, voce 255)
+#include "logbook/NbmUsState.hpp"     // voce 841
 #include "BandGroups.hpp"
 
 #include <QDateTime>
@@ -239,7 +240,7 @@ QByteArray LogBook::QSOToADIF (QString const& hisCall, QString const& hisGrid, Q
   // IC8TEM-Claude (11/12, voce 255, JTDX rc4): stato USA dal locatore nel campo STATE
   if (hisGrid.size () >= 4 && countries ())
     record = nbm::adifWithUsState (record, countries ()->lookup (hisCall).dxcc.primary_prefix,
-                                   countries ()->findState (hisGrid.toUpper ()));
+                                   nbm::usState (*countries (), hisCall, hisGrid));   // voce 841: anche da CALL3
   return record;
 }
 

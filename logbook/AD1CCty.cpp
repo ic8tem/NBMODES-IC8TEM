@@ -863,6 +863,10 @@ AD1CCty::AD1CCty (Configuration const * configuration)
             // come operator>> di Qt per QHash: a lettura sbagliata l'elenco si butta tutto
             if (ds.status () != QDataStream::Ok) {ok = false; break;}
             if (key.size () != 4 && key.size () != 6) continue;
+            // IC8TEM-Claude (30/12, voce 841): due errori della tabella. DM53 e DM54 hanno «AZ-NW», che non esiste: e' il New
+            // Mexico; EN90 ha «WA» (Washington, dall'altra parte del paese) al posto del West Virginia
+            value.replace ("NW", "NM");
+            if (key.startsWith ("EN90", Qt::CaseInsensitive)) value.replace ("WA", "WV");
             int idx = jtdxStateNames.indexOf (value);
             if (idx < 0) {idx = jtdxStateNames.size (); jtdxStateNames << value;}
             if (idx < 255) pairs.emplace_back (jtdxGridCode (key), quint8 (idx));

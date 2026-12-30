@@ -2003,8 +2003,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   QString rawState;
   bool entityMismatch = false;
   if (dxGrid.length() > 0 && usFamilyEntity) {
-      rawState = logBook.countries ()->findState (dxGrid);
-      if (rawState == "**") rawState.clear ();
+      rawState = facts.state;   // voce 841: quadrato e CALL3, lo stesso dei colori
       entityMismatch = !rawState.isEmpty ()
         && rawState != home_state_for_entity.value (dxRecord.dxcc.primary_prefix);
   }

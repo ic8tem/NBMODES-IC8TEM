@@ -1796,6 +1796,15 @@ add_test (NAME test_nbm_grid_country COMMAND test_nbm_grid_country)
 set_tests_properties (test_nbm_grid_country PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
+# IC8TEM-Claude (30/12, voce 841): stato USA da quadrato, CALL3 e campo STATE del log
+add_executable (test_nbm_us_state test_nbm_us_state.cpp)
+target_compile_definitions (test_nbm_us_state PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_us_state wsjt_qt wsjt_cxx wsjt_fort_common
+  Boost::log_setup Qt5::Test)
+add_test (NAME test_nbm_us_state COMMAND test_nbm_us_state)
+set_tests_properties (test_nbm_us_state PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
 # IC8TEM-Claude (11/12, voce 34 seguito): stato DXCC da Club Log (JSON finto, cache, orari, unione col log) e
 # avvisi Telegram; la rete solo verso un server finto dentro la prova (127.0.0.1), credenziali inventate
 add_executable (test_nbm_clublog_dxcc test_nbm_clublog_dxcc.cpp
