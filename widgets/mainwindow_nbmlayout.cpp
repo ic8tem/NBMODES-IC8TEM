@@ -3612,6 +3612,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               g->setHorizontalSpacing (12);
               g->setVerticalSpacing (6);
               mk.modeForm = g;   // voce 320: su due righe nella compattazione 4
+              fp->setProperty ("nbmInline", true);   // voce 819: niente larghezza comune delle scritte (updateMainWindowControlSizes)
+              for (auto * l : {m_submodeLabel, m_frequencyToleranceLabel, m_maxDriftLabel}) if (l) l->setMinimumWidth (0);
             }
       }
     QList<QLayoutItem *> items;
@@ -4927,7 +4929,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               if (m_nbmMock->compactView || m_nbmMock->mshvView || m_nbmMock->jtdxView)
                 {
                   m_settings->setValue ("NBM/Layout/Arrangement", id); m_settings->remove ("NBM/Layout/BandUserShare"); m_settings->remove ("NBM/Layout/BandUserPush");
-              m_settings->remove (nbm::banddrag::classicKey (false)); m_settings->remove (nbm::banddrag::classicKey (true)); m_settings->remove (nbm::banddrag::classicPxKey ());   // voce 819
+              m_settings->remove (nbm::banddrag::classicKey (false)); m_settings->remove (nbm::banddrag::classicKey (true));   // voce 819
                   m_settings->remove (nbm::smallmore::mshvBandKey ());   // voce 740
                   LOG_INFO ("Disposizione finestra scelta nella vista " << (m_nbmMock->mshvView ? "MSHV" : m_nbmMock->jtdxView ? "JTDX" : "compatta")
                             << " (vale all'uscita): " << id.toStdString ());
@@ -4935,10 +4937,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                 }
               // 13/12: riscegliere la stessa voce azzera la larghezza di Attivita' di banda trascinata col mouse
               if (m_nbmMock->arrangement == id && !m_settings->contains ("NBM/Layout/BandUserShare")
-                  && !m_settings->contains (nbm::banddrag::classicKey (false)) && !m_settings->contains (nbm::banddrag::classicPxKey ())) return;
+                  && !m_settings->contains (nbm::banddrag::classicKey (false))) return;
               m_nbmMock->narrowPushW = -1;
               m_settings->setValue ("NBM/Layout/Arrangement", id); m_settings->remove ("NBM/Layout/BandUserShare"); m_settings->remove ("NBM/Layout/BandUserPush");
-              m_settings->remove (nbm::banddrag::classicKey (false)); m_settings->remove (nbm::banddrag::classicKey (true)); m_settings->remove (nbm::banddrag::classicPxKey ());   // voce 819
+              m_settings->remove (nbm::banddrag::classicKey (false)); m_settings->remove (nbm::banddrag::classicKey (true));   // voce 819
               m_settings->remove (nbm::smallmore::mshvBandKey ());   // voce 740
               m_nbmMock->arrangement = id;
               m_nbmMock->choiceChanged = true;
@@ -14412,11 +14414,11 @@ void MainWindow::nbmFitMainArrangement ()
           sp->setChildrenCollapsible (false);
           sp->setHandleWidth (6);
           // voce 819: nella classica il programma lasciava la banda al minimo; se era piu' larga l'aveva messa cosi' l'operatore
-          // (una volta sola: da adesso la larghezza salvata puo' essere la quota automatica). In millesimi dopo, a finestra ferma:
-          // all'avvio passa per misure piu' piccole
-          if (auto const z = sp->sizes (); !m_settings->value (nbm::banddrag::classicSeenKey (), false).toBool ()
+          // (una volta sola: da adesso la larghezza salvata puo' essere la quota automatica). Dai dati salvati e non dal divisore: all'avvio
+          // la finestra passa per misure piu' piccole, e su un PC lento la larghezza sembrava quella minima e la scelta si perdeva
+          if (auto const z = nbm::banddrag::savedSizes (st); !m_settings->value (nbm::banddrag::classicSeenKey (), false).toBool ()
               && !savedRight && z.size () == 2 && z[0] > bandMin + 8 && z[1] > 0)
-            m_settings->setValue (nbm::banddrag::classicPxKey (), z[0]);
+            m_settings->setValue (nbm::banddrag::classicKey (false), qBound (1, z[0] * 1000 / (z[0] + z[1]), 999));
           if (savedRight != right)
             {
               auto const s = sp->sizes ();
@@ -14537,7 +14539,6 @@ void MainWindow::nbmFitMainArrangement ()
           auto const z = ui->decodes_splitter->sizes ();
           if (z.size () != 2 || z[0] <= 0 || z[1] <= 0) return;
           m_settings->setValue (nbm::banddrag::classicKey (m_nbmMock->mshvView), qBound (1, z[0] * 1000 / (z[0] + z[1]), 999));
-          if (!m_nbmMock->mshvView) m_settings->remove (nbm::banddrag::classicPxKey ());
         });
       connect (sp, &QSplitter::splitterMoved, this, [this] (int, int) {   // voce 740: la scelta a mano nella MSHV resta
           if (!m_nbmMock || !m_nbmMock->mshvView || m_nbmMock->jtdxView || !m_nbmMock->qsoRight) return;
@@ -14602,16 +14603,10 @@ void MainWindow::nbmFitMainArrangement ()
       if (s.size () == 2)
         {
           int const tot = s[0] + s[1];
-          int const px = mk.mshvView ? 0 : m_settings->value (nbm::banddrag::classicPxKey (), 0).toInt ();
-          if (px > 0 && !moving && tot > 0)
-            {
-              m_settings->setValue (nbm::banddrag::classicKey (false), qBound (1, px * 1000 / tot, 999));
-              m_settings->remove (nbm::banddrag::classicPxKey ());
-            }
-          int const user = px > 0 ? px : tot * qBound (0, m_settings->value (nbm::banddrag::classicKey (mk.mshvView), 0).toInt (), 1000) / 1000;
+          int const user = tot * qBound (0, m_settings->value (nbm::banddrag::classicKey (mk.mshvView), 0).toInt (), 1000) / 1000;
           int const low = W >= bandMin + handle + rhMin ? bandMin : std::min (bandNarrowMin, std::max (0, tot - rhMin));
           int const target = user > 0 ? std::max (low, std::min (user, tot - rhMin)) : nbm::grid::bandWidth (tot, 45, low, bandWide, rhMin);
-          if (tot > 0 && s[0] != target && target > 0 && target < tot && (user <= 0 || px > 0 || bandAgain || bandLost (s[0], target)))
+          if (tot > 0 && s[0] != target && target > 0 && target < tot && (user <= 0 || bandAgain || bandLost (s[0], target)))
             {
               s[1] = tot - target;
               s[0] = target;

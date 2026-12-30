@@ -3887,6 +3887,10 @@ void MainWindow::updateMainWindowControlSizes()
     alignFormColumn ({m_submodeLabel, m_frequencyToleranceLabel, m_maxDriftLabel},
                      {ui->sbSubmode, ui->sbFtol, ui->sbMaxDrift});
     ui->sbFtol->setRange (savedMinimum, savedMaximum);
+    // IC8TEM-Claude (30/12, voce 819): con le coppie in fila (nbmBuildMockupLayout) non c'e' una colonna da allineare: «F Tol» largo
+    // come «Modalità Secondaria» faceva chiedere 1055 px alla scheda in Q65, e a 1024 «Max Drift» restava tagliato
+    if (auto * form = findChild<QWidget *> (QStringLiteral ("modeParameterForm")); form && form->property ("nbmInline").toBool ())
+      for (auto * l : {m_submodeLabel, m_frequencyToleranceLabel, m_maxDriftLabel}) l->setMinimumWidth (0);
   }
   updateFrequencyToleranceRowAlignment ();
 

@@ -38,8 +38,8 @@ void MainWindow::nbmSplitKeepSeed ()
   m_settings->setValue ("NBM/Layout/Arrangement", fullHeight () ? QStringLiteral ("band") : QStringLiteral ("classic"));
   if (fullHeight ()) m_settings->setValue ("NBM/Layout/BandUserShare", kShare);
   else m_settings->remove ("NBM/Layout/BandUserShare");
-  // voce 819: nella classica la larghezza salvata (px) diventa una quota, la prima volta
-  for (auto const * k : {nbm::banddrag::classicKey (false), nbm::banddrag::classicSeenKey (), nbm::banddrag::classicPxKey ()}) m_settings->remove (k);
+  // voce 819: nella classica la larghezza salvata diventa una quota, la prima volta
+  for (auto const * k : {nbm::banddrag::classicKey (false), nbm::banddrag::classicSeenKey ()}) m_settings->remove (k);
   auto const start = qEnvironmentVariable ("NBM_V678_START").section (QLatin1Char ('-'), 0, 0);
   m_settings->setValue ("NBM/Layout/Mshv", start == QLatin1String ("mshv"));
   m_settings->setValue ("NBM/Layout/Compact", start == QLatin1String ("compact"));
