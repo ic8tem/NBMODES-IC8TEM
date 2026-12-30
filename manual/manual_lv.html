@@ -377,6 +377,9 @@ fāze nobīdās. Tas papildina līdzšinējo dekoderi, to nemainot.</li>
 dekoderis pārnesa no iepriekšējā perioda.</li>
 <li><strong>Hound brīdinājums:</strong> ziņojums pasaka, ja Hound vai
 SuperHound ir ieslēgts parastajā FT8 izsaukuma frekvencē.</li>
+<li><strong>Izsaukuma signāls un lokators bez CQ</strong> (IZ7NLJ,
+Fabio): «IZ0DZX JN61» vairs netiek rādīts kā Japāna; valsts ir izsaukuma
+signāla valsts.</li>
 </ul>
 <h2 id="logi"><a name="logi"></a><span class="header-section-number">2.2</span> Logi</h2>
 <ul>
@@ -388,6 +391,12 @@ komandas redzamas tikai tajā režīmā.</li>
 režīmam.</li>
 <li><strong>Žurnāla logs sakārtots pēc datuma un laika</strong>
 (IC8FAX).</li>
+<li><strong>Krāsa visās rindās</strong> (IK3BNO, Emiliano): ieslēgta pēc
+noklusējuma, vienu reizi arī tiem, kas atjaunina.</li>
+<li><strong>Ūdenskritums ar skalu augšā</strong> (IC8AIK, Mario): pēc
+izvēles, spektra līniju un laika pogā.</li>
+<li><strong>Tumšie motīvi:</strong> «jau strādāts» zaļā krāsa ir
+tumšāka, un tekstu var izlasīt.</li>
 </ul>
 <h2 id="radio-un-sdr"><a name="radio-un-sdr"></a><span class="header-section-number">2.3</span>
 Radio un SDR</h2>
@@ -420,6 +429,10 @@ izvēles, un opcijas atveras arī no Filtriem.</li>
 <li><strong>QRZ un Club Log</strong> (IU8MHG, Gianni): kopā ar atslēgu
 nokopētās atstarpes tiek noņemtas, un atslēgu var ievadīt no jauna no
 izvēlnes.</li>
+<li><strong>QSO imports no Log4OM un CQRLOG:</strong> frekvence, diena
+un laiks ir pareizi. Ja jau importējāt no CQRLOG vai cita SQLite
+žurnāla, pirms jauna importa izdzēsiet šos QSO, citādi tie būs
+dubulti.</li>
 </ul>
 <h2 id="vieglak"><a name="vieglak"></a><span class="header-section-number">2.5</span>
 Vieglāk</h2>
@@ -1579,8 +1592,7 @@ tev sarkani un treknrakstā, tava DX rindas ar citiem pelēkas.</li>
 <li><strong>Fons</strong> pasaka, kas ir jauns: DXCC, kvadrāts,
 prefikss, izsaukuma signāls, arī «joslā» vai «joslu grupā».</li>
 <li><strong>Jau nostrādāti</strong>: pārsvītroti.</li>
-<li>Krāsas lieto tikai rindām, ar kurām strādāt (CQ, 73, kas tevi sauc),
-lai izvairītos no «arlekīna» efekta.</li>
+<li>Krāsas lieto visām rindām, arī raportiem, RRR un RR73.</li>
 </ul>
 <p>Prioritāšu secību un krāsas maina izvēlnē <strong>Iestatījumi ›
 Krāsas</strong>, visām joslām vai pa grupām (HF, VHF, UHF, Up).</p>
@@ -2315,13 +2327,13 @@ režīmi, FT8/FT4 dekoderi);</li>
 <li>Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT ·
 Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX ·
 Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF ·
-Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV ·
+Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV ·
 Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS
 · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL ·
 Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ ·
 Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY ·
 Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide,
-IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX</li>
+IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK</li>
 </ul>
 <p>un visiem radioamatieriem, kas izmēģina testa versijas un sūta savus
 žurnālus.</p>

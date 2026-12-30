@@ -242,6 +242,7 @@ The chapters that follow tell what changed version by version, from the newest t
 - **MSK144:** one more attempt on pings where the phase of the signal moves. It adds to the previous decoder without changing it.
 - **FT8, fewer wrong reports:** those the decoder carried over from the previous period are gone.
 - **Hound warning:** a message tells you if Hound or SuperHound is on at the normal FT8 calling frequency.
+- **Callsign and locator without CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» is no longer shown as Japan; the country is that of the callsign.
 
 ## Windows
 
@@ -249,6 +250,9 @@ The chapters that follow tell what changed version by version, from the newest t
 - **The same commands in every view.** Those of a single mode show only in that mode.
 - **QSO and grid counter** for the mode in use.
 - **Log window sorted by date and time** (IC8FAX).
+- **Colour on every line** (IK3BNO, Emiliano): on by default, and switched on once for those who update.
+- **Waterfall with the scale at the top** (IC8AIK, Mario): your choice, in the lines and time button of the Wide Graph.
+- **Dark themes:** the «worked before» green is darker and the text is readable.
 
 ## Radio and SDR
 
@@ -266,6 +270,7 @@ The chapters that follow tell what changed version by version, from the newest t
 - **DX cluster** (IC8FAX): choice of font, settings in the same window, automatic spot of every QSO (off by default).
 - **LoTW** (DD0VF, Steffen): an end date of your choice, and the options also open from the Filters.
 - **QRZ and Club Log** (IU8MHG, Gianni): spaces copied with the key are removed, and the key can be typed again from the menu.
+- **Import QSOs from Log4OM and CQRLOG:** frequency, day and time are right. If you had already imported from CQRLOG or another SQLite log, remove those QSOs before importing again, or you will find them twice.
 
 ## Lighter
 

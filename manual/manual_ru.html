@@ -332,6 +332,9 @@ RR73.</li>
 декодер переносил из предыдущего периода.</li>
 <li><strong>Предупреждение о Hound:</strong> сообщение подскажет, если
 Hound или SuperHound включён на обычной вызывной частоте FT8.</li>
+<li><strong>Позывной и локатор без CQ</strong> (IZ7NLJ, Fabio): «IZ0DZX
+JN61» больше не отмечается как Япония; страна определяется по
+позывному.</li>
 </ul>
 <h2 id="section-1"><a name="section-1"></a><span class="header-section-number">2.2</span>
 Окна</h2>
@@ -344,6 +347,12 @@ Hound или SuperHound включён на обычной вызывной ча
 <li><strong>Счётчик QSO и квадратов</strong> для текущего режима.</li>
 <li><strong>Окно журнала отсортировано по дате и времени</strong>
 (IC8FAX).</li>
+<li><strong>Цвет во всех строках</strong> (IK3BNO, Emiliano): включён по
+умолчанию, один раз включается и при обновлении.</li>
+<li><strong>Водопад со шкалой сверху</strong> (IC8AIK, Mario): по
+выбору, в кнопке линий и времени спектра.</li>
+<li><strong>Тёмные темы:</strong> зелёный цвет «уже сработано» темнее,
+текст читается.</li>
 </ul>
 <h2 id="sdr"><a name="sdr"></a><span class="header-section-number">2.3</span> Трансивер и
 SDR</h2>
@@ -378,6 +387,9 @@ Airspy, HackRF, SoapySDR и HPSDR, в том числе с двумя антен
 <li><strong>QRZ и Club Log</strong> (IU8MHG, Gianni): пробелы,
 скопированные вместе с ключом, удаляются, а ключ можно ввести заново из
 меню.</li>
+<li><strong>Импорт QSO из Log4OM и CQRLOG:</strong> частота, день и
+время верны. Если вы уже импортировали из CQRLOG или другого журнала
+SQLite, удалите эти QSO перед новым импортом, иначе они удвоятся.</li>
 </ul>
 <h2 id="section-3"><a name="section-3"></a><span class="header-section-number">2.5</span>
 Легче</h2>
@@ -1539,8 +1551,7 @@ TEST ???»), а многопоточный декодер в Hound помеча�
 <li><strong>Фон</strong> показывает, что нового: DXCC, квадрат, префикс,
 позывной, также «на диапазоне» или «в группе диапазонов».</li>
 <li><strong>Сработанные ранее</strong>: зачёркнуты.</li>
-<li>Цвета используются только для строк, которые стоит сработать (CQ,
-73, кто вас зовёт), чтобы не было «арлекина».</li>
+<li>Цвета используются для всех строк, включая рапорты, RRR и RR73.</li>
 </ul>
 <p>Порядок приоритетов и цвета меняются в <strong>Настройки ›
 Цвета</strong>, для всех диапазонов или по группам (HF, VHF, UHF,
@@ -2279,13 +2290,13 @@ IC8TEM. Иначе <em>Помощь › Сообщить о проблеме…<
 <li>Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT ·
 Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX ·
 Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF ·
-Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV ·
+Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV ·
 Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS
 · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL ·
 Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ ·
 Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY ·
 Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide,
-IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX</li>
+IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK</li>
 </ul>
 <p>и всем радиолюбителям, которые пробуют тестовые версии и присылают
 свои журналы.</p>

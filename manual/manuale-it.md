@@ -244,6 +244,7 @@ I capitoli che seguono raccontano cosa è cambiato versione per versione, dalla 
 - **MSK144:** un tentativo in più sui ping in cui la fase del segnale si sposta. Si aggiunge al decoder di prima, non lo cambia.
 - **FT8, meno rapporti sbagliati:** tolti quelli che il decoder riportava dal periodo prima.
 - **Avviso Hound:** un messaggio ti avverte se Hound o SuperHound è acceso sulla normale frequenza di chiamata FT8.
+- **Nominativo e locatore senza CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» non è più segnato Giappone; il paese è quello del nominativo.
 
 ## Finestre
 
@@ -251,6 +252,9 @@ I capitoli che seguono raccontano cosa è cambiato versione per versione, dalla 
 - **Stessi comandi in tutte le viste.** Quelli di un modo si vedono solo in quel modo.
 - **Contatore di QSO e quadrati** nel modo in uso.
 - **Finestra Log in ordine di data e ora** (IC8FAX).
+- **Colore su tutte le righe** (IK3BNO, Emiliano): acceso di serie, una volta anche per chi aggiorna.
+- **Cascata con la scala in alto** (IC8AIK, Mario): a scelta, in «Linee e ora» dello Spettro.
+- **Temi scuri:** il verde del «già lavorato» è più scuro e il testo si legge.
 
 ## Radio e SDR
 
@@ -268,6 +272,7 @@ I capitoli che seguono raccontano cosa è cambiato versione per versione, dalla 
 - **DX cluster** (IC8FAX): carattere a scelta, impostazioni nella stessa finestra, spot automatico di ogni QSO (spento di serie).
 - **LoTW** (DD0VF, Steffen): data finale a scelta, e le opzioni si aprono anche dai Filtri.
 - **QRZ e Club Log** (IU8MHG, Gianni): gli spazi copiati con la chiave si tolgono da soli, e la chiave si può riscrivere dal menu.
+- **Importa QSO da Log4OM e CQRLOG:** frequenza, giorno e ora giusti. Chi aveva già importato da CQRLOG o da un altro log SQLite tolga quei QSO prima di reimportare, altrimenti li trova doppi.
 
 ## Più leggero
 

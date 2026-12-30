@@ -1703,6 +1703,9 @@ it.</li>
 over from the previous period are gone.</li>
 <li><strong>Hound warning:</strong> a message tells you if Hound or
 SuperHound is on at the normal FT8 calling frequency.</li>
+<li><strong>Callsign and locator without CQ</strong> (IZ7NLJ, Fabio):
+«IZ0DZX JN61» is no longer shown as Japan; the country is that of the
+callsign.</li>
 </ul>
 <h2 id="windows"><a name="windows"></a><span class="header-section-number">2.2</span>
 Windows</h2>
@@ -1714,6 +1717,13 @@ edge.</li>
 mode show only in that mode.</li>
 <li><strong>QSO and grid counter</strong> for the mode in use.</li>
 <li><strong>Log window sorted by date and time</strong> (IC8FAX).</li>
+<li><strong>Colour on every line</strong> (IK3BNO, Emiliano): on by
+default, and switched on once for those who update.</li>
+<li><strong>Waterfall with the scale at the top</strong> (IC8AIK,
+Mario): your choice, in the lines and time button of the Wide
+Graph.</li>
+<li><strong>Dark themes:</strong> the «worked before» green is darker
+and the text is readable.</li>
 </ul>
 <h2 id="radio-and-sdr"><a name="radio-and-sdr"></a><span class="header-section-number">2.3</span>
 Radio and SDR</h2>
@@ -1734,7 +1744,10 @@ a transverter, MAP65 and QMAP, each with its own channels.</li>
 <li><strong>MSKMAP, experimental:</strong> a separate program that
 decodes MSK144 over the whole width of the SDR.</li>
 <li><strong>Profiles</strong> (DK5EW): callsign and locator are already
-filled in, and a button makes the profile for another radio.</li>
+filled in, and a button makes the profile for another radio.
+<strong>Turn into a profile for one radio…</strong> gives its own radio
+and audio to a profile that changed only the callsign, and the lists
+show the radio of each profile.</li>
 </ul>
 <h2 id="network-and-log"><a name="network-and-log"></a><span class="header-section-number">2.4</span>
 Network and log</h2>
@@ -1748,6 +1761,10 @@ and the options also open from the Filters.</li>
 <li><strong>QRZ and Club Log</strong> (IU8MHG, Gianni): spaces copied
 with the key are removed, and the key can be typed again from the
 menu.</li>
+<li><strong>Import QSOs from Log4OM and CQRLOG:</strong> frequency, day
+and time are right. If you had already imported from CQRLOG or another
+SQLite log, remove those QSOs before importing again, or you will find
+them twice.</li>
 </ul>
 <h2 id="lighter"><a name="lighter"></a><span class="header-section-number">2.5</span>
 Lighter</h2>
@@ -2052,7 +2069,9 @@ waterfall, as before, or stay <strong>only at the top</strong>; the time
 can go <strong>on the right</strong>. You choose in the
 <strong>Spectrum</strong> window with the <strong>Lines and
 time</strong> button and, from every view, in <strong>☰ › View ›
-Waterfall lines and time</strong>.</li>
+Waterfall lines and time</strong>. In the same list you can move the
+frequency scale with the RX and TX marks <strong>to the top</strong>
+(item 848, IC8AIK).</li>
 <li><strong>A skipped Tx1 stays skipped</strong> (item 658, CE3SX), like
 <strong>SkipTx1</strong> in JTDX: with a double-click on
 <strong>Tx1</strong> the QSO starts from the report, but Tx1 could come
@@ -4207,6 +4226,20 @@ that can export to ADIF)</li>
 <p>The other program’s database is <strong>only read</strong>, never
 changed. Other sources (KLog, PyQSO, CQRLOG, another SQLite log) are
 found later in <strong>File › Log › Import QSOs</strong>.</p>
+<p><strong>CQRLOG</strong> has two cases. From version 4.0 the log is a
+<code>.cqrlog</code> file: use <strong>From another SQLite
+logbook…</strong> and choose that file. Up to 3.x the log is in MySQL:
+use <strong>From CQRLOG…</strong> with CQRLOG open or, if it does not
+connect, export an ADIF.</p>
+<blockquote>
+<p><strong>If you already imported with 1.17.0 or an earlier
+version.</strong> From CQRLOG and from another SQLite logbook the day
+and time could be wrong: remove those QSOs from the log before importing
+them again, otherwise you will find them twice. From Log4OM the
+frequency was wrong (14074 MHz instead of 14.074): importing again makes
+no duplicates, but the QSOs already in the log keep the old
+frequency.</p>
+</blockquote>
 <p>Below there is <strong>Use the ADIF of another program without
 copying it…</strong>: NBMODES reads the log of WSJT-X, JTDX, MSHV or of
 your station and counts it for «worked before», without bringing it into
@@ -4929,11 +4962,42 @@ Settings</strong>, choose radio, port and sound cards, then press
 <strong>OK</strong>. From now on what you change in the Settings applies
 only to this profile.</li>
 </ol>
+<h3 id="turning-a-sub-profile-into-a-profile-for-one-radio"><a name="turning-a-sub-profile-into-a-profile-for-one-radio"></a><span
+class="header-section-number">13.13.2</span> Turning a sub-profile into
+a profile for one radio</h3>
+<p>A sub-profile changes <strong>only</strong> callsign and locator,
+even if you called it «IC-9700»: radio and audio stay the same. If you
+made one for each radio (it happened to DK5EW, item 845):</p>
+<ol style="list-style-type: decimal">
+<li>Switch to the sub-profile of the radio you want.</li>
+<li>Open the profiles menu, with the left or the <strong>right
+button</strong>, and choose <strong>Turn into a profile for one
+radio…</strong>.</li>
+<li>The name is already there: press <strong>OK</strong>. The new
+profile is a copy of NBMODES as it is now; choose its radio and its
+audio in the Settings.</li>
+<li>Do the same for the other radio.</li>
+</ol>
+<p>The log, the QSOs waiting to go to QRZ, Club Log or Wavelog and the
+passwords stay as they are. The sub-profile leaves the list; if it was
+the last one with that callsign it stays, with the callsign as its
+name.</p>
+<p><strong>The notice in the Settings.</strong> If you have two or more
+sub-profiles and a single full profile, the first time you change radio,
+CAT port, PTT or sound card NBMODES reminds you that they apply to all
+the sub-profiles. From there <strong>Turn into a profile for one
+radio…</strong> gives its own profile to the radio you have just chosen
+and gives the previous profile back the radio and the audio it had.
+<strong>Leave as it is</strong> changes nothing. The notice shows only
+once, never while transmitting or during a QSO.</p>
 <h3 id="switching-from-one-full-profile-to-another"><a name="switching-from-one-full-profile-to-another"></a><span
-class="header-section-number">13.13.2</span> Switching from one full
+class="header-section-number">13.13.3</span> Switching from one full
 profile to another</h3>
 <p>Choose the name in the menu, under <strong>«Radio, audio and
-settings»</strong>. The notice <strong>«Changing profile»</strong>
+settings»</strong>: next to it there is its radio, for example «IC-9700
+· Icom IC-9700». With two or more full profiles this group comes first;
+those under <strong>«Callsign and grid locator (same radio)»</strong> do
+not change the radio. The notice <strong>«Changing profile»</strong>
 appears: NBMODES closes the radio and the audio of before, opens those
 of the chosen profile and in a few seconds it is listening again (old
 PCs take longer). You can also do it from the window <strong>«Profiles:
@@ -5010,7 +5074,7 @@ a notice says so</td>
 <p>The detailed log keeps a line
 <code>PROFILO COMPLETO: da … a …</code>.</p>
 <h3 id="when-a-full-switch-is-refused"><a name="when-a-full-switch-is-refused"></a><span
-class="header-section-number">13.13.3</span> When a full switch is
+class="header-section-number">13.13.4</span> When a full switch is
 refused</h3>
 <p>The rules of the sub-profiles apply: never while transmitting, with
 Enable Tx or Tune on, during a QSO or with a QSO still to be logged. You
@@ -5027,7 +5091,7 @@ working;</li>
 nothing. The same applies if another program asks for the change via
 UDP: in that case the reason is shown in the status bar.</p>
 <h3 id="renaming-or-deleting-a-full-profile"><a name="renaming-or-deleting-a-full-profile"></a><span
-class="header-section-number">13.13.4</span> Renaming or deleting a full
+class="header-section-number">13.13.5</span> Renaming or deleting a full
 profile</h3>
 <p><strong>New, rename, delete…</strong> shows the list, with callsign,
 radio and audio input of each profile.</p>
@@ -5044,7 +5108,7 @@ be sent any more. The profile in use cannot be deleted: switch to
 another one first.</li>
 </ul>
 <h3 id="a-desktop-shortcut-for-each-profile"><a name="a-desktop-shortcut-for-each-profile"></a><span
-class="header-section-number">13.13.5</span> A desktop shortcut for each
+class="header-section-number">13.13.6</span> A desktop shortcut for each
 profile</h3>
 <ol style="list-style-type: decimal">
 <li>Make a copy of the NBMODES shortcut on your desktop and call it, for
@@ -5069,7 +5133,7 @@ safety, is not copied: enter it once in the Settings of that
 instance.</li>
 </ul>
 <h3 id="example-one-radio-for-hf-and-one-for-2-metres"><a name="example-one-radio-for-hf-and-one-for-2-metres"></a><span
-class="header-section-number">13.13.6</span> Example: one radio for HF
+class="header-section-number">13.13.7</span> Example: one radio for HF
 and one for 2 metres</h3>
 <ol style="list-style-type: decimal">
 <li>The profile that is already there is called «Default»: with
@@ -5084,7 +5148,7 @@ line <code>=== IC-9700 ===</code>.</li>
 it off and changes nothing.</li>
 </ol>
 <h3 id="common-mistakes-with-full-profiles"><a name="common-mistakes-with-full-profiles"></a><span
-class="header-section-number">13.13.7</span> Common mistakes with full
+class="header-section-number">13.13.8</span> Common mistakes with full
 profiles</h3>
 <ul>
 <li><strong>«The callsign changed but not the radio»:</strong> you chose
@@ -5854,6 +5918,12 @@ scale, those of Multi Answer and the F Tol windows stay</td>
 <td>a clean waterfall, without the Multi Answer marks and the F Tol
 windows either: it is the <strong>Bars</strong> box of the spectrum
 controls, off</td>
+</tr>
+<tr>
+<td><strong>Frequency scale with the RX and TX marks: at the
+top</strong> (off by default; item 848, asked for by Mario, IC8AIK)</td>
+<td>the scale, with the red (TX) and green (RX) marks, sits above the
+waterfall, as in WSJT-X; when off it sits below the spectrum</td>
 </tr>
 <tr>
 <td><strong>Time: on the left</strong>, <strong>on the right</strong> or
@@ -8764,12 +8834,12 @@ the band/mode». A line with something new is also in
 <strong>View › Appearance › Worked before</strong> you can choose
 <strong>Strikethrough</strong> or <strong>Underline</strong>
 instead.</li>
-<li>By default the novelty colors apply only to the lines to work (CQ,
-73 and who calls you), so Band Activity does not turn into a harlequin.
-To color reports, R-xx, RRR and RR73 too, switch on <strong>View ›
-Appearance › Worked before › Colour every line (CQ, reports, RRR,
-73)</strong>: it is the same choice as <strong>Highlight other standard
-messages</strong> in <strong>Settings › Notifications</strong>.</li>
+<li>By default the colors apply to every line, reports, R-xx, RRR and
+RR73 included. To color only the lines to work (CQ, 73 and who calls
+you), switch off <strong>View › Appearance › Worked before › Colour
+every line (CQ, reports, RRR, 73)</strong>: it is the same choice as
+<strong>Highlight other standard messages</strong> in <strong>Settings ›
+Notifications</strong>.</li>
 </ul>
 <p><strong>No red on the DX and no blue on the locator</strong> (since
 1.11.0, item 502). The <strong>red</strong> (on the DX callsign) and
@@ -18028,13 +18098,13 @@ Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.</p>
 Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX;
 Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on
 Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU;
-Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT;
+Emiliano, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT;
 Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW;
 Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG;
 Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA;
 Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino,
 IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX; Francesco, IK0XBX;
-Andrea, IW0QOX.</p>
+Andrea, IW0QOX; Mario, IC8AIK.</p>
 <p><strong>Ideas for QO-100</strong>: PA1HD (RX frequency in the log
 computed with the RX audio, TX frequency in the Log QSO window, QSO and
 grid counter by mode; ideas rewritten for NBMODES).</p>

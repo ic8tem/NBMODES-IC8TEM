@@ -36,6 +36,7 @@ Dieses Handbuch öffnet sich auch im Programm: **Hilfe › NBMODES-Handbuch…**
 - **MSK144:** Ein zusätzlicher Versuch bei Pings, bei denen sich die Phase des Signals verschiebt. Er ergänzt den bisherigen Decoder, ohne ihn zu ändern.
 - **FT8, weniger falsche Rapporte:** Die vom Decoder aus der vorherigen Periode übernommenen sind weg.
 - **Hound-Warnung:** Eine Meldung sagt dir, wenn Hound oder SuperHound auf der normalen FT8-Anruffrequenz eingeschaltet ist.
+- **Rufzeichen und Locator ohne CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» erscheint nicht mehr als Japan; das Land ist das des Rufzeichens.
 
 ## Fenster
 
@@ -43,6 +44,9 @@ Dieses Handbuch öffnet sich auch im Programm: **Hilfe › NBMODES-Handbuch…**
 - **Dieselben Befehle in jeder Ansicht.** Die Befehle einer einzelnen Betriebsart erscheinen nur in dieser Betriebsart.
 - **QSO- und Feldzähler** für die verwendete Betriebsart.
 - **Log-Fenster nach Datum und Uhrzeit sortiert** (IC8FAX).
+- **Farbe in allen Zeilen** (IK3BNO, Emiliano): ab Werk eingeschaltet, einmalig auch für alle, die aktualisieren.
+- **Wasserfall mit der Skala oben** (IC8AIK, Mario): wählbar über die Schaltfläche für Linien und Uhrzeit im Spektrum.
+- **Dunkle Designs:** Das Grün für «schon gearbeitet» ist dunkler, der Text ist lesbar.
 
 ## Funkgerät und SDR
 
@@ -60,6 +64,7 @@ Dieses Handbuch öffnet sich auch im Programm: **Hilfe › NBMODES-Handbuch…**
 - **DX-Cluster** (IC8FAX): Schriftart wählbar, Einstellungen im selben Fenster, automatischer Spot jedes QSOs (standardmäßig aus).
 - **LoTW** (DD0VF, Steffen): Ein frei wählbares Enddatum, und die Optionen lassen sich auch über die Filter öffnen.
 - **QRZ und Club Log** (IU8MHG, Gianni): Mit dem Schlüssel mitkopierte Leerzeichen werden entfernt, und der Schlüssel lässt sich über das Menü neu eingeben.
+- **QSOs aus Log4OM und CQRLOG importieren:** Frequenz, Tag und Uhrzeit stimmen. Wer schon aus CQRLOG oder einem anderen SQLite-Log importiert hat, sollte diese QSOs vor einem neuen Import löschen, sonst sind sie doppelt.
 
 ## Leichter
 

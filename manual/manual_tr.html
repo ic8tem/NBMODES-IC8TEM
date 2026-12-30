@@ -374,6 +374,9 @@ deneme daha yapılır. Önceki kod çözücüyü değiştirmeden ona eklenir.</l
 periyottan taşıdığı raporlar artık yok.</li>
 <li><strong>Hound uyarısı:</strong> normal FT8 çağrı frekansında Hound
 veya SuperHound açıksa bir mesaj bunu bildirir.</li>
+<li><strong>CQ olmadan çağrı işareti ve lokatör</strong> (IZ7NLJ,
+Fabio): «IZ0DZX JN61» artık Japonya olarak görünmez; ülke, çağrı
+işaretinin ülkesidir.</li>
 </ul>
 <h2 id="pencereler"><a name="pencereler"></a><span class="header-section-number">2.2</span>
 Pencereler</h2>
@@ -386,6 +389,12 @@ komutlar yalnızca o modda görünür.</li>
 <li><strong>Kullanılan mod için QSO ve kare sayacı.</strong></li>
 <li><strong>Log penceresi tarih ve saate göre sıralı</strong>
 (IC8FAX).</li>
+<li><strong>Tüm satırlarda renk</strong> (IK3BNO, Emiliano): başlangıçta
+açık, güncelleyenlerde de bir kez açılır.</li>
+<li><strong>Ölçeği üstte olan şelale</strong> (IC8AIK, Mario): isteğe
+bağlı, spektrumun çizgiler ve saat düğmesinde.</li>
+<li><strong>Koyu temalar:</strong> «daha önce çalışıldı» yeşili daha
+koyu ve yazı okunuyor.</li>
 </ul>
 <h2 id="telsiz-ve-sdr"><a name="telsiz-ve-sdr"></a><span class="header-section-number">2.3</span>
 Telsiz ve SDR</h2>
@@ -418,6 +427,10 @@ seçenekler Filtreler’den de açılır.</li>
 <li><strong>QRZ ve Club Log</strong> (IU8MHG, Gianni): anahtarla
 birlikte kopyalanan boşluklar silinir ve anahtar menüden yeniden
 yazılabilir.</li>
+<li><strong>Log4OM ve CQRLOG’dan QSO aktarma:</strong> frekans, gün ve
+saat doğru. Daha önce CQRLOG’dan veya başka bir SQLite kaydından
+aktardıysanız, yeniden aktarmadan önce o QSO’ları silin, yoksa iki kez
+görünürler.</li>
 </ul>
 <h2 id="daha-hafif"><a name="daha-hafif"></a><span class="header-section-number">2.5</span> Daha
 hafif</h2>
@@ -1584,8 +1597,7 @@ mesajlar kırmızı ve kalın, DX’inizin başkalarıyla satırları gri.</li>
 <li><strong>Arka plan</strong> neyin yeni olduğunu söyler: DXCC, grid,
 önek, çağrı işareti, ayrıca «bantta» veya «bant grubunda».</li>
 <li><strong>Daha önce çalışılanlar</strong>: üstü çizili.</li>
-<li>«Harlequin» etkisinden kaçınmak için renkler yalnızca çalışılacak
-satırlarda (CQ, 73, sizi çağıranlar) kullanılır.</li>
+<li>Renkler, raporlar, RRR ve RR73 dahil tüm satırlarda kullanılır.</li>
 </ul>
 <p>Öncelik sırası ve renkler <strong>Ayarlar › Renkler</strong> içinde
 tüm bantlar için veya gruplara göre (HF, VHF, UHF, Up) değiştirilir.</p>
@@ -2323,13 +2335,13 @@ modları, FT8/FT4 kod çözücüleri);</li>
 <li>Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT ·
 Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX ·
 Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF ·
-Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV ·
+Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV ·
 Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS
 · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL ·
 Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ ·
 Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY ·
 Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide,
-IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX</li>
+IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK</li>
 </ul>
 <p>ve test sürümlerini deneyen ve loglarını gönderen tüm radyo
 amatörlerine.</p>

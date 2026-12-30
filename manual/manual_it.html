@@ -1726,6 +1726,9 @@ cambia.</li>
 decoder riportava dal periodo prima.</li>
 <li><strong>Avviso Hound:</strong> un messaggio ti avverte se Hound o
 SuperHound è acceso sulla normale frequenza di chiamata FT8.</li>
+<li><strong>Nominativo e locatore senza CQ</strong> (IZ7NLJ, Fabio):
+«IZ0DZX JN61» non è più segnato Giappone; il paese è quello del
+nominativo.</li>
 </ul>
 <h2 id="finestre"><a name="finestre"></a><span class="header-section-number">2.2</span>
 Finestre</h2>
@@ -1737,6 +1740,12 @@ dal bordo.</li>
 si vedono solo in quel modo.</li>
 <li><strong>Contatore di QSO e quadrati</strong> nel modo in uso.</li>
 <li><strong>Finestra Log in ordine di data e ora</strong> (IC8FAX).</li>
+<li><strong>Colore su tutte le righe</strong> (IK3BNO, Emiliano): acceso
+di serie, una volta anche per chi aggiorna.</li>
+<li><strong>Cascata con la scala in alto</strong> (IC8AIK, Mario): a
+scelta, in «Linee e ora» dello Spettro.</li>
+<li><strong>Temi scuri:</strong> il verde del «già lavorato» è più scuro
+e il testo si legge.</li>
 </ul>
 <h2 id="radio-e-sdr"><a name="radio-e-sdr"></a><span class="header-section-number">2.3</span>
 Radio e SDR</h2>
@@ -1755,7 +1764,10 @@ con transverter, MAP65 e QMAP, ognuna con i suoi canali.</li>
 <li><strong>MSKMAP, sperimentale:</strong> un programma a parte che
 decodifica MSK144 su tutta la larghezza dell’SDR.</li>
 <li><strong>Profili</strong> (DK5EW): nominativo e locatore sono già
-scritti, e c’è un pulsante per il profilo di un’altra radio.</li>
+scritti, e c’è un pulsante per il profilo di un’altra radio.
+<strong>Trasforma in profilo per una radio…</strong> dà radio e audio
+propri a un profilo che cambiava solo il nominativo, e gli elenchi
+mostrano la radio di ogni profilo.</li>
 </ul>
 <h2 id="rete-e-log"><a name="rete-e-log"></a><span class="header-section-number">2.4</span> Rete
 e log</h2>
@@ -1770,6 +1782,9 @@ opzioni si aprono anche dai Filtri.</li>
 <li><strong>QRZ e Club Log</strong> (IU8MHG, Gianni): gli spazi copiati
 con la chiave si tolgono da soli, e la chiave si può riscrivere dal
 menu.</li>
+<li><strong>Importa QSO da Log4OM e CQRLOG:</strong> frequenza, giorno e
+ora giusti. Chi aveva già importato da CQRLOG o da un altro log SQLite
+tolga quei QSO prima di reimportare, altrimenti li trova doppi.</li>
 </ul>
 <h2 id="piu-leggero"><a name="piu-leggero"></a><span class="header-section-number">2.5</span> Più
 leggero</h2>
@@ -2113,8 +2128,9 @@ CE3SX): le linee verde (RX) e rossa (TX) possono correre lungo tutta la
 cascata, come prima, oppure stare <strong>solo in alto</strong>; l’ora
 può andare <strong>a destra</strong>. Si sceglie nella finestra
 <strong>Spettro</strong> col pulsante <strong>Linee e ora</strong> e, da
-ogni vista, in <strong>☰ › Vista › Linee e ora del
-waterfall</strong>.</li>
+ogni vista, in <strong>☰ › Vista › Linee e ora del waterfall</strong>.
+Nello stesso elenco puoi portare <strong>in alto</strong> la scala delle
+frequenze coi segni RX e TX (voce 848, IC8AIK).</li>
 <li><strong>Pulsante AP nel blocco di ascolto</strong> (voce 567,
 IK0NHT), in tutte le viste: accende e spegne <strong>Abilita AP</strong>
 con un clic. È grigio dove il decoder decide da solo, e il fumetto dice
@@ -4289,6 +4305,19 @@ programma di log che sappia esportare in ADIF)</li>
 mai modificato. Altre sorgenti (KLog, PyQSO, CQRLOG, un altro log
 SQLite) si trovano dopo in <strong>File › Log › Importa
 QSO</strong>.</p>
+<p>Di <strong>CQRLOG</strong> ci sono due casi. Dalla versione 4.0 il
+log è un file <code>.cqrlog</code>: usa <strong>Da un altro log
+SQLite…</strong> e scegli quel file. Fino alla 3.x il log sta in MySQL:
+usa <strong>Da CQRLOG…</strong> con CQRLOG aperto oppure, se non si
+collega, esporta un ADIF.</p>
+<blockquote>
+<p><strong>Se hai già importato con la 1.17.0 o una versione
+prima.</strong> Da CQRLOG e da un altro log SQLite potevano arrivare
+giorno e ora sbagliati: togli quei QSO dal log prima di reimportarli,
+altrimenti li trovi doppi. Da Log4OM la frequenza era sbagliata (14074
+MHz invece di 14.074): reimportando non nascono doppioni, ma i QSO già
+nel log tengono la frequenza di prima.</p>
+</blockquote>
 <p>Sotto c’è <strong>Usa l’ADIF di un altro programma senza
 copiarlo…</strong>: NBMODES legge il log di WSJT-X, JTDX, MSHV o di
 stazione e lo conta per il «già lavorato», senza portarlo nel proprio
@@ -5013,11 +5042,41 @@ Impostazioni</strong>, scegli radio, porta e schede audio, poi premi
 <strong>OK</strong>. Da qui in poi quello che cambi nelle Impostazioni
 vale solo per questo profilo.</li>
 </ol>
+<h3 id="trasformare-un-sottoprofilo-in-un-profilo-per-una-radio"><a name="trasformare-un-sottoprofilo-in-un-profilo-per-una-radio"></a><span
+class="header-section-number">13.13.2</span> Trasformare un sottoprofilo
+in un profilo per una radio</h3>
+<p>Un sottoprofilo cambia <strong>solo</strong> nominativo e locatore,
+anche se lo hai chiamato «IC-9700»: radio e audio restano gli stessi. Se
+ne hai fatto uno per ogni radio (è successo a DK5EW, voce 845):</p>
+<ol style="list-style-type: decimal">
+<li>Passa al sottoprofilo della radio che ti interessa.</li>
+<li>Apri il menu dei profili, col clic sinistro o col <strong>tasto
+destro</strong>, e scegli <strong>Trasforma in profilo per una
+radio…</strong>.</li>
+<li>Il nome è già scritto: premi <strong>OK</strong>. Il profilo nuovo è
+una copia di com’è adesso NBMODES; scegli la sua radio e il suo audio
+nelle Impostazioni.</li>
+<li>Ripeti per l’altra radio.</li>
+</ol>
+<p>Registro, QSO da mandare a QRZ, Club Log o Wavelog e password restano
+come sono. Il sottoprofilo esce dall’elenco; se era l’ultimo con quel
+nominativo resta, col nominativo per nome.</p>
+<p><strong>L’avviso nelle Impostazioni.</strong> Se hai due o più
+sottoprofili e un solo profilo completo, la prima volta che cambi radio,
+porta CAT, PTT o scheda audio NBMODES ti ricorda che valgono per tutti i
+sottoprofili. Da lì <strong>Trasforma in profilo per una radio…</strong>
+dà un profilo suo alla radio appena scelta e rimette al profilo di prima
+la radio e l’audio che aveva. <strong>Lascia così</strong> non cambia
+niente. L’avviso esce una volta sola, mai in trasmissione o durante un
+QSO.</p>
 <h3 id="passare-da-un-profilo-completo-allaltro"><a name="passare-da-un-profilo-completo-allaltro"></a><span
-class="header-section-number">13.13.2</span> Passare da un profilo
+class="header-section-number">13.13.3</span> Passare da un profilo
 completo all’altro</h3>
 <p>Scegli il nome nel menu, sotto <strong>«Radio, audio e
-impostazioni»</strong>. Compare l’avviso <strong>«Cambio profilo in
+impostazioni»</strong>: accanto c’è la sua radio, per esempio «IC-9700 ·
+Icom IC-9700». Con due o più profili completi questo gruppo è il primo;
+quelli sotto <strong>«Nominativo e locatore (stessa radio)»</strong> non
+cambiano la radio. Compare l’avviso <strong>«Cambio profilo in
 corso»</strong>: NBMODES chiude la radio e l’audio di prima, apre quelli
 del profilo scelto e in qualche secondo è di nuovo in ascolto (sui PC
 vecchi ci mette di più). Si può fare anche dalla finestra
@@ -5096,7 +5155,7 @@ avviso lo dice</td>
 <p>Nel registro dettagliato resta una riga
 <code>PROFILO COMPLETO: da … a …</code>.</p>
 <h3 id="quando-il-cambio-completo-e-rifiutato"><a name="quando-il-cambio-completo-e-rifiutato"></a><span
-class="header-section-number">13.13.3</span> Quando il cambio completo è
+class="header-section-number">13.13.4</span> Quando il cambio completo è
 rifiutato</h3>
 <p>Valgono le regole dei sottoprofili: mai in trasmissione, con Abilita
 TX o Tune accesi, durante un QSO o con un QSO ancora da registrare. In
@@ -5112,7 +5171,7 @@ la <strong>Caccia W&amp;P+</strong> e l’<strong>Aggancio</strong>;</li>
 niente. Lo stesso vale se il cambio lo chiede un altro programma via
 UDP: in quel caso il motivo si legge nella barra di stato.</p>
 <h3 id="rinominare-o-eliminare-un-profilo-completo"><a name="rinominare-o-eliminare-un-profilo-completo"></a><span
-class="header-section-number">13.13.4</span> Rinominare o eliminare un
+class="header-section-number">13.13.5</span> Rinominare o eliminare un
 profilo completo</h3>
 <p><strong>Nuovo, rinomina, elimina…</strong> mostra l’elenco, con
 nominativo, radio e ingresso audio di ogni profilo.</p>
@@ -5128,7 +5187,7 @@ Wavelog, QRZ o Club Log la domanda lo dice, perché non partiranno più.
 Il profilo in uso non si elimina: prima passa a un altro.</li>
 </ul>
 <h3 id="un-collegamento-sul-desktop-per-ogni-profilo"><a name="un-collegamento-sul-desktop-per-ogni-profilo"></a><span
-class="header-section-number">13.13.5</span> Un collegamento sul desktop
+class="header-section-number">13.13.6</span> Un collegamento sul desktop
 per ogni profilo</h3>
 <ol style="list-style-type: decimal">
 <li>Fai una copia del collegamento a NBMODES che hai sul desktop e
@@ -5153,7 +5212,7 @@ per sicurezza, non si copia: in quella istanza rimettila una volta nelle
 Impostazioni.</li>
 </ul>
 <h3 id="esempio-una-radio-per-le-hf-e-una-per-i-2-metri"><a name="esempio-una-radio-per-le-hf-e-una-per-i-2-metri"></a><span
-class="header-section-number">13.13.6</span> Esempio: una radio per le
+class="header-section-number">13.13.7</span> Esempio: una radio per le
 HF e una per i 2 metri</h3>
 <ol style="list-style-type: decimal">
 <li>Il profilo che c’è già si chiama «Default»: con
@@ -5168,7 +5227,7 @@ la riga <code>=== IC-9700 ===</code>.</li>
 spegnerlo e non cambia niente.</li>
 </ol>
 <h3 id="errori-comuni-con-i-profili-completi"><a name="errori-comuni-con-i-profili-completi"></a><span
-class="header-section-number">13.13.7</span> Errori comuni con i profili
+class="header-section-number">13.13.8</span> Errori comuni con i profili
 completi</h3>
 <ul>
 <li><strong>«È cambiato il nominativo ma non la radio»:</strong> hai
@@ -5914,6 +5973,12 @@ Tol</td>
 <td>cascata pulita, senza neppure i segni della Multi Answer e le
 finestre di F Tol: è la casella <strong>Barre</strong> dei comandi dello
 spettro, spenta</td>
+</tr>
+<tr>
+<td><strong>Scala delle frequenze coi segni RX e TX: in alto</strong>
+(spenta di serie; voce 848, chiesta da Mario, IC8AIK)</td>
+<td>la scala, col segno rosso (TX) e quello verde (RX), sta sopra la
+cascata, come in WSJT-X; da spenta sta sotto lo spettro</td>
 </tr>
 <tr>
 <td><strong>Ora: a sinistra</strong>, <strong>a destra</strong> o
@@ -8843,13 +8908,12 @@ sia «sulla banda/modo». La riga con una novità è anche in
 verde</strong> (colore «Già lavorato»); in <strong>Vista › Aspetto › Già
 lavorato</strong> puoi scegliere invece <strong>Barrato</strong> o
 <strong>Sottolineato</strong>.</li>
-<li>Di serie i colori delle novità valgono solo per le righe da lavorare
-(CQ, 73 e chi ti chiama), così Attività di banda non diventa un
-arlecchino. Per colorare anche rapporti, R-xx, RRR e RR73 accendi
-<strong>Vista › Aspetto › Già lavorato › Colore su tutte le righe (CQ,
-rapporti, RRR, 73)</strong>: è la stessa scelta di <strong>Evidenzia
-anche gli altri messaggi standard</strong> in <strong>Impostazioni ›
-Notifiche</strong>.</li>
+<li>Di serie i colori valgono per tutte le righe, anche rapporti, R-xx,
+RRR e RR73. Per colorare solo le righe da lavorare (CQ, 73 e chi ti
+chiama) spegni <strong>Vista › Aspetto › Già lavorato › Colore su tutte
+le righe (CQ, rapporti, RRR, 73)</strong>: è la stessa scelta di
+<strong>Evidenzia anche gli altri messaggi standard</strong> in
+<strong>Impostazioni › Notifiche</strong>.</li>
 </ul>
 <p><strong>Niente rosso sul DX e blu sul locatore</strong> (dalla
 1.11.0, voce 502). Le evidenze <strong>rossa</strong> (sul nominativo
@@ -18185,13 +18249,13 @@ Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.</p>
 Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX;
 Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su
 Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU;
-Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT;
+Emiliano, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT;
 Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW;
 Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG;
 Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA;
 Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino,
 IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX; Francesco, IK0XBX;
-Andrea, IW0QOX.</p>
+Andrea, IW0QOX; Mario, IC8AIK.</p>
 <p><strong>Idee per il QO-100</strong>: PA1HD (frequenza RX nel log
 calcolata con l’audio RX, frequenza TX nella finestra Log QSO, contatore
 dei QSO e dei quadrati per modo; idee riscritte per NBMODES).</p>

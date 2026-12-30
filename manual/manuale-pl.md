@@ -36,6 +36,7 @@ Ta instrukcja otwiera się także w programie: **Pomoc › Podręcznik NBMODES�
 - **MSK144:** jeszcze jedna próba dla pingów, w których faza sygnału się przesuwa. Dodaje się do dotychczasowego dekodera, nie zmieniając go.
 - **FT8, mniej błędnych raportów:** zniknęły te, które dekoder przenosił z poprzedniego okresu.
 - **Ostrzeżenie Hound:** komunikat informuje, czy Hound lub SuperHound jest włączony na zwykłej częstotliwości wywoławczej FT8.
+- **Znak i lokator bez CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» nie jest już pokazywane jako Japonia; kraj wynika ze znaku.
 
 ## Okna
 
@@ -43,6 +44,9 @@ Ta instrukcja otwiera się także w programie: **Pomoc › Podręcznik NBMODES�
 - **Te same polecenia w każdym widoku.** Polecenia jednego trybu widać tylko w tym trybie.
 - **Licznik QSO i kwadratów** dla używanego trybu.
 - **Okno logu posortowane według daty i godziny** (IC8FAX).
+- **Kolor we wszystkich wierszach** (IK3BNO, Emiliano): domyślnie włączony, raz także u aktualizujących.
+- **Wodospad ze skalą u góry** (IC8AIK, Mario): do wyboru, w przycisku linii i czasu widma.
+- **Ciemne motywy:** zieleń «już zrobione» jest ciemniejsza i tekst da się czytać.
 
 ## Radio i SDR
 
@@ -60,6 +64,7 @@ Ta instrukcja otwiera się także w programie: **Pomoc › Podręcznik NBMODES�
 - **DX cluster** (IC8FAX): wybór czcionki, ustawienia w tym samym oknie, automatyczny spot każdego QSO (domyślnie wyłączony).
 - **LoTW** (DD0VF, Steffen): data końcowa do wyboru, a opcje otwierają się też z Filtrów.
 - **QRZ i Club Log** (IU8MHG, Gianni): spacje skopiowane razem z kluczem są usuwane, a klucz można wpisać ponownie z menu.
+- **Import QSO z Log4OM i CQRLOG:** częstotliwość, dzień i godzina są poprawne. Kto już importował z CQRLOG lub innego logu SQLite, niech usunie te QSO przed ponownym importem, inaczej będą podwójne.
 
 ## Lżej
 

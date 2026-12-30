@@ -36,6 +36,7 @@ Aquest manual també s'obre dins el programa: **Ajuda › Manual de NBMODES…**
 - **MSK144:** un intent més en els pings en què la fase del senyal es desplaça. S'afegeix al descodificador anterior sense canviar-lo.
 - **FT8, menys reportaments erronis:** han desaparegut els que el descodificador arrossegava del període anterior.
 - **Avís Hound:** un missatge t'avisa si Hound o SuperHound està activat a la freqüència de crida normal de FT8.
+- **Indicatiu i locator sense CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» ja no surt com a Japó; el país és el de l'indicatiu.
 
 ## Finestres
 
@@ -43,6 +44,9 @@ Aquest manual també s'obre dins el programa: **Ajuda › Manual de NBMODES…**
 - **Les mateixes ordres a totes les vistes.** Les d'un sol mode només es veuen en aquell mode.
 - **Comptador de QSO i quadrícules** per al mode en ús.
 - **Finestra Log ordenada per data i hora** (IC8FAX).
+- **Color a totes les línies** (IK3BNO, Emiliano): activat per defecte, i una vegada també per a qui actualitza.
+- **Cascada amb l'escala a dalt** (IC8AIK, Mario): opcional, al botó de línies i hora de l'espectre.
+- **Temes foscos:** el verd de «ja treballat» és més fosc i el text es llegeix.
 
 ## Ràdio i SDR
 
@@ -60,6 +64,7 @@ Aquest manual també s'obre dins el programa: **Ajuda › Manual de NBMODES…**
 - **DX cluster** (IC8FAX): tipus de lletra a triar, configuració a la mateixa finestra, spot automàtic de cada QSO (desactivat per defecte).
 - **LoTW** (DD0VF, Steffen): una data final a triar, i les opcions també s'obren des dels Filtres.
 - **QRZ i Club Log** (IU8MHG, Gianni): s'eliminen els espais copiats amb la clau, i la clau es pot tornar a escriure des del menú.
+- **Importar QSO de Log4OM i CQRLOG:** freqüència, dia i hora correctes. Si ja havies importat de CQRLOG o d'un altre registre SQLite, esborra aquells QSO abans de tornar a importar; si no, sortiran duplicats.
 
 ## Més lleuger
 

@@ -330,6 +330,9 @@ QSO を終えた局には、もう一度 RR73 ではなく 73 を送ります。
 デコーダーが前の周期から持ち越していたものはなくなりました。</li>
 <li><strong>Hound の警告:</strong> 通常の FT8 呼び出し周波数で Hound
 または SuperHound がオンになっていると、メッセージで知らせます。</li>
+<li><strong>CQ なしのコールサインとロケーター</strong> (IZ7NLJ, Fabio):
+「IZ0DZX
+JN61」が日本と表示されなくなりました。国はコールサインのものです。</li>
 </ul>
 <h2 id="section-1"><a name="section-1"></a><span class="header-section-number">2.2</span>
 ウィンドウ</h2>
@@ -340,6 +343,12 @@ QSO を終えた局には、もう一度 RR73 ではなく 73 を送ります。
 特定のモードのコマンドは、そのモードでだけ表示されます。</li>
 <li>使用中のモードの <strong>QSO とグリッドのカウンター</strong>。</li>
 <li><strong>ログウィンドウは日付と時刻の順に並びます</strong>(IC8FAX)。</li>
+<li><strong>すべての行に色</strong> (IK3BNO, Emiliano):
+初期設定でオン。更新した人にも一度だけオンになります。</li>
+<li><strong>目盛りを上にしたウォーターフォール</strong> (IC8AIK, Mario):
+スペクトルの線と時刻のボタンで選べます。</li>
+<li><strong>暗いテーマ:</strong>
+「交信済み」の緑が濃くなり、文字が読めます。</li>
 </ul>
 <h2 id="sdr"><a name="sdr"></a><span class="header-section-number">2.3</span> 無線機と
 SDR</h2>
@@ -376,6 +385,10 @@ QMAP。それぞれに専用のチャンネルがあります。</li>
 終了日を自由に指定でき、オプションはフィルターからも開けます。</li>
 <li><strong>QRZ と Club Log</strong>(IU8MHG、Gianni):
 キーと一緒にコピーされた空白は取り除かれ、キーはメニューから入力し直せます。</li>
+<li><strong>Log4OM と CQRLOG からの QSO の取り込み:</strong>
+周波数、日付、時刻が正しくなりました。すでに CQRLOG やほかの SQLite
+ログから取り込んだ人は、再び取り込む前にその QSO
+を削除してください。削除しないと二重になります。</li>
 </ul>
 <h2 id="section-3"><a name="section-3"></a><span class="header-section-number">2.5</span>
 軽くなりました</h2>
@@ -1532,7 +1545,7 @@ a6 は自分の RX 周波数から 50 Hz 以内だけ、Fox/Hound では AP
 と他局との行は灰色です。</li>
 <li><strong>背景の色</strong>は何が新しいかを示します。DXCC、グリッド、プレフィックス、コールサイン、さらに「バンドで」または「バンドグループで」の新しさです。</li>
 <li><strong>交信済み</strong>: 取り消し線。</li>
-<li>「まだら模様」を避けるため、色は交信対象の行(CQ、73、自分を呼んでいる局)にだけ付けます。</li>
+<li>色はレポート、RRR、RR73 を含むすべての行に付けます。</li>
 </ul>
 <p>優先順位と色は <strong>設定 › 色</strong>
 で、全バンドまたはグループ(HF、VHF、UHF、Up)ごとに変更できます。</p>
@@ -2245,13 +2258,13 @@ Answer、流星散乱モード、FT8/FT4 デコーダー)</li>
 <li>Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT ·
 Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX ·
 Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF ·
-Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV ·
+Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV ·
 Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS
 · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL ·
 Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ ·
 Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY ·
 Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide,
-IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX</li>
+IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK</li>
 </ul>
 <p>そして、テスト版を試してログを送ってくださるすべてのアマチュア無線家の皆さんに感謝します。</p>
 </body>

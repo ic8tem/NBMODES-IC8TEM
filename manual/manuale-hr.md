@@ -36,6 +36,7 @@ Ovaj se priručnik otvara i u programu: **Pomoć › Priručnik NBMODES…** pri
 - **MSK144:** još jedan pokušaj na pingovima kod kojih se faza signala pomiče. Dodaje se prijašnjem dekoderu, a da ga ne mijenja.
 - **FT8, manje pogrešnih raporta:** nestali su oni koje je dekoder prenosio iz prethodnog perioda.
 - **Upozorenje Hound:** poruka vam javlja je li Hound ili SuperHound uključen na uobičajenoj pozivnoj frekvenciji FT8.
+- **Pozivna oznaka i lokator bez CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» više se ne prikazuje kao Japan; država je ona pozivne oznake.
 
 ## Prozori
 
@@ -43,6 +44,9 @@ Ovaj se priručnik otvara i u programu: **Pomoć › Priručnik NBMODES…** pri
 - **Iste naredbe u svim prikazima.** Naredbe samo jednog moda vide se samo u tom modu.
 - **Brojač QSO-a i polja** za mod koji se koristi.
 - **Prozor Log poredan po datumu i vremenu** (IC8FAX).
+- **Boja u svim redovima** (IK3BNO, Emiliano): uključena od početka, a jednom i za one koji nadograđuju.
+- **Vodopad sa skalom gore** (IC8AIK, Mario): po izboru, u gumbu za linije i vrijeme u spektru.
+- **Tamne teme:** zelena za «već rađeno» je tamnija i tekst se čita.
 
 ## Radio i SDR
 
@@ -60,6 +64,7 @@ Ovaj se priručnik otvara i u programu: **Pomoć › Priručnik NBMODES…** pri
 - **DX cluster** (IC8FAX): izbor fonta, postavke u istom prozoru, automatski spot svakog QSO-a (prema zadanim postavkama isključen).
 - **LoTW** (DD0VF, Steffen): završni datum po izboru, a opcije se otvaraju i iz Filtara.
 - **QRZ i Club Log** (IU8MHG, Gianni): razmaci kopirani s ključem uklanjaju se, a ključ se može ponovno upisati iz izbornika.
+- **Uvoz QSO-a iz Log4OM i CQRLOG:** frekvencija, dan i vrijeme su točni. Ako ste već uvozili iz CQRLOG-a ili drugog SQLite dnevnika, izbrišite te QSO-e prije novog uvoza, inače će biti dvostruki.
 
 ## Lakše
 

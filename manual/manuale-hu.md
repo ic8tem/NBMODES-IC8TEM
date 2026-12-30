@@ -36,6 +36,7 @@ Ez a kézikönyv a programon belül is megnyílik: a **Súgó › NBMODES kézik
 - **MSK144:** még egy próbálkozás azoknál a pingeknél, ahol a jel fázisa elmozdul. A korábbi dekódert egészíti ki, anélkül hogy megváltoztatná.
 - **FT8, kevesebb hibás riport:** eltűntek azok, amelyeket a dekóder az előző periódusból hozott át.
 - **Hound figyelmeztetés:** üzenet szól, ha a Hound vagy a SuperHound be van kapcsolva a szokásos FT8 hívófrekvencián.
+- **Hívójel és lokátor CQ nélkül** (IZ7NLJ, Fabio): az «IZ0DZX JN61» már nem Japánként jelenik meg; az ország a hívójelé.
 
 ## Ablakok
 
@@ -43,6 +44,9 @@ Ez a kézikönyv a programon belül is megnyílik: a **Súgó › NBMODES kézik
 - **Ugyanazok a parancsok minden nézetben.** Az egyetlen üzemmódhoz tartozók csak abban az üzemmódban látszanak.
 - **QSO- és négyzetszámláló** a használt üzemmódhoz.
 - **A Log ablak dátum és idő szerint rendezve** (IC8FAX).
+- **Szín minden sorban** (IK3BNO, Emiliano): alapból bekapcsolva, és egyszer a frissítőknél is.
+- **Vízesés felül lévő skálával** (IC8AIK, Mario): választható, a spektrum vonalak és idő gombjában.
+- **Sötét témák:** a «már dolgozott» zöldje sötétebb, a szöveg olvasható.
 
 ## Rádió és SDR
 
@@ -60,6 +64,7 @@ Ez a kézikönyv a programon belül is megnyílik: a **Súgó › NBMODES kézik
 - **DX cluster** (IC8FAX): választható betűtípus, beállítások ugyanabban az ablakban, minden QSO automatikus spotja (alapból kikapcsolva).
 - **LoTW** (DD0VF, Steffen): tetszőleges záródátum, és a lehetőségek a Szűrőkből is megnyílnak.
 - **QRZ és Club Log** (IU8MHG, Gianni): a kulccsal együtt másolt szóközök törlődnek, és a kulcs a menüből újra beírható.
+- **QSO-k importálása Log4OM-ból és CQRLOG-ból:** a frekvencia, a nap és az idő helyes. Ha már importált CQRLOG-ból vagy más SQLite naplóból, az új importálás előtt törölje azokat a QSO-kat, különben kétszer szerepelnek.
 
 ## Könnyedebb
 

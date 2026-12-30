@@ -36,6 +36,7 @@ Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** t
 - **MSK144:** sinyalin fazının kaydığı ping'lerde bir deneme daha yapılır. Önceki kod çözücüyü değiştirmeden ona eklenir.
 - **FT8, daha az yanlış rapor:** kod çözücünün önceki periyottan taşıdığı raporlar artık yok.
 - **Hound uyarısı:** normal FT8 çağrı frekansında Hound veya SuperHound açıksa bir mesaj bunu bildirir.
+- **CQ olmadan çağrı işareti ve lokatör** (IZ7NLJ, Fabio): «IZ0DZX JN61» artık Japonya olarak görünmez; ülke, çağrı işaretinin ülkesidir.
 
 ## Pencereler
 
@@ -43,6 +44,9 @@ Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** t
 - **Her görünümde aynı komutlar.** Tek bir moda ait komutlar yalnızca o modda görünür.
 - **Kullanılan mod için QSO ve kare sayacı.**
 - **Log penceresi tarih ve saate göre sıralı** (IC8FAX).
+- **Tüm satırlarda renk** (IK3BNO, Emiliano): başlangıçta açık, güncelleyenlerde de bir kez açılır.
+- **Ölçeği üstte olan şelale** (IC8AIK, Mario): isteğe bağlı, spektrumun çizgiler ve saat düğmesinde.
+- **Koyu temalar:** «daha önce çalışıldı» yeşili daha koyu ve yazı okunuyor.
 
 ## Telsiz ve SDR
 
@@ -60,6 +64,7 @@ Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** t
 - **DX cluster** (IC8FAX): yazı tipi seçimi, ayarlar aynı pencerede, her QSO için otomatik spot (varsayılan olarak kapalı).
 - **LoTW** (DD0VF, Steffen): istediğiniz bitiş tarihi; seçenekler Filtreler'den de açılır.
 - **QRZ ve Club Log** (IU8MHG, Gianni): anahtarla birlikte kopyalanan boşluklar silinir ve anahtar menüden yeniden yazılabilir.
+- **Log4OM ve CQRLOG'dan QSO aktarma:** frekans, gün ve saat doğru. Daha önce CQRLOG'dan veya başka bir SQLite kaydından aktardıysanız, yeniden aktarmadan önce o QSO'ları silin, yoksa iki kez görünürler.
 
 ## Daha hafif
 

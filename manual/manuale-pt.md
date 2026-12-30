@@ -36,6 +36,7 @@ Este manual também se abre dentro do programa: **Ajuda › Manual do NBMODES…
 - **MSK144:** mais uma tentativa nos pings em que a fase do sinal se desloca. Junta-se ao descodificador anterior sem o alterar.
 - **FT8, menos reportagens erradas:** desapareceram as que o descodificador trazia do período anterior.
 - **Aviso Hound:** uma mensagem avisa se o Hound ou o SuperHound está ligado na frequência de chamada normal de FT8.
+- **Indicativo e locator sem CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» já não aparece como Japão; o país é o do indicativo.
 
 ## Janelas
 
@@ -43,6 +44,9 @@ Este manual também se abre dentro do programa: **Ajuda › Manual do NBMODES…
 - **Os mesmos comandos em todas as vistas.** Os de um só modo aparecem apenas nesse modo.
 - **Contador de QSO e quadrículas** para o modo em uso.
 - **Janela Log ordenada por data e hora** (IC8FAX).
+- **Cor em todas as linhas** (IK3BNO, Emiliano): ligada de origem, e uma vez também para quem atualiza.
+- **Cascata com a escala em cima** (IC8AIK, Mario): opcional, no botão de linhas e hora do espectro.
+- **Temas escuros:** o verde de «já trabalhado» é mais escuro e o texto lê-se.
 
 ## Rádio e SDR
 
@@ -60,6 +64,7 @@ Este manual também se abre dentro do programa: **Ajuda › Manual do NBMODES…
 - **DX cluster** (IC8FAX): tipo de letra à escolha, definições na mesma janela, spot automático de cada QSO (desligado por omissão).
 - **LoTW** (DD0VF, Steffen): uma data final à escolha, e as opções também se abrem a partir dos Filtros.
 - **QRZ e Club Log** (IU8MHG, Gianni): os espaços copiados com a chave são removidos, e a chave pode voltar a ser escrita a partir do menu.
+- **Importar QSO do Log4OM e do CQRLOG:** frequência, dia e hora certos. Quem já tinha importado do CQRLOG ou de outro registo SQLite deve apagar esses QSO antes de voltar a importar, senão ficam em duplicado.
 
 ## Mais leve
 

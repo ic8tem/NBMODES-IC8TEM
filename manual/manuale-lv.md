@@ -36,6 +36,7 @@ Programma ir paredzēta **arī veciem datoriem**: pietiek ar Windows 7, 4 GB RAM
 - **MSK144:** vēl viens mēģinājums pingos, kuros signāla fāze nobīdās. Tas papildina līdzšinējo dekoderi, to nemainot.
 - **FT8, mazāk nepareizu raportu:** pazuduši tie, ko dekoderis pārnesa no iepriekšējā perioda.
 - **Hound brīdinājums:** ziņojums pasaka, ja Hound vai SuperHound ir ieslēgts parastajā FT8 izsaukuma frekvencē.
+- **Izsaukuma signāls un lokators bez CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» vairs netiek rādīts kā Japāna; valsts ir izsaukuma signāla valsts.
 
 ## Logi
 
@@ -43,6 +44,9 @@ Programma ir paredzēta **arī veciem datoriem**: pietiek ar Windows 7, 4 GB RAM
 - **Tās pašas komandas katrā skatā.** Viena režīma komandas redzamas tikai tajā režīmā.
 - **QSO un kvadrātu skaitītājs** izmantotajam režīmam.
 - **Žurnāla logs sakārtots pēc datuma un laika** (IC8FAX).
+- **Krāsa visās rindās** (IK3BNO, Emiliano): ieslēgta pēc noklusējuma, vienu reizi arī tiem, kas atjaunina.
+- **Ūdenskritums ar skalu augšā** (IC8AIK, Mario): pēc izvēles, spektra līniju un laika pogā.
+- **Tumšie motīvi:** «jau strādāts» zaļā krāsa ir tumšāka, un tekstu var izlasīt.
 
 ## Radio un SDR
 
@@ -60,6 +64,7 @@ Programma ir paredzēta **arī veciem datoriem**: pietiek ar Windows 7, 4 GB RAM
 - **DX cluster** (IC8FAX): fonta izvēle, iestatījumi tajā pašā logā, automātisks katra QSO spots (pēc noklusējuma izslēgts).
 - **LoTW** (DD0VF, Steffen): beigu datums pēc tavas izvēles, un opcijas atveras arī no Filtriem.
 - **QRZ un Club Log** (IU8MHG, Gianni): kopā ar atslēgu nokopētās atstarpes tiek noņemtas, un atslēgu var ievadīt no jauna no izvēlnes.
+- **QSO imports no Log4OM un CQRLOG:** frekvence, diena un laiks ir pareizi. Ja jau importējāt no CQRLOG vai cita SQLite žurnāla, pirms jauna importa izdzēsiet šos QSO, citādi tie būs dubulti.
 
 ## Vieglāk
 

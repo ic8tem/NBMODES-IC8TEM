@@ -36,6 +36,7 @@ See juhend avaneb ka programmis: **Abi › NBMODES-i juhend…** näitab akent k
 - **MSK144:** veel üks katse pingidel, kus signaali faas nihkub. See lisandub senisele dekoodrile seda muutmata.
 - **FT8, vähem valesid raporteid:** kadunud on need, mille dekooder kandis üle eelmisest perioodist.
 - **Houndi hoiatus:** teade ütleb, kui Hound või SuperHound on sees FT8 tavalisel väljakutsesagedusel.
+- **Kutsung ja lokaator ilma CQ-ta** (IZ7NLJ, Fabio): «IZ0DZX JN61» ei ole enam märgitud Jaapaniks; riik on kutsungi oma.
 
 ## Aknad
 
@@ -43,6 +44,9 @@ See juhend avaneb ka programmis: **Abi › NBMODES-i juhend…** näitab akent k
 - **Samad käsud igas vaates.** Ühe režiimi käsud on näha ainult selles režiimis.
 - **QSO-de ja ruutude loendur** kasutatava režiimi jaoks.
 - **Logi aken on järjestatud kuupäeva ja kellaaja järgi** (IC8FAX).
+- **Värv kõigil ridadel** (IK3BNO, Emiliano): vaikimisi sees, üks kord ka uuendajatel.
+- **Kosk skaalaga ülal** (IC8AIK, Mario): valikuline, spektri joonte ja kellaaja nupus.
+- **Tumedad teemad:** «juba töötatud» roheline on tumedam ja tekst on loetav.
 
 ## Raadio ja SDR
 
@@ -60,6 +64,7 @@ See juhend avaneb ka programmis: **Abi › NBMODES-i juhend…** näitab akent k
 - **DX cluster** (IC8FAX): kirjatüübi valik, seaded samas aknas, iga QSO automaatne spott (vaikimisi väljas).
 - **LoTW** (DD0VF, Steffen): lõppkuupäev sinu valikul ja suvandid avanevad ka Filtritest.
 - **QRZ ja Club Log** (IU8MHG, Gianni): võtmega kaasa kopeeritud tühikud eemaldatakse ja võtme saab menüüst uuesti sisestada.
+- **QSO-de import Log4OM-ist ja CQRLOG-ist:** sagedus, päev ja kellaaeg on õiged. Kui oled juba CQRLOG-ist või muust SQLite-logist importinud, kustuta need QSO-d enne uut importi, muidu on need topelt.
 
 ## Kergem
 
