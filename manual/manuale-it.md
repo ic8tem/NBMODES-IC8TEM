@@ -6526,12 +6526,18 @@ kS/s fino a 146 kHz. A 96 kS/s deve stare sul centro.
 quelle fuori dalla frequenza di chiamata o da quella dove sta la radio. Serve un SDR: con l'audio della radio si sente una frequenza sola.
 
 1. In questa stessa finestra scegli ricevitore e banda e premi **Apri MSKMAP**. Se MAP65 e QMAP sono chiusi il ricevitore va da solo
-   dove si usa l'MSK144: centro 144,350 in 2 m e 50,270 in 6 m. Puoi cambiarlo, e si ricorda a parte.
+   dove si usa l'MSK144: centro 144,350 in 2 m e 50,270 in 6 m. Puoi cambiarlo, e si ricorda a parte. MSKMAP riparte sempre dai **2 m**:
+   per un'altra banda sceglila qui prima di premere.
 2. In alto scorre la banda, coi nominativi sulla loro frequenza. Sotto ci sono i ping, a sinistra, e le stazioni, a destra.
-3. **Doppio clic** su una stazione, su un ping o sulla banda: NBMODES va su quella frequenza in MSK144. **Non trasmette mai da solo**, e
+3. **Doppio clic** su una stazione, su un ping o sulla banda: NBMODES va su quella frequenza in MSK144, scrive nominativo e locatore e
+   prepara il Tx1. *Abilita TX* lo accendi tu: **non trasmette mai da solo**, e
    se stai trasmettendo, hai *Abilita TX* acceso o una chiamata automatica pronta (per esempio W&P) non si sposta: MSKMAP lo scrive in rosso.
 4. **Decode from … to** restringe il tratto da decodificare: su un PC lento consuma meno. **All** lo riporta tutto. **Only CQ** mostra
    solo i CQ.
+
+Quando MSKMAP sente una stazione fuori dalla tua frequenza, NBMODES lo scrive fra gli avvisi brevi, per esempio «MSKMAP: I1ABC JN45
+144.362 MHz, DF +300, 5 dB». Un avviso per stazione, e uno nuovo se cambia frequenza o torna dopo dieci minuti. Restano in *Aiuto ›
+Ultimi avvisi*.
 
 **Radio MHz** è la frequenza da mettere sulla radio, sul kHz intero. **DF** dice di quanti Hz il segnale è lontano dai 1500 Hz audio: è il
 Doppler, più l'errore delle due radio. Per esempio, un segnale col centro a 144,3487 è radio su 144,347 con DF +200. Il doppio clic va sul

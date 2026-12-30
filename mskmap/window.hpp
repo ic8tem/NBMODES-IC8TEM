@@ -8,6 +8,8 @@
 #include <QImage>
 #include <QLocalSocket>
 #include <QMainWindow>
+#include <QPair>
+#include <QRect>
 #include <QSettings>
 #include <QTimer>
 #include <QVector>
@@ -38,7 +40,7 @@ namespace nbm
       double mhzAt (int x) const;
       int xOf (double mhz) const;
       void clear ();
-      Q_SIGNAL void picked (double mhz);
+      Q_SIGNAL void picked (double mhz, QString const& call);
 
     protected:
       void paintEvent (QPaintEvent *) override;
@@ -53,6 +55,7 @@ namespace nbm
       double center_ {0}, low_ {0}, high_ {0};
       float floor_ {0};
       QVector<Mark> marks_;
+      QVector<QPair<QRect, Mark>> drawn_;      // i nominativi a video, per il doppio clic
     };
 
     class Window final : public QMainWindow
@@ -66,7 +69,8 @@ namespace nbm
       Q_SLOT void addLine (nbm::mskmap::Line line, bool isNew);
       Q_SLOT void setState (nbm::mskmap::State state);
       Q_SLOT void addSpectrum (QVector<float> power, double centerMHz);
-      void tune (double mhz);
+      // call vuoto = solo la frequenza (clic sulla banda dove non c'e' un nominativo)
+      void tune (double mhz, QString const& call = {}, QString const& grid = {});
 
     private:
       struct Station {QString grid; double mhz {0}; int best {-99}, pings {0}; qint64 last {0}; int row {-1};};
@@ -75,6 +79,7 @@ namespace nbm
       void refreshStations ();
       void clearAll ();
       void say (QString const&, bool bad = false);
+      void tellHeard (QString const& call, QString const& grid, Line const&);
       void writeLog (Line const&);
       void flushLog (bool all);
 
@@ -90,6 +95,8 @@ namespace nbm
       QHash<int, int> rowOf_;                  // id del ping -> riga
       int firstRow_ {0};                       // righe tolte dall'inizio
       QHash<QString, Station> heard_;
+      struct Told {qint64 hz {0}, ms {0};};
+      QHash<QString, Told> told_;              // voce 851: stazioni gia' dette a NBMODES
       struct Open {Line line; qint64 at;};
       QVector<Open> pending_;                  // ping ancora aperti: nel file si scrivono quando non cambiano piu'
       double center_ {0};

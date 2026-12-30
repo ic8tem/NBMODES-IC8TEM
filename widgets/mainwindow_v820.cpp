@@ -8,6 +8,7 @@
 #include "Configuration.hpp"
 #include "Logger.hpp"
 #include "Network/NbmQsyLink.hpp"
+#include "Radio.hpp"
 #include "models/Bands.hpp"
 #include "models/FrequencyList.hpp"
 #include "widgets/NbmPingDisplay.hpp"
@@ -19,6 +20,7 @@
 #include <QPointer>
 #include <QScopedValueRollback>
 #include <QStandardPaths>
+#include <QStatusBar>
 #include <QTimer>
 #include <memory>
 
@@ -50,9 +52,10 @@ void MainWindow::nbmQsyServerSetup ()
           auto const obey = [this, c] {
               if (c->bytesAvailable () > 4096) return c->abort ();
               if (!c->canReadLine ()) return;
-              auto const hz = nbm::qsylink::wanted (c->readLine ());
+              auto const o = nbm::qsylink::parse (c->readLine ());
+              if (o.heard) return nbmHeardByMskmap (o.hz, o.df, o.db, o.call, o.grid);
               QPointer<QLocalSocket> const alive {c};
-              auto const why = hz ? nbmQsyFromMskmap (hz) : tr ("This frequency is not valid");
+              auto const why = o.hz ? nbmQsyFromMskmap (o.hz, o.call, o.grid) : tr ("This frequency is not valid");
               if (!alive) return;              // un avviso aperto dal cambio di modo ha fatto girare gli eventi, e MSKMAP se n'e' andato
               c->write (nbm::qsylink::line ({{"what", "qsy"}, {"ok", why.isEmpty ()}, {"text", why}}));
               c->flush ();
@@ -65,7 +68,19 @@ void MainWindow::nbmQsyServerSetup ()
     QTimer::singleShot (6000, this, [this] {nbmQsyCheck (qEnvironmentVariable ("NBM_QSY_CHECK"));});
 }
 
-QString MainWindow::nbmQsyFromMskmap (qint64 hz)
+// voce 851 (30/12, IC8TEM: un avviso per «Tutte le stazioni» che MSKMAP sente fuori dalla frequenza): nel posto degli avvisi brevi,
+// e resta in Aiuto › Ultimi avvisi. Quella sulla frequenza dell'operatore si decodifica gia' qui
+void MainWindow::nbmHeardByMskmap (qint64 hz, int df, int db, QString const& call, QString const& grid)
+{
+  if (m_closing || !hz || Radio::base_callsign (call) == Radio::base_callsign (m_config.my_callsign ())) return;
+  if (m_mode == "MSK144" && qAbs (hz - qint64 (m_operatingFrequency.rx ())) < 500) return;
+  auto const text = QStringLiteral ("MSKMAP: %1 %2 MHz, DF %3%4, %5 dB").arg (grid.isEmpty () ? call : call + ' ' + grid)
+    .arg (hz / 1e6, 0, 'f', 3).arg (df > 0 ? QStringLiteral ("+") : QString {}).arg (df).arg (db);
+  LOG_INFO (text.toStdString ());
+  showStatusMessage (text);
+}
+
+QString MainWindow::nbmQsyFromMskmap (qint64 hz, QString const& call, QString const& grid)
 {
   if (m_closing) return tr ("NBMODES is closing");
   if (m_transmitting || m_tune || g_iptt == 1 || m_auto || ui->autoButton->isChecked () || m_tx_when_ready)
@@ -106,7 +121,19 @@ QString MainWindow::nbmQsyFromMskmap (qint64 hz)
       m_msk144basefreq = row >= 0 ? list->index (row, FrequencyList_v2_101::frequency_column).data (Qt::EditRole).value<Frequency> () : Frequency (hz);
       if (!m_msk144basefreq) m_msk144basefreq = Frequency (hz);
     }
-  LOG_INFO ("MSKMAP: radio su " << hz << " Hz");
+  LOG_INFO ("MSKMAP: radio su " << hz << " Hz" << (call.isEmpty () ? std::string {} : ", DX " + (call + ' ' + grid).toStdString ()));
+  // voce 851 (30/12, IC8TEM: «Frequenza e nominativo»): il DX pronto, coi messaggi da Tx1. Abilita TX resta spento: lo accende lui.
+  // Senza locatore dal ping, quello di CALL3.TXT
+  if (!call.isEmpty ())
+    {
+      if (ui->dxCallEntry->text () != call) ui->dxCallEntry->setText (call);
+      if (!grid.isEmpty () && !ui->dxGridEntry->text ().startsWith (grid)) ui->dxGridEntry->setText (grid);
+      lookup ();
+      genStdMsgs (m_rpt);
+      m_ntx = 1;
+      m_QSOProgress = REPLYING;
+      ui->txrb1->setChecked (true);
+    }
   return {};
 }
 
@@ -138,9 +165,18 @@ void MainWindow::nbmQsyCheck (QString const& file)
       ask ("non e' una richiesta\n");
       QTimer::singleShot (1500, this, [=] {
           check (QStringLiteral ("una riga sbagliata si rifiuta"), !answer->isEmpty () && !ok () && m_operatingFrequency.rx () == start);
-          ask (order (wanted));
+          ask (nbm::qsylink::line ({{"cmd", "qsy"}, {"hz", double (wanted)}, {"call", "I1ABC"}, {"grid", "JN45"}}));
         });
       QTimer::singleShot (6000, this, [=] {
+          // voce 851: nominativo e locatore scritti, Tx1 pronto, TX spenta
+          check (QStringLiteral ("il DX e' scritto: ") + ui->dxCallEntry->text () + ' ' + ui->dxGridEntry->text () + ", " + ui->tx1->text (),
+                 ui->dxCallEntry->text () == "I1ABC" && ui->dxGridEntry->text ().startsWith ("JN45") && ui->tx1->text ().contains ("I1ABC")
+                 && ui->txrb1->isChecked () && m_ntx == 1 && !m_auto && !ui->autoButton->isChecked () && !m_transmitting);
+          nbmHeardByMskmap (wanted, 0, 3, "I2DEF", "JN45");
+          bool const quiet = !statusBar ()->currentMessage ().contains ("I2DEF");
+          nbmHeardByMskmap (wanted + 8000, -120, 3, "I2DEF", "JN45");
+          check (QStringLiteral ("l'avviso c'e' solo per le altre frequenze: ") + statusBar ()->currentMessage (),
+                 quiet && statusBar ()->currentMessage () == "MSKMAP: I2DEF JN45 144.370 MHz, DF -120, 3 dB");
           check (QStringLiteral ("radio su 144,362 in MSK144"), ok () && m_mode == "MSK144" && m_operatingFrequency.rx () == wanted);
           check (QStringLiteral ("Abilita TX resta spento"), !m_auto && !m_transmitting && !m_tune && g_iptt != 1);
           check (QStringLiteral ("il CQ torna sulla chiamata dei 2 m, non sui 20 m: %1").arg (m_msk144basefreq), m_msk144basefreq / 1000000 == 144);

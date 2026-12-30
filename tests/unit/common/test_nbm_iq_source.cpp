@@ -349,8 +349,12 @@ private Q_SLOTS:
 
     QVERIFY (!nbm::iqprograms::starting ("mskmap"));
     NbmIqLaunch::current ().quiet = true;
+    s.setValue ("NbmSource/CenterMHz", 50.270);  // voce 851: l'altra volta era in 6 m, si riparte dai 2 m
+    s.sync ();
     nbm::IqSource source {ini (), IqProgram::Mskmap, {}, true};
     source.start ();
+    s.sync ();
+    QCOMPARE (s.value ("NbmSource/CenterMHz").toDouble (), 144.350);
     QVERIFY (nbm::iqprograms::starting ("mskmap"));
     QVERIFY (!nbm::iqprograms::starting (true) && !nbm::iqprograms::starting (false));
   }

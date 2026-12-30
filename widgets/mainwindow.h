@@ -2732,7 +2732,9 @@ private:
   QLocalServer * m_nbmQsyServer {nullptr};
   void nbmQsyServerSetup ();
   QString nbmQsyServerName () const;
-  QString nbmQsyFromMskmap (qint64 hz);          // vuoto = fatto, se no perche' no
+  // vuoto = fatto, se no perche' no. Con call scrive anche nominativo e locatore del DX, senza accendere la TX (voce 851)
+  QString nbmQsyFromMskmap (qint64 hz, QString const& call = {}, QString const& grid = {});
+  void nbmHeardByMskmap (qint64 hz, int df, int db, QString const& call, QString const& grid);
   void nbmQsyCheck (QString const& file);        // prova senza schermo (ctest test_wsjtx_mskmap_qsy)
   // voce 817 (widgets/mainwindow_v817.cpp): avviso con l'Hound sulla frequenza di chiamata FT8
   nbm::houndfreq::Watch m_nbmHoundFreq;

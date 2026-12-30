@@ -132,6 +132,7 @@ namespace nbm
     {
       fall_.fill (colour (0));
       marks_.clear ();
+      drawn_.clear ();
       update ();
     }
 
@@ -221,6 +222,7 @@ namespace nbm
       QVector<Mark> fresh = marks_;
       std::sort (fresh.begin (), fresh.end (), [] (Mark const& l, Mark const& r) {return l.ms > r.ms;});
       QVector<QRect> used;
+      drawn_.clear ();
       for (auto const& m : fresh)
         {
           int const x = xOf (m.mhz), w = fontMetrics ().horizontalAdvance (m.call) + 8;
@@ -230,6 +232,7 @@ namespace nbm
           while (hit () && r.bottom () < height ()) r.translate (0, h + 4);
           if (r.bottom () >= height ()) continue;
           used << r;
+          drawn_.push_back ({r, m});
           p.setOpacity (now - m.ms < 120000 ? 1.0 : 0.55);
           p.setPen (QColor {255, 235, 120});
           p.drawLine (x, top, x, r.top ());
@@ -240,7 +243,10 @@ namespace nbm
 
     void Band::mouseDoubleClickEvent (QMouseEvent * e)
     {
-      if (center_ > 0 && e->button () == Qt::LeftButton) Q_EMIT picked (mhzAt (e->pos ().x ()) - Audio / 1e6);
+      if (center_ <= 0 || e->button () != Qt::LeftButton) return;
+      // sul nominativo vale la frequenza della stazione, non il punto della targhetta
+      for (auto const& d : drawn_) if (d.first.contains (e->pos ())) return void (Q_EMIT picked (d.second.mhz - Audio / 1e6, d.second.call));
+      Q_EMIT picked (mhzAt (e->pos ().x ()) - Audio / 1e6, {});
     }
 
     void Band::mouseMoveEvent (QMouseEvent * e)
@@ -338,16 +344,21 @@ namespace nbm
       h->addSpacing (16);
       h->addWidget (onlyCq_);
       h->addStretch (1);
-      answer_ = new QLabel {tr ("Double-click a station to move NBMODES to its frequency")};
+      answer_ = new QLabel {tr ("Double-click a station: NBMODES goes to its frequency with its callsign. It does not transmit")};
       answer_->setObjectName (QStringLiteral ("mskAnswer"));
       h->addWidget (answer_);
       status_ = new QLabel {tr ("Waiting for the receiver")};
       status_->setObjectName (QStringLiteral ("mskStatus"));
       v->addWidget (status_);
 
-      connect (band_, &Band::picked, this, &Window::tune);
-      connect (pings_, &QTableWidget::cellDoubleClicked, this, [this] (int row, int) {tune (pings_->item (row, PFreq)->data (Qt::UserRole).toDouble ());});
-      connect (stations_, &QTableWidget::cellDoubleClicked, this, [this] (int row, int) {tune (stations_->item (row, SFreq)->data (Qt::UserRole).toDouble ());});
+      connect (band_, &Band::picked, this, [this] (double mhz, QString const& call) {tune (mhz, call, heard_.value (call).grid);});
+      connect (pings_, &QTableWidget::cellDoubleClicked, this, [this] (int row, int) {
+          auto const call = senderOf (pings_->item (row, PMessage)->text ()).call;
+          tune (pings_->item (row, PFreq)->data (Qt::UserRole).toDouble (), call, heard_.value (call).grid);
+        });
+      connect (stations_, &QTableWidget::cellDoubleClicked, this, [this] (int row, int) {
+          tune (stations_->item (row, SFreq)->data (Qt::UserRole).toDouble (), stations_->item (row, SCall)->text (), stations_->item (row, SGrid)->text ());
+        });
 
       connect (&socket_, &QLocalSocket::connected, this, [this] {
           socket_.write (order_);
@@ -412,12 +423,37 @@ namespace nbm
       answer_->setStyleSheet (bad ? QStringLiteral ("color:#d04040") : QString {});
     }
 
-    void Window::tune (double mhz)
+    // voce 851 (30/12, IC8TEM: avviso in NBMODES per «Tutte le stazioni»): una volta per stazione, e di nuovo se cambia frequenza o
+    // torna dopo dieci minuti di silenzio. A ogni ping sarebbe un avviso continuo. A NBMODES chiuso non succede niente
+    void Window::tellHeard (QString const& call, QString const& grid, Line const& l)
+    {
+      auto& t = told_[call];
+      qint64 const hz = qsylink::dialFor (l.mhz), before = t.ms;
+      t.ms = std::max (t.ms, l.utcMs + l.ms);
+      if (t.hz == hz && l.utcMs - before < 600000) return;
+      t.hz = hz;
+      QJsonObject o {{"cmd", "heard"}, {"hz", double (hz)}, {"df", qsylink::dfOf (l.mhz)}, {"db", l.db}, {"call", call}};
+      if (!grid.isEmpty ()) o["grid"] = grid;
+      auto * s = new QLocalSocket {this};
+      connect (s, &QLocalSocket::connected, s, [s, o] {
+          s->write (qsylink::line (o));
+          s->flush ();
+          s->disconnectFromServer ();
+        });
+      connect (s, &QLocalSocket::disconnected, s, &QObject::deleteLater);
+      connect (s, &QLocalSocket::errorOccurred, s, &QObject::deleteLater);
+      s->connectToServer (qsyServer_);
+    }
+
+    void Window::tune (double mhz, QString const& call, QString const& grid)
     {
       if (!(mhz > 0)) return;
       socket_.abort ();
       noAnswer_.start (4000);
-      order_ = qsylink::line ({{"cmd", "qsy"}, {"hz", double (qsylink::dialFor (mhz))}});
+      QJsonObject o {{"cmd", "qsy"}, {"hz", double (qsylink::dialFor (mhz))}};
+      if (!call.isEmpty ()) o["call"] = call;
+      if (!call.isEmpty () && !grid.isEmpty ()) o["grid"] = grid;
+      order_ = qsylink::line (o);
       say (tr ("Asking NBMODES…"));
       socket_.connectToServer (qsyServer_);
     }
@@ -521,6 +557,7 @@ namespace nbm
       s.pings += isNew;
       s.last = std::max (s.last, l.utcMs + l.ms);
       band_->mark (who.call, l.mhz + Audio / 1e6);
+      tellHeard (who.call, s.grid, l);
       refreshStations ();
     }
 
@@ -577,6 +614,7 @@ namespace nbm
       rowOf_.clear ();
       firstRow_ = 0;
       heard_.clear ();
+      told_.clear ();
       band_->clear ();
     }
 

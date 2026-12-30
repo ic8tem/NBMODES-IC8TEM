@@ -239,11 +239,13 @@ private Q_SLOTS:
     auto const name = "nbm-mskmap-prova-" + QUuid::createUuid ().toString (QUuid::WithoutBraces);
     QLocalServer nbmodes;
     QVERIFY (nbmodes.listen (name));
-    QByteArray got, answer = nbm::qsylink::line ({{"what", "qsy"}, {"ok", true}});
+    QByteArray got, news, answer = nbm::qsylink::line ({{"what", "qsy"}, {"ok", true}});
     connect (&nbmodes, &QLocalServer::newConnection, this, [&] {
         auto * c = nbmodes.nextPendingConnection ();
-        connect (c, &QLocalSocket::readyRead, this, [&got, &answer, c] {
-            got += c->readAll ();
+        connect (c, &QLocalSocket::readyRead, this, [&got, &news, &answer, c] {
+            auto const l = c->readAll ();
+            if (l.contains ("heard")) return void (news += l);
+            got += l;
             c->write (answer);
             c->flush ();
           });
@@ -251,11 +253,26 @@ private Q_SLOTS:
     Window w {file ("d.ini"), {}, 0, true, name};
     w.addLine (line (1, "CQ I1ABC JN45", 144.36230), true);
     auto * text = part<QLabel> (w, "mskAnswer");
+    // voce 851: ogni stazione si dice a NBMODES una volta sola, e di nuovo se cambia frequenza
+    QTRY_COMPARE (news.count ('\n'), 1);
+    auto const h = nbm::qsylink::parse (news);
+    QVERIFY (h.heard && h.hz == 144362000 && h.df == 300 && h.call == "I1ABC" && h.grid == "JN45");
+    QCOMPARE (nbm::qsylink::wanted (news), qint64 (0));                   // sentita non vuol dire spostati
+    w.addLine (line (2, "IC8TEM I1ABC +05", 144.36230), true);
+    w.addLine (line (3, "IC8TEM I1ABC +05", 144.37000), true);
+    QTRY_COMPARE (news.count ('\n'), 2);
+    QTest::qWait (200);
+    QCOMPARE (news.count ('\n'), 2);
+    QVERIFY (news.contains ("144370000"));
+    w.addLine (line (4, "IC8TEM I1ABC +05", 144.36230), true);
+    QTRY_COMPARE (news.count ('\n'), 3);
     Q_EMIT part<QTableWidget> (w, "mskStations")->cellDoubleClicked (0, 0);
     QTRY_VERIFY (text->text ().contains ("moving to 144.362"));
     QCOMPARE (nbm::qsylink::wanted (got), qint64 (144362000));
-    // nella richiesta c'e' solo la frequenza: niente che possa far trasmettere
-    QCOMPARE (QJsonDocument::fromJson (got).object ().keys (), (QStringList {"cmd", "hz"}));
+    // nella richiesta ci sono frequenza, nominativo e locatore: niente che possa far trasmettere
+    QCOMPARE (QJsonDocument::fromJson (got).object ().keys (), (QStringList {"call", "cmd", "grid", "hz"}));
+    QCOMPARE (nbm::qsylink::parse (got).call, QString {"I1ABC"});
+    QCOMPARE (nbm::qsylink::parse (got).grid, QString {"JN45"});
 
     answer = nbm::qsylink::line ({{"what", "qsy"}, {"ok", false}, {"text", "Enable Tx"}});
     Q_EMIT part<QTableWidget> (w, "mskPings")->cellDoubleClicked (0, 0);
@@ -271,6 +288,10 @@ private Q_SLOTS:
   {
     for (auto const * bad : {"", "{}", "ciao", "{\"cmd\":\"tx\",\"hz\":144360000}", "{\"cmd\":\"qsy\"}", "{\"cmd\":\"qsy\",\"hz\":-5}", "{\"cmd\":\"qsy\",\"hz\":7074000}"})
       QVERIFY2 (!nbm::qsylink::wanted (bad), bad);
+    // un nominativo o un locatore che non lo e' non arriva ai campi del QSO; una stazione sentita senza nominativo non vale
+    auto const o = nbm::qsylink::parse ("{\"cmd\":\"qsy\",\"hz\":144360000,\"call\":\"CUD6 GJ\",\"grid\":\"ZZ99\"}");
+    QVERIFY (o.hz == 144360000 && o.call.isEmpty () && o.grid.isEmpty ());
+    QCOMPARE (nbm::qsylink::parse ("{\"cmd\":\"heard\",\"hz\":144360000}").hz, qint64 (0));
     QVERIFY (nbm::qsylink::serverName ({}, false) != nbm::qsylink::serverName ({}, true));
     QVERIFY (nbm::qsylink::serverName ({}, true) != nbm::qsylink::serverName ("due", true));
   }

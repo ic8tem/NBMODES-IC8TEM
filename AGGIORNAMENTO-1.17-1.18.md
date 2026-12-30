@@ -3,6 +3,7 @@
 Elenco per voce di lavoro. Fra parentesi chi l'ha chiesto. Le decisioni di IC8TEM sono in `docs/REQUISITI-IC8TEM.md`.
 
 - **Voci 811 e 824 (IC8TEM):** LiveCQ di N6NU, invio delle proprie decodifiche Q65 e JT65 e lettura di quelle dell'ultima ora. Spento di serie. Da provare col sito vero.
+- **Voce 851 (IC8TEM):** MSKMAP parte sempre in 2 m; il doppio clic scrive in NBMODES anche nominativo e locatore, a TX spenta; ogni stazione sentita su un'altra frequenza dà un avviso breve. Prove `test_nbm_mskmap_window`, `test_wsjtx_mskmap_qsy`.
 - **Voce 813 (IC8TEM):** MAP65 e QMAP con RTL-SDR, Airspy, Airspy HF+, HackRF, SoapySDR e HPSDR; due antenne con RSPduo, SoapySDR, HPSDR e schede a 4 ingressi; finestra di scelta all'avvio, Linrad di serie. Da provare coi ricevitori veri.
 - **Voce 814 (IC8TEM):** confronto con WSJT-X 3.2; in FT8 tolti i rapporti inventati nelle righe lette coi modelli del periodo prima, e il rapporto ripetuto quando il corrispondente l'ha già confermato.
 - **Voce 815 (IC8TEM):** ogni comando in tutte le viste; quelli di un modo solo in quel modo. Prova `test_wsjtx_comandi_ovunque`.

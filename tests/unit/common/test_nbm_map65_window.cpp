@@ -480,6 +480,22 @@ private Q_SLOTS:
     QCOMPARE (b.get<QDoubleSpinBox> ("nbmMap65Center")->value (), 144.340);
   }
 
+  // voce 851, IC8TEM: MSKMAP parte «Sempre 2 metri»; chi sceglie un'altra banda prima di premere trova quella
+  void mskmapStartsOnTwoMetres ()
+  {
+    for (bool const byHand : {false, true})
+      {
+        Bench b;
+        b.open ();
+        auto * band = b.get<QComboBox> ("nbmMap65Band");
+        band->setCurrentIndex (0);
+        QCOMPARE (b.get<QDoubleSpinBox> ("nbmMap65Center")->value (), 50.190);
+        if (byHand) Q_EMIT band->activated (0);
+        b.button ("Open MSKMAP")->click ();
+        QCOMPARE (b.get<QDoubleSpinBox> ("nbmMap65Center")->value (), byHand ? 50.270 : 144.350);
+      }
+  }
+
   void qmapNotIncluded ()
   {
     Bench b {{}, false};

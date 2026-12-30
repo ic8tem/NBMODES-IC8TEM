@@ -127,6 +127,7 @@ namespace nbm
     static bool starting (Program const& p);   // ferma alla sua finestra della fonte
     void useCentre (bool msk);     // il centro dell'MSK144 o quello dell'EME: due frequenze diverse della stessa banda
     bool msk_ {false};
+    bool bandByHand_ {false};       // voce 851: banda scelta dall'operatore dopo aver aperto la finestra
     QCheckBox * send_;
     QCheckBox * hold_;
     QComboBox * computer_;

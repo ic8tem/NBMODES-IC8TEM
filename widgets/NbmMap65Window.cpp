@@ -320,6 +320,7 @@ namespace nbm
         refreshNeeds ();
         changed ();
       });
+    connect (band_, QOverload<int>::of (&QComboBox::activated), this, [this] {bandByHand_ = true;});
     connect (band_, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this] (int i) {
         if (loading_ || i < 0) return;
         {
@@ -567,7 +568,15 @@ namespace nbm
     // voce 820: il ricevitore e' uno. Se gli altri sono chiusi va dove serve a questo programma; se no resta dov'e'
     bool alone = true;
     for (auto const& o : programs_) if (&o != &p && (portBusy (o.port) || o.phase == Program::Starting || starting (o))) alone = false;   // anche ferma al suo popup
-    if (alone && !portBusy (p.port)) useCentre (&p == &programs_[2]);
+    if (alone && !portBusy (p.port))
+      {
+        useCentre (&p == &programs_[2]);
+        // voce 851 (30/12, IC8TEM: MSKMAP parte «Sempre 2 metri»): qualunque banda sia rimasta dall'altra volta. Chi ne ha appena scelta
+        // una qui, prima di premere, trova quella; con la IF il centro lo da' la radio
+        int const two = iqreceivers::bandOf (144.350);
+        if (&p == &programs_[2] && !bandByHand_ && !tap_->choice ().on && band_->currentIndex () != two) band_->setCurrentIndex (two);
+        if (&p == &programs_[2]) bandByHand_ = false;
+      }
     p.failed = false;
     // voce 639: un secondo MAP65 rovina le decodifiche del primo (stesso blocco di memoria) e vuole un altro giga e mezzo di RAM
     p.other = &p == &programs_[0] && !portBusy (p.port) && env_.map65Running ();

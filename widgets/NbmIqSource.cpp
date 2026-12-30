@@ -760,6 +760,14 @@ namespace nbm
     starting_->tryLock (200);
     bool const fixed = !fixed_.isEmpty ();
     now_ = IqChoice::load (settings_, program_, fixed);
+    // voce 851 (30/12, IC8TEM: MSKMAP parte «Sempre 2 metri»): la finestra d'avvio propone i 2 m anche se l'altra volta era in 6 m.
+    // Con la IF il centro lo da' la radio
+    if (!fixed && program_ == IqProgram::Mskmap && !now_.tap.on && iqreceivers::bandOf (now_.centerMHz) != iqreceivers::bandOf (144.350))
+      {
+        settings_.setValue (key ("CenterMHz"), 144.350);
+        settings_.setValue (key ("LoMHz"), 0.0);              // era il transverter di un'altra banda
+        now_ = IqChoice::load (settings_, program_, fixed);
+      }
     if (fixed) now_.kind = IqChoice::Network;
     else if (now_.kind == IqChoice::Sdr) adopt (now_, client_.running (300), settings_);
     if (now_.ask && !NbmIqLaunch::current ().quiet)

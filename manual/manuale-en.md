@@ -5830,10 +5830,12 @@ centre, at 384 kS/s up to 146 kHz. At 96 kS/s it must be on the centre.
 
 **MSKMAP** is a separate program, like MAP65 and QMAP, but for **MSK144**. It decodes all the stations within about 88 kHz at once, also those away from the calling frequency or from the one your radio is on. It needs an SDR: the audio of the radio only carries one frequency.
 
-1. In this same window choose the receiver and the band and press **Open MSKMAP**. If MAP65 and QMAP are closed, the receiver goes by itself where MSK144 is used: centre 144.350 on 2 m and 50.270 on 6 m. You can change it, and it is remembered separately.
+1. In this same window choose the receiver and the band and press **Open MSKMAP**. If MAP65 and QMAP are closed, the receiver goes by itself where MSK144 is used: centre 144.350 on 2 m and 50.270 on 6 m. You can change it, and it is remembered separately. MSKMAP always starts again on **2 m**: for another band choose it here before pressing.
 2. The band scrolls at the top, with the callsigns on their frequencies. Below are the pings, on the left, and the stations, on the right.
-3. **Double-click** a station, a ping or the band: NBMODES moves to that frequency in MSK144. It **never transmits by itself**, and if you are transmitting, *Enable Tx* is on or an automatic call is armed (for example W&P) it does not move: MSKMAP says so in red.
+3. **Double-click** a station, a ping or the band: NBMODES moves to that frequency in MSK144, writes callsign and locator and gets Tx1 ready. You turn *Enable Tx* on: it **never transmits by itself**, and if you are transmitting, *Enable Tx* is on or an automatic call is armed (for example W&P) it does not move: MSKMAP says so in red.
 4. **Decode from … to** narrows the range to decode: on a slow PC it uses less CPU. **All** goes back to the whole range. **Only CQ** shows only the CQs.
+
+When MSKMAP hears a station away from your frequency, NBMODES shows it among the short notices, for example «MSKMAP: I1ABC JN45 144.362 MHz, DF +300, 5 dB». One notice per station, and a new one if it changes frequency or comes back after ten minutes. They stay in *Help › Last notices*.
 
 **Radio MHz** is the frequency to set on the radio, on the whole kHz. **DF** is how many Hz the signal is away from 1500 Hz audio: the Doppler, plus the frequency error of the two radios. For example, a signal centred on 144.3487 is radio on 144.347 with DF +200. Double-clicking goes to the whole kHz and does not chase the Doppler. MSKMAP searches up to 500 Hz each way, like *F Tol* at its maximum: if you have narrowed it in NBMODES, a signal with a larger DF is not decoded there.
 
