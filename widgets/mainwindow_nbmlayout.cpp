@@ -1786,7 +1786,9 @@ namespace
   // avviso a piu' righe porta il minimo a 800 px, con tre righe la finestra cresceva ancora (900 px su uno schermo da 768)
   bool nbmJtdxLow (QWidget const * filt, int h)
   {
-    return h < 800 || (filt && h < 860 && filt->property ("nbmLowEntry").toBool ());
+    // 30/12, voce 852: con la barra tirata a destra la griglia in alto ha piu' righe; con tre righe di filtri in MSK144 il minimo era
+    // 836 px, e da una finestra grande a 1366x768 restava li'
+    return h < 800 || (filt && h < 860 && filt->property ("nbmLowEntry").toBool ()) || (filt && h < 880 && filt->property ("nbmPulled").toBool ());
   }
 
   bool nbmJtdxFiltersOneRow (QWidget * filt, bool one)
@@ -10691,6 +10693,8 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                                : wanted < std::max (66 * digit, s->property ("nbmJtdxFullNeed").toInt () + 8) ? 1 : 0;
               if (pulled != was) s->setProperty ("nbmJtdxPulled", pulled);
               bool const tight = narrow || pulled;
+              if (auto * filters = findChild<QWidget *> (QStringLiteral ("nbmJtdxFilters")); filters && filters->property ("nbmPulled").toBool () != (pulled > 0))
+                filters->setProperty ("nbmPulled", pulled > 0);   // nbmJtdxLow
               if (auto * c = findChild<QPushButton *> (QStringLiteral ("nbmJtdxHlColour")))
                 {
                   QString const text = tight ? QString {} : tr ("Colour");
@@ -10708,7 +10712,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
               // (1024x768 al 125%: 84 px). Il campo tiene il posto di «IK0NHT/PM» e della «×»; uscendo torna il minimo di prima (borrow)
               setMin (ui->dxCallEntry, ui->dxCallEntry->fontMetrics ().horizontalAdvance (QStringLiteral ("IK0NHT/PM")) + 8 + nbm::BoxClear::room ());
               if (auto * w = findChild<QWidget *> (QStringLiteral ("nbmJtdxHideFilters"))) w->setVisible (!tight);
-              // finestra stretta e bassa: le opzioni di ascolto (due righe) restano nel menu Decodifica, e Tx1-Tx6 entrano
+              // finestra stretta (o barra tirata a destra, voce 852) e bassa: le opzioni di ascolto (due righe) restano nel menu Decodifica, e Tx1-Tx6 entrano
               // (basta che la finestra sia al suo minimo con le due righe dentro: con una soglia fissa erano loro a tenerla alta)
               // Un conto solo per tutte e due le cose (le righe della griglia in alto si avvicinano, da 3 px a 1, e le opzioni si nascondono):
               // con due conti si rincorrevano. 40 px di anticipo: stringendo in un colpo la finestra resta ferma al minimo di prima. «full» è il minimo con tutto dentro, qualunque sia lo stato di adesso
@@ -10716,7 +10720,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
               auto * g = m_nbmMock && m_nbmMock->jtdxTop ? qobject_cast<QGridLayout *> (m_nbmMock->jtdxTop->layout ()) : nullptr;
               // da nascoste vale l'altezza che avevano nella finestra stretta (due righe), se no andavano e venivano
               auto * in = w && w->parentWidget () ? w->parentWidget ()->layout () : nullptr;
-              if (w && !w->isHidden () && narrow) w->setProperty ("nbmJtdxTall", std::max (w->minimumHeight (), w->minimumSizeHint ().height ()) + (in ? std::max (0, in->spacing ()) : 6));
+              if (w && !w->isHidden () && tight) w->setProperty ("nbmJtdxTall", std::max (w->minimumHeight (), w->minimumSizeHint ().height ()) + (in ? std::max (0, in->spacing ()) : 6));
               int gain = 0;
               if (g)
                 {
@@ -10726,8 +10730,8 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                   gain = 2 * std::max (0, rows.size () - 1);
                 }
               int const full = minimumSizeHint ().height () + (w && w->isHidden () ? w->property ("nbmJtdxTall").toInt () : 0) + (g && g->verticalSpacing () == 1 ? gain : 0);
-              if (int const gap = height () < 640 || (narrow && height () < std::max (700, full + 40)) ? 1 : 3; g && g->verticalSpacing () != gap) g->setVerticalSpacing (gap);
-              if (bool const want = !(narrow && height () < std::max (700, full + 40)); w && w->isHidden () == want) w->setVisible (want);
+              if (int const gap = height () < 640 || (tight && height () < std::max (700, full + 40)) ? 1 : 3; g && g->verticalSpacing () != gap) g->setVerticalSpacing (gap);
+              if (bool const want = !(tight && height () < std::max (700, full + 40)); w && w->isHidden () == want) w->setVisible (want);
             };
           // il divisore deve dare al pannello proprio quella larghezza (niente striscia vuota accanto)
           auto fitBand = [this] {

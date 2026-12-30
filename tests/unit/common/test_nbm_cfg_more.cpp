@@ -286,7 +286,7 @@ private Q_SLOTS:
     auto * search = dialog_->findChild<QLineEdit *> ("nbmSettingsSearchEdit");
     QVERIFY (search);
     QTest::keyClicks (search, "Frequency Calibration");
-    QTest::keyClick (search, Qt::Key_Escape);
+    if (auto * list = QApplication::activePopupWidget ()) list->hide ();   // con l'elenco aperto Invio lo gestisce il QCompleter
     QTest::keyClick (search, Qt::Key_Return);
     for (int k = 0; k < 4; ++k) QCoreApplication::processEvents ();
     QCOMPARE (tabs->currentWidget ()->objectName (), QString {"frequencies_tab"});
