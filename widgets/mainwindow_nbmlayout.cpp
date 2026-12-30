@@ -707,6 +707,11 @@ struct MainWindow::NbmMockup
   int fitTurns {0}, fitQuiet {0};                        // passate fatte a finestra ferma, finche' la disposizione non cambia piu'
   bool splitRestored {false};
   QString fitKey;                          // modo/pagina/carattere delle misure in cache
+  // IC8TEM-Claude (30/12, voce 834): le misure gia' fatte, per chiave e per contenuto della scheda (nbmCardContents). Il
+  // riquadro «TX ss» cambia la chiave a ogni TX: le 15 forme si rimisuravano all'inizio e alla fine di ogni trasmissione
+  struct CardMeasures {int needW[5][3], needH[5][3], needs[5], rowInfo, rowCmd, rowCmdNarrow, rowBig, rowVol, rowVolNarrow;};
+  QHash<QString, CardMeasures> measured;
+  void forgetMeasures () {fitKey.clear (); measured.clear ();}   // e' cambiata la vista: niente di vecchio vale piu'
   int remeasureReal {-1};                  // voce 322: minimo vero della scheda all'ultima misura rifatta (niente giri a vuoto)
   bool measuring {false};                    // voce 819: si misurano le forme della scheda (nbmCheckCmdJoin)
   QList<int> sizesLeft;                    // misure del divisore nelle due disposizioni
@@ -6909,7 +6914,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   connect (mk.timer, &QTimer::timeout, this, &MainWindow::nbmRefreshMockup);
   // IC8TEM-Claude (4/12, layout banda a tutta altezza): un cambio di modo cambia la larghezza dei
   // comandi; con le misure in cache il controllo costa solo qualche confronto
-  connect (mk.timer, &QTimer::timeout, this, [this] {nbmFitMainArrangementSoon ();});
+  connect (mk.timer, &QTimer::timeout, this, [this] {if (!isMinimized ()) nbmFitMainArrangementSoon ();});   // voce 834: ridotta a icona non serve
   mk.timer->start (2000);
   connect (ui->RxFreqSpinBox, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int) {nbmRefreshMockup ();});
   nbmRefreshMockup ();
@@ -10700,7 +10705,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       // voce 98: in Attivita' di banda e Frequenza RX solo righe intere (la prima in alto era tagliata a meta')
       ui->decodedTextBrowser->setNbmWholeLines (true);
       ui->decodedTextBrowser2->setNbmWholeLines (true);
-      mk.fitKey.clear ();
+      mk.forgetMeasures ();
       nbmFitMainArrangementSoon ();
       LOG_INFO ("Disposizione JTDX applicata: Attivita' di banda a sinistra (49 caratteri), comandi"
                 " sopra e sotto Frequenza RX (voce 162: niente colonna a destra); " << mk.jtdxBorrowed.size () << " widget prestati");
@@ -10820,7 +10825,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
             });
         }
       else mk.jtdxSplit.clear ();   // partiti in JTDX: le misure salvate le rimette nbmFitMainArrangement
-      mk.fitKey.clear ();
+      mk.forgetMeasures ();
       nbmApplyCompact (mk.compactView);
       LOG_INFO ("Disposizione JTDX tolta: " << returned << " widget tornati al loro posto");
     }
@@ -11904,7 +11909,7 @@ void MainWindow::nbmApplyCompactSide (bool on)
       if (mk.rhCols && !mk.g19LhCols.isEmpty ()) mk.rhCols->setText (mk.g19LhCols);
       LOG_INFO ("Vista compatta G19 tolta: " << returned << " widget tornati al loro posto");
     }
-  mk.fitKey.clear ();
+  mk.forgetMeasures ();
   nbmRefreshCompactMa ();
   nbmFitMainArrangementSoon ();
 }
@@ -12971,6 +12976,16 @@ QString MainWindow::nbmTxSecsText () const
   return QStringLiteral ("TX ") + secs;
 }
 
+// voce 834: scritte di stato senza HTML per i suggerimenti, rifatte ogni 500 ms: quasi sempre sono le stesse di prima
+static QString nbmPlainText (QString const& html)
+{
+  static QHash<QString, QString> known;
+  auto it = known.constFind (html);
+  if (it != known.constEnd ()) return *it;
+  if (known.size () >= 64) known.clear ();
+  return *known.insert (html, QTextDocumentFragment::fromHtml (html).toPlainText ());
+}
+
 void MainWindow::nbmRefreshCompactBar ()
 {
   // IC8TEM-Claude (19/12, voce 528): a fine aggiornamento (qualunque uscita) la vista 1024 rinasconde quello che la compatta
@@ -12999,14 +13014,14 @@ void MainWindow::nbmRefreshCompactBar ()
       QString t = mk.statusAudio->text ();
       int const end = t.indexOf (QStringLiteral ("</b>"));
       set (mk.compactAudio, end > 0 ? t.left (end + 4) : t);
-      if (mk.compactAudio) mk.compactAudio->setToolTip (tr ("Audio level") + QStringLiteral (": ") + QTextDocumentFragment::fromHtml (t).toPlainText ());
+      if (mk.compactAudio) mk.compactAudio->setToolTip (tr ("Audio level") + QStringLiteral (": ") + nbmPlainText (t));
     }
   // voce 60: nella compatta «● CAT <porta>» (sotto). IC8TEM-Claude (11/12, voce 172, revisione): nella MSHV la scritta
   // puo' cedere il posto alla frequenza: lo stato della radio resta nel suggerimento, come nella compatta
   if (mk.statusCat && !mk.compactView && mk.compactCat && mk.compactCat->text () != mk.statusCat->text ())
     {
       mk.compactCat->setText (mk.statusCat->text ());
-      mk.compactCat->setToolTip (QTextDocumentFragment::fromHtml (mk.statusCat->text ()).toPlainText ());
+      mk.compactCat->setToolTip (nbmPlainText (mk.statusCat->text ()));
     }
   nbmFillCompactCombos (false);
   // IC8TEM-Claude (8/12, voce 60, G19): nella vista compatta titolo con istanza, banda e modo; nome dell'istanza solo nel
@@ -13030,7 +13045,7 @@ void MainWindow::nbmRefreshCompactBar ()
                                            "QProgressBar#nbmCompactLevel::chunk {background: %1; border-radius: 2px;}").arg (col[st]);
           if (mk.compactLevel->styleSheet () != css) mk.compactLevel->setStyleSheet (css);
           if (mk.compactLevel->value () != v) mk.compactLevel->setValue (v);
-          QString const tip = tr ("Audio level") + (mk.statusAudio ? QStringLiteral (": ") + QTextDocumentFragment::fromHtml (mk.statusAudio->text ()).toPlainText () : QString {});
+          QString const tip = tr ("Audio level") + (mk.statusAudio ? QStringLiteral (": ") + nbmPlainText (mk.statusAudio->text ()) : QString {});
           mk.compactLevel->setToolTip (tip);
           // voce 104: fascia stretta, il livello ha ceduto il posto (lo rimette il Fitter quando c'e' spazio)
           bool const lvYield = nbm::compactbar::Fitter::yielded (mk.compactLevel);
@@ -13055,7 +13070,7 @@ void MainWindow::nbmRefreshCompactBar ()
           set (mk.compactCat, none ? tr ("no radio").toHtmlEscaped ()
                                : QStringLiteral ("<b style='color:%1'>● CAT%2</b>").arg (online ? "#139650" : "#d93025")
                                      .arg (port.isEmpty () ? QString {} : QStringLiteral (" ") + port.toHtmlEscaped ()));
-          if (mk.statusCat) mk.compactCat->setToolTip (QTextDocumentFragment::fromHtml (mk.statusCat->text ()).toPlainText ());
+          if (mk.statusCat) mk.compactCat->setToolTip (nbmPlainText (mk.statusCat->text ()));
         }
       if (mk.g19)
         {
@@ -13121,7 +13136,7 @@ void MainWindow::nbmRefreshCompactBar ()
           level = QStringLiteral ("<span style='color:#94a3b8'>RX</span> <b style='color:%1'>%2 dB %3</b><span style='color:#5a6478'>%4</span>")
               .arg (col[st]).arg (nbmShownAudioDb ()).arg (QString {n, QChar (0x25AE)}).arg (QString {9 - n, QChar (0x25AF)});
         }
-      QString const tip = tr ("Audio level") + (mk.statusAudio ? QStringLiteral (": ") + QTextDocumentFragment::fromHtml (mk.statusAudio->text ()).toPlainText () : QString {});
+      QString const tip = tr ("Audio level") + (mk.statusAudio ? QStringLiteral (": ") + nbmPlainText (mk.statusAudio->text ()) : QString {});
       m_nbmPing->setStatusInfo (tx, level, tip);
     }
   nbmFitCompactDigits ();
@@ -13330,6 +13345,18 @@ bool MainWindow::nbmApplyNormalFold ()
     }
   if (changed) nbmListenPlace ();   // con la colonna piegata il blocco ascolto passa sopra Abilita TX
   return changed;
+}
+
+// voce 834: che cosa mostra la scheda, per sapere se una misura ricordata vale ancora: widget nascosti, scritte dei pulsanti, tema
+static uint nbmCardContents (QWidget const * card)
+{
+  uint h = qHash (qApp->styleSheet ());
+  for (auto const * w : card->findChildren<QWidget *> ())
+    {
+      h = h * 31 + (w->isHidden () ? 1 : 2);
+      if (auto const * b = qobject_cast<QAbstractButton const *> (w)) h = h * 31 + qHash (b->text ());
+    }
+  return h;
 }
 
 void MainWindow::nbmFitMainArrangement ()
@@ -13836,6 +13863,8 @@ void MainWindow::nbmFitMainArrangement ()
                     << ": misurata " << was << " px, ora " << real << " px): si rimisura");
           mk.remeasureReal = real;
           mk.fitKey.clear ();
+          for (auto it = mk.measured.begin (); it != mk.measured.end ();)   // voce 834: anche quelle ricordate
+            if (it.key ().startsWith (key + QLatin1Char ('#'))) it = mk.measured.erase (it); else ++it;
           staleNow = true;
         }
     }
@@ -13866,6 +13895,21 @@ void MainWindow::nbmFitMainArrangement ()
       // misura una volta per modo/pagina/carattere ogni combinazione della scheda: larghezza minima e
       // altezza preferita (tutto visibile), piu' i minimi delle righe per il registro
       mk.fitKey = key;
+      QString const memory = key + QLatin1Char ('#') + QString::number (nbmCardContents (qso));
+      auto const known = mk.measured.constFind (memory);
+      if (known != mk.measured.constEnd ())
+        {
+          auto const m = *known;
+          std::copy (&m.needW[0][0], &m.needW[0][0] + 15, &mk.needW[0][0]);
+          std::copy (&m.needH[0][0], &m.needH[0][0] + 15, &mk.needH[0][0]);
+          std::copy (m.needs, m.needs + 5, mk.needs);
+          mk.rowInfo = m.rowInfo; mk.rowCmd = m.rowCmd; mk.rowCmdNarrow = m.rowCmdNarrow;
+          mk.rowBig = m.rowBig; mk.rowVol = m.rowVol; mk.rowVolNarrow = m.rowVolNarrow;
+        }
+      else
+        {
+      QElapsedTimer took;
+      took.start ();
       int const wasCompact = mk.compact;
       int const wasTall = mk.tall;
       bool const wasColumn = mk.txColumn;
@@ -13911,6 +13955,16 @@ void MainWindow::nbmFitMainArrangement ()
       if (mk.placeVolRows) mk.placeVolRows ();   // 13/12 (revisione): una riga o due dipende da Tx1-Tx6 in colonna o in griglia
       if (wasOverflow && mk.setOverflow) mk.setOverflow (true);
       left->setUpdatesEnabled (true);
+      NbmMockup::CardMeasures m;
+      std::copy (&mk.needW[0][0], &mk.needW[0][0] + 15, &m.needW[0][0]);
+      std::copy (&mk.needH[0][0], &mk.needH[0][0] + 15, &m.needH[0][0]);
+      std::copy (mk.needs, mk.needs + 5, m.needs);
+      m.rowInfo = mk.rowInfo; m.rowCmd = mk.rowCmd; m.rowCmdNarrow = mk.rowCmdNarrow;
+      m.rowBig = mk.rowBig; m.rowVol = mk.rowVol; m.rowVolNarrow = mk.rowVolNarrow;
+      if (mk.measured.size () >= 40) mk.measured.clear ();
+      mk.measured.insert (memory, m);
+      LOG_INFO ("Disposizione finestra: scheda misurata in " << took.elapsed () << " ms (" << mk.measured.size () << " misure ricordate)");
+        }
     }
   int const handle = sp->handleWidth ();
   int const bandMin = nbmBandPaneMinWidth (ui->decodedTextBrowser, sp->widget (0));
@@ -15222,7 +15276,7 @@ void MainWindow::nbmSmallMoreApply ()
   nbmLegendPlace ();
   nbmApplyModeBandRows ();
   m_nbmMock->narrowPushW = -1;   // le larghezze si rifanno
-  m_nbmMock->fitKey.clear ();    // e anche le misure della scheda (i volumi cambiano posto)
+  m_nbmMock->forgetMeasures ();  // e anche le misure della scheda (i volumi cambiano posto)
   nbmRefreshMockup ();
   nbmFitMainArrangementSoon ();
 }
