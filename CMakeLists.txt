@@ -1499,6 +1499,20 @@ if (WSJT_ENABLE_TESTS)
       endif ()
     endforeach ()
   endforeach ()
+  # IC8TEM-Claude (30/12, voce 852, IZ7NLJ): vista JTDX con la barra fra le decodifiche tirata tutta a destra: stesse regole
+  foreach (_nbm_pk IN ITEMS it de)
+    set (_nbm_pn test_wsjtx_percent_Jtdx_tirata_${_nbm_pk})
+    add_test (NAME ${_nbm_pn}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-PERCENT-Jtdx-tirata-${_nbm_pk} --language ${_nbm_pk})
+    set_tests_properties (${_nbm_pn} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=0;NBM_V852_SHARE=850;NBM_V819_VIEW=Jtdx;NBM_V819_MODES=FT8,MSK144,Q65;NBM_V819_SIZES=1920x1080,1366x768,1024x705;NBM_V819_CHECK=${CMAKE_BINARY_DIR}/percent-Jtdx-tirata-${_nbm_pk}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-${_nbm_pn}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 480)
+    if (WIN32)
+      set_property (TEST ${_nbm_pn} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
   # IC8TEM-Claude (22/12, voce 583): vista compatta con la finestra bassa, a 1024x705, 1024x768, 1280x720 e 1366x768, al 100% e
   # al 125% (stesse finestre divise per 1,25), in italiano e in tedesco
   foreach (_nbm_clow IN ITEMS "it;1;it" "de;1;de" "it125;1.25;it" "de125;1.25;de")

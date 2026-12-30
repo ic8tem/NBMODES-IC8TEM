@@ -169,6 +169,30 @@ void MainWindow::nbmPercentCheck (QString const& file)
           for (auto it = was.cbegin (); it != was.cend (); ++it) if (!now.contains (it.key ())) first += QStringLiteral ("; in meno ") + it.key ();
           if (moved || was.size () != now.size ()) bad (at + QStringLiteral (": non torna uguale, %1 comandi su %2; %3").arg (moved).arg (now.size ()).arg (first));
         }
+      // voce 852: chi tiene larga la colonna a destra del divisore
+      if (view == QLatin1String ("Jtdx"))
+        {
+          QString s = QStringLiteral ("MISURE %1: banda %2, destra %3, minimo destra %4;").arg (at).arg (panes.value (0)).arg (panes.value (1))
+                        .arg (ui->decodes_splitter->widget (1)->minimumSizeHint ().width ());
+          if (auto * l = ui->decodes_splitter->widget (1)->layout ())
+            for (int i = 0; i < l->count (); ++i)
+              if (auto * w = l->itemAt (i)->widget (); w && !w->isHidden ())
+                {
+                  s += QStringLiteral (" %1 %2").arg (nameOf (w)).arg (l->itemAt (i)->minimumSize ().width ());
+                  if (w->layout () && w->objectName ().startsWith (QLatin1String ("nbmJtdx")))
+                    {
+                      s += QLatin1String (" (");
+                      for (int k = 0; k < w->layout ()->count (); ++k)
+                        if (auto * c = w->layout ()->itemAt (k)->widget (); c && !c->isHidden ())
+                          s += QStringLiteral ("%1 %2, ").arg (nameOf (c)).arg (w->layout ()->itemAt (k)->minimumSize ().width ());
+                      s += QLatin1Char (')');
+                    }
+                }
+          st->lines << s;
+          // la barra tirata tutta a destra deve passare i 569 px dove si fermava prima (586 in tedesco)
+          if (qEnvironmentVariableIntValue ("NBM_V852_SHARE") >= 800 && panes.value (1) > 490)
+            bad (at + QStringLiteral (": la barra si ferma presto, a destra restano %1 px").arg (panes.value (1)));
+        }
       if (st->errors == before) st->lines << QStringLiteral ("OK     %1 (finestra %2x%3, %4 comandi)").arg (at).arg (width ()).arg (height ()).arg (all.size ());
     };
 
@@ -221,6 +245,12 @@ void MainWindow::nbmPercentCheck (QString const& file)
             act (view == QLatin1String ("Band") ? QStringLiteral ("nbmActArr_band") : arranged ? QStringLiteral ("nbmActArr_classic") : QStringLiteral ("nbmActArr_auto"));
         }}, nothing);
       *steps << qMakePair (std::function<void ()> {[act, mode] {act (QStringLiteral ("action") + mode);}}, nothing);
+      // voce 852: la maniglia tirata tutta a destra, come fa l'operatore; poi valgono le stesse regole a ogni misura
+      if (int const pulled = qEnvironmentVariableIntValue ("NBM_V852_SHARE"); pulled > 0 && view == QLatin1String ("Jtdx"))
+        *steps << qMakePair (std::function<void ()> {[this, pulled] {
+            ui->decodes_splitter->setProperty ("nbmJtdxUserShare", pulled);
+            nbmFitMainArrangementSoon ();
+          }}, nothing);
       // un giro a vuoto fino in fondo: certe misure (la scheda, la riga dei volumi) si conoscono solo dopo averle viste una volta
       if (sizes.size () > 1)
         for (auto const& s : sizes) *steps << qMakePair (std::function<void ()> {to (s)}, nothing);

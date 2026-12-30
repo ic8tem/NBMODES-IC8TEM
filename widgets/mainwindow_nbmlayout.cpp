@@ -7723,7 +7723,7 @@ void MainWindow::nbmRefreshMockup ()
       if (mk.msBar) mk.msBar->setVisible (ms);
       if (mk.msBar && ms) mk.msBar->setZero (m_settings->value ("NBM/MsZeroRef/" + m_mode, 0.).toFloat ());
       // G1: lo strumento verticale di WSJT-X lascia il posto alla barretta verde/rossa compatta
-      ui->signal_meter_widget->setVisible (mk.jtdxView && !ms);   // vista JTDX: lo strumento di WSJT-X come in JTDX
+      ui->signal_meter_widget->setVisible (mk.jtdxView && !ms && ui->decodes_splitter->property ("nbmJtdxPulled").toInt () < 2);   // vista JTDX: lo strumento di WSJT-X come in JTDX
       if (mk.wsprLevel) mk.wsprLevel->setVisible (!ms);
       if (mk.wsprLevelLabel) mk.wsprLevelLabel->setVisible (!ms);
       bool const changedToMs = ms && !mk.lastMode.isEmpty () && !(mk.lastMode == m_mode);
@@ -7777,8 +7777,11 @@ void MainWindow::nbmRefreshMockup ()
         // F1 (DK5EW): riquadro attorno al QRG per far vedere dove agisce la rotella del mouse
         auto const edge = nbm::themeColor (theme, "muted");
         // 11/12 IK0NHT: «inutilmente grandi», 24 -> 18 pt come l'orologio
-        auto const css = QStringLiteral ("QLabel {background: transparent; color: %1; font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 18pt; font-weight: 700; padding: 1px 7px; border: 1px solid %2; border-radius: 6px;}"
-                                         " QLabel[OOB=\"true\"] {color: #E00000; border-color: #E00000;}").arg (fore, edge.isEmpty () ? QStringLiteral ("#44506a") : edge);
+        auto const css = QStringLiteral ("QLabel {background: transparent; color: %1; font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: %3pt; font-weight: 700; padding: 1px %4px; border: 1px solid %2; border-radius: 6px;}"
+                                         " QLabel[OOB=\"true\"] {color: #E00000; border-color: #E00000;}").arg (fore, edge.isEmpty () ? QStringLiteral ("#44506a") : edge)
+                         // voce 852: vista JTDX con la barra tirata tutta a destra, piu' stretta come i comandi sotto
+                         .arg (mk.jtdxView && ui->decodes_splitter->property ("nbmJtdxPulled").toInt () > 0 ? 14 : 18)
+                         .arg (mk.jtdxView && ui->decodes_splitter->property ("nbmJtdxPulled").toInt () > 0 ? 3 : 7);
         if (ui->labDialFreq->styleSheet () != css) ui->labDialFreq->setStyleSheet (css);
         auto const muted = QStringLiteral ("QLabel {background: transparent; color: %1; font-size: 10pt; font-weight: 400;}").arg (nbm::themeColor (theme, "muted"));
         if (ui->labUTC->styleSheet () != muted) ui->labUTC->setStyleSheet (muted);
@@ -10655,36 +10658,55 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
               int const digit = QFontMetrics {ui->tx1->font ()}.horizontalAdvance (QLatin1Char ('0'));
               bool const narrow = total < std::max (900, 112 * digit);
               auto setMin = [] (QWidget * w, int v) {if (w && w->minimumWidth () != v) w->setMinimumWidth (v);};
-              auto squeeze = [&setMin, narrow] (QWidget * w, int small) {
+              // IC8TEM-Claude (30/12, voce 852, IZ7NLJ: «non mi servono le caselle di testo così lunghe, in modo tale che la barra divisoria
+              // centrale si possa spostare ancora di più a destra»): campi e tendina hanno il minimo corto a ogni misura, non solo nella finestra
+              // stretta. Restano lunghi finche' c'e' posto: il minimo ferma solo la maniglia
+              auto squeeze = [&setMin] (QWidget * w, int small) {
                   if (!w) return;
                   // la misura intera e' l'ultima che le ha dato chi la prepara (cambia col carattere)
                   // mai piu' largo di prima; senza un minimo suo vale quello che chiede da solo (la tendina del modo: 175 px)
                   if (int const full = std::max (w->minimumWidth (), w->property ("nbmJtdxFullMin").toInt ()); full > 0) small = std::min (small, full);
                   else small = std::min (small, w->minimumSizeHint ().width ());
                   if (w->minimumWidth () != small || !w->property ("nbmJtdxFullMin").isValid ()) w->setProperty ("nbmJtdxFullMin", w->minimumWidth ());
-                  setMin (w, narrow ? small : w->property ("nbmJtdxFullMin").toInt ());
+                  setMin (w, small);
                 };
               for (QWidget * w : std::initializer_list<QWidget *> {ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6}) squeeze (w, 6 * digit);
               squeeze (findChild<QWidget *> (QStringLiteral ("nbmJtdxMode")), 8 * digit);
               if (auto * filters = findChild<QWidget *> (QStringLiteral ("nbmJtdxFilters")))
                 for (auto * e : filters->findChildren<QLineEdit *> ()) squeeze (e, 3 * digit);
+              // IC8TEM-Claude (30/12, voce 852, IZ7NLJ: «poi tutti i bottoni in alto li rimpicciolisci nella sola dimensione orizzontale»):
+              // la barra tirata a destra oltre il posto dei comandi interi (569 px a 1366x768, 586 in tedesco) li stringe come nella
+              // finestra stretta, e piu' in la' lascia il posto anche lo strumento del livello. Conta la quota scelta col mouse, non la
+              // larghezza che ne esce: cosi' lo stesso punto da' sempre lo stesso aspetto. Le misure intere si prendono solo ad
+              // aspetto intero. Con la larghezza automatica non cambia niente
+              int const share = s->property ("nbmJtdxUserShare").toInt ();
+              int const wanted = share > 0 && share < 1000 ? total - total * share / 1000 : 1 << 20;
+              int const was = s->property ("nbmJtdxPulled").toInt ();
+              auto * const right = s->widget (1);
+              auto * const bottom = m_nbmMock->jtdxBottom.data ();
+              if (right && !narrow && was == 0) s->setProperty ("nbmJtdxFullNeed", right->minimumSizeHint ().width ());
+              if (bottom && !narrow && was < 2 && !ui->signal_meter_widget->isHidden ()) s->setProperty ("nbmJtdxMeterNeed", bottom->minimumSizeHint ().width ());
+              int const pulled = wanted < std::max (56 * digit, s->property ("nbmJtdxMeterNeed").toInt () + 8) ? 2
+                               : wanted < std::max (66 * digit, s->property ("nbmJtdxFullNeed").toInt () + 8) ? 1 : 0;
+              if (pulled != was) s->setProperty ("nbmJtdxPulled", pulled);
+              bool const tight = narrow || pulled;
               if (auto * c = findChild<QPushButton *> (QStringLiteral ("nbmJtdxHlColour")))
                 {
-                  QString const text = narrow ? QString {} : tr ("Colour");
+                  QString const text = tight ? QString {} : tr ("Colour");
                   if (c->text () != text) c->setText (text);
                 }
-              ui->signal_meter_widget->setVisible (!narrow && !nbmIsMsMode ());   // nei modi MS c'e' la barretta (nbmRefreshMockup)
+              ui->signal_meter_widget->setVisible (!narrow && pulled < 2 && !nbmIsMsMode ());   // nei modi MS c'e' la barretta (nbmRefreshMockup)
               // IC8TEM-Claude (30/12): il minimo si rifa' ogni volta. Preso una volta sola all'ingresso, contava ancora la testata della
               // vista di prima, con «Bypass»: venendo dalla normale restava 368 px invece di 295, e in MSK144 a 1024 px «Nominativo DX»
               // era tagliato; partendo gia' in JTDX no
               int const bandLow = std::min (w49, nbmBandPaneMinWidth (ui->decodedTextBrowser, band, true));
               setMin (band, narrow ? std::min (bandLow, total * 36 / 100) : bandLow);
               // la griglia in alto ha cinque colonne uguali: comandano «Nominativo DX», l'orologio e «Ricercati, Nascondi, Colore»
-              nbmJtdxNarrowTop (narrow);
+              nbmJtdxNarrowTop (tight);
               // IC8TEM-Claude (30/12): col pulsante «DX» corto la prima colonna si stringeva e il nominativo non si leggeva intero
               // (1024x768 al 125%: 84 px). Il campo tiene il posto di «IK0NHT/PM» e della «×»; uscendo torna il minimo di prima (borrow)
               setMin (ui->dxCallEntry, ui->dxCallEntry->fontMetrics ().horizontalAdvance (QStringLiteral ("IK0NHT/PM")) + 8 + nbm::BoxClear::room ());
-              if (auto * w = findChild<QWidget *> (QStringLiteral ("nbmJtdxHideFilters"))) w->setVisible (!narrow);
+              if (auto * w = findChild<QWidget *> (QStringLiteral ("nbmJtdxHideFilters"))) w->setVisible (!tight);
               // finestra stretta e bassa: le opzioni di ascolto (due righe) restano nel menu Decodifica, e Tx1-Tx6 entrano
               // (basta che la finestra sia al suo minimo con le due righe dentro: con una soglia fissa erano loro a tenerla alta)
               // Un conto solo per tutte e due le cose (le righe della griglia in alto si avvicinano, da 3 px a 1, e le opzioni si nascondono):
@@ -10735,6 +10757,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       // i comandi nuovi delle fasi 2-3 si cancellano (i widget prestati invece si rendono, qui sotto)
       if (mk.jtdxSyncTimer) mk.jtdxSyncTimer->stop ();
       mk.jtdxSyncs.clear ();
+      ui->decodes_splitter->setProperty ("nbmJtdxPulled", 0);   // voce 852
       nbmJtdxNarrowTop (false);
       for (QWidget * w : std::initializer_list<QWidget *> {ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6})   // voce 819
         if (auto const full = w->property ("nbmJtdxFullMin"); full.isValid ())
@@ -14685,6 +14708,14 @@ void MainWindow::nbmFitMainArrangement ()
           if (share == s->property ("nbmJtdxUserShare").toInt ()) return;
           s->setProperty ("nbmJtdxUserShare", share);
           m_settings->setValue ("NBM/Jtdx/BandShare", share);
+          // voce 852: i comandi si stringono (o tornano interi) mentre si trascina, senza aspettare il mezzo secondo. Al piu' un giro
+          // ogni 60 ms; fitBand non tocca niente col pulsante premuto
+          if (s->property ("nbmJtdxLookSoon").toBool ()) return;
+          s->setProperty ("nbmJtdxLookSoon", true);
+          QTimer::singleShot (60, this, [this] {
+              ui->decodes_splitter->setProperty ("nbmJtdxLookSoon", false);
+              if (m_nbmMock && m_nbmMock->jtdxView) for (auto const& f : m_nbmMock->jtdxSyncs) f ();
+            });
         });
       // doppio clic sulla maniglia: di nuovo la larghezza automatica (49-60 caratteri)
       if (auto * const h = sp->count () >= 2 ? sp->handle (1) : nullptr)
