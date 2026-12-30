@@ -8,6 +8,7 @@
 #include "Decoder/decodedtext.h"
 
 #include <QAction>
+#include <QDateTime>
 
 #include <functional>
 #include <memory>
@@ -122,7 +123,9 @@ void MainWindow::nbmMaTxCheck (QString const& file)
         check (QStringLiteral ("l'RR73 ripetuto non conta un altro QSO"), m_nbmMaQsos == 2 && *qsos == 2);
         m_nbmMa.skipWorked = true;   // di serie: chi e' appena nel log non rientra in coda
       };
-  again (QStringLiteral ("JA5XYZ"));
+  // nominativo diverso a ogni lancio: il log di prova resta fra un lancio e l'altro, e chi c'e' gia' si salta
+  auto const n = QDateTime::currentSecsSinceEpoch () / 7;
+  again (QStringLiteral ("JA5") + QChar ('A' + int (n / 676 % 26)) + QChar ('A' + int (n / 26 % 26)) + QChar ('A' + int (n % 26)));
   *steps << [=] {heldOver ();};
   backToCq (QStringLiteral ("lo stesso saltando chi e' gia' nel log: torno al CQ"));
   *steps << [=] {m_nbmMa.skipWorked = false;};
