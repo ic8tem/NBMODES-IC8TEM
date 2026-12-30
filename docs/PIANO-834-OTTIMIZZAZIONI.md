@@ -38,3 +38,7 @@ già provate e scartate non si rifanno.
 ## 4. Dopo: CPU, GPU e RAM
 Stessa misura del punto 1 sull'eseguibile ottimizzato. Tabella prima e dopo in `OTTIMIZZAZIONI.md` e nella pagina del sito, compreso
 quello che non è migliorato.
+
+## 5. Fatto
+- **30/12, RAM:** il decoder di MSHV della fase tardiva (circa 120 MB impegnati, misura della voce 836) si libera dopo 5 minuti senza
+  periodi FT8/FT4 tardivi e si ricrea da solo (`nbmLateKeepMshv`, `nbmLateFreeMshv`). In FT8/FT4 non cambia niente.

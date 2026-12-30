@@ -176,6 +176,7 @@ void MainWindow::nbmLateMaybeStart ()
           m_nbmLateMshvStartMs = now;
           m_nbmLateMshv->setDecodeHighHz (m_nbmDecodeNfb);   // voce 483 seguito: come il decoder principale
           m_nbmLateMshv->decodePeriod (m_nbmLateBuf.constData (), m_nbmLateBuf.size (), m_nbmLateUtc);
+          nbmLateKeepMshv ();   // voce 834
           sources << QStringLiteral ("MSHV");
         }
     }
@@ -245,6 +246,37 @@ void MainWindow::nbmLateMaybeStart ()
   sources << QStringLiteral ("beta8");
   LOG_INFO (m_nbmLatePeriodLine.begin (m_nbmLateUtc, QStringLiteral ("finale in %1 ms, %2 righe note")
                                        .arg (finalMs).arg (m_nbmLateSeen.size ()), sources).toStdString ());
+}
+
+// IC8TEM-Claude (30/12, voce 834, IC8TEM: «ottimizzazione cpu gpu ram»): il decoder di MSHV della fase tardiva occupa circa
+// 120 MB impegnati e restava in memoria fino alla chiusura anche passando a Q65 o MSK144, spegnendo la fase tardiva o
+// fermando Monitor: sui PC da 4 GB sono memoria tolta agli altri modi. Si libera dopo 5 minuti senza periodi tardivi (un
+// conto solo per tutti i casi; un giro veloce in un altro modo o le pause del regolatore non lo toccano). Al periodo
+// FT8/FT4 dopo si ricrea da solo in setMode, prima di decodificare: nessun periodo perso, fase tardiva mai spenta
+void MainWindow::nbmLateKeepMshv ()
+{
+  if (!m_nbmLateIdle)
+    {
+      m_nbmLateIdle = new QTimer {this};
+      m_nbmLateIdle->setSingleShot (true);
+      m_nbmLateIdle->setTimerType (Qt::VeryCoarseTimer);
+      connect (m_nbmLateIdle, &QTimer::timeout, this, &MainWindow::nbmLateFreeMshv);
+    }
+  bool ok = false;
+  int const test = qEnvironmentVariableIntValue ("NBM_LATE_IDLE_MS", &ok);   // solo per le prove
+  m_nbmLateIdle->start (ok && test > 0 ? test : 5 * 60 * 1000);
+}
+
+void MainWindow::nbmLateFreeMshv ()
+{
+  if (!m_nbmLateMshv || m_closing) return;
+  if (m_nbmLateMshv->busy ()) {nbmLateKeepMshv (); return;}   // PC lentissimo: si riprova al giro dopo
+  double const before = nbm::ownCommitMB ();
+  m_nbmLateMshv->release ();   // si cancella a thread fermo, dopo circa 2 s
+  QTimer::singleShot (6000, this, [before] {
+      LOG_INFO ("FASE TARDIVA: decoder MSHV fermo, memoria liberata: da " << qint64 (before) << " a "
+                << qint64 (nbm::ownCommitMB ()) << " MB impegnati; si ricrea da solo al prossimo periodo FT8/FT4");
+    });
 }
 
 void MainWindow::nbmLateHourLog (bool closing)

@@ -1786,6 +1786,9 @@ private:
   bool nbmRightClosed () const;                         // voce 576: Frequenza RX non scrive (W&P armato, Best S+P in FT4)
   bool nbmMineOnlyLeft (DecodedText const&, bool rightNotUsed = false) const;   // voce 576: per me, e Frequenza RX non la scrive
   QPointer<nbm::MshvEngine> m_nbmLateMshv;
+  QTimer * m_nbmLateIdle {nullptr};   // voce 834: decoder di MSHV della fase tardiva liberato dopo 5 minuti senza lavoro
+  void nbmLateKeepMshv ();
+  void nbmLateFreeMshv ();
   QStringList m_nbmLateMshvLines;
   QString m_nbmLateMshvUtc;
   qint64 m_nbmLateMshvStartMs {0};

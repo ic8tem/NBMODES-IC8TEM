@@ -6204,8 +6204,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       ui->menuDecode->addAction (rxbw);
     }
     // solo per le prove senza radio: NBM_LATE_SELFTEST=<wav FT8> fa girare la fase tardiva su quel periodo
+    // (voce 834: NBM_LATE_SELFTEST_AGAIN_MS=<ms> la ripete, per vedere il decoder di MSHV che si ricrea)
     if (qEnvironmentVariableIsSet ("NBM_LATE_SELFTEST"))
-      QTimer::singleShot (1500, this, [this] {
+      for (int const wait : {1500, qEnvironmentVariableIntValue ("NBM_LATE_SELFTEST_AGAIN_MS")})
+      if (wait > 0) QTimer::singleShot (wait, this, [this] {
           QFile f {qEnvironmentVariable ("NBM_LATE_SELFTEST")};
           if (!f.open (QIODevice::ReadOnly)) return;
           f.seek (44);
