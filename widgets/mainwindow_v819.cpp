@@ -178,8 +178,6 @@ void MainWindow::nbmPercentCheck (QString const& file)
       auto same = std::make_shared<int> (0), turns = std::make_shared<int> (0);
       auto * t = new QTimer {this};
       connect (t, &QTimer::timeout, this, [this, bad, still, t, last, same, turns, then] {
-          // il riquadro degli avvisi compare quando vuole lui (radio finta, orologio): non fa parte della prova
-          if (auto * b = findChild<QLabel *> (QStringLiteral ("nbmErrorBanner"))) if (b->isVisible ()) b->hide ();
           uint h = 0;
           for (int const s : ui->decodes_splitter->sizes ()) h = h * 31 + uint (s);
           for (auto * w : controls (this))
@@ -197,6 +195,9 @@ void MainWindow::nbmPercentCheck (QString const& file)
         });
       t->start (70);
     };
+
+  // gli avvisi veri del PC di prova (radio finta, orologio) compaiono quando vogliono loro: restano fuori, entra solo quello della prova
+  nbmDropAlerts (true);
 
   auto steps = std::make_shared<QList<QPair<std::function<void ()>, std::function<void ()>>>> ();
   auto to = [this] (QString const& s) {
@@ -231,6 +232,19 @@ void MainWindow::nbmPercentCheck (QString const& file)
       for (int i = sizes.size () - 2; i >= 0; --i)
         *steps << qMakePair (std::function<void ()> {to (sizes[i])}, nothing)
                << qMakePair (std::function<void ()> {to (sizes[i])}, std::function<void ()> {[look, mode, s = sizes[i]] {look (mode, s, true);}});
+      // un avviso che va e viene: la finestra e i comandi tornano com'erano
+      if (sizes.size () > 1)
+        {
+          auto const s = sizes[1];
+          *steps << qMakePair (std::function<void ()> {to (s)}, nothing)
+                 << qMakePair (std::function<void ()> {to (s)}, nothing)
+                 << qMakePair (std::function<void ()> {[this] {
+                        nbmShowAlert (QStringLiteral ("prova-819"), nbm::alerts::Rank::Cat, nbm::alerts::Kind::State, QStringLiteral ("Avviso"), QStringLiteral ("prova"));
+                      }}, nothing)
+                 << qMakePair (std::function<void ()> {[] {}}, nothing)
+                 << qMakePair (std::function<void ()> {[this] {nbmClearAlert (QStringLiteral ("prova-819"));}}, nothing)
+                 << qMakePair (std::function<void ()> {[] {}}, std::function<void ()> {[look, mode, s] {look (mode, s, true);}});
+        }
     }
   auto next = std::make_shared<std::function<void (int)>> ();
   *next = [this, file, steps, next, st, settle] (int i) {

@@ -797,6 +797,7 @@ struct MainWindow::NbmMockup
   // la scelta precedente era fatta a una misura vera (non il primo passaggio a ~470 px in cui non entra
   // nulla): solo allora vale il margine di 24 px per cambiare
   bool settled {false};
+  QSize bannerFrom, bannerTo;              // voce 819 (30/12): la finestra prima dell'avviso, e quanto l'ha alzata lui
   bool bannerSeen {false};                 // voce 819 (30/12): il riquadro degli avvisi c'era all'ultima scelta
   int narrowPushW {-1};                    // larghezza a cui il pannello stretto ha preso lo spazio libero
   // IC8TEM-Claude (6/12, IC8TEM: «finestra minimale», bozzetto Istanze-compatte-proposta): Vista › Compatta,
@@ -8885,7 +8886,27 @@ void MainWindow::nbmRefreshAlerts ()
       if (mk.alertsHtml.isEmpty ()) return;
       mk.alertsHtml.clear ();
       mk.alertsKey.clear ();
+      // la misura da tenere: quella di prima dell'avviso se l'ha alzata lui, se no quella di adesso
+      QSize const keep = mk.bannerTo.isValid () && size () == mk.bannerTo ? mk.bannerFrom : size ();
+      int const top = height () + banner->height () + 40;
       banner->hide ();
+      // IC8TEM-Claude (30/12, voce 819): con la finestra gia' al suo minimo l'avviso la alzava di una cinquantina di pixel, e andato via
+      // lui restava cosi' (1366x705 -> 1366x755, sotto la barra delle applicazioni). Torna com'era, se nessuno l'ha cambiata nel frattempo
+      // Si guarda per 4 secondi: il minimo scende solo quando la disposizione si e' riassestata, e intanto puo' risalire (MSHV in
+      // Q65, con l'avviso che ci stava: +5 px solo quando andava via). Se l'operatore prende la finestra col mouse o le da' un'altra misura, non si tocca piu'
+      if (!isMaximized () && !isFullScreen ())
+        {
+          auto * back = new QTimer {this};
+          connect (back, &QTimer::timeout, this, [this, back, keep, top, left = std::make_shared<int> (8)] {
+              bool const mine = m_nbmMock && m_nbmMock->alertsHtml.isEmpty () && width () == keep.width ()
+                  && height () >= keep.height () && height () <= top && !isMaximized () && !isFullScreen ()
+                  && !(QGuiApplication::mouseButtons () & Qt::LeftButton);
+              if (mine && size () != keep) resize (keep);
+              if (!mine || --*left <= 0) {back->stop (); back->deleteLater ();}
+            });
+          back->start (500);
+        }
+      mk.bannerFrom = mk.bannerTo = QSize {};
       return;
     }
   auto t = a->text;
@@ -8906,6 +8927,18 @@ void MainWindow::nbmRefreshAlerts ()
   mk.alertsHtml = html;
   mk.alertsKey = a->key;
   banner->setText (html);
+  if (banner->isHidden () && !isMaximized () && !isFullScreen ())
+    {
+      mk.bannerFrom = size ();
+      mk.bannerTo = QSize {};
+      QTimer::singleShot (700, this, [this] {
+          if (!m_nbmMock || m_nbmMock->alertsHtml.isEmpty () || QGuiApplication::mouseButtons () & Qt::LeftButton) return;
+          auto& m = *m_nbmMock;
+          // solo se l'ha alzata l'avviso: stessa larghezza, piu' alta al massimo di quanto e' alto lui (piu' gli spazi)
+          int const more = height () - m.bannerFrom.height ();
+          if (m.errorBanner && width () == m.bannerFrom.width () && more > 0 && more <= m.errorBanner->height () + 40) m.bannerTo = size ();
+        });
+    }
   banner->show ();
 }
 
@@ -10623,6 +10656,9 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
               setMin (band, narrow ? std::min (bandLow, total * 36 / 100) : bandLow);
               // la griglia in alto ha cinque colonne uguali: comandano «Nominativo DX», l'orologio e «Ricercati, Nascondi, Colore»
               nbmJtdxNarrowTop (narrow);
+              // IC8TEM-Claude (30/12): col pulsante «DX» corto la prima colonna si stringeva e il nominativo non si leggeva intero
+              // (1024x768 al 125%: 84 px). Il campo tiene il posto di «IK0NHT/PM» e della «×»; uscendo torna il minimo di prima (borrow)
+              setMin (ui->dxCallEntry, ui->dxCallEntry->fontMetrics ().horizontalAdvance (QStringLiteral ("IK0NHT/PM")) + 8 + nbm::BoxClear::room ());
               if (auto * w = findChild<QWidget *> (QStringLiteral ("nbmJtdxHideFilters"))) w->setVisible (!narrow);
               // finestra stretta e bassa: le opzioni di ascolto (due righe) restano nel menu Decodifica, e Tx1-Tx6 entrano
               // (basta che la finestra sia al suo minimo con le due righe dentro: con una soglia fissa erano loro a tenerla alta)
