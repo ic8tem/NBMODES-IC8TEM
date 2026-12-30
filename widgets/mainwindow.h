@@ -2414,7 +2414,14 @@ private:
   // completi, cioe' le Configurazioni di WSJT-X (MultiSettings), nello stesso menu dei leggeri. Nomi come nel .ini
   void nbmProfFillMenu (QMenu * menu);   // le voci dei due gruppi: pulsante «▾» e ☰ › Profili
   nbm::fullprof::Busy nbmFullBusy (bool byProgram) const;
-  void nbmFullSwitch (QString const& name, bool byProgram = false);   // byProgram: chiesto via UDP, nessuna finestra
+  // byProgram: chiesto via UDP, nessuna finestra; radioBack: radio da ridare al profilo che si lascia (voce 845)
+  void nbmFullSwitch (QString const& name, bool byProgram = false, QVariantMap const& radioBack = {});
+  // IC8TEM-Claude (30/12, voce 845, DK5EW: «it says IC-9700, but the CAT settings are still set to the FTDX10»)
+  bool nbmProfToRadio (QVariantMap const& radioBefore = {});   // il leggero in uso diventa un profilo completo; falso = niente di fatto
+  void nbmProfRadioNotice (QVariantMap const& before);   // OK nelle Impostazioni: radio cambiata con piu' profili leggeri?
+  void nbmProfRadioAsk ();
+  QVariantMap m_nbmRadioBefore, m_nbmRadioBack;
+  QString m_nbmRadioBackTo;
   // nuovo, rinomina, elimina, passa a; create_now = si apre subito «Nuovo» col nome proposto (voce 825)
   void nbmFullDialog (bool create_now = false, QString const& proposed = {});
   void nbmFullTake ();                   // in closeEvent: righe dei pannelli, radio, modo e frequenza alla finestra che nasce

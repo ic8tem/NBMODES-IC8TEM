@@ -119,6 +119,77 @@ private Q_SLOTS:
     QVERIFY (buttonText ("Un nome molto lungo", "Un altro nome molto lungo", 3).size () <= 27);
   }
 
+  // voce 845, DK5EW: «it says IC-9700, but the CAT settings are still set to the FTDX10»
+  void radioChanges ()
+  {
+    QVariantMap const icom {{"Rig", "Icom IC-9700"}, {"CATSerialPort", "COM5"}, {"CATSerialRate", 115200}, {"SoundInName", "USB A"}};
+    auto const with = [&icom] (char const * key, QVariant const& value) {auto m = icom; m.insert (key, value); return m;};
+    QVERIFY (!radioChanged (icom, icom));
+    QVERIFY (radioChanged (icom, with ("Rig", "Yaesu FTDX-10")));
+    QVERIFY (radioChanged (icom, with ("CATSerialPort", "COM7")));
+    QVERIFY (radioChanged (icom, with ("CATSerialRate", 38400)));
+    QVERIFY (radioChanged (icom, with ("SoundInName", "USB B")));
+    QVERIFY (!radioChanged (icom, with ("SoundOutName", "USB A")));      // prima vuota: la riempie il programma
+    QVERIFY (!radioChanged (icom, with ("Polling", 5)));                 // la stessa radio, regolata
+    QVERIFY (!radioChanged ({}, {{"Rig", "None"}}));
+    QVERIFY (radioChanged ({}, icom));
+    QVERIFY (!radioChanged ({{"Rig", "None"}, {"CATSerialPort", "COM5"}}, {{"Rig", "None"}, {"CATSerialPort", "COM7"}}));
+  }
+
+  void radioGoesBack ()
+  {
+    QSettings s {ini ("indietro"), QSettings::IniFormat};
+    s.setValue ("MultiSettings/CurrentName", "Default");
+    s.setValue ("Configuration/Rig", "Icom IC-9700");
+    s.setValue ("Configuration/CATSerialPort", "COM5");
+    s.setValue ("Configuration/MyCall", "DK5EW");
+    auto before = radioOf (s);
+    QCOMPARE (before.size (), radioKeys ().size ());
+    before.insert (kRadioDial, 144174000ull);
+    s.setValue ("MultiSettings/Default/Common/DialFreq", 14074000ull);
+    auto keys = radioKeys ();
+    QCOMPARE (keys.removeDuplicates (), 0);
+    holdRadio (s, currentName (s), before);
+    // il cambio, come lo scrive MultiSettings: il profilo lasciato ha la radio nuova
+    s.setValue ("MultiSettings/CurrentName", "FTDX10");
+    s.setValue ("MultiSettings/Default/Configuration/Rig", "Yaesu FTDX-10");
+    s.setValue ("MultiSettings/Default/Configuration/CATSerialPort", "COM7");
+    s.setValue ("MultiSettings/Default/Configuration/PTTport", "COM8");   // prima non c'era
+    s.setValue ("MultiSettings/Default/Configuration/MyCall", "DK5EW/P");
+    s.setValue ("Configuration/Rig", "Yaesu FTDX-10");
+    QCOMPARE (returnRadio (s), QString {"Default"});
+    QCOMPARE (s.value ("MultiSettings/Default/Configuration/Rig").toString (), QString {"Icom IC-9700"});
+    QCOMPARE (s.value ("MultiSettings/Default/Configuration/CATSerialPort").toString (), QString {"COM5"});
+    QVERIFY (!s.contains ("MultiSettings/Default/Configuration/PTTport"));
+    QCOMPARE (s.value ("MultiSettings/Default/Common/DialFreq").toULongLong (), 144174000ull);
+    QCOMPARE (s.value ("MultiSettings/Default/Configuration/MyCall").toString (), QString {"DK5EW/P"});   // il resto non si tocca
+    QCOMPARE (s.value ("Configuration/Rig").toString (), QString {"Yaesu FTDX-10"});
+    QCOMPARE (returnRadio (s), QString {});                              // una volta sola
+    QVERIFY (names (s) == (QStringList {"Default", "FTDX10"}));
+
+    // cambio non avvenuto: il profilo e' ancora quello in uso
+    holdRadio (s, "FTDX10", before);
+    QCOMPARE (returnRadio (s), QString {});
+    QCOMPARE (s.value ("Configuration/Rig").toString (), QString {"Yaesu FTDX-10"});
+    // un cambio normale non lascia niente
+    holdRadio (s, "FTDX10", before);
+    holdRadio (s, "FTDX10", {});
+    s.setValue ("MultiSettings/CurrentName", "Default");
+    QCOMPARE (returnRadio (s), QString {});
+  }
+
+  void proposedName ()
+  {
+    QCOMPARE (nameFrom ("IC-9700", {"Default"}), QString {"IC-9700"});
+    QCOMPARE (nameFrom ("ic-9700", {"IC-9700"}), QString {"ic-9700 (2)"});
+    QCOMPARE (nameFrom ("IC8TEM/P", {}), QString {"IC8TEM-P"});
+    QCOMPARE (nameFrom ("a\\b", {}), QString {"a-b"});
+    QCOMPARE (nameFrom ("Radio & due", {"Radio && due"}), QString {"Radio & due (2)"});
+    auto const longest = nameFrom (QString {60, QLatin1Char {'x'}}, {});
+    QVERIFY (longest.size () <= kMaxName - 5);
+    QVERIFY (nameProblem (nameFrom ("IC8TEM/P", {"IC8TEM-P"}), {"IC8TEM-P"}, {}).isEmpty ());
+  }
+
   void dial ()
   {
     QSettings s {ini ("a"), QSettings::IniFormat};

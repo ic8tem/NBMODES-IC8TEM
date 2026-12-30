@@ -5523,6 +5523,8 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
   }
   bool const nbmWasRetrying = m_nbmCatReconnect.retrying ();   // voce 592
   bool const nbmWasOnline = m_config.is_transceiver_online ();
+  auto nbmRadioBefore = nbm::fullprof::radioOf (*m_settings);   // voce 845
+  nbmRadioBefore.insert (QLatin1String {nbm::fullprof::kRadioDial}, QVariant::fromValue (m_operatingFrequency.remembered ()));
   bool const settings_accepted = QDialog::Accepted == m_config.exec ();
   LOG_INFO (QString {"Impostazioni: chiuse (%1) dopo %2 ms"}
             .arg (settings_accepted ? "accettate" : "annullate").arg (settings_timer.elapsed ()));
@@ -5722,6 +5724,9 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
 
     inSettings = false;
     LOG_INFO (QString {"Impostazioni: applicate in %1 ms"}.arg (settings_timer.elapsed ()));
+    // IC8TEM-Claude (30/12, voce 845, DK5EW): il nome della radio negli elenchi dei profili, e l'avviso se vale per tutti
+    nbmProfRebuild ();
+    nbmProfRadioNotice (nbmRadioBefore);
   } else {
 
     inSettings = false;

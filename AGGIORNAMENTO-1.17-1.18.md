@@ -25,3 +25,4 @@ Elenco per voce di lavoro. Fra parentesi chi l'ha chiesto. Le decisioni di IC8TE
 - **Voce 840 (IC8TEM):** «⚠ locatore?» se il locatore è lontano dal paese del nominativo. Prova `test_nbm_grid_country`.
 - **Voce 842 (IK0NHT, Pierluigi):** il clic su un modo digitale riporta la radio in dati, una volta.
 - **Voce 843 (IZ0BTV, Simone):** Multi Answer, la TX non resta più spenta in tre casi. Prova `test_wsjtx_ma_tx`.
+- **Voce 845 (DK5EW):** «Trasforma in profilo per una radio…» per chi ha profili che cambiano solo il nominativo; avviso, una volta sola, se si cambia radio o audio con più profili di questi; negli elenchi ogni profilo completo mostra la sua radio. Prove `test_nbm_profiles`.

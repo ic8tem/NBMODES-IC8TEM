@@ -260,7 +260,7 @@ I capitoli che seguono raccontano cosa è cambiato versione per versione, dalla 
 - **MAP65 e QMAP con più ricevitori:** RTL-SDR, Airspy, HackRF, SoapySDR e HPSDR, anche con due antenne. Linrad funziona come prima. Seguono la radio anche con l'SDR sulla sua uscita IF.
 - **Banda larga a linguette** (IK0NHT): HF e 50 MHz, VHF con transverter, MAP65 e QMAP, ognuna con i suoi canali.
 - **MSKMAP, sperimentale:** un programma a parte che decodifica MSK144 su tutta la larghezza dell'SDR.
-- **Profili** (DK5EW): nominativo e locatore sono già scritti, e c'è un pulsante per il profilo di un'altra radio.
+- **Profili** (DK5EW): nominativo e locatore sono già scritti, e c'è un pulsante per il profilo di un'altra radio. **Trasforma in profilo per una radio…** dà radio e audio propri a un profilo che cambiava solo il nominativo, e gli elenchi mostrano la radio di ogni profilo.
 
 ## Rete e log
 
@@ -2076,9 +2076,30 @@ tutte nel menu, sotto **«Radio, audio e impostazioni»**, col loro nome. Non de
 4. Quando la finestra è di nuovo aperta vai in **File › Impostazioni**, scegli radio, porta e schede audio, poi premi
    **OK**. Da qui in poi quello che cambi nelle Impostazioni vale solo per questo profilo.
 
+### Trasformare un sottoprofilo in un profilo per una radio
+
+Un sottoprofilo cambia **solo** nominativo e locatore, anche se lo hai chiamato «IC-9700»: radio e audio restano gli
+stessi. Se ne hai fatto uno per ogni radio (è successo a DK5EW, voce 845):
+
+1. Passa al sottoprofilo della radio che ti interessa.
+2. Apri il menu dei profili, col clic sinistro o col **tasto destro**, e scegli **Trasforma in profilo per una radio…**.
+3. Il nome è già scritto: premi **OK**. Il profilo nuovo è una copia di com'è adesso NBMODES; scegli la sua radio e il suo
+   audio nelle Impostazioni.
+4. Ripeti per l'altra radio.
+
+Registro, QSO da mandare a QRZ, Club Log o Wavelog e password restano come sono. Il sottoprofilo esce dall'elenco; se era
+l'ultimo con quel nominativo resta, col nominativo per nome.
+
+**L'avviso nelle Impostazioni.** Se hai due o più sottoprofili e un solo profilo completo, la prima volta che cambi radio,
+porta CAT, PTT o scheda audio NBMODES ti ricorda che valgono per tutti i sottoprofili. Da lì **Trasforma in profilo per una
+radio…** dà un profilo suo alla radio appena scelta e rimette al profilo di prima la radio e l'audio che aveva. **Lascia
+così** non cambia niente. L'avviso esce una volta sola, mai in trasmissione o durante un QSO.
+
 ### Passare da un profilo completo all'altro
 
-Scegli il nome nel menu, sotto **«Radio, audio e impostazioni»**. Compare l'avviso **«Cambio profilo in corso»**: NBMODES
+Scegli il nome nel menu, sotto **«Radio, audio e impostazioni»**: accanto c'è la sua radio, per esempio «IC-9700 · Icom
+IC-9700». Con due o più profili completi questo gruppo è il primo; quelli sotto **«Nominativo e locatore (stessa radio)»**
+non cambiano la radio. Compare l'avviso **«Cambio profilo in corso»**: NBMODES
 chiude la radio e l'audio di prima, apre quelli del profilo scelto e in qualche secondo è di nuovo in ascolto (sui PC
 vecchi ci mette di più). Si può fare anche dalla finestra **«Profili: radio, audio e impostazioni»**, col pulsante **Passa
 a questo profilo** o con un doppio clic sul nome.
