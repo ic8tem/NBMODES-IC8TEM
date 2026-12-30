@@ -5039,6 +5039,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       // IC8TEM-Claude (7/12): impostazioni di serie; non sul tema «WSJT-X classico» (colori di WSJT-X)
       if (!nbm::themeStyleSheet (m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ()).isEmpty ())
         nbmApplyDefaults ();
+      // IC8TEM-Claude (30/12, voce 811, IC8TEM: «accendila anche per chi aggiorna, come Emiliano»): una volta sola per
+      // file delle impostazioni, senza alzare la revisione di serie (rimetterebbe anche i colori scelti dall'operatore).
+      // Chi poi la spegne la ritrova spenta
+      if (!m_settings->value ("NBM/ColorEveryLineOnce", false).toBool ())
+        {
+          m_settings->setValue ("NBM/ColorEveryLine", true);
+          m_settings->setValue ("NBM/ColorEveryLineOnce", true);
+          LOG_INFO ("Colori: «Colore su tutte le righe» acceso una volta per chi aggiorna (voce 811)");
+          nbmApplyWorkedStyle ();
+        }
     }
 
   // opzione FT8 Activity del mercoledi' (ft8activity.it) nel menu Strumenti

@@ -32,7 +32,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IU8RYQ | Claudio | QO-100 a 13 cm, offset con il segno sbagliato | 92 |
 | IU1DOF | Mario | registro sul motore sensibile e sul doppio NB, «Chi mi riceve» in tabella | 808 |
 | IK0CHU | Mauro | dimensione dei caratteri nelle finestre | — |
-| IK3BNO | Ermanno | divisore bloccato nella vista JTDX, Auto Seq in compatta | 405 |
+| IK3BNO | Ermanno | divisore bloccato nella vista JTDX, Auto Seq in compatta; «Colore su tutte le righe» acceso di serie (voce 811) | 405 |
 | IK5AEQ | Luca | MSK144 contro MSHV, chiamata split e TX CQ | 416, 420 |
 | IZ0BTV | Simone | richiesta di accendere e spegnere la radio dal programma | 413 |
 | IK3JLT | Angelo | spettro sui monitor 4:3 | 426 |

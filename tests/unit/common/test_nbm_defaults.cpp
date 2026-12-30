@@ -73,6 +73,18 @@ private Q_SLOTS:
       }
   }
 
+  // voce 811, chi aggiorna: si accende una volta sola, dietro il suo segno, e dopo le impostazioni di serie
+  void everyLineTurnedOnOnceForUpdaters ()
+  {
+    QFile src {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow_nbmlayout.cpp")};
+    QVERIFY (src.open (QIODevice::ReadOnly | QIODevice::Text));
+    auto const text = QString::fromUtf8 (src.readAll ());
+    int const guard = text.indexOf (QLatin1String ("if (!m_settings->value (\"NBM/ColorEveryLineOnce\", false).toBool ())"));
+    int const mark = text.indexOf (QLatin1String ("m_settings->setValue (\"NBM/ColorEveryLineOnce\", true);"));
+    QVERIFY (guard > text.indexOf (QLatin1String ("        nbmApplyDefaults ();")));
+    QVERIFY (mark > guard);
+  }
+
   // IC8TEM-Claude (22/12, voce 672): unendo due rami git incollava due testi vicini in un solo <message>: Qt tiene l'ultimo e
   // l'altro usciva in inglese. Ne aveva 67, in 22 lingue. Un messaggio ha un testo e una traduzione
   void translationsKeepOneTextPerMessage ()
