@@ -1643,7 +1643,7 @@ private:
   int nbmMaRepeatsShown () const;
   QPair<int, int> nbmMaTargetTries () const;           // chiamate gia' contate e limite, da mostrare
   void nbmMaQsoLogged (QString const& call, bool closedBefore = false, bool alone = false);   // voce 538: closedBefore dal contesto del QSO
-  void nbmMaQsoClosed (QString const& call, QsoCompletion * context, bool automatic);   // voce 538: QSO chiuso in aria
+  void nbmMaQsoClosed (QString const& call, QsoCompletion * context, bool automatic, bool count = true);   // voce 538: QSO chiuso in aria
   // IC8TEM-Claude (22/12, voce 553): log diviso della Multi Answer, file della sessione e avviso a fine sessione
   bool nbmMaSplitWrite (QString const& call, QString const& grid, QString const& band, QString const& mode, QByteArray const& adif);
   void nbmMaSplitSessionEnd (bool closing);

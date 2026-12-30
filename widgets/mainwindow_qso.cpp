@@ -364,8 +364,8 @@ void MainWindow::scheduleLogQso (bool automatic, bool noDialog)
                   << " gia' registrato da meno di 10 minuti: niente seconda registrazione automatica");
         // IC8TEM-Claude (22/12, voce 553, revisione): il QSO e' finito lo stesso: per la MA a uno slot si chiude (come il
         // ramo senza registrazione in guiUpdate), se no restava sul bersaglio fino al limite delle prove. Una volta sola
-        // per QSO (segno nbmMaClosed nel QsoCompletion)
-        nbmMaQsoClosed (data.call, context.get (), true);
+        // per QSO (segno nbmMaClosed nel QsoCompletion). Voce 857 (revisione, 30/12): e' gia' nel log, quindi gia' contato
+        nbmMaQsoClosed (data.call, context.get (), true, false);
         return;
       }
     // IC8TEM-Claude (22/12, voce 589, controllo incrociato): lo stesso QSO e' gia' in coda per il log con un altro contesto

@@ -240,6 +240,9 @@ I capitoli che seguono raccontano cosa è cambiato versione per versione, dalla 
 
 - **Multi Answer, TX che restava spenta** (IZ0BTV, Simone): in tre casi NBMODES ora torna da solo al CQ. Il registro scrive perché la TX si è spenta.
 - **Multi Answer con più slot** (IW0QOX, Andrea): a chi ha già chiuso il QSO manda 73, non un altro RR73.
+- **Stato USA più giusto:** se il quadrato è a cavallo di più stati si guarda il locatore di CALL3, e lo stato va anche nel log. Vedi anche «Completa gli stati USA mancanti…» nella finestra Log.
+- **FSK441, secondo decoder (N)** acceso di serie. Vedi «Secondo decoder FSK441 (N)».
+- **WAV salvati** anche per **1 giorno** solo: File › Salva › Conserva i WAV salvati.
 - **Locatore dubbio:** in FT8 e FT4 «⚠ locatore?» segna un locatore lontano dal paese del nominativo. La riga resta, ma non conta come quadrato nuovo.
 - **MSK144:** un tentativo in più sui ping in cui la fase del segnale si sposta. Si aggiunge al decoder di prima, non lo cambia.
 - **FT8, meno rapporti sbagliati:** tolti quelli che il decoder riportava dal periodo prima.

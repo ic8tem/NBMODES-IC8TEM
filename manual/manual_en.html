@@ -1693,6 +1693,13 @@ in three cases NBMODES now goes back to CQ by itself. The log says why
 TX went off.</li>
 <li><strong>Multi Answer with several slots</strong> (IW0QOX, Andrea):
 stations that have already closed the QSO get 73, not another RR73.</li>
+<li><strong>More accurate US state:</strong> if the square spans several
+states the CALL3 locator is used, and the state goes into the log too.
+See also «Fill in the missing US states…» in the Log window.</li>
+<li><strong>FSK441, second decoder (N)</strong> on by default. See the
+paragraph on the second FSK441 decoder.</li>
+<li><strong>Saved WAV files</strong> also for <strong>1 day</strong>
+only: File › Save › Keep saved WAV files.</li>
 <li><strong>Doubtful locator:</strong> in FT8 and FT4 a «⚠» mark shows a
 locator far from the country of the callsign. The line stays, but it
 does not count as a new grid.</li>
@@ -7768,9 +7775,9 @@ change. See «Automatic clock correction».</li>
 suitable)</strong>, <strong>Always with the GPU</strong> or
 <strong>Always with the CPU</strong>. Change it only if the waterfall
 stutters.</li>
-<li><strong>FSK441: 2nd decoder (N)</strong> (off by default): the same
-setting as the «2nd decoder (N)» box of the MS display (see «Meteor
-scatter»).</li>
+<li><strong>FSK441: 2nd decoder (N)</strong> (on by default since
+1.18.0): the same setting as the «2nd decoder (N)» box of the MS display
+(see «Meteor scatter»).</li>
 <li><strong>Late phase: MSHV engine</strong> (on by default): it is used
 only with the late phase on (<em>Decode</em> menu). Turning it off saves
 CPU on old PCs.</li>
@@ -11525,7 +11532,7 @@ carry</td>
 </tr>
 <tr>
 <td><strong>2nd decoder (N)</strong></td>
-<td>off</td>
+<td>on</td>
 <td>second FSK441 decoder (see below)</td>
 </tr>
 <tr>
@@ -11557,10 +11564,11 @@ the heaviest part.</p>
 <h3 id="second-fsk441-decoder-n"><a name="second-fsk441-decoder-n"></a><span
 class="header-section-number">22.3.5</span> Second FSK441 decoder
 (N)</h3>
-<p>Optional, off by default. You turn it on with the <strong>2nd decoder
-(N)</strong> box in the FSK441 row of the MS display, or in
-<strong>Settings › Advanced › Miscellaneous › FSK441: 2nd decoder
-(N)</strong> (they are the same setting).</p>
+<p>On by default since 1.18.0 (switched on once for those who update; if
+you turn it off, it stays off). You turn it on and off with the
+<strong>2nd decoder (N)</strong> box in the FSK441 row of the MS
+display, or in <strong>Settings › Advanced › Miscellaneous › FSK441: 2nd
+decoder (N)</strong> (they are the same setting).</p>
 <ul>
 <li>It works after MSHV on the same audio, looks for pings on the 4
 tones only and discards wideband clicks.</li>
@@ -14685,7 +14693,16 @@ KLog…</strong>, the exports (<strong>Export selected in ADIF…</strong>,
 Cabrillo…</strong>, <strong>Export in EDI (VHF/UHF contests)…</strong>),
 <strong>Extract for one station (OQRS)…</strong>, <strong>Send selected
 QSOs to</strong>, <strong>Find and delete duplicate QSOs…</strong>,
-<strong>Log statistics by band and mode</strong>.</p>
+<strong>Fill in the missing US states…</strong>, <strong>Log statistics
+by band and mode</strong>.</p>
+<p><strong>Fill in the missing US states… (since 1.18.0, item
+858).</strong> Writes the STATE field in the QSOs with US stations that
+have none. The state comes from the locator of the QSO; if the square
+spans several states (EN91: Ohio or Pennsylvania), the CALL3 locator
+decides, only when it is in the same square. If that is not enough the
+field stays empty. You first see how many QSOs change and some examples,
+then confirm. A state already written never changes, and a copy of the
+log is kept. CALL3 is right about 98 times out of 100.</p>
 <blockquote>
 <p><strong>Protection.</strong> If in an export you choose the log file
 name by mistake, NBMODES refuses: «This is the log file itself: choose
@@ -15650,9 +15667,9 @@ cleaning</h2>
 Save</strong>) and, so as not to fill the disk, delete the old files.
 The two cleanings are:</p>
 <ul>
-<li><strong>☰ › File › Save › Keep saved WAV files</strong> › 3, 7, 14,
-30 days or Forever (<strong>7 days</strong> by default, chosen at the
-first start together with «Save all»);</li>
+<li><strong>☰ › File › Save › Keep saved WAV files</strong> › 1, 3, 7,
+14, 30 days or Forever (<strong>7 days</strong> by default, chosen at
+the first start together with «Save all»);</li>
 <li><strong>☰ › File › Save › Remove saved files after 30 days</strong>
 (off by default).</li>
 </ul>
