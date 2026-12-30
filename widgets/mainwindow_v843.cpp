@@ -138,6 +138,26 @@ void MainWindow::nbmMaTxCheck (QString const& file)
         check (QStringLiteral ("causa nel registro: Arresta TX"), m_nbmMaTxOffNoted && m_nbmTxOffWhy.find ("Arresta TX") == 0);
       };
 
+  // voce 857 (IZ0BTV, 1.17.0, 30/12 dalle 19:10:00: RR73 a EA5ASM, lui ripete R-11 gia' nella prima passata, RR73 di nuovo, lui 73):
+  // la TX restava spenta. Con il 73 e anche senza
+  for (bool const with73 : {true, false})
+    {
+      QString const call = with73 ? QStringLiteral ("EA5ASM") : QStringLiteral ("EA5XYZ");
+      *steps << [=] {cq (); send ();};
+      qso (call, QStringLiteral ("IM98"));
+      *steps << [=] {
+            period ({QStringLiteral ("IC8TEM %1 R-09").arg (call)});
+            check (call + QStringLiteral (" ripete R-09: RR73 di nuovo"), m_auto && m_ntx == 4);
+            send ();
+          }
+             << [=] {
+            heldOver ();
+            period ({with73 ? QStringLiteral ("IC8TEM %1 73").arg (call) : QStringLiteral ("CQ DL1ABC JO31")});
+            check (call + (with73 ? QStringLiteral (" manda 73: torno al CQ") : QStringLiteral (" non si sente piu': torno al CQ")), onCq ());
+            send ();
+          };
+    }
+
   // due RR73 di fila a stazioni diverse: la seconda era a meta' QSO
   *steps << [=] {cq (); send ();};
   qso (QStringLiteral ("JA2ORW"), QStringLiteral ("PM85"));
