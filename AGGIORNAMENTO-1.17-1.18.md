@@ -26,3 +26,4 @@ Elenco per voce di lavoro. Fra parentesi chi l'ha chiesto. Le decisioni di IC8TE
 - **Voce 842 (IK0NHT, Pierluigi):** il clic su un modo digitale riporta la radio in dati, una volta.
 - **Voce 843 (IZ0BTV, Simone):** Multi Answer, la TX non resta più spenta in tre casi. Prova `test_wsjtx_ma_tx`.
 - **Voce 844 (IZ7NLJ, Fabio):** in un testo libero «nominativo locatore» (4 caratteri) il paese è quello del nominativo: «IZ0DZX JN61» non è più Giappone. Prova `test_decoded_message_fields`.
+- **Voce 849 (IZ7NLJ):** i due righi dei messaggi composti delle DXpedition hanno un solo spazio dopo il «~», come le altre righe. Prova `test_displaytext`.

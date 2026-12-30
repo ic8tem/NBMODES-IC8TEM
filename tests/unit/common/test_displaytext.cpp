@@ -951,12 +951,44 @@ private slots:
     auto const first = display.document ()->firstBlock ();
     QVERIFY (DisplayText::nbmLineText (first) != first.text ());   // la FT8 e' compattata e si rilegge allargata
     QCOMPARE (DisplayText::nbmLineText (first).mid (24, 13), QString {"CQ N5AAA EM12"});
-    int n = 0;
-    for (auto b = first.next (); b.isValid (); b = b.next (), ++n) QCOMPARE (DisplayText::nbmLineText (b), b.text ());
+    int n = 0, dual = 0;
+    for (auto b = first.next (); b.isValid (); b = b.next (), ++n)
+      if (b.text ().contains ("<KH1DX>")) ++dual;   // voce 849: compattate anche loro, vedi compoundRowsHaveOneSpaceAfterTheMode
+      else QCOMPARE (DisplayText::nbmLineText (b), b.text ());
     QCOMPARE (n, 6);
+    QCOMPARE (dual, 2);
     // e sotto quelle la FT8 torna compattata
     QVERIFY (show ("060545 -12  0.3 1900 ~  CQ N5AAA EM12", "FT8"));
     QCOMPARE (DisplayText::nbmLineText (display.document ()->lastBlock ()).mid (24, 13), QString {"CQ N5AAA EM12"});
+  }
+
+  // voce 849 (IZ7NLJ, riga delle 145600 del 30/12): i due righi di un SMSG hanno un solo spazio dopo il «~», come le altre
+  // righe, e si rileggono nelle colonne di WSJT-X (doppio clic)
+  void compoundRowsHaveOneSpaceAfterTheMode ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    DisplayText display;
+    display.set_configuration (configuration_.get (), true);
+    for (auto const * mark : {"~", "+"})
+      {
+        display.clear ();
+        QString const head = QString {"145600  -3  0.1 1328 %1"}.arg (mark);
+        auto const * mode = *mark == '~' ? "FT8" : "FT4";
+        QVERIFY (display.displayDecodedText (DecodedText {head + "  CQ CO2JD EL83"}, "IC8TEM", mode, true, logbook, "15m"));
+        QVERIFY (display.displayDecodedText (DecodedText {head + "  F2QD RR73; DG0LGG <CT3MD> -06"}, "IC8TEM", mode, true, logbook, "15m"));
+        QStringList const messages {"CQ CO2JD EL83", "F2QD <CT3MD> RR73", "DG0LGG <CT3MD> -06"};
+        QCOMPARE (display.document ()->blockCount (), 3);
+        for (int i = 0; i < 3; ++i)
+          {
+            auto const b = display.document ()->findBlockByNumber (i);
+            QVERIFY2 (b.text ().startsWith (head + ' ' + messages[i]), qPrintable (b.text ()));
+            QVERIFY (DisplayText::nbmLineText (b).startsWith (head + "  " + messages[i]));
+            QVERIFY (DecodedText {DisplayText::nbmLineText (b)}.message ().startsWith (QString {messages[i]}.remove ('<').remove ('>')));
+          }
+      }
   }
 
   // voce 646, revisione: con «Nuovo periodo in alto» le grigie che si tolgono stanno sopra la vista: il periodo in corso non si sposta

@@ -2542,7 +2542,13 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         m_nbmBlockMark |= 4;
         m_nbmToMeRow = nbmMyCallLine && toMe (m.captured (2));
         m_nbmHlColor = nbmHlFor (m.captured (2));
-        insertText (prefix + m.captured (2) + ' ' + fox + " RR73" + (nbmApMark.isEmpty () ? QString {} : QString {QChar::Nbsp} + ' ' + nbmApMark),
+        // IC8TEM-Claude (30/12, voce 849, IZ7NLJ: «togliamo uno spazio dopo il tilde nel messaggio composto SMSG»): un solo
+        // spazio dopo il segno del modo, come le altre righe. m_nbmCompact lo ricorda: il doppio clic rilegge le colonne intere
+        auto const compactRow = [&] (QString row) {
+            if (nbmJtdxStyle) m_nbmCompact = nbm::jtdxLine::compactHeader (&row);
+            return row;
+          };
+        insertText (compactRow (prefix + m.captured (2) + ' ' + fox + " RR73" + (nbmApMark.isEmpty () ? QString {} : QString {QChar::Nbsp} + ' ' + nbmApMark)),
                     bg, fg, decodedText.call (), dxCall);   // voce 646, revisione: la marca su tutti e due i righi
         m_nbmPskUnderline = keepPsk;
         m_nbmStrike = keepStrike;
@@ -2555,7 +2561,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         second += m.captured (6);
         m_nbmToMeRow = nbmMyCallLine && toMe (m.captured (3));
         m_nbmHlColor = nbmHlFor (m.captured (3));
-        insertText (second, bg, fg, decodedText.call (), dxCall);
+        insertText (compactRow (second), bg, fg, decodedText.call (), dxCall);
         // voce 8: nella striscia «chi mi chiama» solo il rigo col mio nominativo
         if (nbmMyCallLine)
           {
