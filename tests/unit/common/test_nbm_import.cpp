@@ -13,6 +13,28 @@ float gran () {return 0;}
 class TestNbmImport : public QObject
 {
   Q_OBJECT
+
+  // Crea un database con questi comandi, lo importa e rende il testo del log di NBMODES (vuoto se qualcosa non va)
+  static QString importSqlite (QTemporaryDir const& dir, nbm::ImportKind kind, QStringList const& commands)
+  {
+    auto const dbPath = dir.filePath ("source.sqlite");
+    bool ok = true;
+    {
+      auto db = QSqlDatabase::addDatabase ("QSQLITE", "source");
+      db.setDatabaseName (dbPath);
+      ok = db.open ();
+      QSqlQuery q {db};
+      for (auto const& c : commands) ok = ok && q.exec (c);
+      q.finish ();
+      db.close ();
+    }
+    QSqlDatabase::removeDatabase ("source");
+    auto const logPath = dir.filePath ("nbmodes_log.adi");
+    if (!ok || !nbm::importQsos (kind, dbPath, logPath).error.isEmpty ()) return {};
+    QFile f {logPath};
+    return f.open (QIODevice::ReadOnly) ? QString::fromUtf8 (f.readAll ()) : QString {};
+  }
+
 private slots:
   void importsQLogContactsReadOnly ()
   {
@@ -46,6 +68,41 @@ private slots:
     QVERIFY (text.contains ("<GRIDSQUARE:6>JO62QM"));
     QVERIFY (text.contains ("<CALL:6>IK0XYZ<QSO_DATE:8>20261124<TIME_ON:6>200000"));
     QVERIFY (text.contains ("<SUBMODE:3>Q65"));
+  }
+
+  // IC8TEM-Claude (30/12): Log4OM 2 salva la frequenza in kHz e l'ora «2026-12-30 12:00:15Z»
+  void importsLog4omKilohertz ()
+  {
+    QTemporaryDir dir;
+    auto const text = importSqlite (dir, nbm::ImportKind::Log4OM, {
+        "CREATE TABLE Log (qsoid VARCHAR (17), callsign VARCHAR (50), band VARCHAR (10), mode VARCHAR (30), qsodate DATETIME,"
+        " freq DECIMAL (18, 3), gridsquare VARCHAR (10), rstsent VARCHAR (10), rstrcvd VARCHAR (10))",
+        "INSERT INTO Log VALUES"
+        " ('20261230120015000','K1ABC','20m','FT8','2026-12-30 12:00:15Z',14074,'FN42','-10','-12'),"
+        " ('20261230120115000','DL1ABC','2m','FT8','2026-12-30 12:01:15Z',144174.5,'JO62','-10','-12')"});
+    QVERIFY (text.contains ("<CALL:5>K1ABC<QSO_DATE:8>20261230<TIME_ON:6>120015"));
+    QVERIFY (text.contains ("<FREQ:9>14.074000"));
+    QVERIFY (text.contains ("<FREQ:10>144.174500"));
+  }
+
+  // IC8TEM-Claude (30/12): CQRLOG 4 (SQLite) ha data e ora in due colonne, l'ora con i due punti. Anche con un fuso a est di
+  // Greenwich il giorno resta quello
+  void importsCqrlogTimeWithColon ()
+  {
+    auto const zone = qgetenv ("TZ");
+    bool const hadZone = qEnvironmentVariableIsSet ("TZ");
+    qputenv ("TZ", "CET-1");
+    QTemporaryDir dir;
+    auto const text = importSqlite (dir, nbm::ImportKind::SqliteOther, {
+        "CREATE TABLE cqrlog_main (id_cqrlog_main INTEGER PRIMARY KEY, qsodate DATE, time_on VARCHAR(5), callsign VARCHAR(20),"
+        " freq NUMERIC(10,4), mode VARCHAR(12), band VARCHAR(6))",
+        "INSERT INTO cqrlog_main (qsodate,time_on,callsign,freq,mode,band) VALUES"
+        " ('2026-12-30','12:34','K1ABC',14.074,'FT8','20M'),"
+        " ('2026-12-30','00:05','DL1ABC',7.074,'FT8','40M')"});
+    if (hadZone) qputenv ("TZ", zone); else qunsetenv ("TZ");
+    QVERIFY (text.contains ("<CALL:5>K1ABC<QSO_DATE:8>20261230<TIME_ON:6>123400"));
+    QVERIFY (text.contains ("<CALL:6>DL1ABC<QSO_DATE:8>20261230<TIME_ON:6>000500"));
+    QVERIFY (text.contains ("<FREQ:9>14.074000"));
   }
 
   void importsAdifRecords ()
