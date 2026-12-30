@@ -97,6 +97,7 @@ public:
   void setTimestamp(int n);
   void setBars(bool b);
   void setBarsOnTop (bool on);   // IC8TEM-Claude (22/12, voce 657, CE3SX): linee RX e TX solo in alto
+  void setScaleOnTop (bool on);  // IC8TEM-Claude (30/12, voce 811, IC8AIK): scala delle frequenze, coi segni RX e TX, sopra la cascata
   void showFreq(bool b);
   void setFlatten(bool b1, bool b2);
   void setTol(int n);
@@ -138,6 +139,7 @@ public:
   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels), 7d57da0 (striscia sopra lo spettro),
   // 2dfa1ec (revisione delle etichette). In NBMODES la scala delle frequenze e' in basso (bozzetto Spettro): la
   // cascata parte da y = 0 e lo spettro da m_h1 - 30, quindi waterfallTop () e' 0 e la striscia sta sopra lo spettro.
+  // Con la scala in alto (voce 811) tutto scende di 30 px, l'altezza della scala.
   // JTTY: the callsign strip above the spectrum.
   static constexpr int callStripHeight = 32;
   void setCallLabels (QVector<WaterfallCalls::Label> const& labels);
@@ -227,6 +229,7 @@ private:
   bool    m_bSuperHound=false;
   bool	  m_bars;
   bool    m_barsOnTop {false};
+  bool    m_scaleOnTop {false};   // voce 811
   bool    m_freq=false;
   float   m_pdB=0.0;
   float   m_vpixperdiv;

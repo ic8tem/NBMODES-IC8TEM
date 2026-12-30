@@ -26477,6 +26477,10 @@ Primjer: radio na 144 MHz za prikaz 10368 MHz -&gt; pomak -10224 MHz.</translati
         <translation>RX i TX crte: nijedna, ni oznake</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Skala frekvencija s oznakama RX i TX: na vrhu</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Vrijeme: lijevo</translation>
     </message>

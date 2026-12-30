@@ -177,6 +177,8 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     ui->widePlot->setBars(m_bars);
     m_barsOnTop = m_settings->value ("BarsOnTop", false).toBool ();   // IC8TEM-Claude (22/12, voce 657)
     ui->widePlot->setBarsOnTop (m_barsOnTop);
+    m_scaleOnTop = m_settings->value ("ScaleOnTop", false).toBool ();   // voce 811: in basso di serie
+    ui->widePlot->setScaleOnTop (m_scaleOnTop);
     m_nbmDecodeCallsOn = m_settings->value ("DecodeCalls", false).toBool ();   // voce 737: spente di serie
     ui->widePlot->setNbmDecodeCalls (m_nbmDecodeCallsOn);
     m_freq=m_settings->value("Freq",true).toBool();
@@ -391,6 +393,18 @@ void WideGraph::nbmBuildLook (QWidget * head)
       nbmLookChanged ();
       LOG_INFO ("Cascata: linee RX e TX " << (which == 0 ? "intere" : which == 1 ? "solo in alto" : "nessuna"));
     });
+  // IC8TEM-Claude (30/12, voce 811). IC8AIK (Mario): «le due tacche […] stanno giù, ma si possono riportare sopra». IC8TEM: «è una
+  // scelta stilistica che cambio volentieri». I segni rosso e verde stanno sulla scala, quindi sale tutta la scala
+  auto * scale = m_nbmLook->addAction (tr ("Frequency scale with the RX and TX marks: at the top"));
+  scale->setObjectName (QStringLiteral ("nbmActWfScaleTop"));
+  scale->setCheckable (true);
+  scale->setChecked (m_scaleOnTop);
+  connect (scale, &QAction::toggled, this, [this] (bool on) {
+      m_scaleOnTop = on;
+      ui->widePlot->setScaleOnTop (on);
+      nbmLookChanged ();
+      LOG_INFO ("Cascata: scala delle frequenze " << (on ? "in alto" : "in basso"));
+    });
   m_nbmLook->addSeparator ();
   choices ({{QStringLiteral ("nbmActWfTimeLeft"), tr ("Time: on the left")},
             {QStringLiteral ("nbmActWfTimeRight"), tr ("Time: on the right")},
@@ -440,6 +454,7 @@ void WideGraph::nbmLookChanged ()
   SettingsGroup g {m_settings, "WideGraph"};
   m_settings->setValue ("Bars", m_bars);
   m_settings->setValue ("BarsOnTop", m_barsOnTop);
+  m_settings->setValue ("ScaleOnTop", m_scaleOnTop);
   m_settings->setValue ("Timestamp", m_timestamp);
   m_settings->setValue ("DecodeCalls", m_nbmDecodeCallsOn);
 }
@@ -550,6 +565,7 @@ void WideGraph::saveSettings()                                           //saveS
   m_settings->setValue ("Timestamp",m_timestamp);
   m_settings->setValue ("Bars", m_bars);
   m_settings->setValue ("BarsOnTop", m_barsOnTop);   // voce 657
+  m_settings->setValue ("ScaleOnTop", m_scaleOnTop);   // voce 811
   m_settings->setValue ("Freq", m_freq);
   m_settings->setValue ("CallClickSetsTx", ui->cbCallTx->isChecked ());   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0d7be09
   m_settings->setValue ("FminPerBand", m_fMinPerBand);

@@ -26806,6 +26806,10 @@ Exemple: ràdio a 144 MHz per mostrar 10368 MHz -&gt; desplaçament -10224 MHz.<
         <translation>Línies RX i TX: cap, tampoc etiquetes</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Escala de freqüències amb les marques RX i TX: a dalt</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Hora: a l&apos;esquerra</translation>
     </message>

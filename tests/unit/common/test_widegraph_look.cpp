@@ -129,6 +129,60 @@ private Q_SLOTS:
     QCOMPARE (plot (w), before);
   }
 
+  // IC8TEM-Claude (30/12, voce 811, IC8AIK): la scala, coi segni rosso e verde, sale sopra la cascata. I pixel sono gli stessi di prima,
+  // spostati: prima la scala (30 px), poi cascata, spettro e linee. Spenta di serie, salvata subito e ritrovata al riavvio
+  void scaleOnTop_data () {onlyTheBarsChange_data ();}
+
+  void scaleOnTop ()
+  {
+    QFETCH (QString, mode);
+    auto const file = newFile ();
+    QImage top;
+    CPlotter::NbmMark mark;
+    mark.hz = 800;
+    mark.text = QStringLiteral ("OK1ABC");
+    mark.color = QColor {200, 120, 20};
+    {
+      QSettings settings {file, QSettings::IniFormat};
+      settings.setValue ("WideGraph/WaterfallPalette", "Digipan");
+      WideGraph w {&settings};
+      open (w, mode);
+      auto * p = w.nbmPlotter ();
+      if (mode == QLatin1String ("FT8")) w.setNbmMarks ({mark});
+      QVERIFY (choice (w, "nbmActWfScaleTop") && !choice (w, "nbmActWfScaleTop")->isChecked ());
+      QVERIFY (w.nbmLookActions ().contains (choice (w, "nbmActWfScaleTop")));   // anche in ☰ › Vista
+      QCOMPARE (p->waterfallTop (), 0);
+      auto const before = plot (w);
+      int const strip = p->callStripTop (), width = before.width (), rest = before.height () - 30;
+      QVERIFY (choose (w, "nbmActWfScaleTop"));
+      top = plot (w);
+      QCOMPARE (top.copy (0, 0, width, 30), before.copy (0, rest, width, 30));      // la scala
+      QCOMPARE (top.copy (0, 30, width, rest), before.copy (0, 0, width, rest));    // tutto il resto
+      QCOMPARE (p->waterfallTop (), 30);
+      QCOMPARE (p->callStripTop (), strip + 30);
+      if (mode == QLatin1String ("FT8"))
+        {
+          int x = 0;                                               // la prima colonna del segno, sotto le etichette
+          while (x < width && p->nbmMarkAt (x, 200) < 0) ++x;
+          QVERIFY (x < width);
+          QCOMPARE (p->nbmMarkAt (x, 10), -1);                     // sulla scala niente segni della Multi Answer
+          QCOMPARE (p->nbmMarkAt (x, 40), 0);
+          QCOMPARE (p->nbmMarkAt (x, before.height () - 2), 0);    // fino in fondo: sotto non c'e' piu' la scala
+        }
+      QCOMPARE (settings.value ("WideGraph/ScaleOnTop").toBool (), true);
+      QVERIFY (choose (w, "nbmActWfScaleTop"));
+      QCOMPARE (plot (w), before);
+      QVERIFY (choose (w, "nbmActWfScaleTop"));
+    }
+    QSettings settings {file, QSettings::IniFormat};
+    WideGraph w {&settings};
+    open (w, mode);
+    if (mode == QLatin1String ("FT8")) w.setNbmMarks ({mark});
+    QVERIFY (choice (w, "nbmActWfScaleTop")->isChecked ());
+    QCOMPARE (w.nbmPlotter ()->waterfallTop (), 30);
+    QCOMPARE (plot (w), top);
+  }
+
   // IC8TEM-Claude (23/12, voce 737, IC8TEM: «Sì, spente di serie»): nominativi sopra i segnali in FT8 e FT4
   void callsignsOffByDefaultAndSaved ()
   {

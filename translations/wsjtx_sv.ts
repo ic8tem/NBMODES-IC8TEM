@@ -26445,6 +26445,10 @@ Exempel: riggen på 144 MHz för att visa 10368 MHz -&gt; offset -10224 MHz.</tr
         <translation>RX- och TX-linjer: inga, inte heller etiketter</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Frekvensskala med RX- och TX-markeringarna: överst</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Tid: till vänster</translation>
     </message>

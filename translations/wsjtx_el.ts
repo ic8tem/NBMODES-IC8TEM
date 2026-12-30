@@ -26227,6 +26227,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <translation>Γραμμές RX και TX: καμία, ούτε ετικέτες</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Κλίμακα συχνοτήτων με τα σημάδια RX και TX: πάνω</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Ώρα: αριστερά</translation>
     </message>

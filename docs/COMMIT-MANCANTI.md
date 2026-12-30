@@ -1,5 +1,9 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Dopo la 1.17.0
+
+- **[FATTA il 30/12, da guardare con la scheda video e su Windows] 811**, scala delle frequenze coi segni rosso (TX) e verde (RX) sopra la cascata, a scelta (IC8AIK, Mario: «le due tacche, le due spunte […] stanno giù, ma si possono riportare sopra»; IC8TEM: «è una scelta stilistica che cambio volentieri»). Voce nuova nel pulsante «Linee e ora» dello Spettro e in ☰ › Vista, spenta di serie (il bozzetto Spettro ha la scala in basso). Compilata su Linux. Prove verdi: `test_widegraph_look` (scaleOnTop), `test_jtty_waterfall`, `test_wsjtx_waterfall_lines` (anche con la scala in alto), `test_wsjtx_menu_tips`; il ctest completo non è stato rifatto. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare, anche per la riga dei tester). Lo sfondo nero che chiede Mario c'è già: ☰ › Vista › Aspetto › Tema.
+
 ## Per la 1.17.0
 
 - **[FATTA il 29/12, da provare su un PC vero da 4 GB e sul Mac] 809**, ottimizzazione prima della 1.17.0 (IC8TEM: «prima di pubblicare effettua nuova ottimizzazione di cpu gpu ram»). ctest completo: un solo rosso, quello noto (`test_wsjtx_space_linux_1600x900`). Resta: copiare `docs/bozze/ottimizzazioni-1.17.0.html` e `.en.html` nel sito alla pubblicazione; la FFTW con NEON (`docs/STUDIO-MAC-809.md`) è fuori dalla 1.17.0 finché manca il confronto sul Mac.

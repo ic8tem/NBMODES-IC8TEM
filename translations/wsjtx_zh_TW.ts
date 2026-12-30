@@ -27059,6 +27059,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <translation>RX 與 TX 線：無，標籤也不顯示</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>帶 RX 與 TX 標記的頻率刻度：上方</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>時間：左側</translation>
     </message>

@@ -26230,6 +26230,10 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
         <translation>Čáry RX a TX: žádné, ani štítky</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Stupnice kmitočtů se značkami RX a TX: nahoře</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Čas: vlevo</translation>
     </message>

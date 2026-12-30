@@ -26230,6 +26230,10 @@ Pavyzdys: radijas ties 144 MHz, kad būtų rodoma 10368 MHz -&gt; poslinkis -102
         <translation>RX ir TX linijos: jokių, ir etikečių nėra</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Dažnių skalė su RX ir TX žymėmis: viršuje</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Laikas: kairėje</translation>
     </message>
