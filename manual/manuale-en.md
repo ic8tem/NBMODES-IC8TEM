@@ -818,6 +818,16 @@ In the JTDX view the **«Tx CQ nnn»** box with the frequency is now visible too
 
 Full description in the **Meteor scatter** and **The main window** chapters.
 
+## The controls of each mode, in every view (since 1.18.0)
+
+Every control is in all the views, and those of a single mode (Q65, JT65, MSK144, FSK441, JTTY, FT8) show only in that mode. Where they are:
+
+- **Normal and MSHV**: next to **Stop**, in the free space; those that do not fit are in the **Commands »** button.
+- **Compact and 1024**: at the bottom of the **Commands** box, which scrolls. With Multi Answer, Fox or Pile-up the box is hidden: the **Commands** button next to the TX frequency lock opens it again.
+- **JTDX**: next to **F Tol**, plus a row that appears only in the modes that use it.
+
+**Multi Answer** has a button in every view, in FT8 and FT4.
+
 ## Views better suited to small screens
 
 - **Narrower normal view** (item 320): when the window is narrow, the command card goes from about 858 to about 600 pixels. Volumes, W&P, Hunt and Watchdog go below Tx1–Tx6; Macro, Log QSO, Erase and Ignore on a second row. It happens only when the previous layout does not fit: on wide windows everything stays as in 1.9.0. At 1024×768 with the Status column next to it nothing is cut, even in German. In MSK144 the «Tx CQ / Back to CQ» row goes on a row of its own, so the card does not scroll sideways.
@@ -3937,6 +3947,14 @@ The **Unlock the TX slots (MSHV-IC8TEM)** box removes the first two limits. It d
 
 Multi Answer never turns TX on again after **Halt Tx**, the **watchdog** or an **error**. The box writes it in red: «TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ». With several slots, the slots in progress are left and it starts again from CQ.
 
+**Since 1.18.0 (item 843, IZ0BTV)** Multi Answer goes back to CQ by itself in three cases where TX stayed off for no reason:
+
+- the other station starts a QSO with someone else on your frequency;
+- you send two RR73 in a row to different stations (the second QSO did not even reach the log);
+- the other station repeats the report after your RR73, with **Skip who is already worked on the band** off.
+
+If TX goes off anyway, the detailed log says why, in the line `MULTI ANSWER TX SPENTA, causa: …`: Halt Tx, maximum time, receive audio stopped, error.
+
 To start again press **Enable Tx**, or double-click a station: this counts as presence at the radio and resets the watchdog.
 
 If you change band or frequency (more than 10 kHz) after a QSO, TX does not restart by itself with CQ on the new frequency.
@@ -6641,6 +6659,10 @@ NBMODES checks that the radio stays on the frequency it asked for. If the radio 
 **What to check:** if another program controls the radio, close it or connect it to the rigctld server. If the SDR driver moves it, switch off **Dual listening SDR + radio**.
 
 > If the driver has already moved the radio before NBMODES reads its frequency for the first time, the warning comes only at the next move.
+
+### The radio was left in the wrong mode (since 1.18.0)
+
+If another program left the radio in LSB, USB or CW, click the mode in use, for example **FT8**: NBMODES takes it back once to the mode chosen in *Settings › Radio › Mode* (item 842, IK0NHT). It does not force it all the time: if you then go to SSB or CW for a while, it stays there. It never does it while transmitting, nor with **Mode** set to **None**. It works for the digital modes and WSPR.
 
 ### Band not accepted by the radio
 

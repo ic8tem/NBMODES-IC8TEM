@@ -1216,6 +1216,17 @@ Nella vista JTDX ora si vede anche la casella **«Tx CQ nnn»** con la frequenza
 
 Descrizione completa nei capitoli **Meteor scatter** e **La finestra principale**.
 
+## I comandi di ogni modo, in tutte le viste (dalla 1.18.0)
+
+Ogni comando c'è in tutte le viste, e quelli di un modo solo (Q65, JT65, MSK144, FSK441, JTTY, FT8) si vedono solo in quel modo. Dove stanno:
+
+- **Normale e MSHV**: accanto a **Stop**, nello spazio libero; quelli che non entrano sono nel pulsante **Comandi »**.
+- **Compatta e 1024**: in fondo al riquadro **Comandi**, che scorre. Con Multi Answer, Fox o Pile-up il riquadro è nascosto: lo riapre il
+  pulsante **Comandi** accanto a Blocca Freq TX.
+- **JTDX**: accanto a **F Tol**, più una riga che compare solo nei modi che la usano.
+
+**Multi Answer** ha un pulsante in ogni vista, in FT8 e FT4.
+
 ## Viste più adatte agli schermi piccoli
 
 - **Vista normale più stretta** (voce 320): quando la finestra è stretta, la scheda dei comandi passa da circa 858 a circa 600 pixel. Volumi, W&P, Caccia e Watchdog vanno sotto Tx1–Tx6; Macro, Log QSO, Cancella e Ignora su una seconda riga. Scatta solo quando la disposizione precedente non entra: sulle finestre larghe resta tutto come nella 1.9.0. A 1024×768 con la colonna Stato accanto non si taglia nulla, anche in tedesco. In MSK144 la riga «Tx CQ / Rientro CQ» va su una riga sua, così la scheda non scorre di lato.
@@ -4360,6 +4371,15 @@ La casella **Sblocca gli slot TX (MSHV-IC8TEM)** toglie i primi due limiti. **No
 
 La Multi Answer non riaccende mai la TX dopo **Ferma TX**, il **watchdog** o un **errore**. Il riquadro lo scrive in rosso: «TX ferma (Halt, watchdog o errore): premi Abilita TX per ripartire dal CQ». Con più slot, gli slot in corso si lasciano e si riparte dal CQ.
 
+**Dalla 1.18.0 (voce 843, IZ0BTV)** la Multi Answer torna da sola al CQ in tre casi in cui la TX restava spenta senza motivo:
+
+- l'altra stazione comincia un QSO con un altro sulla tua frequenza;
+- mandi due RR73 di fila a stazioni diverse (il secondo QSO, prima, non andava nemmeno nel log);
+- l'altra stazione ripete il rapporto dopo il tuo RR73, con **Salta chi è già lavorato sulla banda** spento.
+
+Se la TX si spegne lo stesso, il registro dettagliato scrive perché, nella riga `MULTI ANSWER TX SPENTA, causa: …`: Arresta TX, tempo massimo,
+audio di ricezione fermo, errore.
+
 Per ripartire premi **Abilita TX**, oppure fai doppio clic su una stazione: vale come presenza alla radio e azzera il watchdog.
 
 Se cambi banda o frequenza (più di 10 kHz) dopo un QSO, la TX non riparte da sola col CQ sulla frequenza nuova.
@@ -7388,6 +7408,12 @@ NBMODES controlla che la radio stia sulla frequenza che le ha chiesto. Se la rad
 **Cosa controllare:** se un altro programma comanda la radio, chiudilo o collegalo al server rigctld. Se la sposta il driver dell'SDR, spegni il **Doppio ascolto SDR + radio**.
 
 > Se il driver ha già spostato la radio prima che NBMODES ne legga la frequenza la prima volta, l'avviso arriva solo allo spostamento dopo.
+
+### La radio è rimasta in un modo sbagliato (dalla 1.18.0)
+
+Se un altro programma ha lasciato la radio in LSB, USB o CW, fai clic sul modo in uso, per esempio **FT8**: NBMODES la riporta una volta
+nel modo scelto in *Impostazioni › Radio › Modo* (voce 842, IK0NHT). Non la forza di continuo: se poi passi in SSB o CW per un
+po', ci resta. Non lo fa mai in trasmissione, né con **Modo** su **Nessuno**. Vale per i modi digitali e WSPR.
 
 ### Banda non accettata dalla radio
 
