@@ -4,7 +4,7 @@ Elenco per voce di lavoro. Fra parentesi chi l'ha chiesto. Le decisioni di IC8TE
 
 - **Voci 811 e 824 (IC8TEM):** LiveCQ di N6NU, invio delle proprie decodifiche Q65 e JT65 e lettura di quelle dell'ultima ora. Spento di serie. Da provare col sito vero.
 - **Voce 813 (IC8TEM):** MAP65 e QMAP con RTL-SDR, Airspy, Airspy HF+, HackRF, SoapySDR e HPSDR; due antenne con RSPduo, SoapySDR, HPSDR e schede a 4 ingressi; finestra di scelta all'avvio, Linrad di serie. Da provare coi ricevitori veri.
-- **Voce 814 (IC8TEM):** confronto con WSJT-X 3.2 e correzioni alla decodifica FT8 e FT4: 2013 righe contro 2003 su 70 periodi, stessa CPU.
+- **Voce 814 (IC8TEM):** confronto con WSJT-X 3.2; in FT8 tolti i rapporti inventati nelle righe lette coi modelli del periodo prima, e il rapporto ripetuto quando il corrispondente l'ha già confermato.
 - **Voce 815 (IC8TEM):** ogni comando in tutte le viste; quelli di un modo solo in quel modo. Prova `test_wsjtx_comandi_ovunque`.
 - **Voce 816 (IC8TEM):** archivi senza installare, rpm, Slackware e pacchetti ARM64. Compilati da GitHub, da provare su PC veri.
 - **Voce 817 (IC8TEM):** avviso se Hound o SuperHound è acceso sulla frequenza di chiamata FT8.
@@ -19,7 +19,7 @@ Elenco per voce di lavoro. Fra parentesi chi l'ha chiesto. Le decisioni di IC8TE
 - **Voce 831 (IW0QOX, Andrea):** Multi Answer a più slot, 73 a chi ha già chiuso. Prova `closedPartnerGets73`.
 - **Voce 832 (IC8TEM):** KiwiSDR dall'indirizzo della pagina web, ultimi usati e preferiti. Un indirizzo `http://nome` senza porta usa ora la porta 80.
 - **Voce 833 (IK0XBX):** «IC-7610 (automatico)». Da provare con la radio vera.
-- **Voce 834 (IC8TEM):** ottimizzazioni di CPU e RAM, in `docs/OTTIMIZZAZIONI.md`.
+- **Voce 834 (IC8TEM):** ottimizzazioni di CPU e RAM, in `docs/OTTIMIZZAZIONI.md`. Decoder FT8 della 1.18.0 contro la 1.17.0, su 70 periodi: 2013 righe contro 2003, stessa CPU.
 - **Voce 835 (IU8MHG, Gianni):** chiavi di QRZ e Club Log senza gli spazi copiati, chiave di QRZ dal menu.
 - **Voci 837-839 (IC8FAX):** log in ordine di data e ora; spot automatico di ogni QSO, spento di serie; finestra Telnet con carattere e impostazioni.
 - **Voce 840 (IC8TEM):** «⚠ locatore?» se il locatore è lontano dal paese del nominativo. Prova `test_nbm_grid_country`.
