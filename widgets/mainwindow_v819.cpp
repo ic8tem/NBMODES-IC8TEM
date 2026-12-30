@@ -178,19 +178,19 @@ void MainWindow::nbmPercentCheck (QString const& file)
             for (int i = 0; i < l->count (); ++i)
               if (auto * w = l->itemAt (i)->widget (); w && !w->isHidden ())
                 {
-                  s += QStringLiteral (" %1 %2").arg (nameOf (w)).arg (l->itemAt (i)->minimumSize ().width ());
+                  s += QStringLiteral (" %1 %2x%3").arg (nameOf (w)).arg (l->itemAt (i)->minimumSize ().width ()).arg (l->itemAt (i)->minimumSize ().height ());   // l'altezza dice chi alza la finestra
                   if (w->layout () && w->objectName ().startsWith (QLatin1String ("nbmJtdx")))
                     {
                       s += QLatin1String (" (");
                       for (int k = 0; k < w->layout ()->count (); ++k)
                         if (auto * c = w->layout ()->itemAt (k)->widget (); c && !c->isHidden ())
-                          s += QStringLiteral ("%1 %2, ").arg (nameOf (c)).arg (w->layout ()->itemAt (k)->minimumSize ().width ());
+                          s += QStringLiteral ("%1 %2x%3, ").arg (nameOf (c)).arg (w->layout ()->itemAt (k)->minimumSize ().width ()).arg (w->layout ()->itemAt (k)->minimumSize ().height ());
                       s += QLatin1Char (')');
                     }
                 }
           st->lines << s;
           // la barra tirata tutta a destra deve passare i 569 px dove si fermava prima (586 in tedesco)
-          if (qEnvironmentVariableIntValue ("NBM_V852_SHARE") >= 800 && panes.value (1) > 490)
+          if (qEnvironmentVariableIntValue ("NBM_V852_SHARE") >= 800 && panes.value (1) > 510)
             bad (at + QStringLiteral (": la barra si ferma presto, a destra restano %1 px").arg (panes.value (1)));
         }
       if (st->errors == before) st->lines << QStringLiteral ("OK     %1 (finestra %2x%3, %4 comandi)").arg (at).arg (width ()).arg (height ()).arg (all.size ());

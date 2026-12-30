@@ -1025,7 +1025,7 @@ private slots:
   // righe corte resta in colonna, quello delle righe lunghe torna indietro; spegnendo tutto torna com'era
   void smallHashCallsAreOptional ()
   {
-    createConfiguration (false);
+    createConfiguration (false, false, true);   // col paese: senza, la riga finisce prima del pallino
     LogBook logbook {configuration_.get ()};
     QSignalSpy loaded {&logbook, &LogBook::finished_loading};
     QTRY_VERIFY (!loaded.isEmpty ());
@@ -1038,8 +1038,8 @@ private slots:
     auto const show = [&] (QString const& line) {
         return display.displayDecodedText (DecodedText {line}, "IC8TEM", "FT8", true, logbook, "20m");
       };
-    QStringList const rows {"175415   2  0.1 1203 ~  CQ OK1DOL JN69", "175415   0  0.1 1203 ~  <F1PBZ> OK1DOL 73",
-                            "175415  -1  0.1  941 ~  <PJ4/K1ABC/P> EA1FCH R-19"};
+    QStringList const rows {"175415   2  0.1 1203 ~  CQ IK1DOL JN69", "175415   0  0.1 1203 ~  <F1PBZ> IK1DOL 73",
+                            "175415  -1  0.1  941 ~  <PJ4/K1ABC/P> JA1FCH R-19"};
     for (auto const& r : rows) QVERIFY (show (r));
     auto const block = [&] (int i) {return display.document ()->findBlockByNumber (i);};
     // misura del primo carattere di s nella riga
@@ -1053,18 +1053,18 @@ private slots:
         c.setPosition (block (i).position () + DisplayText::nbmMarkerAt (block (i)));
         return display.cursorRect (c).left ();
       };
-    for (int i = 0; i < 3; ++i) QVERIFY (DisplayText::nbmMarkerAt (block (i)) > 0);
+    for (int i = 0; i < 3; ++i) QVERIFY2 (DisplayText::nbmMarkerAt (block (i)) > 0, qPrintable (block (i).text ()));
     QStringList texts; QList<int> dots;
     for (int i = 0; i < 3; ++i) {texts << block (i).text (); dots << dotX (i);}
     QCOMPARE (dots[0], dots[1]);
     QVERIFY (dots[2] > dots[0]);
     QCOMPARE (size (1, "<F1PBZ>"), 14.);   // spento di serie
     auto const check = [&] {
-        QCOMPARE (size (0, "CQ OK1DOL"), 14.);
+        QCOMPARE (size (0, "CQ IK1DOL"), 14.);
         QCOMPARE (size (1, "<F1PBZ>"), 13.);
-        QCOMPARE (size (1, "OK1DOL"), 14.);
+        QCOMPARE (size (1, "IK1DOL"), 14.);
         QCOMPARE (size (2, "<PJ4/K1ABC/P>"), 13.);
-        QCOMPARE (size (2, "EA1FCH"), 14.);
+        QCOMPARE (size (2, "JA1FCH"), 14.);
         for (int i = 0; i < 3; ++i) QCOMPARE (block (i).text (), texts[i]);
         QVERIFY2 (qAbs (dotX (1) - dots[0]) <= 1, qPrintable (QString {"%1 %2"}.arg (dotX (1)).arg (dots[0])));
         QVERIFY2 (dotX (2) < dots[2] && dotX (2) >= dots[0] - 1, qPrintable (QString {"%1 %2"}.arg (dotX (2)).arg (dots[2])));
