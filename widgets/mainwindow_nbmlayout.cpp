@@ -73,6 +73,7 @@
 #include "NbmMshv.hpp"
 #include "NbmHunt.hpp"
 #include "logbook/NbmAdifState.hpp"   // voce 804: nbm::sureUsState
+#include "logbook/NbmUsState.hpp"   // voce 858
 #include "NbmUpdater.hpp"
 #include "NbmCloseOrder.hpp"   // voce 585
 #include "NbmSafeResult.hpp"   // voce 625
@@ -5819,9 +5820,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     sub->setObjectName (QStringLiteral ("nbmMenuKeepWav"));   // IC8TEM-Claude (5/12, menu ad albero)
     auto * group = new QActionGroup {sub};
     int const cur = m_settings->value ("NBM/WavKeepDays", 0).toInt ();
-    for (int d : {0, 3, 7, 14, 30})
+    // IC8TEM-Claude (30/12, voce 870, IC8TEM: «inserisci anche il salvataggio solo 1 giorno dei wave»)
+    for (int d : {0, 1, 3, 7, 14, 30})
       {
-        auto * a = sub->addAction (d ? tr ("%1 days").arg (d) : tr ("Forever"));
+        auto * a = sub->addAction (!d ? tr ("Forever") : d == 1 ? tr ("1 day") : tr ("%1 days").arg (d));
         a->setCheckable (true);
         a->setChecked (d == cur);
         group->addAction (a);
@@ -6596,6 +6598,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             };
           h.myCall = [this] {return m_config.my_callsign ();};
           h.myGrid = [this] {return m_config.my_grid ();};
+          // voce 858: stesse regole del campo STATE dei QSO nuovi (voce 841)
+          h.isUsa = [this] (QString const& call) {
+              return !nbm::sureUsState (m_logBook.countries ()->lookup (call).primary_prefix, QStringLiteral ("OH")).isEmpty ();
+            };
+          h.usState = [this] (QString const& call, QString const& grid) {
+              return nbm::sureUsState (QStringLiteral ("K"), nbm::usState (*m_logBook.countries (), call, grid));
+            };
           m_nbmLogWindow = new nbm::LogWindow {m_config.adif_log_file_path (), m_settings, h, this};
           m_nbmLogWindow->show ();
         });

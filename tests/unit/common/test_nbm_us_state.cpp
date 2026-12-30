@@ -20,6 +20,7 @@
 #include "logbook/NbmAdifState.hpp"
 #include "logbook/NbmUsState.hpp"
 #include "logbook/logbook.h"
+#include "widgets/NbmLogStates.hpp"
 #include "widgets/itoneAndicw.h"
 
 namespace
@@ -220,6 +221,39 @@ private Q_SLOTS:
     QVERIFY (nbm::sureUsState ("K", decode ("CQ W9ABC EN91").state).isEmpty ());
     QVERIFY (nbm::adifWithUsState ("x", "K", nbm::usState (*logbook_->countries (), "W8ABC", "EN91")).contains ("<state:2>OH"));
     QVERIFY (!nbm::adifWithUsState ("x", "K", nbm::usState (*logbook_->countries (), "W9ABC", "EN91")).contains ("state"));
+  }
+
+  // voce 858: il comando del menu del log riempie solo i vuoti
+  void fillsOnlyEmptyStates ()
+  {
+    call3_ = {{"W8ABC", "EN91AR"}};
+    auto const& cty = *logbook_->countries ();
+    auto const isUsa = [&cty] (QString const& c) {return !nbm::sureUsState (cty.lookup (c).primary_prefix, "OH").isEmpty ();};
+    auto const stateOf = [&cty] (QString const& c, QString const& g) {return nbm::sureUsState ("K", nbm::usState (cty, c, g));};
+    auto const rec = [] (QString const& c, QString const& g, QString const& s = {}) {return QString::fromLatin1 (record (c, g, s)).trimmed ();};
+    QStringList const log {rec ("K7ABC", "DN71"), rec ("W8ABC", "EN91"), rec ("W9ABC", "EN91"), rec ("K7ABC", "DN71", "CO"), rec ("VE3ABC", "FN03")
+      , rec ("W1ABC", {}), rec ("I1ABC", "JN45", "PA"), rec ("K1ABC", "JN70"), rec ("K7ABC", "DN71") + " <DXCC:1>1 <COMMENT:6>città!", rec ("KL7AB", "BP51")};
+    auto const r = nbm::logbook::fillUsStates (log, isUsa, stateOf);
+    QCOMPARE (r.filled, 3);
+    QCOMPARE (r.unsure, 2);     // W9ABC a cavallo, K1ABC in Italia
+    QCOMPARE (r.noGrid, 1);
+    QCOMPARE (r.records.size (), log.size ());
+    auto const state = [&r] (int i) {return nbm::logbook::field (r.records[i], "STATE");};
+    QCOMPARE (state (0), QString {"WY"});
+    QCOMPARE (state (1), QString {"OH"});
+    QCOMPARE (state (9), QString {"AK"});
+    for (int i : {2, 3, 4, 5, 6, 7, 8}) QCOMPARE (r.records[i], log[i]);           // identici, campo per campo
+    QCOMPARE (nbm::logbook::setField (r.records[0], "STATE", {}), log[0]);          // si aggiunge solo STATE
+    auto const again = nbm::logbook::fillUsStates (r.records, isUsa, stateOf);
+    QCOMPARE (again.filled, 0);
+    QCOMPARE (again.records, r.records);
+    QStringList big;
+    for (int i = 0; i < 50000; ++i) big << log[i % log.size ()];
+    QElapsedTimer t;
+    t.start ();
+    nbm::logbook::fillUsStates (big, isUsa, stateOf);
+    qInfo ("stati mancanti su 50.000 QSO: %lld ms", t.elapsed ());
+    QVERIFY (t.elapsed () < 10000);
   }
 
   // PC lenti: il costo di una riga e del rifacimento con 20.000 QSO

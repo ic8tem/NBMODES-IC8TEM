@@ -1,5 +1,35 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Domande e risposte del 30/12 sera (IC8TEM: «fammi 4 domande…», «fammi 16 domande su zone oscure del programma»)
+
+Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la 1.19.0; per la 1.18.0 ci sono 841, 857, 858 e 870.
+
+- **[IN CORSO, 1.18] 858**, stati USA mancanti nel log: comando nel menu della finestra Log, solo i QSO senza stato, dal quadrato e da CALL3, coi numeri prima, la conferma e la copia del log.
+- **[IN CORSO, 1.18] 870**, WAV salvati conservati un giorno solo («inserisci anche il salvataggio solo 1 giorno dei wave»).
+- **[DA FARE] 859**, Wait and Pounce: casella «resta armato» (spenta di serie, si ferma col watchdog); insistenza uguale a «Ripetizioni senza risposta»; se il DX risponde a un altro aspetta e richiama; già lavorate sulla banda saltate di serie.
+- **[DA FARE] 860**, FT4: slot simultanei della Multi Answer, coi limiti dell'FT8, spenti di serie. **861**, FT4: più segnali deboli, misurando righe false e CPU. Risposto no: ripetizioni separate dall'FT8, avviso «DX attivo anche in FT8».
+- **[DA FARE] 862**, righe alterne in Attività di banda, scelta spenta di serie. **863**, Ctrl e rotella cambiano la grandezza del carattere delle decodifiche, Ctrl+0 torna a quella delle Impostazioni.
+- **[BOZZETTO] 864**, tema ad alto contrasto: «un nuovo bozzetto lo potrei prendere in considerazione». Nella 1.19 si curano «tutte» le viste.
+- **[DA FARE] 865**, Q65 EME, fine della finestra comune della Luna: «avvisi 10min 3min 1min». **866**, contatore dei periodi sommati accanto ad «Abilita Media», pari e dispari separati. Risposto no: riga fissa coi dati della Luna. Priorità del Q65: EME.
+- **[DA FARE] 867**, tabella dei 50 stati USA per banda dal log («Solo stati USA»). Risposto no: log in comune fra due PC.
+- **[DA FARE] 868**, segnalazione di un problema: «Crea pacchetto per l'assistenza» c'è già; manca la foto della finestra e una voce facile da trovare.
+- **[DA FARE] 869**, riascolto e nuova decodifica degli ultimi 10 minuti, spento di serie, solo ricezione.
+- **[DA FARE] 871**, righe nascoste dai filtri: JTAlert e GridTracker le ricevono lo stesso (prima controllare che cosa succede oggi).
+- **[DA FARE] 872**, ricezione da KiwiSDR: niente spot a PSK Reporter.
+- **[DA FARE] 873**, «IZ0DZX JN61FW»: il paese viene dal nominativo (seguito della 844).
+- **[DA FARE] 874**, riquadro rosso: gli avvisi a turno, «1 di 2», nessuno va perso (comprende la 594).
+- **[DA FARE] 875**, cambio del profilo leggero: chat KST e DM4X si ricollegano da sole col nominativo nuovo, senza mandare messaggi.
+- **[DA FARE] 876**, Test CAT e poi Annulla: la radio di prima si ricollega da sola (la 592). Il Monitor che si riaccende al ritorno della radio resta «come oggi»: quel punto della 591 è chiuso.
+- **[DA FARE] 877**, Fox: la risposta debole di chi è già in QSO passa subito (la 701).
+- **[DA FARE] 878**, importazione dei colori da JTDX: il verde di serie si corregge nei temi scuri. **879**, «Colori di serie» uguali alla prima installazione.
+- **[DA FARE] 880**, vista JTDX stretta: resta il livello audio.
+- **[DA FARE] 881**, importazione da Log4OM senza banda: si ricava dalla frequenza; senza frequenza il QSO si salta e si conta.
+- **[DA FARE] 882**, configurazioni di WSJT-X importate come profili completi, scelte da un elenco.
+- **[DA FARE] 883**, linguetta della banda larga cambiata in TX: avviso, e cambio da solo a fine trasmissione.
+- **[DA FARE] 884**, slot ridotti con un RR73 ancora da mandare: prima l'RR73, poi scendono (il caso XFAIL di `test_nbm_multianswer_sim`).
+- **[DA FARE] 885**, registro dettagliato scritto a gruppi ogni 2 secondi, errori e avvisi subito (la E1).
+- **[STUDIO] 886**, meno righe di codice; **887**, CPU, GPU e RAM («prepara le ottimizzazioni di righe di codice, oltre alle ottimizzazioni di cpu gpu ram»): prima lo studio `docs/STUDIO-886-887-OTTIMIZZAZIONI.md`, poi un pezzo per volta, con prove e misure prima e dopo.
+
 ## Dopo la 1.17.0
 
 - **[FATTA il 30/12, da provare in aria con un SDR vero] 851**, MSKMAP dopo le quattro risposte di IC8TEM: parte sempre in 2 m, doppio clic con nominativo, locatore e Tx1 pronto (TX spenta), un avviso in NBMODES per ogni stazione sentita su un'altra frequenza. Prove: test_nbm_mskmap_window, test_nbm_map65_window, test_nbm_iq_source, test_wsjtx_mskmap_qsy. IC8TEM lo proverà con un Airspy, un HackRF o simile.

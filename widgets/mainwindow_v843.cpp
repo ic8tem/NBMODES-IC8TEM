@@ -113,7 +113,7 @@ void MainWindow::nbmMaTxCheck (QString const& file)
           pass ({QStringLiteral ("CQ DL1ABC JO31")}, false);
           check (QStringLiteral ("prima passata senza %1: CQ").arg (call), onCq ());
           pass ({QStringLiteral ("IC8TEM %1 R-09").arg (call)}, true);
-          check (QStringLiteral ("seconda passata, %1 ripete R-09").arg (call), m_auto && (m_nbmMa.skipWorked || m_ntx == 4));
+          check (QStringLiteral ("seconda passata, %1 ripete R-09").arg (call), m_auto && m_ntx == 4);   // voce 857: anche saltando chi e' gia' nel log
           send ();
         };
     };
@@ -143,16 +143,16 @@ void MainWindow::nbmMaTxCheck (QString const& file)
   // voce 857 (IZ0BTV, 1.17.0, 30/12 dalle 19:10:00: RR73 a EA5ASM, lui ripete R-11, RR73 di nuovo, lui 73): la TX restava
   // spenta. Con una passata sola non e' la MA a riprenderlo: la scelta automatica «First» (updateRespondTarget) riaccende la
   // TX prima dell'auto-sequenza, e la MA lo adotta col segno «torna al CQ» del primo RR73 ancora acceso
-  for (int k = 0; k < 4; ++k)
+  for (int k = 0; k < 8; ++k)   // voce 857, da 4 in poi: scelta automatica «CQ:» spenta
     {
       bool const with73 = k % 2 == 0;
       QString const call = QStringLiteral ("EA5AS") + QChar ('M' + k);
       *steps << [=] {m_nbmMa.skipWorked = false; cq (); send ();};
       qso (call, QStringLiteral ("IM98"));
       *steps << [=] {
-            m_nbmMa.skipWorked = k > 1;
+            m_nbmMa.skipWorked = k % 4 > 1;
             *qsos = m_nbmMaQsos;
-            *first = true;
+            *first = k < 4;
             period ({QStringLiteral ("IC8TEM %1 R-09").arg (call)});
             *first = false;
             check (call + QStringLiteral (" ripete R-09: RR73 di nuovo"), m_auto && m_ntx == 4 && m_nbmMaTarget == call);

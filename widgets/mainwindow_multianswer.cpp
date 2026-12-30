@@ -221,7 +221,11 @@ void MainWindow::nbmMaCollect (DecodedText const& line, bool stale)
   // DX call (m_hisCall) ma la MA trasmetteva solo allo slot di SP2EWQ, quindi nessuno gli rispondeva e la sua chiamata
   // restava fuori dalla coda. Con gli slot simultanei il DX call non e' un bersaglio seriale: chi mi chiama va in coda
   // (o nello slot) come tutti; se l'avevo gia' registrato ci pensa nbmMaMultiStep (riparte dall'RR73).
-  if (sender == m_hisCall || sender == m_nbmMaTarget)
+  // IC8TEM-Claude (30/12, voce 857, IC8TEM: «Ripeti subito l'RR73»): a uno slot, QSO appena nel log e lui ripete R+rapporto:
+  // non ha ricevuto l'RR73. Con «CQ:» spento la MA tornava al CQ, e con «salta chi e' gia' lavorato» non gli rispondeva piu'
+  bool const missedRr73 = m_nbmMaOn && !stale && nbmMaSlotsEffective () <= 1 && m_nbmMaTarget.isEmpty ()
+    && !d.isLowConfidence () && w.size () >= 3 && !isSignoff (w[2]) && nbm::ma::qsoInProgressWords (w) && nbmMaRecentlyLogged (sender);
+  if (!missedRr73 && (sender == m_hisCall || sender == m_nbmMaTarget))
     {
       if (!stale) m_nbmMaHeardTarget = true;
       // IC8TEM-Claude (18/12, voce 499, revisione): «mi ha risposto» del bersaglio seriale si decide qui, riga per riga,
@@ -251,7 +255,8 @@ void MainWindow::nbmMaCollect (DecodedText const& line, bool stale)
   e.calledMe = true;
   auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
   bool const workedBand = facts.workedOnBand && facts.workedOnBand->call;
-  if (m_nbmMa.skipWorked && workedBand)
+  if (missedRr73) LOG_INFO ("MULTI ANSWER " << sender.toStdString () << " ripete " << w[2].toStdString () << ": non ha ricevuto l'RR73, glielo rimando");
+  else if (m_nbmMa.skipWorked && workedBand)
     {
       LOG_INFO ("MULTI ANSWER " << sender.toStdString () << " gia' lavorato sulla banda: non in coda");
       return;

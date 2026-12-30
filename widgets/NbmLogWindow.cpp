@@ -41,6 +41,7 @@
 #include <QVBoxLayout>
 
 #include "Logger.hpp"
+#include "NbmLogStates.hpp"
 
 namespace
 {
@@ -159,6 +160,8 @@ namespace nbm
       }
     menu->addSeparator ();
     connect (menu->addAction (tr ("Find and delete duplicate QSOs…")), &QAction::triggered, this, [this] {findDuplicates ();});
+    if (hooks_.isUsa && hooks_.usState)
+      connect (nbm::named (menu->addAction (tr ("Fill in the missing US states…")), "nbmActLogStates"), &QAction::triggered, this, [this] {fillStates ();});
     connect (menu->addAction (tr ("Log statistics by band and mode")), &QAction::triggered, this, [this] {showStatistics ();});
     menuBtn->setMenu (menu);
     head->addWidget (menuBtn);
@@ -602,6 +605,26 @@ namespace nbm
     std::sort (drop.begin (), drop.end (), std::greater<int> ());
     for (int i : drop) records_.removeAt (i);
     save (QStringLiteral ("%1 QSO doppi tolti").arg (drop.size ()));
+  }
+
+  // IC8TEM-Claude (30/12, voce 858): prima i numeri, poi la conferma; la copia del log la fa save ()
+  void LogWindow::fillStates ()
+  {
+    QApplication::setOverrideCursor (Qt::WaitCursor);
+    auto const r = nbm::logbook::fillUsStates (records_, hooks_.isUsa, hooks_.usState);
+    QApplication::restoreOverrideCursor ();
+    LOG_INFO ("Log, stati USA mancanti: trovati " << r.filled << ", incerti " << r.unsure << ", senza locatore " << r.noGrid);
+    QString const rest = tr ("Left empty: %1 (square across more than one state), %2 (no locator).").arg (r.unsure).arg (r.noGrid);
+    if (!r.filled)
+      {
+        QMessageBox::information (this, windowTitle (), tr ("No missing US state can be filled in.") + QLatin1Char ('\n') + rest);
+        return;
+      }
+    if (QMessageBox::question (this, windowTitle (), tr ("US state found for %1 QSOs that have none: write it in the log?\n\n%2\n\n%3\nStates already in the log are not changed. A copy of the log is kept.")
+                               .arg (r.filled).arg (r.sample.join (QLatin1Char ('\n')) + (r.filled > r.sample.size () ? QStringLiteral ("\n…") : QString {}), rest))
+        != QMessageBox::Yes) return;
+    records_ = r.records;
+    save (QStringLiteral ("stato USA scritto in %1 QSO").arg (r.filled));
   }
 
   void LogWindow::showStatistics ()
