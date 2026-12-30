@@ -5817,6 +5817,19 @@ lines</strong> removes space between one decode and the next: about 20%
 more lines, in every view and on every screen, with the same font. It is
 off by default, because the lines touch each other more; it applies at
 once, to the lines already written too.</p>
+<p><strong>List of frequencies.</strong> In <strong>Settings ›
+General</strong>, Display box, <strong>Font of the frequency
+list</strong> changes the font of the list that opens from the band box
+(the ↺ button goes back to the program’s font) and <strong>Alignment of
+the frequency list</strong> puts the rows on the right (default), on the
+left or in the centre. It applies right after OK.</p>
+<p><strong>Smaller calls between &lt; &gt;.</strong> <strong>☰ › View ›
+Smaller calls between &lt; &gt;</strong> writes the callsigns between
+the brackets <code>&lt; &gt;</code>, such as
+<code>&lt;S79/OL1T&gt;</code>, one point smaller than the rest of the
+line. Long lines take less room and the country on the right is easier
+to read. It is off by default, works in every view and applies at once,
+to the lines already written too.</p>
 <p><strong>View › Main window arrangement</strong> offers three choices
 for the normal view:</p>
 <ul>
@@ -6894,7 +6907,8 @@ class="header-section-number">15.2.8</span> Transverter offsets</h3>
 <p>With a transverter (for example a 144 MHz radio to operate on 10368
 MHz) NBMODES must know how much to shift the frequency.</p>
 <ol style="list-style-type: decimal">
-<li>Open <strong>Settings › Frequencies</strong>, box <strong>Station
+<li>Open <strong>Settings › Frequencies</strong>, tab
+<strong>Transverters and calibration</strong>, box <strong>Station
 Information</strong>.</li>
 <li>Add a row for the band and type the <strong>Offset</strong> = radio
 frequency − frequency shown. Example: radio on 144 MHz to show 10368 MHz
@@ -6908,15 +6922,25 @@ for example «3cm: to display 10368.200 MHz the rig will go to 144.200
 MHz.». If the sign is wrong and the radio would go below 0 Hz, it tells
 you.</li>
 </ol>
-<p>In the same tab, the <strong>Bands shown</strong> box lets you switch
-off the bands you do not use, as in MSHV: they disappear from the pills
-and the band lists, but their frequencies stay in the list.</p>
-<p><strong>TX limits per band.</strong> Below <strong>Station
-Information</strong> there is the <strong>TX limits per band</strong>
-box: <strong>Band:</strong>, <strong>from</strong>, <strong>to</strong>
-(in MHz) and the <strong>Band default</strong> button. By default each
-band is the whole band (ADIF). Narrow it to what your licence allows:
-NBMODES warns you before transmitting outside these limits. <strong>Band
+<p><strong>The three tabs of the Frequencies page.</strong>
+<strong>Working Frequencies</strong> has the table at full height,
+readable even at 1024x768; above it are the <strong>Band:</strong> and
+<strong>Mode:</strong> filters and the buttons to insert and delete
+rows. The filters only hide: the other rows stay in the list, and
+<em>Delete</em> removes only the ones you see. <strong>Bands and TX
+limits</strong> has <strong>Bands shown</strong> and <strong>TX limits
+per band</strong>. <strong>Transverters and calibration</strong> has
+<strong>Station Information</strong> and the frequency calibration.</p>
+<p>In the <strong>Bands and TX limits</strong> tab, the <strong>Bands
+shown</strong> box lets you switch off the bands you do not use, as in
+MSHV: they disappear from the pills and the band lists, but their
+frequencies stay in the list.</p>
+<p><strong>TX limits per band.</strong> Below <strong>Bands
+shown</strong> there is the <strong>TX limits per band</strong> box:
+<strong>Band:</strong>, <strong>from</strong>, <strong>to</strong> (in
+MHz) and the <strong>Band default</strong> button. By default each band
+is the whole band (ADIF). Narrow it to what your licence allows: NBMODES
+warns you before transmitting outside these limits. <strong>Band
 default</strong> goes back to the whole band.</p>
 <h3 id="footswitch-tr"><a name="footswitch-tr"></a><span class="header-section-number">15.2.9</span>
 Footswitch T/R</h3>
