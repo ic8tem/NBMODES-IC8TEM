@@ -2744,8 +2744,8 @@ Nooit tijdens een uitzending, na een CAT-fout of crash, of terwijl NBMODES de ra
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Tweede FSK441-decoder (N), optioneel, standaard uit. Hij draait na MSHV op dezelfde audio en zoekt alleen pings op de 4 tonen, met de ruis van de stilste seconde van de periode; breedbandklikken worden verworpen. CPU: ongeveer 20 ms per periode van 30 s op een recente pc, een paar keer meer op een oude. Regels die alleen hij vindt zijn gemarkeerd met (N): ze worden getoond en gelogd, maar brengen de auto-sequence niet verder en tellen niet als gehoorde DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Tweede FSK441-decoder (N), standaard aan. Hij draait na MSHV op dezelfde audio en zoekt alleen pings op de 4 tonen, met de ruis van de stilste seconde van de periode; breedbandklikken worden verworpen. CPU: ongeveer 20 ms per periode van 30 s op een recente pc, een paar keer meer op een oude. Regels die alleen hij vindt zijn gemarkeerd met (N): ze worden getoond en gelogd, maar brengen de auto-sequence niet verder en tellen niet als gehoorde DX.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -22456,8 +22456,8 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <translation>FSK441: 2e decoder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Tweede FSK441-decoder (N), optioneel, standaard uit</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Tweede FSK441-decoder (N), standaard aan</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22975,6 +22975,10 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Kleinere roepnamen tussen &lt; &gt;</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 dag</translation>
     </message>
 </context>
 <context>
@@ -32196,6 +32200,32 @@ Rood getoond als het geen geldige datum is: dan wordt niets gefilterd</translati
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>De veiligheidskopie van het log kon niet worden geschreven (schijf vol?): het log is niet gewijzigd.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Ontbrekende Amerikaanse staten aanvullen…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Er kan geen ontbrekende Amerikaanse staat worden aangevuld.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Amerikaanse staat gevonden voor %1 QSO&apos;s zonder staat: in het log schrijven?
+
+%2
+
+%3
+Staten die al in het log staan veranderen niet. Er wordt een kopie van het log bewaard.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Leeg gelaten: %1 (vak in meer dan één staat), %2 (geen locator).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33185,8 +33215,8 @@ Apart: ze gaan alleen in een eigen ADIF-bestand, één per Multi Answer-sessie (
         <translation>2e decoder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Tweede FSK441-decoder (N), optioneel, standaard uit. Hij draait na MSHV op dezelfde audio en zoekt alleen pings op de 4 tonen, met de ruis van de stilste seconde van de periode; breedbandklikken worden verworpen. CPU: ongeveer 20 ms per periode van 30 s op een recente pc, een paar keer meer op een oude. Regels die alleen hij vindt zijn gemarkeerd met (N): ze worden getoond en gelogd, maar brengen de auto-sequence niet verder en tellen niet als gehoorde DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Tweede FSK441-decoder (N), standaard aan. Hij draait na MSHV op dezelfde audio en zoekt alleen pings op de 4 tonen, met de ruis van de stilste seconde van de periode; breedbandklikken worden verworpen. CPU: ongeveer 20 ms per periode van 30 s op een recente pc, een paar keer meer op een oude. Regels die alleen hij vindt zijn gemarkeerd met (N): ze worden getoond en gelogd, maar brengen de auto-sequence niet verder en tellen niet als gehoorde DX.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -37306,6 +37336,10 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Schrijft de roepnamen tussen &lt; &gt; één punt kleiner in de gedecodeerde regels: lange regels nemen minder ruimte in en het land is beter leesbaar.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Schrijft de Amerikaanse staat in QSO&apos;s die er geen hebben, op basis van locator en CALL3. Vraagt eerst.</translation>
     </message>
 </context>
 <context>

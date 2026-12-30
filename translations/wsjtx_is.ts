@@ -2744,8 +2744,8 @@ Aldrei meðan á sendingu stendur, eftir CAT-villu eða hrun, eða meðan NBMODE
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Annar FSK441 afkóðari (N), valkvæður, sjálfgefið slökkt. Hann keyrir eftir MSHV á sama hljóði og leitar aðeins að pingum á tónunum 4, með hávaða hljóðlátustu sekúndu tímabilsins; breiðbandssmellir eru felldir brott. CPU: um 20 ms á 30 s tímabili á nýlegri tölvu, nokkrum sinnum meira á gamalli. Línur sem aðeins hann finnur eru merktar (N): þær eru sýndar og skráðar í logg, en þær ýta ekki sjálfvirku röðinni áfram og teljast ekki sem DX sem heyrðist.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Annar FSK441 afkóðari (N), sjálfgefið á. Hann keyrir eftir MSHV á sama hljóði og leitar aðeins að pingum á tónunum 4, með hávaða hljóðlátustu sekúndu tímabilsins; breiðbandssmellir eru felldir brott. CPU: um 20 ms á 30 s tímabili á nýlegri tölvu, nokkrum sinnum meira á gamalli. Línur sem aðeins hann finnur eru merktar (N): þær eru sýndar og skráðar í logg, en þær ýta ekki sjálfvirku röðinni áfram og teljast ekki sem DX sem heyrðist.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -22456,8 +22456,8 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <translation>FSK441: 2. afkóðari (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Annar FSK441 afkóðari (N), valkvæður, sjálfgefið af</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Annar FSK441 afkóðari (N), sjálfgefið á</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22975,6 +22975,10 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Minni kallmerki milli &lt; &gt;</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 dagur</translation>
     </message>
 </context>
 <context>
@@ -32196,6 +32200,32 @@ Sýnd rauð þegar hún er ekki gild dagsetning: þá er ekkert síað</translat
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Ekki tókst að skrifa öryggisafrit loggsins (diskur fullur?): logginu hefur ekki verið breytt.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Fylla inn bandarísk ríki sem vantar…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Ekki er hægt að fylla inn neitt bandarískt ríki sem vantar.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Bandarískt ríki fannst fyrir %1 QSO sem hafa það ekki: skrifa það í loggið?
+
+%2
+
+%3
+Ríki sem eru þegar í logginu breytast ekki. Afrit af logginu er geymt.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Skilið eftir autt: %1 (reitur í fleiri en einu ríki), %2 (enginn lokator).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33185,8 +33215,8 @@ Sér: þau fara aðeins í eigin ADIF skrá, ein fyrir hverja Multi Answer lotu 
         <translation>2. afkóðari (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Annar FSK441 afkóðari (N), valkvæður, sjálfgefið slökkt. Hann keyrir eftir MSHV á sama hljóði og leitar aðeins að pingum á tónunum 4, með hávaða hljóðlátustu sekúndu tímabilsins; breiðbandssmellir eru felldir brott. CPU: um 20 ms á 30 s tímabili á nýlegri tölvu, nokkrum sinnum meira á gamalli. Línur sem aðeins hann finnur eru merktar (N): þær eru sýndar og skráðar í logg, en þær ýta ekki sjálfvirku röðinni áfram og teljast ekki sem DX sem heyrðist.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Annar FSK441 afkóðari (N), sjálfgefið á. Hann keyrir eftir MSHV á sama hljóði og leitar aðeins að pingum á tónunum 4, með hávaða hljóðlátustu sekúndu tímabilsins; breiðbandssmellir eru felldir brott. CPU: um 20 ms á 30 s tímabili á nýlegri tölvu, nokkrum sinnum meira á gamalli. Línur sem aðeins hann finnur eru merktar (N): þær eru sýndar og skráðar í logg, en þær ýta ekki sjálfvirku röðinni áfram og teljast ekki sem DX sem heyrðist.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -37306,6 +37336,10 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Skrifar kallmerkin milli &lt; &gt; einum punkti minni í afkóðuðu línunum: langar línur taka minna pláss og landið er auðveldara að lesa.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Skrifar bandaríska ríkið í QSO sem hafa það ekki, út frá lokator og CALL3. Spyr fyrst.</translation>
     </message>
 </context>
 <context>

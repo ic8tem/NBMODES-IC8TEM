@@ -2743,8 +2743,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>ตัวถอดรหัส FSK441 ตัวที่สอง (N) เลือกได้ ปิดตามค่าเริ่มต้น ทำงานหลัง MSHV บนเสียงเดียวกันและหา ping บน 4 โทนเท่านั้น โดยใช้สัญญาณรบกวนของวินาทีที่เงียบที่สุดในคาบ คลิกแบบ wideband ถูกทิ้ง CPU: ประมาณ 20 ms ต่อคาบ 30 วิบน PC รุ่นใหม่ บนรุ่นเก่ามากกว่าหลายเท่า บรรทัดที่พบเฉพาะจากตัวนี้มีเครื่องหมาย (N): แสดงและบันทึก แต่ไม่เลื่อนลำดับอัตโนมัติและไม่นับว่าได้ยิน DX</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>ตัวถอดรหัส FSK441 ตัวที่สอง (N) เปิดตามค่าเริ่มต้น ทำงานหลัง MSHV บนเสียงเดียวกันและหา ping บน 4 โทนเท่านั้น โดยใช้สัญญาณรบกวนของวินาทีที่เงียบที่สุดในคาบ คลิกแบบ wideband ถูกทิ้ง CPU: ประมาณ 20 ms ต่อคาบ 30 วิบน PC รุ่นใหม่ บนรุ่นเก่ามากกว่าหลายเท่า บรรทัดที่พบเฉพาะจากตัวนี้มีเครื่องหมาย (N): แสดงและบันทึก แต่ไม่เลื่อนลำดับอัตโนมัติและไม่นับว่าได้ยิน DX</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -22453,8 +22453,8 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>FSK441: ตัวถอดรหัสที่ 2 (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>ตัวถอดรหัส FSK441 ที่สอง (N) ไม่บังคับ ปิดตามค่าเริ่มต้น</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>ตัวถอดรหัส FSK441 ที่สอง (N) เปิดตามค่าเริ่มต้น</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22972,6 +22972,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>สัญญาณเรียกขานใน &lt; &gt; ตัวเล็กลง</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 วัน</translation>
     </message>
 </context>
 <context>
@@ -32193,6 +32197,32 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>เขียนสำเนาสำรองของบันทึกไม่ได้ (ดิสก์เต็ม?): บันทึกไม่เปลี่ยน</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>เติมรัฐของสหรัฐฯ ที่ขาดอยู่…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>ไม่มีรัฐของสหรัฐฯ ที่ขาดอยู่ที่เติมได้</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>พบรัฐของสหรัฐฯ สำหรับ QSO %1 รายการที่ยังไม่มี: เขียนลงในล็อกหรือไม่?
+
+%2
+
+%3
+รัฐที่มีอยู่ในล็อกแล้วจะไม่เปลี่ยน และจะเก็บสำเนาของล็อกไว้</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>เว้นว่างไว้: %1 (กริดคร่อมหลายรัฐ), %2 (ไม่มีโลเคเตอร์)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33181,8 +33211,8 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>ตัวถอดรหัสที่ 2 (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>ตัวถอดรหัส FSK441 ตัวที่สอง (N) เลือกได้ ปิดตามค่าเริ่มต้น ทำงานหลัง MSHV บนเสียงเดียวกันและหา ping บน 4 โทนเท่านั้น โดยใช้สัญญาณรบกวนของวินาทีที่เงียบที่สุดในคาบ คลิกแบบ wideband ถูกทิ้ง CPU: ประมาณ 20 ms ต่อคาบ 30 วิบน PC รุ่นใหม่ บนรุ่นเก่ามากกว่าหลายเท่า บรรทัดที่พบเฉพาะจากตัวนี้มีเครื่องหมาย (N): แสดงและบันทึก แต่ไม่เลื่อนลำดับอัตโนมัติและไม่นับว่าได้ยิน DX</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>ตัวถอดรหัส FSK441 ตัวที่สอง (N) เปิดตามค่าเริ่มต้น ทำงานหลัง MSHV บนเสียงเดียวกันและหา ping บน 4 โทนเท่านั้น โดยใช้สัญญาณรบกวนของวินาทีที่เงียบที่สุดในคาบ คลิกแบบ wideband ถูกทิ้ง CPU: ประมาณ 20 ms ต่อคาบ 30 วิบน PC รุ่นใหม่ บนรุ่นเก่ามากกว่าหลายเท่า บรรทัดที่พบเฉพาะจากตัวนี้มีเครื่องหมาย (N): แสดงและบันทึก แต่ไม่เลื่อนลำดับอัตโนมัติและไม่นับว่าได้ยิน DX</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -37300,6 +37330,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>เขียนสัญญาณเรียกขานที่อยู่ใน &lt; &gt; เล็กลงหนึ่งพอยต์ในบรรทัดที่ถอดรหัสแล้ว: บรรทัดยาวใช้พื้นที่น้อยลงและอ่านชื่อประเทศได้ง่ายขึ้น</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>เขียนรัฐของสหรัฐฯ ใน QSO ที่ยังไม่มี จากโลเคเตอร์และ CALL3 โดยถามก่อน</translation>
     </message>
 </context>
 <context>

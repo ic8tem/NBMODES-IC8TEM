@@ -2756,8 +2756,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Второй декодер FSK441 (N), необязательный, по умолчанию выключен. Работает после MSHV на том же звуке и ищет пинги только на 4 тонах, с шумом самой тихой секунды периода; широкополосные щелчки отбрасываются. CPU: около 20 мс на 30-секундный период на современном ПК, в несколько раз больше на старом. Строки, найденные только им, помечаются (N): они показываются и записываются в журнал, но не продвигают автопоследовательность и не считаются услышанным DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Второй декодер FSK441 (N), по умолчанию включён. Работает после MSHV на том же звуке и ищет пинги только на 4 тонах, с шумом самой тихой секунды периода; широкополосные щелчки отбрасываются. CPU: около 20 мс на 30-секундный период на современном ПК, в несколько раз больше на старом. Строки, найденные только им, помечаются (N): они показываются и записываются в журнал, но не продвигают автопоследовательность и не считаются услышанным DX.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -21670,8 +21670,8 @@ HOT A %5° · HOT B %6° · смещение %7° · угол места %8°
         <translation>FSK441: 2-й декодер (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Второй декодер FSK441 (N), необязательный, по умолчанию выключен</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Второй декодер FSK441 (N), по умолчанию включён</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -23319,6 +23319,10 @@ Until the file is back, decoding does not start.</source>
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Позывные в &lt; &gt; мельче</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 день</translation>
     </message>
 </context>
 <context>
@@ -32740,6 +32744,32 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Не удалось записать резервную копию журнала (диск заполнен?): журнал не изменён.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Заполнить недостающие штаты США…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Нет недостающих штатов США, которые можно заполнить.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Штат США найден для %1 QSO, у которых его нет: записать в журнал?
+
+%2
+
+%3
+Штаты, уже записанные в журнале, не меняются. Копия журнала сохраняется.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Оставлено пустыми: %1 (квадрат в нескольких штатах), %2 (без локатора).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33728,8 +33758,8 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>2-й декодер (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Второй декодер FSK441 (N), необязательный, по умолчанию выключен. Работает после MSHV на том же звуке и ищет пинги только на 4 тонах, с шумом самой тихой секунды периода; широкополосные щелчки отбрасываются. CPU: около 20 мс на 30-секундный период на современном ПК, в несколько раз больше на старом. Строки, найденные только им, помечаются (N): они показываются и записываются в журнал, но не продвигают автопоследовательность и не считаются услышанным DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Второй декодер FSK441 (N), по умолчанию включён. Работает после MSHV на том же звуке и ищет пинги только на 4 тонах, с шумом самой тихой секунды периода; широкополосные щелчки отбрасываются. CPU: около 20 мс на 30-секундный период на современном ПК, в несколько раз больше на старом. Строки, найденные только им, помечаются (N): они показываются и записываются в журнал, но не продвигают автопоследовательность и не считаются услышанным DX.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -40966,6 +40996,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Пишет позывные в &lt; &gt; на один пункт мельче в декодированных строках: длинные строки занимают меньше места, а страну легче прочитать.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Записывает штат США в QSO, у которых его нет, по локатору и CALL3. Сначала спрашивает.</translation>
     </message>
 </context>
 <context>

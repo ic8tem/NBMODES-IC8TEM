@@ -2743,8 +2743,8 @@ Tidak pernah selama pemancaran, setelah kesalahan CAT atau crash, atau saat NBMO
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Dekoder FSK441 kedua (N), opsional, bawaan mati. Berjalan setelah MSHV pada audio yang sama dan hanya mencari ping pada 4 nada, dengan derau dari detik paling hening dalam periode; klik pita lebar dibuang. CPU: sekitar 20 ms per periode 30 s pada PC baru, beberapa kali lipat pada PC lama. Baris yang hanya ditemukan olehnya ditandai (N): ditampilkan dan dicatat, tetapi tidak memajukan auto-sequence dan tidak dianggap sebagai DX yang terdengar.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Dekoder FSK441 kedua (N), bawaan nyala. Berjalan setelah MSHV pada audio yang sama dan hanya mencari ping pada 4 nada, dengan derau dari detik paling hening dalam periode; klik pita lebar dibuang. CPU: sekitar 20 ms per periode 30 s pada PC baru, beberapa kali lipat pada PC lama. Baris yang hanya ditemukan olehnya ditandai (N): ditampilkan dan dicatat, tetapi tidak memajukan auto-sequence dan tidak dianggap sebagai DX yang terdengar.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -22453,8 +22453,8 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <translation>FSK441: dekoder ke-2 (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Dekoder FSK441 kedua (N), opsional, bawaan mati</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Dekoder FSK441 kedua (N), bawaan nyala</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22972,6 +22972,10 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Tanda panggil di antara &lt; &gt; lebih kecil</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 hari</translation>
     </message>
 </context>
 <context>
@@ -32193,6 +32197,32 @@ Ditampilkan merah bila bukan tanggal yang valid: maka tidak ada yang disaring</t
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Salinan pengaman log tidak bisa ditulis (disk penuh?): log tidak diubah.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Lengkapi negara bagian AS yang kosong…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Tidak ada negara bagian AS yang bisa dilengkapi.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Negara bagian AS ditemukan untuk %1 QSO yang belum memilikinya: tulis ke log?
+
+%2
+
+%3
+Negara bagian yang sudah ada di log tidak berubah. Salinan log disimpan.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Dibiarkan kosong: %1 (kotak di lebih dari satu negara bagian), %2 (tanpa lokator).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33181,8 +33211,8 @@ Terpisah: hanya masuk ke file ADIF sendiri, satu per sesi Multi Answer (folder M
         <translation>Dekoder ke-2 (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Dekoder FSK441 kedua (N), opsional, bawaan mati. Berjalan setelah MSHV pada audio yang sama dan hanya mencari ping pada 4 nada, dengan derau dari detik paling hening dalam periode; klik pita lebar dibuang. CPU: sekitar 20 ms per periode 30 s pada PC baru, beberapa kali lipat pada PC lama. Baris yang hanya ditemukan olehnya ditandai (N): ditampilkan dan dicatat, tetapi tidak memajukan auto-sequence dan tidak dianggap sebagai DX yang terdengar.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Dekoder FSK441 kedua (N), bawaan nyala. Berjalan setelah MSHV pada audio yang sama dan hanya mencari ping pada 4 nada, dengan derau dari detik paling hening dalam periode; klik pita lebar dibuang. CPU: sekitar 20 ms per periode 30 s pada PC baru, beberapa kali lipat pada PC lama. Baris yang hanya ditemukan olehnya ditandai (N): ditampilkan dan dicatat, tetapi tidak memajukan auto-sequence dan tidak dianggap sebagai DX yang terdengar.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -37300,6 +37330,10 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Menulis tanda panggil di antara &lt; &gt; satu poin lebih kecil pada baris hasil dekode: baris panjang memakan lebih sedikit tempat dan negara lebih mudah dibaca.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Menulis negara bagian AS di QSO yang belum memilikinya, dari lokator dan CALL3. Bertanya dulu.</translation>
     </message>
 </context>
 <context>

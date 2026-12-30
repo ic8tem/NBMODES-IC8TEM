@@ -2907,7 +2907,7 @@ The **Advanced** tab holds the WSJT-X options for experts and some NBMODES optio
 - **NTP server:** the server used to check the PC clock (`pool.ntp.org` by default). A right click on the clock offers the same choice.
 - **Correct the clock used by NBMODES automatically** (on by default): NBMODES corrects its own time from the NTP server, or from the DT of the decodes when no server answers. The Windows clock does not change. See «Automatic clock correction».
 - **Waterfall drawing:** **Automatic (GPU if suitable)**, **Always with the GPU** or **Always with the CPU**. Change it only if the waterfall stutters.
-- **FSK441: 2nd decoder (N)** (off by default): the same setting as the «2nd decoder (N)» box of the MS display (see «Meteor scatter»).
+- **FSK441: 2nd decoder (N)** (on by default since 1.18.0): the same setting as the «2nd decoder (N)» box of the MS display (see «Meteor scatter»).
 - **Late phase: MSHV engine** (on by default): it is used only with the late phase on (*Decode* menu). Turning it off saves CPU on old PCs.
 
 **JT65 VHF/UHF/Microwave decoding parameters.** **JT65: maximum decodes per period:** **All** (default), 4, 8, 16 or 32. JT65 stops after that many decodes in one period, as «Max decoded signals» in MSHV: on slow PCs the decoder finishes in time.
@@ -4426,7 +4426,7 @@ Under the panels (window of its own) a line says for example: «Session: 12 peri
 |---|---|---|
 | **Threshold** (from -2 to +6 dB) | -1 dB | minimum ping strength for decoding (MSHV uses +1 dB). Lower = more weak pings, but also more false lines |
 | **Partial** | on | short pings too (up to 120 ms) show the piece of message they carry |
-| **2nd decoder (N)** | off | second FSK441 decoder (see below) |
+| **2nd decoder (N)** | on | second FSK441 decoder (see below) |
 | **Sked** and minutes (5-240) | 60 min | during the sked the TX period (1st/2nd) stays the one chosen; when the minutes are over TX is disabled by itself |
 | **No clicks** | on | discards wideband clicks shorter than about 25 ms without the 4 FSK441 tones |
 
@@ -4438,7 +4438,7 @@ The **Also MSK144** box (in FSK441, JTMS and ISCAT) also runs the WSJT-X MSK144 
 
 ### Second FSK441 decoder (N)
 
-Optional, off by default. You turn it on with the **2nd decoder (N)** box in the FSK441 row of the MS display, or in **Settings › Advanced › Miscellaneous › FSK441: 2nd decoder (N)** (they are the same setting).
+On by default since 1.18.0 (switched on once for those who update; if you turn it off, it stays off). You turn it on and off with the **2nd decoder (N)** box in the FSK441 row of the MS display, or in **Settings › Advanced › Miscellaneous › FSK441: 2nd decoder (N)** (they are the same setting).
 
 - It works after MSHV on the same audio, looks for pings on the 4 tones only and discards wideband clicks.
 - Lines that only it finds come out with **(N)** in the annotation column; lines MSHV already gave are not repeated.
@@ -5960,7 +5960,13 @@ The log is an **ADIF** file, as in WSJT-X. «Worked before» is read directly fr
 The **☰ Menu** contains: **Create new log (with a copy of the old one)**, **Create a copy of the log**, **Add ADIF to the
 log (without duplicates)…**, **Add from QLog / Log4OM / CQRLOG / KLog…**, the exports (**Export selected in ADIF…**,
 **Export all in ADIF…**, **Export in Cabrillo…**, **Export in EDI (VHF/UHF contests)…**), **Extract for one station
-(OQRS)…**, **Send selected QSOs to**, **Find and delete duplicate QSOs…**, **Log statistics by band and mode**.
+(OQRS)…**, **Send selected QSOs to**, **Find and delete duplicate QSOs…**, **Fill in the missing US states…**, **Log statistics by band and mode**.
+
+**Fill in the missing US states… (since 1.18.0, item 858).** Writes the STATE field in the QSOs with US stations that have none.
+The state comes from the locator of the QSO; if the square spans several states (EN91: Ohio or Pennsylvania), the CALL3 locator
+decides, only when it is in the same square. If that is not enough the field stays empty. You first see how many QSOs change and
+some examples, then confirm. A state already written never changes, and a copy of the log is kept. CALL3 is right about 98 times
+out of 100.
 
 > **Protection.** If in an export you choose the log file name by mistake, NBMODES refuses: «This is the log file itself:
 > choose another file name.»
@@ -6521,7 +6527,7 @@ to one source only.
 NBMODES can save the audio of the periods (**☰ › File › Save**) and, so as not to fill the disk, delete the old files.
 The two cleanings are:
 
-- **☰ › File › Save › Keep saved WAV files** › 3, 7, 14, 30 days or Forever (**7 days** by default, chosen at the first
+- **☰ › File › Save › Keep saved WAV files** › 1, 3, 7, 14, 30 days or Forever (**7 days** by default, chosen at the first
   start together with «Save all»);
 - **☰ › File › Save › Remove saved files after 30 days** (off by default).
 

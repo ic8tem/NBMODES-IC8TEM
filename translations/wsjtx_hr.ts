@@ -2751,8 +2751,8 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Drugi FSK441 dekoder (N), neobavezan, zadano isključen. Radi nakon MSHV-a na istom zvuku i traži pingove samo na 4 tona, sa šumom najtiše sekunde razdoblja; širokopojasni klikovi se odbacuju. CPU: oko 20 ms po razdoblju od 30 s na novijem računalu, nekoliko puta više na starom. Retci koje nađe samo on označeni su (N): prikazuju se i upisuju, ali ne pomiču automatski slijed i ne računaju se kao čuti DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Drugi FSK441 dekoder (N), zadano uključen. Radi nakon MSHV-a na istom zvuku i traži pingove samo na 4 tona, sa šumom najtiše sekunde razdoblja; širokopojasni klikovi se odbacuju. CPU: oko 20 ms po razdoblju od 30 s na novijem računalu, nekoliko puta više na starom. Retci koje nađe samo on označeni su (N): prikazuju se i upisuju, ali ne pomiču automatski slijed i ne računaju se kao čuti DX.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -21458,8 +21458,8 @@ Sada najbolje za sporadične meteore: strana %9 = HOT %10. Poslano rotatoru: %11
         <translation>FSK441: 2. dekoder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Drugi FSK441 dekoder (N), neobavezan, zadano isključen</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Drugi FSK441 dekoder (N), zadano uključen</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -23107,6 +23107,10 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Manje pozivne oznake između &lt; &gt;</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 dan</translation>
     </message>
 </context>
 <context>
@@ -32555,6 +32559,32 @@ Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Sigurnosna kopija dnevnika nije se mogla zapisati (disk pun?): dnevnik nije promijenjen.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Dopuni američke države koje nedostaju…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Nijedna američka država koja nedostaje ne može se dopuniti.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Američka država pronađena za %1 QSO-a koji je nemaju: upisati je u dnevnik?
+
+%2
+
+%3
+Države koje su već u dnevniku ne mijenjaju se. Čuva se kopija dnevnika.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Ostavljeno prazno: %1 (kvadrat u više država), %2 (bez lokatora).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33543,8 +33573,8 @@ Zasebno: idu samo u vlastitu ADIF datoteku, po jednu za svaku sesiju Multi Answe
         <translation>2. dekoder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Drugi FSK441 dekoder (N), neobavezan, zadano isključen. Radi nakon MSHV-a na istom zvuku i traži pingove samo na 4 tona, sa šumom najtiše sekunde razdoblja; širokopojasni klikovi se odbacuju. CPU: oko 20 ms po razdoblju od 30 s na novijem računalu, nekoliko puta više na starom. Retci koje nađe samo on označeni su (N): prikazuju se i upisuju, ali ne pomiču automatski slijed i ne računaju se kao čuti DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Drugi FSK441 dekoder (N), zadano uključen. Radi nakon MSHV-a na istom zvuku i traži pingove samo na 4 tona, sa šumom najtiše sekunde razdoblja; širokopojasni klikovi se odbacuju. CPU: oko 20 ms po razdoblju od 30 s na novijem računalu, nekoliko puta više na starom. Retci koje nađe samo on označeni su (N): prikazuju se i upisuju, ali ne pomiču automatski slijed i ne računaju se kao čuti DX.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -40782,6 +40812,10 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Piše pozivne oznake između &lt; &gt; jednu točku manje u dekodiranim recima: dugi reci zauzimaju manje mjesta i država se lakše čita.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Upisuje američku državu u QSO-e koji je nemaju, prema lokatoru i CALL3. Najprije pita.</translation>
     </message>
 </context>
 <context>

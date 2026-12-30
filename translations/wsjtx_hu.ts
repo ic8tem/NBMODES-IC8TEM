@@ -2728,8 +2728,8 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Második FSK441 dekóder (N), opcionális, alapértelmezés szerint ki. Az MSHV után fut ugyanazon a hangon, és csak a 4 hangon keres pingeket, a periódus legcsendesebb másodpercének zajával; a szélessávú kattogásokat elveti. CPU: kb. 20 ms 30 s-os periódusonként egy újabb PC-n, néhányszor több egy régin. A csak általa talált sorok (N) jelölést kapnak: megjelennek és naplózásra kerülnek, de nem léptetik az automatikus sorrendet, és nem számítanak a DX hallásának.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Második FSK441 dekóder (N), alapértelmezés szerint be. Az MSHV után fut ugyanazon a hangon, és csak a 4 hangon keres pingeket, a periódus legcsendesebb másodpercének zajával; a szélessávú kattogásokat elveti. CPU: kb. 20 ms 30 s-os periódusonként egy újabb PC-n, néhányszor több egy régin. A csak általa talált sorok (N) jelölést kapnak: megjelennek és naplózásra kerülnek, de nem léptetik az automatikus sorrendet, és nem számítanak a DX hallásának.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -21651,8 +21651,8 @@ A sporadikus meteorokhoz most legjobb: %9 oldal = HOT %10. A rotornak küldve: %
         <translation>FSK441: 2. dekóder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Második FSK441 dekóder (N), opcionális, alapértelmezés szerint ki</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Második FSK441 dekóder (N), alapértelmezés szerint be</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -23298,6 +23298,10 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Kisebb hívójelek a &lt; &gt; között</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 nap</translation>
     </message>
 </context>
 <context>
@@ -32701,6 +32705,32 @@ Pirossal jelenik meg, ha nem érvényes dátum: ekkor nincs szűrés</translatio
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>A napló biztonsági másolatát nem sikerült írni (megtelt a lemez?): a napló nem változott.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Hiányzó USA-államok kitöltése…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Nincs kitölthető hiányzó USA-állam.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>USA-állam található %1 olyan QSO-hoz, amelyben nincs: beírja a naplóba?
+
+%2
+
+%3
+A naplóban már szereplő államok nem változnak. A naplóról másolat készül.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Üresen maradt: %1 (több államba eső négyzet), %2 (nincs lokátor).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33687,8 +33717,8 @@ Külön: csak a saját ADIF-fájljukba kerülnek, Multi Answer munkamenetenként
         <translation>2. dekóder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Második FSK441 dekóder (N), opcionális, alapértelmezés szerint ki. Az MSHV után fut ugyanazon a hangon, és csak a 4 hangon keres pingeket, a periódus legcsendesebb másodpercének zajával; a szélessávú kattogásokat elveti. CPU: kb. 20 ms 30 s-os periódusonként egy újabb PC-n, néhányszor több egy régin. A csak általa talált sorok (N) jelölést kapnak: megjelennek és naplózásra kerülnek, de nem léptetik az automatikus sorrendet, és nem számítanak a DX hallásának.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Második FSK441 dekóder (N), alapértelmezés szerint be. Az MSHV után fut ugyanazon a hangon, és csak a 4 hangon keres pingeket, a periódus legcsendesebb másodpercének zajával; a szélessávú kattogásokat elveti. CPU: kb. 20 ms 30 s-os periódusonként egy újabb PC-n, néhányszor több egy régin. A csak általa talált sorok (N) jelölést kapnak: megjelennek és naplózásra kerülnek, de nem léptetik az automatikus sorrendet, és nem számítanak a DX hallásának.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -40919,6 +40949,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>A &lt; &gt; közötti hívójeleket egy ponttal kisebben írja a dekódolt sorokban: a hosszú sorok kevesebb helyet foglalnak, és az ország könnyebben olvasható.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Beírja az USA-államot azokba a QSO-kba, amelyekben nincs, a lokátor és a CALL3 alapján. Előbb kérdez.</translation>
     </message>
 </context>
 <context>

@@ -2786,8 +2786,8 @@ Aldrig under en udsendelse, efter en CAT-fejl eller et nedbrud, eller mens NBMOD
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Anden FSK441-dekoder (N), valgfri, slået fra som standard. Den kører efter MSHV på samme lyd og leder kun efter pings på de 4 toner, med støjen fra periodens roligste sekund; bredbåndsklik kasseres. CPU: ca. 20 ms pr. 30 s-periode på en nyere pc, nogle gange mere på en gammel. Linjer fundet kun af den markeres (N): de vises og logges, men de fører ikke den automatiske sekvens videre og tæller ikke som hørt DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Anden FSK441-dekoder (N), slået til som standard. Den kører efter MSHV på samme lyd og leder kun efter pings på de 4 toner, med støjen fra periodens roligste sekund; bredbåndsklik kasseres. CPU: ca. 20 ms pr. 30 s-periode på en nyere pc, nogle gange mere på en gammel. Linjer fundet kun af den markeres (N): de vises og logges, men de fører ikke den automatiske sekvens videre og tæller ikke som hørt DX.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -22619,8 +22619,8 @@ Bedst nu for sporadiske meteorer: %9 side = HOT %10. Sendt til rotoren: %11°.</
         <translation>FSK441: 2. dekoder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Anden FSK441-dekoder (N), valgfri, slået fra som standard</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Anden FSK441-dekoder (N), slået til som standard</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -24267,6 +24267,10 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Mindre kaldesignaler mellem &lt; &gt;</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 dag</translation>
     </message>
 </context>
 <context>
@@ -33831,6 +33835,32 @@ Vises med rødt, når det ikke er en gyldig dato: så filtreres intet</translati
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Sikkerhedskopien af loggen kunne ikke skrives (disken fuld?): loggen er ikke ændret.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Udfyld manglende amerikanske stater…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Ingen manglende amerikansk stat kan udfyldes.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Amerikansk stat fundet for %1 QSO&apos;er uden stat: skal den skrives i loggen?
+
+%2
+
+%3
+Stater, der allerede er i loggen, ændres ikke. En kopi af loggen gemmes.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Ladt tomme: %1 (felt i mere end én stat), %2 (ingen lokator).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -34818,8 +34848,8 @@ Separat: de går kun i deres egen ADIF-fil, én pr. Multi Answer-session (mappen
         <translation>2. dekoder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Anden FSK441-dekoder (N), valgfri, slået fra som standard. Den kører efter MSHV på samme lyd og leder kun efter pings på de 4 toner, med støjen fra periodens roligste sekund; bredbåndsklik kasseres. CPU: ca. 20 ms pr. 30 s-periode på en nyere pc, nogle gange mere på en gammel. Linjer fundet kun af den markeres (N): de vises og logges, men de fører ikke den automatiske sekvens videre og tæller ikke som hørt DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Anden FSK441-dekoder (N), slået til som standard. Den kører efter MSHV på samme lyd og leder kun efter pings på de 4 toner, med støjen fra periodens roligste sekund; bredbåndsklik kasseres. CPU: ca. 20 ms pr. 30 s-periode på en nyere pc, nogle gange mere på en gammel. Linjer fundet kun af den markeres (N): de vises og logges, men de fører ikke den automatiske sekvens videre og tæller ikke som hørt DX.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -42053,6 +42083,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Skriver kaldesignalerne mellem &lt; &gt; ét punkt mindre i de dekodede linjer: lange linjer fylder mindre, og landet er lettere at læse.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Skriver den amerikanske stat i de QSO&apos;er, der mangler den, ud fra lokatoren og CALL3. Spørger først.</translation>
     </message>
 </context>
 <context>

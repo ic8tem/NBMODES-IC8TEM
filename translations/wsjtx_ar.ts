@@ -2748,8 +2748,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>مفكك FSK441 ثانٍ (N)، اختياري، معطّل افتراضيًا. يعمل بعد MSHV على الصوت نفسه ويبحث عن النبضات على النغمات الأربع فقط، مع ضوضاء أهدأ ثانية في الفترة؛ وتُهمل الطقطقات عريضة النطاق. CPU: نحو ‎20 ms لكل فترة ‎30 s على حاسوب حديث، وأضعاف ذلك على القديم. الأسطر التي يجدها وحده تُعلَّم (N): تُعرض وتُسجَّل لكنها لا تقدّم التسلسل التلقائي ولا تُعد DX مسموعًا.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>مفكك FSK441 ثانٍ (N)، مفعّل افتراضيًا. يعمل بعد MSHV على الصوت نفسه ويبحث عن النبضات على النغمات الأربع فقط، مع ضوضاء أهدأ ثانية في الفترة؛ وتُهمل الطقطقات عريضة النطاق. CPU: نحو ‎20 ms لكل فترة ‎30 s على حاسوب حديث، وأضعاف ذلك على القديم. الأسطر التي يجدها وحده تُعلَّم (N): تُعرض وتُسجَّل لكنها لا تقدّم التسلسل التلقائي ولا تُعد DX مسموعًا.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -22468,8 +22468,8 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>FSK441: المفكك الثاني (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>مفكك FSK441 ثانٍ (N)، اختياري، مطفأ افتراضيًا</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>مفكك FSK441 ثانٍ (N)، مفعّل افتراضيًا</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22987,6 +22987,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>نداءات أصغر بين &lt; &gt;</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>يوم واحد</translation>
     </message>
 </context>
 <context>
@@ -32208,6 +32212,32 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>تعذرت كتابة نسخة أمان السجل (القرص ممتلئ؟): لم يتغير السجل.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>إكمال الولايات الأمريكية الناقصة…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>لا توجد ولاية أمريكية ناقصة يمكن إكمالها.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>وُجدت الولاية الأمريكية لـ %1 من الاتصالات التي لا تحتوي عليها: هل تُكتب في السجل؟
+
+%2
+
+%3
+الولايات الموجودة في السجل لا تتغير. تُحفظ نسخة من السجل.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>تُركت فارغة: %1 (مربع يمتد على أكثر من ولاية)، %2 (بلا محدد موقع).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33201,8 +33231,8 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>المفكك الثاني (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>مفكك FSK441 ثانٍ (N)، اختياري، معطّل افتراضيًا. يعمل بعد MSHV على الصوت نفسه ويبحث عن النبضات على النغمات الأربع فقط، مع ضوضاء أهدأ ثانية في الفترة؛ وتُهمل الطقطقات عريضة النطاق. CPU: نحو ‎20 ms لكل فترة ‎30 s على حاسوب حديث، وأضعاف ذلك على القديم. الأسطر التي يجدها وحده تُعلَّم (N): تُعرض وتُسجَّل لكنها لا تقدّم التسلسل التلقائي ولا تُعد DX مسموعًا.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>مفكك FSK441 ثانٍ (N)، مفعّل افتراضيًا. يعمل بعد MSHV على الصوت نفسه ويبحث عن النبضات على النغمات الأربع فقط، مع ضوضاء أهدأ ثانية في الفترة؛ وتُهمل الطقطقات عريضة النطاق. CPU: نحو ‎20 ms لكل فترة ‎30 s على حاسوب حديث، وأضعاف ذلك على القديم. الأسطر التي يجدها وحده تُعلَّم (N): تُعرض وتُسجَّل لكنها لا تقدّم التسلسل التلقائي ولا تُعد DX مسموعًا.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -37330,6 +37360,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>يكتب نداءات المحطات بين &lt; &gt; أصغر بنقطة واحدة في الأسطر المفكوكة: تشغل الأسطر الطويلة مساحة أقل وتسهل قراءة البلد.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>يكتب الولاية الأمريكية في الاتصالات التي لا تحتوي عليها، من محدد الموقع وCALL3. يسأل أولاً.</translation>
     </message>
 </context>
 <context>

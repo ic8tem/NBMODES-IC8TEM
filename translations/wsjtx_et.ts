@@ -2752,8 +2752,8 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Teine FSK441 dekooder (N), valikuline, vaikimisi väljas. See töötab pärast MSHV-d samal helil ja otsib pinge ainult 4 toonil, perioodi vaikseima sekundi müraga; lairiba klõpsud jäetakse kõrvale. CPU: umbes 20 ms 30 s perioodi kohta uuemas arvutis, vanas mõni kord rohkem. Ainult selle leitud read märgitakse (N): neid näidatakse ja logitakse, kuid need ei vii automaatjada edasi ega loe DX-i kuulduks.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Teine FSK441 dekooder (N), vaikimisi sees. See töötab pärast MSHV-d samal helil ja otsib pinge ainult 4 toonil, perioodi vaikseima sekundi müraga; lairiba klõpsud jäetakse kõrvale. CPU: umbes 20 ms 30 s perioodi kohta uuemas arvutis, vanas mõni kord rohkem. Ainult selle leitud read märgitakse (N): neid näidatakse ja logitakse, kuid need ei vii automaatjada edasi ega loe DX-i kuulduks.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -21456,8 +21456,8 @@ Sporaadiliste meteooride jaoks praegu parim: pool %9 = HOT %10. Rootorile saadet
         <translation>FSK441: 2. dekooder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Teine FSK441 dekooder (N), valikuline, vaikimisi väljas</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Teine FSK441 dekooder (N), vaikimisi sees</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -23104,6 +23104,10 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Väiksemad kutsungid märkide &lt; &gt; vahel</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 päev</translation>
     </message>
 </context>
 <context>
@@ -32564,6 +32568,32 @@ Punane, kui see pole kehtiv kuupäev: siis ei filtreerita midagi</translation>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Logi turvakoopiat ei õnnestunud kirjutada (ketas täis?): logi ei muudetud.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Täida puuduvad USA osariigid…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Ühtegi puuduvat USA osariiki ei saa täita.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>USA osariik leiti %1 QSO jaoks, millel seda pole: kas kirjutada logisse?
+
+%2
+
+%3
+Logis juba olevaid osariike ei muudeta. Logist säilitatakse koopia.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Tühjaks jäetud: %1 (ruut mitmes osariigis), %2 (lokaatorita).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33551,8 +33581,8 @@ Eraldi: need lähevad ainult oma ADIF-faili, üks iga Multi Answeri seansi kohta
         <translation>2. dekooder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Teine FSK441 dekooder (N), valikuline, vaikimisi väljas. See töötab pärast MSHV-d samal helil ja otsib pinge ainult 4 toonil, perioodi vaikseima sekundi müraga; lairiba klõpsud jäetakse kõrvale. CPU: umbes 20 ms 30 s perioodi kohta uuemas arvutis, vanas mõni kord rohkem. Ainult selle leitud read märgitakse (N): neid näidatakse ja logitakse, kuid need ei vii automaatjada edasi ega loe DX-i kuulduks.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Teine FSK441 dekooder (N), vaikimisi sees. See töötab pärast MSHV-d samal helil ja otsib pinge ainult 4 toonil, perioodi vaikseima sekundi müraga; lairiba klõpsud jäetakse kõrvale. CPU: umbes 20 ms 30 s perioodi kohta uuemas arvutis, vanas mõni kord rohkem. Ainult selle leitud read märgitakse (N): neid näidatakse ja logitakse, kuid need ei vii automaatjada edasi ega loe DX-i kuulduks.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -40787,6 +40817,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Kirjutab märkide &lt; &gt; vahel olevad kutsungid dekodeeritud ridadel ühe punkti võrra väiksemalt: pikad read võtavad vähem ruumi ja riik on paremini loetav.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Kirjutab USA osariigi QSOdesse, millel seda pole, lokaatori ja CALL3 järgi. Enne küsib.</translation>
     </message>
 </context>
 <context>

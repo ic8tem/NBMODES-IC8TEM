@@ -4,8 +4,8 @@
 
 Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la 1.19.0; per la 1.18.0 ci sono 841, 857, 858 e 870.
 
-- **[IN CORSO, 1.18] 858**, stati USA mancanti nel log: comando nel menu della finestra Log, solo i QSO senza stato, dal quadrato e da CALL3, coi numeri prima, la conferma e la copia del log.
-- **[IN CORSO, 1.18] 870**, WAV salvati conservati un giorno solo («inserisci anche il salvataggio solo 1 giorno dei wave»).
+- **[SCRITTA il 30/12, 1.18, da provare] 858**, stati USA mancanti nel log: comando nel menu della finestra Log, solo i QSO senza stato, dal quadrato e da CALL3, coi numeri prima, la conferma e la copia del log.
+- **[SCRITTA il 30/12, 1.18, da provare] 870**, WAV salvati conservati un giorno solo («inserisci anche il salvataggio solo 1 giorno dei wave»).
 - **[DA FARE] 859**, Wait and Pounce: casella «resta armato» (spenta di serie, si ferma col watchdog); insistenza uguale a «Ripetizioni senza risposta»; se il DX risponde a un altro aspetta e richiama; già lavorate sulla banda saltate di serie.
 - **[DA FARE] 860**, FT4: slot simultanei della Multi Answer, coi limiti dell'FT8, spenti di serie. **861**, FT4: più segnali deboli, misurando righe false e CPU. Risposto no: ripetizioni separate dall'FT8, avviso «DX attivo anche in FT8».
 - **[DA FARE] 862**, righe alterne in Attività di banda, scelta spenta di serie. **863**, Ctrl e rotella cambiano la grandezza del carattere delle decodifiche, Ctrl+0 torna a quella delle Impostazioni.
@@ -29,6 +29,38 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[DA FARE] 884**, slot ridotti con un RR73 ancora da mandare: prima l'RR73, poi scendono (il caso XFAIL di `test_nbm_multianswer_sim`).
 - **[DA FARE] 885**, registro dettagliato scritto a gruppi ogni 2 secondi, errori e avvisi subito (la E1).
 - **[STUDIO] 886**, meno righe di codice; **887**, CPU, GPU e RAM («prepara le ottimizzazioni di righe di codice, oltre alle ottimizzazioni di cpu gpu ram»): prima lo studio `docs/STUDIO-886-887-OTTIMIZZAZIONI.md`, poi un pezzo per volta, con prove e misure prima e dopo.
+
+**Decoder FT8** (IC8TEM: «fammi 16 domande per ottimizzazione e miglioramento decoder ft8»). Priorità: «Più segnali deboli», fino al 25% di CPU in più sui PC veloci, niente in più sui PC vecchi. Ogni voce entra solo con righe vere in più e nessuna falsa in più, misurate.
+
+- **[DA FARE] 888**, metrica di Bessel in aggiunta alla fase tardiva, automatica sui PC veloci (dalla 762).
+- **[DA FARE] 889**, fase tardiva anche sull'audio ripulito: altre misure, poi decide IC8TEM (dalla 762).
+- **[DA FARE] 890**, segnali sovrapposti: sottrazione più precisa, studio e misure.
+- **[DA FARE] 763**, passaggio coerente: si comincia dal QO-100.
+- **[DA FARE] 891**, nominativo mai sentito trovato dalla fase tardiva: riga con «?», se il formato e il paese sono veri, mai nelle risposte automatiche.
+- **[DA FARE] 892**, risultato sempre uguale coi file WAV; in aria resta com'è (la 690).
+- **[DA FARE] 893**, durante un QSO si legge prima la zona attorno alla frequenza RX, stesse righe in tutto.
+- **[DA FARE] 894**, PC a 2 core: MSHV della fase tardiva salta dove il segnale è già stato letto, senza spegnersi mai e senza perdere righe.
+- **[DA FARE] 895**, dB uguali a WSJT-X.
+- **[DA FARE] 896**, confronto di notte fra una versione e la precedente sulle stesse registrazioni. **897**, registrazioni da raccogliere: 6 metri in sporadico e QO-100.
+- Risposto no: media FT8 su più periodi, recupero del drift più esteso, righe (L) spostate nel loro periodo.
+
+**Meteor scatter** (IC8TEM: «fammi 16 domande per migliore decodifica msk144 e fsk441»). Priorità: «Più ping deboli». Le prove entrano solo con righe vere in più e nessuna falsa in più.
+
+- **[1.18] 898**, FSK441: secondo decoder (N) acceso di serie («Sì, subito»). **[DA FARE] 899**, una riga (N) intera, coi due nominativi giusti, guida la sequenza.
+- **[DA FARE] 900**, MSK144: aiuto coi due nominativi noti (AP), prova con misure, righe con la sigla.
+- **[DA FARE] 901**, MSK144: fase mobile anche nel decoder MSHV, dopo i riscontri in aria della 828.
+- **[DA FARE] 902**, MSK144: segnale forte tolto per cercare quello sotto, prova con misure.
+- **[DA FARE] 903**, ping forte non letto riprovato negli altri modi MS, spento di serie. **904**, MSK144 sui PC lenti: solo un avviso che suggerisce di stringere F Tol.
+- **[DA FARE] 905**, FSK441: righe senza niente di riconoscibile in grigio, mai tolte. **906**, soglia «Auto» secondo il rumore, spenta di serie.
+- **[DA FARE] 907**, FSK441: somma delle ripetizioni dentro lo stesso ping, prova con misure; ZAP e NB2 anche in FSK441, spenti di serie.
+- **[DA FARE] 908**, elenco degli ultimi 20 ping non letti, da rileggere con un clic. Registrazioni: MSK144 in 2 metri.
+- Risposto no: somma fra ping diversi (resta il divieto), messaggi Sh accesi da soli.
+
+**Correzione d'errore (LDPC)** (IC8TEM: «fammi 4 domande su ldpc per migliorare decode»). Si comincia dall'FT8; entro il 25% di CPU in più, solo PC veloci; le righe di oggi restano tutte. Niente codice di Decodium (757).
+
+- **[DA FARE] 909**, FT8: passo profondo (OSD) anche lontano dalla frequenza RX, sui candidati migliori rimasti non letti. Prova con misure, entra se le false non aumentano.
+- **[DA FARE] 910**, messaggi al limite trovati dal passo profondo: riga grigia con «?», mai nelle risposte automatiche né a PSK Reporter.
+- **[DA FARE] 911**, FT8 e FT4: più modi di pesare i bit (normale, Bessel, fase seguita) uniti prima della correzione, solo dove oggi non si legge niente. Insieme alle 888 e 763.
 
 ## Dopo la 1.17.0
 

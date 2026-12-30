@@ -2745,8 +2745,8 @@ Nikdy během vysílání, po chybě CAT nebo pádu, ani když NBMODES sdílí r�
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Druhý dekodér FSK441 (N), volitelný, ve výchozím stavu vypnutý. Běží po MSHV nad stejným zvukem a hledá pingy jen na 4 tónech, se šumem nejtišší sekundy periody; širokopásmová lupnutí se zahazují. CPU: asi 20 ms na periodu 30 s na novějším PC, na starém několikrát více. Řádky nalezené jen jím jsou označeny (N): zobrazí se a zapíší do logu, ale neposouvají automatickou sekvenci a nepočítají se jako slyšený DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Druhý dekodér FSK441 (N), ve výchozím stavu zapnutý. Běží po MSHV nad stejným zvukem a hledá pingy jen na 4 tónech, se šumem nejtišší sekundy periody; širokopásmová lupnutí se zahazují. CPU: asi 20 ms na periodu 30 s na novějším PC, na starém několikrát více. Řádky nalezené jen jím jsou označeny (N): zobrazí se a zapíší do logu, ale neposouvají automatickou sekvenci a nepočítají se jako slyšený DX.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -22459,8 +22459,8 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <translation>FSK441: 2. dekodér (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Druhý dekodér FSK441 (N), volitelný, ve výchozím stavu vypnutý</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Druhý dekodér FSK441 (N), ve výchozím stavu zapnutý</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22978,6 +22978,10 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Menší značky mezi &lt; &gt;</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 den</translation>
     </message>
 </context>
 <context>
@@ -32199,6 +32203,32 @@ Zobrazí se červeně, pokud nejde o platné datum: pak se nic nefiltruje</trans
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Bezpečnostní kopii logu nebylo možné zapsat (plný disk?): log nebyl změněn.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Doplnit chybějící státy USA…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Žádný chybějící stát USA nelze doplnit.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Stát USA nalezen pro %1 QSO, která ho nemají: zapsat do deníku?
+
+%2
+
+%3
+Státy, které už v deníku jsou, se nemění. Kopie deníku se uloží.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Ponecháno prázdné: %1 (čtverec ve více státech), %2 (bez lokátoru).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33189,8 +33219,8 @@ Samostatně: jdou jen do vlastního souboru ADIF, jeden na relaci Multi Answer (
         <translation>2. dekodér (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Druhý dekodér FSK441 (N), volitelný, ve výchozím stavu vypnutý. Běží po MSHV nad stejným zvukem a hledá pingy jen na 4 tónech, se šumem nejtišší sekundy periody; širokopásmová lupnutí se zahazují. CPU: asi 20 ms na periodu 30 s na novějším PC, na starém několikrát více. Řádky nalezené jen jím jsou označeny (N): zobrazí se a zapíší do logu, ale neposouvají automatickou sekvenci a nepočítají se jako slyšený DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Druhý dekodér FSK441 (N), ve výchozím stavu zapnutý. Běží po MSHV nad stejným zvukem a hledá pingy jen na 4 tónech, se šumem nejtišší sekundy periody; širokopásmová lupnutí se zahazují. CPU: asi 20 ms na periodu 30 s na novějším PC, na starém několikrát více. Řádky nalezené jen jím jsou označeny (N): zobrazí se a zapíší do logu, ale neposouvají automatickou sekvenci a nepočítají se jako slyšený DX.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -37312,6 +37342,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Píše volací značky mezi &lt; &gt; v dekódovaných řádcích o bod menší: dlouhé řádky zaberou méně místa a země se lépe čte.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Zapíše stát USA do QSO, která ho nemají, podle lokátoru a CALL3. Nejprve se zeptá.</translation>
     </message>
 </context>
 <context>

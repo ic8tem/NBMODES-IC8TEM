@@ -2745,8 +2745,8 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Al doilea decodor FSK441 (N), opțional, dezactivat implicit. Rulează după MSHV pe același audio și caută ping-uri doar pe cele 4 tonuri, cu zgomotul celei mai liniștite secunde a perioadei; clicurile de bandă largă sunt eliminate. CPU: circa 20 ms pe perioadă de 30 s pe un PC recent, de câteva ori mai mult pe unul vechi. Liniile găsite doar de el sunt marcate (N): sunt afișate și înregistrate, dar nu avansează auto-secvența și nu contează ca DX auzit.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Al doilea decodor FSK441 (N), activat implicit. Rulează după MSHV pe același audio și caută ping-uri doar pe cele 4 tonuri, cu zgomotul celei mai liniștite secunde a perioadei; clicurile de bandă largă sunt eliminate. CPU: circa 20 ms pe perioadă de 30 s pe un PC recent, de câteva ori mai mult pe unul vechi. Liniile găsite doar de el sunt marcate (N): sunt afișate și înregistrate, dar nu avansează auto-secvența și nu contează ca DX auzit.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -22459,8 +22459,8 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <translation>FSK441: al 2-lea decodor (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Al doilea decodor FSK441 (N), opțional, dezactivat implicit</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Al doilea decodor FSK441 (N), activat implicit</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22978,6 +22978,10 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Indicative între &lt; &gt; mai mici</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 zi</translation>
     </message>
 </context>
 <context>
@@ -32199,6 +32203,32 @@ Afișată cu roșu când nu este o dată validă: atunci nu se filtrează nimic<
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Copia de siguranță a jurnalului nu a putut fi scrisă (disc plin?): jurnalul nu a fost modificat.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Completează statele SUA lipsă…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Niciun stat SUA lipsă nu poate fi completat.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Stat SUA găsit pentru %1 QSO-uri care nu îl au: îl scriu în log?
+
+%2
+
+%3
+Statele deja în log nu se schimbă. Se păstrează o copie a logului.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Lăsate goale: %1 (careu în mai multe state), %2 (fără locator).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33189,8 +33219,8 @@ Separat: merg doar într-un fișier ADIF propriu, unul pe sesiune Multi Answer (
         <translation>Al 2-lea decodor (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Al doilea decodor FSK441 (N), opțional, dezactivat implicit. Rulează după MSHV pe același audio și caută ping-uri doar pe cele 4 tonuri, cu zgomotul celei mai liniștite secunde a perioadei; clicurile de bandă largă sunt eliminate. CPU: circa 20 ms pe perioadă de 30 s pe un PC recent, de câteva ori mai mult pe unul vechi. Liniile găsite doar de el sunt marcate (N): sunt afișate și înregistrate, dar nu avansează auto-secvența și nu contează ca DX auzit.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Al doilea decodor FSK441 (N), activat implicit. Rulează după MSHV pe același audio și caută ping-uri doar pe cele 4 tonuri, cu zgomotul celei mai liniștite secunde a perioadei; clicurile de bandă largă sunt eliminate. CPU: circa 20 ms pe perioadă de 30 s pe un PC recent, de câteva ori mai mult pe unul vechi. Liniile găsite doar de el sunt marcate (N): sunt afișate și înregistrate, dar nu avansează auto-secvența și nu contează ca DX auzit.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -37312,6 +37342,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Scrie indicativele dintre &lt; &gt; cu un punct mai mici în liniile decodate: liniile lungi ocupă mai puțin loc, iar țara se citește mai ușor.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Scrie statul SUA în QSO-urile care nu îl au, din locator și CALL3. Întreabă mai întâi.</translation>
     </message>
 </context>
 <context>

@@ -2760,8 +2760,8 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Otrais FSK441 dekoders (N), pēc izvēles, pēc noklusējuma izslēgts. Tas darbojas pēc MSHV ar to pašu audio un meklē pingus tikai 4 toņos, ar perioda klusākās sekundes troksni; platjoslas klikšķi tiek atmesti. CPU: apmēram 20 ms uz 30 s periodu jaunā datorā, dažas reizes vairāk vecā. Rindas, ko atradis tikai tas, ir atzīmētas ar (N): tās tiek rādītas un ierakstītas žurnālā, bet nevirza automātisko secību un neskaitās kā dzirdēts DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Otrais FSK441 dekoders (N), pēc noklusējuma ieslēgts. Tas darbojas pēc MSHV ar to pašu audio un meklē pingus tikai 4 toņos, ar perioda klusākās sekundes troksni; platjoslas klikšķi tiek atmesti. CPU: apmēram 20 ms uz 30 s periodu jaunā datorā, dažas reizes vairāk vecā. Rindas, ko atradis tikai tas, ir atzīmētas ar (N): tās tiek rādītas un ierakstītas žurnālā, bet nevirza automātisko secību un neskaitās kā dzirdēts DX.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -21330,8 +21330,8 @@ Labākais tagad sporādiskajiem meteoriem: %9 puse = HOT %10. Nosūtīts rotator
         <translation>FSK441: 2. dekoders (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Otrais FSK441 dekoders (N), pēc izvēles, pēc noklusējuma izslēgts</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Otrais FSK441 dekoders (N), pēc noklusējuma ieslēgts</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22979,6 +22979,10 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Mazākas izsaukuma zīmes starp &lt; &gt;</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 diena</translation>
     </message>
 </context>
 <context>
@@ -32252,6 +32256,32 @@ Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Žurnāla drošības kopiju nevarēja ierakstīt (disks pilns?): žurnāls netika mainīts.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Aizpildīt trūkstošos ASV štatus…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Nav trūkstošu ASV štatu, ko varētu aizpildīt.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>ASV štats atrasts %1 QSO, kuriem tā nav: ierakstīt žurnālā?
+
+%2
+
+%3
+Žurnālā jau esošie štati nemainās. Žurnāla kopija tiek saglabāta.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Atstāti tukši: %1 (kvadrāts vairākos štatos), %2 (bez lokatora).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33240,8 +33270,8 @@ Atsevišķi: tie nonāk tikai savā ADIF failā, viens katrai Multi Answer sesij
         <translation>2. dekoders (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Otrais FSK441 dekoders (N), pēc izvēles, pēc noklusējuma izslēgts. Tas darbojas pēc MSHV ar to pašu audio un meklē pingus tikai 4 toņos, ar perioda klusākās sekundes troksni; platjoslas klikšķi tiek atmesti. CPU: apmēram 20 ms uz 30 s periodu jaunā datorā, dažas reizes vairāk vecā. Rindas, ko atradis tikai tas, ir atzīmētas ar (N): tās tiek rādītas un ierakstītas žurnālā, bet nevirza automātisko secību un neskaitās kā dzirdēts DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Otrais FSK441 dekoders (N), pēc noklusējuma ieslēgts. Tas darbojas pēc MSHV ar to pašu audio un meklē pingus tikai 4 toņos, ar perioda klusākās sekundes troksni; platjoslas klikšķi tiek atmesti. CPU: apmēram 20 ms uz 30 s periodu jaunā datorā, dažas reizes vairāk vecā. Rindas, ko atradis tikai tas, ir atzīmētas ar (N): tās tiek rādītas un ierakstītas žurnālā, bet nevirza automātisko secību un neskaitās kā dzirdēts DX.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -40479,6 +40509,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Dekodētajās rindās izsaukuma zīmes starp &lt; &gt; raksta par vienu punktu mazākas: garās rindas aizņem mazāk vietas un valsti ir vieglāk izlasīt.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Ieraksta ASV štatu QSO, kuriem tā nav, pēc lokatora un CALL3. Vispirms jautā.</translation>
     </message>
 </context>
 <context>

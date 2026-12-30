@@ -2745,8 +2745,8 @@ Niekada siuntimo metu, po CAT klaidos ar gedimo arba kol NBMODES dalijasi radiju
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Antrasis FSK441 dekoderis (N), neprivalomas, pagal nutylėjimą išjungtas. Veikia po MSHV su tuo pačiu garsu ir ieško signalų tik 4 tonuose, su tyliausios periodo sekundės triukšmu; plačiajuosčiai spragtelėjimai atmetami. CPU: apie 20 ms per 30 s periodą naujame kompiuteryje, sename – kelis kartus daugiau. Tik jo rastos eilutės žymimos (N): jos rodomos ir registruojamos, bet nepastumia automatinės sekos ir nelaikomos išgirstu DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Antrasis FSK441 dekoderis (N), įprastai įjungtas. Veikia po MSHV su tuo pačiu garsu ir ieško signalų tik 4 tonuose, su tyliausios periodo sekundės triukšmu; plačiajuosčiai spragtelėjimai atmetami. CPU: apie 20 ms per 30 s periodą naujame kompiuteryje, sename – kelis kartus daugiau. Tik jo rastos eilutės žymimos (N): jos rodomos ir registruojamos, bet nepastumia automatinės sekos ir nelaikomos išgirstu DX.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -22459,8 +22459,8 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>FSK441: 2-as dekoderis (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Antrasis FSK441 dekoderis (N), nebūtinas, įprastai išjungtas</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Antrasis FSK441 dekoderis (N), įprastai įjungtas</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22978,6 +22978,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Mažesni šaukiniai tarp &lt; &gt;</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 d.</translation>
     </message>
 </context>
 <context>
@@ -32199,6 +32203,32 @@ Rodoma raudonai, kai data netinkama: tada niekas nefiltruojama</translation>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Nepavyko įrašyti atsarginės žurnalo kopijos (pilnas diskas?): žurnalas nepakeistas.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Užpildyti trūkstamas JAV valstijas…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Nėra trūkstamų JAV valstijų, kurias būtų galima užpildyti.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>JAV valstija rasta %1 QSO, kurie jos neturi: įrašyti į žurnalą?
+
+%2
+
+%3
+Žurnale jau esančios valstijos nekeičiamos. Žurnalo kopija išsaugoma.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Palikta tuščių: %1 (kvadratas keliose valstijose), %2 (be lokatoriaus).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33189,8 +33219,8 @@ Atskirai: jie patenka tik į atskirą ADIF failą, po vieną kiekvienam Multi An
         <translation>2-as dekoderis (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Antrasis FSK441 dekoderis (N), neprivalomas, pagal nutylėjimą išjungtas. Veikia po MSHV su tuo pačiu garsu ir ieško signalų tik 4 tonuose, su tyliausios periodo sekundės triukšmu; plačiajuosčiai spragtelėjimai atmetami. CPU: apie 20 ms per 30 s periodą naujame kompiuteryje, sename – kelis kartus daugiau. Tik jo rastos eilutės žymimos (N): jos rodomos ir registruojamos, bet nepastumia automatinės sekos ir nelaikomos išgirstu DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Antrasis FSK441 dekoderis (N), įprastai įjungtas. Veikia po MSHV su tuo pačiu garsu ir ieško signalų tik 4 tonuose, su tyliausios periodo sekundės triukšmu; plačiajuosčiai spragtelėjimai atmetami. CPU: apie 20 ms per 30 s periodą naujame kompiuteryje, sename – kelis kartus daugiau. Tik jo rastos eilutės žymimos (N): jos rodomos ir registruojamos, bet nepastumia automatinės sekos ir nelaikomos išgirstu DX.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -37312,6 +37342,10 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Dekoduotose eilutėse šaukinius tarp &lt; &gt; rašo vienu punktu mažesnius: ilgos eilutės užima mažiau vietos, o šalį lengviau perskaityti.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Įrašo JAV valstiją į QSO, kurie jos neturi, pagal lokatorių ir CALL3. Pirma klausia.</translation>
     </message>
 </context>
 <context>

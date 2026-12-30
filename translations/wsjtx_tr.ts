@@ -2750,8 +2750,8 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>İkinci FSK441 çözücüsü (N), isteğe bağlı, varsayılan olarak kapalı. Aynı ses üzerinde MSHV'den sonra çalışır ve periyodun en sessiz saniyesinin gürültüsüyle yalnızca 4 tonda ping arar; geniş bant tıklamalar atılır. CPU: yeni bir PC'de 30 s'lik periyot başına yaklaşık 20 ms, eski bir PC'de birkaç kat fazla. Yalnızca onun bulduğu satırlar (N) ile işaretlenir: gösterilir ve loglanır, ama otomatik sırayı ilerletmez ve duyulan DX sayılmaz.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>İkinci FSK441 çözücüsü (N), varsayılan olarak açık. Aynı ses üzerinde MSHV'den sonra çalışır ve periyodun en sessiz saniyesinin gürültüsüyle yalnızca 4 tonda ping arar; geniş bant tıklamalar atılır. CPU: yeni bir PC'de 30 s'lik periyot başına yaklaşık 20 ms, eski bir PC'de birkaç kat fazla. Yalnızca onun bulduğu satırlar (N) ile işaretlenir: gösterilir ve loglanır, ama otomatik sırayı ilerletmez ve duyulan DX sayılmaz.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -21451,8 +21451,8 @@ HOT A %5° · HOT B %6° · ofset %7° · yükseliş %8°
         <translation>FSK441: 2. çözücü (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>İkinci FSK441 çözücüsü (N), isteğe bağlı, varsayılan olarak kapalı</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>İkinci FSK441 çözücüsü (N), varsayılan olarak açık</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -23098,6 +23098,10 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>&lt; &gt; içindeki çağrı işaretleri daha küçük</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 gün</translation>
     </message>
 </context>
 <context>
@@ -32533,6 +32537,32 @@ Geçerli bir tarih değilse kırmızı gösterilir: bu durumda hiçbir şey filt
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Logun güvenlik kopyası yazılamadı (disk dolu mu?): log değiştirilmedi.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Eksik ABD eyaletlerini tamamla…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Tamamlanabilecek eksik ABD eyaleti yok.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Eyaleti olmayan %1 QSO için ABD eyaleti bulundu: kayda yazılsın mı?
+
+%2
+
+%3
+Kayıtta zaten bulunan eyaletler değişmez. Kaydın bir kopyası saklanır.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Boş bırakılan: %1 (birden çok eyalette kalan kare), %2 (lokatör yok).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33519,8 +33549,8 @@ Ayrı: yalnızca kendi ADIF dosyasına gider, her Multi Answer oturumu için bir
         <translation>2. çözücü (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>İkinci FSK441 çözücüsü (N), isteğe bağlı, varsayılan olarak kapalı. Aynı ses üzerinde MSHV'den sonra çalışır ve periyodun en sessiz saniyesinin gürültüsüyle yalnızca 4 tonda ping arar; geniş bant tıklamalar atılır. CPU: yeni bir PC'de 30 s'lik periyot başına yaklaşık 20 ms, eski bir PC'de birkaç kat fazla. Yalnızca onun bulduğu satırlar (N) ile işaretlenir: gösterilir ve loglanır, ama otomatik sırayı ilerletmez ve duyulan DX sayılmaz.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>İkinci FSK441 çözücüsü (N), varsayılan olarak açık. Aynı ses üzerinde MSHV'den sonra çalışır ve periyodun en sessiz saniyesinin gürültüsüyle yalnızca 4 tonda ping arar; geniş bant tıklamalar atılır. CPU: yeni bir PC'de 30 s'lik periyot başına yaklaşık 20 ms, eski bir PC'de birkaç kat fazla. Yalnızca onun bulduğu satırlar (N) ile işaretlenir: gösterilir ve loglanır, ama otomatik sırayı ilerletmez ve duyulan DX sayılmaz.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -40752,6 +40782,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Çözülen satırlarda &lt; &gt; içindeki çağrı işaretlerini bir punto küçük yazar: uzun satırlar daha az yer kaplar ve ülke daha kolay okunur.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Eyaleti olmayan QSO&apos;lara lokatör ve CALL3&apos;ten ABD eyaletini yazar. Önce sorar.</translation>
     </message>
 </context>
 <context>

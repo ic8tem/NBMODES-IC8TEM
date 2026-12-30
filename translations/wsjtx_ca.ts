@@ -2753,8 +2753,8 @@ Mai durant una transmissió, després d'un error CAT o una fallada, ni mentre NB
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Segon descodificador FSK441 (N), opcional, desactivat per defecte. S'executa després de MSHV sobre el mateix àudio i busca pings només als 4 tons, amb el soroll del segon més tranquil del període; els clics de banda ampla es descarten. CPU: uns 20 ms per període de 30 s en un PC recent, unes quantes vegades més en un d'antic. Les línies trobades només per ell es marquen (N): es mostren i es registren, però no fan avançar la seqüència automàtica i no compten com a DX sentit.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Segon descodificador FSK441 (N), activat per defecte. S'executa després de MSHV sobre el mateix àudio i busca pings només als 4 tons, amb el soroll del segon més tranquil del període; els clics de banda ampla es descarten. CPU: uns 20 ms per període de 30 s en un PC recent, unes quantes vegades més en un d'antic. Les línies trobades només per ell es marquen (N): es mostren i es registren, però no fan avançar la seqüència automàtica i no compten com a DX sentit.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -21833,8 +21833,8 @@ Millor ara per als meteors esporàdics: costat %9 = HOT %10. Enviat al rotor: %1
         <translation>FSK441: 2n descodificador (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Segon descodificador FSK441 (N), opcional, desactivat per defecte</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Segon descodificador FSK441 (N), activat per defecte</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -23481,6 +23481,10 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Indicatius entre &lt; &gt; més petits</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 dia</translation>
     </message>
 </context>
 <context>
@@ -32981,6 +32985,32 @@ En vermell si no és una data vàlida: aleshores no es filtra res</translation>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>No s'ha pogut escriure la còpia de seguretat del log (disc ple?): el log no s'ha canviat.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Completa els estats dels EUA que falten…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>No es pot completar cap estat dels EUA que falti.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>S&apos;ha trobat l&apos;estat dels EUA per a %1 QSO que no el tenen: el vols escriure al registre?
+
+%2
+
+%3
+Els estats que ja són al registre no canvien. Es conserva una còpia del registre.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Deixats buits: %1 (quadrat en més d&apos;un estat), %2 (sense locator).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33968,8 +33998,8 @@ A part: van només a un fitxer ADIF propi, un per sessió de la Multi Answer (ca
         <translation>2n descodificador (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Segon descodificador FSK441 (N), opcional, desactivat per defecte. S'executa després de MSHV sobre el mateix àudio i busca pings només als 4 tons, amb el soroll del segon més tranquil del període; els clics de banda ampla es descarten. CPU: uns 20 ms per període de 30 s en un PC recent, unes quantes vegades més en un d'antic. Les línies trobades només per ell es marquen (N): es mostren i es registren, però no fan avançar la seqüència automàtica i no compten com a DX sentit.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Segon descodificador FSK441 (N), activat per defecte. S'executa després de MSHV sobre el mateix àudio i busca pings només als 4 tons, amb el soroll del segon més tranquil del període; els clics de banda ampla es descarten. CPU: uns 20 ms per període de 30 s en un PC recent, unes quantes vegades més en un d'antic. Les línies trobades només per ell es marquen (N): es mostren i es registren, però no fan avançar la seqüència automàtica i no compten com a DX sentit.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -41203,6 +41233,10 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Escriu els indicatius entre &lt; &gt; un punt més petits a les línies descodificades: les línies llargues ocupen menys espai i el país es llegeix millor.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Escriu l&apos;estat dels EUA als QSO que no el tenen, a partir del locator i de CALL3. Primer ho demana.</translation>
     </message>
 </context>
 <context>

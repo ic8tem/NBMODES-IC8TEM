@@ -8422,10 +8422,17 @@ void MainWindow::nbmEnsurePingDisplay ()
       // FSK441-PLUS/sdroxide, M1GEO). Stesso audio del periodo passato a MSHV; parte a fine passata di MSHV, in un thread
       // a parte. Le righe che MSHV ha gia' dato non si ripetono; quelle nuove escono con «(N)» nella colonna delle
       // annotazioni (come «(L)»), nel display MS e nel registro verboso («FSK441-N»). Come le righe tardive non guidano
-      // auto-sequenza, rapporto dai ping e PSK Reporter. Spento di serie (NBM/Fsk441MotoreN), pulsante «N» nella riga FSK441
+      // auto-sequenza, rapporto dai ping e PSK Reporter. Acceso di serie dalla voce 898 (NBM/Fsk441MotoreN), pulsante «N» nella riga FSK441
       {
         auto * fskN = new nbm::Fsk441NRunner {m_nbmMshv};
-        bool const on = m_settings->value ("NBM/Fsk441MotoreN", false).toBool ();
+        // IC8TEM-Claude (30/12, voce 898, IC8TEM: «Sì, subito», per tutti): ogni OK delle Impostazioni scriveva «spento» anche
+        // a chi non l'aveva mai toccato, quindi a chi aggiorna si accende una volta sola; poi vale la sua scelta
+        if (!m_settings->value ("NBM/Fsk441NOnce", false).toBool ())
+          {
+            m_settings->setValue ("NBM/Fsk441NOnce", true);
+            m_settings->setValue ("NBM/Fsk441MotoreN", true);
+          }
+        bool const on = m_settings->value ("NBM/Fsk441MotoreN", true).toBool ();
         fskN->setEnabled (on);
         m_nbmPing->setFskEngineN (on);
         connect (m_nbmPing.data (), &nbm::PingDisplay::fskEngineNChanged, fskN, [this, fskN] (bool v) {

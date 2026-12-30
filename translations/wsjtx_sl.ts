@@ -2708,8 +2708,8 @@ TCI-client1 in TCI-client2 si zapomnita vsak svoj naslov.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Drugi dekodirnik FSK441 (N), neobvezen, privzeto izklopljen. Teče za MSHV na istem zvoku in išče pinge samo na 4 tonih, s šumom najtišje sekunde obdobja; širokopasovne poke zavrže. CPE: približno 20 ms na 30-sekundno obdobje na novejšem računalniku, nekajkrat več na starem. Vrstice, ki jih najde samo on, so označene z (N): prikažejo in zapišejo se, vendar ne premaknejo samodejnega zaporedja in ne štejejo kot slišani DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Drugi dekodirnik FSK441 (N), privzeto vklopljen. Teče za MSHV na istem zvoku in išče pinge samo na 4 tonih, s šumom najtišje sekunde obdobja; širokopasovne poke zavrže. CPE: približno 20 ms na 30-sekundno obdobje na novejšem računalniku, nekajkrat več na starem. Vrstice, ki jih najde samo on, so označene z (N): prikažejo in zapišejo se, vendar ne premaknejo samodejnega zaporedja in ne štejejo kot slišani DX.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
@@ -22400,6 +22400,10 @@ Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ o
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Manjši klicni znaki med &lt; &gt;</translation>
     </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 dan</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -31867,6 +31871,32 @@ Rdeče, kadar datum ni veljaven: takrat se nič ne filtrira</translation>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Varnostne kopije dnevnika ni bilo mogoče zapisati (poln disk?): dnevnik ni bil spremenjen.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Dopolni manjkajoče zvezne države ZDA…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Nobene manjkajoče zvezne države ZDA ni mogoče dopolniti.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Zvezna država ZDA najdena za %1 QSO, ki je nimajo: jo zapišem v dnevnik?
+
+%2
+
+%3
+Države, ki so že v dnevniku, se ne spremenijo. Kopija dnevnika se ohrani.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Puščeno prazno: %1 (kvadrat v več državah), %2 (brez lokatorja).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -32551,8 +32581,8 @@ Ločeno: gredo samo v svojo datoteko ADIF, po eno na sejo Multi Answer (mapa Mul
         <translation>2. dekodirnik (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Drugi dekodirnik FSK441 (N), neobvezen, privzeto izklopljen. Teče za MSHV na istem zvoku in išče pinge samo na 4 tonih, s šumom najtišje sekunde obdobja; širokopasovne poke zavrže. CPE: približno 20 ms na 30-sekundno obdobje na novejšem računalniku, nekajkrat več na starem. Vrstice, ki jih najde samo on, so označene z (N): prikažejo in zapišejo se, vendar ne premaknejo samodejnega zaporedja in ne štejejo kot slišani DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Drugi dekodirnik FSK441 (N), privzeto vklopljen. Teče za MSHV na istem zvoku in išče pinge samo na 4 tonih, s šumom najtišje sekunde obdobja; širokopasovne poke zavrže. CPE: približno 20 ms na 30-sekundno obdobje na novejšem računalniku, nekajkrat več na starem. Vrstice, ki jih najde samo on, so označene z (N): prikažejo in zapišejo se, vendar ne premaknejo samodejnega zaporedja in ne štejejo kot slišani DX.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -38728,8 +38758,8 @@ NBMODES se zdaj zapre: znova ga odprite in vse bo tam.</translation>
         <translation>FSK441: 2. dekodirnik (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Drugi dekodirnik FSK441 (N), neobvezen, privzeto izklopljen</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Drugi dekodirnik FSK441 (N), privzeto vklopljen</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -40803,6 +40833,10 @@ NBMODES se zdaj zapre: znova ga odprite in vse bo tam.</translation>
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>V dekodiranih vrsticah klicne znake med &lt; &gt; zapiše eno točko manjše: dolge vrstice zavzamejo manj prostora in državo je lažje prebrati.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Zapiše zvezno državo ZDA v QSO, ki je nimajo, iz lokatorja in CALL3. Najprej vpraša.</translation>
     </message>
 </context>
 <context>

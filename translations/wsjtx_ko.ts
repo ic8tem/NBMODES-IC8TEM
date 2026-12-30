@@ -2743,8 +2743,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>두 번째 FSK441 디코더(N), 선택 사항, 기본값은 꺼짐. 같은 오디오에 대해 MSHV 다음에 실행되며, 주기에서 가장 조용한 1초의 잡음을 기준으로 4개 톤에서만 핑을 찾습니다; 광대역 클릭은 버립니다. CPU: 최신 PC에서 30 s 주기당 약 20 ms, 오래된 PC에서는 몇 배 더 걸립니다. 이 디코더만 찾은 줄에는 (N)이 표시됩니다: 표시되고 기록되지만 자동 시퀀스를 진행시키지 않으며 DX를 들은 것으로 세지 않습니다.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>두 번째 FSK441 디코더(N), 기본값은 켜짐. 같은 오디오에 대해 MSHV 다음에 실행되며, 주기에서 가장 조용한 1초의 잡음을 기준으로 4개 톤에서만 핑을 찾습니다; 광대역 클릭은 버립니다. CPU: 최신 PC에서 30 s 주기당 약 20 ms, 오래된 PC에서는 몇 배 더 걸립니다. 이 디코더만 찾은 줄에는 (N)이 표시됩니다: 표시되고 기록되지만 자동 시퀀스를 진행시키지 않으며 DX를 들은 것으로 세지 않습니다.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -22453,8 +22453,8 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>FSK441: 두 번째 디코더(N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>두 번째 FSK441 디코더(N), 선택 사항, 기본값은 꺼짐</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>두 번째 FSK441 디코더(N), 기본값은 켜짐</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22972,6 +22972,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>&lt; &gt; 안의 호출부호를 작게</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1일</translation>
     </message>
 </context>
 <context>
@@ -32193,6 +32197,32 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>로그의 안전 사본을 쓸 수 없었습니다(디스크가 가득 찼습니까?): 로그는 바뀌지 않았습니다.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>빠진 미국 주 채우기…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>채울 수 있는 빠진 미국 주가 없습니다.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>주가 없는 QSO %1개의 미국 주를 찾았습니다. 로그에 기록할까요?
+
+%2
+
+%3
+로그에 이미 있는 주는 바뀌지 않습니다. 로그 사본을 보관합니다.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>비워 둠: %1(여러 주에 걸친 그리드), %2(로케이터 없음).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33181,8 +33211,8 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>2번째 디코더(N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>두 번째 FSK441 디코더(N), 선택 사항, 기본값은 꺼짐. 같은 오디오에 대해 MSHV 다음에 실행되며, 주기에서 가장 조용한 1초의 잡음을 기준으로 4개 톤에서만 핑을 찾습니다; 광대역 클릭은 버립니다. CPU: 최신 PC에서 30 s 주기당 약 20 ms, 오래된 PC에서는 몇 배 더 걸립니다. 이 디코더만 찾은 줄에는 (N)이 표시됩니다: 표시되고 기록되지만 자동 시퀀스를 진행시키지 않으며 DX를 들은 것으로 세지 않습니다.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>두 번째 FSK441 디코더(N), 기본값은 켜짐. 같은 오디오에 대해 MSHV 다음에 실행되며, 주기에서 가장 조용한 1초의 잡음을 기준으로 4개 톤에서만 핑을 찾습니다; 광대역 클릭은 버립니다. CPU: 최신 PC에서 30 s 주기당 약 20 ms, 오래된 PC에서는 몇 배 더 걸립니다. 이 디코더만 찾은 줄에는 (N)이 표시됩니다: 표시되고 기록되지만 자동 시퀀스를 진행시키지 않으며 DX를 들은 것으로 세지 않습니다.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -37300,6 +37330,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>디코드된 줄에서 &lt; &gt; 안의 호출부호를 1포인트 작게 씁니다. 긴 줄이 자리를 덜 차지하고 국가를 읽기 쉬워집니다.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>주가 없는 QSO에 로케이터와 CALL3으로 미국 주를 기록합니다. 먼저 묻습니다.</translation>
     </message>
 </context>
 <context>

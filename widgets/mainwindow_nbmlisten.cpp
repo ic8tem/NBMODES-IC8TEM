@@ -137,7 +137,7 @@ void MainWindow::nbmListenSetup ()
                            "a longer rise like a ping is left untouched (MSK144)."),
                        [cleaning] (bool on) {cleaning ("NBM/MsNb", on);});
   m_nbmFskNAct = make ("nbmActFsk441N", tr ("FSK441: 2nd decoder (N)"),
-                       tr ("Second FSK441 decoder (N), optional, off by default"), [this] (bool on) {
+                       tr ("Second FSK441 decoder (N), on by default"), [this] (bool on) {
       m_settings->setValue ("NBM/Fsk441MotoreN", on);
       if (m_nbmPing) m_nbmPing->applyFskEngineN (on);
       LOG_INFO ("Ascolto: secondo decoder FSK441 (N) " << (on ? "acceso" : "spento"));
@@ -258,7 +258,7 @@ void MainWindow::nbmListenSetup ()
   hub->bindChoice (DriftMax, [this] {return nbmDriftMax () != 5;});
   hub->bind (AdaptLoad, m_nbmAdaptLoad, true);
   hub->bindChoice (CandThin, [this] {return m_settings->value ("NBM/CandThin", 0).toInt () != 0;});
-  hub->bind (Fsk441SecondDecoder, m_nbmFskNAct, false);
+  hub->bind (Fsk441SecondDecoder, m_nbmFskNAct, true);   // voce 898: acceso di serie
   hub->bindChoice (MskDecoders, [this] {return m_nbmMskChoice != int (nbm::MskDecoders::Auto);});
   hub->bind (Swl, ui->cbSWL, false);
   hub->bind (DualSdr, m_nbmDualAct, false);
@@ -323,7 +323,7 @@ void MainWindow::nbmListenRefresh ()
   tick (m_nbmDualAct, "NBM/Sdr/SameFreq", false);
   tick (m_nbmZapAct, "NBM/MsZap", false);
   tick (m_nbmMsNbAct, "NBM/MsNb", false);
-  tick (m_nbmFskNAct, "NBM/Fsk441MotoreN", false);
+  tick (m_nbmFskNAct, "NBM/Fsk441MotoreN", true);
   tick (m_nbmNoClicksAct, "NBM/Fsk441ScartoImpulsi", true);
   if (m_nbmOnlyNewAct) m_nbmOnlyNewAct->setChecked (m_nbmFilter.onlyNew);
   if (m_nbmApfAct && m_nbmApf) m_nbmApfAct->setChecked (m_nbmApf->enabled ());

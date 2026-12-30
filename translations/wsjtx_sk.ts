@@ -2745,8 +2745,8 @@ Nikdy počas vysielania, po chybe CAT alebo páde, ani keď NBMODES zdieľa rád
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Druhý dekodér FSK441 (N), voliteľný, predvolene vypnutý. Beží po MSHV na rovnakom zvuku a hľadá pingy len na 4 tónoch so šumom najtichšej sekundy periódy; širokopásmové cvaknutia zahadzuje. CPU: asi 20 ms na 30 s periódu na novšom PC, niekoľkonásobne viac na starom. Riadky nájdené len ním sú označené (N): zobrazujú sa a logujú, ale neposúvajú automatický sled a nepočítajú sa ako počutie DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Druhý dekodér FSK441 (N), predvolene zapnutý. Beží po MSHV na rovnakom zvuku a hľadá pingy len na 4 tónoch so šumom najtichšej sekundy periódy; širokopásmové cvaknutia zahadzuje. CPU: asi 20 ms na 30 s periódu na novšom PC, niekoľkonásobne viac na starom. Riadky nájdené len ním sú označené (N): zobrazujú sa a logujú, ale neposúvajú automatický sled a nepočítajú sa ako počutie DX.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -22459,8 +22459,8 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
         <translation>FSK441: 2. dekodér (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Druhý dekodér FSK441 (N), voliteľný, predvolene vypnutý</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Druhý dekodér FSK441 (N), predvolene zapnutý</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22978,6 +22978,10 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Menšie značky medzi &lt; &gt;</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 deň</translation>
     </message>
 </context>
 <context>
@@ -32199,6 +32203,32 @@ Zobrazí sa červeno, keď nejde o platný dátum: potom sa nič nefiltruje</tra
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Bezpečnostnú kópiu logu sa nepodarilo zapísať (plný disk?): log sa nezmenil.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Doplniť chýbajúce štáty USA…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Žiadny chýbajúci štát USA sa nedá doplniť.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Štát USA nájdený pre %1 QSO, ktoré ho nemajú: zapísať do denníka?
+
+%2
+
+%3
+Štáty, ktoré už v denníku sú, sa nemenia. Kópia denníka sa uloží.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Ponechané prázdne: %1 (štvorec vo viacerých štátoch), %2 (bez lokátora).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33189,8 +33219,8 @@ Samostatne: idú len do vlastného súboru ADIF, jeden na reláciu Multi Answer 
         <translation>2. dekodér (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Druhý dekodér FSK441 (N), voliteľný, predvolene vypnutý. Beží po MSHV na rovnakom zvuku a hľadá pingy len na 4 tónoch so šumom najtichšej sekundy periódy; širokopásmové cvaknutia zahadzuje. CPU: asi 20 ms na 30 s periódu na novšom PC, niekoľkonásobne viac na starom. Riadky nájdené len ním sú označené (N): zobrazujú sa a logujú, ale neposúvajú automatický sled a nepočítajú sa ako počutie DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Druhý dekodér FSK441 (N), predvolene zapnutý. Beží po MSHV na rovnakom zvuku a hľadá pingy len na 4 tónoch so šumom najtichšej sekundy periódy; širokopásmové cvaknutia zahadzuje. CPU: asi 20 ms na 30 s periódu na novšom PC, niekoľkonásobne viac na starom. Riadky nájdené len ním sú označené (N): zobrazujú sa a logujú, ale neposúvajú automatický sled a nepočítajú sa ako počutie DX.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -37312,6 +37342,10 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Píše volacie značky medzi &lt; &gt; v dekódovaných riadkoch o bod menšie: dlhé riadky zaberú menej miesta a krajina sa lepšie číta.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Zapíše štát USA do QSO, ktoré ho nemajú, podľa lokátora a CALL3. Najprv sa opýta.</translation>
     </message>
 </context>
 <context>

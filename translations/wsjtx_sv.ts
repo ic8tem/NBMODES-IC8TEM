@@ -2746,8 +2746,8 @@ Aldrig under en sändning, efter ett CAT-fel eller en krasch, eller medan NBMODE
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Andra FSK441-avkodare (N), valfri, av som standard. Den körs efter MSHV på samma ljud och letar efter pingar bara på de 4 tonerna, med bruset från periodens tystaste sekund; bredbandiga klick kasseras. CPU: cirka 20 ms per 30 s-period på en nyare dator, några gånger mer på en gammal. Rader som bara den hittar märks (N): de visas och loggas, men de flyttar inte fram autosekvensen och räknas inte som att DX hörts.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Andra FSK441-avkodare (N), på som standard. Den körs efter MSHV på samma ljud och letar efter pingar bara på de 4 tonerna, med bruset från periodens tystaste sekund; bredbandiga klick kasseras. CPU: cirka 20 ms per 30 s-period på en nyare dator, några gånger mer på en gammal. Rader som bara den hittar märks (N): de visas och loggas, men de flyttar inte fram autosekvensen och räknas inte som att DX hörts.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -21442,8 +21442,8 @@ Bäst just nu för sporadiska meteorer: sida %9 = HOT %10. Skickat till rotorn: 
         <translation>FSK441: 2:a avkodare (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Andra FSK441-avkodare (N), valfri, av som standard</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Andra FSK441-avkodare (N), på som standard</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -23090,6 +23090,10 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Mindre anropssignaler mellan &lt; &gt;</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 dag</translation>
     </message>
 </context>
 <context>
@@ -32514,6 +32518,32 @@ Visas i rött när det inte är ett giltigt datum: då filtreras ingenting</tran
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Säkerhetskopian av loggen kunde inte skrivas (full disk?): loggen har inte ändrats.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Fyll i saknade amerikanska delstater…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Ingen saknad amerikansk delstat kan fyllas i.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Amerikansk delstat hittad för %1 QSO:n som saknar den: skriva den i loggen?
+
+%2
+
+%3
+Delstater som redan finns i loggen ändras inte. En kopia av loggen sparas.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Lämnade tomma: %1 (ruta i mer än en delstat), %2 (ingen lokator).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33501,8 +33531,8 @@ Separat: de går bara till en egen ADIF-fil, en per Multi Answer-session (mappen
         <translation>2:a avkodare (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Andra FSK441-avkodare (N), valfri, av som standard. Den körs efter MSHV på samma ljud och letar efter pingar bara på de 4 tonerna, med bruset från periodens tystaste sekund; bredbandiga klick kasseras. CPU: cirka 20 ms per 30 s-period på en nyare dator, några gånger mer på en gammal. Rader som bara den hittar märks (N): de visas och loggas, men de flyttar inte fram autosekvensen och räknas inte som att DX hörts.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Andra FSK441-avkodare (N), på som standard. Den körs efter MSHV på samma ljud och letar efter pingar bara på de 4 tonerna, med bruset från periodens tystaste sekund; bredbandiga klick kasseras. CPU: cirka 20 ms per 30 s-period på en nyare dator, några gånger mer på en gammal. Rader som bara den hittar märks (N): de visas och loggas, men de flyttar inte fram autosekvensen och räknas inte som att DX hörts.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -40737,6 +40767,10 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Skriver anropssignalerna mellan &lt; &gt; en punkt mindre i de avkodade raderna: långa rader tar mindre plats och landet blir lättare att läsa.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Skriver den amerikanska delstaten i QSO:n som saknar den, från lokatorn och CALL3. Frågar först.</translation>
     </message>
 </context>
 <context>

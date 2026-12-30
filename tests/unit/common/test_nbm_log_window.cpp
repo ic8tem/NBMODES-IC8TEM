@@ -93,6 +93,57 @@ private Q_SLOTS:
     QCOMPARE (w.findChild<QTableWidget *> ()->rowCount (), 31);
   }
 
+  // voce 858: «Completa gli stati USA mancanti»: domanda, copia del log, solo i vuoti; con No non cambia niente
+  void fillsMissingUsStates ()
+  {
+    auto const read = [this] {QFile f {path_}; return f.open (QIODevice::ReadOnly) ? f.readAll () : QByteArray {};};
+    {
+      QFile f {path_};
+      QVERIFY (f.open (QIODevice::WriteOnly | QIODevice::Append));
+      f.write ("<CALL:5>K7ABC <GRIDSQUARE:4>DN71 <QSO_DATE:8>20261213 <TIME_ON:6>040100 <EOR>\n"
+               "<CALL:5>K7XYZ <GRIDSQUARE:4>DN71 <STATE:2>CO <QSO_DATE:8>20261213 <TIME_ON:6>040200 <EOR>\n");
+    }
+    QSettings s {dir_.filePath ("s.ini"), QSettings::IniFormat};
+    nbm::LogWindow::Hooks h;
+    int changed = 0;
+    h.logChanged = [&changed] {++changed;};
+    h.isUsa = [] (QString const& c) {return c.startsWith ('K');};
+    h.usState = [] (QString const&, QString const& g) {return g == "DN71" ? QString {"WY"} : QString {};};
+    nbm::LogWindow w {path_, &s, h};
+    auto * a = w.findChild<QAction *> ("nbmActLogStates");
+    QVERIFY (a);
+    auto const run = [a] (QMessageBox::StandardButton b) {
+        QTimer answer;
+        connect (&answer, &QTimer::timeout, &answer, [b] {
+            if (auto * m = qobject_cast<QMessageBox *> (QApplication::activeModalWidget ()))
+              m->button (m->button (b) ? b : QMessageBox::Ok)->click ();
+          });
+        answer.start (20);
+        a->trigger ();
+      };
+    auto const before = read ();
+    run (QMessageBox::No);
+    QCOMPARE (read (), before);
+    QCOMPARE (changed, 0);
+    run (QMessageBox::Yes);
+    QCOMPARE (changed, 1);
+    QCOMPARE (copies ("prima-di-modifica").size (), 1);
+    auto const recs = nbm::logbook::parse (QString::fromUtf8 (read ())).records;
+    QCOMPARE (recs.size (), 32);
+    int wy = 0, co = 0;
+    for (auto const& r : recs)
+      {
+        auto const st = nbm::logbook::field (r, "STATE");
+        if (callOf (r) == "K7ABC") {QCOMPARE (st, QString {"WY"}); ++wy;}
+        else if (callOf (r) == "K7XYZ") {QCOMPARE (st, QString {"CO"}); ++co;}
+        else QVERIFY (st.isEmpty ());
+      }
+    QVERIFY (wy == 1 && co == 1);
+    auto const after = read ();
+    run (QMessageBox::Yes);        // niente da riempire: solo l'avviso
+    QCOMPARE (read (), after);
+  }
+
   void bigDeletionsHaveTheirOwnCopies ()
   {
     QSettings s {dir_.filePath ("s.ini"), QSettings::IniFormat};

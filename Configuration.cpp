@@ -4780,7 +4780,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   {
     nbm_fsk441_n_ = new QCheckBox {tr ("FSK441: 2nd decoder (N)")};
     nbm_fsk441_n_->setObjectName (QStringLiteral ("nbm_fsk441_n_check_box"));
-    nbm_fsk441_n_->setToolTip (tr ("Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard."));
+    nbm_fsk441_n_->setToolTip (tr ("Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard."));
     ui_->gridLayout_8->addWidget (nbm_fsk441_n_, ui_->gridLayout_8->rowCount (), 0, 1, -1);
   }
   // IC8TEM-Claude (11/12, voci 250-251, IC8TEM: «da 250 a 255», da JTDX 2.2.160 rc9): una riga sotto il watchdog
@@ -5505,7 +5505,7 @@ void Configuration::impl::initialize_models ()
   if (nbm_swr_hold_) nbm_swr_hold_->setValue (qBound (0, settings_->value ("NBM/SwrHoldS", 2).toInt (), 10));
   if (nbm_tci_params_) nbm_tci_params_->setParams (nbm::tcirelay::loadParams (*settings_));   // voce 525 e seguito
   if (nbm_swr_limit_) {bool const on = ui_->check_SWR_check_box->isEnabled () && ui_->check_SWR_check_box->isChecked (); nbm_swr_limit_->setEnabled (on); nbm_swr_hold_->setEnabled (on);}
-  if (nbm_fsk441_n_) nbm_fsk441_n_->setChecked (settings_->value ("NBM/Fsk441MotoreN", false).toBool ());
+  if (nbm_fsk441_n_) nbm_fsk441_n_->setChecked (settings_->value ("NBM/Fsk441MotoreN", true).toBool ());
   if (nbm_dx_not_decoded_) nbm_dx_not_decoded_->setValue (qBound (0, settings_->value ("NBM/DxNotDecodedPeriods", 0).toInt (), 20));
   if (nbm_dx_not_decoded_wait_)
     {

@@ -2865,8 +2865,8 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Secondo decoder FSK441 (N), opzionale, spento di serie. Lavora dopo MSHV sullo stesso audio e cerca i ping solo sui 4 toni, col rumore del secondo più silenzioso del periodo; gli impulsi a larga banda si scartano. CPU: circa 20 ms per periodo da 30 s su un PC recente, qualche volta di più su uno vecchio. Le righe trovate solo da lui sono segnate (N): si mostrano e vanno nel registro, ma non fanno avanzare l&apos;auto-sequenza e non contano come DX sentito.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Secondo decoder FSK441 (N), acceso di serie. Lavora dopo MSHV sullo stesso audio e cerca i ping solo sui 4 toni, col rumore del secondo più silenzioso del periodo; gli impulsi a larga banda si scartano. CPU: circa 20 ms per periodo da 30 s su un PC recente, qualche volta di più su uno vecchio. Le righe trovate solo da lui sono segnate (N): si mostrano e vanno nel registro, ma non fanno avanzare l&apos;auto-sequenza e non contano come DX sentito.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
@@ -24637,6 +24637,10 @@ Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elen
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Nominativi fra &lt; &gt; più piccoli</translation>
     </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 giorno</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -34627,6 +34631,32 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>La copia di sicurezza del log non è riuscita (disco pieno?): il log non è stato cambiato.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Completa gli stati USA mancanti…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Nessuno stato USA mancante si può completare.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Trovato lo stato USA per %1 QSO che non ce l&apos;hanno: lo scrivo nel log?
+
+%2
+
+%3
+Gli stati già nel log non cambiano. Resta una copia del log.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Lasciati vuoti: %1 (quadrato a cavallo di più stati), %2 (senza locatore).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -35313,8 +35343,8 @@ Diviso: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (ca
         <translation>2° decoder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Secondo decoder FSK441 (N), opzionale, spento di serie. Lavora dopo MSHV sullo stesso audio e cerca i ping solo sui 4 toni, col rumore del secondo più silenzioso del periodo; gli impulsi a larga banda si scartano. CPU: circa 20 ms per periodo da 30 s su un PC recente, qualche volta di più su uno vecchio. Le righe trovate solo da lui sono segnate (N): si mostrano e vanno nel registro, ma non fanno avanzare l&apos;auto-sequenza e non contano come DX sentito.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Secondo decoder FSK441 (N), acceso di serie. Lavora dopo MSHV sullo stesso audio e cerca i ping solo sui 4 toni, col rumore del secondo più silenzioso del periodo; gli impulsi a larga banda si scartano. CPU: circa 20 ms per periodo da 30 s su un PC recente, qualche volta di più su uno vecchio. Le righe trovate solo da lui sono segnate (N): si mostrano e vanno nel registro, ma non fanno avanzare l&apos;auto-sequenza e non contano come DX sentito.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -41360,8 +41390,8 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>FSK441: 2° decoder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Secondo decoder FSK441 (N), facoltativo, spento di serie</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Secondo decoder FSK441 (N), acceso di serie</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -43618,6 +43648,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Scrive i nominativi fra &lt; &gt; un punto più piccoli nelle righe decodificate: le righe lunghe occupano meno posto e il paese si legge meglio.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Scrive lo stato USA nei QSO che non ce l&apos;hanno, dal locatore e da CALL3. Prima chiede.</translation>
     </message>
 </context>
 <context>

@@ -2744,8 +2744,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>दूसरा FSK441 डिकोडर (N), वैकल्पिक, डिफ़ॉल्ट रूप से बंद। यह उसी ऑडियो पर MSHV के बाद चलता है और अवधि के सबसे शांत सेकंड के noise के साथ केवल 4 टोन पर ping खोजता है; wideband क्लिक हटा दिए जाते हैं। CPU: हाल के PC पर 30 s अवधि में लगभग 20 ms, पुराने पर कई गुना। केवल इससे मिली पंक्तियों पर (N) लगता है: वे दिखाई और लॉग की जाती हैं, पर ऑटो-सीक्वेंस को आगे नहीं बढ़ातीं और DX सुना गया नहीं गिना जाता।</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>दूसरा FSK441 डिकोडर (N), डिफ़ॉल्ट चालू। यह उसी ऑडियो पर MSHV के बाद चलता है और अवधि के सबसे शांत सेकंड के noise के साथ केवल 4 टोन पर ping खोजता है; wideband क्लिक हटा दिए जाते हैं। CPU: हाल के PC पर 30 s अवधि में लगभग 20 ms, पुराने पर कई गुना। केवल इससे मिली पंक्तियों पर (N) लगता है: वे दिखाई और लॉग की जाती हैं, पर ऑटो-सीक्वेंस को आगे नहीं बढ़ातीं और DX सुना गया नहीं गिना जाता।</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -22456,8 +22456,8 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>FSK441: 2रा डिकोडर (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>दूसरा FSK441 डिकोडर (N), वैकल्पिक, डिफ़ॉल्ट बंद</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>दूसरा FSK441 डिकोडर (N), डिफ़ॉल्ट चालू</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22975,6 +22975,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>&lt; &gt; के बीच छोटे कॉलसाइन</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 दिन</translation>
     </message>
 </context>
 <context>
@@ -32196,6 +32200,32 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>लॉग की सुरक्षा प्रति लिखी नहीं जा सकी (डिस्क भरी?): लॉग नहीं बदला गया।</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>छूटे हुए अमेरिकी राज्य भरें…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>कोई छूटा हुआ अमेरिकी राज्य नहीं भरा जा सकता।</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>%1 QSO के लिए अमेरिकी राज्य मिला जिनमें वह नहीं है: लॉग में लिखें?
+
+%2
+
+%3
+लॉग में पहले से मौजूद राज्य नहीं बदलते। लॉग की एक प्रति रखी जाती है।</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>खाली छोड़े गए: %1 (एक से अधिक राज्यों में वर्ग), %2 (कोई लोकेटर नहीं)।</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33185,8 +33215,8 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>2रा डिकोडर (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>दूसरा FSK441 डिकोडर (N), वैकल्पिक, डिफ़ॉल्ट रूप से बंद। यह उसी ऑडियो पर MSHV के बाद चलता है और अवधि के सबसे शांत सेकंड के noise के साथ केवल 4 टोन पर ping खोजता है; wideband क्लिक हटा दिए जाते हैं। CPU: हाल के PC पर 30 s अवधि में लगभग 20 ms, पुराने पर कई गुना। केवल इससे मिली पंक्तियों पर (N) लगता है: वे दिखाई और लॉग की जाती हैं, पर ऑटो-सीक्वेंस को आगे नहीं बढ़ातीं और DX सुना गया नहीं गिना जाता।</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>दूसरा FSK441 डिकोडर (N), डिफ़ॉल्ट चालू। यह उसी ऑडियो पर MSHV के बाद चलता है और अवधि के सबसे शांत सेकंड के noise के साथ केवल 4 टोन पर ping खोजता है; wideband क्लिक हटा दिए जाते हैं। CPU: हाल के PC पर 30 s अवधि में लगभग 20 ms, पुराने पर कई गुना। केवल इससे मिली पंक्तियों पर (N) लगता है: वे दिखाई और लॉग की जाती हैं, पर ऑटो-सीक्वेंस को आगे नहीं बढ़ातीं और DX सुना गया नहीं गिना जाता।</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -37306,6 +37336,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>डिकोड की गई पंक्तियों में &lt; &gt; के बीच के कॉलसाइन एक पॉइंट छोटे लिखता है: लंबी पंक्तियाँ कम जगह लेती हैं और देश पढ़ना आसान होता है।</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>लोकेटर और CALL3 से, जिन QSO में अमेरिकी राज्य नहीं है उनमें उसे लिखता है। पहले पूछता है।</translation>
     </message>
 </context>
 <context>

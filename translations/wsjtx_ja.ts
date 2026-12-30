@@ -2789,8 +2789,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>第2の FSK441 デコーダ(N)、オプション、既定はオフ。同じ音声で MSHV の後に動作し、周期中で最も静かな1秒の雑音を基準に、4つのトーンだけでピングを探します。広帯域のクリックは捨てられます。CPU: 最近の PC で 30 秒周期あたり約 20 ms、古い PC ではその数倍。これだけが見つけた行には (N) の印が付きます: 表示とログはされますが、自動シーケンスを進めず、DX を受信したとはみなされません。</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>第2の FSK441 デコーダ(N)、既定はオン。同じ音声で MSHV の後に動作し、周期中で最も静かな1秒の雑音を基準に、4つのトーンだけでピングを探します。広帯域のクリックは捨てられます。CPU: 最近の PC で 30 秒周期あたり約 20 ms、古い PC ではその数倍。これだけが見つけた行には (N) の印が付きます: 表示とログはされますが、自動シーケンスを進めず、DX を受信したとはみなされません。</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -22493,8 +22493,8 @@ HOT A %5° · HOT B %6° · オフセット %7° · 仰角 %8°
         <translation>FSK441: 第2デコーダ(N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>第2の FSK441 デコーダ(N)、オプション、既定はオフ</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>第2の FSK441 デコーダ(N)、既定はオン</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -24140,6 +24140,10 @@ NBMODESを再インストールしてください: パッケージをダウン�
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>&lt; &gt; 内のコールサインを小さく表示</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1日</translation>
     </message>
 </context>
 <context>
@@ -33700,6 +33704,32 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>ログの安全コピーを書き込めませんでした(ディスクがいっぱい?): ログは変更されていません。</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>不足している米国の州を補完…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>補完できる米国の州はありません。</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>州のない %1 件の QSO で米国の州が見つかりました。ログに書き込みますか?
+
+%2
+
+%3
+ログにすでにある州は変わりません。ログのコピーを残します。</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>空欄のまま: %1(複数の州にまたがるグリッド)、%2(ロケーターなし)。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -34686,8 +34716,8 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>第2デコーダ(N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>第2の FSK441 デコーダ(N)、オプション、既定はオフ。同じ音声で MSHV の後に動作し、周期中で最も静かな1秒の雑音を基準に、4つのトーンだけでピングを探します。広帯域のクリックは捨てられます。CPU: 最近の PC で 30 秒周期あたり約 20 ms、古い PC ではその数倍。これだけが見つけた行には (N) の印が付きます: 表示とログはされますが、自動シーケンスを進めず、DX を受信したとはみなされません。</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>第2の FSK441 デコーダ(N)、既定はオン。同じ音声で MSHV の後に動作し、周期中で最も静かな1秒の雑音を基準に、4つのトーンだけでピングを探します。広帯域のクリックは捨てられます。CPU: 最近の PC で 30 秒周期あたり約 20 ms、古い PC ではその数倍。これだけが見つけた行には (N) の印が付きます: 表示とログはされますが、自動シーケンスを進めず、DX を受信したとはみなされません。</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -41918,6 +41948,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>デコード行の &lt; &gt; 内のコールサインを1ポイント小さく表示します。長い行の幅が狭くなり、国名が読みやすくなります。</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>州のない QSO に、ロケーターと CALL3 から米国の州を書き込みます。先に確認します。</translation>
     </message>
 </context>
 <context>

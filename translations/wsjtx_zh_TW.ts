@@ -2751,8 +2751,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>第二個 FSK441 解碼器(N),選用,預設關閉。在 MSHV 之後於相同音訊上執行,只在 4 個音調上尋找 ping,以週期中最安靜一秒的雜訊為基準;寬頻脈衝會被捨棄。CPU:新電腦上每 30 秒週期約 20 ms,舊電腦上數倍。只由它找到的行標記為 (N):會顯示並記錄,但不推進自動序列,也不算作收到 DX。</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>第二個 FSK441 解碼器(N),預設開啟。在 MSHV 之後於相同音訊上執行,只在 4 個音調上尋找 ping,以週期中最安靜一秒的雜訊為基準;寬頻脈衝會被捨棄。CPU:新電腦上每 30 秒週期約 20 ms,舊電腦上數倍。只由它找到的行標記為 (N):會顯示並記錄,但不推進自動序列,也不算作收到 DX。</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -22089,8 +22089,8 @@ HOT A %5° · HOT B %6° · 偏移 %7° · 仰角 %8°
         <translation>FSK441:第二解碼器(N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>第二個 FSK441 解碼器(N),選用,預設關閉</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>第二個 FSK441 解碼器(N),預設開啟</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -23736,6 +23736,10 @@ Until the file is back, decoding does not start.</source>
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>縮小 &lt; &gt; 中的呼號</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 天</translation>
     </message>
 </context>
 <context>
@@ -33284,6 +33288,32 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>無法寫入日誌的安全副本(磁碟已滿?):日誌未變更。</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>補上缺少的美國州…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>沒有可以補上的美國州。</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>已為 %1 個沒有州的 QSO 找到美國州:要寫入日誌嗎?
+
+%2
+
+%3
+日誌中已有的州不會變更。會保留一份日誌副本。</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>留空:%1(網格跨越多個州),%2(沒有網格定位)。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -34270,8 +34300,8 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>第 2 解碼器(N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>第二個 FSK441 解碼器(N),選用,預設關閉。在 MSHV 之後於相同音訊上執行,只在 4 個音調上尋找 ping,以週期中最安靜一秒的雜訊為基準;寬頻脈衝會被捨棄。CPU:新電腦上每 30 秒週期約 20 ms,舊電腦上數倍。只由它找到的行標記為 (N):會顯示並記錄,但不推進自動序列,也不算作收到 DX。</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>第二個 FSK441 解碼器(N),預設開啟。在 MSHV 之後於相同音訊上執行,只在 4 個音調上尋找 ping,以週期中最安靜一秒的雜訊為基準;寬頻脈衝會被捨棄。CPU:新電腦上每 30 秒週期約 20 ms,舊電腦上數倍。只由它找到的行標記為 (N):會顯示並記錄,但不推進自動序列,也不算作收到 DX。</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -41502,6 +41532,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>在解碼行中將 &lt; &gt; 內的呼號縮小一點顯示：長行佔用較少空間，國家更容易看清。</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>依網格定位和 CALL3,為沒有州的 QSO 寫入美國州。會先詢問。</translation>
     </message>
 </context>
 <context>

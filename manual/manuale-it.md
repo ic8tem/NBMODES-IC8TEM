@@ -3331,7 +3331,7 @@ La scheda **Avanzate** raccoglie le opzioni che servono di rado. Oltre a quelle 
   - **Server NTP:** il server con cui confrontare l'orologio del PC (di serie `pool.ntp.org`; lo stesso del tasto destro sull'orologio).
   - **Correggi da solo l'orologio usato da NBMODES** (accesa di serie): corregge l'ora usata da NBMODES, da NTP o dal DT delle decodifiche. L'orologio di Windows non cambia. Vedi «Correzione automatica dell'orologio».
   - **Disegno della cascata:** **Automatico (GPU se adatta)** (di serie), **Sempre con la GPU**, **Sempre con la CPU**. Cambialo solo se la cascata va a scatti (vedi «Vista › Aspetto»).
-  - **FSK441: 2° decoder (N)** (spento di serie): vedi «Secondo decoder FSK441 (N)» nel capitolo «Meteor scatter».
+  - **FSK441: 2° decoder (N)** (acceso di serie dalla 1.18.0): vedi «Secondo decoder FSK441 (N)» nel capitolo «Meteor scatter».
   - **Fase tardiva: motore MSHV** (accesa di serie): si usa solo con la fase tardiva accesa (vedi «FT8 e FT4 in tre tempi»). Spegnerla fa risparmiare CPU sui PC vecchi.
 - **Parametri di decodifica JT65 VHF/UHF/Microonde › JT65: massimo di decodifiche per periodo:** **Tutte** (di serie), 4, 8, 16 o 32. Il JT65 si ferma dopo tante decodifiche in un periodo, come «Max decoded signals» di MSHV: sui PC lenti il decoder finisce in tempo.
 - **Attività operativa speciale**, in fondo: **Hound automatico quando si sente una Fox** (accesa di serie), **Avvisa se l'Hound è sulla frequenza di chiamata FT8** (accesa di serie, dalla 1.18.0) e **Riconosci SuperFox in FT8 normale** (accesa di serie solo sui PC con almeno 4 processori logici). Sono le stesse voci del menu DXpedition: vedi «Hound automatico e SuperFox».
@@ -4912,7 +4912,7 @@ stazione sente bene.
 |---|---|---|
 | **Soglia** (da -2 a +6 dB) | -1 dB | forza minima del ping per decodificarlo (MSHV usa +1 dB). Più bassa = più ping deboli, ma anche più righe false |
 | **Parziali** | acceso | anche i ping corti (fino a 120 ms) mostrano il pezzo di messaggio che portano |
-| **2° decoder (N)** | spento | secondo decoder FSK441 (vedi sotto) |
+| **2° decoder (N)** | acceso | secondo decoder FSK441 (vedi sotto) |
 | **Sked** e minuti (5-240) | 60 min | durante lo sked il periodo di TX (1st/2nd) resta quello scelto; finiti i minuti la TX si disabilita da sola |
 | **No impulsi** | acceso | scarta i clic a larga banda più corti di circa 25 ms senza i 4 toni FSK441 |
 
@@ -4927,7 +4927,7 @@ Spenta = meno CPU, si decodifica solo il modo scelto. In JT6M non gira mai.
 
 ### Secondo decoder FSK441 (N)
 
-Opzionale, spento di serie. Si accende con la casella **2° decoder (N)** nella riga FSK441 del display MS, oppure in
+Acceso di serie dalla 1.18.0 (chi aggiorna lo trova acceso una volta; se lo spegni resta spento). Si accende e si spegne con la casella **2° decoder (N)** nella riga FSK441 del display MS, oppure in
 **Impostazioni › Avanzate › Miscellanea › FSK441: 2° decoder (N)** (sono la stessa impostazione).
 
 - Lavora dopo MSHV sullo stesso audio, cerca i ping solo sui 4 toni e scarta gli impulsi a larga banda.
@@ -6669,8 +6669,13 @@ registro di **MSHV** (LZ2HV), adattata.
 Il **☰ Menu** contiene: **Crea log nuovo (con copia del vecchio)**, **Crea copia del log**, **Aggiungi ADIF al log
 (senza doppioni)…**, **Aggiungi da QLog / Log4OM / CQRLOG / KLog…**, le esportazioni (**Esporta selezionati in ADIF…**,
 **Esporta tutto in ADIF…**, **Esporta in Cabrillo…**, **Esporta in EDI (contest VHF/UHF)…**), **Estratto per una
-stazione (OQRS)…**, **Invia i QSO selezionati a**, **Trova ed elimina QSO doppi…**, **Statistica del log per banda e
+stazione (OQRS)…**, **Invia i QSO selezionati a**, **Trova ed elimina QSO doppi…**, **Completa gli stati USA mancanti…**, **Statistica del log per banda e
 modo**.
+
+**Completa gli stati USA mancanti… (dalla 1.18.0, voce 858).** Scrive il campo STATE nei QSO con stazioni USA che non ce l'hanno.
+Lo stato viene dal locatore del QSO; se il quadrato è a cavallo di più stati (EN91: Ohio o Pennsylvania) vale il locatore di
+CALL3, solo se è nello stesso quadrato. Se non basta il campo resta vuoto. Prima vedi quanti QSO cambiano e i primi esempi, poi
+confermi. Uno stato già scritto non cambia mai, e del log resta una copia. CALL3 indovina circa 98 volte su 100.
 
 > **Protezione.** Se in un'esportazione scegli per sbaglio il nome del file del log, NBMODES rifiuta: «Questo è il file del
 > log: scegli un altro nome.»
@@ -7276,7 +7281,7 @@ una fonte sola.
 NBMODES può salvare l'audio dei periodi (**☰ › File › Salva**) e, per non riempire il disco, cancellare i file vecchi.
 Le due pulizie sono:
 
-- **☰ › File › Salva › Conserva i WAV salvati** › 3, 7, 14, 30 giorni o Per sempre (**7 giorni** di serie, scelti al
+- **☰ › File › Salva › Conserva i WAV salvati** › 1, 3, 7, 14, 30 giorni o Per sempre (**7 giorni** di serie, scelti al
   primo avvio insieme a «Salva tutto l'audio»);
 - **☰ › File › Salva › Rimuovi i file salvati dopo 30 giorni** (spenta di serie).
 

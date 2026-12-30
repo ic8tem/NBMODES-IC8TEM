@@ -2744,8 +2744,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Δεύτερος αποκωδικοποιητής FSK441 (N), προαιρετικός, απενεργοποιημένος από προεπιλογή. Τρέχει μετά το MSHV στον ίδιο ήχο και ψάχνει ping μόνο στους 4 τόνους, με τον θόρυβο του πιο ήσυχου δευτερολέπτου της περιόδου· τα ευρυζωνικά κλικ απορρίπτονται. CPU: περίπου 20 ms ανά περίοδο 30 s σε πρόσφατο PC, μερικές φορές περισσότερο σε παλιό. Οι γραμμές που βρίσκει μόνο αυτός σημειώνονται (N): εμφανίζονται και καταγράφονται, αλλά δεν προχωρούν την αυτόματη ακολουθία και δεν μετρούν ως ότι ακούστηκε ο DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Δεύτερος αποκωδικοποιητής FSK441 (N), ενεργός από προεπιλογή. Τρέχει μετά το MSHV στον ίδιο ήχο και ψάχνει ping μόνο στους 4 τόνους, με τον θόρυβο του πιο ήσυχου δευτερολέπτου της περιόδου· τα ευρυζωνικά κλικ απορρίπτονται. CPU: περίπου 20 ms ανά περίοδο 30 s σε πρόσφατο PC, μερικές φορές περισσότερο σε παλιό. Οι γραμμές που βρίσκει μόνο αυτός σημειώνονται (N): εμφανίζονται και καταγράφονται, αλλά δεν προχωρούν την αυτόματη ακολουθία και δεν μετρούν ως ότι ακούστηκε ο DX.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -22456,8 +22456,8 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>FSK441: 2ος αποκωδικοποιητής (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Δεύτερος αποκωδικοποιητής FSK441 (N), προαιρετικός, ανενεργός από προεπιλογή</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Δεύτερος αποκωδικοποιητής FSK441 (N), ενεργός από προεπιλογή</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22975,6 +22975,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>Smaller calls between &lt; &gt;</source>
         <translation>Μικρότερα διακριτικά μέσα σε &lt; &gt;</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 ημέρα</translation>
     </message>
 </context>
 <context>
@@ -32196,6 +32200,32 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Δεν μπόρεσε να γραφτεί το αντίγραφο ασφαλείας του log (γεμάτος δίσκος;): το log δεν άλλαξε.</translation>
     </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Συμπλήρωση πολιτειών ΗΠΑ που λείπουν…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Δεν μπορεί να συμπληρωθεί καμία πολιτεία ΗΠΑ που λείπει.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Βρέθηκε πολιτεία ΗΠΑ για %1 QSO που δεν την έχουν: να γραφτεί στο ημερολόγιο;
+
+%2
+
+%3
+Οι πολιτείες που υπάρχουν ήδη δεν αλλάζουν. Κρατιέται αντίγραφο του ημερολογίου.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Έμειναν κενά: %1 (τετράγωνο σε περισσότερες πολιτείες), %2 (χωρίς locator).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33185,8 +33215,8 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>2ος αποκωδικοποιητής (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Δεύτερος αποκωδικοποιητής FSK441 (N), προαιρετικός, απενεργοποιημένος από προεπιλογή. Τρέχει μετά το MSHV στον ίδιο ήχο και ψάχνει ping μόνο στους 4 τόνους, με τον θόρυβο του πιο ήσυχου δευτερολέπτου της περιόδου· τα ευρυζωνικά κλικ απορρίπτονται. CPU: περίπου 20 ms ανά περίοδο 30 s σε πρόσφατο PC, μερικές φορές περισσότερο σε παλιό. Οι γραμμές που βρίσκει μόνο αυτός σημειώνονται (N): εμφανίζονται και καταγράφονται, αλλά δεν προχωρούν την αυτόματη ακολουθία και δεν μετρούν ως ότι ακούστηκε ο DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Δεύτερος αποκωδικοποιητής FSK441 (N), ενεργός από προεπιλογή. Τρέχει μετά το MSHV στον ίδιο ήχο και ψάχνει ping μόνο στους 4 τόνους, με τον θόρυβο του πιο ήσυχου δευτερολέπτου της περιόδου· τα ευρυζωνικά κλικ απορρίπτονται. CPU: περίπου 20 ms ανά περίοδο 30 s σε πρόσφατο PC, μερικές φορές περισσότερο σε παλιό. Οι γραμμές που βρίσκει μόνο αυτός σημειώνονται (N): εμφανίζονται και καταγράφονται, αλλά δεν προχωρούν την αυτόματη ακολουθία και δεν μετρούν ως ότι ακούστηκε ο DX.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -37306,6 +37336,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
         <translation>Γράφει τα διακριτικά μέσα σε &lt; &gt; κατά ένα σημείο μικρότερα στις αποκωδικοποιημένες γραμμές: οι μεγάλες γραμμές πιάνουν λιγότερο χώρο και η χώρα διαβάζεται ευκολότερα.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Γράφει την πολιτεία ΗΠΑ στα QSO που δεν την έχουν, από το locator και το CALL3. Ρωτά πρώτα.</translation>
     </message>
 </context>
 <context>
