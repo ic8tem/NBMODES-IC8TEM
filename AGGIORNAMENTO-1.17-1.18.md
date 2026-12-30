@@ -1,0 +1,27 @@
+# NBMODES-IC8TEM: novità dalla 1.17.0 alla 1.18.0
+
+Elenco per voce di lavoro. Fra parentesi chi l'ha chiesto. Le decisioni di IC8TEM sono in `docs/REQUISITI-IC8TEM.md`.
+
+- **Voci 811 e 824 (IC8TEM):** LiveCQ di N6NU, invio delle proprie decodifiche Q65 e JT65 e lettura di quelle dell'ultima ora. Spento di serie. Da provare col sito vero.
+- **Voce 813 (IC8TEM):** MAP65 e QMAP con RTL-SDR, Airspy, Airspy HF+, HackRF, SoapySDR e HPSDR; due antenne con RSPduo, SoapySDR, HPSDR e schede a 4 ingressi; finestra di scelta all'avvio, Linrad di serie. Da provare coi ricevitori veri.
+- **Voce 814 (IC8TEM):** confronto con WSJT-X 3.2 e correzioni alla decodifica FT8 e FT4: 2013 righe contro 2003 su 70 periodi, stessa CPU.
+- **Voce 815 (IC8TEM):** ogni comando in tutte le viste; quelli di un modo solo in quel modo. Prova `test_wsjtx_comandi_ovunque`.
+- **Voce 816 (IC8TEM):** archivi senza installare, rpm, Slackware e pacchetti ARM64. Compilati da GitHub, da provare su PC veri.
+- **Voce 817 (IC8TEM):** avviso se Hound o SuperHound è acceso sulla frequenza di chiamata FT8.
+- **Voce 818 (idea di PA1HD):** contatore di QSO e quadrati nel modo in uso. Prova `test_nbm_qso_count`.
+- **Voce 819 (IC8TEM):** finestre a percentuali, stesso aspetto alla stessa misura. Prove `test_wsjtx_percent_*`.
+- **Voce 820 (IC8TEM):** MSKMAP, programma a parte per MSK144 a banda larga. Sperimentale.
+- **Voce 821 (IC8TEM):** MAP65 e QMAP seguono la radio con l'SDR sulla sua uscita IF.
+- **Voce 825 (DK5EW):** profili nuovi con nominativo e locatore già scritti, pulsante per il profilo di un'altra radio, seconda istanza che spiega perché un nome non va.
+- **Voce 827 (DD0VF, Steffen):** LoTW con data finale; opzioni LoTW anche dai Filtri.
+- **Voce 828 (IC8TEM):** MSK144, fase mobile: un tentativo in più dove il decoder non trova niente.
+- **Voce 829 (IK0NHT, Pierluigi):** banda larga in tre linguette, ognuna coi suoi canali.
+- **Voce 831 (IW0QOX, Andrea):** Multi Answer a più slot, 73 a chi ha già chiuso. Prova `closedPartnerGets73`.
+- **Voce 832 (IC8TEM):** KiwiSDR dall'indirizzo della pagina web, ultimi usati e preferiti. Un indirizzo `http://nome` senza porta usa ora la porta 80.
+- **Voce 833 (IK0XBX):** «IC-7610 (automatico)». Da provare con la radio vera.
+- **Voce 834 (IC8TEM):** ottimizzazioni di CPU e RAM, in `docs/OTTIMIZZAZIONI.md`.
+- **Voce 835 (IU8MHG, Gianni):** chiavi di QRZ e Club Log senza gli spazi copiati, chiave di QRZ dal menu.
+- **Voci 837-839 (IC8FAX):** log in ordine di data e ora; spot automatico di ogni QSO, spento di serie; finestra Telnet con carattere e impostazioni.
+- **Voce 840 (IC8TEM):** «⚠ locatore?» se il locatore è lontano dal paese del nominativo. Prova `test_nbm_grid_country`.
+- **Voce 842 (IK0NHT, Pierluigi):** il clic su un modo digitale riporta la radio in dati, una volta.
+- **Voce 843 (IZ0BTV, Simone):** Multi Answer, la TX non resta più spenta in tre casi. Prova `test_wsjtx_ma_tx`.
