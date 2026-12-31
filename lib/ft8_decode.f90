@@ -487,7 +487,7 @@ contains
         ncontest.ne.6 .and. ncontest.ne.7 .and. nbm_phase_seconds().gt.0.) then
       allocate(fpl(FP_MAXNEW))
       call timer('ft8phase',0)
-      call fp_pass(dd,nfa,nfb,nfqso,allmessages,ndecodes,codec,fpl,nfpl,nbm_phase_seconds())
+      call fp_pass(dd,nfa,nfb,nfqso,allmessages,ndecodes,codec,fpl,nfpl,nbm_phase_seconds(),apsym2(1:27))
       call timer('ft8phase',1)
       do i=1,nfpl
          if(.not.associated(this%callback)) exit

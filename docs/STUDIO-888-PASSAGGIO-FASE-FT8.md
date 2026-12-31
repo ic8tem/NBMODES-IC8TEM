@@ -189,3 +189,33 @@ va a PSK Reporter. Se MSHV legge bene la stessa riga, quella sicura si vede lo s
   nominativi inesistenti e forma strana («CZ2CWE KE5JGL R JL97»): il filtro le scarta tutte.
 
 La riga grigia non è stata guardata a video, né provata in aria.
+
+## Voce 917: prima chi chiama me
+
+31 dicembre, per la 1.19. Test: `test_nbm_ft8_phase`, parte «precedenza».
+
+Il passaggio della 888 ha un secondo al massimo. L'ordine in cui guarda i segnali conta quando il tempo non basta:
+
+1. zona della frequenza RX, entro 10 Hz: era già la prima, per come è fatta la ricerca;
+2. **nuovo:** chi sembra chiamare me;
+3. gli altri, dal più forte.
+
+Chi chiama me si riconosce prima di decodificare: i simboli 8-16 portano solo il primo nominativo, quindi sono uguali in
+tutti i messaggi per me. Cambia solo l'ordine, nessuna soglia. Senza nominativo, o con uno speciale, resta tutto com'è.
+Sui PC con meno di 4 thread il passaggio non parte, come prima.
+
+### Misura
+
+33 periodi veri di 20 m in cui il passaggio legge «X chiama Y»: rifatti fingendo di essere X, con poco tempo. Due giri,
+dalle 10:27 alle 10:47; con 1 secondo misurata una versione precedente della 917.
+
+| Tempo concesso | Prima | Con la precedenza |
+|---|---|---|
+| 0,05 s | 18 e 18 | 22 e 22 |
+| 0,1 s | 19 e 19 | 26 e 27 |
+| 0,2 s | 22 e 22 | 29 e 29 |
+| 0,3 s | 27 e 27 | 30 e 31 |
+| 1 s | 33 | 33 |
+
+La prima versione peggiorava (26 contro 30 a 0,3 s): il riconoscimento costava troppo. Ora usa uno spettro solo per
+tutti. Non provata in aria.

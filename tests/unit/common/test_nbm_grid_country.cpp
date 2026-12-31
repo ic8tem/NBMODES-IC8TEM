@@ -264,6 +264,11 @@ private Q_SLOTS:
     QVERIFY (decodeGridDoubt (bad, "FT8", *logbook_));
     QVERIFY (!decodeGridDoubt (good, "FT8", *logbook_));
     QVERIFY (!decodeGridDoubt (DecodedText {"224530 -18  0.1 1464 ~  IZ7NLJ DG1DBO RR73"}, "FT8", *logbook_));
+    // voce 910: riga al limite («?» in colonna 37): il controllo vale anche li'
+    auto unsure = [] (QString const& m) {return DecodedText {"224530 -18  0.1 1464 ~  " + m.leftJustified (36) + '?'};};
+    QVERIFY (unsure ("IZ7NLJ DG1DBO PB21").isLowConfidence ());
+    QVERIFY (decodeGridDoubt (unsure ("IZ7NLJ DG1DBO PB21"), "FT8", *logbook_));
+    QVERIFY (!decodeGridDoubt (unsure ("IZ7NLJ DG1DBO JO51"), "FT8", *logbook_));
   }
 };
 

@@ -1,10 +1,10 @@
 # Voce 888 e seguenti: banco del decoder FT8/FT4. Un processo per WAV, come la fase tardiva; piu' WAV insieme.
 #   pwsh giro.ps1 -Exe <nbmodes-decoder.exe> -Nome <prova> -Gruppi a,b [-Env "A=1;B=2"] [-Modo tardiva|princ] [-Passo n] [-Salta n]
-#                 [-Max n] [-Insieme 3] [-Ap]
+#                 [-Max n] [-Insieme 3] [-Ap [-Mio nominativo]]
 # Legge <Wav>/<gruppo>/*.wav, scrive <Uscite>/<prova>/<gruppo>.jsonl: {f, rc, cpu, t, out:[righe]}. Riprende da dove era rimasto.
 # princ = multithread della decodifica finale: un processo per blocco di 20 periodi di fila, cosi' ha la memoria fra i periodi.
 param([string]$Exe,[string]$Nome,[string]$Gruppi,[string]$Env="",[string]$Modo="tardiva",[int]$Passo=1,[int]$Salta=0,[int]$Max=0,
-      [int]$Insieme=3,[switch]$Ap,[string]$Res="",[string]$Prio="BelowNormal",[int]$Fili=2,[string]$Uscite="C:/Users/IC8TEM/Documents/NBMODES-build/banco-888/righe",
+      [int]$Insieme=3,[switch]$Ap,[string]$Mio="IC8TEM",[string]$Res="",[string]$Prio="BelowNormal",[int]$Fili=2,[string]$Uscite="C:/Users/IC8TEM/Documents/NBMODES-build/banco-888/righe",
       [string]$Wav="C:/Users/IC8TEM/Documents/NBMODES-build/bench-v750/wav",[string]$V1="C:/Users/IC8TEM/Documents/NBMODES-build/banco-795/gruppi/V1",
       [string]$Share="C:/NBMODES-IC8TEM/share/wsjtx",[string]$Dll="C:/Users/IC8TEM/Documents/NBMODES-build/bench-v750/dll")
 $t0=[Diagnostics.Stopwatch]::StartNew()
@@ -20,7 +20,7 @@ foreach($g in $Gruppi.Split(',')){
     $ft4=$g -like 'ft4*';$o=if($ft4){@('-5','-p','7.5','-d','3')}else{@('-8','-p','15','-d','3')}
     if($using:Modo -eq 'princ' -and !$ft4){$o+=@('-M','-N',"$($using:Fili)",'-C','3','-E','3')}
     $i=[Diagnostics.ProcessStartInfo]::new($using:Exe);foreach($a in $o){$i.ArgumentList.Add($a)}
-    foreach($a in @('-c',$(if($using:Ap){'IC8TEM'}else{''}),'-G',$(if($using:Ap){'JN70'}else{''}),'-r',$using:Share,'-a',$tmp,'-t',$tmp)+$L){$i.ArgumentList.Add($a)}
+    foreach($a in @('-c',$(if($using:Ap){$using:Mio}else{''}),'-G',$(if($using:Ap){'JN70'}else{''}),'-r',$using:Share,'-a',$tmp,'-t',$tmp)+$L){$i.ArgumentList.Add($a)}
     $i.WorkingDirectory=$tmp;$i.UseShellExecute=$false;$i.CreateNoWindow=$true;$i.RedirectStandardOutput=$true;$i.RedirectStandardError=$true
     $i.Environment['PATH']="$($using:Dll);C:/msys64/ucrt64/bin;C:/Windows/System32;C:/Windows"
     if($using:Res){$rd="$($using:Res)/$g";[void](New-Item -ItemType Directory -Force $rd);$i.Environment['NBM_RES']="$rd/"+[IO.Path]::GetFileNameWithoutExtension($L[0])+'.res'}

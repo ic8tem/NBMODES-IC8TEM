@@ -3,6 +3,7 @@
 ! - voce 913, dieci scariche brevi sopra un segnale a -16 dB: ne legge 7 su 10 (3 senza la correzione), niente righe false;
 ! - voce 912, l'arresto anticipato scatta sul rumore e non cambia le righe;
 ! - voce 910, sotto il margine sicuro la riga esce segnata «al limite», una volta sola e mai se e' gia' nota;
+! - voce 917, chi chiama me passa subito dopo la zona della frequenza RX, anche se e' il piu' debole;
 ! - solo rumore: nessuna riga; - un messaggio gia' noto non si ripete; - senza tempo non fa niente.
 program test_nbm_ft8_phase
   use nbm_ft8_phase_pass
@@ -83,8 +84,43 @@ program test_nbm_ft8_phase
   call scariche(ok,fals)
   print *,'con scariche: letti',ok,'su 10, falsi',fals
   if(ok.lt.5 .or. fals.ne.0) error stop 'scariche'
+  call precedenza()
   print *,'tutto giusto'
 contains
+! otto segnali a -5 dB per altri, uno a -20 dB per me in fondo alla lista, uno nella zona RX a meta' lista
+  subroutine precedenza()
+    real :: cand(3,1000),prima(3,1000)
+    integer :: c,mybits(27),n,giusti
+    giusti=0
+    do n=1,5
+       call noise()
+       cand=0.
+       do c=1,10
+          f=500.+300.*c
+          i3=-1; n3=-1
+          if(c.eq.10) then
+             call genft8('IC8TEM K1ABC -15                     ',i3,n3,sent,bits,itone)
+             mybits=2*bits(1:27)-1
+          else
+             call genft8(msgs(mod(c,4)+1),i3,n3,sent,bits,itone)
+          endif
+          call gen_ft8wave(itone,79,1920,2.0,12000.0,f,xjunk,wave,0,NW)
+          amp=100.*sqrt(2.*2500./6000.*10.**merge(-2.0,-0.5,c.eq.10))
+          dd(6001:6000+NW)=dd(6001:6000+NW)+amp*wave
+          cand(:,c)=[f+1.,0.01,20.-c]
+       enddo
+       prima=cand
+       call fp_first(dd,cand,10,1998,mybits,i)          ! zona RX: il quinto, 2000 Hz
+       if(i.eq.1 .and. cand(1,1).eq.prima(1,5) .and. cand(1,2).eq.prima(1,10) .and. cand(1,3).eq.prima(1,1)) giusti=giusti+1
+       if(abs(sum(cand)-sum(prima)).gt.0.1) error stop 'precedenza: candidati persi'
+    enddo
+    print *,'precedenza: giusti',giusti,'su 5'
+    if(giusti.lt.4) error stop 'precedenza a chi chiama me'
+    mybits(1)=99; cand=prima
+    call fp_first(dd,cand,10,1998,mybits,i)
+    if(i.ne.0 .or. any(cand.ne.prima)) error stop 'precedenza senza nominativo'
+  end subroutine precedenza
+
 ! 10 scariche di 0,16 s a tutta banda, 4 volte il rumore
   subroutine scariche(letti,falsi)
     integer, intent(out) :: letti,falsi

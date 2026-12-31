@@ -21,10 +21,11 @@ module nbm_ft8_phase_pass
   integer, public :: fp_minnsync=6,fp_rounds=3,fp_osd=2,fp_maxcand=1000,fp_keff=77,fp_ndeep=2
   integer, public :: fp_maxunsat=37         ! voce 912: controlli di parita' ancora sbagliati (su 83) oltre cui si lascia perdere
   integer, public :: fp_ncand=0,fp_ntry=0,fp_nstop=0
-  public :: fp_pass
+  integer, public :: fp_ncall=0             ! voce 917: candidati che sembrano chiamare me
+  public :: fp_pass,fp_first
 contains
 
-  subroutine fp_pass(dd,nfa,nfb,nfqso,known,nknown,codec,lines,nlines,deadline)
+  subroutine fp_pass(dd,nfa,nfb,nfqso,known,nknown,codec,lines,nlines,deadline,mybits)
     use, intrinsic :: iso_fortran_env, only: int64
     real, intent(inout) :: dd(180000)
     integer, intent(in) :: nfa,nfb,nfqso,nknown
@@ -33,6 +34,7 @@ contains
     type(fp_line), intent(out) :: lines(FP_MAXNEW)
     integer, intent(out) :: nlines
     real, intent(in) :: deadline              ! secondi di lavoro al massimo; 0 = nessun limite
+    integer, intent(in), optional :: mybits(27) ! il mio nominativo, +1/-1 come in ft8apset; altro = non c'e'
     integer, parameter :: NH1=1920
     real :: sbase(NH1),cand(3,1000),f1,xdt,xbase
     type(fp_line) :: r,lim(MAXLIM)
@@ -43,6 +45,8 @@ contains
     nlines=0; nlim=0
     maxc=1000
     call sync8(dd,180000,nfa,nfb,fp_syncmin,nfqso,maxc,cand,ncand,sbase)
+    fp_ncall=0
+    if(present(mybits)) call fp_first(dd,cand,ncand,nfqso,mybits,fp_ncall)
     newdat=.true.
     fp_ncand=ncand; fp_ntry=0; fp_nstop=0
 ! voce 913: primo giro coi pezzi disturbati che contano meno; poi, se resta tempo, quelli disturbati non letti si riprovano
@@ -109,6 +113,79 @@ contains
       lim(nlim)=x
     end subroutine tieni
   end subroutine fp_pass
+
+! voce 917 (31/12, IC8TEM: «prima chi chiama me e la zona della frequenza RX, poi i piu' forti»): sync8 mette gia' in testa chi e'
+! entro 10 Hz da RX, poi va per forza. Qui dopo la zona RX passano quelli che sembrano chiamare me: i simboli 8-16 portano solo
+! il primo nominativo, quindi in ogni messaggio per me hanno gli stessi toni. Per ogni simbolo conta la parte di potenza sul
+! tono giusto: col rumore la somma sta intorno a 1,1. Un segnale forte per altri ha per caso 2-3 toni uguali: per questo deve
+! valere anche piu' di 6 decimi di quella dei toni piu' forti.
+! Cambia solo l'ordine: conta quando il tempo non basta per tutti
+  subroutine fp_first(dd,cand,ncand,nfqso,mybits,ncall)
+    real, intent(in) :: dd(180000)
+    real, intent(inout) :: cand(3,1000)
+    integer, intent(in) :: ncand,nfqso,mybits(27)
+    integer, intent(out) :: ncall
+    integer, parameter :: NSPS=1920,NFFT=3840,NPASSO=480,NT=375   ! come sync8: 3,125 Hz e un quarto di simbolo
+    integer, parameter :: graymap(0:7)=(/0,1,3,2,5,6,4,7/)
+    real, parameter :: SOGLIA=2.5
+    real :: c2(3,1000),p(0:7),giusti,forti
+    real, allocatable :: s(:,:)
+    complex :: cx(0:NFFT/2)
+    integer :: tono(9),k,ic,i,i0,n,giro,j,m
+    logical :: mio(1000),zona(1000)
+    ncall=0
+    if(any(abs(mybits).ne.1) .or. ncand.lt.2) return
+    do k=1,9
+       tono(k)=graymap(2*(mybits(3*k-2)+1)+(mybits(3*k-1)+1)+(mybits(3*k)+1)/2)
+    enddo
+    allocate(s(0:NFFT/2,0:NT-4))
+    do j=0,NT-4
+       call reale(dd(j*NPASSO+1:j*NPASSO+NSPS),cx)
+       s(:,j)=real(cx)**2+aimag(cx)**2
+    enddo
+    mio=.false.
+    do ic=1,ncand
+       zona(ic)=abs(cand(1,ic)-nfqso).le.10.
+       if(zona(ic)) cycle
+       giusti=0.; forti=0.
+       m=nint(cand(1,ic)/3.125)
+       if(m.lt.0 .or. m+14.gt.NFFT/2) cycle
+       do k=1,9
+          i0=nint((cand(2,ic)+0.5)*12000./NPASSO)+4*(6+k)
+          if(i0.lt.0 .or. i0.gt.NT-4) cycle
+          do i=0,7
+             p(i)=s(m+2*i,i0)
+          enddo
+          giusti=giusti+p(tono(k))/max(sum(p),1.e-20)
+          forti=forti+maxval(p)/max(sum(p),1.e-20)
+       enddo
+       mio(ic)=giusti.gt.SOGLIA .and. giusti.gt.0.6*forti
+    enddo
+    ncall=count(mio(1:ncand))
+    if(ncall.eq.0) return
+    n=0
+    do giro=1,3
+       do ic=1,ncand
+          if(giro.eq.1 .neqv. zona(ic)) cycle
+          if(giro.gt.1 .and. (giro.eq.2 .neqv. mio(ic))) cycle
+          n=n+1
+          c2(:,n)=cand(:,ic)
+       enddo
+    enddo
+    cand(:,1:n)=c2(:,1:n)
+  contains
+! spettro di un simbolo, con altrettanti zeri
+    subroutine reale(x,c)
+      real, intent(in) :: x(NSPS)
+      complex, intent(out) :: c(0:NFFT/2)
+      integer :: q
+      c=0.
+      do q=1,NSPS/2
+         c(q-1)=cmplx(x(2*q-1),x(2*q))
+      enddo
+      call four2a(c,NFFT,1,-1,0)
+    end subroutine reale
+  end subroutine fp_first
 
 ! un candidato: allineamento come nella beta8 (ft8b), poi i giri fra fase e correzione d'errore
   subroutine fp_try(dd,newdat,f1,xdt,xbase,codec,pesa,r,ok,disturbi)
