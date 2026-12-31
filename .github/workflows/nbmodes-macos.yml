@@ -666,6 +666,6 @@ jobs:
           cmake --build build -j"$(sysctl -n hw.ncpu)" --target $PROVE -- -k || echo "::error::una o piu' prove non si compilano"
           # test_nbm_iq_qmap e' una prova per ricevitore
           ctest --test-dir build --output-on-failure --no-tests=error -R "^(test_nbm_iq_qmap_.*|${PROVE// /|})\$" | tee prove-706.log
-          # cinque ricevitori e le altre tre: se un nome cambia, ctest salterebbe quella prova senza dirlo
-          grep -q "out of 8" prove-706.log || { echo "::error::non sono girate tutte le 8 prove"; exit 1; }
+          # sei ricevitori (dalla 821 anche movedIf) e le altre tre: se un nome cambia, ctest salterebbe quella prova senza dirlo
+          grep -q "out of 9" prove-706.log || { echo "::error::non sono girate tutte le 9 prove"; exit 1; }
           exit $ko
