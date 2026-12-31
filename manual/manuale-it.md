@@ -7141,6 +7141,9 @@ cartella utente, e può contenere pezzi di quello che c'era in memoria, password
 spunta a **Includi la copia della memoria del crash (può contenere password)**, sotto l'elenco. Nel pacchetto che NBMODES
 prepara da solo quando non risponde non c'è mai.
 
+Dalla 1.19.0 la voce è anche **in fondo al menu ☰**, in ogni vista, e nel pacchetto c'è la **foto della finestra** di NBMODES, com'era
+prima di aprire questa. Se non la vuoi mandare togli la spunta a **Includi la foto della finestra**.
+
 1. La finestra **«Pacchetto per l'assistenza»** elenca cosa entrerà nello zip.
 2. Con **Cambia cartella…** scegli dove salvarlo.
 3. Premi **Crea pacchetto**.

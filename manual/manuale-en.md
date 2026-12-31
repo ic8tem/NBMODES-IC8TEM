@@ -6416,6 +6416,9 @@ of what was in memory, passwords included. If you do not want to send it, clear 
 (it may contain passwords)**, under the list. It is never in the package that NBMODES prepares by itself when it does not
 respond.
 
+Since 1.19.0 the command is also **at the bottom of the ☰ menu**, in every view, and the package holds a **picture of the NBMODES window**,
+as it was before opening this one. If you do not want to send it, clear **Include the picture of the window**.
+
 1. The **«Support package»** window lists what will go into the zip.
 2. With **Change folder…** choose where to save it.
 3. Press **Create package**.

@@ -13,7 +13,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[BOZZETTO] 864**, tema ad alto contrasto: «un nuovo bozzetto lo potrei prendere in considerazione». Nella 1.19 si curano «tutte» le viste.
 - **[FATTA il 31/12 per la 1.19, da guardare a video] 865**, Q65 EME, fine della finestra comune della Luna: «avvisi 10min 3min 1min». **[FATTA il 31/12 per la 1.19, da guardare a video] 866**, contatore dei periodi sommati accanto ad «Abilita Media», pari e dispari separati. Risposto no: riga fissa coi dati della Luna. Priorità del Q65: EME.
 - **[FATTA il 31/12 per la 1.19, da guardare a video] 867**, tabella dei 50 stati USA per banda dal log («Solo stati USA»). Risposto no: log in comune fra due PC.
-- **[DA FARE] 868**, segnalazione di un problema: «Crea pacchetto per l'assistenza» c'è già; manca la foto della finestra e una voce facile da trovare.
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 868**, segnalazione di un problema: «Crea pacchetto per l'assistenza» c'è già; manca la foto della finestra e una voce facile da trovare.
 - **[DA FARE] 869**, riascolto e nuova decodifica degli ultimi 10 minuti, spento di serie, solo ricezione.
 - **[DA FARE] 871**, righe nascoste dai filtri: JTAlert e GridTracker le ricevono lo stesso (prima controllare che cosa succede oggi).
 - **[DA FARE] 872**, ricezione da KiwiSDR: niente spot a PSK Reporter.

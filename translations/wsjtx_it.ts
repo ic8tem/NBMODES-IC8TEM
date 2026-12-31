@@ -39047,6 +39047,14 @@ Metti subito la radio in ricezione a mano (o spegnila).</translation>
         <source>Preparing the support package…</source>
         <translation>Preparo il pacchetto per l&apos;assistenza…</translation>
     </message>
+    <message>
+        <source>picture of the NBMODES window (callsigns, frequencies and messages on the screen)</source>
+        <translation>foto della finestra di NBMODES (nominativi, frequenze e messaggi a video)</translation>
+    </message>
+    <message>
+        <source>Include the picture of the window</source>
+        <translation>Includi la foto della finestra</translation>
+    </message>
 </context>
 <context>
     <name>nbm::PotaFeed</name>

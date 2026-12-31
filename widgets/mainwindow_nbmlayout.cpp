@@ -94,6 +94,7 @@
 #include "logbook/NbmNotify.hpp"
 #include "NbmFsk441Seq.hpp"                        // IC8TEM-Claude (8/12, voce 10): auto-sequenza FSK441
 #include <QPainter>
+#include <QBuffer>
 #include <QToolTip>
 #include <QScopedValueRollback>
 #include <QResizeEvent>      // IC8TEM-Claude (4/12, layout banda a tutta altezza)
@@ -5576,6 +5577,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         in.homeDir = QDir::homePath ();
         in.instance = QCoreApplication::applicationName ();
         in.testMode = QStandardPaths::isTestModeEnabled ();
+        // IC8TEM-Claude (31/12, voce 868, IC8TEM: «manca la foto della finestra e una voce facile da trovare»)
+        if (QBuffer png {&in.photo}; !png.open (QIODevice::WriteOnly) || !grab ().save (&png, "PNG")) in.photo.clear ();
         LOG_INFO ("Pacchetto per l'assistenza: finestra aperta");
         nbm::support::showAndCreate (this, in, qEnvironmentVariable ("NBM_SUPPORT_BUNDLE_DIR"));
       });
@@ -15731,6 +15734,8 @@ void MainWindow::nbmBuildMainMenu ()
     }
   connect (automation, &QMenu::aboutToShow, this, fill);
   fill ();
+  // voce 868: anche il pacchetto per l'assistenza in fondo a ☰, accanto al manuale; in Aiuto resta la stessa voce
+  if (auto * bundle = findChild<QAction *> (QStringLiteral ("nbmActSupportBundle"))) root->addAction (bundle);
   if (m_nbmMock && m_nbmMock->compactMenuBtn) m_nbmMock->compactMenuBtn->setMenu (root);
   nbmApplyMenuRow ();   // voce 568
   // IC8TEM-Claude (16/12, voce 402): pulsante con lo stato Fox/Hound, nella barra in alto e nella riga della compatta
