@@ -113,6 +113,7 @@
 #include "DecodedMessageReaction.hpp"
 #include "DecodeClassification.hpp"
 #include "MessageFilter.hpp"   // voce 599: «passa sempre» per gli spot del cluster
+#include "widgets/NbmLateBatch.hpp"   // voce 889
 #include <QThread>
 #include <QComboBox>
 #include <QDialog>
@@ -17909,6 +17910,10 @@ void MainWindow::nbmWriteDriftConfig ()
   cfgFiles.write (tmp.absoluteFilePath ("nbm_rc9.cfg"), QString::number (nbmRc9On () ? 1 : 0) + '\n');
   cfgFiles.write (tmp.absoluteFilePath ("nbm_b8add.cfg"),
                   QString::number (m_settings->value ("NBM/B8Extra", false).toBool () ? 2 : 0) + '\n');
+  // voce 889: l'audio ripulito per la fase tardiva (lib/ft8/nbm_ft8_late_clean.f90)
+  cfgFiles.write (tmp.absoluteFilePath ("nbm_late_clean.cfg"),
+                  QString::number (nbm::late::wantsCleanAudio (m_nbmLateAct && m_nbmLateAct->isChecked (), m_mode == "FT8",
+                                                               nbmUsesFt8Mtd (), m_diskData, QThread::idealThreadCount ()) ? 1 : 0) + '\n');
 }
 
 // IC8TEM-Claude (16/12): parte rc9 di JTDX accesa per questa decodifica: scelta nel menu, FT8 multithread, e

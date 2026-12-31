@@ -153,7 +153,7 @@ Giro breve del 31/12, 20 periodi per riga, prima di queste voci e dopo:
 
 Test: `test_nbm_confronto_notturno` (serve node; dove manca non si registra).
 
-## Voce 889: fase tardiva anche sull'audio ripulito (solo misure)
+## Voce 889: fase tardiva anche sull'audio ripulito
 
 Oggi la beta8 della fase tardiva legge l'audio originale. Qui si misura che cosa darebbe leggere anche quello che resta dopo il decoder principale
 (`NBM_B8ADD=2`, `NBM_B8ADD_SRC=1`). Righe in più rispetto al solo decoder principale, credibili e dubbie, senza MSHV:
@@ -172,3 +172,45 @@ il 15% in più di quella.
 ritarda la decodifica finale (voce 439). Va spostata nel processo tardivo, passandogli l'audio ripulito.
 
 **Dove può essere sbagliato:** una sola banda, una sola mattina; nel totale di oggi manca MSHV, che forse ne legge già qualcuna; «credibile» non vuol dire vera.
+
+### Come è entrata (31/12, IC8TEM: «Sì, mettila»)
+
+Il multithread, finita la decodifica finale, lascia in `nbm_ft8_clean.raw` (cartella temporanea) quello che resta dell'audio e l'elenco delle righe di questo
+periodo e di 30 s prima. Il processo tardivo, finito il lavoro di sempre, lo rilegge e dà solo righe nuove. Solo dal vivo, FT8 multithread, da 4 thread in
+su, con lo stesso margine di tempo della 888. Non in Fox, Hound e SuperFox. Un file di un altro periodo non si usa.
+
+**Il guadagno è minore della prima misura.** Quella girava dentro il decoder principale, che ricorda i periodi prima: 55 delle 90 righe in più erano «a7», il
+seguito dei QSO già sentiti. Il processo tardivo nasce nuovo a ogni periodo: senza memoria dava 10 righe credibili invece di 86. Per questo il file porta anche
+le righe di 30 s prima. La a7 di WSJT-X però accetta il messaggio migliore anche se spiega male l'audio: con la storia di un'altra ora ne inventava 17 su 120
+periodi. Qui passa solo con al massimo 48 bit sbagliati su 174 e almeno 5 toni di sincronismo su 21, oppure 58 e 8.
+
+Come in aria, un periodo alla volta, senza MSHV. La soglia è stata scelta sui primi due gruppi; gli altri due non li aveva mai visti:
+
+| | 20m-4 | 20m-2 | 20m-3 (nuovo) | 20m-1 (nuovo) | Totale |
+|---|---|---|---|---|---|
+| Periodi | 40 | 40 | 40 | 40 | 160 |
+| Righe credibili in più | 27 | 15 | 16 | 9 | **67** |
+| Righe dubbie in più | 2 | 2 | 2 | 0 | **6** |
+| Righe di oggi perse | 0 | 0 | 0 | 0 | **0** |
+| CPU a periodo, prima e dopo (s) | 5,38 e 6,13 | 5,21 e 5,90 | 4,93 e 5,59 | 4,91 e 5,54 | **+13%** |
+
+**Con MSHV acceso** (stessi 160 periodi, col suo banco): 13 delle 67 righe credibili le legge già MSHV, ne restano **54** nuove, più le 6 dubbie.
+
+| | 20m-4 | 20m-2 | 20m-3 | 20m-1 | Totale |
+|---|---|---|---|---|---|
+| Credibili in più | 27 | 15 | 16 | 9 | 67 |
+| Di queste, già di MSHV | 3 | 2 | 3 | 5 | 13 |
+| **Nuove anche con MSHV** | **24** | **13** | **13** | **4** | **54** |
+
+Le ore finte del banco di MSHV ogni tanto gli fanno saltare la a7: per questo MSHV è stato fatto girare due volte con i salti in punti diversi, contando
+tutte le righe dei due giri.
+
+False: 40 periodi all'incontrario e 60 di rumore, nessuna in più. Con la storia di un'altra ora (200 periodi: veri, all'incontrario e rumore) esce una riga falsa
+(`BD4XGP IK4LZH R-35`) e una vera. All'incontrario col mio nominativo: le stesse 3 righe false di oggi.
+
+La parte a7 lavora solo con **AP storico** acceso e se 30 s prima la radio era sulla stessa frequenza. La passata in più dura di solito 0,6 s e si ferma
+comunque dopo 2 s: senza limite, su un PC al limite il regolatore avrebbe messo in pausa tutta la fase tardiva.
+
+**Dove può essere sbagliato:** sempre 20 m e una sola mattina; «credibile» non vuol dire vera; non provata in aria.
+
+Rifare le misure: `tools/banco888/giro.ps1 -Modo princ -Insieme 1 -Pulito <cartella>`, poi `-Modo tardiva -Pulito <cartella> -Env "NBM_FT8_PHASE=1;NBM_FT8_CLEAN_A7=1"`.

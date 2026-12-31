@@ -45,6 +45,7 @@ module ft8_decode
      character(len=37), allocatable :: known_extra(:)
      real*8 :: extra_deadline=0.d0
      logical :: extra_stopped=.false.
+     logical :: extra_strict=.false.     ! voce 889: a7 solo se spiega bene l'audio
      logical :: extra_mode=.false.       ! b8 in aggiunta: decodifica finale senza le anticipate di b8
      integer :: nall_extra=0             ! righe trovate da b8 nell'ultima decodifica (allmessages)
      ! IC8TEM-Claude (16/12, voce 439, revisione 2.1/2.6): periodo (hhmmss) delle righe nella tabella a7 corrente
@@ -452,6 +453,7 @@ contains
               dmin,msg37,xsnr,codec,evidence)
          call timer('ft8_a7d ',1)
 
+         if(this%extra_strict .and. .not.a7_solid(nharderrors)) cycle   ! voce 889
          if(nharderrors.ge.0) then
             if(associated(this%callback)) then
                nsnr=xsnr

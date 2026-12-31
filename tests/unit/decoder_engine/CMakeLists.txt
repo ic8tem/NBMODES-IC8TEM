@@ -339,3 +339,15 @@ file (MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/wav-repeat)
 add_test (NAME test_nbm_wav_repeat COMMAND test_nbm_wav_repeat)
 set_tests_properties (test_nbm_wav_repeat PROPERTIES
   WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/wav-repeat TIMEOUT 120)
+
+# IC8TEM-Claude (31/12, voce 889): l'audio ripulito dal multithread alla fase tardiva
+add_executable (test_nbm_late_clean test_nbm_late_clean.f90)
+target_include_directories (test_nbm_late_clean PRIVATE ${PROJECT_SOURCE_DIR}/lib ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_late_clean)
+if (WIN32)
+  set_property (TARGET test_nbm_late_clean APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--stack,16777216")
+endif ()
+file (MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/late-clean)
+add_test (NAME test_nbm_late_clean COMMAND test_nbm_late_clean)
+set_tests_properties (test_nbm_late_clean PROPERTIES
+  WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/late-clean TIMEOUT 120 ENVIRONMENT "NBM_FT8_CLEAN=nbm_ft8_clean.raw;NBM_FT8_CLEAN_A7=1")
