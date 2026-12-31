@@ -24715,6 +24715,22 @@ Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elen
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Il decoder è fermo: niente decodifica e niente trasmissione finché non riparte. Log e radio continuano a funzionare.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC al limite</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>La decodifica %1 arriva ancora in ritardo anche col decoder al minimo (%2 s su %3 s utili): le tue risposte possono partire tardi.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Prova il decoder FT8 leggero e chiudi i programmi che non ti servono.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Chiudi i programmi che non ti servono.</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>

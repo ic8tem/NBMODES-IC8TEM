@@ -22894,8 +22894,22 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
     }
   if (bandSkip) return;
   int const before = m_nbmLoad.level ();
-  if (!m_nbmLoad.observe (elapsedMs, budget, maxLevel, mtd ? thinSteps : 0,
-                          nbm::decodeband::governorSpare (band, bandChangesLimit))) return;
+  int const spare = nbm::decodeband::governorSpare (band, bandChangesLimit);
+  // IC8TEM-Claude (1/1/2027, voce 931, IC8TEM: «avviso una volta per sessione, con la proposta del Decoder leggero»): prima del
+  // regolatore, che al minimo non cambia piu' livello ed esce qui sotto. La decodifica presa dalla banda (spare) non conta
+  if (m_nbmFloorLate.observe (mode, before >= maxLevel && !spare, elapsedMs, budget))
+    {
+      LOG_WARN ("DECODIFICA: PC al limite, decoder gia' al minimo (livello " << before << ") e ancora in ritardo in "
+                << nbm::FloorLateWatch::kLate << " delle ultime " << nbm::FloorLateWatch::kWindow << " (" << elapsedMs << " ms su "
+                << budget << " utili, " << mode.toStdString () << ")");
+      auto const tenths = [] (qint64 ms) {return QLocale {}.toString (ms / 1000., 'f', 1);};
+      nbmShowAlert (QStringLiteral ("decode-floor"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("PC at its limit"),
+                    tr ("%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.")
+                      .arg (mode, tenths (elapsedMs), tenths (budget)) + QLatin1Char {' '}
+                    + (nbmFt8LightOffered () ? tr ("Try the light FT8 decoder and close the programs you do not need.")
+                                             : tr ("Close the programs you do not need.")));
+    }
+  if (!m_nbmLoad.observe (elapsedMs, budget, maxLevel, mtd ? thinSteps : 0, spare)) return;
   int const level = m_nbmLoad.level ();
   QString what;
   if (mtd)

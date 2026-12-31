@@ -23036,6 +23036,22 @@ Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner he
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Dekoderen er stoppet: ingen dekoding og ingen sending før den starter igjen. Logg og radio virker fortsatt.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC-en er på grensen</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>%1-dekodingen er fortsatt forsinket selv med dekoderen på minimum (%2 s av %3 s tilgjengelig): svarene dine kan gå ut for sent.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Prøv den lette FT8-dekoderen og lukk programmer du ikke trenger.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Lukk programmer du ikke trenger.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -23048,6 +23048,22 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>توقف برنامج فك الترميز: لا فك ترميز ولا إرسال حتى يعمل من جديد. يستمر السجل والراديو في العمل.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>الحاسوب عند أقصى طاقته</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>ما زال فك ترميز %1 يتأخر حتى مع ضبط برنامج فك الترميز على الحد الأدنى (%2 ث من %3 ث متاحة): قد تنطلق ردودك متأخرة.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>جرّب برنامج فك ترميز FT8 الخفيف وأغلق البرامج التي لا تحتاجها.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>أغلق البرامج التي لا تحتاجها.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

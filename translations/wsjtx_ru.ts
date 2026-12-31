@@ -23380,6 +23380,22 @@ Until the file is back, decoding does not start.</source>
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Декодер остановлен: ни декодирования, ни передачи, пока он не запустится снова. Журнал и радио продолжают работать.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>ПК на пределе</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Декодирование %1 опаздывает, даже когда декодер на минимуме (%2 с из доступных %3 с): ваши ответы могут уходить с опозданием.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Попробуйте облегчённый декодер FT8 и закройте ненужные программы.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Закройте ненужные программы.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

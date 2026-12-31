@@ -3105,6 +3105,8 @@ In the status bar:
 - «Headroom available (decode 1.8 s): decoder raised to …»;
 - «Decoder back to your settings (last decode … s)».
 
+From 1.19.0, if in FT8 or FT4 the decoder is already at its minimum and is still late (4 times in the last 6), the red box **PC at its limit** says so once per session. In FT8 you can open **Light or full FT8 decoder…** from there; in any case close the programs you do not need.
+
 In the log the **NBM decode load level** lines tell the step (0 = your settings).
 
 **Example.** IK0NHT uses a laptop with Windows 7, 4 GB and two cores. On 40 m in the evening, with the band full, the status bar shows «PC at its limit… candidates 60%». He does not have to do anything: after a few quieter periods «Decoder back to your settings» appears.

@@ -24328,6 +24328,22 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Dekoderen er stoppet: ingen dekodning og ingen sending, før den starter igen. Log og radio virker stadig.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC&apos;en er ved grænsen</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>%1-dekodningen er stadig forsinket, selv med dekoderen på minimum (%2 s af %3 s til rådighed): dine svar kan blive sendt for sent.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Prøv den lette FT8-dekoder, og luk de programmer, du ikke har brug for.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Luk de programmer, du ikke har brug for.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

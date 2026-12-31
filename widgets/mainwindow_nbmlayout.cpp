@@ -2541,6 +2541,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     // IC8TEM-Claude (1/1/2027, voce 929): decoder fermo dopo tutte le riprove. Fuori dal clic: il riquadro cambia testo
     connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {
         if (link == QLatin1String ("decoderretry")) QTimer::singleShot (0, this, [this] {nbmDecoderRetry ();});
+        if (link == QLatin1String ("ft8light")) QTimer::singleShot (0, this, [this] {nbmFt8LightWindow ();});   // voce 931
       });
     // IC8TEM-Claude (9/12, voce 31): al posto della finestra «Rig Control Error» il riquadro porta alle Impostazioni
     connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {
@@ -9056,6 +9057,7 @@ void MainWindow::nbmRefreshAlerts ()
     + t.toHtmlEscaped ().replace ('\n', "<br>");
   if (a->catLinks)
     html += link ("catdetails", tr ("Details")) + link ("settings", tr ("Settings")) + link ("catsearch", tr ("Find CAT settings..."));
+  if (a->key == QLatin1String ("decode-floor") && nbmFt8LightOffered ()) html += link ("ft8light", tr ("Light or full FT8 decoder…"));   // voce 931
   if (a->key == QLatin1String ("decoder") && nbmDecoderRetryOffered ()) html += link ("decoderretry", tr ("Retry"));   // voce 929: non si chiude
   else html += link ("close", tr ("close"));
   auto const others = mk.alerts.waiting (now);
@@ -16999,6 +17001,11 @@ void MainWindow::nbmFt8LightSetup (bool firstRunNow, bool testModeWithoutGui)
       t->deleteLater ();
     });
   t->start (5000);   // dopo il benvenuto (2,5 s) e la finestra del computer (1,5 s)
+}
+
+bool MainWindow::nbmFt8LightOffered () const
+{
+  return QLatin1String ("FT8") == m_mode && nbm::ft8light::Kind::Light != nbm::ft8light::kindOf (nbmFt8LightNow ());
 }
 
 void MainWindow::nbmFt8LightWindow ()

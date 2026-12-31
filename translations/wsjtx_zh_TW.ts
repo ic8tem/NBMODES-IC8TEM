@@ -23797,6 +23797,22 @@ Until the file is back, decoding does not start.</source>
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>解碼器已停止：在它重新啟動之前，不解碼也不發射。日誌和電台繼續運作。</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>電腦已達極限</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>即使解碼器已降到最低，%1 解碼仍然延遲（可用 %3 秒，用了 %2 秒）：您的回應可能會較晚發送。</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>請試用輕量 FT8 解碼器，並關閉不需要的程式。</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>請關閉不需要的程式。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

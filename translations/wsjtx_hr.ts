@@ -23168,6 +23168,22 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Dekoder je zaustavljen: nema dekodiranja ni odašiljanja dok se ponovno ne pokrene. Dnevnik i radio rade dalje.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC na granici</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Dekodiranje %1 i dalje kasni čak i s dekoderom na minimumu (%2 s od raspoloživih %3 s): vaši odgovori mogu krenuti kasno.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Isprobajte lagani FT8 dekoder i zatvorite programe koji vam ne trebaju.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Zatvorite programe koji vam ne trebaju.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

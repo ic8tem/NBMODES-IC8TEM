@@ -23036,6 +23036,22 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>המפענח נעצר: אין פענוח ואין שידור עד שיופעל מחדש. היומן והרדיו ממשיכים לעבוד.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>המחשב בקצה גבול היכולת</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>פענוח %1 עדיין מאחר גם כשהמפענח במינימום (%2 שנ׳ מתוך %3 שנ׳ זמינות): התשובות שלך עלולות לצאת באיחור.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>נסה את מפענח FT8 הקל וסגור תוכנות שאינך צריך.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>סגור תוכנות שאינך צריך.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -23158,6 +23158,22 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Le décodeur est arrêté : ni décodage ni émission tant qu&apos;il n&apos;a pas redémarré. Le journal et la radio continuent de fonctionner.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC à sa limite</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Le décodage %1 arrive encore en retard même avec le décodeur au minimum (%2 s sur %3 s disponibles) : vos réponses peuvent partir en retard.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Essayez le décodeur FT8 léger et fermez les programmes dont vous n&apos;avez pas besoin.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Fermez les programmes dont vous n&apos;avez pas besoin.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

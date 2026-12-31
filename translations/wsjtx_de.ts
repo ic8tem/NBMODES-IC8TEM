@@ -23600,6 +23600,22 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Der Decoder steht: keine Dekodierung und keine Aussendung, bis er wieder startet. Log und Funkgerät arbeiten weiter.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC am Limit</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Die %1-Dekodierung kommt auch mit dem Decoder auf Minimum noch zu spät (%2 s von %3 s verfügbar): Ihre Antworten können verspätet gesendet werden.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Versuchen Sie den leichten FT8-Decoder und schließen Sie Programme, die Sie nicht brauchen.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Schließen Sie Programme, die Sie nicht brauchen.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

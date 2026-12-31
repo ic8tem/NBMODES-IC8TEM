@@ -23696,6 +23696,22 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Dekoder jest zatrzymany: brak dekodowania i nadawania, dopóki nie uruchomi się ponownie. Dziennik i radio działają dalej.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>Komputer na granicy możliwości</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Dekodowanie %1 nadal się spóźnia, nawet z dekoderem na minimum (%2 s z dostępnych %3 s): Twoje odpowiedzi mogą wychodzić z opóźnieniem.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Wypróbuj lekki dekoder FT8 i zamknij niepotrzebne programy.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Zamknij niepotrzebne programy.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

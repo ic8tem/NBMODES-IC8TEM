@@ -23033,6 +23033,22 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>디코더가 멈췄습니다. 다시 시작될 때까지 디코딩과 송신을 하지 않습니다. 로그와 무전기는 계속 작동합니다.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC가 한계에 도달함</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>디코더를 최소로 낮춰도 %1 디코딩이 여전히 늦습니다(사용 가능 %3초 중 %2초). 응답이 늦게 나갈 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>가벼운 FT8 디코더를 써 보고 필요 없는 프로그램을 닫으세요.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>필요 없는 프로그램을 닫으세요.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

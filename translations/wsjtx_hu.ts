@@ -23359,6 +23359,22 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>A dekóder leállt: amíg újra el nem indul, nincs dekódolás és nincs adás. A napló és a rádió tovább működik.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>A PC a határán van</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>A(z) %1 dekódolása akkor is késik, ha a dekóder a minimumon van (%2 s a rendelkezésre álló %3 s helyett): a válaszai későn mehetnek ki.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Próbálja ki a könnyű FT8-dekódert, és zárja be a nem szükséges programokat.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Zárja be a nem szükséges programokat.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

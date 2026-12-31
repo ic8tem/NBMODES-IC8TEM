@@ -24201,6 +24201,22 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>デコーダーが停止しています。再び起動するまで、デコードも送信も行いません。ログと無線機は引き続き使えます。</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC の性能が限界です</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>デコーダーを最小にしても %1 のデコードが間に合っていません（使用可能 %3 秒に対し %2 秒）。応答の送信が遅れることがあります。</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>軽量 FT8 デコーダーを試し、不要なプログラムを閉じてください。</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>不要なプログラムを閉じてください。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

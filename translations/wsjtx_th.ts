@@ -23033,6 +23033,22 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>ตัวถอดรหัสหยุดทำงาน: จะไม่มีการถอดรหัสและไม่มีการส่งจนกว่าจะเริ่มทำงานอีกครั้ง บันทึกและวิทยุยังทำงานต่อไป</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC ถึงขีดจำกัดแล้ว</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>การถอดรหัส %1 ยังล่าช้าแม้ตัวถอดรหัสจะอยู่ที่ระดับต่ำสุด (%2 วินาที จากที่มี %3 วินาที): คำตอบของคุณอาจส่งออกช้า</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>ลองใช้ตัวถอดรหัส FT8 แบบเบา และปิดโปรแกรมที่ไม่จำเป็น</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>ปิดโปรแกรมที่ไม่จำเป็น</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

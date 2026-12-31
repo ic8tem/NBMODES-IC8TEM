@@ -23159,6 +23159,22 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Kod çözücü durdu: yeniden başlayana kadar kod çözme ve gönderme yok. Kayıt defteri ve telsiz çalışmaya devam ediyor.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>Bilgisayar sınırda</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Kod çözücü en düşük düzeydeyken bile %1 kod çözme gecikiyor (kullanılabilir %3 sn içinde %2 sn): yanıtlarınız geç gidebilir.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Hafif FT8 kod çözücüyü deneyin ve gerekmeyen programları kapatın.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Gerekmeyen programları kapatın.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

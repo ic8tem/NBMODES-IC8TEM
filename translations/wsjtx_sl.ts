@@ -22448,6 +22448,22 @@ Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ o
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Dekoder je ustavljen: dokler se znova ne zažene, ni dekodiranja ne oddajanja. Dnevnik in radio delujeta naprej.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>Računalnik je na meji</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Dekodiranje %1 še vedno zamuja, tudi ko je dekoder na minimumu (%2 s od razpoložljivih %3 s): vaši odgovori lahko odidejo prepozno.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Preizkusite lahki dekoder FT8 in zaprite programe, ki jih ne potrebujete.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Zaprite programe, ki jih ne potrebujete.</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>

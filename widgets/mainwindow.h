@@ -2176,6 +2176,7 @@ private:
   bool m_nbmCall3Whole {false};   // voce 566: la prossima fusione di CALL3.TXT si fa anche a fonti uguali
   QAction * m_nbmAdaptLoad {nullptr};      // NBMODES-IC8TEM: adatta il decoder alla potenza del PC
   nbm::DecodeLoadGovernor m_nbmLoad;
+  nbm::FloorLateWatch m_nbmFloorLate;        // voce 931: decoder al minimo e ancora in ritardo
   // IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa»): decodifica fino a 3000 Hz invece di 4000
   // sui PC dove il decoder non finisce in tempo (widgets/NbmDecodeBand.hpp)
   nbm::decodeband::BandGuard m_nbmBandGuard;
@@ -3230,6 +3231,7 @@ private:
   // IC8TEM-Claude (23/12, voce 742): decoder FT8 leggero o pieno, domanda al primo avvio sui PC lenti e dal menu
   void nbmFt8LightSetup (bool firstRunNow, bool testModeWithoutGui);
   void nbmFt8LightWindow ();
+  bool nbmFt8LightOffered () const;          // voce 931: in FT8 e non ancora col decoder leggero
   nbm::ft8light::Decoder nbmFt8LightNow () const;
   void nbmImportQsosDialog (int kind);
   // IC8TEM-Claude (22/12, voce 560, IW1DQS): ADIF di un altro programma, dal menu e come proposta a chi parte senza log

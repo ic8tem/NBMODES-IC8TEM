@@ -3526,6 +3526,8 @@ Nella barra di stato:
 - «C'è margine (decodifica 1,8 s): decoder rialzato a …»;
 - «Decoder di nuovo alle tue impostazioni (ultima decodifica … s)».
 
+Dalla 1.19.0, se in FT8 o FT4 il decoder è già al minimo e arriva ancora tardi (4 volte nelle ultime 6), il riquadro rosso **PC al limite** lo dice una volta per sessione. In FT8 da lì apri **Decoder FT8 leggero o pieno…**; in ogni caso chiudi i programmi che non ti servono.
+
 Nel registro le righe **NBM decode load level** dicono il gradino (0 = le tue impostazioni).
 
 **Esempio.** IK0NHT usa un portatile con Windows 7, 4 GB e due core. Sui 40 m la sera, con la banda piena, la barra di stato scrive «PC al limite… candidati 60%». Non deve fare niente: dopo qualche periodo più tranquillo compare «Decoder di nuovo alle tue impostazioni».

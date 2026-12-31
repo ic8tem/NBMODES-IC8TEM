@@ -164,6 +164,36 @@ namespace nbm
     QString mode_;
   };
 
+  // IC8TEM-Claude (1/1/2027, voce 931, IC8TEM: «decoder gia' al minimo e ancora in ritardo: avviso una volta per sessione»):
+  // vero una volta sola, quando in 4 delle ultime 6 decodifiche dello stesso modo il decoder era gia' al minimo e ha finito
+  // lo stesso oltre il tempo. Una decodifica lenta ogni tanto (antivirus) non basta. Il Q65 ha il suo avviso (voce 791)
+  class FloorLateWatch
+  {
+  public:
+    static constexpr int kWindow = 6;
+    static constexpr int kLate = 4;
+    // atFloor: il regolatore non aveva piu' niente da togliere GIA' in questa decodifica
+    bool observe (QString const& mode, bool atFloor, qint64 elapsedMs, qint64 budgetMs)
+    {
+      if (warned_ || elapsedMs < 0 || budgetMs <= 0) return false;
+      if (mode != QLatin1String ("FT8") && mode != QLatin1String ("FT4")) return false;
+      if (mode != mode_ || !atFloor) last_ = 0;
+      mode_ = mode;
+      if (!atFloor) return false;
+      bool const late = elapsedMs > budgetMs;
+      last_ = ((last_ << 1) | unsigned (late)) & ((1u << kWindow) - 1);
+      int n = 0;
+      for (int i = 0; i < kWindow; ++i) n += int ((last_ >> i) & 1u);
+      if (!late || n < kLate) return false;
+      return warned_ = true;
+    }
+
+  private:
+    QString mode_;
+    unsigned last_ {0};
+    bool warned_ {false};
+  };
+
   // Tempo disponibile per la decodifica finale: oltre, la risposta automatica partirebbe in ritardo
   // e la decodifica invaderebbe il periodo successivo.
   inline qint64 decode_budget_ms (double trPeriodSeconds)

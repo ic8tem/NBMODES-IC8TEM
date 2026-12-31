@@ -23039,6 +23039,22 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Dekodér je zastaven: dokud se znovu nespustí, nedekóduje se ani nevysílá. Deník a rádio fungují dál.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC na hranici možností</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Dekódování %1 se opožďuje, i když je dekodér na minimu (%2 s z dostupných %3 s): vaše odpovědi mohou odejít pozdě.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Zkuste lehký dekodér FT8 a zavřete programy, které nepotřebujete.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Zavřete programy, které nepotřebujete.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -23036,6 +23036,22 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Afkóðarinn er stöðvaður: engin afkóðun og engin sending fyrr en hann fer aftur í gang. Dagbók og talstöð virka áfram.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>Tölvan er við mörkin</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>%1-afkóðun er enn of sein þótt afkóðarinn sé í lágmarki (%2 s af %3 s tiltækum): svörin þín geta farið seint út.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Prófaðu létta FT8-afkóðarann og lokaðu forritum sem þú þarft ekki.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Lokaðu forritum sem þú þarft ekki.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

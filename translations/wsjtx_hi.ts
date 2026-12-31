@@ -23036,6 +23036,22 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>डिकोडर रुका हुआ है: इसके फिर से शुरू होने तक न डिकोडिंग होगी, न प्रसारण। लॉग और रेडियो काम करते रहेंगे।</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC अपनी सीमा पर</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>डिकोडर न्यूनतम पर होने पर भी %1 डिकोडिंग देर से पूरी हो रही है (उपलब्ध %3 से. में से %2 से.): आपके जवाब देर से जा सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>हल्का FT8 डिकोडर आज़माएँ और जिन प्रोग्रामों की ज़रूरत नहीं है उन्हें बंद करें।</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>जिन प्रोग्रामों की ज़रूरत नहीं है उन्हें बंद करें।</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

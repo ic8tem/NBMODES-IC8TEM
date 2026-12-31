@@ -23165,6 +23165,22 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Dekooder on peatunud: kuni see uuesti käivitub, ei dekodeerita ega saadeta. Logi ja raadio töötavad edasi.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>Arvuti on piiri peal</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>%1 dekodeerimine hilineb ka siis, kui dekooder on miinimumis (%2 s, saadaval %3 s): teie vastused võivad minna välja hilinemisega.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Proovige kerget FT8-dekoodrit ja sulgege programmid, mida te ei vaja.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Sulgege programmid, mida te ei vaja.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

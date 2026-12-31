@@ -23039,6 +23039,22 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Decodorul este oprit: fără decodare și fără emisie până când repornește. Jurnalul și radioul funcționează în continuare.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC la limită</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Decodarea %1 întârzie în continuare chiar și cu decodorul la minimum (%2 s din %3 s disponibile): răspunsurile dvs. pot pleca târziu.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Încercați decodorul FT8 ușor și închideți programele de care nu aveți nevoie.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Închideți programele de care nu aveți nevoie.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

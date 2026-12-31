@@ -23036,6 +23036,22 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>De decoder staat stil: geen decodering en geen uitzending totdat hij weer start. Log en radio blijven werken.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC aan zijn limiet</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>De %1-decodering is nog steeds te laat, zelfs met de decoder op het minimum (%2 s van %3 s beschikbaar): uw antwoorden kunnen te laat vertrekken.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Probeer de lichte FT8-decoder en sluit programma&apos;s die u niet nodig hebt.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Sluit programma&apos;s die u niet nodig hebt.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -23040,6 +23040,22 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Dekoders ir apturēts: kamēr tas atkal nesāk darboties, nav ne dekodēšanas, ne raidīšanas. Žurnāls un radio turpina darboties.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>Dators ir pie robežas</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>%1 dekodēšana joprojām kavējas pat ar dekoderu minimumā (%2 s no pieejamām %3 s): jūsu atbildes var aiziet novēloti.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Izmēģiniet vieglo FT8 dekoderu un aizveriet programmas, kuras nav vajadzīgas.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Aizveriet programmas, kuras nav vajadzīgas.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

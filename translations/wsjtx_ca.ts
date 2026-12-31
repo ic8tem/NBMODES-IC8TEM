@@ -23542,6 +23542,22 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>El descodificador està aturat: sense descodificació ni transmissió fins que torni a arrencar. El registre i la ràdio continuen funcionant.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC al límit</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>La descodificació %1 encara arriba tard fins i tot amb el descodificador al mínim (%2 s de %3 s disponibles): les teves respostes poden sortir tard.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Prova el descodificador FT8 lleuger i tanca els programes que no necessites.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Tanca els programes que no necessites.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

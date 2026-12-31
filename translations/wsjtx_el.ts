@@ -23036,6 +23036,22 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Ο αποκωδικοποιητής έχει σταματήσει: καμία αποκωδικοποίηση και καμία εκπομπή μέχρι να ξεκινήσει ξανά. Το ημερολόγιο και ο πομποδέκτης συνεχίζουν να λειτουργούν.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>Ο υπολογιστής είναι στα όριά του</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Η αποκωδικοποίηση %1 καθυστερεί ακόμη και με τον αποκωδικοποιητή στο ελάχιστο (%2 s από τα διαθέσιμα %3 s): οι απαντήσεις σας μπορεί να φεύγουν αργά.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Δοκιμάστε τον ελαφρύ αποκωδικοποιητή FT8 και κλείστε τα προγράμματα που δεν χρειάζεστε.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Κλείστε τα προγράμματα που δεν χρειάζεστε.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

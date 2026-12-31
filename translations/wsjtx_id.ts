@@ -23033,6 +23033,22 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
         <translation>Dekoder berhenti: tidak ada dekode dan tidak ada pancaran sampai dekoder berjalan lagi. Log dan radio tetap bekerja.</translation>
     </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC sudah di batasnya</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Dekode %1 masih terlambat walaupun dekoder sudah di tingkat minimum (%2 dtk dari %3 dtk yang tersedia): jawaban Anda bisa terkirim terlambat.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Coba dekoder FT8 ringan dan tutup program yang tidak Anda perlukan.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Tutup program yang tidak Anda perlukan.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
