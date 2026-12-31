@@ -29833,6 +29833,16 @@ File yang rusak disimpan sebagai:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Nama tidak boleh berisi \ / , : * ? &quot; &lt; &gt; | atau diakhiri titik.</translation>
     </message>
+    <message>
+        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Salinan baik terakhir juga rusak: NBMODES sendiri telah mengembalikan pengaturan tanggal %1. Periksa pengaturan radio dan audio; perubahan yang dibuat sejak itu tidak ada.
+
+File yang rusak disimpan sebagai:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>

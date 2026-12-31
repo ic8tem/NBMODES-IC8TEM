@@ -29833,6 +29833,16 @@ The damaged file is kept as:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>ชื่อห้ามมี \ / , : * ? &quot; &lt; &gt; | หรือลงท้ายด้วยจุด</translation>
     </message>
+    <message>
+        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>สำเนาที่ดีล่าสุดก็เสียหายด้วย: NBMODES ได้นำการตั้งค่าของวันที่ %1 กลับมาใช้เอง โปรดตรวจสอบการตั้งค่าวิทยุและเสียง การเปลี่ยนแปลงที่ทำหลังจากนั้นหายไป
+
+ไฟล์ที่เสียเก็บไว้เป็น:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>

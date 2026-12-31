@@ -40,7 +40,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[DA FARE, 1.19, decisa il 31/12] 927**, TX ferma dopo N minuti senza mouse o tastiera, a QSO finito; scelta nelle Impostazioni, spenta di serie.
 - **[DA FARE, 1.19, decisa il 31/12] 928**, decoder WSPR guasto o mancante: NBMODES resta aperto, ferma la TX, avvisa e riprova al periodo dopo.
 - **[FATTA l'1/1 per la 1.19, da compilare e guardare a video] 929**, su Windows, decoder che non riparte: riprove a 5, 15 e 60 s come su Mac e Linux, poi NBMODES resta aperto con TX ferma e pulsante «Riprova».
-- **[DA FARE, 1.19, decisa l'1/1] 930**, impostazioni e `.lastgood` rovinate: rimettere da solo la copia giornaliera buona più recente e dirlo.
+- **[FATTA l'1/1 per la 1.19, da compilare e guardare a video] 930**, impostazioni e `.lastgood` rovinate: rimettere da solo la copia giornaliera buona più recente e dirlo.
 - **[DA FARE, 1.19, decisa l'1/1] 931**, FT8 e FT4, decoder già al minimo e ancora in ritardo: avviso una volta per sessione, con la proposta del «Decoder leggero».
 - **[DA FARE, 1.19, decisa l'1/1] 932**, registrazioni WAV: tetto di 5 GB, regolabile, via le più vecchie; restano i 7 giorni e la regola dei 500 MB.
 - **[DA FARE, 1.19, decisa l'1/1] 933**, Multi Answer sempre spenta all'avvio.

@@ -147,6 +147,90 @@ private Q_SLOTS:
     QCOMPARE (read (ini), QByteArray {});
   }
 
+  // voce 930: rovinata anche .lastgood, si rimette la copia del giorno piu' recente fra quelle buone
+  void theNewestGoodDayComesBackWhenTheCopyIsRuinedToo ()
+  {
+    QTemporaryDir dir;
+    QString const ini = dir.filePath ("NBMODES-IC8TEM - radio [2].ini");
+    QDate const today {2027, 1, 1};
+    write (dailyPath (ini, today), QByteArray (300, '\0'));                      // oggi: rovinata
+    write (dailyPath (ini, today.addDays (-1)), kGood.left (45));                // ieri: tagliata
+    write (dailyPath (ini, today.addDays (-3)), kGood);                          // la prima buona
+    write (dailyPath (ini, today.addDays (-4)), QByteArray {kGood}.replace ("COM4", "COM9"));
+    write (backupPath (ini), "rotta");
+    write (ini, QByteArray {});
+    QDateTime const now {today, QTime {9, 0, 0}};
+    // c'e' la copia di prima dell'aggiornamento: quelle dei giorni non si usano
+    auto r = checkAtStartup (ini, now, false);
+    QVERIFY (!r.restored && !r.day.isValid ());
+    QCOMPARE (read (ini), QByteArray {});
+    r = checkAtStartup (ini, now);
+    QVERIFY (r.restored);
+    QCOMPARE (r.found, Health::Empty);
+    QCOMPARE (r.backup, Health::CutMidLine);
+    QCOMPARE (r.day, today.addDays (-3));
+    QCOMPARE (read (ini), kGood);
+    QVERIFY (r.keptAs.endsWith (QStringLiteral (".rovinato-20270101-090000")));
+    QCOMPARE (read (r.keptAs), QByteArray {});
+    QCOMPARE (dailyDays (ini).size (), 4);                                       // le copie restano tutte
+    QVERIFY (!checkAtStartup (ini, now).restored);                               // ora e' sano
+  }
+
+  void theLastGoodCopyStillComesFirst ()
+  {
+    QTemporaryDir dir;
+    QString const ini = dir.filePath ("a.ini");
+    write (dailyPath (ini, QDate {2027, 1, 1}), QByteArray {kGood}.replace ("COM4", "COM9"));
+    write (backupPath (ini), kGood);
+    write (ini, "rotta");
+    auto const r = checkAtStartup (ini, QDateTime {QDate {2027, 1, 1}, QTime {9, 0, 0}});
+    QVERIFY (r.restored && !r.day.isValid ());
+    QCOMPARE (read (ini), kGood);
+  }
+
+  void noGoodDayOrMissingIniChangesNothing ()
+  {
+    QTemporaryDir dir;
+    QString const ini = dir.filePath ("a.ini");
+    QDate const today {2027, 1, 1};
+    QDateTime const now {today, QTime {9, 0, 0}};
+    write (dailyPath (ini, today), "rotta");
+    write (ini, "rotta anche questa");
+    auto r = checkAtStartup (ini, now);
+    QVERIFY (!r.restored && !r.day.isValid () && r.keptAs.isEmpty ());
+    QCOMPARE (read (ini), QByteArray ("rotta anche questa"));
+    // .ini assente: tolto apposta (voce 499), nemmeno la copia di un giorno
+    write (dailyPath (ini, today), kGood);
+    QVERIFY (QFile::remove (ini));
+    r = checkAtStartup (ini, now);
+    QVERIFY (!r.restored && !QFile::exists (ini));
+  }
+
+  void theDayCopyDoesNotSendTheHeldQsosAgain ()
+  {
+    QTemporaryDir dir;
+    QString const ini = dir.filePath ("a.ini");
+    QDate const today {2027, 1, 1};
+    write (dailyPath (ini, today), kGood + "[NBM]\r\nHeld\\wavelog=vecchio\r\nWavKeepDays=7\r\n");
+    write (ini, "rotta");
+    QVERIFY (checkAtStartup (ini, QDateTime {today, QTime {9, 0, 0}}).restored);
+    QSettings s {ini, QSettings::IniFormat};
+    QVERIFY (!s.contains ("NBM/Held/wavelog"));
+    QCOMPARE (s.value ("NBM/WavKeepDays").toInt (), 7);
+    QCOMPARE (s.value ("Configuration/CATSerialPort").toString (), QStringLiteral ("COM4"));
+    QVERIFY (!QFile::exists (ini + QStringLiteral (".da-copia")));
+  }
+
+  // orologio tornato indietro di anni: le copie vere sembrano del futuro, ma si usano
+  void aWrongClockStillFindsTheCopies ()
+  {
+    QDate const d {2026, 12, 20};
+    QVector<QDate> const all {d, d.addDays (-1), d.addDays (-2)};
+    QCOMPARE (daysToTry (all, d.addDays (-1)), (QVector<QDate> {d.addDays (-1), d.addDays (-2), d}));
+    QCOMPARE (daysToTry (all, QDate {2009, 1, 1}), all);
+    QCOMPARE (daysToTry (all, d), all);
+  }
+
   // voce 739, IC8TEM: «Sì, ultimi 7 giorni»
   void oneCopyADayAndSevenKept ()
   {

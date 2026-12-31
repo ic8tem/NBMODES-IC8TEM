@@ -29903,6 +29903,16 @@ Bojātais fails ir saglabāts kā:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Nosaukumā nedrīkst būt \ / , : * ? &quot; &lt; &gt; | un tas nedrīkst beigties ar punktu.</translation>
     </message>
+    <message>
+        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Arī pēdējā labā kopija bija bojāta: NBMODES pats atjaunoja %1 iestatījumus. Pārbaudiet radio un skaņas iestatījumus; vēlāk veikto izmaiņu trūkst.
+
+Bojātais fails ir saglabāts kā:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>

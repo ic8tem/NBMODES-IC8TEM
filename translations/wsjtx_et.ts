@@ -30215,6 +30215,16 @@ Kahjustatud fail on säilitatud nimega:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Nimi ei tohi sisaldada märke \ / , : * ? &quot; &lt; &gt; | ega lõppeda punktiga.</translation>
     </message>
+    <message>
+        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Ka viimane korras koopia oli rikutud: NBMODES taastas ise seaded kuupäevast %1. Kontrollige raadio ja heli seadeid; hiljem tehtud muudatused puuduvad.
+
+Kahjustatud fail on säilitatud nimega:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>

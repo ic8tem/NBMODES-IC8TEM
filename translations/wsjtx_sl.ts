@@ -29404,6 +29404,16 @@ Poškodovana datoteka je shranjena kot:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Ime ne sme vsebovati \ / , : * ? &quot; &lt; &gt; | in se ne sme končati s piko.</translation>
     </message>
+    <message>
+        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Tudi zadnja dobra kopija je bila poškodovana: NBMODES je sam vrnil nastavitve z dne %1. Preverite nastavitve radia in zvoka; poznejše spremembe manjkajo.
+
+Poškodovana datoteka je shranjena kot:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>

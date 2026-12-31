@@ -30935,6 +30935,16 @@ The damaged file is kept as:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>名稱不可包含 \ / , : * ? &quot; &lt; &gt; |，也不可以句點結尾。</translation>
     </message>
+    <message>
+        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>最後一份完好的副本也已損壞：NBMODES 已自動還原 %1 的設定。請檢查電台和音訊設定；此後所做的變更已缺失。
+
+損壞的檔案保存為：
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>

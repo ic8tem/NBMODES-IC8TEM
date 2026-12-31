@@ -30657,6 +30657,16 @@ Die beschädigte Datei wurde aufbewahrt als:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Der Name darf weder \ / , : * ? &quot; &lt; &gt; | enthalten noch mit einem Punkt enden.</translation>
     </message>
+    <message>
+        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Auch die letzte gute Kopie war beschädigt: NBMODES hat die Einstellungen vom %1 von selbst wiederhergestellt. Prüfen Sie die Funkgeräte- und Audio-Einstellungen; spätere Änderungen fehlen.
+
+Die beschädigte Datei wurde aufbewahrt als:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>

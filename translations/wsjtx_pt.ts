@@ -30242,6 +30242,16 @@ O ficheiro danificado foi guardado como:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>O nome não pode conter \ / , : * ? &quot; &lt; &gt; | nem terminar com um ponto.</translation>
     </message>
+    <message>
+        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>A última cópia boa também estava danificada: o NBMODES repôs sozinho as definições de %1. Verifique as definições do rádio e do áudio; faltam as alterações feitas desde então.
+
+O ficheiro danificado foi guardado como:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>

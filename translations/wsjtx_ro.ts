@@ -29839,6 +29839,16 @@ Fișierul deteriorat este păstrat ca:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Numele nu poate conține \ / , : * ? &quot; &lt; &gt; | și nu se poate termina cu un punct.</translation>
     </message>
+    <message>
+        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Și ultima copie bună era deteriorată: NBMODES a pus la loc singur setările din %1. Verificați setările radioului și ale sunetului; modificările făcute de atunci lipsesc.
+
+Fișierul deteriorat este păstrat ca:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>

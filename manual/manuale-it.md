@@ -7200,7 +7200,9 @@ l'elenco, con le voci dei lavori fra parentesi.
   **Nominativo DX** (Wait & Call), NBMODES torna a rispondere da solo come sempre.
 - **Copia di sicurezza del .ini** (voce 499): NBMODES tiene una copia dell'ultimo file delle impostazioni sano
   (`.ini.lastgood`). Se all'avvio il file è vuoto, tagliato o rovinato, rimette la copia, tiene quello rovinato con un
-  nome che finisce in `.rovinato-<data>` e avvisa.
+  nome che finisce in `.rovinato-<data>` e avvisa. Dalla 1.19.0, se è rovinata anche la copia, rimette le impostazioni
+  dell'ultimo giorno con una copia buona (voce 930) e ti dice di che giorno sono. Controlla radio e audio: quello che hai
+  cambiato dopo manca.
 - **Ultimi 10 minuti di audio** (dalla 1.19.0, spento di serie): con **☰ › File › Tieni gli ultimi 10 minuti di audio** NBMODES
   conserva su disco l'audio appena ricevuto, circa 15 MB. **Decodifica di nuovo gli ultimi 10 minuti** lo rilegge nella cascata e
   nel decoder, per esempio dopo aver cambiato le opzioni di decodifica: spegne la TX, e alla fine torna in ascolto. Mentre rilegge non

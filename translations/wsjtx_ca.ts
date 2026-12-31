@@ -30632,6 +30632,16 @@ El fitxer malmès es conserva com a:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>El nom no pot contenir \ / , : * ? &quot; &lt; &gt; | ni acabar amb un punt.</translation>
     </message>
+    <message>
+        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>L&apos;última còpia bona també estava malmesa: NBMODES ha tornat a posar tot sol la configuració del %1. Comprova els ajustos de la ràdio i de l&apos;àudio; hi falten els canvis fets des de llavors.
+
+El fitxer malmès es conserva com a:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>

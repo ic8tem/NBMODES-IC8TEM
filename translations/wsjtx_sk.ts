@@ -29839,6 +29839,16 @@ Poškodený súbor je uložený ako:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Názov nesmie obsahovať \ / , : * ? &quot; &lt; &gt; | ani končiť bodkou.</translation>
     </message>
+    <message>
+        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Poškodená bola aj posledná dobrá kópia: NBMODES sám vrátil nastavenia zo dňa %1. Skontrolujte nastavenia rádia a zvuku; neskoršie zmeny chýbajú.
+
+Poškodený súbor je uložený ako:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>

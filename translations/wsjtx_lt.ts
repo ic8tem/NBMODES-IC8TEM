@@ -29839,6 +29839,16 @@ Sugadintas failas saugomas kaip:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Pavadinime negali būti \ / , : * ? &quot; &lt; &gt; | ir jis negali baigtis tašku.</translation>
     </message>
+    <message>
+        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Paskutinė gera kopija taip pat buvo sugadinta: NBMODES pati grąžino %1 nustatymus. Patikrinkite radijo ir garso nustatymus; vėlesnių pakeitimų nėra.
+
+Sugadintas failas saugomas kaip:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>

@@ -31482,6 +31482,16 @@ Den beskadigede fil er gemt som:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Navnet må ikke indeholde \ / , : * ? &quot; &lt; &gt; | eller slutte med et punktum.</translation>
     </message>
+    <message>
+        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Den seneste gode kopi var også beskadiget: NBMODES har selv gendannet indstillingerne fra %1. Kontrollér radio- og lydindstillingerne; ændringer lavet siden da mangler.
+
+Den beskadigede fil er gemt som:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>

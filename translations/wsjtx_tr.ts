@@ -30184,6 +30184,16 @@ Bozuk dosya şu adla saklandı:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Ad \ / , : * ? &quot; &lt; &gt; | içeremez ve nokta ile bitemez.</translation>
     </message>
+    <message>
+        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Son sağlam kopya da bozuktu: NBMODES %1 tarihli ayarları kendiliğinden geri koydu. Telsiz ve ses ayarlarını denetleyin; o zamandan beri yapılan değişiklikler eksik.
+
+Bozuk dosya şu adla saklandı:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>

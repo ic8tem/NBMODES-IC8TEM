@@ -29848,6 +29848,16 @@ The damaged file is kept as:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>لا يمكن أن يحتوي الاسم على \ / , : * ? &quot; &lt; &gt; | ولا أن ينتهي بنقطة.</translation>
     </message>
+    <message>
+        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>كانت آخر نسخة سليمة تالفة أيضًا: أعاد NBMODES من تلقاء نفسه إعدادات يوم %1. تحقق من إعدادات الراديو والصوت؛ التغييرات التي أُجريت منذ ذلك الحين مفقودة.
+
+يُحفظ الملف التالف باسم:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>

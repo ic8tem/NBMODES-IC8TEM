@@ -1630,7 +1630,9 @@ int main(int argc, char *argv[])
         {
           nbm_ini_path = QDir {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)}
             .absoluteFilePath (a.applicationName () + ".ini");
-          nbm_ini_restore = nbm::inibackup::checkAtStartup (nbm_ini_path);
+          // voce 930: con la copia di prima dell'aggiornamento buona, quella di un giorno non serve (e' piu' vecchia)
+          nbm_ini_restore = nbm::inibackup::checkAtStartup (nbm_ini_path, QDateTime::currentDateTime (),
+            nbm::inibackup::Health::Good != nbm::inibackup::checkFile (nbm::updrestart::settingsBackupPath (nbm_ini_path)));
         }
       // IC8TEM-Claude (20/12, voce 546, IU1DOF «ha perso tutte impostazioni», IC8TEM: «recupera le impostazioni»): primo
       // avvio dopo un aggiornamento (c'e' <nome>.ini.nbm-update, scritta da Updater::applyAndRestart). Dopo la voce 499:
@@ -1713,12 +1715,15 @@ int main(int argc, char *argv[])
         {
           if (nbm_ini_restore.restored)
             LOG_WARN ("Impostazioni: " << nbm_ini_path.toStdString () << " era " << nbm::inibackup::healthText (nbm_ini_restore.found)
-                      << ": rimessa l'ultima copia buona (" << nbm::inibackup::backupPath (nbm_ini_path).toStdString ()
+                      << ": rimessa " << (nbm_ini_restore.day.isValid ()
+                                          ? "la copia di un giorno (.lastgood era " + std::string {nbm::inibackup::healthText (nbm_ini_restore.backup)}
+                                            + "; " + nbm::inibackup::dailyPath (nbm_ini_path, nbm_ini_restore.day).toStdString ()
+                                          : "l'ultima copia buona (" + nbm::inibackup::backupPath (nbm_ini_path).toStdString ())
                       << "), quello rovinato tenuto come " << nbm_ini_restore.keptAs.toStdString ());
           else
             LOG_ERROR ("Impostazioni: " << nbm_ini_path.toStdString () << " era " << nbm::inibackup::healthText (nbm_ini_restore.found)
                        << " e la copia di sicurezza e' " << nbm::inibackup::healthText (nbm_ini_restore.backup)
-                       << ": niente da rimettere");
+                       << ", nessuna copia dei giorni scorsi buona: niente da rimettere");
         }
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST
       if (best_sp_test || wait_features_test || operating_band_test)
@@ -1967,7 +1972,12 @@ int main(int argc, char *argv[])
       if (nbm_ini_restore.restored && !automated_test && !nbm_autotest)
         MessageBox::warning_message (nullptr,
           a.translate ("main", "The settings file was damaged (probably the PC was switched off while it was being saved)."),
-          a.translate ("main", "NBMODES has put back the last good copy of your settings by itself. Check the radio and audio "
+          nbm_ini_restore.day.isValid ()
+          // voce 930: anche .lastgood era rovinata, si dice di che giorno sono le impostazioni
+          ? a.translate ("main", "The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the "
+                                 "radio and audio settings; changes made since then are missing.\n\nThe damaged file is kept as:\n%2")
+            .arg (QLocale {}.toString (nbm_ini_restore.day, QLocale::ShortFormat), QDir::toNativeSeparators (nbm_ini_restore.keptAs))
+          : a.translate ("main", "NBMODES has put back the last good copy of your settings by itself. Check the radio and audio "
                                "settings; changes made after that copy may be missing.\n\nThe damaged file is kept as:\n%1")
             .arg (QDir::toNativeSeparators (nbm_ini_restore.keptAs)));
 
