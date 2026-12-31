@@ -493,8 +493,10 @@ contains
          if(.not.associated(this%callback)) exit
          xdt=fpl(i)%dt-0.5
          if(emedelay.ne.0) xdt=xdt+2.0
-         call this%callback(fpl(i)%sync,nint(fpl(i)%snr),xdt,fpl(i)%freq,fpl(i)%msg,0,1.0,fpl(i)%evidence)
-         call ft8_a7_save(jseq,xdt,fpl(i)%freq,fpl(i)%msg)
+         ! voce 910: -99 = riga al limite, «?» nella riga (decoder_callbacks.f90); non entra nella memoria della a7
+         call this%callback(fpl(i)%sync,nint(fpl(i)%snr),xdt,fpl(i)%freq,fpl(i)%msg,0,                 &
+              merge(-99.0,1.0,fpl(i)%limite),fpl(i)%evidence)
+         if(.not.fpl(i)%limite) call ft8_a7_save(jseq,xdt,fpl(i)%freq,fpl(i)%msg)
       enddo
    endif
 

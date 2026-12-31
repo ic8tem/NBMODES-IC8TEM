@@ -60,13 +60,13 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 **Correzione d'errore (LDPC)** (IC8TEM: «fammi 4 domande su ldpc per migliorare decode»). Si comincia dall'FT8; entro il 25% di CPU in più, solo PC veloci; le righe di oggi restano tutte. Niente codice di Decodium (757).
 
 - **[1.19, FATTA con la 888] 909**, FT8: passo profondo (OSD) anche lontano dalla frequenza RX, sui candidati migliori rimasti non letti. Prova con misure, entra se le false non aumentano.
-- **[DA FARE] 910**, messaggi al limite trovati dal passo profondo: riga grigia con «?», mai nelle risposte automatiche né a PSK Reporter.
+- **[1.19, FATTA in FT8] 910**, messaggi al limite trovati dal passo profondo: riga grigia con «?», mai nelle risposte automatiche né a PSK Reporter.
 - **[1.19, FT8 fatto con la 888; FT4 DA FARE] 911**, FT8 e FT4: più modi di pesare i bit (normale, Bessel, fase seguita) uniti prima della correzione, solo dove oggi non si legge niente. Insieme alle 888 e 763.
 - **[1.19, FATTA] 912**, passo veloce (BP): continua solo se sta migliorando, si ferma prima se è inutile; se fallisce si ripete con pesi diversi prima del passo profondo.
 - **[1.19, FATTA] 913**, secondo tentativo che pesa meno i pezzi coperti da scariche o da altri segnali, e di più i momenti forti (QSB).
 - **[DA FARE] 914**, DX in QSO: confronto diretto col segnale delle risposte possibili (rapporto, RR73, 73), sigla AP e «?» se al limite. Può mandare avanti il QSO solo sopra una soglia severa, ricavata dalle misure.
 - **[DA FARE] 915**, nominativi letti senza dubbi negli ultimi minuti sulla stessa banda: aiuto quando richiamano CQ.
-- **[DA FARE] 916**, messaggi al limite: più controlli insieme (distanza dal segnale, formato, paese e locatore coerenti). Righe false in più accettate: nessuna.
+- **[1.19, FATTA in FT8] 916**, messaggi al limite: più controlli insieme (distanza dal segnale, formato, paese e locatore coerenti). Righe false in più accettate: nessuna.
 - **[DA FARE] 917**, passo profondo nella fase tardiva, righe con (L): prima chi chiama me e la zona della frequenza RX, poi i più forti. PC a 2 core: resta solo vicino alla frequenza RX.
 - **[DA FARE] 918**, FT4: motore sensibile più leggero, solo sui segnali più promettenti, sempre automatico.
 - **[DA FARE] 919**, le migliorie che funzionano in FT8 e FT4 provate anche in MSK144.

@@ -4874,6 +4874,13 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
         }
     }
 
+  // voce 910: la riga tardiva al limite («?») si vede soltanto, come quella MS dubbia: niente QSO, Multi Answer, PSK Reporter
+  if (m_nbmLateLine && nbm::late::atLimit (decodedtext.string ()))
+    {
+      nbmMsDoubt = true;
+      nbm::msPrioriMark () = {QString {}, true};   // riga grigia
+    }
+
   QString text = decodedtext.string().replace("<","").replace(">","");   // for Wait features
   if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodHeard (text, m_TRperiod);   // voce 597: prima dei filtri
 
@@ -5285,7 +5292,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
   auto const lateDual = m_nbmLateLine && SpecOp::FOX != m_specOp && SpecOp::HOUND != m_specOp
     ? nbm::dualLineForMe (decodedtext.string (), m_config.my_callsign ()) : QString {};
   DecodedText const seqText {lateDual.isEmpty () ? decodedtext : DecodedText {lateDual}};
-  if (m_nbmLateLine && !nbmShowOnly)
+  if (m_nbmLateLine && !nbmShowOnly && !nbmMsDoubt)   // voce 910
     {
       auto const w = seqText.message ().simplified ().split (' ');
       auto const dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
@@ -5344,7 +5351,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
   // valido): la riga sommata vi si scrive con «[somma]» al posto della ★
   write_all("Rx", nbmStar ? QString {message}.replace (QChar {0x2605}, QStringLiteral ("[somma]")) : message);
   // voce 643, revisione: le righe del secondo canale SDR (m_nbmLateLine spento) non toccano il QSO della radio
-  if (!nbmShowOnly && !nbmStar && (m_nbmLateLine || !m_nbmSecondChannelLine)) nbmTakeReport (decodedtext);
+  if (!nbmShowOnly && !nbmStar && !(m_nbmLateLine && nbmMsDoubt) && (m_nbmLateLine || !m_nbmSecondChannelLine)) nbmTakeReport (decodedtext);
   QString anyReport;
   bool stdMsg = !nbmStar && decodedtext.report(m_baseCall,
                 Radio::base_callsign(ui->dxCallEntry->text()),anyReport);

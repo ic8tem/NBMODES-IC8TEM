@@ -54,6 +54,25 @@ inline bool notACallsign (QStringList const& w, int i)
   return !callIsThird && w[0] != QLatin1String ("TU;") && third.match (x).hasMatch ();
 }
 
+// IC8TEM-Claude (31/12, voci 910 e 916, IC8TEM: «messaggi al limite … riga grigia con «?», mai nelle risposte automatiche ne' a
+// PSK Reporter»; «righe false in piu' accettate: nessuna»): riga al limite del passaggio a fase seguita (voce 888): «?» nella
+// colonna 37 del messaggio e nessuna sigla a priori (quelle «a1 ?» ci sono da sempre e restano come sono)
+inline bool atLimit (QString const& line)
+{
+  static QRegularExpression const re {R"(^\d{6}\s+-?\d+\s+-?[\d.]+\s+\d+\s+[~+]\s+(\S.*\S)\s+\?\s*(\(L\))?\s*$)"};
+  return re.match (line.trimmed ()).hasMatch ();
+}
+
+// il messaggio al limite si mostra solo se ha la forma di tutti i giorni: due nominativi senza barra (o CQ e uno) e locatore,
+// rapporto, RR73, RRR o 73. Le parole che il rumore sceglie hanno spesso «R JL97», «/P» o il CQ direzionale. Nominativi
+// conosciuti e locatore nel paese giusto li guarda nbmLateIngest
+inline bool atLimitShape (QString const& message)
+{
+  static QRegularExpression const re {
+    R"(^(?:CQ|[A-Z0-9]*\d[A-Z0-9]*) [A-Z0-9]*\d[A-Z0-9]*[A-Z] (?:[A-R]{2}\d\d|R?[+-]\d\d|RR73|RRR|73)$)"};
+  return re.match (message.simplified ()).hasMatch ();
+}
+
 struct BatchCount
 {
   int lines {0};   // righe del periodo uscite dalla fonte tardiva
@@ -72,7 +91,7 @@ inline BatchCount countBatch (QStringList const& rawLines, QString const& utc,
   for (auto const& raw : rawLines)
     {
       auto const m = re.match (raw.trimmed ());
-      if (!m.hasMatch () || m.captured (1) != utc) continue;
+      if (!m.hasMatch () || m.captured (1) != utc || atLimit (raw)) continue;   // voce 910: quelle al limite non contano
       if (nfb > nfa)
         {
           int const f = m.captured (4).toInt ();

@@ -395,7 +395,25 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
           LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): scartata dal filtro anti-falsi (" << why.toStdString () << "): " << l.toStdString ());
           continue;
         }
-      m_nbmLateSeen[msg] = QDateTime::currentMSecsSinceEpoch ();
+      // voci 910 e 916: la riga al limite passa solo con la forma di tutti i giorni e il locatore nel paese giusto (i
+      // nominativi li ha appena guardati nbmLatePlausible)
+      bool const limit = nbm::late::atLimit (l);
+      if (limit)
+        {
+          auto text = m.captured (5).trimmed ();
+          text.chop (1);
+          QString const bad = !nbm::late::atLimitShape (text) ? QStringLiteral ("forma")
+            : nbmGridDoubtHolds (DecodedText {l}) ? QStringLiteral ("locatore fuori dal paese") : QString {};
+          if (!bad.isEmpty ())
+            {
+              ++rejected;
+              ++m_nbmLateRejected;
+              LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): riga al limite scartata (" << bad.toStdString () << "): " << l.toStdString ());
+              continue;
+            }
+        }
+      // al limite: non diventa «gia' vista», cosi' la stessa riga letta bene da MSHV si vede lo stesso
+      if (!limit) m_nbmLateSeen[msg] = QDateTime::currentMSecsSinceEpoch ();
       // gli stessi filtri delle righe normali (LoTW, gia' lavorati, continenti, Filtri, parole chiave)
       // IC8TEM-Claude (4/12, PE1GIX: «non mi ha mostrato pe1gix dove fosse, e comunque lo ha chiamato»):
       // una riga per me nascosta dai filtri non si butta (come nel percorso normale va nella finestra
@@ -448,7 +466,7 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
       // IC8TEM-Claude (3/12, richiesta IC8TEM): la validazione PSKReporter si fa SOLO per segnali deboli,
       // con intensita' (SNR) <= -20 dB, dove la conferma serve davvero; i segnali piu' forti sono gia'
       // affidabili e non vanno interrogati (meno richieste di rete, meno carico su PSKReporter).
-      if (m_nbmPskVal && !echo)
+      if (m_nbmPskVal && !echo && !limit)
         {
           DecodedText const snrDt {l};
           auto const f = parseDecodedMessage (snrDt.message ());   // voce 643: la riga intera, in quella doppia chi trasmette e' la quarta parola

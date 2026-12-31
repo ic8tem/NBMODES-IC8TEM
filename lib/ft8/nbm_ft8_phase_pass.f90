@@ -11,10 +11,13 @@ module nbm_ft8_phase_pass
      character(len=37) :: msg=' '
      real :: snr=0.,dt=0.,freq=0.,sync=0.,margin=0.,snrs=0.
      integer :: nhard=0,round=0,iw=0,itone(79)=0,nsync=0
+     logical :: limite=.false.              ! voce 910: al limite, si mostra con «?»
      type(ft8_signal_evidence) :: evidence
   end type fp_line
   ! regole, cambiate solo dal banco
   real, public :: fp_syncmin=1.3,fp_minmargin=5.,fp_back=0.7
+  real, public :: fp_limmargin=0.           ! voce 910: da qui a fp_minmargin la riga e' al limite
+  integer, parameter :: MAXLIM=20
   integer, public :: fp_minnsync=6,fp_rounds=3,fp_osd=2,fp_maxcand=1000,fp_keff=77,fp_ndeep=2
   integer, public :: fp_maxunsat=37         ! voce 912: controlli di parita' ancora sbagliati (su 83) oltre cui si lascia perdere
   integer, public :: fp_ncand=0,fp_ntry=0,fp_nstop=0
@@ -32,12 +35,12 @@ contains
     real, intent(in) :: deadline              ! secondi di lavoro al massimo; 0 = nessun limite
     integer, parameter :: NH1=1920
     real :: sbase(NH1),cand(3,1000),f1,xdt,xbase
-    type(fp_line) :: r
+    type(fp_line) :: r,lim(MAXLIM)
     logical :: newdat,ok,disturbi,rifare(1000)
-    integer :: ic,ncand,i,maxc,it
+    integer :: ic,ncand,i,maxc,it,nlim
     integer(int64) :: t0,t1,rate
     call system_clock(t0,rate)
-    nlines=0
+    nlines=0; nlim=0
     maxc=1000
     call sync8(dd,180000,nfa,nfb,fp_syncmin,nfqso,maxc,cand,ncand,sbase)
     newdat=.true.
@@ -57,8 +60,11 @@ contains
           xbase=10.0**(0.1*(sbase(min(max(nint(f1/3.125),1),NH1))-40.0))
           call fp_try(dd,newdat,f1,xdt,xbase,codec,it.eq.1,r,ok,disturbi)
           rifare(ic)=disturbi .and. .not.ok
-          if(.not.ok) cycle
           r%sync=cand(3,ic)
+          if(.not.ok) then
+             if(r%limite) call tieni(r)
+             cycle
+          endif
           do i=1,nknown
              if(known(i).eq.r%msg) ok=.false.
           enddo
@@ -72,6 +78,36 @@ contains
           newdat=.true.
        enddo
     enddo
+! voce 910: le righe al limite in fondo, segnate, e solo se in quel punto non si e' letto altro. Non si tolgono dall'audio
+    do ic=1,nlim
+       if(nlines.ge.FP_MAXNEW) exit
+       ok=.true.
+       do i=1,nlines
+          if(lines(i)%limite) cycle
+          if(lines(i)%msg.eq.lim(ic)%msg .or. (abs(lines(i)%freq-lim(ic)%freq).lt.4. .and.           &
+               abs(lines(i)%dt-lim(ic)%dt).lt.0.2)) ok=.false.
+       enddo
+       if(.not.ok) cycle
+       nlines=nlines+1
+       lines(nlines)=lim(ic)
+    enddo
+  contains
+    subroutine tieni(x)
+      type(fp_line), intent(in) :: x
+      integer :: j
+      do j=1,nknown
+         if(known(j).eq.x%msg) return
+      enddo
+      do j=1,nlim
+         if(lim(j)%msg.eq.x%msg .or. abs(lim(j)%freq-x%freq).lt.4.) then
+            if(x%margin.gt.lim(j)%margin) lim(j)=x
+            return
+         endif
+      enddo
+      if(nlim.ge.MAXLIM) return
+      nlim=nlim+1
+      lim(nlim)=x
+    end subroutine tieni
   end subroutine fp_pass
 
 ! un candidato: allineamento come nella beta8 (ft8b), poi i giri fra fase e correzione d'errore
@@ -93,6 +129,7 @@ contains
     character(len=77) :: c77
     character(len=37) :: msg
     type(fp_signal), save :: s
+    type(fp_line) :: rl
     logical :: good
     ok=.false.; disturbi=.false.
     twopi=8.0*atan(1.0); fs2=200.0; dt2=1.0/fs2
@@ -162,6 +199,12 @@ contains
              good=r%margin.ge.fp_minmargin
              ! telemetria, testo libero e contest: rari, e il rumore li sceglie spesso
              if(.not.(i3.eq.1 .or. i3.eq.2 .or. i3.eq.4)) good=r%margin.ge.fp_minmargin+10.
+             if(.not.good .and. i3.eq.1 .and. r%margin.ge.fp_limmargin) then     ! voce 910: la migliore al limite
+                if(.not.rl%limite .or. r%margin.gt.rl%margin) then
+                   rl=r; rl%limite=.true.; rl%msg=msg; rl%nhard=nhard; rl%round=ir
+                   rl%evidence%payload77=m77
+                endif
+             endif
           endif
           if(good) exit
        endif
@@ -175,7 +218,14 @@ contains
           pr=q
        endif
     enddo
-    if(.not.good) return
+    if(good) then
+       r%msg=msg; r%nhard=nhard; r%round=ir
+       r%evidence%payload77=m77
+    else if(rl%limite) then
+       r=rl
+    else
+       return
+    endif
     xsig=0.; xnoi=0.
     do i=1,79
        xsig=xsig+abs(cs(r%itone(i),i)*1e3)**2
@@ -185,15 +235,14 @@ contains
     arg=xsig/xbase/3.0e6-1.0
     if(arg.gt.0.1) r%snr=arg
     r%snr=max(10.0*log10(r%snr)-27.0,-25.0)
-    r%msg=msg; r%dt=xdt; r%freq=f1; r%nhard=nhard; r%round=ir; r%iw=s%best_w; r%nsync=nsync; r%snrs=s%snr
-    r%evidence%payload77=m77
+    r%dt=xdt; r%freq=f1; r%iw=s%best_w; r%nsync=nsync; r%snrs=s%snr
     r%evidence%tones=int(r%itone,kind(r%evidence%tones))
     r%evidence%payload_origin=engine_payload_decoded
     r%evidence%has_tones=1
     r%evidence%has_waveform_start=1
     r%evidence%waveform_start_seconds=xdt
     r%evidence%method=0
-    ok=.true.
+    ok=good
   end subroutine fp_try
 
 ! controlli di parita' non soddisfatti, 0..83

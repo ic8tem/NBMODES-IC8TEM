@@ -2,6 +2,7 @@
 ! - segnali deboli a -21 dB: deve leggerne quasi tutti, a frequenza, ritardo e messaggio giusti;
 ! - voce 913, dieci scariche brevi sopra un segnale a -16 dB: ne legge 7 su 10 (3 senza la correzione), niente righe false;
 ! - voce 912, l'arresto anticipato scatta sul rumore e non cambia le righe;
+! - voce 910, sotto il margine sicuro la riga esce segnata «al limite», una volta sola e mai se e' gia' nota;
 ! - solo rumore: nessuna riga; - un messaggio gia' noto non si ripete; - senza tempo non fa niente.
 program test_nbm_ft8_phase
   use nbm_ft8_phase_pass
@@ -61,7 +62,20 @@ program test_nbm_ft8_phase
   enddo
   call noise()
   dd(6001:6000+NW)=dd(6001:6000+NW)+4.*amp*wave
+  dd2=dd
+  fp_minmargin=1.e6                       ! niente e' sicuro: la stessa riga diventa «al limite»
+  call fp_pass(dd2,200,4000,1500,known,0,codec,lines,nl,0.)
+  if(nl.ne.1) error stop 'riga al limite: una sola'
+  if(.not.lines(1)%limite .or. lines(1)%msg.ne.sent) error stop 'riga al limite non segnata'
+  if(any(dd2.ne.dd)) error stop 'riga al limite tolta dall audio'
   known(1)=sent
+  dd2=dd
+  call fp_pass(dd2,200,4000,1500,known,1,codec,lines,nl,0.)
+  if(nl.ne.0) error stop 'riga al limite gia nota'
+  fp_minmargin=5.
+  dd2=dd
+  call fp_pass(dd2,200,4000,1500,known,0,codec,lines,nl,0.)
+  if(nl.ne.1 .or. lines(1)%limite) error stop 'riga sicura segnata al limite'
   call fp_pass(dd,200,4000,1500,known,1,codec,lines,nl,0.)
   if(nl.ne.0) error stop 'riga gia nota ripetuta'
   call fp_pass(dd,200,4000,1500,known,0,codec,lines,nl,1.e-6)

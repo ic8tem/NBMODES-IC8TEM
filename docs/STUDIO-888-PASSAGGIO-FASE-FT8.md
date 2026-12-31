@@ -159,3 +159,33 @@ False: 0 su 40 periodi al contrario (decoder finale) e, col limite 33, 0 su 200 
 
 «Ripetere con pesi diversi»: lo fa il secondo tentativo della voce 913. Provati e scartati: fino a 6 giri e ritorno
 dimezzato, nessuna riga in più.
+
+## Voci 910 e 916: righe al limite, con «?»
+
+31 dicembre, per la 1.19. Test: `test_nbm_ft8_phase` e `atLimitLines` in `test_nbm_late_batch`.
+
+Il passaggio dà a ogni messaggio un margine: quanto spiega il segnale meglio del rumore. Da 5 in su la riga è sicura,
+come prima. Fra 0 e 5 ora esce in grigio con «?», ma solo se supera tutti questi controlli:
+
+1. forma di tutti i giorni: due nominativi senza barra, o CQ e uno, più locatore, rapporto, RR73, RRR o 73;
+2. nominativi tutti conosciuti (il filtro di sempre delle righe tardive);
+3. locatore nel paese giusto (voce 840);
+4. nessuna riga sicura letta nello stesso punto.
+
+La riga grigia si vede e basta: non guida il QSO, la Multi Answer, le risposte automatiche, non cambia il rapporto e non
+va a PSK Reporter. Se MSHV legge bene la stessa riga, quella sicura si vede lo stesso.
+
+### Misure, decoder finale
+
+| Registrazioni | Periodi | Confermate | Probabili | Senza riscontro |
+|---|---|---|---|---|
+| 20 m, gruppo 2 | 100 | 7 | 8 | 2 |
+| 20 m, gruppo 4 | 100 | 3 | 1 | 0 |
+| `ft8-vere` | 40 | nessun altro programma da confrontare | - | 5 |
+
+- Le 2 senza riscontro sono «R6OP LA8MGA JP88» e «JF3IPR EA7CB IM86»: locatore nel paese giusto, possono essere vere.
+- Righe sicure cambiate: 0 su 270 periodi.
+- Senza segnali: col rumore nessuna arriva a margine 0 (200 periodi). Al contrario ci arrivano 6 su 40 periodi, tutte con
+  nominativi inesistenti e forma strana («CZ2CWE KE5JGL R JL97»): il filtro le scarta tutte.
+
+La riga grigia non è stata guardata a video, né provata in aria.
