@@ -23155,6 +23155,14 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>1 day</source>
         <translation>1 gün</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>%1 için otomatik yükleme durdu: %2.
+
+QSO&apos;lar kuyrukta kalır; eQSL ayarlarını düzeltince veya bir sonraki açılışta gönderilir.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32145,6 +32153,10 @@ PTT, CAT üzerinden yapılır.</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Belirteci veya anahtarı kaybettiyseniz clublog.org üzerinde yeni bir belirteç oluşturup «Club Log belirteci…» içine yazın</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL oturum açmayı reddetti (%1). Ayarlar, Gelişmiş, eQSL.cc içinde kullanıcı, parola ve QTH adını denetleyin</translation>
     </message>
 </context>
 <context>

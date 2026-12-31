@@ -18,6 +18,7 @@
 #include <QByteArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QRegularExpression>
 #include <QString>
 #include <QList>
 #include <QPair>
@@ -168,6 +169,42 @@ namespace nbm
       if (http == 200 && body.contains (QStringLiteral ("RESULT=FAIL"))) return Outcome::Rejected;
       if (http == 200) return Outcome::RetryLater;    // risposta senza RESULT: pagina di manutenzione o simile
       return Outcome::Stop;
+    }
+
+    // IC8TEM-Claude (1/1/2027, voce 939): eQSL risponde con una pagina: senza etichette, da «Result:», «Error:» o «Warning:» in poi
+    inline QString eqslText (QString body)
+    {
+      static QRegularExpression const tags {QStringLiteral ("<[^>]*>")};
+      static QRegularExpression const from {QStringLiteral ("\\b(Result|Error|Warning|Caution|Bad record)\\s*:"), QRegularExpression::CaseInsensitiveOption};
+      body = body.replace (tags, QStringLiteral (" ")).simplified ();
+      int const at = body.indexOf (from);
+      return at < 0 ? body : body.mid (at);
+    }
+
+    // il nome della posizione (QTH nickname) non c'e' su eQSL
+    inline bool eqslNicknameRefused (QString const& text)
+    {
+      return text.contains (QLatin1String ("QTH_NICKNAME"), Qt::CaseInsensitive) || text.contains (QLatin1String ("QTH Nickname"), Qt::CaseInsensitive);
+    }
+
+    // eQSL risponde quasi sempre 200 e l'esito sta nel testo (stringhe riconosciute anche da Wavelog, Eqslmethods_model.php):
+    // «Result: 1 out of 1 records added», «Bad record: Duplicate», «Error: No match on eQSL_User/eQSL_Pswd», «No match on
+    // APP_EQSL_QTH_NICKNAME». Utente, password e nome della posizione li corregge l'operatore: stop, il QSO resta in coda
+    inline Outcome eqslOutcome (int http, QString const& body)
+    {
+      if (http == 401 || http == 403) return Outcome::CredentialsRefused;
+      if (http == 429) return Outcome::SlowDown;
+      if (retryableHttp (http)) return Outcome::RetryLater;
+      if (http != 200) return Outcome::Stop;
+      auto const text = eqslText (body);
+      auto const has = [&text] (char const * s) {return text.contains (QLatin1String {s}, Qt::CaseInsensitive);};
+      if (has ("eQSL_User") || has ("eQSL_Pswd") || eqslNicknameRefused (text)) return Outcome::CredentialsRefused;
+      static QRegularExpression const added {QStringLiteral ("Result:\\s*(\\d+)\\s+out of\\s+\\d+\\s+records? added"), QRegularExpression::CaseInsensitiveOption};
+      auto const m = added.match (text);
+      if (m.hasMatch () && m.captured (1).toInt () > 0) return Outcome::Sent;
+      if (has ("Duplicate")) return Outcome::Sent;
+      if (m.hasMatch () || has ("Bad record")) return Outcome::Rejected;
+      return Outcome::RetryLater;    // risposta vuota, pagina di manutenzione o simile
     }
 
     // attesa dopo il tentativo n. attempts fallito (1 = primo): 10, 20, 40, 80, 160 s, poi 300 s

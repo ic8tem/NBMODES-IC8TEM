@@ -24711,6 +24711,14 @@ Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elen
         <source>1 day</source>
         <translation>1 giorno</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Invio automatico a %1 fermato: %2.
+
+I QSO restano in coda e partono quando correggi le impostazioni di eQSL o al prossimo avvio.</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -34257,6 +34265,10 @@ Il PTT passa dal CAT.</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Se hai perso il token o la chiave, crea un token nuovo su clublog.org e mettilo in «Token di Club Log…»</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL ha rifiutato l&apos;accesso (%1). Controlla utente, password e nome della posizione (QTH) in Impostazioni, Avanzate, eQSL.cc</translation>
     </message>
 </context>
 <context>

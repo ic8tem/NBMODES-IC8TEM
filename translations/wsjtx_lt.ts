@@ -23035,6 +23035,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>1 d.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Automatinis siuntimas į %1 sustabdytas: %2.
+
+QSO lieka eilėje ir bus išsiųsti pataisius eQSL nustatymus arba kitą kartą paleidus programą.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31819,6 +31827,10 @@ PTT veikia per CAT.</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Jei praradote prieigos raktą ar API raktą, sukurkite naują clublog.org ir įrašykite jį į «Club Log prieigos raktas…»</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL atmetė prisijungimą (%1). Patikrinkite naudotoją, slaptažodį ir QTH pavadinimą: Nustatymai, Išplėstiniai, eQSL.cc</translation>
     </message>
 </context>
 <context>

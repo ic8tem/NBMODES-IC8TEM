@@ -49,7 +49,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[DA FARE, 1.19, decisa l'1/1] 936**, comando UDP «Close» degli altri programmi: ignorato sempre.
 - **[DA FARE, 1.19, decisa l'1/1] 937**, Hound: i 5 minuti fissi della chiamata diventano un valore nelle Impostazioni, 5 di serie.
 - **[DA FARE, 1.19, decisa l'1/1] 938**, filtro a priori senza rete: le righe deboli dirette a me si vedono in grigio con «?», senza risposta automatica.
-- **[DA FARE, 1.19, decisa l'1/1] 939**, eQSL automatico: coda su disco, nuovi tentativi e avviso, anche per la password rifiutata.
+- **[1.19, FATTA l'1/1, provata solo con un server finto] 939**, eQSL automatico: coda su disco, nuovi tentativi e avviso, anche per la password rifiutata.
 - **[DA FARE, 1.19, decisa l'1/1] 940**, QSO corretto nella finestra Log: chiede se rimandarlo ai servizi accesi; quello sbagliato già online si toglie a mano.
 - **[DA FARE, 1.19, decisa l'1/1] 941**, finestra Log: vista «Non inviati» coi QSO rifiutati, il motivo e «Rimanda».
 - **[DA FARE, 1.19, decisa l'1/1] 942**, password di eQSL nel portachiavi e non più in chiaro nel .ini.

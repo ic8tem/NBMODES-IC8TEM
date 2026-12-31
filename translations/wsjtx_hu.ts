@@ -23355,6 +23355,14 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <source>1 day</source>
         <translation>1 nap</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Az automatikus feltöltés ide: %1 leállt: %2.
+
+A QSO-k a sorban maradnak, és az eQSL-beállítások javításakor vagy a következő indításkor mennek el.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32313,6 +32321,10 @@ A PTT a CAT-on keresztül megy.</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Ha elveszett a token vagy a kulcs, hozz létre új tokent a clublog.org oldalon, és írd be itt: «Club Log token…»</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>Az eQSL elutasította a bejelentkezést (%1). Ellenőrizze a felhasználót, a jelszót és a QTH nevét: Beállítások, Speciális, eQSL.cc</translation>
     </message>
 </context>
 <context>

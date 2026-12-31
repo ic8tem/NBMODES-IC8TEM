@@ -23035,6 +23035,14 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <source>1 day</source>
         <translation>1 den</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Automatické odesílání na %1 zastaveno: %2.
+
+QSO zůstávají ve frontě a odešlou se po opravě nastavení eQSL nebo při příštím spuštění.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31819,6 +31827,10 @@ PTT jde přes CAT.</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Pokud jste token nebo klíč ztratili, vytvořte na clublog.org nový token a zadejte ho v «Token Club Logu…»</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL odmítl přihlášení (%1). Zkontrolujte uživatele, heslo a název QTH v Nastavení, Pokročilé, eQSL.cc</translation>
     </message>
 </context>
 <context>

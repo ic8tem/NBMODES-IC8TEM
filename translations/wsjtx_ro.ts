@@ -23035,6 +23035,14 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>1 day</source>
         <translation>1 zi</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Trimiterea automată către %1 s-a oprit: %2.
+
+QSO-urile rămân în coadă și pleacă după corectarea setărilor eQSL sau la următoarea pornire.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31819,6 +31827,10 @@ PTT-ul trece prin CAT.</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Dacă ai pierdut tokenul sau cheia, creează un token nou pe clublog.org și scrie-l în «Token Club Log…»</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL a refuzat autentificarea (%1). Verificați utilizatorul, parola și numele QTH în Setări, Avansat, eQSL.cc</translation>
     </message>
 </context>
 <context>

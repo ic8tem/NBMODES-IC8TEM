@@ -23029,6 +23029,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>1일</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>%1 자동 업로드가 중지되었습니다: %2.
+
+QSO는 대기열에 남아 있으며 eQSL 설정을 고치거나 다음에 시작할 때 전송됩니다.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31813,6 +31821,10 @@ PTT는 CAT를 통해 처리됩니다.</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>토큰이나 키를 잃어버렸다면 clublog.org에서 새 토큰을 만들어 «Club Log 토큰…»에 입력하세요</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL이 로그인을 거부했습니다 (%1). 설정, 고급, eQSL.cc에서 사용자, 비밀번호, QTH 별칭을 확인하십시오</translation>
     </message>
 </context>
 <context>

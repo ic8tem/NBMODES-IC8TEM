@@ -6076,7 +6076,7 @@ only that exact callsign.
 **Example.** You worked K1ABC three times, in FT8 on 20 and 15 m and in FT4 on 17 m. In the extract you see three rows,
 press **Copy** and paste them into the QSL manager's OQRS form.
 
-## Automatic upload to QRZ Logbook and Club Log
+## Automatic upload to QRZ Logbook, Club Log and eQSL
 
 ### What it is for
 
@@ -6122,6 +6122,17 @@ NBMODES notices, stops and tells you.
 It is the same token of the **Club Log DXCC status**: if you already entered it there, the QSOs already go with the token. If
 that token cannot send QSOs but e-mail, password and API key are there, NBMODES uses those. If Club Log asks to wait, the
 queue waits for the whole time it says.
+
+### eQSL
+
+**eQSL** is turned on in *Settings › Advanced*, box **eQSL.cc**, with user, password and, if you have more than one location, the
+**QTH**. From 1.19 (item 939) it uses the same queue as QRZ and Club Log: without network the QSOs wait and go by themselves, even
+after a restart. NBMODES reads the answer of eQSL:
+
+- a QSO already there counts as sent;
+- if eQSL refuses user, password or location, uploading stops and **only one** warning appears. The QSOs stay in the queue and go as
+  soon as you correct the box and press OK;
+- every QSO goes with the location (QTH) you had when you made it.
 
 ### LoTW by itself
 

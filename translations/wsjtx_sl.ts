@@ -22444,6 +22444,14 @@ Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ o
         <source>1 day</source>
         <translation>1 dan</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Samodejno pošiljanje na %1 ustavljeno: %2.
+
+QSO-ji ostanejo v vrsti in se pošljejo, ko popravite nastavitve eQSL, ali ob naslednjem zagonu.</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -31475,6 +31483,10 @@ PTT gre prek CAT.</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Če ste žeton ali ključ izgubili, na clublog.org ustvarite nov žeton in ga vpišite v «Žeton za Club Log…»</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL je zavrnil prijavo (%1). Preverite uporabnika, geslo in ime QTH v Nastavitve, Napredno, eQSL.cc</translation>
     </message>
 </context>
 <context>

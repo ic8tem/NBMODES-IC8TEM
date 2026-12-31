@@ -23032,6 +23032,14 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <source>1 day</source>
         <translation>1 dagur</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Sjálfvirk sending til %1 stöðvuð: %2.
+
+QSO bíða í röðinni og eru send þegar þú lagar eQSL-stillingarnar eða við næstu ræsingu.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31816,6 +31824,10 @@ PTT fer í gegnum CAT.</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Ef þú hefur týnt tákninu eða lyklinum skaltu búa til nýtt á clublog.org og slá það inn í «Club Log tóki…»</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL hafnaði innskráningu (%1). Athugaðu notanda, lykilorð og QTH-heiti í Stillingar, Ítarlegt, eQSL.cc</translation>
     </message>
 </context>
 <context>

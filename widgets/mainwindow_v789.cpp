@@ -10,7 +10,6 @@
 #include "Logger.hpp"
 #include "models/Bands.hpp"
 #include "Network/Cloudlog.hpp"
-#include "Network/eqsl.h"
 #include "NbmLogUpload.hpp"
 #include "NbmLogWindow.hpp"
 #include "NbmUdpLogIn.hpp"
@@ -248,8 +247,6 @@ void MainWindow::nbmUdpLogUpload (nbm::udplog::Qso const& q)
       if (m_nbmWavelogQueue) m_nbmWavelogQueue->submit (q.record);
       else m_cloudlog.logQso (q.record);
     }
-  if (m_config.send_to_eqsl ())
-    Eqsl->upload (m_config.eqsl_username (), m_config.eqsl_passwd (), m_config.eqsl_nickname (), q.call, q.mode, q.on, q.sent, q.band, q.comment);
 }
 
 // chiusura: i QSO ancora in coda si registrano; se il log si sta ancora leggendo restano nel registro verboso

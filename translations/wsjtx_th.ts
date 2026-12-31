@@ -23029,6 +23029,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>1 วัน</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>หยุดการอัปโหลดอัตโนมัติไปยัง %1: %2
+
+QSO ยังอยู่ในคิวและจะถูกส่งเมื่อคุณแก้การตั้งค่า eQSL หรือเมื่อเริ่มโปรแกรมครั้งถัดไป</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31813,6 +31821,10 @@ PTT ผ่าน CAT</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>หากโทเค็นหรือคีย์หาย ให้สร้างโทเค็นใหม่ที่ clublog.org แล้วใส่ใน «โทเค็น Club Log…»</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL ปฏิเสธการเข้าสู่ระบบ (%1) ตรวจสอบผู้ใช้ รหัสผ่าน และชื่อ QTH ในการตั้งค่า, ขั้นสูง, eQSL.cc</translation>
     </message>
 </context>
 <context>

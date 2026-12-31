@@ -23032,6 +23032,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>1 ημέρα</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Η αυτόματη αποστολή στο %1 σταμάτησε: %2.
+
+Τα QSO μένουν στην ουρά και στέλνονται όταν διορθώσετε τις ρυθμίσεις του eQSL ή στην επόμενη εκκίνηση.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31816,6 +31824,10 @@ The PTT goes through CAT.</source>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Αν χάσατε το token ή το κλειδί, δημιουργήστε νέο token στο clublog.org και γράψτε το στο «Token του Club Log…»</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>Το eQSL απέρριψε τη σύνδεση (%1). Ελέγξτε χρήστη, κωδικό και όνομα QTH στις Ρυθμίσεις, Για προχωρημένους, eQSL.cc</translation>
     </message>
 </context>
 <context>

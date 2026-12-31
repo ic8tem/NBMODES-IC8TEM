@@ -212,6 +212,15 @@ void MainWindow::nbmSetupNewFeatures ()
     m_nbmLogUpload->setMyCall (m_config.my_callsign ());
     m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::Qrz, m_settings->value ("NBM/Upload/Qrz", false).toBool ());
     m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::ClubLog, m_settings->value ("NBM/Upload/ClubLog", false).toBool ());
+    // IC8TEM-Claude (1/1/2027, voce 939): anche eQSL passa dalla coda; casella, utente e password restano in Impostazioni › Avanzate
+    m_nbmLogUpload->setEqsl ([this] {
+        nbm::LogUpload::Creds c;
+        c.a = m_config.eqsl_username ().trimmed ();
+        c.b = m_config.eqsl_passwd ();
+        c.c = m_config.eqsl_nickname ().trimmed ();
+        return c;
+      }, [this] {return m_config.eqsl_nickname ();});
+    m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::Eqsl, m_config.send_to_eqsl ());
     connect (m_nbmLogUpload.data (), &nbm::LogUpload::result, this, [this] (QString s, bool ok, QString d) {
         auto const line = tr ("Log upload %1: %2").arg (s, ok ? tr ("ok") : tr ("failed — %1").arg (d));
         if (ok) showStatusMessage (line); else showStatusRefusal (line);
@@ -219,8 +228,10 @@ void MainWindow::nbmSetupNewFeatures ()
     // IC8TEM-Claude (10/12, voce 152, idea di IK2JUB): credenziali rifiutate o servizio che chiede di fermarsi:
     // un solo avviso, non modale (si puo' essere in aria), e nessun altro tentativo fino a credenziali nuove
     connect (m_nbmLogUpload.data (), &nbm::LogUpload::stopped, this, [this] (QString s, QString d) {
-        auto const text = tr ("Automatic upload to %1 stopped: %2.\n\nThe QSOs stay in the queue and are sent when the "
-                              "credentials change (turn the upload option off and on again to enter them) or at the next start.")
+        bool const eqsl = s == nbm::LogUpload::name (nbm::LogUpload::Service::Eqsl);
+        auto const text = (eqsl ? tr ("Automatic upload to %1 stopped: %2.\n\nThe QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.")
+                           : tr ("Automatic upload to %1 stopped: %2.\n\nThe QSOs stay in the queue and are sent when the "
+                              "credentials change (turn the upload option off and on again to enter them) or at the next start."))
                             .arg (s, d);
         showStatusWarning (tr ("Log upload %1 stopped: %2").arg (s, d));
         auto * box = new QMessageBox {QMessageBox::Warning, tr ("Log upload"), text, QMessageBox::Ok, this};

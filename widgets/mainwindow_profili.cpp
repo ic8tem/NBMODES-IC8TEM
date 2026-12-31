@@ -200,7 +200,8 @@ namespace
     if (differ (s, mine, other, {"Configuration/CloudLog", "Configuration/CloudLogApiUrl", "Configuration/CloudLogStationID"
                                  , "Configuration/CloudLogKeyAccount"}))
       holdQueue (s, mine + QLatin1String {kWavelogHeld}, dataFile (kWavelogFile));
-    if (differ (s, mine, other, {"Configuration/MyCall", "NBM/Upload/Qrz", "NBM/Upload/ClubLog"}))
+    if (differ (s, mine, other, {"Configuration/MyCall", "NBM/Upload/Qrz", "NBM/Upload/ClubLog"
+                                 , "Configuration/EQSLSend", "Configuration/EQSLUser", "Configuration/EQSLNick"}))
       holdQueue (s, mine + QLatin1String {kUploadsHeld}, dataFile (kUploadsFile));
   }
 
@@ -770,7 +771,7 @@ void MainWindow::nbmFullTake ()
   nbm::fullprof::holdRadio (*m_settings, nbm::fullprof::currentName (*m_settings), m_nbmRadioBack);   // voce 845
   // gli spot in attesa sono di questo nominativo (come nel cambio dei leggeri)
   if (m_config.psk_reporter_open ()) m_psk_Reporter.sendReport (true);
-  // QSO ancora in coda per Wavelog, QRZ e Club Log
+  // QSO ancora in coda per Wavelog, QRZ, Club Log ed eQSL
   delete m_nbmWavelogQueue;
   delete m_nbmLogUpload;
   delete m_nbmLotwAuto;   // voce 797: ogni QSO in coda ha la sua posizione di TQSL, la coda resta com'e'

@@ -23538,6 +23538,14 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>1 day</source>
         <translation>1 dia</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>La pujada automàtica a %1 s&apos;ha aturat: %2.
+
+Els QSO queden a la cua i s&apos;envien quan corregiu la configuració d&apos;eQSL o en el pròxim inici.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32593,6 +32601,10 @@ El PTT passa pel CAT.</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Si has perdut el token o la clau, crea un token nou a clublog.org i escriu-lo a «Testimoni de Club Log…»</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL ha rebutjat l&apos;accés (%1). Comproveu l&apos;usuari, la contrasenya i el nom del QTH a Configuració, Avançat, eQSL.cc</translation>
     </message>
 </context>
 <context>

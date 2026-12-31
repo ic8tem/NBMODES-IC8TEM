@@ -23032,6 +23032,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>1 دن</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>%1 پر خودکار اپ لوڈ رک گیا: %2۔
+
+QSO قطار میں رہتے ہیں اور eQSL کی ترتیبات درست کرنے پر یا اگلی بار چلانے پر بھیجے جاتے ہیں۔</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31816,6 +31824,10 @@ PTT بذریعہ CAT جاتا ہے۔</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>اگر ٹوکن یا کلید گم ہو گئی ہے تو clublog.org پر نیا ٹوکن بنائیں اور اسے «Club Log ٹوکن…» میں لکھیں</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL نے لاگ ان مسترد کر دیا (%1)۔ ترتیبات، اعلیٰ، eQSL.cc میں صارف، پاس ورڈ اور QTH نام چیک کریں</translation>
     </message>
 </context>
 <context>

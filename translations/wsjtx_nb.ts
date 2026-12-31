@@ -23032,6 +23032,14 @@ Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner he
         <source>1 day</source>
         <translation>1 dag</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Automatisk opplasting til %1 stoppet: %2.
+
+QSO-ene blir i køen og sendes når du retter eQSL-innstillingene, eller ved neste oppstart.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31816,6 +31824,10 @@ PTT går via CAT.</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Hvis du har mistet tokenet eller nøkkelen, lag et nytt token på clublog.org og skriv det inn i «Club Log-token…»</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL avviste innloggingen (%1). Kontroller bruker, passord og QTH-navn i Innstillinger, Avansert, eQSL.cc</translation>
     </message>
 </context>
 <context>

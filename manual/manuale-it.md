@@ -6793,7 +6793,7 @@ solo quel nominativo esatto.
 **Esempio.** Hai lavorato K1ABC tre volte, in FT8 su 20 e 15 m e in FT4 su 17 m. Nell'estratto vedi tre righe, premi
 **Copia** e le incolli nel modulo OQRS del QSL manager.
 
-## Invio automatico a QRZ Logbook e Club Log
+## Invio automatico a QRZ Logbook, Club Log ed eQSL
 
 ### A cosa serve
 
@@ -6841,6 +6841,17 @@ se ne accorge, si ferma e te lo dice.
 È lo stesso token dello **Stato DXCC Club Log**: se lo hai già messo lì, i QSO partono già col token. Se quel token non può
 mandare QSO ma ci sono e-mail, password e chiave API, NBMODES usa quelle. Se Club Log chiede di aspettare, la coda aspetta
 tutto il tempo che dice.
+
+### eQSL
+
+**eQSL** si accende in *Impostazioni › Avanzate*, riquadro **eQSL.cc**, con utente, password e, se hai più di una posizione, il
+**QTH**. Dalla 1.19 (voce 939) passa dalla stessa coda di QRZ e Club Log: senza rete i QSO aspettano e partono da soli, anche dopo un
+riavvio. NBMODES legge la risposta di eQSL:
+
+- un QSO già presente vale come mandato;
+- se eQSL rifiuta utente, password o posizione l'invio si ferma e compare **un solo** avviso. I QSO restano in coda e partono appena
+  correggi il riquadro e premi OK;
+- ogni QSO parte con la posizione (QTH) che avevi quando lo hai fatto.
 
 ### LoTW da solo
 

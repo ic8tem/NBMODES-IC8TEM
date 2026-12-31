@@ -23036,6 +23036,14 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>1 day</source>
         <translation>1 diena</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Automātiskā augšupielāde uz %1 apturēta: %2.
+
+QSO paliek rindā un tiek nosūtīti, kad izlabojat eQSL iestatījumus vai nākamajā palaišanā.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31864,6 +31872,10 @@ PTT notiek caur CAT.</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Ja esi pazaudējis marķieri vai atslēgu, izveido jaunu marķieri clublog.org un ievadi to sadaļā «Club Log pilnvara…»</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL noraidīja pieteikšanos (%1). Pārbaudiet lietotāju, paroli un QTH nosaukumu: Iestatījumi, Papildu, eQSL.cc</translation>
     </message>
 </context>
 <context>

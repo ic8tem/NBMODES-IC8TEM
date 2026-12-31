@@ -23029,6 +23029,14 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>1 day</source>
         <translation>1 hari</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Unggahan otomatis ke %1 dihentikan: %2.
+
+QSO tetap di antrean dan dikirim saat Anda memperbaiki pengaturan eQSL atau pada awal berikutnya.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31813,6 +31821,10 @@ PTT melalui CAT.</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Jika token atau kunci hilang, buat token baru di clublog.org dan masukkan di «Token Club Log…»</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL menolak login (%1). Periksa pengguna, kata sandi, dan nama QTH di Pengaturan, Lanjutan, eQSL.cc</translation>
     </message>
 </context>
 <context>

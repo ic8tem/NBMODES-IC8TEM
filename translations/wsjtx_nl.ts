@@ -23032,6 +23032,14 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <source>1 day</source>
         <translation>1 dag</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Automatisch uploaden naar %1 gestopt: %2.
+
+De QSO&apos;s blijven in de wachtrij en worden verzonden als u de eQSL-instellingen verbetert of bij de volgende start.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31816,6 +31824,10 @@ De PTT gaat via CAT.</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Als je het token of de sleutel kwijt bent, maak dan een nieuw token op clublog.org en vul het in bij «Club Log-token…»</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL weigerde de aanmelding (%1). Controleer gebruiker, wachtwoord en QTH-naam in Instellingen, Geavanceerd, eQSL.cc</translation>
     </message>
 </context>
 <context>

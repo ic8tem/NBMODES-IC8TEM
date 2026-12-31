@@ -23157,6 +23157,14 @@ Enquanto o ficheiro não voltar, a descodificação não arranca.</translation>
         <source>1 day</source>
         <translation>1 dia</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Envio automático para %1 parado: %2.
+
+Os QSO ficam na fila e são enviados quando corrigir as definições do eQSL ou no próximo arranque.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32203,6 +32211,10 @@ O PTT passa pelo CAT.</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Se perdeu o token ou a chave, crie um token novo em clublog.org e introduza-o em «Token do Club Log…»</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>O eQSL recusou o acesso (%1). Verifique utilizador, palavra-passe e nome do QTH em Definições, Avançado, eQSL.cc</translation>
     </message>
 </context>
 <context>

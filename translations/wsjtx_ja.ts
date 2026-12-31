@@ -24197,6 +24197,14 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>1 day</source>
         <translation>1日</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>%1 への自動アップロードを停止しました: %2。
+
+QSO はキューに残り、eQSL の設定を直したとき、または次回起動時に送信されます。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33312,6 +33320,10 @@ PTT は CAT 経由です。</translation>
     <message>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>トークンやキーを失くした場合は、clublog.org で新しいトークンを作成し、«Club Log トークン…» に入力してください</translation>
+    </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL がログインを拒否しました (%1)。設定、詳細、eQSL.cc でユーザー、パスワード、QTH ニックネームを確認してください</translation>
     </message>
 </context>
 <context>
