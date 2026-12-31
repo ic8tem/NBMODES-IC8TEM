@@ -35,7 +35,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 
 - **[1.19, FATTA il 30/12, non provata in aria] 888**, metrica di Bessel in aggiunta alla fase tardiva, automatica sui PC veloci (dalla 762).
 - **[DA FARE] 889**, fase tardiva anche sull'audio ripulito: altre misure, poi decide IC8TEM (dalla 762).
-- **[DA FARE] 890**, segnali sovrapposti: sottrazione più precisa, studio e misure.
+- **[1.19, FATTA il 31/12 col tempo di oggi; il tempo in più lo decide IC8TEM] 890**, segnali sovrapposti: sottrazione più precisa, studio e misure.
 - **[DA FARE] 763**, passaggio coerente: si comincia dal QO-100.
 - **[1.19, FATTA il 31/12, non provata in aria] 891**, nominativo mai sentito trovato dalla fase tardiva: riga con «?», se il formato e il paese sono veri, mai nelle risposte automatiche.
 - **[1.19, FATTA il 31/12, non provata in aria] 892**, risultato sempre uguale coi file WAV; in aria resta com'è (la 690).

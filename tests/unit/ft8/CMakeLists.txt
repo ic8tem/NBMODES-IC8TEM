@@ -256,6 +256,16 @@ wsjt_link_common_fortran (test_nbm_ft8_snr)
 add_test (NAME test_nbm_ft8_snr COMMAND test_nbm_ft8_snr)
 set_tests_properties (test_nbm_ft8_snr PROPERTIES TIMEOUT 60)
 
+# IC8TEM-Claude (31/12, voce 890): segnali sovrapposti tolti insieme dall'audio originale
+add_executable (test_nbm_ft8_clean
+  test_nbm_ft8_clean.f90)
+target_include_directories (test_nbm_ft8_clean PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft8_clean)
+target_compile_options (test_nbm_ft8_clean PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft8_clean COMMAND test_nbm_ft8_clean)
+set_tests_properties (test_nbm_ft8_clean PROPERTIES TIMEOUT 60)
+
 # IC8TEM-Claude (31/12, voce 918): elenco dei segnali FT4 non letti che il motore sensibile riprova
 add_executable (test_nbm_ft4_sens
   test_nbm_ft4_sens.f90)

@@ -90,3 +90,29 @@ sull'audio ripulito dagli impulsi, e i nominativi delle sue righe non entrano ne
 
 Righe false: nessuna in tutte le prove. CPU: nessuna differenza misurabile dallo spento. Sono tutte registrazioni simulate. La profondità «Veloce» e «Media» non lo usano. `NBM_SENS=0` lo spegne solo per
 le misure. Test: `test_nbm_ft4_sens`.
+
+## Voce 890: segnali sovrapposti
+
+Mentre si legge, ogni segnale si toglie dall'audio con quello che si sa in quel momento: inizio arrotondato a 5 ms, e ampiezza stimata mentre i
+vicini ci sono ancora. In coda alla fase tardiva ora si riparte dall'audio originale (`lib/ft8/nbm_ft8_clean.f90`):
+
+1. inizio al campione e frequenza corretta con la fase;
+2. ampiezza e fase di ogni segnale stimate di nuovo dopo aver tolto gli altri, due giri;
+3. sull'audio rimasto un giro normale e la fase seguita (voce 888). Escono solo righe nuove.
+
+Usa il tempo che resta dal secondo concesso alla 888 (PC con almeno 4 thread) e non parte oltre 120 segnali (0,6 MB l'uno). Se il tempo
+finisce durante la pulizia si lascia perdere. Una riga prima «al limite» che qui si legge bene esce sicura.
+
+| 20 m, 24 periodi per gruppo | 20m-4: credibili, dubbie, CPU | 20m-2: credibili, dubbie, CPU |
+|---|---|---|
+| 1 s in tutto (come è adesso) | 0, 0, −4% | 0, 1, −9% |
+| 2 s in tutto | 20, 3, +14% | 16, 10, +9% |
+| Senza limite (prova) | 31, 5, +23% | 19, 15, +29% |
+
+Percentuali rispetto alla fase tardiva con la 888. Rispetto a quella senza la 888, sul gruppo 20m-4: +16% con 1 s, +37% con 2 s. Righe perse: nessuna.
+Le differenze di CPU sotto il 10% sono rumore della misura: il limite è a tempo. Circa metà delle righe nuove le aveva già lette il decoder principale.
+
+Falsi, con 2 s: 40 periodi all'incontrario e 60 di solo rumore, nessuna riga falsa in più.
+
+**Da decidere.** Con 1 s, in banda affollata, il tempo se lo prende tutto la 888. Per avere le righe in più serve portare a 2 il numero in `phaseSeconds`
+(`widgets/NbmLateBatch.hpp`), oltre il limite del 25%. La voce 889 rende di più e costa meno: conviene decidere prima quella.
