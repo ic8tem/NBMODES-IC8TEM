@@ -24094,6 +24094,14 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <source>Meteor trail</source>
         <translation>Meteorická stopa</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Vysoký kontrast, černý</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Vysoký kontrast, bílý</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

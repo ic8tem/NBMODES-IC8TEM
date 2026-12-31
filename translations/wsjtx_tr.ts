@@ -24213,6 +24213,14 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>Meteor trail</source>
         <translation>Meteor izi</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Yüksek karşıtlık, siyah</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Yüksek karşıtlık, beyaz</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

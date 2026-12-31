@@ -23669,6 +23669,14 @@ Ločilna števka + moja pripona = %SO   Ločilna števka + njegova pripona = %SH
         <source>Meteor trail</source>
         <translation>Meteorska sled</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Visok kontrast, črna</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Visok kontrast, bela</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

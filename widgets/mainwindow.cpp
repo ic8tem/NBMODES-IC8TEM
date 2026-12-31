@@ -3035,7 +3035,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
           connect (a, &QAction::triggered, this, [this, name] {
               m_settings->setValue ("NBM/Theme", name);
               {
-                bool const dark = name == "Notte" || name == "Nero" || name == "Scia meteorica";
+                bool const dark = nbm::isDarkTheme (name);
                 QSignalBlocker blk {ui->actionUse_Dark_Style};
                 if (name != "WSJT-X classico") ui->actionUse_Dark_Style->setChecked (dark);
               }
@@ -3688,7 +3688,7 @@ void MainWindow::applyApplicationStyle (QFont const& chosenFont, bool dark)
     // grigio chiaro); acceso (Wait & Call, rosso) e avviso (giallo) restano come in WSJT-X
     g_nbmDarkTheme = nbm::isDarkTheme (nbmTheme);
     g_nbmThemeButtons = !nbm::themeStyleSheet (nbmTheme).isEmpty ();   // voce 530
-    g_nbmDxCallIdle = g_nbmDarkTheme
+    g_nbmDxCallIdle = g_nbmDarkTheme || nbm::isHighContrastTheme (nbmTheme)
       ? QString {"background-color: %1; color: %2; border-color: %3;"}.arg (c ("pill"), c ("fore2"), c ("pillborder"))
       : QStringLiteral ("background-color: #e1e1e1; color: #000000; border-color: #adadad;");
   }
@@ -21207,7 +21207,7 @@ void MainWindow::on_actionUse_Dark_Style_triggered (bool checked)
       auto const cur = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
       if (!nbm::themeStyleSheet (cur).isEmpty ())
         {
-          bool const curDark = cur == "Notte" || cur == "Nero" || cur == "Scia meteorica";
+          bool const curDark = nbm::isDarkTheme (cur);
           if (checked != curDark)
             {
               QString const name = checked ? QStringLiteral ("Notte") : QStringLiteral ("Chiaro");

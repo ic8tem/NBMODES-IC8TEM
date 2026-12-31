@@ -325,7 +325,9 @@ stanno nelle linguette di WSJT-X, accanto a quelle dello stesso argomento (voce 
 - **Radio › Metodo PTT**: blocco della TX fra istanze.
 - **Radio › Controllo CAT**: **AGC spento via CAT nei modi MS**.
 - **Generale**: riquadro **Comportamento** e riquadro nuovo **Fine del QSO (FT8, FT4, FT2)**.
-- **Generale › Grafica**: il tema.
+- **Generale › Grafica**: il tema. Per chi vede poco, o col sole sullo schermo, ci sono **Alto contrasto nero** (comandi
+  accesi gialli) e **Alto contrasto bianco** (blu scuro): i comandi spenti hanno il bordo tratteggiato e il testo delle
+  righe si legge sempre, anche coi colori scelti da te. I due temi sono anche in *Vista › Aspetto › Tema*.
 - **Frequenze**: **Limiti TX per banda**.
 - **Segnalazione**: UDP in più e server per gli altri programmi.
 - **Avanzate**: invio a QRZ e Club Log, orologio, motori della fase tardiva.

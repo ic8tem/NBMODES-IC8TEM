@@ -24091,6 +24091,14 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <source>Meteor trail</source>
         <translation>Loftsteinaslóð</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Mikil birtuskil, svart</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Mikil birtuskil, hvítt</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

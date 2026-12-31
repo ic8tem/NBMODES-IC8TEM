@@ -24094,6 +24094,14 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>Meteor trail</source>
         <translation>Urmă de meteor</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Contrast ridicat, negru</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Contrast ridicat, alb</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

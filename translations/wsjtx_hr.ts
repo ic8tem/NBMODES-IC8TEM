@@ -24222,6 +24222,14 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>Meteor trail</source>
         <translation>Trag meteora</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Visoki kontrast, crna</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Visoki kontrast, bijela</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

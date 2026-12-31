@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmNotifyPage.hpp"
+#include "NbmTheme.hpp"
 #include "logbook/NbmNotify.hpp"
 #include "NbmNotifyColors.hpp"
 
@@ -539,7 +540,7 @@ namespace nbm
       if (settings_->contains ("NBM/Theme"))
         {
           auto const theme = settings_->value ("NBM/Theme").toString ();
-          liveDark_ = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+          liveDark_ = nbm::isDarkTheme (theme);
         }
       editDark_ = liveDark_;
       bool const od = !liveDark_;
@@ -575,7 +576,7 @@ namespace nbm
         if (settings_->contains ("NBM/Theme"))
           {
             auto const theme = settings_->value ("NBM/Theme").toString ();
-            dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+            dark = nbm::isDarkTheme (theme);
           }
         otherStd_ = dark ? QColor {0x96, 0xac, 0xa2} : QColor {0x80, 0x80, 0x80};
       }

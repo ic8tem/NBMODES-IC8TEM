@@ -25254,6 +25254,14 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Meteor trail</source>
         <translation>流星の軌跡</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>ハイコントラスト（黒）</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>ハイコントラスト（白）</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

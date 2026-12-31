@@ -17,6 +17,8 @@ namespace nbm
   // IC8TEM-Claude (5/12, tema scuro): vero per i temi NBMODES scuri (Notte, Nero, Scia meteorica),
   // falso per i temi chiari e per "WSJT-X classico"
   bool isDarkTheme (QString const& name);
+  // IC8TEM-Claude (31/12, voce 864): i due temi ad alto contrasto. Il bianco e' un tema chiaro, il nero uno scuro
+  bool isHighContrastTheme (QString const& name);
   bool isSmallScreen ();   // IC8TEM-Claude (5/12): schermo sotto 1600x900 (NBM_SMALL_SCREEN=1/0 per le prove)
   void setScreenSizeMode (int mode);   // IC8TEM-Claude (5/12): 0 automatico, 1 schermo piccolo, 2 schermo normale (NBM/ScreenSize)
   // IC8TEM-Claude (22/12, voce 554, IW1ACL): «MS Shell Dlg 2» (carattere di serie sugli schermi piccoli e nella vista

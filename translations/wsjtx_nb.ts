@@ -24091,6 +24091,14 @@ Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner he
         <source>Meteor trail</source>
         <translation>Meteorspor</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Høy kontrast, svart</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Høy kontrast, hvit</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

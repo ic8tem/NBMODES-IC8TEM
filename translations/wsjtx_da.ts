@@ -25381,6 +25381,14 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>Meteor trail</source>
         <translation>Meteorspor</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Høj kontrast, sort</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Høj kontrast, hvid</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

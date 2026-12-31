@@ -24595,6 +24595,14 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>Meteor trail</source>
         <translation>Estela de meteor</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Alt contrast, negre</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Alt contrast, blanc</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

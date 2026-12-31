@@ -10,7 +10,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[FATTA il 31/12 per la 1.19, da guardare a video] 924**, già lavorati barrati in ogni messaggio, non solo CQ e 73 (IZ8EDJ; IC8TEM: «devono avere sempre il barrato»); anche chi chiama me, che resta rosso.
 - **[1.19, FATTA il 31/12, non provata in aria] 859**, Wait and Pounce: casella «resta armato» (spenta di serie, si ferma col watchdog); insistenza uguale a «Ripetizioni senza risposta»; se il DX risponde a un altro aspetta e richiama; già lavorate sulla banda saltate di serie.
 - **[1.19, FATTA il 31/12, non provata in aria] 860**, FT4: slot simultanei della Multi Answer, coi limiti dell'FT8, spenti di serie. **[1.19, FATTA il 31/12, non provata in aria] 861**, FT4: più segnali deboli, misurando righe false e CPU. Risposto no: ripetizioni separate dall'FT8, avviso «DX attivo anche in FT8».
-- **[BOZZETTO] 864**, tema ad alto contrasto: «un nuovo bozzetto lo potrei prendere in considerazione». Nella 1.19 si curano «tutte» le viste.
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 864**, due temi ad alto contrasto, nero con comandi gialli e bianco con comandi blu scuro («INIZIA 864», dopo il bozzetto). Nella 1.19 si curano «tutte» le viste.
 - **[1.19, FATTA il 31/12] 869**, riascolto e nuova decodifica degli ultimi 10 minuti, spento di serie, solo ricezione.
 - **[1.19, FATTA il 31/12] 874**, riquadro rosso: gli avvisi a turno, «1 di 2», nessuno va perso (comprende la 594).
 - **[1.19, FATTA il 31/12, non provata in rete] 875**, cambio del profilo leggero: chat KST e DM4X si ricollegano da sole col nominativo nuovo, senza mandare messaggi.

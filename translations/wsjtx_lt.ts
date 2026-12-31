@@ -24094,6 +24094,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Meteor trail</source>
         <translation>Meteoro pėdsakas</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Didelis kontrastas, juoda</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Didelis kontrastas, balta</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

@@ -24088,6 +24088,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Meteor trail</source>
         <translation>메테오 트레일</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>고대비, 검정</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>고대비, 흰색</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

@@ -24653,6 +24653,14 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>Meteor trail</source>
         <translation>Meteorspur</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Hoher Kontrast, schwarz</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Hoher Kontrast, weiß</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

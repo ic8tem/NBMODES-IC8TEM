@@ -24205,6 +24205,14 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>Meteor trail</source>
         <translation>Meteorspår</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Hög kontrast, svart</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Hög kontrast, vit</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

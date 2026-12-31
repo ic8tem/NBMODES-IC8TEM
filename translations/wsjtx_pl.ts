@@ -24749,6 +24749,14 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <source>Meteor trail</source>
         <translation>Ślad meteoru</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Wysoki kontrast, czarny</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Wysoki kontrast, biały</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

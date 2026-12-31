@@ -24850,6 +24850,14 @@ Until the file is back, decoding does not start.</source>
         <source>Meteor trail</source>
         <translation>流星餘跡</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>高對比，黑色</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>高對比，白色</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

@@ -24412,6 +24412,14 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <source>Meteor trail</source>
         <translation>Meteornyom</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Nagy kontraszt, fekete</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Nagy kontraszt, fehér</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

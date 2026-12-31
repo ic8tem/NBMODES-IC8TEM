@@ -24093,6 +24093,14 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>Meteor trail</source>
         <translation>Meteora sliede</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Augsts kontrasts, melns</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Augsts kontrasts, balts</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

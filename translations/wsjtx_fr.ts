@@ -24211,6 +24211,14 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <source>Meteor trail</source>
         <translation>Traînée météorique</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Contraste élevé, noir</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Contraste élevé, blanc</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

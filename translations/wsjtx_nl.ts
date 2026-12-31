@@ -24091,6 +24091,14 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <source>Meteor trail</source>
         <translation>Meteoorspoor</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Hoog contrast, zwart</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Hoog contrast, wit</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

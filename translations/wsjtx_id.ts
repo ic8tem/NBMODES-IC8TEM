@@ -24088,6 +24088,14 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>Meteor trail</source>
         <translation>Jejak meteor</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Kontras tinggi, hitam</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Kontras tinggi, putih</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

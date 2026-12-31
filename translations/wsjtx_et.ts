@@ -24219,6 +24219,14 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>Meteor trail</source>
         <translation>Meteoorijälg</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Suur kontrast, must</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Suur kontrast, valge</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

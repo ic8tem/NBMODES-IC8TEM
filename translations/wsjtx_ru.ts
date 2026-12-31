@@ -24433,6 +24433,14 @@ Until the file is back, decoding does not start.</source>
         <source>Meteor trail</source>
         <translation>Метеорный след</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Высокая контрастность, чёрная</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Высокая контрастность, белая</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

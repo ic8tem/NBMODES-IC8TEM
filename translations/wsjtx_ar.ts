@@ -24103,6 +24103,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Meteor trail</source>
         <translation>أثر النيزك</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>تباين عالٍ، أسود</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>تباين عالٍ، أبيض</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>
