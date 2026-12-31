@@ -3291,6 +3291,9 @@ private:
   qint64 m_nbmTxCardCheckMs {0};
   nbm::resume::Detector m_nbmResume;
   qint64 m_nbmSuspendNoticeMs {0};            // avviso di standby gia' gestito (arriva a ogni finestra)
+  nbm::power::AwakeHold m_nbmAwakeHold;       // voce 934: PC sveglio col Monitor acceso
+  bool m_nbmAwake {false};
+  void nbmAwakeUpdate ();
   // IC8TEM-Claude (18/12, voce 495, IC8TEM: «popup con richiesta nuove porte o ricerca altre»): porte UDP gia' usate da
   // un altro NBMODES aperto sullo stesso PC
   QList<nbm::udpports::Use> nbmUdpPortsMine () const;

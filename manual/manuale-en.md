@@ -6432,6 +6432,7 @@ Since 1.11.0 NBMODES notices many faults and puts them right by itself, without 
 
 - **Program stuck while transmitting** (item 494). If NBMODES stays stuck for more than **15 seconds** while transmitting, it releases PTT and audio by itself and turns **Enable TX** off: transmission does not start again until you turn it on again.
 - **Stopped audio** (item 495). If the audio stops, a warning appears after 5 seconds and NBMODES tries to open it again.
+- **PC awake while Monitor is on** (from 1.19.0, Windows). While **Monitor** is on, or you transmit, the PC does not go to standby by itself; the screen can still switch off. With Monitor off the Windows settings apply again. Standby that you ask for (Start menu, lid, button) always works. On Linux and Mac the system decides.
 - **After standby** (item 495). When the PC wakes up from standby NBMODES turns **Enable TX** off and reconnects radio and audio. A correction of the PC clock is not a standby and does none of this.
 - **UDP port already taken** (item 495). If another program holds the UDP port, a window offers new ports or looks for other free ones.
 - **CAT COM port gone** (item 499). If the radio's port disappears (for example the USB cable pulled out), NBMODES closes the CAT and stops TX; when the port comes back it reconnects by itself. TX stays off until you turn it on again.

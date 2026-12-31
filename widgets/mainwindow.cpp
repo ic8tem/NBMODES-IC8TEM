@@ -7145,6 +7145,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
   // partivano piu' (e un Tune della taratura ALC non si fermava col suo pulsante)
   blocked = false;
   m_closing = true;
+  nbmAwakeUpdate ();   // voce 934: da qui il PC puo' addormentarsi
   // IC8TEM-Claude (22/12, voci 553 e 584): chiudere col log diviso e QSO non ancora detti e' la fine della sessione MA
   nbmMaSplitSessionEnd (true);
   // IC8TEM-Claude (17/12, voce 487): la chiusura confermata non e' un blocco (aspetta la radio fino a 10 s, voce 479)

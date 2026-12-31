@@ -7160,6 +7160,9 @@ l'elenco, con le voci dei lavori fra parentesi.
 - **Audio fermo** (voce 495). Se l'audio si ferma compare un avviso dopo 5 secondi e NBMODES riprova ad aprirlo.
 - **Dopo lo standby** (voce 495). Quando il PC si risveglia dallo standby NBMODES spegne **Abilita TX** e riconnette radio e
   audio. Una correzione dell'ora del PC non è uno standby e non fa niente di tutto questo.
+- **PC sveglio col Monitor acceso** (dalla 1.19.0, Windows). Finché **Monitor** è acceso, o si trasmette, il PC non va in standby da
+  solo; lo schermo può spegnersi. A Monitor spento torna tutto come nelle impostazioni di Windows. Lo standby che chiedi tu (menu
+  Start, coperchio, pulsante) funziona sempre. Su Linux e Mac decide il sistema.
 - **Porta UDP già occupata** (voce 495). Se un altro programma tiene la porta UDP, compare una finestra che propone
   porte nuove oppure ne cerca altre libere.
 - **Porta COM del CAT sparita** (voce 499). Se la porta della radio sparisce (per esempio il cavo USB staccato),

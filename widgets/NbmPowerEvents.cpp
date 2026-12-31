@@ -56,6 +56,11 @@ namespace nbm
     }
 
     bool systemEventsInstalled () {return g_installed;}
+
+    bool keepAwake (bool on)   // voce 934
+    {
+      return SetThreadExecutionState (on ? ES_CONTINUOUS | ES_SYSTEM_REQUIRED : ES_CONTINUOUS) != 0;
+    }
   }
 }
 #elif defined (Q_OS_MACOS)
@@ -147,6 +152,10 @@ namespace nbm
 
 #ifndef Q_OS_MACOS
 namespace nbm {void noReopenQuestion () {}}
+#endif
+
+#ifndef Q_OS_WIN
+namespace nbm {namespace power {bool keepAwake (bool) {return false;}}}   // voce 934: solo Windows
 #endif
 
 #if defined (Q_OS_LINUX) || defined (Q_OS_MACOS)

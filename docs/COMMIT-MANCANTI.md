@@ -44,7 +44,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[DA FARE, 1.19, decisa l'1/1] 931**, FT8 e FT4, decoder già al minimo e ancora in ritardo: avviso una volta per sessione, con la proposta del «Decoder leggero».
 - **[DA FARE, 1.19, decisa l'1/1] 932**, registrazioni WAV: tetto di 5 GB, regolabile, via le più vecchie; restano i 7 giorni e la regola dei 500 MB.
 - **[FATTA l'1/1 per la 1.19, da guardare a video] 933**, Multi Answer sempre spenta all'avvio, anche dopo un aggiornamento o un cambio di configurazione o di profilo completo (il cambio di vista non la tocca); le opzioni restano salvate; l'importazione da MSHV non la accende più.
-- **[DA FARE, 1.19, decisa l'1/1] 934**, PC sveglio col Monitor acceso; lo schermo può spegnersi.
+- **[FATTA l'1/1 per la 1.19, solo Windows, da provare su un PC che va in standby] 934**, PC sveglio col Monitor acceso (e in TX); lo schermo può spegnersi. Si lascia 30 s dopo il Monitor spento e subito in chiusura; lo standby chiesto dall'operatore funziona sempre.
 - **[DA FARE, 1.19, decisa l'1/1] 935**, «Vuoi chiudere?» in TX o a metà QSO: dice «QSO in corso con…» e offre «Chiudi a fine QSO»; Arresta TX resta raggiungibile.
 - **[DA FARE, 1.19, decisa l'1/1] 936**, comando UDP «Close» degli altri programmi: ignorato sempre.
 - **[DA FARE, 1.19, decisa l'1/1] 937**, Hound: i 5 minuti fissi della chiamata diventano un valore nelle Impostazioni, 5 di serie.

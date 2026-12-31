@@ -96,6 +96,7 @@ void MainWindow::nbmAnomalySetup ()
     });
   auto * t = new QTimer {this};
   connect (t, &QTimer::timeout, this, [this] {
+      nbmAwakeUpdate ();   // voce 934
       // voce 495, generale: decide il tempo dall'avvio del PC (standby compreso); l'ora di Windows, che la voce 476
       // corregge da sola, finisce solo nel registro
       if (m_nbmResume.tick (nbm::power::uptimeMs (), QDateTime::currentMSecsSinceEpoch ()))
@@ -108,6 +109,23 @@ void MainWindow::nbmAnomalySetup ()
   // porte UDP: dopo l'apertura della finestra (il popup non deve stare dietro lo splash). Dopo l'OK delle
   // Impostazioni il file si riscrive (on_actionSettings_triggered), per le copie che partono dopo
   QTimer::singleShot (4000, this, [this] {nbmUdpPortsCheck ();});
+}
+
+// IC8TEM-Claude (1/1, voce 934): si guarda ogni secondo, cosi' vale per ogni strada che accende o spegne il Monitor. In TX il
+// Monitor e' spento ma il PC deve restare sveglio lo stesso
+void MainWindow::nbmAwakeUpdate ()
+{
+  bool const want = m_nbmAwakeHold.want (m_monitoring, m_transmitting || m_tune, m_closing, nbm::power::uptimeMs ());
+  if (want == m_nbmAwake) return;
+  m_nbmAwake = want;
+  bool const done = nbm::power::keepAwake (want);
+#ifdef Q_OS_WIN
+  if (!done) LOG_WARN ("PC sveglio col Monitor acceso: Windows non ha accettato la richiesta");
+  else LOG_INFO ((want ? "Monitor acceso: il PC non si addormenta da solo (lo schermo si')"
+                       : "Monitor spento: il PC puo' di nuovo addormentarsi da solo"));
+#else
+  Q_UNUSED (done);
+#endif
 }
 
 void MainWindow::nbmPcSuspending ()

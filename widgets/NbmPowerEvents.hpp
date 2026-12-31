@@ -50,6 +50,29 @@ namespace nbm
         default: return MacAction::Ignore;
         }
     }
+    // IC8TEM-Claude (1/1, voce 934, IC8TEM: «PC sveglio col Monitor acceso; lo schermo può spegnersi»): finche' si riceve o si
+    // trasmette il PC non si addormenta da solo. Si lascia 30 s dopo: fra RX e TX il Monitor si spegne e si riaccende, e
+    // Windows non deve trovare il buco. La sospensione chiesta dall'operatore (menu, coperchio, pulsante) funziona sempre
+    class AwakeHold
+    {
+    public:
+      static constexpr qint64 kReleaseMs = 30000;
+      // vero = il PC deve restare sveglio adesso
+      bool want (bool receiving, bool transmitting, bool closing, qint64 nowMs)
+      {
+        if (closing) on_ = false;
+        else if (receiving || transmitting) {on_ = true; lastMs_ = nowMs;}
+        else if (on_ && nowMs - lastMs_ >= kReleaseMs) on_ = false;
+        return on_;
+      }
+    private:
+      bool on_ {false};
+      qint64 lastMs_ {0};
+    };
+    // Windows: SetThreadExecutionState (da Windows XP), solo il sistema, non lo schermo; vale per il thread che la chiama,
+    // quindi sempre dalla finestra principale. Falso se il sistema non l'accetta. Linux e Mac: non fa niente, falso
+    bool keepAwake (bool on);
+
     // vero dopo un install riuscito con gli avvisi del sistema (Windows: filtro; Mac: porta IOKit). Per le prove
     bool systemEventsInstalled ();
   }
