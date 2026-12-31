@@ -2378,6 +2378,8 @@ Al posto della riga **☰ Menu** e delle pillole c'è **una sola riga** (la «fa
 - la tendina dei **sottoprofili** (con poco spazio cede il posto; dalla 1.11.0 il pulsante col nome del profilo sta
   anche nella fascia in basso);
 - in fondo a destra lo stato del CAT (nella vista MSHV anche il livello audio in dB, che lì sostituisce la barretta).
+- con la vista JTDX stretta o allargata a mano, dove il misuratore non ci sta, una barretta verticale sottile accanto al cursore
+  Pwr (dalla 1.19.0): fermandoci il mouse si leggono i dB.
 
 L'Attività di banda prende tutta l'altezza a sinistra. A destra restano Frequenza RX, la scheda dei comandi e, in FT8 e
 FT4, la scheda **Multi Answer** con il suo interruttore (acceso/spento anche da ☰), gli slot e la coda.

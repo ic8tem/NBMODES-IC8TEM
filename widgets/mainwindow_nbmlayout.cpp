@@ -506,12 +506,20 @@ namespace
   class WsprLevelBar final : public QWidget
   {
   public:
-    WsprLevelBar (float const * db, QWidget * parent) : QWidget {parent}, db_ {db}
+    // IC8TEM-Claude (31/12, voce 880): in piedi (dal basso in alto) accanto a Vol TX, nella vista JTDX stretta
+    WsprLevelBar (float const * db, QWidget * parent, bool upright = false) : QWidget {parent}, db_ {db}, upright_ {upright}
     {
-      setFixedSize (72, 12);
+      if (upright) {setFixedWidth (8); setMinimumHeight (30); setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Expanding);}
+      else setFixedSize (72, 12);
     }
   protected:
     void paintEvent (QPaintEvent *) override
+    bool event (QEvent * e) override
+    {
+      if (upright_ && e->type () == QEvent::ToolTip)   // i dB di adesso, senza riscriverli dodici volte al secondo
+        setToolTip (QCoreApplication::translate ("MainWindow", "Audio level") + QStringLiteral (": %1 dB").arg (int (*db_ + 0.5f)));
+      return QWidget::event (e);
+    }
     {
       QPainter p {this};
       // IC8TEM-Claude (5/12, tema scuro): pista nel colore del tema scuro (proprieta' nbmTrack, messa da
@@ -520,6 +528,13 @@ namespace
       p.fillRect (rect (), track.isValid () ? track : QColor {0xe0, 0xe0, 0xe0});
       float const v = std::max (0.f, std::min (90.f, *db_));
       int const w = int (width () * v / 90.f);
+      if (upright_)
+        {
+          int const h = int (height () * v / 90.f), top = int (height () * 0.72);
+          p.fillRect (0, height () - std::min (h, top), width (), std::min (h, top), QColor {0x1e, 0xc0, 0x1e});
+          if (h > top) p.fillRect (0, height () - h, width (), h - top, QColor {0xe0, 0x20, 0x20});
+          return;
+        }
       int const green = int (width () * 0.72);
       p.fillRect (0, 0, std::min (w, green), height (), QColor {0x1e, 0xc0, 0x1e});
       if (w > green) p.fillRect (green, 0, w - green, height (), QColor {0xe0, 0x20, 0x20});
@@ -527,6 +542,7 @@ namespace
   private:
     float const * db_;
   };
+    bool upright_;
 
   // IC8TEM-Claude (5/12, tema scuro): pulsante «Caccia W&P+». Sui temi chiari e su WSJT-X classico gli
   // stessi colori di prima (spento bianco con scritta blu, acceso blu pieno); sui temi scuri spento nel
@@ -684,6 +700,7 @@ struct MainWindow::NbmMockup
   QPointer<QLabel> hopNow;
   QPointer<QWidget> wsprLevel;
   QPointer<QLabel> wsprLevelLabel;
+  QPointer<QWidget> jtdxLevel;   // voce 880: il livello sottile accanto a Vol TX, quando lo strumento non ci sta
   QList<qint64> wsprTxSlots;   // inizio (ms UTC) delle mie trasmissioni WSPR
   bool wspr {false};
   bool wsprBuilt {false};
@@ -7808,15 +7825,16 @@ void MainWindow::nbmRefreshMockup ()
             nbmHuntUpdate ();   // IC8TEM-Claude (5/12, tema scuro): rifa' anche i colori delle parole evidenziate
           }
       }
-    if (mk.wsprLevel)
-      {
-        QColor const track = nbm::isDarkTheme (theme) ? QColor {nbm::themeColor (theme, "pill")} : QColor {};
-        if (mk.wsprLevel->property ("nbmTrack").value<QColor> () != track)
-          {
-            mk.wsprLevel->setProperty ("nbmTrack", track);
-            mk.wsprLevel->update ();
-          }
-      }
+    for (QWidget * lv : {mk.wsprLevel.data (), mk.jtdxLevel.data ()})
+      if (lv)
+        {
+          QColor const track = nbm::isDarkTheme (theme) ? QColor {nbm::themeColor (theme, "pill")} : QColor {};
+          if (lv->property ("nbmTrack").value<QColor> () != track)
+            {
+              lv->setProperty ("nbmTrack", track);
+              lv->update ();
+            }
+        }
   }
 
   // profili: le configurazioni del menu Configurazioni
@@ -10520,7 +10538,20 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
             ui->outAttenuation->setOrientation (Qt::Vertical);
             ui->outAttenuation->setMinimumSize (0, 60);
             ui->outAttenuation->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Expanding);
-            vl->addWidget (ui->outAttenuation, 1, Qt::AlignHCenter);
+            // IC8TEM-Claude (31/12, voce 880, IC8TEM: «vista JTDX stretta: resta il livello audio»): quando lo strumento
+            // lascia il posto, accanto al cursore compare un livello sottile. Sta nello spazio vuoto della colonna, larga quanto
+            // la scritta «Vol TX»: la barra di mezzo va a destra come prima
+            auto * row = new QHBoxLayout;
+            row->setContentsMargins (0, 0, 0, 0);
+            row->setSpacing (3);
+            row->addStretch (1);
+            row->addWidget (ui->outAttenuation, 0);
+            mk.jtdxLevel = new WsprLevelBar {&mk.lastDb, volW, true};
+            mk.jtdxLevel->setObjectName ("nbmJtdxLevel");
+            mk.jtdxLevel->hide ();
+            row->addWidget (mk.jtdxLevel, 0);
+            row->addStretch (1);
+            vl->addLayout (row, 1);
           }
         // IC8TEM-Claude (13/12, IC8TEM: «vista jtdx», schermata con «/ol TX»): la colonna restava piu' stretta della scritta
         // (la misura si sa dopo lo stile): mai meno dell'etichetta intera
@@ -10779,6 +10810,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
               // era tagliato; partendo gia' in JTDX no
               int const bandLow = std::min (w49, nbmBandPaneMinWidth (ui->decodedTextBrowser, band, true));
               setMin (band, narrow ? std::min (bandLow, total * 36 / 100) : bandLow);
+              if (auto * lv = m_nbmMock->jtdxLevel.data ()) lv->setVisible ((narrow || pulled > 1) && !nbmIsMsMode ());   // voce 880
               // la griglia in alto ha cinque colonne uguali: comandano «Nominativo DX», l'orologio e «Ricercati, Nascondi, Colore»
               nbmJtdxNarrowTop (tight);
               // IC8TEM-Claude (30/12): col pulsante «DX» corto la prima colonna si stringeva e il nominativo non si leggeva intero
@@ -16282,6 +16314,7 @@ void MainWindow::nbmLevel (float db, float peakDb)
 
 void MainWindow::nbmTciAgcFeed (float db, float peakDb)
 {
+  if (m_nbmMock && m_nbmMock->jtdxLevel && m_nbmMock->jtdxLevel->isVisible ()) m_nbmMock->jtdxLevel->update ();   // voce 880
   // IC8TEM-Claude (9/12, voce 91, proposta di IZ0JNY): «Consenti a NBMODES di regolare l'AGC».
   // Solo con la radio TCI collegata e la spunta accesa; la decisione è in Audio/NbmTciAgc.hpp:
   // media del periodo, isteresi attorno a 30 dB, un passo ogni N periodi, periodi con TX scartati.

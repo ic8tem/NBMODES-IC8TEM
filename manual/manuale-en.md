@@ -1978,6 +1978,8 @@ Instead of the **☰ Menu** row and the pills there is **a single row** (the «s
 - the **sub-profiles** drop-down (with little room it gives way; since 1.11.0 the button with the profile name is also
   in the bottom strip);
 - at the far right the CAT status (in the MSHV view also the audio level in dB, which there replaces the small bar).
+- in a narrow JTDX view, or one enlarged by hand, where the meter does not fit, a thin vertical bar beside the Pwr slider
+  (since 1.19.0): hold the mouse on it to read the dB.
 
 Band activity takes the full height on the left. On the right there remain RX Frequency, the command card and, in FT8
 and FT4, the **Multi Answer** card with its switch (on/off also from ☰), the slots and the queue.
