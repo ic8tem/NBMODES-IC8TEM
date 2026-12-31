@@ -239,3 +239,13 @@ target_compile_options (test_nbm_ft8_recent_cq PRIVATE
   $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
 add_test (NAME test_nbm_ft8_recent_cq COMMAND test_nbm_ft8_recent_cq)
 set_tests_properties (test_nbm_ft8_recent_cq PROPERTIES TIMEOUT 120)
+
+# NBMODES-IC8TEM (voci 861 e 911, 31/12): FT4, passaggio a fase seguita per i segnali deboli
+add_executable (test_nbm_ft4_phase
+  test_nbm_ft4_phase.f90)
+target_include_directories (test_nbm_ft4_phase PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft4_phase)
+target_compile_options (test_nbm_ft4_phase PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft4_phase COMMAND test_nbm_ft4_phase)
+set_tests_properties (test_nbm_ft4_phase PROPERTIES TIMEOUT 120)

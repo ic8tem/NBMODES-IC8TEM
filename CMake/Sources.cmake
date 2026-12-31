@@ -832,6 +832,7 @@ set (wsjt_FSRCS
   lib/ft8/sync8.f90
   lib/ft8/sync8d.f90
   lib/ft4/sync4d.f90
+  lib/ft4/nbm_ft4_phase.f90
   lib/sync9.f90
   lib/sync9f.f90
   lib/sync9w.f90
