@@ -30789,11 +30789,11 @@ Uszkodzony plik zachowano jako:
         <translation>Nazwa nie może zawierać \ / , : * ? &quot; &lt; &gt; | ani kończyć się kropką.</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>Ostatnia dobra kopia też była uszkodzona: NBMODES sam przywrócił ustawienia z dnia %1. Sprawdź ustawienia radia i dźwięku; brakuje zmian wprowadzonych później.
+        <translation>Ostatniej dobrej kopii też nie dało się użyć: NBMODES sam przywrócił ustawienia z dnia %1. Sprawdź ustawienia radia i dźwięku; brakuje zmian wprowadzonych później.
 
 Uszkodzony plik zachowano jako:
 %2</translation>

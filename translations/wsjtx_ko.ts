@@ -29870,11 +29870,11 @@ The damaged file is kept as:
         <translation>이름에는 \ / , : * ? &quot; &lt; &gt; | 를 쓸 수 없고 마침표로 끝날 수 없습니다.</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>마지막 정상 사본도 손상되어 NBMODES가 %1의 설정을 스스로 되돌렸습니다. 무전기와 오디오 설정을 확인하세요. 그 이후의 변경 사항은 빠져 있습니다.
+        <translation>마지막 정상 사본도 사용할 수 없어 NBMODES가 %1의 설정을 스스로 되돌렸습니다. 무전기와 오디오 설정을 확인하세요. 그 이후의 변경 사항은 빠져 있습니다.
 
 손상된 파일은 다음에 보관됩니다:
 %2</translation>

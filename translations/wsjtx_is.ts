@@ -29873,11 +29873,11 @@ Skemmda skráin er geymd sem:
         <translation>Nafnið má ekki innihalda \ / , : * ? &quot; &lt; &gt; | eða enda á punkti.</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>Síðasta góða afritið var líka skemmt: NBMODES setti sjálft aftur inn stillingarnar frá %1. Athugaðu stillingar talstöðvar og hljóðs; breytingar sem gerðar voru síðan vantar.
+        <translation>Síðasta góða afritið var heldur ekki nothæft: NBMODES setti sjálft aftur inn stillingarnar frá %1. Athugaðu stillingar talstöðvar og hljóðs; breytingar sem gerðar voru síðan vantar.
 
 Skemmda skráin er geymd sem:
 %2</translation>

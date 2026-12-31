@@ -30243,11 +30243,11 @@ Oštećena datoteka sačuvana je kao:
         <translation>Naziv ne smije sadržavati \ / , : * ? &quot; &lt; &gt; | niti završavati točkom.</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>I posljednja dobra kopija bila je oštećena: NBMODES je sam vratio postavke od %1. Provjerite postavke radija i zvuka; promjene napravljene nakon toga nedostaju.
+        <translation>Ni posljednja dobra kopija nije se mogla upotrijebiti: NBMODES je sam vratio postavke od %1. Provjerite postavke radija i zvuka; promjene napravljene nakon toga nedostaju.
 
 Oštećena datoteka sačuvana je kao:
 %2</translation>

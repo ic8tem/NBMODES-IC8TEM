@@ -29873,11 +29873,11 @@ The damaged file is kept as:
         <translation>Το όνομα δεν μπορεί να περιέχει \ / , : * ? &quot; &lt; &gt; | ή να τελειώνει με τελεία.</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>Και το τελευταίο καλό αντίγραφο ήταν κατεστραμμένο: το NBMODES επανέφερε μόνο του τις ρυθμίσεις της %1. Ελέγξτε τις ρυθμίσεις πομποδέκτη και ήχου· οι αλλαγές που έγιναν από τότε λείπουν.
+        <translation>Ούτε το τελευταίο καλό αντίγραφο μπορούσε να χρησιμοποιηθεί: το NBMODES επανέφερε μόνο του τις ρυθμίσεις της %1. Ελέγξτε τις ρυθμίσεις πομποδέκτη και ήχου· οι αλλαγές που έγιναν από τότε λείπουν.
 
 Το κατεστραμμένο αρχείο φυλάσσεται ως:
 %2</translation>

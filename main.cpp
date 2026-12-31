@@ -1973,8 +1973,8 @@ int main(int argc, char *argv[])
         MessageBox::warning_message (nullptr,
           a.translate ("main", "The settings file was damaged (probably the PC was switched off while it was being saved)."),
           nbm_ini_restore.day.isValid ()
-          // voce 930: anche .lastgood era rovinata, si dice di che giorno sono le impostazioni
-          ? a.translate ("main", "The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the "
+          // voce 930: anche .lastgood non era buona, si dice di che giorno sono le impostazioni
+          ? a.translate ("main", "The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the "
                                  "radio and audio settings; changes made since then are missing.\n\nThe damaged file is kept as:\n%2")
             .arg (QLocale {}.toString (nbm_ini_restore.day, QLocale::ShortFormat), QDir::toNativeSeparators (nbm_ini_restore.keptAs))
           : a.translate ("main", "NBMODES has put back the last good copy of your settings by itself. Check the radio and audio "

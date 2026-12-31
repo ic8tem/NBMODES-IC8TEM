@@ -29873,11 +29873,11 @@ The damaged file is kept as:
         <translation>השם לא יכול להכיל \ / , : * ? &quot; &lt; &gt; | או להסתיים בנקודה.</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>גם העותק התקין האחרון היה פגום: NBMODES החזיר בעצמו את ההגדרות מיום %1. בדוק את הגדרות הרדיו והשמע; שינויים שנעשו מאז חסרים.
+        <translation>גם בעותק התקין האחרון לא ניתן היה להשתמש: NBMODES החזיר בעצמו את ההגדרות מיום %1. בדוק את הגדרות הרדיו והשמע; שינויים שנעשו מאז חסרים.
 
 הקובץ הפגום נשמר בתור:
 %2</translation>

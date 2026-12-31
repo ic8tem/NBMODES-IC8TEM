@@ -29876,11 +29876,11 @@ Sugadintas failas saugomas kaip:
         <translation>Pavadinime negali būti \ / , : * ? &quot; &lt; &gt; | ir jis negali baigtis tašku.</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>Paskutinė gera kopija taip pat buvo sugadinta: NBMODES pati grąžino %1 nustatymus. Patikrinkite radijo ir garso nustatymus; vėlesnių pakeitimų nėra.
+        <translation>Paskutinės geros kopijos taip pat nebuvo galima naudoti: NBMODES pati grąžino %1 nustatymus. Patikrinkite radijo ir garso nustatymus; vėlesnių pakeitimų nėra.
 
 Sugadintas failas saugomas kaip:
 %2</translation>

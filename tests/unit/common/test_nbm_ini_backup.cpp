@@ -206,19 +206,23 @@ private Q_SLOTS:
     QVERIFY (!r.restored && !QFile::exists (ini));
   }
 
-  void theDayCopyDoesNotSendTheHeldQsosAgain ()
+  // revisione: i QSO in attesa di un profilo non in uso non si perdono; .lastgood che non si apre (qui e' una cartella)
+  void theDayCopyKeepsTheHeldQsos ()
   {
     QTemporaryDir dir;
     QString const ini = dir.filePath ("a.ini");
     QDate const today {2027, 1, 1};
-    write (dailyPath (ini, today), kGood + "[NBM]\r\nHeld\\wavelog=vecchio\r\nWavKeepDays=7\r\n");
+    write (dailyPath (ini, today), kGood + "[NBM]\r\nHeld\\wavelog=in attesa\r\nWavKeepDays=7\r\n");
     write (ini, "rotta");
-    QVERIFY (checkAtStartup (ini, QDateTime {today, QTime {9, 0, 0}}).restored);
+    QVERIFY (QDir {}.mkdir (backupPath (ini)));
+    auto const r = checkAtStartup (ini, QDateTime {today, QTime {9, 0, 0}});
+    QCOMPARE (r.backup, Health::Unreadable);
+    QVERIFY (r.restored);
+    QCOMPARE (r.day, today);
     QSettings s {ini, QSettings::IniFormat};
-    QVERIFY (!s.contains ("NBM/Held/wavelog"));
+    QCOMPARE (s.value ("NBM/Held/wavelog").toString (), QStringLiteral ("in attesa"));
     QCOMPARE (s.value ("NBM/WavKeepDays").toInt (), 7);
     QCOMPARE (s.value ("Configuration/CATSerialPort").toString (), QStringLiteral ("COM4"));
-    QVERIFY (!QFile::exists (ini + QStringLiteral (".da-copia")));
   }
 
   // orologio tornato indietro di anni: le copie vere sembrano del futuro, ma si usano

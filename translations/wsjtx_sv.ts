@@ -30202,11 +30202,11 @@ Den skadade filen har sparats som:
         <translation>Namnet får inte innehålla \ / , : * ? &quot; &lt; &gt; | eller sluta med en punkt.</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>Den senaste bra kopian var också skadad: NBMODES har själv lagt tillbaka inställningarna från %1. Kontrollera radio- och ljudinställningarna; ändringar som gjorts sedan dess saknas.
+        <translation>Den senaste bra kopian gick inte heller att använda: NBMODES har själv lagt tillbaka inställningarna från %1. Kontrollera radio- och ljudinställningarna; ändringar som gjorts sedan dess saknas.
 
 Den skadade filen har sparats som:
 %2</translation>

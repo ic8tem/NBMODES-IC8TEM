@@ -32183,11 +32183,11 @@ Il file rovinato è conservato come:
 %1</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>Era rovinata anche l&apos;ultima copia buona: NBMODES ha rimesso da solo le impostazioni del %1. Controlla le impostazioni della radio e dell&apos;audio: le modifiche fatte da allora mancano.
+        <translation>Non si poteva usare nemmeno l&apos;ultima copia buona: NBMODES ha rimesso da solo le impostazioni del %1. Controlla le impostazioni della radio e dell&apos;audio: le modifiche fatte da allora mancano.
 
 Il file rovinato è conservato come:
 %2</translation>

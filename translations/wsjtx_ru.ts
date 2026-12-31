@@ -30428,11 +30428,11 @@ The damaged file is kept as:
         <translation>Имя не может содержать \ / , : * ? &quot; &lt; &gt; | или оканчиваться точкой.</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>Последняя исправная копия тоже оказалась повреждена: NBMODES сам вернул настройки от %1. Проверьте настройки радио и звука; более поздние изменения отсутствуют.
+        <translation>Последнюю исправную копию тоже не удалось использовать: NBMODES сам вернул настройки от %1. Проверьте настройки радио и звука; более поздние изменения отсутствуют.
 
 Повреждённый файл сохранён как:
 %2</translation>

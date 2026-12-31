@@ -31575,11 +31575,11 @@ El archivo dañado se conserva como:
         <translation>El nombre no puede contener \ / , : * ? &quot; &lt; &gt; | ni terminar con un punto.</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>La última copia buena también estaba dañada: NBMODES ha repuesto por sí solo los ajustes del %1. Compruebe los ajustes de la radio y del audio; faltan los cambios hechos desde entonces.
+        <translation>La última copia buena tampoco se podía usar: NBMODES ha repuesto por sí solo los ajustes del %1. Compruebe los ajustes de la radio y del audio; faltan los cambios hechos desde entonces.
 
 El archivo dañado se conserva como:
 %2</translation>

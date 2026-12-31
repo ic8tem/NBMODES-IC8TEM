@@ -29873,11 +29873,11 @@ The damaged file is kept as:
         <translation>نام میں \ / , : * ? &quot; &lt; &gt; | نہیں ہو سکتے اور وہ نقطے پر ختم نہیں ہو سکتا۔</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>آخری اچھی نقل بھی خراب تھی: NBMODES نے %1 کی ترتیبات خود واپس رکھ دی ہیں۔ ریڈیو اور آڈیو کی ترتیبات جانچیں؛ اس کے بعد کی گئی تبدیلیاں موجود نہیں ہیں۔
+        <translation>آخری اچھی نقل بھی استعمال نہ ہو سکی: NBMODES نے %1 کی ترتیبات خود واپس رکھ دی ہیں۔ ریڈیو اور آڈیو کی ترتیبات جانچیں؛ اس کے بعد کی گئی تبدیلیاں موجود نہیں ہیں۔
 
 خراب فائل یوں رکھی ہے:
 %2</translation>

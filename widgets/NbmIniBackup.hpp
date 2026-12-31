@@ -23,6 +23,7 @@
 #include <QSettings>
 #include <QString>
 #include <QStringList>
+#include <QThread>
 #include <QVariant>
 #include <QVector>
 
@@ -247,29 +248,9 @@ namespace nbm
       return past + future;
     }
 
-    // i QSO in attesa della copia di un giorno sono gia' partiti: via (come applyRestore). Vuoto se non riesce
-    inline QByteArray withoutHeldQsos (QString const& ini, QByteArray const& data)
-    {
-      if (!data.contains ("Held")) return data;                         // quasi sempre: la copia resta byte per byte
-      QString const work = ini + QStringLiteral (".da-copia");
-      QByteArray out;
-      if (writeWhole (work, data))
-        {
-          bool saved = false;
-          {
-            QSettings s {work, QSettings::IniFormat};
-            for (auto const& key : s.allKeys ()) if (isHeldQso (key)) s.remove (key);
-            s.sync ();
-            saved = QSettings::NoError == s.status ();
-          }
-          if (!saved || checkFile (work, &out) != Health::Good) out.clear ();
-        }
-      QFile::remove (work);
-      return out;
-    }
-
     // all'avvio, prima di aprire il .ini. now = data e ora per il nome del file rovinato. daily = false: niente copie dei
-    // giorni (c'e' quella di prima dell'aggiornamento, piu' recente: la rimette recoverAfterUpdate)
+    // giorni (c'e' quella di prima dell'aggiornamento, piu' recente: la rimette recoverAfterUpdate). I QSO in attesa (isHeldQso)
+    // della copia restano, come con .lastgood: quelli di adesso sono persi col .ini, e un doppione lo scartano i log in rete
     inline Restore checkAtStartup (QString const& ini, QDateTime const& now = QDateTime::currentDateTime (), bool daily = true)
     {
       Restore r;
@@ -278,6 +259,12 @@ namespace nbm
       if (r.found == Health::Good || r.found == Health::Missing || r.found == Health::Unreadable) return r;
       QByteArray good;
       r.backup = checkFile (backupPath (ini), &good);
+      // revisione: bloccata un momento dall'antivirus non e' rovinata, e vale piu' della copia di un giorno
+      for (int i = 0; i < 5 && Health::Unreadable == r.backup; ++i)
+        {
+          QThread::msleep (200);
+          r.backup = checkFile (backupPath (ini), &good);
+        }
       QDate from;
       if (r.backup != Health::Good)
         {
@@ -285,14 +272,11 @@ namespace nbm
           if (daily)
             for (auto const& day : daysToTry (dailyDays (ini), now.date ()))
               {
-                QByteArray data;
-                if (checkFile (dailyPath (ini, day), &data) != Health::Good) continue;
-                good = withoutHeldQsos (ini, data);
-                if (good.isEmpty ()) continue;
+                if (checkFile (dailyPath (ini, day), &good) != Health::Good) continue;
                 from = day;
                 break;
               }
-          if (good.isEmpty ()) return r;
+          if (!from.isValid ()) return r;
         }
       // quello rovinato si tiene per capire cosa e' successo (e non si perde niente se la copia e' vecchia)
       QString const kept = ini + QStringLiteral (".rovinato-") + now.toString (QStringLiteral ("yyyyMMdd-HHmmss"));

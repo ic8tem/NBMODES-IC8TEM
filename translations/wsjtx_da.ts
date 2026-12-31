@@ -31519,11 +31519,11 @@ Den beskadigede fil er gemt som:
         <translation>Navnet må ikke indeholde \ / , : * ? &quot; &lt; &gt; | eller slutte med et punktum.</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>Den seneste gode kopi var også beskadiget: NBMODES har selv gendannet indstillingerne fra %1. Kontrollér radio- og lydindstillingerne; ændringer lavet siden da mangler.
+        <translation>Den seneste gode kopi kunne heller ikke bruges: NBMODES har selv gendannet indstillingerne fra %1. Kontrollér radio- og lydindstillingerne; ændringer lavet siden da mangler.
 
 Den beskadigede fil er gemt som:
 %2</translation>

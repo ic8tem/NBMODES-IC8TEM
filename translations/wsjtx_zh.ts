@@ -31247,11 +31247,11 @@ The damaged file is kept as:
         <translation>名称不能包含 \ / , : * ? &quot; &lt; &gt; |，也不能以句点结尾。</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>最后一份完好的副本也已损坏：NBMODES 已自动恢复 %1 的设置。请检查电台和音频设置；此后所做的更改已缺失。
+        <translation>最后一份完好的副本也无法使用：NBMODES 已自动恢复 %1 的设置。请检查电台和音频设置；此后所做的更改已缺失。
 
 损坏的文件保存为：
 %2</translation>

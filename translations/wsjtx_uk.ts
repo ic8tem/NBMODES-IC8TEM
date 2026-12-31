@@ -30122,11 +30122,11 @@ The damaged file is kept as:
         <translation>Назва не може містити \ / , : * ? &quot; &lt; &gt; | або закінчуватися крапкою.</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>Остання справна копія теж була пошкоджена: NBMODES сам повернув налаштування від %1. Перевірте налаштування радіо та звуку; пізніших змін немає.
+        <translation>Останню справну копію теж не вдалося використати: NBMODES сам повернув налаштування від %1. Перевірте налаштування радіо та звуку; пізніших змін немає.
 
 Пошкоджений файл збережено як:
 %2</translation>

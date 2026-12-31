@@ -30238,11 +30238,11 @@ Le fichier endommagé est conservé sous le nom :
         <translation>Le nom ne peut pas contenir \ / , : * ? &quot; &lt; &gt; | ni se terminer par un point.</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>La dernière bonne copie était abîmée elle aussi : NBMODES a remis tout seul les paramètres du %1. Vérifiez les paramètres de la radio et de l&apos;audio ; les modifications faites depuis manquent.
+        <translation>La dernière bonne copie n&apos;était pas utilisable non plus : NBMODES a remis tout seul les paramètres du %1. Vérifiez les paramètres de la radio et de l&apos;audio ; les modifications faites depuis manquent.
 
 Le fichier endommagé est conservé sous le nom :
 %2</translation>

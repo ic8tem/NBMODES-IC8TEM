@@ -30389,11 +30389,11 @@ A sérült fájl ezen a néven maradt meg:
         <translation>A név nem tartalmazhat \ / , : * ? &quot; &lt; &gt; | karaktert, és nem végződhet ponttal.</translation>
     </message>
     <message>
-        <source>The last good copy was damaged too: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
 
 The damaged file is kept as:
 %2</source>
-        <translation>Az utolsó jó másolat is sérült volt: az NBMODES magától visszatette a következő nap beállításait: %1. Ellenőrizze a rádió és a hang beállításait; az azóta végzett módosítások hiányoznak.
+        <translation>Az utolsó jó másolat sem volt használható: az NBMODES magától visszatette a következő nap beállításait: %1. Ellenőrizze a rádió és a hang beállításait; az azóta végzett módosítások hiányoznak.
 
 A sérült fájl ezen a néven maradt meg:
 %2</translation>
