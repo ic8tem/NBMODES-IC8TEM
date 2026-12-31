@@ -129,7 +129,6 @@ namespace nbm
     void reloadIndex ();          // dopo un aggiornamento di CALL3.TXT
     void request (QString const& call);
     void flush ();                // scrive in CALL3.TXT i locatori trovati (in un thread a parte)
-    void flushNow ();             // scrive subito, nel thread di chi chiama
     // voce 487: alla chiusura, scrittura in sottofondo (la finestra non resta ferma). voce 486 (sessione generale, IC8TEM
     // vuole tutto nella 1.11.0): 'update' e' la riscrittura dell'aggiornamento quotidiano di CALL3.TXT in corso (vuoto se
     // non c'e'): la chiusura la aspetta nel suo thread e scrive il suo lotto subito dopo, invece di saltare

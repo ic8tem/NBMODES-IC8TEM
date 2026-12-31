@@ -275,7 +275,6 @@ public:
   port_type n1mm_server_port () const;
   bool valid_n1mm_info () const;
   bool broadcast_to_n1mm() const;
-  bool broadcast_to_cloudlog() const;
   bool lowSidelobes() const;
   bool accept_udp_requests () const;
   bool udpWindowToFront () const;
@@ -379,7 +378,6 @@ public:
   bool alert_Wanted () const;
   bool alert_QSYmessage () const;
   bool alert_Enabled () const;
-  bool validate_otp_seed(QString);
   QString OTPSeed() const;
   QString OTPUrl() const;
   bool OTPEnabled() const;
@@ -578,7 +576,6 @@ public:
   Q_SLOT void transceiver_rf_power (int percent);   // NBMODES (voce 47): potenza RF 0-100 % via CAT
   Q_SLOT void transceiver_rx_gain_step (int step_db);
   Q_SLOT void transceiver_rx_gain_band (QString const& band);   // IC8TEM-Claude (11/12, voce 256): guadagno per banda   // NBMODES (voce 91): un passo del guadagno RX via TCI
-  Q_SLOT void transceiver_rx_gain_restore ();           // voce 91: guadagno RX com'era all'avvio
   Q_SLOT void requestContinuousReceiveDrain (quint64 requestId);
   Q_SLOT void transceiver_receive_discontinuity (JttyReceiveReason);
 

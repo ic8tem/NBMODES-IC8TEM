@@ -340,7 +340,6 @@ public:
 
 #ifdef WIN32
   void initMMTTY(quint16 port);
-  MMTTYIF *getMmttyIf() const;
 #endif
 
   bool decoderBusy () const
@@ -480,7 +479,6 @@ public:
   void p1ReadFromStdout();
   void setXIT(int n, Frequency base = 0u);
   void setFreq4(int rxFreq, int txFreq);
-  void msgAvgDecode2();
   void fastPick(int x0, int x1, int y);
   void skedFreq(double sf);
   void jttyDecodeAgainAtSample(quint64 reception, qint64 sample);
@@ -3965,7 +3963,6 @@ private:
   void removeHoundFromCallingList(QString callsign);
   void houndCallers();
   void updateFoxQSOsInProgressDisplay();
-  void foxQueueTopCallCommand();
   void foxRxSequencer(QString msg, QString houndCall, QString rptRcvd);
   bool foxTxSequencer();
   void foxGenWaveform(int i,QString fm);

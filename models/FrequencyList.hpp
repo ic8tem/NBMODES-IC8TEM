@@ -133,7 +133,6 @@ public:
 
   // Bands of the frequencies
   BandSet all_bands (Region = IARURegions::ALL, Mode = Modes::ALL) const;
-  BandSet filtered_bands () const;
 
   // Find the row of the nearest best working frequency given a
   // frequency. Returns -1 if no suitable working frequency is found

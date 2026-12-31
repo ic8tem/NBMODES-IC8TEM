@@ -8042,11 +8042,6 @@ void MainWindow::freezeDecode(int n)                          //freezeDecode()
 }
 
 
-void MainWindow::msgAvgDecode2()
-{
-  on_DecodeButton_clicked (true);
-}
-
 void MainWindow::decode()                                       //decode()
 {
   decode (Ft8MtdDecodeCoordinator::Stage::None);
@@ -20548,20 +20543,6 @@ void MainWindow::doubleClickOnFoxInProgress(QString const& houndLine, QString co
         {
           updateFoxQSOsInProgressDisplay();
         }
-    }
-}
-
-void MainWindow::foxQueueTopCallCommand()
-{
-  if(SpecOp::FOX==m_specOp && m_houndQueue.count() < MAX_HOUNDS_IN_QUEUE)
-    {
-
-      QTextCursor cursor = ui->decodedTextBrowser->textCursor();
-      cursor.setPosition(cursor.selectionStart());
-      QString houndCallLine = cursor.block().text();
-
-      writeFoxQSO(" QTop:  " + houndCallLine);
-      selectHound(houndCallLine, true);  // alt double-click gets put at top of queue
     }
 }
 

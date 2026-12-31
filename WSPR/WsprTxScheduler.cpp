@@ -37,17 +37,6 @@ int tx_add_to_band(int band)
     return 0;
 }
 
-int tx_sum()
-{
-    int i,j,sum=0;
-    for (i=0; i<6; i++) {
-        for (j=0; j<10; j++) {
-            sum=sum+tx[i][j];
-        }
-    }
-    return sum;
-}
-
 int tx_add_one(char* tx)
 {
     int i, j, txflag, ngap;
@@ -105,19 +94,6 @@ int tx_trim(char* tx, int ntxlim)
         sum=sum+tx[i];
     }
     return sum;
-}
-
-void tx_print()
-{
-    int i,j;
-    for (i=0; i<6; i++) {
-        for (j=0; j<10; j++) {
-            if( (i*10+j)%10 == 0 && i>=0 ) printf("\n");
-            printf("%d ",tx[i][j]);
-        }
-    }
-    printf("\n");
-    fflush(stdout);
 }
 
 int create_tx_schedule(int pctx)
@@ -214,7 +190,6 @@ int next_tx_state(int pctx)
     tx_table_pctx = pctx;
   }
   
-//  tx_print();
   return tx[tx_20min_slot][tx_2min_slot];
 }
 

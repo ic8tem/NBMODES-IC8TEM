@@ -214,7 +214,6 @@ private:
   MODE get_mode (bool requested = false);
   QString frequency_to_string (Frequency) const;
   Frequency string_to_frequency (QString const&) const;
-  void mysleep1 (int ms = 1);
   void mysleep2 (int ms = 1);
   void mysleep3 (int ms = 1);
   void mysleep4 (int ms = 1);
@@ -226,7 +225,6 @@ private:
   static constexpr int kSplitAttempts {2};
   QString startup_failure (QString const& text, bool closed_by_server);   // voce 521
   void send_split (bool on);     // voce 515: «split_enable:rx,true|false;», sempre col numero del ricevitore
-  void mysleep6 (int ms = 1);
   void mysleep7 (int ms = 1);
   void mysleep8 (int ms = 1);
   QString mode_to_command (QString) const;

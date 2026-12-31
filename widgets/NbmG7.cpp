@@ -1567,13 +1567,6 @@ namespace nbm
     flushFuture_ = QFuture<void> {watcher->future ()};
   }
 
-  void G7Locator::flushNow ()
-  {
-    if (neuron_.dirty) neuron_.save (neuronFile ());   // IC8TEM-Claude (5/12, C15): alla chiusura
-    if (learned_.isEmpty ()) return;
-    if (applyLearned (path_, learned_) >= 0) learned_.clear ();
-  }
-
   // IC8TEM-Claude (17/12, voce 487, IC8TEM: «cerca prima eventuali fonti di blocco del programma e prova a correggerle»,
   // registro di IC8TEM del 17/12, ore UTC): ogni chiusura restava ferma 3,4-5,1 s nel thread della finestra fra
   // «RETI: apprendimento salvato» e decoder.shutdown (06:44:35.98 -> 06:44:41.09; uguale alle 06:52 e il 16/12 alle

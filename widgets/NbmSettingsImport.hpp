@@ -66,7 +66,6 @@ namespace nbm
 
     // Copia di lettura "ripulita": solo [Configuration] e solo le chiavi richieste (gli altri tipi
     // @Variant di WSJT-X/JTDX non vengono mai decodificati). Ritorna il percorso del file scritto.
-    static QString writeParseCopy (QString const& iniCopy, QStringList const& keys, QString * err = nullptr);
 
     // Dialogo completo: scelta del programma, anteprima, copie di sicurezza, prefill delle
     // Impostazioni. Ritorna true se ci sono valori da confermare nelle Impostazioni.

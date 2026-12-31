@@ -1344,7 +1344,6 @@ private:
   QCheckBox * group_separate_ {nullptr};
   void nbm_stash_group ();
   void nbm_cpu_load_bind_own ();   // voce 531: righe della linguetta «CPU LOAD» agganciate alle caselle di qui
-  void nbm_load_group (QString const& group);
   std::map<QString, std::unique_ptr<DecodeHighlightingModel>> group_models_;
   void nbm_rebuild_group_models ()
   {
@@ -1962,7 +1961,6 @@ bool Configuration::accept_udp_requests () const {return m_->accept_udp_requests
 QString Configuration::n1mm_server_name () const {return m_->n1mm_server_name_;}
 auto Configuration::n1mm_server_port () const -> port_type {return m_->n1mm_server_port_;}
 bool Configuration::broadcast_to_n1mm () const {return m_->broadcast_to_n1mm_;}
-bool Configuration::broadcast_to_cloudlog () const {return m_->bCloudLog_;}
 bool Configuration::lowSidelobes() const {return m_->bLowSidelobes_;}
 bool Configuration::udpWindowToFront () const {return m_->udpWindowToFront_;}
 bool Configuration::udpWindowRestore () const {return m_->udpWindowRestore_;}
@@ -2535,11 +2533,6 @@ void Configuration::transceiver_rx_gain_step (int step_db)
   if (m_->rig_active_ && m_->is_tci_ && m_->tci_auto_agc_) Q_EMIT m_->rx_gain_step (step_db);
 }
 
-void Configuration::transceiver_rx_gain_restore ()
-{
-  if (m_->rig_active_ && m_->is_tci_) Q_EMIT m_->rx_gain_restore ();
-}
-
 // NBMODES (voce 47): potenza RF via CAT, chiamata solo dal cursore Potenza mosso dall'operatore
 void Configuration::transceiver_rf_power (int percent)
 {
@@ -2665,26 +2658,6 @@ void Configuration::sync_transceiver (bool force_signal, bool enforce_mode_and_s
     }
 }
 
-// OTP seed can be empty, in which case it is not used, or a valid 16 character base32 string.
-bool Configuration::validate_otp_seed(QString seed)
-{
-  if (seed.isEmpty())
-    {
-      return true;
-    }
-  if (seed.size() != 16)
-    {
-      return false;
-    }
-  for (QChar c: seed)
-  {
-    if (!QString(BASE32_CHARSET).contains(c))
-    {
-      return false;
-    }
-  }
-  return true;
-}
 bool Configuration::valid_n1mm_info () const
 {
   // do very rudimentary checking on the n1mm server name and port number.
@@ -12625,18 +12598,4 @@ void Configuration::impl::nbm_stash_group ()
     next_general_items_ = next_decode_highlighing_model_.items ();
   else if (next_group_items_.contains (editing_group_))
     next_group_items_[editing_group_] = next_decode_highlighing_model_.items ();
-}
-
-void Configuration::impl::nbm_load_group (QString const& group)
-{
-  editing_group_ = group;
-  bool const own = !group.isEmpty () && next_group_items_.contains (group);
-  next_decode_highlighing_model_.items (own ? next_group_items_.value (group) : next_general_items_);
-  if (group_separate_)
-    {
-      QSignalBlocker b {group_separate_};
-      group_separate_->setEnabled (!group.isEmpty ());
-      group_separate_->setChecked (own);
-    }
-  ui_->highlighting_list_view->setEnabled (group.isEmpty () || own);
 }

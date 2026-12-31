@@ -107,16 +107,6 @@ void FPlotter::MakeTimeStrs()                              //MakeTimeStrs
   }
 }
 
-int FPlotter::XfromTime(float t)                               //XfromFreq()
-{
-  return int(t*m_pixPerSecond);
-}
-
-float FPlotter::TimefromX(int x)                               //FreqfromX()
-{
-  return float(x/m_pixPerSecond);
-}
-
 void FPlotter::setPlotZero(int plotZero)                  //setPlotZero()
 {
   m_plotZero=plotZero;

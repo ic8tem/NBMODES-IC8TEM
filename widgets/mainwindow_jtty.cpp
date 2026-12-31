@@ -1859,7 +1859,4 @@ void MainWindow::initMMTTY(quint16 port) {
     QTimer::singleShot(3000, this, &MainWindow::switchToJttyAfterMmttyStartup);
 }
 
-MMTTYIF *MainWindow::getMmttyIf() const {
-    return m_mmttyif;
-}
 #endif

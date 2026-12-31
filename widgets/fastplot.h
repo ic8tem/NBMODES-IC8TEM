@@ -60,8 +60,6 @@ private slots:
 private:
 
   void MakeTimeStrs();
-  int XfromTime(float t);
-  float TimefromX(int x);
   qint64 RoundFreq(qint64 freq, int resolution);
 
   QPixmap m_ScalePixmap;

@@ -238,7 +238,6 @@ public:
   void error_check (int ret_code, QString const& doing) const;
   void set_conf (char const * item, char const * value);
   void set_conf_optional (char const * item, char const * value);
-  QByteArray get_conf (char const * item);
   Transceiver::MODE map_mode (rmode_t) const;
   rmode_t map_mode (Transceiver::MODE mode) const;
   std::tuple<vfo_t, vfo_t> get_vfos (bool for_split, bool split_ptt_active) const;
@@ -450,21 +449,6 @@ void HamlibTransceiver::impl::set_conf_optional (char const * item, char const *
       BOOST_LOG_SEV (*logger_, boost::log::trivial::warning)
         << "Hamlib: impostazione " << item << "=" << value << " non accettata da questa radio, si salta: " << e.what ();
     }
-}
-
-QByteArray HamlibTransceiver::impl::get_conf (char const * item)
-{
-  token_t token = rig_token_lookup (rig_.data (), item);
-  QByteArray value {128, '\0'};
-  if (RIG_CONF_END != token)	// only get if valid for rig model
-    {
-#if HAVE_HAMLIB_GET_CONF2
-      error_check (rig_get_conf2 (rig_.data (), token, value.data (), value.length ()), tr ("getting a configuration item"));
-#else
-      error_check (rig_get_conf (rig_.data (), token, value.data ()), tr ("getting a configuration item"));
-#endif
-    }
-  return value;
 }
 
 HamlibTransceiver::HamlibTransceiver (logger_type * logger,
