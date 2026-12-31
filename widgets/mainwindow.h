@@ -979,7 +979,7 @@ private:
                               bool haveFSpread, float fSpread, bool bDisplayPoints,
                               DecodeClassification const& classification,
                               bool hiddenByFilters);
-  QString calculateDistanceAndBearing(const DecodedText& dt);
+  QString calculateDistanceAndBearing(const DecodedText& dt, int * km = nullptr);   // km: 0 se la riga non ha un locatore
   void processSuperHoundVerification(const DecodedText& dt);
 
 private:

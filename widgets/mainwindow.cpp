@@ -4967,30 +4967,9 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
   // show distance and bearing for MSK144
   if ((!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide   // voce 145: Filtri, solo la vista
       && !nbmFoxQueueLeft ()) {   // voce 701: riga tardiva o del secondo canale SDR, non nella coda di chi chiama la Fox
-      QString distance;
-      QString deCall;
-      QString deGrid;
-      decodedtext.deCallAndGrid(deCall,deGrid);
-      if ((m_config.showDistance() || m_config.showAzimuth()) && deGrid.contains(MainWindow::grid_regexp)) {
-          double utch=0.0;
-          int nAz,nEl,nDmiles,nDkm,nHotAz,nHotABetter;
-          QString my_Grid = m_config.my_grid();
-          if (my_Grid.length() < 5) my_Grid = m_config.my_grid().left(4)+"mm";
-          QString de_Grid= deGrid.left(4)+"mm";
-          azdist_(const_cast <char *> (my_Grid.toLatin1().constData()),
-                  const_cast <char *> (de_Grid.toLatin1().constData()),&utch,
-                  &nAz,&nEl,&nDmiles,&nDkm,&nHotAz,&nHotABetter,(FCL)6,(FCL)6);
-          if (m_config.showDistance()) {
-              int nd=nDkm;
-              if(m_config.miles()) nd=nDmiles;
-              distance = QString::number(nd);
-              if(m_config.miles()) distance += " mi";
-              if(!m_config.miles()) distance += " km";
-          }
-          if (m_config.showAzimuth()) {
-              if (distance.length()) distance += " / ";
-              distance += QString::number(nAz) + "°";
-          }
+      int km = 0;
+      QString distance = calculateDistanceAndBearing (decodedtext, &km);
+      if (km > 0) {
           // NBMODES-IC8TEM (3/12): angoli HOT A/B per il puntamento d'antenna nei modi MS.
           // Metodo AMS (J. Richardson, "Some Notes and Equations for Forward Scatter",
           // riportata da DJ5HG), come in YA-MS e MSHV: l'hot spot classico sta a
@@ -4999,8 +4978,11 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
           // AMS (13 gradi a 1000 km, 11 a 1250, 10 a >=1500 km). A sinistra Hot A, a destra Hot B.
           // voce 403 (16/12): stessa funzione del rotore e della finestrella HOT (tabella AMS 203 intera, o la
           // distanza scritta a mano); prima qui 13 gradi fissi sotto 1000 km. Stesso locatore a 4+mm di prima.
+          QString deCall;
+          QString deGrid;
+          decodedtext.deCallAndGrid (deCall, deGrid);
           nbm::hot::Result hot;
-          if (nbm::hot::isMsMode (m_mode) && nDkm > 0 && nbmHotFor (de_Grid, &hot)) {
+          if (nbm::hot::isMsMode (m_mode) && nbmHotFor (deGrid.left (4) + "mm", &hot)) {
               if (distance.length()) distance += " / ";
               distance += QStringLiteral ("HOT A %1° B %2°").arg (nbm::hot::azInt (hot.azA)).arg (nbm::hot::azInt (hot.azB));
           }
@@ -22531,7 +22513,7 @@ void MainWindow::processSuperHoundVerification(const DecodedText& decodedtext0)
   updateHoundVerificationStyle ();
 }
 
-QString MainWindow::calculateDistanceAndBearing(const DecodedText& decodedtext)
+QString MainWindow::calculateDistanceAndBearing(const DecodedText& decodedtext, int * km)
 {
   QString distance;
   QString deCall;
@@ -22546,6 +22528,7 @@ QString MainWindow::calculateDistanceAndBearing(const DecodedText& decodedtext)
     azdist_(const_cast <char *> (my_Grid.toLatin1().constData()),
             const_cast <char *> (de_Grid.toLatin1().constData()),&utch,
             &nAz,&nEl,&nDmiles,&nDkm,&nHotAz,&nHotABetter,(FCL)6,(FCL)6);
+    if (km) *km = nDkm;
     if (m_config.showDistance()) {
         int nd=nDkm;
         if(m_config.miles()) nd=nDmiles;
