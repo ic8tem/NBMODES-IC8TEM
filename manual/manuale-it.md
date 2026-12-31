@@ -2761,6 +2761,8 @@ kHz.
 
 - **«Non vedo più File, Vista, Decodifica…»:** dalla 1.11.0 stanno tutti dentro **☰ Menu** (o Ctrl+Maiusc+M), in
   tutte le viste.
+- **«È sparito ☰ Menu»** (versioni fino alla 1.18.0, viste normale e JTDX): la casella **«Menù»** nella scheda dei comandi è
+  spenta, rimetti la spunta. Dalla 1.19.0 quella casella non c'è più e il menu si vede sempre.
 - **«Non vedo le pillole»:** sei nella vista compatta o MSHV. Ctrl+Maiusc+P esce dalla compatta, oppure **☰ › Vista ›
   Disposizione finestra › Vista normale**.
 - **«Il volume cambia da solo»:** dalla 1.11.0 la rotella sui cursori dei volumi e della potenza funziona solo dopo un
@@ -4225,8 +4227,7 @@ accende (il pulsante si colora), un altro clic spegne. Sono la stessa scelta del
 e lo stato resta cambiando vista. Il tasto destro accende o spegne il SuperFox (da H a SH e viceversa). Fuori dall'FT8
 restano in vista, spenti: un clic porta in FT8. Durante la trasmissione sono grigi. Dove si trovano:
 
-- vista normale: nella barra blu, accanto al pulsante **Fox/Hound**, che nelle finestre strette si accorcia in **Fox**; con
-  la barra dei menu nascosta, in una riga in alto a destra;
+- vista normale: nella barra blu, accanto al pulsante **Fox/Hound**, che nelle finestre strette si accorcia in **Fox**;
 - viste compatta, 1024 e MSHV: a destra della barra dei secondi, sotto la fascia in alto;
 - vista JTDX: fra i comandi, dove prima c'era il solo **H**.
 

@@ -2171,11 +2171,11 @@ namespace
   // Fuori (on = false) tornano a casa: la barra in cima ai volumi, Menu' e Watchdog nella riga 3 dopo BP. Va chiamata
   // con on = false anche prima che il display esca dalla finestra, se no se li porterebbe dietro.
   void nbmMsStatusExtras (QWidget * status, QBoxLayout * volRow, QBoxLayout * row3, QWidget * bypass, QWidget * bar,
-                          QWidget * menus, QWidget * wdl, QWidget * wd, QSpacerItem *& g1, QSpacerItem *& g2, bool on)
+                          QWidget * wdl, QWidget * wd, QSpacerItem *& g1, QSpacerItem *& g2, bool on)
   {
     auto * sl = status ? qobject_cast<QBoxLayout *> (status->layout ()) : nullptr;
-    if (!volRow || !row3 || !menus) return;
-    bool const there = sl && sl->indexOf (menus) >= 0;
+    if (!volRow || !row3) return;
+    bool const there = sl && g2 && sl->indexOf (g2) >= 0;   // voce 922: lo stacco g2 e' nella riga del display solo insieme ai comandi
     if (on == there || (on && !sl)) return;
     auto dropGap = [sl] (QSpacerItem *& g) {
         if (!g) return;
@@ -2199,7 +2199,7 @@ namespace
           }
         g2 = new QSpacerItem {12, 0, QSizePolicy::Fixed, QSizePolicy::Minimum};
         sl->insertItem (at++, g2);
-        for (QWidget * w : {menus, wdl, wd}) if (w) nbmMoveInto (w, sl, at++, Qt::AlignVCenter);
+        for (QWidget * w : {wdl, wd}) if (w) nbmMoveInto (w, sl, at++, Qt::AlignVCenter);
       }
     else
       {
@@ -2211,14 +2211,13 @@ namespace
             if (auto * sp = volRow->count () > 1 ? volRow->itemAt (1)->spacerItem () : nullptr)
               sp->changeSize (14, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);   // come addSpacing (14)
           }
-        // riga 3: CQ/73, BP, Menu', (12 px) Watchdog TX [min], ...
+        // riga 3: CQ/73, BP, Watchdog TX [min], ...
         int at = row3->indexOf (bypass);
         at = at < 0 ? 0 : at + 1;
-        nbmMoveInto (menus, row3, at);
         if (wdl && wd && sl && sl->indexOf (wdl) >= 0)
           {
-            nbmMoveInto (wdl, row3, at + 2);   // dopo lo spazio di 12 px
-            nbmMoveInto (wd, row3, at + 3);
+            nbmMoveInto (wdl, row3, at);
+            nbmMoveInto (wd, row3, at + 1);
           }
       }
     volRow->invalidate ();
@@ -3543,13 +3542,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                 if (m.modePanelLayout->direction () != d) m.modePanelLayout->setDirection (d);
                 nbm::card::regridForm (m.modeForm, fit.twoRows, 5);
               }
-            // «Menu'» in testa ai pulsanti dopo «Genera messaggi standard»; poi tutti sulla riga di Auto Seq, se entrano
-            if (m.cmdRow3 && m.cmdRow3->indexOf (ui->cbMenus) >= 0) nbmMoveInto (ui->cbMenus, m.cmdRow2b, 0);
+            // i pulsanti dopo «Genera messaggi standard» sulla riga di Auto Seq, se entrano
             int const all = nbm::card::itemNeed (m.cmdRow2) + nbm::card::itemNeed (m.cmdRow2b) + 2 * std::max (0, m.cmdRow2->spacing ());
             nbm::card::splitRow (m.cmdRow2, m.cmdRow2b, ui->genStdMsgsPushButton, nbmCmdOrder (), all > avail);
           }
-        else if (m.cmdRow3 && m.cmdRow2 && m.cmdRow2b && (m.cmdRow2->indexOf (ui->cbMenus) >= 0 || m.cmdRow2b->indexOf (ui->cbMenus) >= 0))
-          nbmMoveInto (ui->cbMenus, m.cmdRow3, 0);
         // margini e spaziature un po' piu' stretti nelle varianti basse (circa 35 px in meno)
         bool const two = m.tall >= 1 || tight;   // 13/12: anche la scheda stretta a tutta altezza
         int const sp = two ? 6 : 10;
@@ -3777,7 +3773,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       gear->setObjectName ("nbmHuntGear");
     }
 
-    // riga 3: Menu' (dal riquadro della banda: la tendina della banda e «S» non servono, le bande sono nella fascia in alto).
+    // riga 3: niente dal riquadro della banda (la tendina della banda e «S» non servono, le bande sono nella fascia in alto).
     // IC8TEM-Claude (16/12, voce 410): CQ/73 e BP si vedono nel blocco di ascolto; le caselle restano lo stato, in un
     // contenitore nascosto dalla disposizione: per nbm::shown contano solo il modo (setVisible di WSJT-X), come prima
     {
@@ -3798,13 +3794,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         band->setParent (more);
         band->hide ();
       }
-    detach (ui->cbMenus);
-    ui->cbMenus->setParent (more);
-    row3->addWidget (ui->cbMenus);
     {
       // watchdog TX sulla finestra principale (richiesta del 30/11): minuti senza attivita' prima di
       // fermare la trasmissione, 0 = spento; e' lo stesso valore di Impostazioni › Generale
-      row3->addSpacing (12);
       auto * wdl = label (tr ("Watchdog TX"), "nbmMuted", more);
       row3->addWidget (wdl);
       mk.wdLabel = wdl;   // voce 111
@@ -7169,7 +7161,6 @@ void MainWindow::nbmApplyTooltips ()
   tip (ui->sbF_High, tr ("Highest audio frequency searched by the decoder"));
   tip (ui->cbWorkDupes, tr ("Also answer stations already worked"));
   tip (ui->cbNoOwnCall, tr ("Do not show the decodes containing my call in Band activity"));
-  tip (ui->cbMenus, tr ("Show or hide the menu bar"));
   tip (ui->RoundRobin, tr ("Transmission sequence among the stations (round robin)"));
   tip (ui->WSPRfreqSpinBox, tr ("WSPR transmit audio frequency"));
   for (auto * b : {ui->pbSF1, ui->pbSF2, ui->pbSF3, ui->pbSF4, ui->pbSF5, ui->pbSF6, ui->pbSF7, ui->pbSF8})
@@ -7310,7 +7301,7 @@ void MainWindow::nbmApplyTooltips ()
                 check (width () == w && height () == h, QStringLiteral ("finestra %1x%2, chiesta %3x%4").arg (width ()).arg (height ()).arg (w).arg (h));
                 // la misura vera del testo la da' il foglio di stile, non qApp->font (): una etichetta della scheda
                 *lines << QStringLiteral ("       etichetta «Tx»: %1 %2 pt").arg (m_txFrequencyLabel ? m_txFrequencyLabel->font ().family () : QString {}).arg (m_txFrequencyLabel ? m_txFrequencyLabel->font ().pointSizeF () : -1);
-                check (ui->cbMenus->isVisible () && !ui->cbMenus->visibleRegion ().isEmpty (), QStringLiteral ("«Menu'» visibile"));
+                check (menuBar ()->isVisible (), QStringLiteral ("barra con ☰ Menu visibile"));
                 check (!ui->ignoreButton->isVisible () || ui->ignoreButton->width () >= nbm::shrink::minWidth (ui->ignoreButton, ui->ignoreButton->text ()),
                        QStringLiteral ("«Ignora» largo %1 px").arg (ui->ignoreButton->width ()));
                 auto * strip = findChild<QWidget *> (QStringLiteral ("nbmBandStrip"));
@@ -9558,7 +9549,7 @@ void MainWindow::nbmBuildCompact ()
     });
   ui->menuView->addAction (colorAct);
   // voce 400: Ctrl+Maiusc+M apre ☰ in ogni vista: dal pulsante della fascia se c'e', se no dalla barra in alto (o, con
-  // la barra tolta dalla casella «Menu», nell'angolo della finestra)
+  // la barra che non si vede, nell'angolo della finestra)
   auto * menuAct = new QAction {tr ("Open the ☰ menu"), this};
   menuAct->setObjectName (QStringLiteral ("nbmActOpenMenu"));
   menuAct->setShortcut (QKeySequence {QStringLiteral ("Ctrl+Shift+M")});
@@ -9714,7 +9705,7 @@ void MainWindow::nbmApplyMshvLayout (bool on)
   if (!on)
     {
       nbmMsStatusExtras (m_nbmPing ? m_nbmPing->findChild<QWidget *> (QStringLiteral ("nbmPingStatus")) : nullptr, mk.volRow, mk.cmdRow3,
-                         ui->cbBypass, mk.msBar, ui->cbMenus, mk.wdLabel, m_nbmWatchdogSpin, mk.msStatusGap1, mk.msStatusGap2, false);
+                         ui->cbBypass, mk.msBar, mk.wdLabel, m_nbmWatchdogSpin, mk.msStatusGap1, mk.msStatusGap2, false);
       nbmSplitCmdRow1 (mk.cmdHome, ui->QSO_controls_widget, ui->gridLayout_7, findChild<QWidget *> (QStringLiteral ("modeParameterPanel")),
                        findChild<QWidget *> (QStringLiteral ("modeParameterForm")), mk.bigRow, ui->stopButton, mk.row1FormGap, false);
       if (!mk.jtdxView && !mk.g19) nbmCapTxTabs (ui->tabWidget, ui->tx1, ui->txb1, mk.txColumn);
@@ -9908,9 +9899,8 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       put (ui->labDialFreq, 0, 1, 2);
       put (findChild<QWidget *> (QStringLiteral ("nbmBigClock")), 0, 3);
       put (findChild<QWidget *> (QStringLiteral ("nbmTxBox")), 0, 4);
-      // riga 1: banda, [Spot: fase 2], Menu, Tx Hz, Rapporto
+      // riga 1: banda, [Spot: fase 2], Tx Hz, Rapporto
       put (ui->bandComboBox, 1, 0);
-      put (ui->cbMenus, 1, 2);
       put (ui->TxFreqSpinBox, 1, 3);
       put (ui->rptSpinBox, 1, 4);
       // riga 2: DX Call, Locatore DX, [▲▼: fase 2], [CL: fase 3], Hound
@@ -10077,11 +10067,10 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         sync ();
         lock ();
         mk.jtdxSyncs << sync << lock;
-        for (QWidget * w : std::initializer_list<QWidget *> {ui->bandComboBox, spot, ui->cbMenus}) g->removeWidget (w);
+        for (QWidget * w : std::initializer_list<QWidget *> {ui->bandComboBox, spot}) g->removeWidget (w);
         h->addWidget (ui->bandComboBox, 1);
         h->addWidget (mode, 1);
         h->addWidget (spot);
-        h->addWidget (ui->cbMenus);
         g->addWidget (cell, jr (1), 0, 1, 3);
       }
       // riga 2: ▲ = Tx come Rx, ▼ = Rx come Tx (i due pulsanti di WSJT-X accanto a Tx e Rx)
@@ -11289,7 +11278,7 @@ void MainWindow::nbmMshvSyncContent ()
     {
       // IC8TEM-Claude (12/12, IZ7NLJ): barra di livello, Menu' e Watchdog tornano nella scheda prima che il display esca
       nbmMsStatusExtras (m_nbmPing->findChild<QWidget *> (QStringLiteral ("nbmPingStatus")), mk.volRow, mk.cmdRow3, ui->cbBypass,
-                         mk.msBar, ui->cbMenus, mk.wdLabel, m_nbmWatchdogSpin, mk.msStatusGap1, mk.msStatusGap2, false);
+                         mk.msBar, mk.wdLabel, m_nbmWatchdogSpin, mk.msStatusGap1, mk.msStatusGap2, false);
       nbmMshvTighten (m_nbmPing, false);
       if (mk.mshvTop) mk.mshvTop->layout ()->removeWidget (m_nbmPing);
       m_nbmPing->hide ();
@@ -15010,14 +14999,12 @@ void MainWindow::nbmPlaceSideExtra (NbmMockup& mk, bool volsSide)
       for (auto * r : {mk.sideRowA, mk.sideRowB})
         for (int i = r->count () - 1; i >= 0; --i)
           if (!r->itemAt (i)->widget ()) delete r->takeAt (i);
-      // riga 3: ... Menu', (12 px) Watchdog TX [min], riempitivo, W&P, Caccia W&P+, ⚙
+      // riga 3: Watchdog TX [min], riempitivo, W&P, Caccia W&P+, ⚙
       // (solo se sono davvero sotto i volumi: nella MSHV possono stare nella riga «TX:» del display, nbmMsStatusExtras)
       if (wdl && wd && (mk.sideRowB->indexOf (wdl) >= 0 || mk.volRow2->indexOf (wdl) >= 0))   // 13/12: anche accanto a Vol TX
         {
-          int at = row3->indexOf (ui->cbMenus);
-          at = at < 0 ? 0 : at + 2;   // dopo lo spazio di 12 px
-          move (wdl, static_cast<QBoxLayout *> (row3), at);
-          move (wd, static_cast<QBoxLayout *> (row3), at + 1);
+          move (wdl, static_cast<QBoxLayout *> (row3), 0);
+          move (wd, static_cast<QBoxLayout *> (row3), 1);
         }
       move (wp, static_cast<QBoxLayout *> (row3));
       move (hunt, static_cast<QBoxLayout *> (row3));
@@ -15036,12 +15023,11 @@ void MainWindow::nbmPlaceSideExtra (NbmMockup& mk, bool volsSide)
 }
 
 // I pulsanti della riga di Auto Seq dopo «Genera messaggi standard», nell'ordine: quelli che nella scheda stretta vanno sulla
-// seconda riga. «Menu'» ne fa parte solo quando placeVolRows ce l'ha portato (voce 554); splitRow sposta solo chi c'e'
+// seconda riga; splitRow sposta solo chi c'e'
 QList<QWidget *> MainWindow::nbmCmdOrder () const
 {
   auto const& mk = *m_nbmMock;
-  return {ui->cbMenus,
-          mk.qsoCard ? mk.qsoCard->findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")) : nullptr,
+  return {mk.qsoCard ? mk.qsoCard->findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")) : nullptr,
           m_nbmCqDirCombo.data (),   // voce 529: il CQ selettivo segue «Macro»
           ui->logQSOButton, ui->EraseButton, ui->ignoreButton, ui->ClrAvgButton, ui->sbEchoAvg};
 }
@@ -15333,7 +15319,7 @@ void MainWindow::nbmSetCardCompact (int level)
       // senza questa protezione FT8 -> WSPR -> FT8 in JTDX (nbmRefreshWspr) lo riportava a tre righe (difetto della voce 98)
       if (!mk.jtdxView && !mk.g19) nbmCapTxTabs (ui->tabWidget, ui->tx1, ui->txb1, mk.txColumn);
       QWidget * const status = m_nbmPing && m_nbmPing->embedded () ? m_nbmPing->findChild<QWidget *> (QStringLiteral ("nbmPingStatus")) : nullptr;
-      nbmMsStatusExtras (status, mk.volRow, mk.cmdRow3, ui->cbBypass, mk.msBar, ui->cbMenus, mk.wdLabel, m_nbmWatchdogSpin,
+      nbmMsStatusExtras (status, mk.volRow, mk.cmdRow3, ui->cbBypass, mk.msBar, mk.wdLabel, m_nbmWatchdogSpin,
                          mk.msStatusGap1, mk.msStatusGap2, mshvWide && status);
     }
     // IZ7NLJ, seconda parte: nella MSHV, comandi sotto Tx1-Tx6 e scheda larga (compattazioni 0, 1 e 2), la riga 3 in coda

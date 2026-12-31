@@ -54,33 +54,10 @@ void MainWindow::writeSettings()
   // IC8TEM-Claude (17/12, voce 464): misura e posizione del display MS a parte, se l'operatore le ha cambiate da quando e' aperto
   if (m_nbmPing) m_nbmPing->flushGeometry ();
   m_settings->beginGroup("MainWindow");
-  if (ui->actionSWL_Mode->isChecked ())
-    {
-      m_settings->setValue ("SWLView", true);
-      m_settings->setValue ("ShowMenus", ui->cbMenus->isChecked ());
-      m_settings->setValue ("geometry", geometries ()[0]);
-      m_settings->setValue ("SWLModeGeometry", saveGeometry ());
-      m_settings->setValue ("geometryNoControls", geometries ()[2]);
-    }
-  else
-    {
-      if (ui->cbMenus->isChecked())
-        {
-          m_settings->setValue ("SWLView", ui->actionSWL_Mode->isChecked ());
-          m_settings->setValue ("ShowMenus", true);
-          m_settings->setValue ("geometry", saveGeometry ());
-          m_settings->setValue ("SWLModeGeometry", geometries ()[1]);
-          m_settings->setValue ("geometryNoControls", geometries ()[2]);
-        }
-      else
-        {
-          m_settings->setValue ("SWLView", ui->actionSWL_Mode->isChecked ());
-          m_settings->setValue ("ShowMenus", false);
-          m_settings->setValue ("geometry", geometries ()[0]);
-          m_settings->setValue ("SWLModeGeometry", geometries ()[1]);
-          m_settings->setValue ("geometryNoControls", saveGeometry ());
-        }
-    }
+  bool const swl = ui->actionSWL_Mode->isChecked ();
+  m_settings->setValue ("SWLView", swl);
+  m_settings->setValue ("geometry", swl ? geometries ()[0] : saveGeometry ());
+  m_settings->setValue ("SWLModeGeometry", swl ? saveGeometry () : geometries ()[1]);
   m_settings->setValue ("state", saveState ());
   m_settings->setValue("MRUdir", m_path);
   m_settings->setValue("TxFirst",m_txFirst);
@@ -324,16 +301,19 @@ void MainWindow::readSettings()
   bool const nbmFirstStartMax = nbm::firststart::maximizeOnFirstStart (
       m_settings->contains ("geometry") && !m_settings->value ("geometry").toByteArray ().isEmpty (),
       qEnvironmentVariable ("NBM_NO_FIRSTMAX") == QLatin1String ("1"));
-  std::array<QByteArray, 3> the_geometries;
+  // voce 922: chi aveva la barra dei menu tolta (casella «Menus» di WSJT-X, che non c'e' piu') la ritrova, con la misura della
+  // finestra che usava
+  if (!m_settings->value ("ShowMenus", true).toBool () && m_settings->contains ("geometryNoControls"))
+    m_settings->setValue ("geometry", m_settings->value ("geometryNoControls"));
+  m_settings->remove ("ShowMenus");
+  m_settings->remove ("geometryNoControls");
+  std::array<QByteArray, 2> the_geometries;
   the_geometries[0] = m_settings->value ("geometry", saveGeometry ()).toByteArray ();
   the_geometries[1] = m_settings->value ("SWLModeGeometry", saveGeometry ()).toByteArray ();
-  the_geometries[2] = m_settings->value ("geometryNoControls", saveGeometry ()).toByteArray ();
   auto SWL_mode = m_settings->value ("SWLView", false).toBool ();
-  auto show_menus = m_settings->value ("ShowMenus", true).toBool ();
   ui->actionSWL_Mode->setChecked (SWL_mode);
-  ui->cbMenus->setChecked (show_menus);
   ui->cbLowerCase->setChecked(m_settings->value("JTTY_LowerCase",false).toBool());
-  auto current_view_mode = SWL_mode ? 1 : show_menus ? 0 : 2;
+  auto current_view_mode = SWL_mode ? 1 : 0;
   change_layout (current_view_mode);
   geometries (current_view_mode, the_geometries);
   if (nbmFirstStartMax)

@@ -231,7 +231,6 @@ namespace nbm
         {"Common/BandHopping", "Common/BandHopping", Conv::Same, Operating},
         {"Common/UploadSpots", "Common/UploadSpots", Conv::Same, Operating},
         {"Common/NoOwnCallWSPR", "Common/NoOwnCall", Conv::Same, Operating},
-        {"MainWindow/ShowMenus", "MainWindow/ShowMenus", Conv::Same, Operating},
         // IC8TEM-Claude (17/12, voce 465): liste Wanted di JTDX -> elenco Ricercati (C7, menu Strumenti)
         {"MainWindow/WantedCallCommaList", "NBM/Wanted+", Conv::Wanted, Operating},
         {"MainWindow/WantedPrefixCommaList", "NBM/Wanted+", Conv::Wanted, Operating},

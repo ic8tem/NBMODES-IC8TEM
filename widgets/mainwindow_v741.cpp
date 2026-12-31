@@ -14,6 +14,7 @@
 #include <QGridLayout>
 #include <QLabel>
 #include <QMenu>
+#include <QMenuBar>
 #include <QMouseEvent>
 #include <QPushButton>
 #include <QScrollArea>
@@ -516,6 +517,12 @@ void MainWindow::nbmV741Check (QString const& file)
         };
     };
   auto mode = [this] (QAction * a) {return [a] {QTimer::singleShot (0, a, [a] {if (!a->isChecked ()) a->trigger ();});};};
+  // voce 922: il menu si vede sempre, dalla barra blu o dal pulsante ☰ della fascia, e niente casella per toglierlo
+  auto menuHere = [=] (QString const& w) {
+      auto * ham = findChild<QToolButton *> (QStringLiteral ("nbmHamburger"));
+      check (w + QStringLiteral (": ☰ in vista"), (menuBar ()->isVisible () && menuBar ()->height () > 8) || (ham && ham->isVisible () && !ham->visibleRegion ().isEmpty ()));
+      check (w + QStringLiteral (": niente casella «Menu»"), !findChild<QWidget *> (QStringLiteral ("cbMenus")));
+    };
   auto jtdx = [=] (bool ms) {
       return [=] {
           nbmDropAlerts (true);
@@ -525,7 +532,7 @@ void MainWindow::nbmV741Check (QString const& file)
           auto * mc = findChild<QComboBox *> (QStringLiteral ("nbmJtdxMode"));
           seen (w, mc, true);
           seen (w, ui->bandComboBox, true);
-          seen (w, ui->cbMenus, true);
+          menuHere (w);
           seen (w, child ("nbmJtdxSpot"), true);
           check (w + QStringLiteral (": tendina Modo «%1»").arg (mc ? mc->currentText () : QString {}), mc && mc->currentText () == (ms ? "MSK144" : "FT8"));
           if (mc)
@@ -638,7 +645,7 @@ void MainWindow::nbmV741Check (QString const& file)
         auto * bo = child ("nbmJtdxBottom");
         bool home = true;
         for (QWidget * x : std::initializer_list<QWidget *> {ui->ignoreButton, ui->sbFtol, ui->sbTR, ui->cbShMsgs, ui->lookupButton,
-                                                             ui->bandComboBox, ui->cbMenus})
+                                                             ui->bandComboBox})
           home = home && !(jt && jt->isAncestorOf (x)) && !(bo && bo->isAncestorOf (x)) && layoutOf (x->parentWidget ()->layout (), x);
         check (QStringLiteral ("Normale: comandi veri tornati al loro posto"), home);
         check (QStringLiteral ("Normale: niente tendina Modo della vista JTDX"), !child ("nbmJtdxMode") && !child ("nbmJtdxBandMode"));
@@ -667,17 +674,16 @@ void MainWindow::nbmV741Check (QString const& file)
             st->dx = Choice::SuperHound;
           }
       } << view ("nbmActViewCompact") << hound (QStringLiteral ("H/SH compatta"), Choice::Hound)
+         << [=] {menuHere (QStringLiteral ("Compatta"));}
          << view ("nbmActView1024") << hound (QStringLiteral ("H/SH 1024"), Choice::SuperHound)
-         << [=] {ui->cbMenus->setChecked (false);} << [=] {ui->cbMenus->setChecked (true);}
-         << [=] {pairIn (QStringLiteral ("H/SH 1024, barra dei menu tolta e rimessa"));}
+         << [=] {menuHere (QStringLiteral ("1024"));}
          << view ("nbmActViewMshv") << hound (QStringLiteral ("H/SH MSHV"), Choice::Hound)
+         << [=] {menuHere (QStringLiteral ("MSHV"));}
          << view ("nbmActViewNormal") << hound (QStringLiteral ("H/SH normale"), Choice::SuperHound)
          << [=] {
         seen (QStringLiteral ("H/SH normale"), m_nbmDxpedHeaderBtn, true);
-        ui->cbMenus->setChecked (false);
-      } << hound (QStringLiteral ("H/SH normale senza barra dei menu"), Choice::Hound)
-         << [=] {
-        ui->cbMenus->setChecked (true);
+        menuHere (QStringLiteral ("Normale"));
+      } << [=] {
         ui->actionSWL_Mode->trigger ();
       } << hound (QStringLiteral ("H/SH normale SWL"), Choice::Off)
          << [=] {ui->actionSWL_Mode->trigger ();}

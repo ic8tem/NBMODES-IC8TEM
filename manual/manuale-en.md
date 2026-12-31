@@ -2352,6 +2352,8 @@ beside the digits, type `144.360`, OK. To go back down by 10 kHz, just turn the 
 
 - **«I can no longer see File, View, Decode…»:** since 1.11.0 they are all inside **☰ Menu** (or Ctrl+Shift+M), in
   every view.
+- **«☰ Menu has gone»** (versions up to 1.18.0, normal and JTDX views): the **«Menus»** box in the command card is off, tick it
+  again. Since 1.19.0 that box is gone and the menu is always in sight.
 - **«I cannot see the pills»:** you are in the compact or MSHV view. Ctrl+Shift+P leaves the compact view, or use **☰ ›
   View › Main window arrangement › Normal view**.
 - **«The volume changes by itself»:** since 1.11.0 the wheel on the volume and power sliders works only after a click;
@@ -3801,8 +3803,7 @@ DXpedition menu: the same rules apply and the state stays when you change view. 
 H to SH and back). Outside FT8 they stay in sight, off: a click switches to FT8. During transmission they are greyed out.
 Where they are:
 
-- normal view: in the blue bar, next to the **Fox/Hound** button, which in narrow windows is shortened to **Fox**; with the
-  menu bar hidden, in a row at the top right;
+- normal view: in the blue bar, next to the **Fox/Hound** button, which in narrow windows is shortened to **Fox**;
 - compact, 1024 and MSHV views: to the right of the seconds bar, below the strip at the top;
 - JTDX view: among the controls, where there used to be only **H**.
 

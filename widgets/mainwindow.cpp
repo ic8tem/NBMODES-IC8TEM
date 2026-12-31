@@ -3309,8 +3309,7 @@ void MainWindow::configureModeControlsLayout()
                         static_cast<QWidget *> (ui->DecodeButton),
                         static_cast<QWidget *> (ui->autoButton),
                         static_cast<QWidget *> (ui->stopTxButton),
-                        static_cast<QWidget *> (ui->tuneButton),
-                        static_cast<QWidget *> (ui->cbMenus)})
+                        static_cast<QWidget *> (ui->tuneButton)})
     {
       ui->horizontalLayout_2->setAlignment (widget, Qt::AlignVCenter);
     }
@@ -7513,16 +7512,13 @@ void MainWindow::change_layout (std::size_t n)
       trim_view (false);        // ensure we can switch back
       break;
 
-    case 2:                     // hide menus view
-      ui->menuBar->hide ();
-      ui->lower_panel_widget->show ();
-      trim_view (true);
-      break;
-
     default:                    // normal view
-      ui->menuBar->setVisible (ui->cbMenus->isChecked ());
+      // IC8TEM-Claude (31/12, voce 922, IC8TEM: «togli direttamente questa opzione: voglio sempre vedere il menu almeno col
+      // pulsante con tre lineette orizzontali»; IK0NHT, 1.18.0): via la casella «Menus» di WSJT-X, spenta con un clic toglieva
+      // la barra anche ai riavvii. La barra c'e' sempre; dove una vista la nasconde (compatta, 1024, MSHV) c'e' il pulsante ☰
+      ui->menuBar->show ();
       ui->lower_panel_widget->show ();
-      trim_view (!ui->cbMenus->isChecked ());
+      trim_view (false);
       break;
     }
   nbmSyncLowerPanel ();   // NBMODES-IC8TEM: la scheda del bozzetto segue la vista (SWL la nasconde)
@@ -7585,7 +7581,7 @@ bool MainWindow::pendingCqAutoRespondIntent() const
 
 void MainWindow::on_actionSWL_Mode_triggered (bool checked)
 {
-  select_geometry (checked ? 1 : ui->cbMenus->isChecked () ? 0 : 2);
+  select_geometry (checked ? 1 : 0);
 }
 
 // IC8TEM-Claude (17/12, voce 460, verifica 451 R3-9, IC8TEM: «Filtrare davvero»): nella vista SWL la casella «Solo CQ/73»
@@ -15550,8 +15546,6 @@ void MainWindow::updateMainWindowAccessibility()
   if (ui->bandComboBox->lineEdit ()) ui->bandComboBox->lineEdit ()->setAccessibleName (tr ("Operating band text"));
   ui->outAttenuation->setAccessibleName (tr ("Transmit power attenuation"));
   ui->outAttenuation->setAccessibleDescription (tr ("Adjust transmit drive attenuation."));
-  ui->cbMenus->setAccessibleName (tr ("Menus"));
-  ui->cbMenus->setAccessibleDescription (tr ("Show or hide the menu bar."));
   ui->readFreq->setAccessibleName (tr ("Rig control status"));
   ui->labDialFreq->setAccessibleName (tr ("USB dial frequency"));
   ui->houndButton->setAccessibleName (tr ("Hound mode"));
@@ -15645,7 +15639,7 @@ void MainWindow::registerMainWindowFocusControls()
     ui->decodedTextBrowser, ui->decodedTextBrowser2, ui->cbCQonly, ui->cbBypass,
     ui->logQSOButton, ui->stopButton, ui->monitorButton, ui->EraseButton,
     ui->ClrAvgButton, ui->DecodeButton, ui->autoButton, ui->stopTxButton,
-    ui->tuneButton, ui->cbMenus, ui->sbNB, ui->bandComboBox,
+    ui->tuneButton, ui->sbNB, ui->bandComboBox,
     ui->pb160, ui->pb80, ui->pb60, ui->pb40, ui->pb30, ui->pb20,
     ui->pb17, ui->pb15, ui->pb12, ui->pb10, ui->pb8, ui->pb6,
     ui->pb4, ui->pb2, ui->pb70, ui->pb50, ui->pb144, ui->pb220,
@@ -15961,7 +15955,7 @@ void MainWindow::WSPR_config(bool b)
   if(m_mode=="JTTY") ui->controls_stack_widget->setCurrentIndex(1);
   ui->QSO_controls_widget->setVisible (!b);
   ui->DX_controls_widget->setVisible (!b or (m_mode=="Echo"));
-  ui->lh_decodes_title_label->setVisible(!b and ui->cbMenus->isChecked());
+  ui->lh_decodes_title_label->setVisible(!b);
   ui->logQSOButton->setVisible(!b);
   updateDecodeControls ();
   bool bFST4W=(m_mode=="FST4W");
@@ -19372,11 +19366,6 @@ void MainWindow::updateHoundVerificationStyle ()
     {
       ui->labDXped->setStyleSheet ("QLabel {background-color: red; color: white;}");
     }
-}
-
-void MainWindow::on_cbMenus_toggled(bool b)
-{
-  select_geometry (!b ? 2 : ui->actionSWL_Mode->isChecked () ? 1 : 0);
 }
 
 void MainWindow::on_cbAutoSeq_toggled(bool b)

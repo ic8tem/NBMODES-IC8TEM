@@ -1175,16 +1175,6 @@
            </property>
           </widget>
          </item>
-         <item>
-          <widget class="QCheckBox" name="cbMenus">
-           <property name="text">
-            <string>Menus</string>
-           </property>
-           <property name="checked">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
         </layout>
        </item>
        <item>
@@ -6953,7 +6943,6 @@ QPushButton[state=&quot;ok&quot;] {
   <tabstop>autoButton</tabstop>
   <tabstop>stopTxButton</tabstop>
   <tabstop>tuneButton</tabstop>
-  <tabstop>cbMenus</tabstop>
   <tabstop>cbCQonly</tabstop>
   <tabstop>cbBypass</tabstop>
   <tabstop>sbNB</tabstop>

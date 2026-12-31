@@ -303,7 +303,7 @@ class MMTTYIF;
 #include "widgets/NbmTxIdle.hpp"   // voce 699: niente TX a vuoto o inattesa
 
 class MainWindow
-  : public MultiGeometryWidget<3, QMainWindow>
+  : public MultiGeometryWidget<2, QMainWindow>
 {
   Q_OBJECT;
 
@@ -845,7 +845,6 @@ private slots:
   void on_cbShMsgs_toggled(bool b);
   void on_cbSWL_toggled(bool b);
   void on_cbTx6_toggled(bool b);
-  void on_cbMenus_toggled(bool b);
   void on_cbAutoSeq_toggled(bool b);
   void on_cbLowerCase_toggled(bool);
   void networkError (QString const&);
@@ -3773,7 +3772,6 @@ private:
   DisplayManual m_manual;
   QHash<QString, QVariant> m_pwrBandTxMemory; // Remembers power level by band
   QHash<QString, QVariant> m_pwrBandTuneMemory; // Remembers power level by band for tuning
-  QByteArray m_geometryNoControls;
   QVector<double> m_phaseEqCoefficients;
   bool m_block_udp_status_updates;
   bool m_useDarkStyle;
