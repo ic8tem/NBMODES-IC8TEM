@@ -138,6 +138,10 @@ private:
     QCOMPARE (capStart (from, today.addDays (1)), from);              // la data promessa non si sposta
     QVERIFY (capMayDelete (from, today.addDays (3)) && capMayDelete (from, today.addDays (60)));
     QCOMPARE (capStart (QDate {2099, 1, 1}, today), today.addDays (3));   // promessa fatta con l'orologio sbagliato
+    // orologio tornato al 2010, poi corretto: la promessa di allora non vale
+    QVERIFY (!capDayOk (QDate {2010, 1, 1}) && !capDayOk ({}) && capDayOk (today));
+    QVERIFY (!capMayDelete (QDate {2010, 1, 4}, today));
+    QCOMPARE (capStart (QDate {2010, 1, 4}, today), today.addDays (3));
     QTemporaryDir dir;
     QSettings s {dir.filePath ("prova.ini"), QSettings::IniFormat};
     qint64 const gb = qint64 {1024} * 1024 * 1024;

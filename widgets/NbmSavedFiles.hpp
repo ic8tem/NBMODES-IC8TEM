@@ -88,16 +88,20 @@ namespace nbm
       return qint64 {qBound (0, settings.value (QStringLiteral ("NBM/WavCapGB"), int (defaultCapGB)).toInt (), 100000)} * 1024 * 1024 * 1024;
     }
 
+    // revisione: con la batteria dell'orologio scarica il PC parte da anni fa. Una promessa fatta con quella data scadrebbe
+    // appena l'ora si corregge: non si fa, e se c'e' non vale
+    inline bool capDayOk (QDate const& day) {return day.isValid () && day >= QDate {2027, 1, 1};}
+
     // giorno da cui si puo' togliere. from = quello gia' promesso all'operatore (non valido = mai avvisato). Un giorno
     // troppo lontano viene da un orologio sbagliato: si rifa'
     inline QDate capStart (QDate const& from, QDate const& today)
     {
       auto const latest = today.addDays (capNoticeDays);
-      return from.isValid () && from <= latest ? from : latest;
+      return capDayOk (from) && from <= latest ? from : latest;
     }
     inline bool capMayDelete (QDate const& from, QDate const& today)
     {
-      return from.isValid () && today.isValid () && from <= today;
+      return capDayOk (from) && today.isValid () && from <= today;
     }
 
     struct SavedWav

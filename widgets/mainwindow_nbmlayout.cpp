@@ -5867,9 +5867,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         a->setChecked (gb == curGB);
         spaceGroup->addAction (a);
         connect (a, &QAction::triggered, this, [this, gb] {
+            if (gb == m_settings->value ("NBM/WavCapGB", int (nbm::savedfiles::defaultCapGB)).toInt ()) return;
             m_settings->setValue ("NBM/WavCapGB", gb);
-            // scelta dell'operatore: vale subito, senza i giorni di avviso (come i giorni qui sopra, voce 514)
-            m_settings->setValue ("NBM/WavCapFrom", QDate::currentDate ().toString (Qt::ISODate));
+            // revisione: un clic sbagliato (1 GB invece di 100) non deve cancellare subito: col limite nuovo si riparte
+            // dall'avviso e dai suoi giorni
+            m_settings->remove ("NBM/WavCapFrom");
             nbmClearAlert (QStringLiteral ("wav-cap"));
             LOG_INFO ("WAV salvati: spazio massimo " << (gb ? QString::number (gb) + " GB" : QString {"senza limite"}));
             nbmPruneSavedWav ();
@@ -20525,7 +20527,7 @@ void MainWindow::nbmPruneSavedWav ()
   // IC8TEM-Claude (1/1/2027, voce 932): il tetto toglie solo dal giorno detto nell'avviso; prima si misura soltanto
   nbm::savedfiles::Cap cap;
   cap.bytes = nbm::savedfiles::capBytes (*m_settings);
-  cap.mayDelete = nbm::savedfiles::capMayDelete (QDate::fromString (m_settings->value ("NBM/WavCapFrom").toString (), Qt::ISODate), today);
+  cap.mayDelete = nbm::savedfiles::capMayDelete (nbmWavCapFrom (m_config.save_directory ().absolutePath ()), today);
   if (!m_fnameWE.isEmpty ()) cap.inUse = QFileInfo {m_fnameWE}.fileName () + QStringLiteral (".wav");
   if (days <= 0 && cap.bytes <= 0) return;
   if (m_nbmLowDiskWatch && m_nbmLowDiskWatch->isRunning ())   // mai insieme alla pulizia del disco quasi pieno
@@ -20548,7 +20550,7 @@ void MainWindow::nbmPruneSavedWav ()
           if (r.capRemoved)
             LOG_INFO ("WAV salvati: oltre lo spazio massimo (" << r.capTotal / 1048576 << " MB), tolti i " << r.capRemoved
                       << " piu' vecchi (" << r.capFreed / 1048576 << " MB) da " << r.dir);
-          if (r.capOver && !m_nbmWavPruneAgain) nbmWavCapNotice (r.capTotal);
+          if (r.capOver && !m_nbmWavPruneAgain) nbmWavCapNotice (r.capTotal, r.dir);
           if (m_nbmWavPruneAgain)
             {
               m_nbmWavPruneAgain = false;
@@ -20561,14 +20563,26 @@ void MainWindow::nbmPruneSavedWav ()
 
 // IC8TEM-Claude (1/1/2027, voce 932, «chi aggiorna e ha gia' piu' di 5 GB va avvisato prima della prima cancellazione»):
 // il giorno promesso si scrive insieme all'avviso, che torna una volta al giorno finche' non arriva
-void MainWindow::nbmWavCapNotice (qint64 totalBytes)
+// Revisione: la promessa vale per la cartella di cui si e' detto. Scelto un archivio come cartella dei salvati, si riavvisa
+QDate MainWindow::nbmWavCapFrom (QString const& dir) const
+{
+  if (m_settings->value ("NBM/WavCapDir").toString () != dir) return {};
+  return QDate::fromString (m_settings->value ("NBM/WavCapFrom").toString (), Qt::ISODate);
+}
+
+void MainWindow::nbmWavCapNotice (qint64 totalBytes, QString const& dir)
 {
   auto const today = QDate::currentDate ();
   qint64 const cap = nbm::savedfiles::capBytes (*m_settings);
-  auto const saved = QDate::fromString (m_settings->value ("NBM/WavCapFrom").toString (), Qt::ISODate);
-  if (cap <= 0 || nbm::savedfiles::capMayDelete (saved, today) || m_nbmWavCapSaid == today) return;
+  auto const saved = nbmWavCapFrom (dir);
+  if (cap <= 0 || !nbm::savedfiles::capDayOk (today) || nbm::savedfiles::capMayDelete (saved, today)) return;
   auto const from = nbm::savedfiles::capStart (saved, today);
-  if (from != saved) m_settings->setValue ("NBM/WavCapFrom", from.toString (Qt::ISODate));
+  if (from == saved && m_nbmWavCapSaid == today) return;
+  if (from != saved)
+    {
+      m_settings->setValue ("NBM/WavCapFrom", from.toString (Qt::ISODate));
+      m_settings->setValue ("NBM/WavCapDir", dir);
+    }
   m_nbmWavCapSaid = today;
   auto const gb = [] (qint64 b, int decimals) {return QLocale {}.toString (b / (1024. * 1024. * 1024.), 'f', decimals);};
   LOG_WARN ("WAV salvati: " << totalBytes / 1048576 << " MB, oltre lo spazio massimo di " << cap / 1048576

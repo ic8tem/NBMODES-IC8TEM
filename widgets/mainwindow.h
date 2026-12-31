@@ -2511,7 +2511,8 @@ private:
   void nbmSaveFamilyWindows (QString const& family);
   void nbmRestoreFamilyWindows (QString const& family);
   void nbmPruneSavedWav ();
-  void nbmWavCapNotice (qint64 totalBytes);          // voce 932
+  void nbmWavCapNotice (qint64 totalBytes, QString const& dir);   // voce 932
+  QDate nbmWavCapFrom (QString const& dir) const;    // giorno promesso per questa cartella; non valido = mai avvisato
   // IC8TEM-Claude (22/12, voce 566, punto 2): la pulizia gira in un thread suo, una alla volta e mai insieme a quella del
   // disco quasi pieno (voce 494)
   nbm::savedfiles::Pruner m_nbmWavPruner;

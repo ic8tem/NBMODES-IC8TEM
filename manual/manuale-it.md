@@ -7341,7 +7341,8 @@ Le pulizie sono:
 - **☰ › File › Salva › Rimuovi i file salvati dopo 30 giorni** (spenta di serie).
 
 **Se hai già più di 5 GB**, la prima volta NBMODES non cancella niente: il riquadro rosso **WAV salvati** dice quanto occupano
-e da che giorno comincia, tre giorni dopo. Per tenerli tutti scegli **Nessun limite**. Quello che scegli nel menu vale subito.
+e da che giorno comincia, tre giorni dopo. Per tenerli tutti scegli **Nessun limite**. Se cambi il limite o la cartella dei
+salvati, l'avviso e i tre giorni ripartono.
 I WAV dell'ultima ora e quelli di sola lettura non si toccano.
 
 **Dalla 1.11.0 cancellano solo i file che il programma stesso ha salvato**, riconosciuti dal nome: `aammgg_hhmmss.wav`,

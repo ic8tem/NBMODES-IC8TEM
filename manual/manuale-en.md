@@ -6573,8 +6573,8 @@ The cleanings are:
 - **☰ › File › Save › Remove saved files after 30 days** (off by default).
 
 **If you already have more than 5 GB**, the first time NBMODES deletes nothing: the red box **Saved WAV files** says how much
-they take and from which day it starts, three days later. To keep them all choose **No limit**. What you choose in the menu
-applies at once. The WAV files of the last hour and the read-only ones are not touched.
+they take and from which day it starts, three days later. To keep them all choose **No limit**. If you change the limit or
+the folder of the saved files, the warning and the three days start again. The WAV files of the last hour and the read-only ones are not touched.
 
 **Since 1.11.0 they delete only the files that the program itself saved**, recognised by their name: `yymmdd_hhmmss.wav`,
 `yymmdd_hhmm.wav` and `yymmdd_hhmm.c2`, `yymmdd_hhmmss_S.wav` (dual listening) and, for the days and for the maximum space, the pieces of
