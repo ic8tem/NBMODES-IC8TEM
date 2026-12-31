@@ -96,7 +96,11 @@ contains
       integer iseg1,iseg2,nnbmsub,inbm,nprima
       integer nbmtone(103,100)
       real nbmf(100),nbmt(100)
-      real, allocatable, save :: dd0(:)
+      real, allocatable, save :: dd0(:)       ! voce 814: audio originale meno i primi nnbmtolti segnali letti
+      integer nnbmtolti
+      integer*1 togli(103,MAXCAND)            ! segnali da togliere da dd, solo se dd serve ancora
+      real toglif(MAXCAND),toglit(MAXCAND)
+      integer ntogli
 
       data first/.true./
       data     mcq/0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0/
@@ -248,6 +252,8 @@ contains
       if(.not.allocated(dd0)) allocate(dd0(NMAX))
       dd0=dd
       nnbmsub=0
+      nnbmtolti=0
+      ntogli=0
       nprima=-1
       do isp = 1,nsp+4
          ! voce 918: il motore sensibile e' l'ultimo (era prima dei giri della 814, che leggono quasi tutto da soli e senza «?»)
@@ -255,6 +261,7 @@ contains
          lnbmlate=isp.gt.nsp .and. .not.lnbmsens
          if(lnbmlate .and. isp.gt.nsp+1 .and. ndecodes.eq.nprima) cycle
          nprima=ndecodes
+         if(lnbmsens) call togli_segnali()
          ! IC8TEM-Claude (31/12, voci 861 e 918): prima il passaggio dei segnali deboli, che da' righe sicure, poi il motore
          ! sensibile: al contrario una riga col «?» coprirebbe la stessa letta bene, e il «?» passerebbe alle righe sicure
          if(lnbmsens .and. ndepth.ge.3 .and. .not.lapcqonly .and. ncontest.lt.6) then
@@ -273,10 +280,13 @@ contains
             if(dosubtract .and. nnbmsub.gt.0) then
                iseg1=1
                nbmnf=0                       ! voce 918
-               dd=dd0
-               do inbm=1,nnbmsub
-                  call nbm_subtractft4_fine(dd,nbmtone(1,inbm),nbmf(inbm),nbmt(inbm))
+               ! i segnali gia' tolti nel giro finale di prima restano tolti (stesso ordine, stesso risultato): solo i nuovi
+               do inbm=nnbmtolti+1,nnbmsub
+                  call nbm_subtractft4_fine(dd0,nbmtone(1,inbm),nbmf(inbm),nbmt(inbm))
                enddo
+               nnbmtolti=nnbmsub
+               dd=dd0
+               ntogli=0
             endif
          endif
          if(isp.eq.2 .and. .not.lnbmsens .and. .not.lnbmlate) then   ! voce 918: con ndepth=1 il secondo giro e' gia' della 814
@@ -302,6 +312,7 @@ contains
             iseg2=4
          else
          if(.not.lnbmlate) nbmnf=0
+         call togli_segnali()
          candidate=0.0
          ncand=0
          call timer('getcand4',0)
@@ -355,16 +366,7 @@ contains
                   idfbest=0
                   smax=-99.
                   call timer('sync4d  ',0)
-                  do idf=idfmin,idfmax,idfstp
-                     do istart=ibmin,ibmax,ibstp
-                        call sync4d(cd2,istart,ctwk2(:,idf),1,sync)  !Find sync power
-                        if(sync.gt.smax) then
-                           smax=sync
-                           ibest=istart
-                           idfbest=idf
-                        endif
-                     enddo
-                  enddo
+                  call nbm_sync4d_grid(cd2,ctwk2,idfmin,idfmax,idfstp,ibmin,ibmax,ibstp,smax,ibest,idfbest)
                   call timer('sync4d  ',1)
                enddo
                if(iseg.eq.1) smax1=smax
@@ -553,11 +555,14 @@ contains
                      evidence%has_tones=1
                      evidence%waveform_start_seconds=real(ibest)/666.67-real(NSPS)/12000.0
                      evidence%has_waveform_start=1
-                     if(dosubtract) then
-                        dt=real(ibest)/666.67
-                        call timer('subtract',0)
-                        call subtractft4(dd,i4tone,f1,dt)
-                        call timer('subtract',1)
+                     ! voce 814: dentro un giro si usa lo spettro fatto all'inizio, quindi il segnale si toglie dopo, e
+                     ! solo se un altro giro parte da dd e non dall'audio originale
+                     if(dosubtract .and. .not.lnbmsens) then
+                        if(ntogli.eq.MAXCAND) call togli_segnali()
+                        ntogli=ntogli+1
+                        togli(:,ntogli)=int(i4tone,1)
+                        toglif(ntogli)=f1
+                        toglit(ntogli)=real(ibest)/666.67
                      endif
                      idupe=0
                      do i=1,ndecodes
@@ -596,6 +601,18 @@ contains
       enddo                               !Subtraction loop
       end associate
       return
+
+   contains
+      subroutine togli_segnali()
+         integer :: n,it(103)
+         do n=1,ntogli
+            it=togli(:,n)
+            call timer('subtract',0)
+            call subtractft4(dd,it,toglif(n),toglit(n))
+            call timer('subtract',1)
+         enddo
+         ntogli=0
+      end subroutine togli_segnali
    end subroutine decode
 
    ! IC8TEM-Claude (31/12, voce 918): tiene i migliori segnali non letti, uno per frequenza (Hz, forza, sincronismo)
@@ -699,24 +716,10 @@ contains
          sum2=sum(cd2*conjg(cd2))/(real(NMAX)/real(NDOWN))
          if(sum2.gt.0.0) cd2=cd2/sqrt(sum2)
          smax=-99.; ibest=0; idfbest=0
-         do idf=-12,12,3
-            do i=-344,1268,4
-               call sync4d(cd2,i,ctwk2(:,idf),1,sync)
-               if(sync.gt.smax) then
-                  smax=sync; ibest=i; idfbest=idf
-               endif
-            enddo
-         enddo
+         call nbm_sync4d_grid(cd2,ctwk2,-12,12,3,-344,1268,4,smax,ibest,idfbest)
          if(smax.lt.SMAXMIN) cycle
          i0=ibest; id0=idfbest
-         do idf=id0-4,id0+4
-            do i=i0-5,i0+5
-               call sync4d(cd2,i,ctwk2(:,idf),1,sync)
-               if(sync.gt.smax) then
-                  smax=sync; ibest=i; idfbest=idf
-               endif
-            enddo
-         enddo
+         call nbm_sync4d_grid(cd2,ctwk2,id0-4,id0+4,1,i0-5,i0+5,1,smax,ibest,idfbest)
          f1=f0+real(idfbest)
          if(f1.le.10.0 .or. f1.ge.4990.0) cycle
          call ft4_downsample(dd,.false.,f1,cb)
@@ -816,13 +819,14 @@ contains
       integer, intent(in) :: itone(103)
       real, intent(in) :: f0,dt
       complex, allocatable, save :: cref(:),cfilt(:),cw(:)
-      real, allocatable, save :: xjunk(:)
-      real :: window(-NFILT/2:NFILT/2),pi,s,sbest
-      complex :: z
-      integer :: i,j,k,kbest,k1,k2,kstep,n0,nstart,jstep
+      integer, parameter :: NL=12              ! spostamenti provati insieme
+      real, allocatable, save :: xjunk(:),terzi(:,:)
+      real :: window(-NFILT/2:NFILT/2),pi,s(NL),sbest
+      integer :: i,j,k,nk,kbest,k1,k2,kstep,n0,nstart,jstep
 
       if(.not.allocated(cw)) then
-         allocate(cref(NFRAME),cfilt(NMAX),cw(NMAX),xjunk(NFRAME))
+         allocate(cref(NFRAME),cfilt(NMAX),cw(NMAX),xjunk(NFRAME),terzi(0:NMAX/3+NL,0:2))
+         terzi=0.
          pi=4.0*atan(1.0)
          do j=-NFILT/2,NFILT/2
             window(j)=cos(pi*j/NFILT)**2
@@ -847,20 +851,13 @@ contains
             k2=kbest+2
             kstep=1
          endif
+         nk=(k2-k1)/kstep+1
+         call forze(k1,kstep,s)
          sbest=-1.0
-         do k=k1,k2,kstep
-            s=0.0
-            do i=1,NFRAME-NBLK+1,NBLK
-               if(n0+k-1+i.lt.1 .or. n0+k-1+i+NBLK-1.gt.NMAX) cycle
-               z=0.
-               do j=i,i+NBLK-1
-                  z=z+dd(n0+k-1+j)*conjg(cref(j))
-               enddo
-               s=s+real(z)**2+aimag(z)**2
-            enddo
-            if(s.gt.sbest) then
-               sbest=s
-               kbest=k
+         do k=1,nk
+            if(s(k).gt.sbest) then
+               sbest=s(k)
+               kbest=k1+(k-1)*kstep
             endif
          enddo
       enddo
@@ -878,6 +875,52 @@ contains
          j=nstart+i-1
          if(j.ge.1 .and. j.le.NMAX) dd(j)=dd(j)-2*real(cfilt(i)*cref(i))
       enddo
+   contains
+      ! forza del segnale per nk spostamenti (k1, k1+kstep, ...) insieme; ogni somma ha l'ordine di quando si facevano uno per volta
+      subroutine forze(k1,kstep,s)
+         integer, intent(in) :: k1,kstep
+         real, intent(out) :: s(NL)
+         real :: zr(NL),zi(NL),cr,ci
+         integer :: i,j,l,m,n,p
+         if(kstep.eq.3) then                   ! campioni presi di tre in tre: gli spostamenti diventano vicini in memoria
+            do i=0,NMAX/3-1
+               terzi(i,0)=dd(3*i+1); terzi(i,1)=dd(3*i+2); terzi(i,2)=dd(3*i+3)
+            enddo
+         endif
+         s=0.
+         do i=1,NFRAME-NBLK+1,NBLK
+            zr=0.; zi=0.
+            m=n0+k1-1                          ! dd(m+j) e' il primo spostamento
+            if(m+i.lt.1 .or. m+(NL-1)*kstep+i+NBLK-1.gt.NMAX) then      ! ai bordi uno per volta
+               do l=1,nk
+                  p=m+(l-1)*kstep
+                  if(p+i.lt.1 .or. p+i+NBLK-1.gt.NMAX) cycle
+                  do j=i,i+NBLK-1
+                     zr(l)=zr(l)+dd(p+j)*real(cref(j))
+                     zi(l)=zi(l)-dd(p+j)*aimag(cref(j))
+                  enddo
+               enddo
+            elseif(kstep.eq.3) then
+               do j=i,i+NBLK-1
+                  cr=real(cref(j)); ci=aimag(cref(j))
+                  p=m+j-1; n=p/3-1; p=mod(p,3)
+                  do l=1,NL
+                     zr(l)=zr(l)+terzi(n+l,p)*cr
+                     zi(l)=zi(l)-terzi(n+l,p)*ci
+                  enddo
+               enddo
+            else
+               do j=i,i+NBLK-1
+                  cr=real(cref(j)); ci=aimag(cref(j))
+                  do l=1,8
+                     zr(l)=zr(l)+dd(m+l-1+j)*cr
+                     zi(l)=zi(l)-dd(m+l-1+j)*ci
+                  enddo
+               enddo
+            endif
+            s=s+zr**2+zi**2
+         enddo
+      end subroutine forze
    end subroutine nbm_subtractft4_fine
 
    ! IC8TEM-Claude (12/12, voce 391): solo la terza passata OSD di decode174_91 (lib/ft8/decode174_91.f90),

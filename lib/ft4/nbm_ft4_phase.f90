@@ -27,6 +27,8 @@ module nbm_ft4_phase
      real :: wmix(MAXMIX)=0.
      real :: ev=0.                 ! logaritmo della verosimiglianza, toni sconosciuti
      integer :: best_w=0,best_off=0
+     real :: ev0=0.                ! il migliore fra tutti i casi coi toni alla pari: serve a f4p_margin
+     logical :: ev0_ok=.false.
   end type f4p_signal
 
   public :: f4p_prepare,f4p_bits,f4p_margin
@@ -82,6 +84,7 @@ contains
     a2t=pt/NN-4*var
     a2=0.5*(a2s+max(a2t,0.))
     a2=min(max(a2,0.9*var),60.*var)
+    s%ev0_ok=.false.
     s%ampl=sqrt(a2)
     s%snr=a2/var
     do p=1,NP
@@ -267,6 +270,10 @@ contains
           enddo
        enddo
        top=maxval(evs)
+       if(all(pr.eq.0.)) then
+          s%ev0=top
+          s%ev0_ok=.true.
+       endif
        s%nmix=0
        do m=1,MAXMIX
           loc=maxloc(evs)
@@ -334,13 +341,18 @@ contains
     integer :: iw,io
     prior=0.25
     call collapse(s,prior,itone,q)
-    call collapse(s,prior,q=q0)
     e1=-1.e30; e0=-1.e30
+    if(s%ev0_ok) then                      ! gia' calcolato dal primo f4p_bits
+       e0=s%ev0
+    else
+       call collapse(s,prior,q=q0)
+    endif
     do iw=1,NW
        call kernel(iw,ker)
        do io=-NOFF/2,NOFF/2
           if(iw.eq.NW .and. mod(io,4).ne.0) cycle
           call forward(q,ker,io,a,ev,.false.); e1=max(e1,ev)
+          if(s%ev0_ok) cycle
           call forward(q0,ker,io,a,ev,.false.); e0=max(e0,ev)
        enddo
     enddo
