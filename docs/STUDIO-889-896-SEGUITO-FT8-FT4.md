@@ -19,3 +19,16 @@ anticipo esce subito. Banco: `tools/banco893/tempi.js`, periodi veri, RX a 6 Hz 
 
 «Prima» è su 14 periodi per gruppo, «dopo» su 30. Sui 28 in comune: 0 righe perse, 0 nuove. Il guadagno è di decine di millisecondi: la
 riga del DX era già fra le prime. Test: `test_ft8_rx_zone_first`.
+
+## Voce 892: file WAV, risultato sempre uguale
+
+Il decoder è sempre acceso e ricorda periodi e nominativi: lo stesso file, aperto due volte o dopo un ascolto diverso, dava righe diverse.
+Ora un file parte da memoria vuota, a meno che segua quello di prima (entro 60 s, stesso modo, stessa data o passaggio della
+mezzanotte). I nominativi dell'ascolto si mettono da parte e tornano alla prima decodifica in aria. Test: `test_nbm_wav_repeat`.
+
+Limiti:
+
+- un file da solo e lo stesso file dentro una serie possono dare righe diverse: la serie ha la memoria;
+- un nominativo composto noto solo dall'ascolto in aria resta `<...>`;
+- il risultato è uguale a parità di impostazioni e di numero di thread;
+- dopo aver aperto un file, in aria storia dei periodi e DT medio ripartono da zero.

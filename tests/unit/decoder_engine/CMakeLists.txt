@@ -327,3 +327,15 @@ if (WSJT_ENABLE_TSAN)
   set_tests_properties (test_wspr_engine_effort PROPERTIES
     ENVIRONMENT "TSAN_OPTIONS=${wsjt_tsan_fortran_options}")
 endif ()
+
+# IC8TEM-Claude (31/12, voce 892): lo stesso file WAV da' sempre le stesse righe
+add_executable (test_nbm_wav_repeat test_nbm_wav_repeat.f90)
+target_include_directories (test_nbm_wav_repeat PRIVATE ${PROJECT_SOURCE_DIR}/lib ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_wav_repeat)
+if (WIN32)
+  set_property (TARGET test_nbm_wav_repeat APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--stack,16777216")
+endif ()
+file (MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/wav-repeat)
+add_test (NAME test_nbm_wav_repeat COMMAND test_nbm_wav_repeat)
+set_tests_properties (test_nbm_wav_repeat PROPERTIES
+  WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/wav-repeat TIMEOUT 120)

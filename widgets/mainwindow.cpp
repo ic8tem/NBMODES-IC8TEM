@@ -8361,7 +8361,8 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     dec_data.params.ncandthin=m_ncandthin;
     // IC8TEM-Claude (7/12, JTDX «DT center»): nella riduzione dei candidati pesa la distanza dal DT medio delle
     // decodifiche (in JTDX lo si scrive a mano; qui segue da solo il DT medio dei periodi FT8), non piu' da DT 0
-    dec_data.params.ndtcenter=qBound (-200, qRound (100. * m_nbmDtCenter), 250);
+    // IC8TEM-Claude (31/12, voce 892): con un file WAV il DT medio dell'ascolto e il cambio di banda di adesso non c'entrano
+    dec_data.params.ndtcenter=m_diskData ? 0 : qBound (-200, qRound (100. * m_nbmDtCenter), 250);
     // IC8TEM-Claude (7/12, voce 54, JTDX «SWL cycles»): con la TX spenta (solo ascolto) valgono i cicli scelti per
     // l'ascolto, se impostati; il regolatore del carico del PC li limita come gli altri
     int const swlCycles = m_settings->value ("NBM/Ft8SwlCycles", 0).toInt ();
@@ -8402,7 +8403,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     dec_data.params.nlasttx=m_nlasttx;
     //ft8md dec_data.params.lforcesync=ui->syncButton->isChecked() && m_mode=="FT8";
     dec_data.params.ndecoderstart=m_ft8DecoderStart;
-    dec_data.params.nsecbandchanged=m_nsecBandChanged; m_nsecBandChanged=0;
+    dec_data.params.nsecbandchanged=m_diskData ? 0 : m_nsecBandChanged; m_nsecBandChanged=0;   // voce 892
     dec_data.params.ndelay=m_delay;
     dec_data.params.nfqso=m_wideGraph->rxFreq();
     dec_data.params.ndepth=m_ndepth;
