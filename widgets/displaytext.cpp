@@ -2068,7 +2068,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
 
   // NBMODES-IC8TEM (stile JTDX): ogni riga prende un colore, qualunque sia il messaggio
   // (CQ, rapporti, RRR, 73). Novita' -> sfondo della novita' (priorita' scelte in Impostazioni ›
-  // Colori) e grassetto; nessuna novita' -> "gia' lavorato" (verde e barrato, modificabile).
+  // Colori) e grassetto; nessuna novita' -> "gia' lavorato" (verde, modificabile). Il barrato si decide piu' sotto (voce 924).
   // revisione C13: chi chiama me e le righe Tx tornano al colore di prima (lo schema classico non da'
   // il colore del testo a MyCall/Tx: restava il grigio «altro messaggio standard» sullo sfondo rosso)
   bool nbmOtherStdFg {false};
@@ -2102,9 +2102,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           }
         else
           {
-            if (style.background) bg = style.color;
-            m_nbmStrike = style.strike;
-            m_nbmUnderline = style.underline;
+            if (style.background) bg = style.color;   // barrato e sottolineato: piu' sotto, per tutte le righe (voce 924)
           }
         // C7: decodifica incerta (AP con "?"): testo grigio, il resto resta com'e'
         if (std::find (facts.highlights.begin (), facts.highlights.end (), Highlight::Uncertain) != facts.highlights.end ())
@@ -2117,18 +2115,13 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     // IC8TEM-Claude (23/12, voce 755, IK0NHT: «la barratura delle decodifiche di stazioni non avviene più»): con «colora
     // ogni riga» spento (di serie dal 1/12 alla 1.17.0) le scelte di «Già lavorato» (barrato, sottolineato, sfondo) non facevano
     // niente, neanche accese. Valgono sulle righe CQ e 73, come i colori, e solo col nominativo a log su questa banda:
-    // «nessuna novità» non basta, perché «nuovo nominativo» di serie è spento e si barrava chi non è mai stato lavorato
+    // «nessuna novità» non basta, perché «nuovo nominativo» di serie è spento e si barrava chi non è mai stato lavorato. Dalla voce 924 qui resta solo lo sfondo
     else if (!style.everyLine && nbmCq73Line)
       {
         bool const news = std::any_of (facts.highlights.begin (), facts.highlights.end (), [] (Highlight t) {
             return t != Highlight::CQ && t != Highlight::LotW && t != Highlight::Uncertain;
           });
-        if (displayDXCCEntity && !news && facts.workedOnBand && facts.workedOnBand->call)
-          {
-            if (style.background) bg = style.color;
-            m_nbmStrike = style.strike;
-            m_nbmUnderline = style.underline;
-          }
+        if (displayDXCCEntity && !news && facts.workedOnBand && facts.workedOnBand->call && style.background) bg = style.color;
       }
     // IC8TEM-Claude (8/12, IC8TEM: «manca la visualizzazione dei colori», poi «bisogna colorare tutto il rigo»):
     // anche senza «colora ogni riga» le novita' delle righe non CQ/73 (rapporti, RR73...) colorano lo sfondo
@@ -2176,7 +2169,6 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
             highlight_types types {Highlight::MyCall};
             if (nbmOtherStdFg && fg == nbm::workedStyle ().otherStd) fg = nbmFgBeforeOther;
             set_colours (m_config, &bg, &fg, types);
-            m_nbmStrike = m_nbmUnderline = false;   // NBMODES: chi chiama me non e' mai barrato
             m_nbmBold = true;                       // rosso grassetto come in JTDX
             nbmMyCallLine = true;
             {
@@ -2198,7 +2190,6 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
             highlight_types types {Highlight::Tx};
             if (nbmOtherStdFg && fg == nbm::workedStyle ().otherStd) fg = nbmFgBeforeOther;
             set_colours (m_config, &bg, &fg, types);
-            m_nbmStrike = m_nbmUnderline = false;
             nbmTxLine = true;
           }
         }
@@ -2479,9 +2470,19 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     {
       bg = QColor {0xff, 0x66, 0x66};
       fg = QColor {Qt::black};
-      m_nbmStrike = m_nbmUnderline = false;
     }
   m_nbmToMeRow = nbmMyCallLine;
+  // IC8TEM-Claude (31/12, voce 924, IZ8EDJ, FT8 in 15 m, 14:03:30-14:04:00 UTC: «EA5CMP TT1GD RR73» barrata, «EA5CMP TT1GD -03»
+  // no; IC8TEM: «devono avere sempre il barrato: anche se il messaggio non è un cq o un 73»): mittente a log su questa banda
+  // (e modo, se scelto) = barrato o sottolineato in ogni messaggio, anche con una novita', anche se chiama me, con «Colore su
+  // tutte le righe» acceso o spento. Prima il ramo «ogni riga» lo metteva, ma lo stile JTDX piu' sotto lo toglieva alle
+  // righe che non sono CQ o 73. Si decide solo qui. Le mie righe TX mai. Senza banda nota vale il log intero, come prima
+  {
+    auto const& logged = facts.workedOnBand ? facts.workedOnBand : facts.worked;
+    bool const mark = displayDXCCEntity && !nbmTxLine && logged && logged->call;
+    m_nbmStrike = mark && nbm::workedStyle ().strike;
+    m_nbmUnderline = mark && nbm::workedStyle ().underline;
+  }
   // IC8TEM-Claude (28/12, voce 794, IK4ICZ: «i nominativi ricercati a parte il cambio colore della stringa è possibile farli
   // visualizzare in grassetto»): la riga di un Ricercato e' in grassetto qualunque sia il messaggio; si decide qui e si
   // applica subito prima di scrivere, perche' lo stile JTDX toglie il grassetto alle righe che non sono CQ o 73
@@ -2605,8 +2606,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           m_nbmMarkerBg = bg.isValid () ? bg : m_nbmMarkColor;
           bg = QColor {};
           m_nbmMarkColor = QColor {};
-          m_nbmBold = false;
-          m_nbmStrike = m_nbmUnderline = false;
+          m_nbmBold = false;   // il barrato resta (voce 924)
         }
       m_nbmCompact = st.compact;
       // Show DX: fino alla fine del paese (prima della sigla a priori, se c'e')
