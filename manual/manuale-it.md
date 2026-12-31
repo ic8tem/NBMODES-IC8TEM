@@ -7617,6 +7617,8 @@ Sui PC vecchi (Windows 7, 4 GB di RAM, 2 core) i sintomi tipici sono: decodifich
 
 ## La TX non parte o si ferma da sola
 
+- **Quanto è sicura una riga (dalla 1.19.0).** Ferma il mouse su una riga FT8 o FT4: il fumetto dice **sicura** (letta per intero dal decoder principale), **buona** (letta dalla fase tardiva, «(L)», o con l'aiuto di quello che già si sapeva, «a1», «a2»…) o **al limite** («?» o «⚠»: controlla prima di rispondere).
+- **I dB dell'FT8 (dalla 1.19.0).** Il decoder multithread mostra gli stessi dB di WSJT-X, entro circa 1 dB fino a +15 e 2 dB sopra. Prima i segnali forti uscivano molto più bassi (un +20 si leggeva intorno allo zero) e i deboli più alti: i rapporti che mandi cambiano di conseguenza.
 Controlla queste cause, dalla più frequente:
 
 | Causa | Cosa si vede | Rimedio |

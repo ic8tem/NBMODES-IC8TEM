@@ -1016,6 +1016,13 @@ target_link_libraries (test_nbm_sliding_lowpass Qt5::Test)
 add_test (NAME test_nbm_sliding_lowpass COMMAND test_nbm_sliding_lowpass)
 set_tests_properties (test_nbm_sliding_lowpass PROPERTIES TIMEOUT 60)
 
+# IC8TEM-Claude (31/12, voce 920): sicurezza della riga nel fumetto
+add_executable (test_nbm_row_confidence test_nbm_row_confidence.cpp)
+target_include_directories (test_nbm_row_confidence PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_row_confidence Qt5::Test)
+add_test (NAME test_nbm_row_confidence COMMAND test_nbm_row_confidence)
+set_tests_properties (test_nbm_row_confidence PROPERTIES TIMEOUT 60)
+
 # NBMODES-IC8TEM (voce 915, 31/12): elenco di chi ha chiamato CQ da poco
 add_executable (test_nbm_recent_cq test_nbm_recent_cq.cpp)
 target_include_directories (test_nbm_recent_cq PRIVATE ${CMAKE_SOURCE_DIR})

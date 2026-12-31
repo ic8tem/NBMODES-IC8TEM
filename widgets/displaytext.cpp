@@ -1,5 +1,6 @@
 #include "NbmAddressedToMe.hpp"
 #include "NbmHashGuess.hpp"   // voce 799
+#include "NbmRowConfidence.hpp"   // voce 920
 #include "displaytext.h"
 #include "NbmSmallMore.hpp"
 #include "NbmJtdxLine.hpp"
@@ -834,6 +835,28 @@ DisplayText::NbmRowFit DisplayText::nbmRowFit (QTextBlock const& b) const
   return f;
 }
 
+// IC8TEM-Claude (31/12, voce 920): la sicurezza della riga, in parole; vuoto se non e' una decodifica FT8 o FT4
+static QString nbmConfidenceText (QString const& row)
+{
+  switch (nbm::rowconf::of (row).why)
+    {
+    case nbm::rowconf::Why::Clean:
+      return DisplayText::tr ("Confidence: sure. Read in full by the main decoder, with no help.");
+    case nbm::rowconf::Why::Late:
+      return DisplayText::tr ("Confidence: good. Read in full, but only by the late phase (L).");
+    case nbm::rowconf::Why::Priori:
+      return DisplayText::tr ("Confidence: good. Read with the help of what was already known (a1, a2…).");
+    case nbm::rowconf::Why::PrioriLate:
+      return DisplayText::tr ("Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).");
+    case nbm::rowconf::Why::Question:
+      return DisplayText::tr ("Confidence: at the limit (?). It may be wrong: check it before answering.");
+    case nbm::rowconf::Why::Warning:
+      return DisplayText::tr ("Confidence: at the limit (⚠). It may be wrong: check it before answering.");
+    default:
+      return {};
+    }
+}
+
 bool DisplayText::viewportEvent (QEvent * e)
 {
   if (e->type () == QEvent::ToolTip)
@@ -866,6 +889,7 @@ bool DisplayText::viewportEvent (QEvent * e)
                           "click. If the station is heard again with the same locator, the mark goes away.");
             }
         }
+      QString const sure = nbmConfidenceText (b.text ());   // voce 920
       // IC8TEM-Claude (28/12, voce 799, idea vista in Signal DX di K9CJS): sopra un mittente «<...>» il fumetto dice chi c'e' forse
       // dietro (NbmHashGuess.hpp). Solo testo del fumetto: riga, DX Call, messaggi e log non cambiano
       int const hashAt = nbm::hashguess::senderPosition (b.text ());
@@ -889,7 +913,7 @@ bool DisplayText::viewportEvent (QEvent * e)
                 ? tr ("<...> is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.")
                 : tr ("<...> may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.")
                     .arg (g.call).arg (g.hz).arg (QTime {0, 0}.addSecs (g.secs).toString (QStringLiteral ("HH:mm:ss")));
-              QToolTip::showText (he->globalPos (), "<qt>" + text.toHtmlEscaped () + "</qt>", viewport (), area);
+              QToolTip::showText (he->globalPos (), "<qt>" + text.toHtmlEscaped () + "<br>" + sure.toHtmlEscaped () + "</qt>", viewport (), area);
               return true;
             }
         }
@@ -897,6 +921,7 @@ bool DisplayText::viewportEvent (QEvent * e)
       // fuori dal taglio)
       if (m_nbmElide && nbmRowFit (b).elided)
         {
+          if (warn.isEmpty ()) warn = sure;   // voce 920
           QToolTip::showText (he->globalPos (), warn.isEmpty () ? b.text ().simplified ()
                               : "<qt><nobr>" + b.text ().simplified ().toHtmlEscaped () + "</nobr><br><br>" + warn.toHtmlEscaped () + "</qt>", viewport ());
           return true;
@@ -911,6 +936,20 @@ bool DisplayText::viewportEvent (QEvent * e)
             {
               // <qt>: testo ricco, cosi' il fumetto va a capo invece di essere una riga lunghissima
               QToolTip::showText (he->globalPos (), "<qt>" + warn.toHtmlEscaped () + "</qt>", viewport (), area);
+              return true;
+            }
+        }
+      // voce 920: su tutte le altre righe FT8 e FT4, solo sopra il testo
+      if (!sure.isEmpty ())
+        {
+          QTextCursor c {b};
+          QRect const first = cursorRect (c);
+          c.movePosition (QTextCursor::EndOfBlock);
+          QRect const last = cursorRect (c);
+          QRect const area {QPoint {0, first.top ()}, QPoint {last.top () > first.top () ? viewport ()->width () : last.right () + 4, last.bottom ()}};
+          if (area.contains (he->pos ()))
+            {
+              QToolTip::showText (he->globalPos (), sure, viewport (), area);
               return true;
             }
         }

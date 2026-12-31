@@ -63,3 +63,13 @@ come in WSJT-X. Dentro il decoder il vecchio valore resta dov'era usato: le scel
 
 Righe: 2056 e 1941, le stesse di prima. CPU +1% e −5%, dentro il rumore della misura. **Effetto da sapere:** i rapporti mandati ai corrispondenti
 forti saranno più alti di prima. Test: `test_nbm_ft8_snr`.
+
+## Voce 920: sicurezza della riga nel fumetto
+
+| Fumetto | Quando |
+|---|---|
+| sicura | nessun segno: letta per intero dal decoder principale |
+| buona | «(L)», oppure una sigla a priori «a1», «a2»… |
+| al limite | «?» o «⚠» |
+
+Solo FT8 e FT4. Regola in `widgets/NbmRowConfidence.hpp`, test `test_nbm_row_confidence`.

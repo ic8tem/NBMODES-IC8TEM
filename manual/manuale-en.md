@@ -6854,6 +6854,8 @@ On old PCs (Windows 7, 4 GB of RAM, 2 cores) the typical symptoms are: decodes t
 7. Look at **Help › Resources (RAM and CPU)…**: RAM and CPU of each process as a percentage of the PC. If NBMODES and its decoders go above 30 % of the PC's RAM or CPU on average for one minute, the line `RISORSE ALLARME` appears in the log (in the JTDX view also a warning in the status bar).
 
 ## TX does not start or stops by itself
+- **How sure a line is (since 1.19.0).** Rest the mouse on an FT8 or FT4 line: the tooltip says **sure** (read in full by the main decoder), **good** (read by the late phase, «(L)», or with the help of what was already known, «a1», «a2»…) or **at the limit** («?» or «⚠»: check before answering).
+- **FT8 dB (since 1.19.0).** The multithreaded decoder shows the same dB as WSJT-X, within about 1 dB up to +15 and 2 dB above. Before, strong signals came out much too low (a +20 read around zero) and weak ones too high: the reports you send change accordingly.
 
 Check these causes, from the most frequent:
 
