@@ -39,6 +39,20 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[DA FARE, 1.19, decisa il 31/12] 926**, processo guardiano minimo: se NBMODES cade in TX col PTT via CAT, toglie il PTT. Da provare con una radio vera.
 - **[DA FARE, 1.19, decisa il 31/12] 927**, TX ferma dopo N minuti senza mouse o tastiera, a QSO finito; scelta nelle Impostazioni, spenta di serie.
 - **[DA FARE, 1.19, decisa il 31/12] 928**, decoder WSPR guasto o mancante: NBMODES resta aperto, ferma la TX, avvisa e riprova al periodo dopo.
+- **[DA FARE, 1.19, decisa l'1/1] 929**, su Windows, decoder che non riparte: riprove a 5, 15 e 60 s come su Mac e Linux, poi NBMODES resta aperto con TX ferma e pulsante «Riprova».
+- **[DA FARE, 1.19, decisa l'1/1] 930**, impostazioni e `.lastgood` rovinate: rimettere da solo la copia giornaliera buona più recente e dirlo.
+- **[DA FARE, 1.19, decisa l'1/1] 931**, FT8 e FT4, decoder già al minimo e ancora in ritardo: avviso una volta per sessione, con la proposta del «Decoder leggero».
+- **[DA FARE, 1.19, decisa l'1/1] 932**, registrazioni WAV: tetto di 5 GB, regolabile, via le più vecchie; restano i 7 giorni e la regola dei 500 MB.
+- **[DA FARE, 1.19, decisa l'1/1] 933**, Multi Answer sempre spenta all'avvio.
+- **[DA FARE, 1.19, decisa l'1/1] 934**, PC sveglio col Monitor acceso; lo schermo può spegnersi.
+- **[DA FARE, 1.19, decisa l'1/1] 935**, «Vuoi chiudere?» in TX o a metà QSO: dice «QSO in corso con…» e offre «Chiudi a fine QSO»; Arresta TX resta raggiungibile.
+- **[DA FARE, 1.19, decisa l'1/1] 936**, comando UDP «Close» degli altri programmi: ignorato sempre.
+- **[DA FARE, 1.19, decisa l'1/1] 937**, Hound: i 5 minuti fissi della chiamata diventano un valore nelle Impostazioni, 5 di serie.
+- **[DA FARE, 1.19, decisa l'1/1] 938**, filtro a priori senza rete: le righe deboli dirette a me si vedono in grigio con «?», senza risposta automatica.
+- **[DA FARE, 1.19, decisa l'1/1] 939**, eQSL automatico: coda su disco, nuovi tentativi e avviso, anche per la password rifiutata.
+- **[DA FARE, 1.19, decisa l'1/1] 940**, QSO corretto nella finestra Log: chiede se rimandarlo ai servizi accesi; quello sbagliato già online si toglie a mano.
+- **[DA FARE, 1.19, decisa l'1/1] 941**, finestra Log: vista «Non inviati» coi QSO rifiutati, il motivo e «Rimanda».
+- **[DA FARE, 1.19, decisa l'1/1] 942**, password di eQSL nel portachiavi e non più in chiaro nel .ini.
 - **[DA FARE, 1.19, decisa il 31/12] 925**, motori MSHV: ognuno impegna circa 390 MB e ne usa circa 70. Ridurre la memoria impegnata, conta sui PC da 4 GB («Sì, nella 1.19»). MSHV non si spegne mai e le decodifiche restano identiche.
 - **[DA FARE, 1.19, decisa il 31/12: «Sì, solo PC veloci»] 889**, fase tardiva anche sull'audio ripulito: altre misure, poi decide IC8TEM (dalla 762).
 - **[1.19, FATTA il 31/12 col tempo di oggi; il tempo in più non si fa: IC8TEM ha scelto la 889] 890**, segnali sovrapposti: sottrazione più precisa, studio e misure.
