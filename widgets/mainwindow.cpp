@@ -4707,62 +4707,6 @@ void MainWindow::fastSink(qint64 frames)
     }
 }
 
-// NBMODES (D5): una riga di decodifica dei modi veloci in Band activity, con filtri, evidenziazioni,
-// auto-sequenza, ALL.TXT e PSKReporter. Estratto da fastSink per usarlo anche con i modi MS di MSHV.
-void MainWindow::nbmDualAdd (QString const& utc, int dB, double T, int col4, QString const& msg, char src)
-{
-  // nuovo periodo: svuota il buffer del precedente
-  if (utc != m_nbmDualUtc) {nbmDualFlush (); m_nbmDualUtc = utc;}
-  m_nbmDualBuf.append ({utc, dB, T, col4, msg.trimmed (), src});
-  if (!m_nbmDualTimer)
-    {
-      m_nbmDualTimer = new QTimer {this};
-      m_nbmDualTimer->setSingleShot (true);
-      connect (m_nbmDualTimer, &QTimer::timeout, this, [this] {nbmDualFlush ();});
-    }
-  m_nbmDualTimer->start (1500);   // flush se non arrivano altre righe del periodo
-}
-
-void MainWindow::nbmDualFlush ()
-{
-  if (m_nbmDualBuf.isEmpty ()) return;
-  auto buf = m_nbmDualBuf;          // copia: nbmFastDecodeLine rientra
-  m_nbmDualBuf.clear ();
-  QString const utc = m_nbmDualUtc;
-  // raggruppa per (messaggio, T entro 0.6 s); tiene il dB migliore e l'unione delle sorgenti
-  std::stable_sort (buf.begin (), buf.end (), [] (NbmDualPing const& a, NbmDualPing const& b) {
-      return a.msg != b.msg ? a.msg < b.msg : a.T < b.T;});
-  m_nbmDualFlushing = true;
-  int i = 0;
-  while (i < buf.size ())
-    {
-      int j = i, best = i; QString src {buf[i].src};
-      while (j + 1 < buf.size () && buf[j + 1].msg == buf[i].msg && std::abs (buf[j + 1].T - buf[i].T) <= 0.6)
-        {
-          ++j;
-          if (!src.contains (buf[j].src)) src.append (buf[j].src);
-          if (buf[j].dB > buf[best].dB) best = j;
-        }
-      char const mark = (src.contains ('W') && src.contains ('M')) ? 'B' : buf[best].src;
-      // IC8TEM-Claude (5/12, MS-dB): nella riga (WM) restano dB, T e DF di WSJT-X (il migliore delle righe W
-      // del ping): la scala di riferimento e' quella di WSJT-X, anche per PSK Reporter e i rapporti inviati.
-      // Le righe solo MSHV arrivano qui gia' riportate sulla scala WSJT-X (nbm::MshvEngine::msk144DbToWsjtx).
-      if (mark == 'B')
-        {
-          best = -1;
-          for (int q = i; q <= j; ++q)
-            if (buf[q].src == 'W' && (best < 0 || buf[q].dB > buf[best].dB)) best = q;
-        }
-      auto const& r = buf[best];
-      int const hms = utc.left (6).toInt ();
-      auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", hms, qBound (-99, r.dB, 999), r.T, r.col4)
-        + r.msg.left (37).leftJustified (37);
-      nbmFastDecodeLine (line, mark);
-      i = j + 1;
-    }
-  m_nbmDualFlushing = false;
-}
-
 // IC8TEM-Claude (29/12, voce 828): riga della fase mobile di MSK144 (lib/nbm_mskmobile.f90). Aspetta che il decoder di oggi, la
 // lettura del ping e MSHV abbiano avuto la loro occasione sullo stesso ping: se uno di loro l'ha letto non si mostra. Se intanto
 // l'operatore ha cambiato modo o banda si lascia perdere (registro e PSK Reporter avrebbero la banda sbagliata)
@@ -4785,6 +4729,8 @@ void MainWindow::nbmMobileLine (QString const& line, bool picked, bool ap)
     });
 }
 
+// NBMODES (D5): una riga di decodifica dei modi veloci in Band activity, con filtri, evidenziazioni,
+// auto-sequenza, ALL.TXT e PSKReporter. Estratto da fastSink per usarlo anche con i modi MS di MSHV.
 void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile, bool ap)
 {
   // IC8TEM-Claude (12/12, voce 396): filtered/ignored/m_muted sono globali e si azzerano solo per le righe del decoder e
@@ -4813,15 +4759,12 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile, b
       int const hms = message.trimmed ().section (QLatin1Char (' '), 0, 0).toInt (&ok);
       if (ok) nbmMsNoDecodeNote (hms, false);
     }
-  // doppia passata MSK144: invece di mostrare subito, si bufferizza il periodo e si fondono le righe
-  // W/M a tolleranza (una riga per ping, marcatore (W)/(M)/(WM)). Il flush rientra qui con
-  // m_nbmDualFlushing=true per il display vero.
   // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi col metodo wsjt-x li voglio vedere subito»): prima, con la doppia
   // passata, la riga di WSJT-X aspettava la fine del periodo (o 1,5 s di silenzio) per fondersi con MSHV. Ora (W) si
   // mostra subito; lo stesso ping riletto (decoder in tempo reale o decodifica automatica del display MS: stesso
   // messaggio e periodo, T entro 0,6 s) non fa una seconda riga. MSHV, che arriva dopo, cambia solo il segno in (WM)
-  // senza ripassare da auto-sequenza, ALL.TXT e PSK Reporter; i ping solo MSHV passano ancora dal buffer (M).
-  if (m_mode == "MSK144" && source && !m_nbmDualFlushing)
+  // senza ripassare da auto-sequenza, ALL.TXT e PSK Reporter.
+  if (m_mode == "MSK144" && source)
     {
       auto const parts = message.trimmed ().split (QRegularExpression {"\\s+"});
       int const amp = parts.indexOf ("&");
@@ -5059,30 +5002,9 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile, b
   // show distance and bearing for MSK144
   if ((!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide   // voce 145: Filtri, solo la vista
       && !nbmFoxQueueLeft ()) {   // voce 701: riga tardiva o del secondo canale SDR, non nella coda di chi chiama la Fox
-      QString distance;
-      QString deCall;
-      QString deGrid;
-      decodedtext.deCallAndGrid(deCall,deGrid);
-      if ((m_config.showDistance() || m_config.showAzimuth()) && deGrid.contains(MainWindow::grid_regexp)) {
-          double utch=0.0;
-          int nAz,nEl,nDmiles,nDkm,nHotAz,nHotABetter;
-          QString my_Grid = m_config.my_grid();
-          if (my_Grid.length() < 5) my_Grid = m_config.my_grid().left(4)+"mm";
-          QString de_Grid= deGrid.left(4)+"mm";
-          azdist_(const_cast <char *> (my_Grid.toLatin1().constData()),
-                  const_cast <char *> (de_Grid.toLatin1().constData()),&utch,
-                  &nAz,&nEl,&nDmiles,&nDkm,&nHotAz,&nHotABetter,(FCL)6,(FCL)6);
-          if (m_config.showDistance()) {
-              int nd=nDkm;
-              if(m_config.miles()) nd=nDmiles;
-              distance = QString::number(nd);
-              if(m_config.miles()) distance += " mi";
-              if(!m_config.miles()) distance += " km";
-          }
-          if (m_config.showAzimuth()) {
-              if (distance.length()) distance += " / ";
-              distance += QString::number(nAz) + "°";
-          }
+      int km = 0;
+      QString distance = calculateDistanceAndBearing (decodedtext, &km);
+      if (km > 0) {
           // NBMODES-IC8TEM (3/12): angoli HOT A/B per il puntamento d'antenna nei modi MS.
           // Metodo AMS (J. Richardson, "Some Notes and Equations for Forward Scatter",
           // riportata da DJ5HG), come in YA-MS e MSHV: l'hot spot classico sta a
@@ -5091,15 +5013,15 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile, b
           // AMS (13 gradi a 1000 km, 11 a 1250, 10 a >=1500 km). A sinistra Hot A, a destra Hot B.
           // voce 403 (16/12): stessa funzione del rotore e della finestrella HOT (tabella AMS 203 intera, o la
           // distanza scritta a mano); prima qui 13 gradi fissi sotto 1000 km. Stesso locatore a 4+mm di prima.
+          QString deCall;
+          QString deGrid;
+          decodedtext.deCallAndGrid (deCall, deGrid);
           nbm::hot::Result hot;
-          if (nbm::hot::isMsMode (m_mode) && nDkm > 0 && nbmHotFor (de_Grid, &hot)) {
+          if (nbm::hot::isMsMode (m_mode) && nbmHotFor (deGrid.left (4) + "mm", &hot)) {
               if (distance.length()) distance += " / ";
               distance += QStringLiteral ("HOT A %1° B %2°").arg (nbm::hot::azInt (hot.azA)).arg (nbm::hot::azInt (hot.azB));
           }
       }
-
-      // mute audible alerts when callsign is on the Ignored List for MSK144
-      if (m_config.alert_Enabled() && !ui->cbBypass->isChecked() && deCall!="" && nbm_ignore_has(ignoreList, deCall)) m_muted = true;
 
       // voce 597: come le righe normali. Anche una riga tardiva puo' essere la prima che si vede del suo periodo, se i filtri
       // hanno tolto le altre: con «Nuovo periodo in alto» si scriveva sotto la parte visibile
@@ -5109,38 +5031,12 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile, b
 
       // insert blank line for MSK144
       int ntime=6;
-      if (!m_nbmLateLine && (m_config.insert_blank() or m_config.alert_Enabled()) && !BlankLineInserted && (text.left(ntime) != m_tBlankLine) && text.left(4).contains(four_digit_regexp) && !m_diskData) {
-        if (m_config.insert_blank () && writtenLeft) {
-          QString band;
-          if(((QDateTime::currentMSecsSinceEpoch() / 1000 - m_secBandChanged) > 4*int(m_TRperiod)/4) or m_displayBand) {
-            band = ' ' + m_config.bands ()->find (m_operatingFrequency.rx ());
-          }
+      if (!m_nbmLateLine && m_config.insert_blank() && !BlankLineInserted && (text.left(ntime) != m_tBlankLine) && text.left(4).contains(four_digit_regexp) && !m_diskData) {
+        if (writtenLeft) {
           // IC8TEM-Claude (9/12, voce 10): con il display MS in FSK441/JTMS/ISCAT/JT6M la radio resta in MSK144, ma
           // l'intestazione del periodo porta il modo che si sta ricevendo (come le righe di ALL.TXT)
           QString const sepMode = (m_mode == "MSK144" && m_nbmPing && m_nbmPing->msMode () != "MSK144") ? m_nbmPing->msMode () : m_mode;
-          if (m_config.insert_blank ()) {
-            if (ui->actionUse_Dark_Style->isChecked()) {
-              if (m_config.detailed_blank()) {
-                if (m_config.DXCC()) {
-                  ui->decodedTextBrowser->insertText(("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + sepMode + " ------"), "#a2a2a2", "#000000");
-                } else {
-                  ui->decodedTextBrowser->insertText(("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + sepMode), "#a2a2a2", "#000000");
-                }
-              } else {
-                ui->decodedTextBrowser->insertText(band.rightJustified(40, '-'), "#a2a2a2", "#000000");
-              }
-            } else {
-              if (m_config.detailed_blank()) {
-                if (m_config.DXCC()) {
-                  ui->decodedTextBrowser->insertLineSpacer ("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + sepMode + " ------");
-                } else {
-                  ui->decodedTextBrowser->insertLineSpacer ("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + sepMode);
-                }
-              } else {
-                ui->decodedTextBrowser->insertLineSpacer (band.rightJustified  (40, '-'));
-              }
-            }
-          }
+          nbmPeriodSeparator (m_dateTimeSeqStart, m_currentBandPeriod, sepMode, m_config.bands ()->find (m_operatingFrequency.rx ()));
           BlankLineInserted = true;
           m_tBlankLine = text.left(ntime);
         }
@@ -5164,14 +5060,14 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile, b
           nbmCopy.goesRight = true;
           ui->decodedTextBrowser2->displayDecodedText (decodedtext, m_config.my_callsign (), m_mode, m_config.DXCC (),
             m_logBook, nominalRxBand (), m_config.ppfx (), false, false, 0.0, false, -99, "", m_muted);
-          applyHighlighting(decodedtext, ui->decodedTextBrowser2, false, play_Wanted, play_DXcall);
+          applyHighlighting(decodedtext, ui->decodedTextBrowser2, false);
       }
   }
   if (nbmLateRight)
     {
       ui->decodedTextBrowser2->displayDecodedText (decodedtext, m_config.my_callsign (), m_mode, m_config.DXCC (),
         m_logBook, nominalRxBand (), m_config.ppfx (), false, false, 0.0, false, -99, "", m_muted);
-      applyHighlighting (decodedtext, ui->decodedTextBrowser2, false, play_Wanted, play_DXcall);
+      applyHighlighting (decodedtext, ui->decodedTextBrowser2, false);
     }
   else nbmWantedToRight (nbmCopy, decodedtext, decodedtext);   // voce 794
 
@@ -5185,39 +5081,32 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile, b
       if (m_config.highlight_orange() && deCall.size()>2
           && HighlightingRules::matchesCallsignPrefix(m_config.highlight_orange_callsigns(), deCall)) {
         ui->decodedTextBrowser->highlight_callsign(deCall, QColor(225,75,0), QColor(255,255,255), true);
-        if (m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
       }
       if (m_config.highlight_orange() && deGrid.size()>3 && m_config.highlight_orange_callsigns().contains(deGrid)) {
         ui->decodedTextBrowser->highlight_callsign(deGrid, QColor(225,75,0), QColor(255,255,255), true);
-        if (m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
       }
       if (m_config.highlight_blue() && deCall.size()>2
           && HighlightingRules::matchesCallsignPrefix(m_config.highlight_blue_callsigns(), deCall)) {
         ui->decodedTextBrowser->highlight_callsign(deCall, QColor(0,100,255), QColor(255,255,255), true);
-        if (m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
       }
       if (m_config.highlight_blue() && deGrid.size()>3 && m_config.highlight_blue_callsigns().contains(deGrid)) {
         ui->decodedTextBrowser->highlight_callsign(deGrid, QColor(0,100,255), QColor(255,255,255), true);
-        if (m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
       }
       // highlight directional calls
       if (tw.size () > 2) {
         if (m_config.highlight_orange() && tw[0]=="CQ"
             && HighlightingRules::matchesDirectionalCall(m_config.highlight_orange_callsigns(), tw[1])) {
           ui->decodedTextBrowser->highlight_callsign(tw[1], QColor(225,75,0), QColor(255,255,255), true);
-          if (m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted && tw[1]!="") play_Wanted = true;
         }
         if (m_config.highlight_blue() && tw[0]=="CQ"
             && HighlightingRules::matchesDirectionalCall(m_config.highlight_blue_callsigns(), tw[1])) {
           ui->decodedTextBrowser->highlight_callsign(tw[1], QColor(0,100,255), QColor(255,255,255), true);
-          if (m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted && tw[1]!="") play_Wanted = true;
         }
       }
       // highlight Whitelist entries
       if (ui->actionHighlight_Whitelist_entries->isChecked() && deCall.size()>2 &&
           MessageFilter::containsAny(deCall, m_config.whitelist_keywords())) {
         ui->decodedTextBrowser->highlight_callsign(deCall, QColor(170,0,127), QColor(255,255,255), true);
-        if (m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
       }
   }
 
@@ -5268,9 +5157,8 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile, b
   }
 
   // Highlight DX Call/Grid for MSK144
-  if (!pounce && (m_config.highlight_DXcall () or m_config.alert_Enabled()) && (m_hisCall!="") && ((text.contains(nbmDxCallRegex (m_hisCall)[0]))
+  if (!pounce && m_config.highlight_DXcall () && (m_hisCall!="") && ((text.contains(nbmDxCallRegex (m_hisCall)[0]))
       || (decodedtext.string().contains("<...> " + m_hisCall))))  {
-    if (m_config.alert_Enabled() && m_config.alert_DXcall() && !m_muted) play_DXcall = true;
     if (m_config.highlight_DXcall()) {
       // repeated highlighting to override JTAlert
       ui->decodedTextBrowser->highlight_callsign(m_hisCall, QColor(255,0,0), QColor(255,255,255), true);
@@ -5279,13 +5167,9 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile, b
       QTimer::singleShot (2500, this, [=] {ui->decodedTextBrowser->highlight_callsign(m_hisCall, QColor(255,0,0), QColor(255,255,255), true);});
     }
   }
-  if (!pounce && (m_config.highlight_DXgrid () or m_config.alert_Enabled()) && (m_hisGrid!="") && (decodedtext.string().contains(m_hisGrid.left(4))))  {
+  if (!pounce && m_config.highlight_DXgrid () && (m_hisGrid!="") && (decodedtext.string().contains(m_hisGrid.left(4))))  {
     if (m_config.highlight_DXgrid()) ui->decodedTextBrowser->highlight_callsign(m_hisGrid.left(4), QColor(0,0,200), QColor(255,255,255), true);
-    if (m_config.alert_Enabled() && m_config.alert_DXcall() && !m_muted) play_DXcall = true;
   }
-  playDecodeAlertSound(play_Wanted, play_DXcall);
-  play_Wanted = play_DXcall = false;
-
   m_bDecoded=true;
   // IC8TEM-Claude (6/12, voce 9b): ping del corrispondente (lui trasmette: secondo campo, o CQ/QRZ col suo
   // nominativo); serve alla rinuncia del QSO random nei modi MS
@@ -5421,7 +5305,6 @@ void MainWindow::showQSYMessage(QString message)
           m_QSYMessageWidget->activateWindow();
         }
         if(m_qsymonitorWidget && qsy.message.type == QSYMessageParser::Type::Frequency) m_qsymonitorWidget->getQSYData(QString(bhList[0]) + " " + the_call + " " + finalMatch);
-        if (m_config.alert_Enabled() && m_config.alert_QSYmessage() && (the_line.contains(qCall) or the_line.contains(qDXCall))) alertQSYmessage();
       }
     }
     else if (((the_line.mid(22).contains(qDXCall + QString(".") + "OKQSY") || the_line.mid(22).contains(qDXCall +QString(".") + "NOQSY"))) && ui->actionEnable_QSY_Popups->isChecked()) {
@@ -5440,7 +5323,6 @@ void MainWindow::showQSYMessage(QString message)
       m_QSYMessageWidget->show();
       m_QSYMessageWidget->raise();
       m_QSYMessageWidget->activateWindow();
-      if (m_config.alert_Enabled() && m_config.alert_QSYmessage() && (the_line.contains(qCall) or the_line.contains(qDXCall))) alertQSYmessage();
     }
   }
 }
@@ -8102,11 +7984,6 @@ void MainWindow::freezeDecode(int n)                          //freezeDecode()
 }
 
 
-void MainWindow::msgAvgDecode2()
-{
-  on_DecodeButton_clicked (true);
-}
-
 void MainWindow::decode()                                       //decode()
 {
   decode (Ft8MtdDecodeCoordinator::Stage::None);
@@ -10478,39 +10355,13 @@ void MainWindow::readFromStdout()                             //readFromStdout
         // insert blank line, but only if not filtered and no decodes
         int ntime=6;
         if (decodeContext.trPeriod>=60) ntime=4;
-        if ((m_config.insert_blank () or m_config.alert_Enabled()) && (line_read.left(ntime) != m_tBlankLine) && message0.left(4).contains(four_digit_regexp) && !decodeContext.diskData) {
-          if (m_specOp == SpecOp::FOX and m_ActiveStationsWidget != NULL && m_config.insert_blank ()) { // clear the ActiveStations window
+        if (m_config.insert_blank () && (line_read.left(ntime) != m_tBlankLine) && message0.left(4).contains(four_digit_regexp) && !decodeContext.diskData) {
+          if (m_specOp == SpecOp::FOX and m_ActiveStationsWidget != NULL) { // clear the ActiveStations window
             m_ActiveStationsWidget->clearStations();
             m_ActiveStationsWidget->displayRecentStations(ActiveStations::DisplayMode::Fox, "");
           }
-          if (SpecOp::FOX != m_specOp && writtenLeft && m_config.insert_blank ()) {
-            QString band;
-            if(((QDateTime::currentMSecsSinceEpoch() / 1000 - m_secBandChanged) > 4*int(m_TRperiod)/4) or m_displayBand) {
-              band = ' ' + decodeContext.band;
-            }
-            if (m_config.insert_blank ()) {
-              if (ui->actionUse_Dark_Style->isChecked()) {
-                if (m_config.detailed_blank()) {
-                  if (m_config.DXCC()) {
-                    ui->decodedTextBrowser->insertText(("------ " + decodeContext.sequenceStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + decodeContext.band + " - " + decodeContext.mode + " ------"), "#a2a2a2", "#000000");
-                  } else {
-                    ui->decodedTextBrowser->insertText(("------ " + decodeContext.sequenceStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + decodeContext.band + " - " + decodeContext.mode), "#a2a2a2", "#000000");
-                  }
-                } else {
-                  ui->decodedTextBrowser->insertText(band.rightJustified(40, '-'), "#a2a2a2", "#000000");
-                }
-              } else {
-                if (m_config.detailed_blank()) {
-                  if (m_config.DXCC()) {
-                    ui->decodedTextBrowser->insertLineSpacer ("------ " + decodeContext.sequenceStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + decodeContext.band + " - " + decodeContext.mode + " ------");
-                  } else {
-                    ui->decodedTextBrowser->insertLineSpacer ("------ " + decodeContext.sequenceStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + decodeContext.band + " - " + decodeContext.mode);
-                  }
-                } else {
-                  ui->decodedTextBrowser->insertLineSpacer (band.rightJustified  (40, '-'));
-                }
-              }
-            }
+          if (SpecOp::FOX != m_specOp && writtenLeft) {
+            nbmPeriodSeparator (decodeContext.sequenceStart, decodeContext.band, decodeContext.mode, decodeContext.band);
             m_tBlankLine = line_read.left(ntime);
           }
         }
@@ -10540,7 +10391,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         }
         if (m_mode=="FT8" && ((m_multithreadFT8 && m_ft8DecoderStart<2) or m_operatingFrequency.rx ()>45000000)) earlyDecodes.append(line_read); //ft8md
 
-        applyHighlighting(decodedtext, ui->decodedTextBrowser, true, play_Wanted, play_DXcall, &classification);
+        applyHighlighting(decodedtext, ui->decodedTextBrowser, true, &classification);
 
         if((m_mode=="FT4" or m_mode=="FT8") and bDisplayPoints and decodedtext1.isStandardMessage()) {
          if (classification.workedOnBand && classification.workedOnBand->call)
@@ -10596,9 +10447,6 @@ void MainWindow::readFromStdout()                             //readFromStdout
                                 decodeContext.diskData, same ? &classification : nullptr);
           }
 
-
-        playDecodeAlertSound(play_Wanted, play_DXcall);
-        play_Wanted = play_DXcall = false;
 
         }
       }
@@ -10717,10 +10565,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
 
         if (!nbmRightClosed ()) {
           nbmRightBandSeparator (true);   // insert blank line when band was changed
-          if (m_config.alert_Enabled() && ui->actionInclude_averaging->isVisible() && ui->actionInclude_averaging->isChecked()) ui->decodedTextBrowser->new_period (); // ensure alerts are played
           ui->decodedTextBrowser2->displayDecodedText (decodedtext0, m_config.my_callsign (), m_mode, m_config.DXCC (),
             m_logBook, nominalRxBand (), m_config.ppfx (), false, false, 0.0, bDisplayPoints, m_points, "", m_muted, &classification);
-          applyHighlighting(decodedtext, ui->decodedTextBrowser2, false, play_Wanted, play_DXcall, &classification);
+          applyHighlighting(decodedtext, ui->decodedTextBrowser2, false, &classification);
         } else if (bAvgMsg && for_us) {
           // voce 576 (revisione): una media (Q65, JT65, JT4) si scrive solo qui. Se e' per me e la finestra e' ferma (W&P
           // armato) va in Attivita' di banda
@@ -20624,20 +20471,6 @@ void MainWindow::doubleClickOnFoxInProgress(QString const& houndLine, QString co
     }
 }
 
-void MainWindow::foxQueueTopCallCommand()
-{
-  if(SpecOp::FOX==m_specOp && m_houndQueue.count() < MAX_HOUNDS_IN_QUEUE)
-    {
-
-      QTextCursor cursor = ui->decodedTextBrowser->textCursor();
-      cursor.setPosition(cursor.selectionStart());
-      QString houndCallLine = cursor.block().text();
-
-      writeFoxQSO(" QTop:  " + houndCallLine);
-      selectHound(houndCallLine, true);  // alt double-click gets put at top of queue
-    }
-}
-
 void MainWindow::foxGenWaveform(int i,QString fm)
 {
 //Generate and accumulate the Tx waveform
@@ -21968,31 +21801,6 @@ void MainWindow::remove_old_files(const QString &directoryPath, int daysOld)
               << " *.wav/*.c2 vecchi con un nome non del programma, in " << QDir::toNativeSeparators (dir.absolutePath ()).toStdString ());
 }
 
-void MainWindow::alertQSYmessage ()
-{
-  // IC8TEM-Claude (5/12 notte, IC8TEM: «avvisi sonori mai»): nessun suono, qualunque impostazione ereditata
-  LOG_DEBUG ("avviso sonoro QSY non suonato (avvisi sonori mai)");
-  if ((true)) return;
-#ifdef WIN32
-  QAudioOutput info(QAudioDeviceInfo::defaultOutputDevice());
-  QAudioFormat format;
-  format.setCodec("audio/pcm");
-  format.setSampleRate (48000);
-  format.setChannelCount (1);
-  format.setSampleSize (16);
-  format.setSampleType(QAudioFormat::SignedInt);
-  QAudioOutput* audio;
-  audio = new QAudioOutput(format, this);
-  connect(audio, SIGNAL(stateChanged(QAudio::State)), this, SLOT(handleStateChanged(QAudio::State)));
-  QFile *effect1 = new QFile(this);
-  effect1->setFileName (app_sounds_directory ().absoluteFilePath ("Message.wav"));
-  effect1->open(QIODevice::ReadOnly);
-  audio->start(effect1);
-#else
-  QSound::play (app_sounds_directory ().absoluteFilePath ("Message.wav"));  // for Linux and macOS
-#endif
-}
-
 void MainWindow::applyExperimentalFT8Filter(const DecodedText& decodedtext, bool& filtered)
 {
   DecodeOutputPlan::ExperimentalFilterContext context;
@@ -22355,8 +22163,8 @@ void MainWindow::nbmRightBandSeparator (bool consume)
   else m_nbmRightSepBand = m_currentBandPeriod;
 }
 
-void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText * decodePane, bool updateAlertState,
-                                   bool& play_Wanted, bool& play_DXcall, DecodeClassification const * classification)
+void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText * decodePane, bool repeatDxHighlight,
+                                   DecodeClassification const * classification)
 {
   if (!decodePane) return;
 
@@ -22409,20 +22217,16 @@ void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText *
     if (m_config.highlight_orange() && deCall.size()>2
         && HighlightingRules::matchesCallsignPrefix(m_config.highlight_orange_callsigns(), deCall)) {
       decodePane->highlight_callsign(deCall, QColor(225,75,0), QColor(255,255,255), true);
-      if (updateAlertState && m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
     }
     if (m_config.highlight_orange() && deGrid.size()>3 && m_config.highlight_orange_callsigns().contains(deGrid)) {
       decodePane->highlight_callsign(deGrid, QColor(225,75,0), QColor(255,255,255), true);
-      if (updateAlertState && m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
     }
     if (m_config.highlight_blue() && deCall.size()>2
         && HighlightingRules::matchesCallsignPrefix(m_config.highlight_blue_callsigns(), deCall)) {
       decodePane->highlight_callsign(deCall, QColor(0,100,255), QColor(255,255,255), true);
-      if (updateAlertState && m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
     }
     if (m_config.highlight_blue() && deGrid.size()>3 && m_config.highlight_blue_callsigns().contains(deGrid)) {
       decodePane->highlight_callsign(deGrid, QColor(0,100,255), QColor(255,255,255), true);
-      if (updateAlertState && m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
     }
     // highlight directional calls
     QStringList tw;
@@ -22435,32 +22239,28 @@ void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText *
       if (m_config.highlight_orange() && tw[0]=="CQ"
           && HighlightingRules::matchesDirectionalCall(m_config.highlight_orange_callsigns(), tw[1])) {
         decodePane->highlight_callsign(tw[1], QColor(225,75,0), QColor(255,255,255), true);
-        if (updateAlertState && m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted && tw[1]!="") play_Wanted = true;
       }
       if (m_config.highlight_blue() && tw[0]=="CQ"
           && HighlightingRules::matchesDirectionalCall(m_config.highlight_blue_callsigns(), tw[1])) {
         decodePane->highlight_callsign(tw[1], QColor(0,100,255), QColor(255,255,255), true);
-        if (updateAlertState && m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted && tw[1]!="") play_Wanted = true;
       }
     }
     // highlight Whitelist entries
     if (ui->actionHighlight_Whitelist_entries->isChecked() && deCall.size()>2 &&
         MessageFilter::containsAny(deCall, m_config.whitelist_keywords())) {
       decodePane->highlight_callsign(deCall, QColor(170,0,127), QColor(255,255,255), true);
-      if (updateAlertState && m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
     }
   }
 
   // Highlight DX Call/Grid
-  if (!pounce && (m_config.highlight_DXcall() or (updateAlertState && m_config.alert_Enabled())) && (m_hisCall != "") &&
+  if (!pounce && m_config.highlight_DXcall() && (m_hisCall != "") &&
       ((decodedtext.string().contains(nbmDxCallRegex (m_hisCall)[0]))
        || (decodedtext.string().contains(nbmDxCallRegex (m_hisCall)[1]))
        || (decodedtext.string().contains(nbmDxCallRegex (m_hisCall)[2]))
        || (decodedtext.string().contains(nbmDxCallRegex (m_hisCall)[3])))) {
-    if (updateAlertState && m_config.alert_Enabled() && m_config.alert_DXcall() && !m_muted) play_DXcall = true;
     if (m_config.highlight_DXcall()) {
       decodePane->highlight_callsign(m_hisCall, QColor(255,0,0), QColor(255,255,255), true);
-      if (updateAlertState) {
+      if (repeatDxHighlight) {
         auto pane = QPointer<DisplayText> {decodePane};
         auto call = m_hisCall;
         // Repeated highlighting keeps the Band Activity marking visible when external clients update it.
@@ -22470,10 +22270,9 @@ void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText *
       }
     }
   }
-  if (!pounce && (m_config.highlight_DXgrid () or (updateAlertState && m_config.alert_Enabled())) && (m_hisGrid!="") &&
+  if (!pounce && m_config.highlight_DXgrid () && (m_hisGrid!="") &&
       (decodedtext.string().contains(m_hisGrid.left(4))))  {
     if (m_config.highlight_DXgrid()) decodePane->highlight_callsign(m_hisGrid.left(4), QColor(0,0,200), QColor(255,255,255), true);
-    if (updateAlertState && m_config.alert_Enabled() && m_config.alert_DXcall() && !m_muted) play_DXcall = true;
   }
 }
 
@@ -22494,56 +22293,6 @@ std::array<QRegularExpression, 4> const& MainWindow::nbmDxCallRegex (QString con
             QRegularExpression {"<(\\w+)> " + call}, QRegularExpression {"<...> " + call}};
     }
   return re;
-}
-
-void MainWindow::playDecodeAlertSound(bool play_Wanted, bool play_DXcall)
-{
-  QTimer::singleShot (100, this, [this, play_Wanted, play_DXcall] {
-    auto const sound = selectDecodeAlertSound(m_config.alert_Enabled(), m_config.alert_DXcall(), m_config.alert_Wanted(),
-                                              play_Wanted, play_DXcall, !m_hisCall.isEmpty());
-    playDecodeAlertSound(sound);
-  });
-}
-
-void MainWindow::playDecodeAlertSound(DecodeAlertSound sound)
-{
-  if (sound == DecodeAlertSound::None) return;
-  // IC8TEM-Claude (5/12 notte, IC8TEM: «avvisi sonori mai»): DXcall.wav/Wanted.wav non suonano piu',
-  // qualunque impostazione ereditata (JTDX)
-  LOG_DEBUG ("avviso sonoro DX/Wanted non suonato (avvisi sonori mai)");
-  if ((true)) return;
-
-#ifdef WIN32
-  QAudioOutput info(QAudioDeviceInfo::defaultOutputDevice());
-  QString audioPath = m_config.voice_directory ().absolutePath ();
-  QAudioFormat format;
-  format.setCodec("audio/pcm");
-  format.setSampleRate (48000);
-  format.setChannelCount (1);
-  format.setSampleSize (16);
-  format.setSampleType(QAudioFormat::SignedInt);
-  QAudioOutput* audio;
-  audio = new QAudioOutput(format, this);
-  connect(audio, SIGNAL(stateChanged(QAudio::State)), this, SLOT(handleStateChanged(QAudio::State)));
-  QFile *effect1 = new QFile(this);
-  if (sound == DecodeAlertSound::DXcall) effect1->setFileName(QString("%1/%2").arg(audioPath, "DXcall.wav"));
-  else if (sound == DecodeAlertSound::Wanted) effect1->setFileName(QString("%1/%2").arg(audioPath, "Wanted.wav"));
-  effect1->open(QIODevice::ReadOnly);
-  audio->start(effect1);
-#else
-  if (sound == DecodeAlertSound::DXcall) QSound::play (m_config.voice_directory ().absoluteFilePath ("DXcall.wav"));  // for Linux and macOS
-  else if (sound == DecodeAlertSound::Wanted) QSound::play (m_config.voice_directory ().absoluteFilePath ("Wanted.wav"));  // for Linux and macOS
-#endif
-}
-
-MainWindow::DecodeAlertSound MainWindow::selectDecodeAlertSound(bool alertsEnabled, bool dxCallAlertEnabled,
-                                                                bool wantedAlertEnabled, bool play_Wanted,
-                                                                bool play_DXcall, bool hasDXCall)
-{
-  if (!alertsEnabled) return DecodeAlertSound::None;
-  if (dxCallAlertEnabled && play_DXcall && hasDXCall) return DecodeAlertSound::DXcall;
-  if (wantedAlertEnabled && play_Wanted) return DecodeAlertSound::Wanted;
-  return DecodeAlertSound::None;
 }
 
 bool MainWindow::tryAutomaticSelection(DecodedText const& message, bool * block_right_display)
@@ -22764,7 +22513,25 @@ void MainWindow::processSuperHoundVerification(const DecodedText& decodedtext0)
   updateHoundVerificationStyle ();
 }
 
-QString MainWindow::calculateDistanceAndBearing(const DecodedText& decodedtext)
+// voce 886: il separatore del periodo in Attivita' di banda, uguale per le righe normali e per i modi veloci
+void MainWindow::nbmPeriodSeparator (QDateTime const& start, QString const& band, QString const& mode, QString const& shortBand)
+{
+  QString text;
+  if (m_config.detailed_blank ())
+    {
+      text = "------ " + start.toString ("yyyy-MM-dd - hh:mm:ss' UTC - '") + band + " - " + mode;
+      if (m_config.DXCC ()) text += " ------";
+    }
+  else
+    {
+      if (QDateTime::currentMSecsSinceEpoch () / 1000 - m_secBandChanged > 4 * int (m_TRperiod) / 4 || m_displayBand) text = ' ' + shortBand;
+      text = text.rightJustified (40, '-');
+    }
+  if (ui->actionUse_Dark_Style->isChecked ()) ui->decodedTextBrowser->insertText (text, "#a2a2a2", "#000000");
+  else ui->decodedTextBrowser->insertLineSpacer (text);
+}
+
+QString MainWindow::calculateDistanceAndBearing(const DecodedText& decodedtext, int * km)
 {
   QString distance;
   QString deCall;
@@ -22779,6 +22546,7 @@ QString MainWindow::calculateDistanceAndBearing(const DecodedText& decodedtext)
     azdist_(const_cast <char *> (my_Grid.toLatin1().constData()),
             const_cast <char *> (de_Grid.toLatin1().constData()),&utch,
             &nAz,&nEl,&nDmiles,&nDkm,&nHotAz,&nHotABetter,(FCL)6,(FCL)6);
+    if (km) *km = nDkm;
     if (m_config.showDistance()) {
         int nd=nDkm;
         if(m_config.miles()) nd=nDmiles;

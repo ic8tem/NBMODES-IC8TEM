@@ -41,7 +41,6 @@ public:
   ~MessageClient () override;
 
   // query server details
-  QHostAddress server_address () const;
   port_type server_port () const;
 
   // initiate a new server host lookup or if the server name is empty

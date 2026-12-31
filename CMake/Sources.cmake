@@ -140,7 +140,6 @@ set (wsjt_qt_CXXSRCS
   DecodedGridHistory.cpp
   DecodedMessageReaction.cpp
   PrefixSuffix.cpp
-  CountryNames.cpp
   HelpText.cpp
   FoxGuardBands.cpp
   widgets/NbmToolTipWrap.cpp

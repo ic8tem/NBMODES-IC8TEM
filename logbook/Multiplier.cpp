@@ -16,7 +16,6 @@ public:
 
   AD1CCty const * countries_;
   worked_set entities_worked_;
-  worked_set grids_worked_;
 };
 
 Multiplier::Multiplier (AD1CCty const * countries)
@@ -31,14 +30,4 @@ Multiplier::~Multiplier ()
 void Multiplier::reload (CabrilloLog const * log)
 {
   m_->entities_worked_ = log->unique_DXCC_entities (m_->countries_);
-}
-
-auto Multiplier::entities_worked () const -> worked_set const&
-{
-  return m_->entities_worked_;
-}
-
-auto Multiplier::grids_worked () const -> worked_set const&
-{
-  return m_->grids_worked_;
 }

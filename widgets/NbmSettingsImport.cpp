@@ -1244,11 +1244,6 @@ namespace nbm
     return out.join (", ");
   }
 
-  QString SettingsImportDialog::writeParseCopy (QString const& iniCopy, QStringList const& keys, QString * err)
-  {
-    return filterIni (iniCopy, keys, err).parsePath;
-  }
-
   bool SettingsImportDialog::run (QWidget * parent, Configuration & config, QSettings * settings, bool firstRun)
   {
     if (!settings) return false;

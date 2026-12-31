@@ -212,8 +212,6 @@ public:
   Q_SLOT void highlight_callsign (QString const& callsign, QColor const& bg, QColor const& fg, bool last_period_only);
 
 private:
-  void AudioAlerts();
-  QTimer alertsTimer;
   QString leftJustifyAppendage (QString message, QString const& appendage) const;
   void captureClick (QMouseEvent const *);
   void mousePressEvent (QMouseEvent *) override;

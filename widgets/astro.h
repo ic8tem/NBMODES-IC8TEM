@@ -88,7 +88,6 @@ public:
   bool doppler_tracking () const;
   bool bDither();
   void selectOwnEcho();
-  void selectOnDxEcho();
   void setSkedFreq(double freqMHz);
   qint32 nfRIT();
   qint32 DopplerMethod();

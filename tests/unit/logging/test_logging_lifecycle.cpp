@@ -164,6 +164,60 @@ private slots:
       }
   }
 
+#ifdef Q_OS_WIN
+  // voce 885: il registro dettagliato si scrive a gruppi. Le righe normali arrivano sul disco entro 2 s, anche se nessuno scrive
+  // piu' niente; un avviso o un errore subito, con tutte le righe di prima; alla chiusura non manca niente
+  void verbose_log_is_written_in_groups ()
+  {
+    auto const path = QDir {data_path_}.filePath ("NBMODES-verbose.log");
+    {
+      WSJTXLogging logging {config_path_, QDir {data_path_}};
+      LOG_INFO ("normal-one");
+      QVERIFY (!read_file (path).contains ("normal-one"));
+      LOG_WARN ("warning-now");
+      auto const warned = read_file (path);
+      QVERIFY (warned.contains ("normal-one") && warned.contains ("warning-now"));
+      LOG_DEBUG ("normal-two");
+      LOG_ERROR ("error-now");
+      auto const failed = read_file (path);
+      QVERIFY (failed.contains ("normal-two") && failed.contains ("error-now"));
+      emit_channel ("RIGCTRL", boost::log::trivial::warning, "rig-warning-now");
+      QVERIFY (read_file (path).contains ("rig-warning-now"));
+
+      QThread::msleep (2500);   // il giro cominciato con le righe di sopra finisce
+      for (int round = 0; round < 2; ++round)   // il thread riparte dopo ogni pausa
+        {
+          auto const line = "quiet-" + QByteArray::number (round);
+          LOG_INFO (line.toStdString ());
+          QVERIFY (!read_file (path).contains (line));
+          QThread::msleep (2400);
+          QVERIFY2 (read_file (path).contains (line), "a normal line did not reach the disk in 2 s");
+        }
+      LOG_INFO ("before-core-flush");
+      boost::log::core::get ()->flush ();   // chi copia il registro mentre e' aperto
+      QVERIFY (read_file (path).contains ("before-core-flush"));
+
+      std::vector<std::thread> writers;
+      for (int thread = 0; thread < 4; ++thread)
+        writers.emplace_back ([thread] {
+          for (int record = 0; record < 500; ++record)
+            {
+              if (record % 100 == 50) LOG_WARN ("many:" << thread << ':' << record << ';');
+              else LOG_INFO ("many:" << thread << ':' << record << ';');
+            }
+        });
+      for (auto& writer : writers) writer.join ();
+      LOG_INFO ("last-line");
+    }
+    auto const log = read_file (path);
+    QCOMPARE (log.count ("many:"), 2000);
+    for (int thread = 0; thread < 4; ++thread)
+      for (int record = 0; record < 500; ++record)
+        QCOMPARE (log.count ("many:" + QByteArray::number (thread) + ':' + QByteArray::number (record) + ';'), 1);
+    QVERIFY (log.contains ("last-line") && log.contains ("Log Finish"));
+  }
+#endif
+
   // un secondo avvio non tocca il registro della prima istanza ancora aperta
   void second_instance_leaves_the_log_alone ()
   {

@@ -195,14 +195,6 @@ QStringList DecodedText::messageWords () const
   return words;
 }
 
-QString DecodedText::CQersCall() const
-{
-  auto const fields = parseDecodedMessage (message_);
-  auto const callType = fields.destination.section (' ', 0, 0);
-  return callType == "CQ" || callType == "CQDX" || callType == "DE" || callType == "QRZ"
-    ? fields.sender : QString {};
-}
-
 
 bool DecodedText::isJT65() const
 {

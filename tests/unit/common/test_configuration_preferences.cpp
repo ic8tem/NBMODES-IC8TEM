@@ -18,6 +18,7 @@
 #include "MetaDataRegistry.hpp"
 #include "models/DecodeHighlightingModel.hpp"
 #include "models/IARURegions.hpp"
+#include "widgets/NbmKeywordFilters.hpp"
 #include "widgets/itoneAndicw.h"
 
 int volatile itone[MAX_NUM_SYMBOLS] {};
@@ -282,6 +283,67 @@ private Q_SLOTS:
     box->setChecked (true);
     dialog_->accept ();
     QVERIFY (settings_->value ("NBM/Fsk441MotoreN").toBool ());
+  }
+
+  // voce 886: le 36 caselle dei filtri (Blacklist, Whitelist, Pass) si salvano ognuna con la sua chiave, in maiuscolo, e
+  // si rileggono nella stessa casella; Annulla non cambia ne' i filtri in uso ne' le chiavi (il testo delle caselle, che
+  // stanno in una linguetta nascosta, resta com'e': cosi' anche prima della voce 886)
+  void keywordBoxesSaveAndReload ()
+  {
+    auto const groups = QStringList {"Blacklist", "Whitelist", "Pass"};
+    auto const box = [this] (QString const& name) {return dialog_->findChild<QLineEdit *> (name);};
+    auto const typed = [] (QString const& group, int n) {return QString {"%1x%2"}.arg (group.left (2).toLower ()).arg (n);};
+    for (auto const& group : groups)
+      for (int n = 1; n <= 12; ++n)
+        {
+          auto const name = group + QString::number (n);
+          auto * edit = box (name);
+          QVERIFY2 (edit, qPrintable (name));
+          QVERIFY2 (edit->accessibleName ().endsWith (QString {" keyword %1"}.arg (n)), qPrintable (edit->accessibleName ()));
+          edit->setText (typed (group, n));
+          Q_EMIT edit->editingFinished ();
+          QCOMPARE (edit->text (), typed (group, n).toUpper ());
+          edit->setText (typed (group, n));   // senza uscire dalla casella: il maiuscolo lo mette OK
+        }
+    dialog_->accept ();
+    auto const verify = [&] {
+        auto const filters = configuration_->keyword_filters ();
+        for (auto const& group : groups)
+          for (int n = 1; n <= 12; ++n)
+            {
+              auto const name = group + QString::number (n);
+              auto const wanted = typed (group, n).toUpper ();
+              QCOMPARE (settings_->value ("Configuration/" + name).toString (), wanted);
+              auto const& values = group == "Blacklist" ? filters.black : group == "Whitelist" ? filters.white : filters.pass;
+              QCOMPARE (values.value (n - 1), wanted);
+            }
+        QCOMPARE (configuration_->blacklist_keywords ().size (), 12);
+        QCOMPARE (configuration_->whitelist_keywords ().size (), 12);
+        QCOMPARE (configuration_->pass_keywords ().size (), 12);
+      };
+    verify ();
+    loadConfiguration ();
+    verify ();
+    for (auto const& group : groups)
+      for (int n = 1; n <= 12; ++n)
+        {
+          auto * edit = box (group + QString::number (n));
+          QCOMPARE (edit->text (), typed (group, n).toUpper ());
+          edit->setText ("ALTRO");
+        }
+    dialog_->reject ();
+    verify ();
+
+    // dalla finestra Filtri di NBMODES: valori, caselle nascoste e chiavi insieme
+    auto filters = configuration_->keyword_filters ();
+    filters.black[11] = "NUOVO";
+    filters.pass[0].clear ();
+    configuration_->set_keyword_filters (filters);
+    QCOMPARE (box ("Blacklist12")->text (), QString {"NUOVO"});
+    QCOMPARE (settings_->value ("Configuration/Blacklist12").toString (), QString {"NUOVO"});
+    QCOMPARE (box ("Pass1")->text (), QString {});
+    QCOMPARE (settings_->value ("Configuration/Pass1").toString (), QString {});
+    QCOMPARE (box ("Whitelist1")->text (), typed ("Whitelist", 1).toUpper ());
   }
 
   void acceptanceEmitsOnlyChangedPreference ()

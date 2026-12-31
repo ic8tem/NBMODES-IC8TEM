@@ -347,7 +347,6 @@ public:
 
 #ifdef WIN32
   void initMMTTY(quint16 port);
-  MMTTYIF *getMmttyIf() const;
 #endif
 
   bool decoderBusy () const
@@ -487,7 +486,6 @@ public:
   void p1ReadFromStdout();
   void setXIT(int n, Frequency base = 0u);
   void setFreq4(int rxFreq, int txFreq);
-  void msgAvgDecode2();
   void fastPick(int x0, int x1, int y);
   void skedFreq(double sf);
   void jttyDecodeAgainAtSample(quint64 reception, qint64 sample);
@@ -819,7 +817,6 @@ private slots:
   void on_actionAstronomical_data_toggled (bool);
   void on_actionQSYMessage_Creator_triggered();
   void on_actionQSY_Monitor_triggered();
-  void alertQSYmessage();
   void on_actionShort_list_of_add_on_prefixes_and_suffixes_triggered();
   void monitor (bool);
   void applyMonitorEffects (bool checked, bool restored);
@@ -947,7 +944,6 @@ private:
     Automatic
   };
 
-  enum class DecodeAlertSound { None, DXcall, Wanted };
 
   struct Q65StationSelection
   {
@@ -975,13 +971,9 @@ private:
   CompetingCQSelection competingCQSelection () const;
   void cancelBestSPForCQSelection ();
   void completeBestSP (quint64 backendRequest);
-  void applyHighlighting(const DecodedText& dt, DisplayText * decodePane, bool updateAlertState,
-                         bool& play_Wanted, bool& play_DXcall, DecodeClassification const * classification = nullptr);
+  void applyHighlighting(const DecodedText& dt, DisplayText * decodePane, bool repeatDxHighlight,
+                         DecodeClassification const * classification = nullptr);
   void cycleRespondMode();
-  static DecodeAlertSound selectDecodeAlertSound(bool alertsEnabled, bool dxCallAlertEnabled, bool wantedAlertEnabled,
-                                                 bool play_Wanted, bool play_DXcall, bool hasDXCall);
-  void playDecodeAlertSound(bool play_Wanted, bool play_DXcall);
-  void playDecodeAlertSound(DecodeAlertSound sound);
   // known: classificazione gia' calcolata della stessa riga, modo e banda (voce 89), o nullptr
   void updateRespondTarget(const DecodedText& dt, const QString& text, bool pounce,
                            QDateTime const& decodePeriodStart, bool diskData,
@@ -993,22 +985,20 @@ private:
                               bool haveFSpread, float fSpread, bool bDisplayPoints,
                               DecodeClassification const& classification,
                               bool hiddenByFilters);
-  QString calculateDistanceAndBearing(const DecodedText& dt);
+  void nbmPeriodSeparator (QDateTime const& start, QString const& band, QString const& mode, QString const& shortBand);
+  QString calculateDistanceAndBearing(const DecodedText& dt, int * km = nullptr);   // km: 0 se la riga non ha un locatore
   void processSuperHoundVerification(const DecodedText& dt);
 
 private:
   Q_SIGNAL void initializeAudioOutputStream (QAudioDeviceInfo,
       unsigned channels, unsigned msBuffered) const;
-  Q_SIGNAL void stopAudioOutputStream () const;
   Q_SIGNAL void startAudioInputStream (QAudioDeviceInfo const&,
       int framesPerBuffer, AudioDevice * sink,
       unsigned downSampleFactor, AudioDevice::Channel) const;
   Q_SIGNAL void suspendAudioInputStream () const;
   Q_SIGNAL void resumeAudioInputStream () const;
   Q_SIGNAL void stopAudioInputStream () const;
-  Q_SIGNAL void startDetector (AudioDevice::Channel) const;
   Q_SIGNAL void FFTSize (unsigned) const;
-  Q_SIGNAL void detectorClose () const;
   Q_SIGNAL void finished () const;
   Q_SIGNAL void transmitFrequency (double) const;
   Q_SIGNAL void endTransmitMessage (bool quick = false) const;
@@ -1021,7 +1011,6 @@ private:
                                    TxAudioQueueEpoch epoch,
                                    qint64 enqueueId) const;
   Q_SIGNAL void outAttenuationChanged (qreal) const;
-  Q_SIGNAL void toggleShorthand () const;
   Q_SIGNAL void reset_audio_input_stream (bool report_dropped_frames) const;
 
 private:
@@ -1054,11 +1043,9 @@ private:
   void captureJttyTxEvidenceTotals (qint64 servedSamples, qint64 totalSamples,
                                     QString const& diagnostic);
   void astroUpdate ();
-  void writeAllTxt(QString message);
   void auto_sequence (DecodedText const& message, unsigned start_tolerance, unsigned stop_tolerance, bool noAutomaticAnswer = false);
   void trim_view (bool b);
   void foxTest();
-  void setColorHighlighting();
   void chkFT4();
   bool elide_tx1_not_allowed () const;
   void toggle_tx1_enabled_preference ();
@@ -1233,8 +1220,6 @@ private:
   void setDecodeHeadings(QString const& lh, QString const& rh);
   void updateDecodeAccessibility();
 
-  bool play_DXcall = false;
-  bool play_Wanted = false;
   bool inSettings = false;
 
   quint64 m_startup_trace_run {0};
@@ -1329,7 +1314,6 @@ private:
   qint64  m_msErase;
   qint64  m_secBandChanged;
   qint64  m_msDecStarted; //ft8md
-  qint64  m_freqMoon;
   qint64  m_fullFoxCallTime;
   qint64  m_msEchoTxStart=0;
 
@@ -1365,13 +1349,11 @@ private:
   bool m_gen_message_is_cq;
   bool m_send_RR73;
   qint32  m_timeout;
-  qint32  m_setftx;
   qint32  m_ndepth;
   qint32  m_ncandthin; //ft8md
 
   //ft8md
   qint32  m_nFT8Cycles;
-  qint32  m_nFT8SWLCycles;
   qint32  m_nFT8RXfSens;
   qint32  m_ft8threads;
   qint32  m_ft8Sensitivity;
@@ -1386,9 +1368,7 @@ private:
   qint32  m_nutc0;
   qint32  m_tx;
   quint64  m_mslastMon;
-  int     m_addtx;
   quint32 m_delay;
-  qint32  m_hsym;
   qint32  m_nsps;
   qint32  m_hsymStop;
   qint32  m_inGain;
@@ -1412,13 +1392,11 @@ private:
   qint32  m_wait;
   qint32  m_isort;
   qint32  m_max_dB;
-  qint32  m_nDXped=0;
   qint32  m_nSortedHounds=0;
   qint32  m_nHoundsCalling=0;
   qint32  m_Nlist=12;
   qint32  m_Nslots=5;
   qint32  m_Nslots0=0;
-  qint32  m_nFoxMsgTimes[5]={0,0,0,0,0};
   qint32  m_tAutoOn;
   qint32  m_tFoxTx=0;
   qint32  m_tFoxTx0=0;
@@ -1427,7 +1405,6 @@ private:
   qint32  m_foxCQtime=10;      //CQs at least every 5 minutes
   qint32  m_tFoxTxSinceCQ=999; //Fox Tx cycles since most recent CQ
   HoundTransmissionPolicy::State m_houndTransmissionState;
-  qint32  m_kin0=0;
   qint32  m_earlyDecode=41;
   qint32  m_earlyDecode2=47;
   qint32  m_nDecodes=0;
@@ -1622,7 +1599,6 @@ private:
   bool nbmMaFoxBlocks () const;
   QAction * m_nbmSuperFoxAct {nullptr};
   QString m_nbmSuperFoxHinted;            // Fox gia' segnalato nella barra di stato
-  void nbmMaSetup ();
   void nbmMaSet (bool on);
   void nbmMaCollect (DecodedText const&, bool stale = false);   // stale (6/12): riga lenta di un periodo superato, solo coda
   void nbmMaServeInPeriod (QString const& linePeriod, QString const& call);   // 6/12: entro 3 s, coda vuota
@@ -2399,7 +2375,6 @@ private:
                       bool dialKnown = true);   // voce 579: false = kHz dalla dial ricordata, la radio non risponde
   int m_nbmWidePsk {0};   // IC8TEM-Claude (4/12, T2): spot a PSK Reporter dalla banda larga dall'ultima riga di log
   void nbmApplyClusterSettings ();
-  void nbmImportMshv ();   // G4 popup 6
   void nbmResourcesWindow ();   // T1: Aiuto › Risorse
   nbm::CpuLoadPage::Usage nbmCpuLoadUsage (bool restart);   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): stessa misura, per la linguetta «CPU LOAD»
   void nbmCpuLoadSetup ();   // voce 531: aggancio delle righe di «CPU LOAD» alle azioni dei menu (widgets/mainwindow_cpuload.cpp)
@@ -2667,13 +2642,7 @@ private:
   // doppia passata: fusione a tolleranza. Le righe W/M del periodo si bufferizzano e si fondono per
   // (messaggio, |dT|<=0.6 s) in una riga per ping, marcata (W)/(M)/(WM). 'B' = entrambe.
   struct NbmDualPing {QString utc; int dB; double T; int col4; QString msg; char src; bool mobile {false};};
-  QList<NbmDualPing> m_nbmDualBuf;
-  QString m_nbmDualUtc;
   QList<NbmDualPing> m_nbmDualShown;   // IC8TEM-Claude (7/12): righe (W) gia' mostrate, per il segno (WM)
-  QTimer * m_nbmDualTimer {nullptr};
-  bool m_nbmDualFlushing {false};
-  void nbmDualAdd (QString const& utc, int dB, double T, int col4, QString const& msg, char src);
-  void nbmDualFlush ();
   QMenu * m_nbmFt8Menu {nullptr};   // menù «FT8/FT4»: assistenti operativi (FT8 Activity, Multi Answer, W&P)
   QPointer<QWidget> m_nbmPillStrip; // striscia verticale pillole bande/modi a destra (layout alternativo B)
   QAction * m_nbmLayoutSideAct {nullptr};   // Vista: scelta layout «bande e modi a destra» (alternativo a «in alto»)
@@ -3369,10 +3338,8 @@ private:
 #endif
 
   // start ft8md
-  bool    m_FT8EarlyStart;   
   bool    m_FT8WideDxCallSearch; 
   bool    m_skipTx1;
-  bool    m_swl; 
   bool    m_filter;
   bool    m_agcc;
   bool    m_hint;
@@ -3384,8 +3351,6 @@ private:
   bool    m_bMyCallStd;
   bool    m_bHisCallStd;
   bool    m_multInst;
-  bool    m_bandChanged;
-  bool 	  m_lasthint; 
   // end ft8md
 
   bool    m_saveDecoded;
@@ -3613,9 +3578,7 @@ private:
   QString m_msgSent0;
   QString m_calls;
   QString m_CQtype;
-  QString m_opCall;
   QString m_houndCallers;        //Sorted list of Hound callers
-  QString m_fm0;
   QString m_fm1;
   QString m_xSent;               //Contest exchange sent
   QMetaObject::Connection m_statusWarningConnection;
@@ -3656,14 +3619,6 @@ private:
   QMap<QString,QString> m_loggedByFox; //Key = HoundCall, value = logged band
   QMap<QString,qint32> m_annotated_callsigns;  //Key = HoundCall, value = provided by api call
 
-  struct FixupQSO       //Info for fixing Fox's log from file "FoxQSO.txt"
-  {
-    QString grid;       //Hound's declared locator
-    QString sent;       //Report sent to Hound
-    QString rcvd;       //Report received from Hound
-    QDateTime QSO_time;
-  };
-  QMap<QString,FixupQSO> m_fixupQSO;       //Key = HoundCall, value = info for QSO in progress
 
   struct ActiveCall
   {
@@ -3709,7 +3664,6 @@ private:
 
   QQueue<QString> m_houndQueue;        //Selected Hounds available for starting a QSO
   QQueue<QString> m_foxQSOinProgress;  //QSOs in progress: Fox has sent a report
-  QQueue<qint64>  m_foxRateQueue;
 
   QDateTime m_dateTimeQSOOn;
   QDateTime m_dateTimeLastTX;
@@ -3802,7 +3756,6 @@ private:
   bool m_PwrBandSetOK;
   bool m_bDisplayedOnce;
   double m_toneSpacing;
-  QTimer m_heartbeat;
   MessageClient * m_messageClient;
   PSKReporter m_psk_Reporter;
   DisplayManual m_manual;
@@ -3963,12 +3916,10 @@ private:
   void updateRate();
   void write_all(QString txRx, QString message,
                  DecodeOperatingContext const * context = nullptr);
-  bool isWorked(int itype, QString key, float fMHz=0, QString="");
 
   void hound_reply (int foxFrequency);
   bool nbmHoundLine (DecodedText const& line, DecodedText const& shown, bool late);   // voce 683
   QString sortHoundCalls(QString t, int isort, int max_dB);
-  void rm_tb4(QString houndCall);
   void read_wav_file (QString const& fname);
   void wav_file_loaded ();
   void update_wav_file_actions ();
@@ -4054,7 +4005,6 @@ private:
   void removeHoundFromCallingList(QString callsign);
   void houndCallers();
   void updateFoxQSOsInProgressDisplay();
-  void foxQueueTopCallCommand();
   void foxRxSequencer(QString msg, QString houndCall, QString rptRcvd);
   bool foxTxSequencer();
   void foxGenWaveform(int i,QString fm);

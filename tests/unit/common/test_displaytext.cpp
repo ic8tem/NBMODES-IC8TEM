@@ -248,6 +248,48 @@ private:
   }
 
 private slots:
+  // voce 887 B2: l'evidenza «solo periodo in corso» colora tutte le righe dell'ultimo orario, dal fondo, e nessuna delle altre
+  void highlightsOnlyTheLastPeriod ()
+  {
+    DisplayText display;
+    auto const row = [] (char const * time, char const * call) {return QStringLiteral ("%1 -10  0.1 1500 ~  CQ %2 FN42").arg (time).arg (call);};
+    auto const coloured = [&display] {
+      QStringList rows;
+      for (auto b = display.document ()->begin (); b.isValid (); b = b.next ())
+        for (auto i = b.begin (); !i.atEnd (); ++i)
+          if (i.fragment ().charFormat ().background ().color () == QColor (1, 2, 3)) {rows << b.text ().left (6) + ' ' + i.fragment ().text (); break;}
+      return rows.join (',');
+    };
+    auto const mark = [&display] (char const * call) {display.highlight_callsign (QString::fromLatin1 (call), QColor (1, 2, 3), QColor (255, 255, 255), true);};
+
+    display.insertText (row ("120000", "K1ABC"));
+    mark ("K1ABC");   // una riga sola, in cima al documento
+    QCOMPARE (coloured (), QStringLiteral ("120000 K1ABC"));
+    display.clear ();
+
+    for (auto const * time : {"120000", "120015"}) for (auto const * call : {"K1ABC", "W9XYZ", "K1ABC"}) display.insertText (row (time, call));
+    mark ("K1ABC");
+    QCOMPARE (coloured (), QStringLiteral ("120015 K1ABC,120015 K1ABC"));
+    mark ("G3ABC");   // non c'e'
+    QCOMPARE (coloured (), QStringLiteral ("120015 K1ABC,120015 K1ABC"));
+
+    display.insertLineSpacer (QString {40, '-'});   // il separatore spezza il periodo
+    display.insertText (row ("120015", "W9XYZ"));
+    mark ("W9XYZ");
+    QCOMPARE (coloured (), QStringLiteral ("120015 K1ABC,120015 K1ABC,120015 W9XYZ"));
+
+    // righe tolte dalla cima a meta' periodo: resta solo il periodo nuovo, colorato per intero
+    display.document ()->setMaximumBlockCount (4);
+    for (int i = 0; i < 6; ++i) display.insertText (row ("120030", i % 2 ? "K1ABC" : "W9XYZ"));
+    mark ("K1ABC");
+    auto const last = coloured ().split (',');
+    QVERIFY (last.size () >= 1);
+    for (auto const& r : last) QCOMPARE (r, QStringLiteral ("120030 K1ABC"));
+    int shown = 0;
+    for (auto b = display.document ()->begin (); b.isValid (); b = b.next ()) shown += b.text ().contains (QStringLiteral ("K1ABC"));
+    QCOMPARE (last.size (), shown);
+  }
+
   // voce 481 A14, poi voce 738 (IC8TEM: «1000 sui PC da 4 GB»): 1000 righe sui PC con 4 GB o meno
   void panelLinesFollowRam ()
   {

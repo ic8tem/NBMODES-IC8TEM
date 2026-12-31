@@ -48,7 +48,6 @@ public:
   void UpdateOverlay();
   void DrawOverlay();
   void setSmooth(int n);
-  int  getSmooth();
   void setColors(qint32 n);
   void setBaseline(bool b);
 

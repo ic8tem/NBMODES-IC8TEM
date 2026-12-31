@@ -61,7 +61,6 @@ public:
 
   void clear() { string_.clear(); };
 
-  QString CQersCall() const;
 
   bool isJT65() const;
   bool isJT9() const;

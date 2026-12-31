@@ -1381,16 +1381,6 @@ auto FrequencyList_v2_101::find (Frequency f) const -> const_iterator
   return const_iterator (this, row);
 }
 
-auto FrequencyList_v2_101::filtered_bands () const -> BandSet
-{
-  BandSet result;
-  for (auto const& item : *this)
-    {
-      result << m_->bands_->findListed (item.frequency_);
-    }
-  return result;
-}
-
 auto FrequencyList_v2_101::all_bands (Region region, Mode mode) const -> BandSet
 {
   BandSet result;
