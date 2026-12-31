@@ -4,9 +4,10 @@
 !  2) la fase mobile aggiunge messaggi giusti su ping deboli e nessuno sbagliato;
 !  3) sul solo rumore non esce niente;
 !  4) quando il tempo del blocco e' finito la fase mobile non parte;
+!  4b) voce 919: il passo profondo aggiunge altri ping deboli, tutti giusti, e non toglie niente;
 !  5) il clic: prima le righe di oggi, identiche, poi quelle in piu' con la «m» in colonna 80.
 program test_msk144_mobile_phase
-  use nbm_mskmobile, only: nbm_msk_mobile_line
+  use nbm_mskmobile, only: nbm_msk_mobile_line,nbm_msk_deep
   use packjt77, only: recent_calls,nzhash,calls10,calls12,calls22,ihash22,unpack77
   implicit none
   integer, parameter :: NPTS=30*12000,NPING=18,NPER=2,MAXL=200
@@ -18,6 +19,7 @@ program test_msk144_mobile_phase
   real :: tping(NPING)
   integer :: noff,non,nmore,nx,i,j,p,q,n0,n1,ntoday,ngain,nwrong,npickgain,nz0,nz1
   integer*8 :: seed
+  integer :: ndeep(0:1),ndwrong
   logical :: ok
 
   seed=828
@@ -95,6 +97,32 @@ program test_msk144_mobile_phase
   call check(ntoday.ge.5,'il segnale di prova si legge gia'' oggi in parte')
   call check(ngain.ge.2,'la fase mobile aggiunge messaggi')
   call check(nwrong.eq.0,'nessun messaggio sbagliato')
+
+! voce 919
+  ndeep=0
+  ndwrong=0
+  do p=1,3
+     call make(.true.,0.0,0.0)
+     do j=0,1
+        nbm_msk_deep=j
+        call pass(1,1000000,on,non,more,nmore)
+        if(j.eq.0) then
+           noff=non
+           off=on
+        endif
+        do i=1,nmore
+           if(any(more(i)(25:61).eq.sent)) then
+              ndeep(j)=ndeep(j)+1
+           else
+              ndwrong=ndwrong+1
+           endif
+        enddo
+     enddo
+     call check(noff.eq.non .and. all(off(1:noff).eq.on(1:non)),'passo profondo: righe di oggi identiche')
+  enddo
+  write(*,'(3(a,i0))') 'righe in piu'' senza passo profondo ',ndeep(0),', col passo profondo ',ndeep(1),', sbagliate ',ndwrong
+  call check(ndeep(1).ge.ndeep(0)+3,'il passo profondo aggiunge messaggi')
+  call check(ndwrong.eq.0,'passo profondo: nessun messaggio sbagliato')
 
   call make(.false.,0.0,0.0)
   call pass(1,1000000,on,non,more,nmore)

@@ -4729,7 +4729,8 @@ frequenza si sposta, e allora il decoder di WSJT-X non legge. Quando in un tratt
 stesse trame lasciando la fase libera di muoversi piano. È sempre attiva e solo in aggiunta: le righe di prima restano
 uguali; quelle in più hanno lo stesso segno **(W)** ed escono un secondo e mezzo dopo, solo se nessun altro decoder ha letto quel ping. Aiuta sui ping vicini alla soglia; su quelli forti non cambia nulla. Nel
 tempo reale non lavora con la profondità **Veloce** né con **Solo MSHV**, e si ferma da sola se il PC non tiene il passo: in
-questi casi resta nella lettura del ping, automatica o col clic.
+questi casi resta nella lettura del ping, automatica o col clic. Dalla 1.19.0 i tratti migliori rimasti non letti hanno anche un
+tentativo di correzione più profondo: legge altri ping deboli e mostra la riga solo se spiega l'audio molto meglio del rumore.
 
 **Aiuto coi due nominativi noti** (dalla 1.19): quando hai scelto un corrispondente, NBMODES sa quali messaggi può mandarti:
 la chiamata, i rapporti, RRR, RR73 e 73. Se un tratto di ping non si legge, lo confronta con quei messaggi e lo mostra solo se
