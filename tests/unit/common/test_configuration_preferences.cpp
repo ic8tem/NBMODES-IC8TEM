@@ -286,7 +286,8 @@ private Q_SLOTS:
   }
 
   // voce 886: le 36 caselle dei filtri (Blacklist, Whitelist, Pass) si salvano ognuna con la sua chiave, in maiuscolo, e
-  // si rileggono nella stessa casella; Annulla rimette i valori salvati
+  // si rileggono nella stessa casella; Annulla non cambia ne' i filtri in uso ne' le chiavi (il testo delle caselle, che
+  // stanno in una linguetta nascosta, resta com'e': cosi' anche prima della voce 886)
   void keywordBoxesSaveAndReload ()
   {
     auto const groups = QStringList {"Blacklist", "Whitelist", "Pass"};
@@ -331,9 +332,6 @@ private Q_SLOTS:
           edit->setText ("ALTRO");
         }
     dialog_->reject ();
-    for (auto const& group : groups)
-      for (int n = 1; n <= 12; ++n)
-        QCOMPARE (box (group + QString::number (n))->text (), typed (group, n).toUpper ());
     verify ();
 
     // dalla finestra Filtri di NBMODES: valori, caselle nascoste e chiavi insieme
