@@ -8,6 +8,7 @@
 #include "widgets/NbmCpuLoadPage.hpp"     // voce 531: linguetta «CPU LOAD»
 #include "widgets/NbmCfgMore.hpp"        // voce 526: impostazioni NBMODES nelle linguette di WSJT-X
 #include "widgets/NbmFullProfiles.hpp"   // voce 650: chiave Wavelog di ogni profilo completo
+#include <array>
 #include <memory>
 #include "widgets/NbmSettingsSearch.hpp"  // voce 233: «Cerca nelle impostazioni»
 #include "widgets/NbmQo100Page.hpp"   // IC8TEM-Claude (9/12, QO-100)
@@ -21,6 +22,7 @@
 #include <QScrollArea>
 #include <QHash>
 #include <map>
+#include <array>
 #include <memory>
 #include <QSemaphore>
 #include "FrequencyAdapter.hpp"
@@ -1090,42 +1092,6 @@ private:
   Q_SLOT void on_cbSortAlphabetically_clicked(bool);
   Q_SLOT void on_cbHideCARD_clicked(bool);
   Q_SLOT void on_Contest_Name_editingFinished ();
-  Q_SLOT void on_Blacklist1_editingFinished ();
-  Q_SLOT void on_Blacklist2_editingFinished ();
-  Q_SLOT void on_Blacklist3_editingFinished ();
-  Q_SLOT void on_Blacklist4_editingFinished ();
-  Q_SLOT void on_Blacklist5_editingFinished ();
-  Q_SLOT void on_Blacklist6_editingFinished ();
-  Q_SLOT void on_Blacklist7_editingFinished ();
-  Q_SLOT void on_Blacklist8_editingFinished ();
-  Q_SLOT void on_Blacklist9_editingFinished ();
-  Q_SLOT void on_Blacklist10_editingFinished ();
-  Q_SLOT void on_Blacklist11_editingFinished ();
-  Q_SLOT void on_Blacklist12_editingFinished ();
-  Q_SLOT void on_Whitelist1_editingFinished ();
-  Q_SLOT void on_Whitelist2_editingFinished ();
-  Q_SLOT void on_Whitelist3_editingFinished ();
-  Q_SLOT void on_Whitelist4_editingFinished ();
-  Q_SLOT void on_Whitelist5_editingFinished ();
-  Q_SLOT void on_Whitelist6_editingFinished ();
-  Q_SLOT void on_Whitelist7_editingFinished ();
-  Q_SLOT void on_Whitelist8_editingFinished ();
-  Q_SLOT void on_Whitelist9_editingFinished ();
-  Q_SLOT void on_Whitelist10_editingFinished ();
-  Q_SLOT void on_Whitelist11_editingFinished ();
-  Q_SLOT void on_Whitelist12_editingFinished ();
-  Q_SLOT void on_Pass1_editingFinished ();
-  Q_SLOT void on_Pass2_editingFinished ();
-  Q_SLOT void on_Pass3_editingFinished ();
-  Q_SLOT void on_Pass4_editingFinished ();
-  Q_SLOT void on_Pass5_editingFinished ();
-  Q_SLOT void on_Pass6_editingFinished ();
-  Q_SLOT void on_Pass7_editingFinished ();
-  Q_SLOT void on_Pass8_editingFinished ();
-  Q_SLOT void on_Pass9_editingFinished ();
-  Q_SLOT void on_Pass10_editingFinished ();
-  Q_SLOT void on_Pass11_editingFinished ();
-  Q_SLOT void on_Pass12_editingFinished ();
   Q_SLOT void on_Territory1_editingFinished ();
   Q_SLOT void on_Territory2_editingFinished ();
   Q_SLOT void on_Territory3_editingFinished ();
@@ -1431,42 +1397,19 @@ private:
   QString FD_exchange_;
   QString RTTY_exchange_;
   QString Contest_Name_;
-  QString Blacklist1_;
-  QString Blacklist2_;
-  QString Blacklist3_;
-  QString Blacklist4_;
-  QString Blacklist5_;
-  QString Blacklist6_;
-  QString Blacklist7_;
-  QString Blacklist8_;
-  QString Blacklist9_;
-  QString Blacklist10_;
-  QString Blacklist11_;
-  QString Blacklist12_;
-  QString Whitelist1_;
-  QString Whitelist2_;
-  QString Whitelist3_;
-  QString Whitelist4_;
-  QString Whitelist5_;
-  QString Whitelist6_;
-  QString Whitelist7_;
-  QString Whitelist8_;
-  QString Whitelist9_;
-  QString Whitelist10_;
-  QString Whitelist11_;
-  QString Whitelist12_;
-  QString Pass1_;
-  QString Pass2_;
-  QString Pass3_;
-  QString Pass4_;
-  QString Pass5_;
-  QString Pass6_;
-  QString Pass7_;
-  QString Pass8_;
-  QString Pass9_;
-  QString Pass10_;
-  QString Pass11_;
-  QString Pass12_;
+  // voce 886: le 36 caselle dei filtri; chiave salvata e nome nel .ui sono lo stesso, base piu' numero da 1
+  struct KeywordBoxes
+  {
+    char const * base;
+    QList<QLineEdit *> edits;
+    QStringList values;
+    QString key (int index) const {return base + QString::number (index + 1);}
+    void show () const {for (int i = 0; i < edits.size (); ++i) edits[i]->setText (values.value (i));}
+  };
+  KeywordBoxes black_ {"Blacklist", {}, {}};
+  KeywordBoxes white_ {"Whitelist", {}, {}};
+  KeywordBoxes pass_ {"Pass", {}, {}};
+  std::array<KeywordBoxes *, 3> const keyword_boxes_ {{&black_, &white_, &pass_}};
   QString Territory1_;
   QString Territory2_;
   QString Territory3_;
@@ -2769,31 +2712,25 @@ namespace
 
 QStringList Configuration::pass_keywords() const
 {
-  return cachedExpand ({m_->Pass1_, m_->Pass2_, m_->Pass3_, m_->Pass4_, m_->Pass5_, m_->Pass6_,
-          m_->Pass7_, m_->Pass8_, m_->Pass9_, m_->Pass10_, m_->Pass11_, m_->Pass12_}, 0);
+  return cachedExpand (m_->pass_.values, 0);
 }
 
 QStringList Configuration::blacklist_keywords() const
 {
-  return cachedExpand ({m_->Blacklist1_, m_->Blacklist2_, m_->Blacklist3_, m_->Blacklist4_, m_->Blacklist5_, m_->Blacklist6_,
-          m_->Blacklist7_, m_->Blacklist8_, m_->Blacklist9_, m_->Blacklist10_, m_->Blacklist11_, m_->Blacklist12_}, 1);
+  return cachedExpand (m_->black_.values, 1);
 }
 
 QStringList Configuration::whitelist_keywords() const
 {
-  return cachedExpand ({m_->Whitelist1_, m_->Whitelist2_, m_->Whitelist3_, m_->Whitelist4_, m_->Whitelist5_, m_->Whitelist6_,
-          m_->Whitelist7_, m_->Whitelist8_, m_->Whitelist9_, m_->Whitelist10_, m_->Whitelist11_, m_->Whitelist12_}, 2);
+  return cachedExpand (m_->white_.values, 2);
 }
 
 nbm::KeywordFilters Configuration::keyword_filters () const
 {
   nbm::KeywordFilters f;
-  f.black = QStringList {m_->Blacklist1_, m_->Blacklist2_, m_->Blacklist3_, m_->Blacklist4_, m_->Blacklist5_, m_->Blacklist6_,
-                         m_->Blacklist7_, m_->Blacklist8_, m_->Blacklist9_, m_->Blacklist10_, m_->Blacklist11_, m_->Blacklist12_};
-  f.white = QStringList {m_->Whitelist1_, m_->Whitelist2_, m_->Whitelist3_, m_->Whitelist4_, m_->Whitelist5_, m_->Whitelist6_,
-                         m_->Whitelist7_, m_->Whitelist8_, m_->Whitelist9_, m_->Whitelist10_, m_->Whitelist11_, m_->Whitelist12_};
-  f.pass = QStringList {m_->Pass1_, m_->Pass2_, m_->Pass3_, m_->Pass4_, m_->Pass5_, m_->Pass6_,
-                        m_->Pass7_, m_->Pass8_, m_->Pass9_, m_->Pass10_, m_->Pass11_, m_->Pass12_};
+  f.black = m_->black_.values;
+  f.white = m_->white_.values;
+  f.pass = m_->pass_.values;
   f.territory = QStringList {m_->Territory1_, m_->Territory2_, m_->Territory3_, m_->Territory4_};
   f.blacklisted = m_->Blacklisted_;
   f.whitelisted = m_->Whitelisted_;
@@ -2817,19 +2754,7 @@ void Configuration::set_keyword_filters (nbm::KeywordFilters const& in)
       return c;
     } ();
   auto * ui = m_->ui_.data ();
-  QList<QString *> const black {&m_->Blacklist1_, &m_->Blacklist2_, &m_->Blacklist3_, &m_->Blacklist4_, &m_->Blacklist5_, &m_->Blacklist6_,
-                                &m_->Blacklist7_, &m_->Blacklist8_, &m_->Blacklist9_, &m_->Blacklist10_, &m_->Blacklist11_, &m_->Blacklist12_};
-  QList<QString *> const white {&m_->Whitelist1_, &m_->Whitelist2_, &m_->Whitelist3_, &m_->Whitelist4_, &m_->Whitelist5_, &m_->Whitelist6_,
-                                &m_->Whitelist7_, &m_->Whitelist8_, &m_->Whitelist9_, &m_->Whitelist10_, &m_->Whitelist11_, &m_->Whitelist12_};
-  QList<QString *> const pass {&m_->Pass1_, &m_->Pass2_, &m_->Pass3_, &m_->Pass4_, &m_->Pass5_, &m_->Pass6_,
-                               &m_->Pass7_, &m_->Pass8_, &m_->Pass9_, &m_->Pass10_, &m_->Pass11_, &m_->Pass12_};
   QList<QString *> const terr {&m_->Territory1_, &m_->Territory2_, &m_->Territory3_, &m_->Territory4_};
-  QList<QLineEdit *> const blackUi {ui->Blacklist1, ui->Blacklist2, ui->Blacklist3, ui->Blacklist4, ui->Blacklist5, ui->Blacklist6,
-                                    ui->Blacklist7, ui->Blacklist8, ui->Blacklist9, ui->Blacklist10, ui->Blacklist11, ui->Blacklist12};
-  QList<QLineEdit *> const whiteUi {ui->Whitelist1, ui->Whitelist2, ui->Whitelist3, ui->Whitelist4, ui->Whitelist5, ui->Whitelist6,
-                                    ui->Whitelist7, ui->Whitelist8, ui->Whitelist9, ui->Whitelist10, ui->Whitelist11, ui->Whitelist12};
-  QList<QLineEdit *> const passUi {ui->Pass1, ui->Pass2, ui->Pass3, ui->Pass4, ui->Pass5, ui->Pass6,
-                                   ui->Pass7, ui->Pass8, ui->Pass9, ui->Pass10, ui->Pass11, ui->Pass12};
   QList<QLineEdit *> const terrUi {ui->Territory1, ui->Territory2, ui->Territory3, ui->Territory4};
   auto put = [] (QList<QString *> const& dst, QList<QLineEdit *> const& edits, QStringList const& src) {
       for (int i = 0; i < dst.size (); ++i)
@@ -2838,9 +2763,10 @@ void Configuration::set_keyword_filters (nbm::KeywordFilters const& in)
           edits[i]->setText (src.value (i));
         }
     };
-  put (black, blackUi, f.black);
-  put (white, whiteUi, f.white);
-  put (pass, passUi, f.pass);
+  m_->black_.values = f.black;
+  m_->white_.values = f.white;
+  m_->pass_.values = f.pass;
+  for (auto const * boxes : m_->keyword_boxes_) boxes->show ();
   put (terr, terrUi, f.territory);
   m_->Blacklisted_ = f.blacklisted;
   m_->Whitelisted_ = f.whitelisted;
@@ -3256,6 +3182,14 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     PerformanceTrace::Phase ui_setup {"configuration.ui_setup"};
     ui_->setupUi (this);
   }
+  for (auto * boxes : keyword_boxes_)
+    for (int i = 0; i < nbm::KeywordFilters::boxes; ++i)
+      {
+        auto * edit = findChild<QLineEdit *> (boxes->key (i));
+        Q_ASSERT (edit);
+        boxes->edits << edit;
+        connect (edit, &QLineEdit::editingFinished, this, [edit] {edit->setText (edit->text ().toUpper ());});
+      }
 
   // #14 (3/12): compattazione uniforme delle Impostazioni. Riduce la spaziatura e i margini
   // eccessivi in tutte le schede per togliere lo spazio vuoto, senza toccare la struttura
@@ -3485,48 +3419,9 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->Territory3,
     ui_->Territory4,
   }, tr ("Wanted territory %1"));
-  set_accessible_line_edit_names ({
-    ui_->Blacklist1,
-    ui_->Blacklist2,
-    ui_->Blacklist3,
-    ui_->Blacklist4,
-    ui_->Blacklist5,
-    ui_->Blacklist6,
-    ui_->Blacklist7,
-    ui_->Blacklist8,
-    ui_->Blacklist9,
-    ui_->Blacklist10,
-    ui_->Blacklist11,
-    ui_->Blacklist12,
-  }, tr ("Blacklist keyword %1"));
-  set_accessible_line_edit_names ({
-    ui_->Whitelist1,
-    ui_->Whitelist2,
-    ui_->Whitelist3,
-    ui_->Whitelist4,
-    ui_->Whitelist5,
-    ui_->Whitelist6,
-    ui_->Whitelist7,
-    ui_->Whitelist8,
-    ui_->Whitelist9,
-    ui_->Whitelist10,
-    ui_->Whitelist11,
-    ui_->Whitelist12,
-  }, tr ("Whitelist keyword %1"));
-  set_accessible_line_edit_names ({
-    ui_->Pass1,
-    ui_->Pass2,
-    ui_->Pass3,
-    ui_->Pass4,
-    ui_->Pass5,
-    ui_->Pass6,
-    ui_->Pass7,
-    ui_->Pass8,
-    ui_->Pass9,
-    ui_->Pass10,
-    ui_->Pass11,
-    ui_->Pass12,
-  }, tr ("Always pass keyword %1"));
+  set_accessible_line_edit_names (black_.edits, tr ("Blacklist keyword %1"));
+  set_accessible_line_edit_names (white_.edits, tr ("Whitelist keyword %1"));
+  set_accessible_line_edit_names (pass_.edits, tr ("Always pass keyword %1"));
 
   ui_->CAT_port_combo_box->setAccessibleName (tr ("CAT control port"));
   ui_->CAT_serial_baud_combo_box->setAccessibleName (tr ("CAT baud rate"));
@@ -3866,54 +3761,16 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->pbAlerts,
   });
 
-  register_settings_focus_page (ui_->filters_tab, {
-    ui_->Territory1,
-    ui_->Territory2,
-    ui_->Territory3,
-    ui_->Territory4,
-    ui_->cbBlacklist,
-    ui_->Blacklist1,
-    ui_->Blacklist2,
-    ui_->Blacklist3,
-    ui_->Blacklist4,
-    ui_->Blacklist5,
-    ui_->Blacklist6,
-    ui_->Blacklist7,
-    ui_->Blacklist8,
-    ui_->Blacklist9,
-    ui_->Blacklist10,
-    ui_->Blacklist11,
-    ui_->Blacklist12,
-    ui_->cbWhitelist,
-    ui_->Whitelist1,
-    ui_->Whitelist2,
-    ui_->Whitelist3,
-    ui_->Whitelist4,
-    ui_->Whitelist5,
-    ui_->Whitelist6,
-    ui_->Whitelist7,
-    ui_->Whitelist8,
-    ui_->Whitelist9,
-    ui_->Whitelist10,
-    ui_->Whitelist11,
-    ui_->Whitelist12,
-    ui_->cbPass,
-    ui_->Pass1,
-    ui_->Pass2,
-    ui_->Pass3,
-    ui_->Pass4,
-    ui_->Pass5,
-    ui_->Pass6,
-    ui_->Pass7,
-    ui_->Pass8,
-    ui_->Pass9,
-    ui_->Pass10,
-    ui_->Pass11,
-    ui_->Pass12,
-    ui_->cb_filters_for_word2,
-    ui_->cb_filters_for_Wait_and_Pounce_only,
-    ui_->cb_twoDays,
-  });
+  QList<QWidget *> filter_stops {ui_->Territory1, ui_->Territory2, ui_->Territory3, ui_->Territory4};
+  auto const add_boxes = [&filter_stops] (QWidget * enable, KeywordBoxes const& boxes) {
+      filter_stops << enable;
+      for (auto * edit : boxes.edits) filter_stops << edit;
+    };
+  add_boxes (ui_->cbBlacklist, black_);
+  add_boxes (ui_->cbWhitelist, white_);
+  add_boxes (ui_->cbPass, pass_);
+  filter_stops << ui_->cb_filters_for_word2 << ui_->cb_filters_for_Wait_and_Pounce_only << ui_->cb_twoDays;
+  register_settings_focus_page (ui_->filters_tab, filter_stops);
   // IC8TEM-Claude (8/12, voce 65 «Finestra Filtri unica», IC8TEM: «la finestra dei filtri proveniente da wsjt-x la puoi
   // abbandonare»): la linguetta Filtri sparisce; i suoi campi restano nascosti come appoggio (read/write_settings e
   // accept continuano a usarli) e si impostano dalla finestra Filtri di NBMODES (Configuration::set_keyword_filters)
@@ -5425,42 +5282,11 @@ void Configuration::impl::read_settings ()
   ui_->RTTY_Exchange->setText(RTTY_exchange_);
   ui_->Contest_Name->setText(Contest_Name_);
 
-  Blacklist1_ = settings_->value ("Blacklist1",QString {}).toString ();
-  Blacklist2_ = settings_->value ("Blacklist2",QString {}).toString ();
-  Blacklist3_ = settings_->value ("Blacklist3",QString {}).toString ();
-  Blacklist4_ = settings_->value ("Blacklist4",QString {}).toString ();
-  Blacklist5_ = settings_->value ("Blacklist5",QString {}).toString ();
-  Blacklist6_ = settings_->value ("Blacklist6",QString {}).toString ();
-  Blacklist7_ = settings_->value ("Blacklist7",QString {}).toString ();
-  Blacklist8_ = settings_->value ("Blacklist8",QString {}).toString ();
-  Blacklist9_ = settings_->value ("Blacklist9",QString {}).toString ();
-  Blacklist10_ = settings_->value ("Blacklist10",QString {}).toString ();
-  Blacklist11_ = settings_->value ("Blacklist11",QString {}).toString ();
-  Blacklist12_ = settings_->value ("Blacklist12",QString {}).toString ();
-  Whitelist1_ = settings_->value ("Whitelist1",QString {}).toString ();
-  Whitelist2_ = settings_->value ("Whitelist2",QString {}).toString ();
-  Whitelist3_ = settings_->value ("Whitelist3",QString {}).toString ();
-  Whitelist4_ = settings_->value ("Whitelist4",QString {}).toString ();
-  Whitelist5_ = settings_->value ("Whitelist5",QString {}).toString ();
-  Whitelist6_ = settings_->value ("Whitelist6",QString {}).toString ();
-  Whitelist7_ = settings_->value ("Whitelist7",QString {}).toString ();
-  Whitelist8_ = settings_->value ("Whitelist8",QString {}).toString ();
-  Whitelist9_ = settings_->value ("Whitelist9",QString {}).toString ();
-  Whitelist10_ = settings_->value ("Whitelist10",QString {}).toString ();
-  Whitelist11_ = settings_->value ("Whitelist11",QString {}).toString ();
-  Whitelist12_ = settings_->value ("Whitelist12",QString {}).toString ();
-  Pass1_ = settings_->value ("Pass1",QString {}).toString ();
-  Pass2_ = settings_->value ("Pass2",QString {}).toString ();
-  Pass3_ = settings_->value ("Pass3",QString {}).toString ();
-  Pass4_ = settings_->value ("Pass4",QString {}).toString ();
-  Pass5_ = settings_->value ("Pass5",QString {}).toString ();
-  Pass6_ = settings_->value ("Pass6",QString {}).toString ();
-  Pass7_ = settings_->value ("Pass7",QString {}).toString ();
-  Pass8_ = settings_->value ("Pass8",QString {}).toString ();
-  Pass9_ = settings_->value ("Pass9",QString {}).toString ();
-  Pass10_ = settings_->value ("Pass10",QString {}).toString ();
-  Pass11_ = settings_->value ("Pass11",QString {}).toString ();
-  Pass12_ = settings_->value ("Pass12",QString {}).toString ();
+  for (auto * boxes : keyword_boxes_)
+    {
+      boxes->values.clear ();
+      for (int i = 0; i < boxes->edits.size (); ++i) boxes->values << settings_->value (boxes->key (i), QString {}).toString ();
+    }
   Territory1_ = settings_->value ("Territory1",QString {}).toString ();
   Territory2_ = settings_->value ("Territory2",QString {}).toString ();
   Territory3_ = settings_->value ("Territory3",QString {}).toString ();
@@ -5468,42 +5294,7 @@ void Configuration::impl::read_settings ()
   highlight_orange_callsigns_ = settings_->value ("HighlightOrangeCallsigns",QString {}).toString ();
   highlight_blue_callsigns_ = settings_->value ("HighlightBlueCallsigns",QString {}).toString ();
   hamlib_backed_up_ = settings_->value ("HamlibBackedUp",QString {}).toString ();
-  ui_->Blacklist1->setText(Blacklist1_);
-  ui_->Blacklist2->setText(Blacklist2_);
-  ui_->Blacklist3->setText(Blacklist3_);
-  ui_->Blacklist4->setText(Blacklist4_);
-  ui_->Blacklist5->setText(Blacklist5_);
-  ui_->Blacklist6->setText(Blacklist6_);
-  ui_->Blacklist7->setText(Blacklist7_);
-  ui_->Blacklist8->setText(Blacklist8_);
-  ui_->Blacklist9->setText(Blacklist9_);
-  ui_->Blacklist10->setText(Blacklist10_);
-  ui_->Blacklist11->setText(Blacklist11_);
-  ui_->Blacklist12->setText(Blacklist12_);
-  ui_->Whitelist1->setText(Whitelist1_);
-  ui_->Whitelist2->setText(Whitelist2_);
-  ui_->Whitelist3->setText(Whitelist3_);
-  ui_->Whitelist4->setText(Whitelist4_);
-  ui_->Whitelist5->setText(Whitelist5_);
-  ui_->Whitelist6->setText(Whitelist6_);
-  ui_->Whitelist7->setText(Whitelist7_);
-  ui_->Whitelist8->setText(Whitelist8_);
-  ui_->Whitelist9->setText(Whitelist9_);
-  ui_->Whitelist10->setText(Whitelist10_);
-  ui_->Whitelist11->setText(Whitelist11_);
-  ui_->Whitelist12->setText(Whitelist12_);
-  ui_->Pass1->setText(Pass1_);
-  ui_->Pass2->setText(Pass2_);
-  ui_->Pass3->setText(Pass3_);
-  ui_->Pass4->setText(Pass4_);
-  ui_->Pass5->setText(Pass5_);
-  ui_->Pass6->setText(Pass6_);
-  ui_->Pass7->setText(Pass7_);
-  ui_->Pass8->setText(Pass8_);
-  ui_->Pass9->setText(Pass9_);
-  ui_->Pass10->setText(Pass10_);
-  ui_->Pass11->setText(Pass11_);
-  ui_->Pass12->setText(Pass12_);
+  for (auto const * boxes : keyword_boxes_) boxes->show ();
   ui_->Territory1->setText(Territory1_);
   ui_->Territory2->setText(Territory2_);
   ui_->Territory3->setText(Territory3_);
@@ -6006,42 +5797,8 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("Field_Day_Exchange", FD_exchange_);
   settings_->setValue ("RTTY_Exchange", RTTY_exchange_);
   settings_->setValue ("Contest_Name", Contest_Name_);
-  settings_->setValue ("Blacklist1", Blacklist1_);
-  settings_->setValue ("Blacklist2", Blacklist2_);
-  settings_->setValue ("Blacklist3", Blacklist3_);
-  settings_->setValue ("Blacklist4", Blacklist4_);
-  settings_->setValue ("Blacklist5", Blacklist5_);
-  settings_->setValue ("Blacklist6", Blacklist6_);
-  settings_->setValue ("Blacklist7", Blacklist7_);
-  settings_->setValue ("Blacklist8", Blacklist8_);
-  settings_->setValue ("Blacklist9", Blacklist9_);
-  settings_->setValue ("Blacklist10", Blacklist10_);
-  settings_->setValue ("Blacklist11", Blacklist11_);
-  settings_->setValue ("Blacklist12", Blacklist12_);
-  settings_->setValue ("Whitelist1", Whitelist1_);
-  settings_->setValue ("Whitelist2", Whitelist2_);
-  settings_->setValue ("Whitelist3", Whitelist3_);
-  settings_->setValue ("Whitelist4", Whitelist4_);
-  settings_->setValue ("Whitelist5", Whitelist5_);
-  settings_->setValue ("Whitelist6", Whitelist6_);
-  settings_->setValue ("Whitelist7", Whitelist7_);
-  settings_->setValue ("Whitelist8", Whitelist8_);
-  settings_->setValue ("Whitelist9", Whitelist9_);
-  settings_->setValue ("Whitelist10", Whitelist10_);
-  settings_->setValue ("Whitelist11", Whitelist11_);
-  settings_->setValue ("Whitelist12", Whitelist12_);
-  settings_->setValue ("Pass1", Pass1_);
-  settings_->setValue ("Pass2", Pass2_);
-  settings_->setValue ("Pass3", Pass3_);
-  settings_->setValue ("Pass4", Pass4_);
-  settings_->setValue ("Pass5", Pass5_);
-  settings_->setValue ("Pass6", Pass6_);
-  settings_->setValue ("Pass7", Pass7_);
-  settings_->setValue ("Pass8", Pass8_);
-  settings_->setValue ("Pass9", Pass9_);
-  settings_->setValue ("Pass10", Pass10_);
-  settings_->setValue ("Pass11", Pass11_);
-  settings_->setValue ("Pass12", Pass12_);
+  for (auto const * boxes : keyword_boxes_)
+    for (int i = 0; i < boxes->edits.size (); ++i) settings_->setValue (boxes->key (i), boxes->values.value (i));
   settings_->setValue ("Territory1", Territory1_);
   settings_->setValue ("Territory2", Territory2_);
   settings_->setValue ("Territory3", Territory3_);
@@ -7822,42 +7579,11 @@ void Configuration::impl::accept ()
   FD_exchange_= ui_->Field_Day_Exchange->text ().toUpper ();
   RTTY_exchange_= ui_->RTTY_Exchange->text ().toUpper ();
   Contest_Name_= ui_->Contest_Name->text ().toUpper ();
-  Blacklist1_= ui_->Blacklist1->text ().toUpper ();
-  Blacklist2_= ui_->Blacklist2->text ().toUpper ();
-  Blacklist3_= ui_->Blacklist3->text ().toUpper ();
-  Blacklist4_= ui_->Blacklist4->text ().toUpper ();
-  Blacklist5_= ui_->Blacklist5->text ().toUpper ();
-  Blacklist6_= ui_->Blacklist6->text ().toUpper ();
-  Blacklist7_= ui_->Blacklist7->text ().toUpper ();
-  Blacklist8_= ui_->Blacklist8->text ().toUpper ();
-  Blacklist9_= ui_->Blacklist9->text ().toUpper ();
-  Blacklist10_= ui_->Blacklist10->text ().toUpper ();
-  Blacklist11_= ui_->Blacklist11->text ().toUpper ();
-  Blacklist12_= ui_->Blacklist12->text ().toUpper ();
-  Whitelist1_= ui_->Whitelist1->text ().toUpper ();
-  Whitelist2_= ui_->Whitelist2->text ().toUpper ();
-  Whitelist3_= ui_->Whitelist3->text ().toUpper ();
-  Whitelist4_= ui_->Whitelist4->text ().toUpper ();
-  Whitelist5_= ui_->Whitelist5->text ().toUpper ();
-  Whitelist6_= ui_->Whitelist6->text ().toUpper ();
-  Whitelist7_= ui_->Whitelist7->text ().toUpper ();
-  Whitelist8_= ui_->Whitelist8->text ().toUpper ();
-  Whitelist9_= ui_->Whitelist9->text ().toUpper ();
-  Whitelist10_= ui_->Whitelist10->text ().toUpper ();
-  Whitelist11_= ui_->Whitelist11->text ().toUpper ();
-  Whitelist12_= ui_->Whitelist12->text ().toUpper ();
-  Pass1_= ui_->Pass1->text ().toUpper ();
-  Pass2_= ui_->Pass2->text ().toUpper ();
-  Pass3_= ui_->Pass3->text ().toUpper ();
-  Pass4_= ui_->Pass4->text ().toUpper ();
-  Pass5_= ui_->Pass5->text ().toUpper ();
-  Pass6_= ui_->Pass6->text ().toUpper ();
-  Pass7_= ui_->Pass7->text ().toUpper ();
-  Pass8_= ui_->Pass8->text ().toUpper ();
-  Pass9_= ui_->Pass9->text ().toUpper ();
-  Pass10_= ui_->Pass10->text ().toUpper ();
-  Pass11_= ui_->Pass11->text ().toUpper ();
-  Pass12_= ui_->Pass12->text ().toUpper ();
+  for (auto * boxes : keyword_boxes_)
+    {
+      boxes->values.clear ();
+      for (auto const * edit : boxes->edits) boxes->values << edit->text ().toUpper ();
+    }
   Territory1_= ui_->Territory1->text ();
   Territory2_= ui_->Territory2->text ();
   Territory3_= ui_->Territory3->text ();
@@ -10588,186 +10314,6 @@ void Configuration::impl::nbm_log_audio_card_filter () const
   auto const in = nbm::audiolist::countDevices (names (QAudio::AudioInput), hideCARD_, kNbmAlsaCardFilter);
   auto const out = nbm::audiolist::countDevices (names (QAudio::AudioOutput), hideCARD_, kNbmAlsaCardFilter);
   LOG_INFO (nbm::audiolist::cardFilterLogLine (hideCARD_, kNbmAlsaCardFilter, in, out).toStdString ());
-}
-
-void Configuration::impl::on_Blacklist1_editingFinished ()
-{
-  ui_->Blacklist1->setText (ui_->Blacklist1->text ().toUpper ());
-}
-
-void Configuration::impl::on_Blacklist2_editingFinished ()
-{
-  ui_->Blacklist2->setText (ui_->Blacklist2->text ().toUpper ());
-}
-
-void Configuration::impl::on_Blacklist3_editingFinished ()
-{
-  ui_->Blacklist3->setText (ui_->Blacklist3->text ().toUpper ());
-}
-
-void Configuration::impl::on_Blacklist4_editingFinished ()
-{
-  ui_->Blacklist4->setText (ui_->Blacklist4->text ().toUpper ());
-}
-
-void Configuration::impl::on_Blacklist5_editingFinished ()
-{
-  ui_->Blacklist5->setText (ui_->Blacklist5->text ().toUpper ());
-}
-
-void Configuration::impl::on_Blacklist6_editingFinished ()
-{
-  ui_->Blacklist6->setText (ui_->Blacklist6->text ().toUpper ());
-}
-
-void Configuration::impl::on_Blacklist7_editingFinished ()
-{
-  ui_->Blacklist7->setText (ui_->Blacklist7->text ().toUpper ());
-}
-
-void Configuration::impl::on_Blacklist8_editingFinished ()
-{
-  ui_->Blacklist8->setText (ui_->Blacklist8->text ().toUpper ());
-}
-
-void Configuration::impl::on_Blacklist9_editingFinished ()
-{
-  ui_->Blacklist9->setText (ui_->Blacklist9->text ().toUpper ());
-}
-
-void Configuration::impl::on_Blacklist10_editingFinished ()
-{
-  ui_->Blacklist10->setText (ui_->Blacklist10->text ().toUpper ());
-}
-
-void Configuration::impl::on_Blacklist11_editingFinished ()
-{
-  ui_->Blacklist11->setText (ui_->Blacklist11->text ().toUpper ());
-}
-
-void Configuration::impl::on_Blacklist12_editingFinished ()
-{
-  ui_->Blacklist12->setText (ui_->Blacklist12->text ().toUpper ());
-}
-
-void Configuration::impl::on_Whitelist1_editingFinished ()
-{
-  ui_->Whitelist1->setText (ui_->Whitelist1->text ().toUpper ());
-}
-
-void Configuration::impl::on_Whitelist2_editingFinished ()
-{
-  ui_->Whitelist2->setText (ui_->Whitelist2->text ().toUpper ());
-}
-
-void Configuration::impl::on_Whitelist3_editingFinished ()
-{
-  ui_->Whitelist3->setText (ui_->Whitelist3->text ().toUpper ());
-}
-
-void Configuration::impl::on_Whitelist4_editingFinished ()
-{
-  ui_->Whitelist4->setText (ui_->Whitelist4->text ().toUpper ());
-}
-
-void Configuration::impl::on_Whitelist5_editingFinished ()
-{
-  ui_->Whitelist5->setText (ui_->Whitelist5->text ().toUpper ());
-}
-
-void Configuration::impl::on_Whitelist6_editingFinished ()
-{
-  ui_->Whitelist6->setText (ui_->Whitelist6->text ().toUpper ());
-}
-
-void Configuration::impl::on_Whitelist7_editingFinished ()
-{
-  ui_->Whitelist7->setText (ui_->Whitelist7->text ().toUpper ());
-}
-
-void Configuration::impl::on_Whitelist8_editingFinished ()
-{
-  ui_->Whitelist8->setText (ui_->Whitelist8->text ().toUpper ());
-}
-
-void Configuration::impl::on_Whitelist9_editingFinished ()
-{
-  ui_->Whitelist9->setText (ui_->Whitelist9->text ().toUpper ());
-}
-
-void Configuration::impl::on_Whitelist10_editingFinished ()
-{
-  ui_->Whitelist10->setText (ui_->Whitelist10->text ().toUpper ());
-}
-
-void Configuration::impl::on_Whitelist11_editingFinished ()
-{
-  ui_->Whitelist11->setText (ui_->Whitelist11->text ().toUpper ());
-}
-
-void Configuration::impl::on_Whitelist12_editingFinished ()
-{
-  ui_->Whitelist12->setText (ui_->Whitelist12->text ().toUpper ());
-}
-
-void Configuration::impl::on_Pass1_editingFinished ()
-{
-  ui_->Pass1->setText (ui_->Pass1->text ().toUpper ());
-}
-
-void Configuration::impl::on_Pass2_editingFinished ()
-{
-  ui_->Pass2->setText (ui_->Pass2->text ().toUpper ());
-}
-
-void Configuration::impl::on_Pass3_editingFinished ()
-{
-  ui_->Pass3->setText (ui_->Pass3->text ().toUpper ());
-}
-
-void Configuration::impl::on_Pass4_editingFinished ()
-{
-  ui_->Pass4->setText (ui_->Pass4->text ().toUpper ());
-}
-
-void Configuration::impl::on_Pass5_editingFinished ()
-{
-  ui_->Pass5->setText (ui_->Pass5->text ().toUpper ());
-}
-
-void Configuration::impl::on_Pass6_editingFinished ()
-{
-  ui_->Pass6->setText (ui_->Pass6->text ().toUpper ());
-}
-
-void Configuration::impl::on_Pass7_editingFinished ()
-{
-  ui_->Pass7->setText (ui_->Pass7->text ().toUpper ());
-}
-
-void Configuration::impl::on_Pass8_editingFinished ()
-{
-  ui_->Pass8->setText (ui_->Pass8->text ().toUpper ());
-}
-
-void Configuration::impl::on_Pass9_editingFinished ()
-{
-  ui_->Pass9->setText (ui_->Pass9->text ().toUpper ());
-}
-
-void Configuration::impl::on_Pass10_editingFinished ()
-{
-  ui_->Pass10->setText (ui_->Pass10->text ().toUpper ());
-}
-
-void Configuration::impl::on_Pass11_editingFinished ()
-{
-  ui_->Pass11->setText (ui_->Pass11->text ().toUpper ());
-}
-
-void Configuration::impl::on_Pass12_editingFinished ()
-{
-  ui_->Pass12->setText (ui_->Pass12->text ().toUpper ());
 }
 
 void Configuration::impl::on_Territory1_editingFinished ()
