@@ -11283,6 +11283,18 @@ Change CQ: None to another option.</source>
         <translation>W&amp;&amp;P</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce förblir aktivt efter varje station</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Efter ett QSO, eller en station som inte svarar eller kör en annan, väntar W&amp;P på nästa CQ. Stationer som redan körts på bandet hoppas över. Det stannar när anrop utan QSO fyller Tx-watchdogens tid. Sänder.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce av: %1 anrop utan QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>När jag ropar CQ, svara alla (även de som redan finns i loggen, på detta eller andra band)</translation>
@@ -22011,6 +22023,10 @@ Anropssignal, SNR i dB, avstånd eller land, azimut, minuter sedan. ⧉ öppnar 
         <translation>Andra aktiva varningar: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 av %2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Sändningen startade inte</translation>
     </message>
@@ -22725,6 +22741,18 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65, Bessel-metrik (smala signaler)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Behåll de senaste 10 minuternas ljud</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Avkoda de senaste 10 minuterna igen</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Mapp för de senaste 10 minuterna…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -32766,6 +32794,10 @@ Delstater som redan finns i loggen ändras inte. En kopia av loggen sparas.</tra
         <translation>Utan upplåsning gäller LZ2HV:s gränser: endast 1 slot i HF-delbanden, i Q65 och i VHF Europa, och endast standardprotokoll. Med «FT8 Activity» på: 1 slot och ingen SMSG. Med fler slots (FT8) delas effekten mellan dem, som för Fox.</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Flera TX-slottar även i FT4 (samma gränser som FT8, 100 Hz isär, utan SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ i en ledig slot (som MSHV): med färre QSO än slots ropar en ledig slot CQ</translation>
@@ -35790,6 +35822,10 @@ av Costantino IC8TEM</translation>
     <message>
         <source>VHF and up, with transverter</source>
         <translation>VHF och högre, med transverter</translation>
+    </message>
+    <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Sänder: ändringen sker av sig själv när sändningen är slut</translation>
     </message>
     <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
@@ -40699,6 +40735,18 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Endast Q65: läser fler svaga signaler med liten Dopplerspridning och anropssignaler som inte är kända i förväg, märkta (B). Använder lite mer CPU.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Behåller på disken bara ljudet som tagits emot de senaste 10 minuterna, på aktuellt band och i aktuellt läge: cirka 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Stänger av TX, läser om ljudet från de senaste 10 minuterna i vattenfallet och avkodaren och återgår sedan till mottagning.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Öppnar mappen med WAV-filerna från de senaste 10 minuterna, så att de kan höras igen.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

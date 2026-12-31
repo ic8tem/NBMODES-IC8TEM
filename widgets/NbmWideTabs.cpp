@@ -23,6 +23,7 @@ namespace nbm
     , map65_ {new QWidget {this}}
     , map65Text_ {new QLabel {map65_}}
     , clash_ {new QLabel {this}}
+    , waiting_ {new QLabel {this}}
   {
     auto * v = new QVBoxLayout {this};
     v->setContentsMargins (0, 0, 0, 0);
@@ -63,6 +64,11 @@ namespace nbm
     clash_->setObjectName (QStringLiteral ("nbmErrorBanner"));
     clash_->setWordWrap (true);
     v->addWidget (clash_);
+    waiting_->setObjectName (QStringLiteral ("nbmWideWaiting"));
+    waiting_->setWordWrap (true);
+    waiting_->setText (QStringLiteral ("⏳ ") + tr ("Transmitting: the change starts by itself when the transmission ends"));
+    waiting_->hide ();
+    v->addWidget (waiting_);
     connect (bar_, &QTabBar::currentChanged, this, [this] {
         refresh ();
         Q_EMIT useChanged ();
@@ -90,6 +96,7 @@ namespace nbm
   }
 
   QString WideTabs::clash () const {return clash_->text ();}
+  void WideTabs::setWaiting (bool on) {if (waiting_->isHidden () == on) waiting_->setVisible (on);}
 
   void WideTabs::setMap65Status (bool asked, bool receiving, QString const& receiver, double centreHz)
   {

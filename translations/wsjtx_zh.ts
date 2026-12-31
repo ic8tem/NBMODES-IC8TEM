@@ -12058,6 +12058,18 @@ Change CQ: None to another option.</source>
         <translation>W&amp;&amp;P</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>每个电台之后 Wait and Pounce 保持待命</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>完成 QSO 后，或电台不应答、正与他台通联时，W&amp;P 等待下一个 CQ。跳过本波段已通联的电台。无 QSO 的呼叫达到发射看门狗时间时停止。会发射。</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce 已关闭：%1 次呼叫没有 QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>我呼叫 CQ 时回复所有人（包括已在日志中的电台，无论本频段还是其他频段）</translation>
@@ -22967,6 +22979,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>其他活动警告：%1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>未开始发射</translation>
     </message>
@@ -23681,6 +23697,18 @@ Until the file is back, decoding does not start.</source>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65 贝塞尔度量（窄信号）</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>保留最近 10 分钟的音频</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>重新解码最近 10 分钟</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>最近 10 分钟的文件夹…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -33810,6 +33838,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <translation>未解锁时适用 LZ2HV 的限制：在 HF 子波段、Q65 和欧洲 VHF 中仅 1 个时隙，且仅标准协议。开启“Wednesday FT8 Activity”时：1 个时隙且无 SMSG。多个时隙 (FT8) 时功率在各时隙间分配，类似 Fox。</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>FT4 也可使用多个发射时隙（限制与 FT8 相同，间隔 100 Hz，无 SMSG）</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>空闲时隙中的 CQ(与 MSHV 相同):QSO 少于时隙数时,一个空闲时隙发 CQ</translation>
@@ -36832,6 +36864,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>VHF and up, with transverter</source>
         <translation>VHF 及以上，使用变频器</translation>
+    </message>
+    <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>正在发射：发射结束后更改会自动生效</translation>
     </message>
     <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
@@ -41739,6 +41775,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>仅 Q65：读出更多多普勒展宽较小且事先不知道呼号的弱信号，并标上 (B)。会稍多占用 CPU。</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>磁盘上只保留最近 10 分钟在当前波段和模式下接收的音频：约 15 MB。</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>关闭发射，在瀑布图和解码器中重新读取最近 10 分钟的音频，然后恢复接收。</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>打开最近 10 分钟 WAV 文件所在的文件夹，以便重新收听。</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

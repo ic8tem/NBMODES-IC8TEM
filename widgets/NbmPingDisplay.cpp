@@ -119,7 +119,7 @@ namespace nbm
     }
 
     // voce 447 A2: nero e scala di Tono/Contrasto (voce 67), calcolati una volta per colonna o per immagine e non per
-    // pixel (std::pow a ogni pixel). Stessi float di mapColour, quindi stessi colori
+    // pixel (std::pow a ogni pixel). Stessi float di prima, quindi stessi colori
     struct ColourScale
     {
       float offset, scale;
@@ -1316,8 +1316,6 @@ namespace nbm
     if (fskEngineN_ && fskEngineN_->isChecked () != on) fskEngineN_->setChecked (on);
   }
 
-  bool PingDisplay::fskEngineN () const {return fskEngineN_ && fskEngineN_->isChecked ();}
-
   void PingDisplay::setFskNoClicks (bool on)
   {
     if (!fskNoClicks_) return;
@@ -1563,11 +1561,6 @@ namespace nbm
 
   // voce 67: Tono sposta il nero (+/-15 dB), Contrasto cambia la scala (22 dB di serie, da 88 a 5,5 dB).
   // A 50/50 il colore e' quello di prima: (rel - 3) / 22
-  QRgb PingDisplay::mapColour (float rel) const
-  {
-    return ColourScale {tone_, contrast_, palette_} (rel);
-  }
-
   void PingDisplay::rebuildImage (PingPeriod & p) const
   {
     if (p.waterfall.isNull () || p.rel.size () < p.columns * kBinsAll) return;

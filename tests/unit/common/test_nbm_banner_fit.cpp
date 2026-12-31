@@ -131,6 +131,22 @@ private slots:
     if (text == kText2) QVERIFY2 (p.oldB->height () > ref.oldB->height (), "1.6.0: dal testo lungo al corto restava alta");
   }
 
+  // voce 874: con piu' avvisi a turno il riquadro non cambia altezza; tornato uno solo, l'altezza vera
+  void keepsTheTallest ()
+  {
+    Pair p {300};
+    spin (150);
+    int const tall = p.newB->height ();
+    p.newB->setKeepTallest (true);
+    spin (150);
+    p.newB->setText (kText2);
+    spin (150);
+    QCOMPARE (p.newB->height (), tall);
+    p.newB->setKeepTallest (false);
+    spin (150);
+    QVERIFY (p.newB->height () < tall);
+  }
+
   void followsWidthAndStyleChanges ()
   {
     Pair p {400};

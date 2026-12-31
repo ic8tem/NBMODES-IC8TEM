@@ -42,6 +42,37 @@ Le righe sono **contate** nel codice, con «~» dove il conto è approssimato. I
 
 **GPU:** nessuna proposta nuova che regga. Quelle possibili sono già state scartate.
 
+## Esito del 31/12 (ramo `claude/v886-ottimizza-1424fd`, per la 1.19)
+
+Un commit per passo, ma build completa e prove sono state fatte **sull'insieme**, non dopo ogni commit. PC carico durante le misure: i tempi sono indicativi.
+
+| Punto | Esito | Commit |
+|---|---|---|
+| A1 | Fatto: via `plots/`, 36.543 righe. Unica menzione trovata: una riga di `.gitattributes`, tolta | `66f9b53ad` |
+| Prova evidenze | Scritta prima di A2 e superata sul codice di partenza: colori, distanze, separatori | `2713f296f` |
+| A2, B5 | Fatto, -469 righe | `65eb5e4af` |
+| A3, A8, A9 | Fatto, -294 righe | `e406d1849` |
+| A7 | Fatto, -327 righe e poi due funzioni in `NbmPingDisplay`. **Resta `setBandSource`**: con lei è ferma tutta la fascia delle bande di `NbmStrips.cpp`, lavoro a parte | `f73a4f120`, `b69f31d66` |
+| A5 | Fatto, -238 righe | `4cb3e27a5` |
+| A6 | Fatto, -63 righe | `d09c4b48f` |
+| A10 | Fatto, -17 righe | `c0caf22d9` |
+| A11 | Fatto, -33 righe | `80fe5d858` |
+| A4 | Fatto, -454 righe. Prima la prova «salva e rileggi le 36 caselle» | `fda652589`, `c021b5008`, `322a671a7` |
+| A12 | Non fatto: conveniva solo mettendo già mano a quei file, e la prova vera chiede server SDR | |
+| A13 | Non fatto: aspetta la risposta di IC8TEM | |
+| B1 (885) | Fatto. In ~15 s da 125 a 9 scritture, stesse righe e stessi byte; mediana per riga da ~50-55 a ~29-34 µs. Restano le pause isolate del disco. In un arresto improvviso si possono perdere gli ultimi 2 s, anche nel rapporto del crash. Mac e Linux non provati | `f00fb115f` |
+| B2 | Fatto. Ultima evidenza a 40 righe da ~0,75 a ~0,48 ms, a 100 righe da ~1,23 a ~0,71 ms. **Guadagno piccolo**; con nominativi ripetuti circa il 20%. Che su un PC lento si superi 1 ms a riga è una stima | `5b73f1de0` |
+| B3 | Non serve: dalla voce 502 `highlight_DXcall()` e `highlight_DXgrid()` rispondono sempre `false`, quindi quel codice non gira mai. Si potrebbe togliere | |
+| B4 | Fatto. Memoria impegnata -4,25 MB per motore MSHV, **RAM usata invariata**. Decodifiche identiche su 34 WAV, 8 modi | `85535a282` |
+| B7 | Fatto. Indice CALL3 da ~20,5 a ~16 MB. Stesse risposte sulle 1.324.019 righe del file di serie, anche dopo 4.300 correzioni; ricerca ~0,13-0,2 µs come prima | `1993b4855` |
+| B6 | Non fatto: lo studio 462 aveva misurato meno dello 0,1% di un core | |
+| B8 | Non fatto e non misurato: 2-3 MB stimati solo con 50.000 QSO, rischio medio | |
+| B9 | Non fatto e non misurato: solo JT4 e Q65-D/E, manca la prova sui pixel | |
+
+**Prove:** build completa coi plugin senza errori. ctest completa offscreen, 1344 prove: 5 rosse e 21 saltate (le stesse 21 della partenza). Quattro rosse cercano `cty.dat` e falliscono solo per i percorsi della cartella di build, come alla partenza: lanciate dalla cartella dei sorgenti passano. La quinta era la prova nuova delle 36 caselle, sbagliata lei: si aspettava che Annulla rimettesse il testo, cosa che non faceva nemmeno il codice di prima. Corretta (`322a671a7`), passa sul codice vecchio e sul nuovo. Niente provato a video, in aria o su un PC lento.
+
+**Trovato per strada, non toccato:** ogni motore MSHV (`DecoderMs`) impegna circa **390 MB** e ne usa circa 70. Sui PC da 4 GB conta molto più di tutto il resto dello studio: vale una voce a parte.
+
 ## Controllate e scartate
 
 - **Togliere i modi MSHV mai richiesti** (SuperFox, Q65, JT65, PI4: ~18.000 righe). I loro file oggetto pesano in tutto circa 0,66 MB (misurato) su un exe da 115 MB, e i decoder non vengono creati. Codice di terzi intrecciato in circa 60 punti: rischio alto, guadagno minimo.

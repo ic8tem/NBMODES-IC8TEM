@@ -248,6 +248,48 @@ private:
   }
 
 private slots:
+  // voce 887 B2: l'evidenza «solo periodo in corso» colora tutte le righe dell'ultimo orario, dal fondo, e nessuna delle altre
+  void highlightsOnlyTheLastPeriod ()
+  {
+    DisplayText display;
+    auto const row = [] (char const * time, char const * call) {return QStringLiteral ("%1 -10  0.1 1500 ~  CQ %2 FN42").arg (time).arg (call);};
+    auto const coloured = [&display] {
+      QStringList rows;
+      for (auto b = display.document ()->begin (); b.isValid (); b = b.next ())
+        for (auto i = b.begin (); !i.atEnd (); ++i)
+          if (i.fragment ().charFormat ().background ().color () == QColor (1, 2, 3)) {rows << b.text ().left (6) + ' ' + i.fragment ().text (); break;}
+      return rows.join (',');
+    };
+    auto const mark = [&display] (char const * call) {display.highlight_callsign (QString::fromLatin1 (call), QColor (1, 2, 3), QColor (255, 255, 255), true);};
+
+    display.insertText (row ("120000", "K1ABC"));
+    mark ("K1ABC");   // una riga sola, in cima al documento
+    QCOMPARE (coloured (), QStringLiteral ("120000 K1ABC"));
+    display.clear ();
+
+    for (auto const * time : {"120000", "120015"}) for (auto const * call : {"K1ABC", "W9XYZ", "K1ABC"}) display.insertText (row (time, call));
+    mark ("K1ABC");
+    QCOMPARE (coloured (), QStringLiteral ("120015 K1ABC,120015 K1ABC"));
+    mark ("G3ABC");   // non c'e'
+    QCOMPARE (coloured (), QStringLiteral ("120015 K1ABC,120015 K1ABC"));
+
+    display.insertLineSpacer (QString {40, '-'});   // il separatore spezza il periodo
+    display.insertText (row ("120015", "W9XYZ"));
+    mark ("W9XYZ");
+    QCOMPARE (coloured (), QStringLiteral ("120015 K1ABC,120015 K1ABC,120015 W9XYZ"));
+
+    // righe tolte dalla cima a meta' periodo: resta solo il periodo nuovo, colorato per intero
+    display.document ()->setMaximumBlockCount (4);
+    for (int i = 0; i < 6; ++i) display.insertText (row ("120030", i % 2 ? "K1ABC" : "W9XYZ"));
+    mark ("K1ABC");
+    auto const last = coloured ().split (',');
+    QVERIFY (last.size () >= 1);
+    for (auto const& r : last) QCOMPARE (r, QStringLiteral ("120030 K1ABC"));
+    int shown = 0;
+    for (auto b = display.document ()->begin (); b.isValid (); b = b.next ()) shown += b.text ().contains (QStringLiteral ("K1ABC"));
+    QCOMPARE (last.size (), shown);
+  }
+
   // voce 481 A14, poi voce 738 (IC8TEM: «1000 sui PC da 4 GB»): 1000 righe sui PC con 4 GB o meno
   void panelLinesFollowRam ()
   {
@@ -598,13 +640,120 @@ private slots:
     QVERIFY (row ("CQ TA2ABC KN40").blockCharFormat ().fontStrikeOut ());          // gia' a log: barrato
     QVERIFY (!row ("CQ VK2XYZ QF56").blockCharFormat ().fontStrikeOut ());         // mai lavorato
     QVERIFY (!row ("CQ TA2ABC KN40", "40m").blockCharFormat ().fontStrikeOut ());  // a log su un'altra banda
-    QVERIFY (!row ("K1ABC TA2ABC -12").blockCharFormat ().fontStrikeOut ());       // rapporto: solo con «ogni riga»
-    QVERIFY (!row ("W1AAA TA2ABC -12").blockCharFormat ().fontStrikeOut ());       // chi chiama me mai
+    QVERIFY (row ("K1ABC TA2ABC -12").blockCharFormat ().fontStrikeOut ());        // voce 924: anche i rapporti
+    QVERIFY (row ("W1AAA TA2ABC -12").blockCharFormat ().fontStrikeOut ());        // voce 924: anche chi chiama me
     style.strike = false;
     QVERIFY (!row ("CQ TA2ABC KN40").blockCharFormat ().fontStrikeOut ());         // spento dall'operatore
     style.background = true;
     QCOMPARE (lineBg (row ("CQ TA2ABC KN40")), style.color);
     style = nbm::WorkedStyle {};
+  }
+
+  // IC8TEM-Claude (31/12, voce 924, IZ8EDJ, FT8 in 15 m, 14:03:30-14:04:00 UTC: «EA5CMP TT1GD RR73» barrata, «EA5CMP TT1GD -03»
+  // no): chi e' a log e' barrato in ogni messaggio, dal log importato e appena registrato, con «ogni riga» acceso e spento
+  void workedStruckOnEveryMessage_data ()
+  {
+    QTest::addColumn<QString> ("mode");
+    QTest::addColumn<bool> ("everyLine");
+    QTest::addColumn<bool> ("imported");
+    for (char const * mode : {"FT8", "FT4", "MSK144"})
+      for (bool every : {true, false})
+        for (bool imported : {true, false})
+          QTest::newRow (qPrintable (QStringLiteral ("%1, %2, %3").arg (mode).arg (every ? "tutte le righe" : "solo CQ e 73")
+                                     .arg (imported ? "log importato" : "QSO appena aggiunto"))) << QString {mode} << every << imported;
+  }
+
+  void workedStruckOnEveryMessage ()
+  {
+    QFETCH (QString, mode);
+    QFETCH (bool, everyLine);
+    QFETCH (bool, imported);
+    createConfigurationAllHighlights ();
+    QString path;
+    {
+      LogBook first {configuration_.get ()};
+      QSignalSpy loaded {&first, &LogBook::finished_loading};
+      QTRY_VERIFY (!loaded.isEmpty ());
+      path = first.path ();
+    }
+    struct Cleanup {QString path; ~Cleanup () {QFile::remove (path); nbm::workedStyle () = nbm::WorkedStyle {}; nbm::notifyRules ().perMode.fill (false);}} cleanup {path};
+    QFile::remove (path);
+    if (imported)
+      {
+        QFile f {path};
+        QVERIFY (f.open (QIODevice::WriteOnly));
+        f.write ("ADIF Export<eoh>\n");
+        for (char const * call : {"TA2ABC", "W1AAA "})
+          f.write (QStringLiteral ("<call:%1>%2 <gridsquare:4>KN40 <mode:%3>%4 <qso_date:8>20200102 <time_on:6>120000 <band:3>20m <eor>\n")
+                   .arg (QString {call}.trimmed ().size ()).arg (QString {call}.trimmed ()).arg (mode.size ()).arg (mode).toLatin1 ());
+      }
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    style.everyLine = everyLine;
+    style.background = false;
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    int second {0};
+    auto row = [&] (char const * text, char const * band = "20m") {
+        auto const line = QStringLiteral ("%1 -10  0.3  815 %2  %3").arg (60000 + 100 * (second / 60) + second % 60, 6, 10, QChar {'0'})
+          .arg (mode == "FT8" ? '~' : mode == "FT4" ? '+' : '&').arg (text);
+        ++second;
+        [&] {QVERIFY (display.displayDecodedText (DecodedText {line}, "W1AAA", mode, true, logbook, band));} ();
+        return lastBlockOf (display);
+      };
+    auto struck = [&] (char const * text, char const * band = "20m") {return row (text, band).blockCharFormat ().fontStrikeOut ();};
+    if (!imported)
+      {
+        QVERIFY (!struck ("K1ABC TA2ABC -12"));   // non ancora a log
+        QVERIFY (logbook.add ("TA2ABC", "KN40", "20m", mode, QByteArray {}));
+        QVERIFY (logbook.add ("W1AAA", "FN42", "20m", mode, QByteArray {}));
+      }
+    for (char const * text : {"CQ TA2ABC KN40", "K1ABC TA2ABC KN40", "K1ABC TA2ABC -12", "K1ABC TA2ABC R-12", "K1ABC TA2ABC RRR",
+                              "K1ABC TA2ABC RR73", "K1ABC TA2ABC 73", "<K1ABC> TA2ABC -12", "K1ABC <TA2ABC> -12"})
+      QVERIFY2 (struck (text), text);
+    // conta chi trasmette, non il destinatario; e solo la banda in uso
+    for (char const * text : {"CQ VK2XYZ QF56", "TA2ABC VK2XYZ QF56", "TA2ABC VK2XYZ -12", "TA2ABC VK2XYZ RR73"})
+      QVERIFY2 (!struck (text), text);
+    QVERIFY (!struck ("K1ABC TA2ABC -12", "40m"));
+    // quadrato nuovo: barrato, e il colore della novita' resta
+    auto c = row ("CQ TA2ABC KN41");
+    QVERIFY (c.blockCharFormat ().fontStrikeOut ());
+    QVERIFY (lineBg (c).isValid ());
+    QVERIFY (struck ("K1ABC TA2ABC KN41"));
+    // chi chiama me: barrato, sempre rosso e in grassetto
+    for (char const * text : {"W1AAA TA2ABC KN40", "W1AAA TA2ABC -12", "W1AAA TA2ABC RR73"})
+      {
+        c = row (text);
+        QVERIFY2 (c.blockCharFormat ().fontStrikeOut (), text);
+        QCOMPARE (c.blockCharFormat ().fontWeight (), int (QFont::Bold));
+        QCOMPARE (lineBg (c), (QColor {0xff, 0x66, 0x66}));
+      }
+    QVERIFY (!struck ("W1AAA VK2XYZ -12"));
+    QVERIFY (!struck ("TA2ABC W1AAA -12"));   // la mia riga, anche se il mio nominativo e' a log
+    // messaggio composto della DXpedition: tutti e due i righi
+    c = row ("K1ABC RR73; W9XYZ <TA2ABC> -10");
+    QVERIFY (c.blockCharFormat ().fontStrikeOut ());
+    QVERIFY (c.block ().previous ().charFormat ().fontStrikeOut ());
+    // le scelte dell'operatore
+    style.strike = false;
+    for (char const * text : {"CQ TA2ABC KN40", "K1ABC TA2ABC -12", "K1ABC TA2ABC RR73", "W1AAA TA2ABC -12"})
+      QVERIFY2 (!struck (text), text);
+    style.underline = true;
+    c = row ("K1ABC TA2ABC -12");
+    QVERIFY (c.blockCharFormat ().fontUnderline () && !c.blockCharFormat ().fontStrikeOut ());
+    style.underline = false;
+    style.strike = true;
+    // «per modo» sui nominativi: a log in un altro modo non basta
+    nbm::notifyRules ().perMode[nbm::NotifyCall] = true;
+    QVERIFY (struck ("K1ABC TA2ABC -12"));
+    QVERIFY (logbook.add ("DL1ABC", "JO62", "20m", "CW", QByteArray {}));
+    QVERIFY (!struck ("K1ABC DL1ABC -12"));
+    nbm::notifyRules ().perMode.fill (false);
+    QVERIFY (struck ("K1ABC DL1ABC -12"));
   }
 
   // IC8TEM-Claude (30/12, voce 847, IK3BNO): «Colore su tutte le righe» e' acceso di serie, quindi la regola della voce 755
@@ -1080,6 +1229,89 @@ private slots:
     display.nbmSmallHashRows ();
     QCOMPARE (size (1, "<F1PBZ>"), 20.);
     for (int i = 0; i < 3; ++i) QCOMPARE (dotX (i), dots[i]);
+  }
+
+  // voce 862: una riga si' e una no su un altro fondo; le righe gia' scritte non lo cambiano quando ne arrivano altre, e i
+  // colori delle righe restano sopra
+  void alternateRowsAreOptional_data ()
+  {
+    QTest::addColumn<bool> ("top");
+    QTest::addColumn<bool> ("dark");
+    QTest::newRow ("nuove in fondo") << false << false;
+    QTest::newRow ("periodo in alto") << true << false;
+    QTest::newRow ("tema scuro") << false << true;
+  }
+  void alternateRowsAreOptional ()
+  {
+    QFETCH (bool, top);
+    QFETCH (bool, dark);
+    createConfiguration (top);
+    DisplayText display;
+    display.resize (500, 400);
+    QPalette pal = display.palette ();
+    pal.setColor (QPalette::Base, dark ? QColor {0x10, 0x18, 0x28} : QColor {Qt::white});
+    pal.setColor (QPalette::Text, dark ? QColor {0xe0, 0xe0, 0xe0} : QColor {Qt::black});
+    display.setPalette (pal);
+    display.set_configuration (configuration_.get (), true);
+    display.setContentFont (QFont {"Courier New", 12});
+    display.show ();
+    auto const add = [&] (QString const& t, QColor bg = {}) {display.insertText (t, bg);};
+    for (int i = 0; i < 5; ++i) add (QString {"riga %1"}.arg (i));
+    add ("verde", QColor {0, 200, 0});
+    add ("dopo");
+    QApplication::processEvents ();
+    QColor const base = pal.color (QPalette::Base), stripe = DisplayText::nbmStripeColor (base, pal.color (QPalette::Text));
+    QVERIFY (stripe != base);
+    // colore a destra del testo, nella riga che contiene t
+    auto const colourOf = [&] (QString const& t) {
+        auto const c = display.document ()->find (t);
+        auto const img = display.viewport ()->grab ().toImage ();
+        return img.pixelColor (int (300 * img.devicePixelRatio ()), int (display.cursorRect (c).center ().y () * img.devicePixelRatio ()));
+      };
+    for (int i = 0; i < 5; ++i) QCOMPARE (colourOf (QString {"riga %1"}.arg (i)), base);   // spente di serie
+    display.setNbmStripes (true);
+    QList<QColor> seen;
+    for (int i = 0; i < 5; ++i) seen << colourOf (QString {"riga %1"}.arg (i));
+    for (int i = 0; i < 5; ++i) QCOMPARE (seen[i], (seen[0] == stripe) == (i % 2 == 0) ? stripe : base);
+    QCOMPARE (colourOf ("verde").green (), 200);
+    QVERIFY (colourOf ("verde").red () == 0);
+    add ("ultima");
+    QApplication::processEvents ();
+    for (int i = 0; i < 5; ++i) QCOMPARE (colourOf (QString {"riga %1"}.arg (i)), seen[i]);
+    display.setNbmStripes (false);
+    QCOMPARE (colourOf ("riga 1"), base);
+    QCOMPARE (colourOf ("riga 2"), base);
+  }
+
+  // voce 863: Ctrl e rotella chiedono un carattere piu' grande o piu' piccolo; senza Ctrl la rotella scorre
+  void controlWheelAsksForAnotherSize ()
+  {
+    createConfiguration (false);
+    DisplayText display;
+    display.resize (400, 200);
+    display.set_configuration (configuration_.get (), true);
+    display.setContentFont (QFont {"Courier New", 12});
+    display.show ();
+    populateForScrolling (display);
+    QSignalSpy zoom {&display, &DisplayText::nbmZoom};
+    auto const wheel = [&] (int dy, Qt::KeyboardModifiers m) {
+        QPointF const at {20, 20};
+        QWheelEvent e {at, display.viewport ()->mapToGlobal (at.toPoint ()), {}, {0, dy}, Qt::NoButton, m, Qt::NoScrollPhase, false};
+        QApplication::sendEvent (display.viewport (), &e);
+      };
+    int const before = display.verticalScrollBar ()->value ();
+    QFont const own = display.font ();
+    wheel (120, Qt::ControlModifier);
+    QCOMPARE (zoom.count (), 1);
+    QCOMPARE (zoom.takeFirst ().at (0).toInt (), 1);
+    for (int i = 0; i < 3; ++i) wheel (-40, Qt::ControlModifier);   // touchpad: tre terzi di scatto
+    QCOMPARE (zoom.count (), 1);
+    QCOMPARE (zoom.takeFirst ().at (0).toInt (), -1);
+    QCOMPARE (display.verticalScrollBar ()->value (), before);
+    QCOMPARE (display.font (), own);
+    wheel (120, Qt::NoModifier);
+    QCOMPARE (zoom.count (), 0);
+    QVERIFY (display.verticalScrollBar ()->value () < before);
   }
 
   // voce 849 (IZ7NLJ, riga delle 145600 del 30/12): i due righi di un SMSG hanno un solo spazio dopo il «~», come le altre

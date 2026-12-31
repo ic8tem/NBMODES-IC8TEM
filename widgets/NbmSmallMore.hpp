@@ -41,6 +41,16 @@ namespace nbm
       return h >= 14 ? h : lineSpacing < 14 ? lineSpacing : 14;
     }
 
+    // IC8TEM-Claude (31/12, voce 863): punti in piu' o in meno del carattere delle Impostazioni con Ctrl e rotella. step 0 = come
+    // nelle Impostazioni; keep = solo i limiti (6-40 punti, come lo zoom di JTTY)
+    inline int decodeZoom (int base, int zoom, int step, bool keep = false)
+    {
+      if (!step && !keep) return 0;
+      int const low = base < 6 ? base : 6, high = base > 40 ? base : 40;
+      int const pt = base + zoom + step;
+      return (pt < low ? low : pt > high ? high : pt) - base;
+    }
+
     // idea A: righe Modo e Banda. In automatico sullo schermo piccolo sempre nascoste (tendine nella barra blu)
     inline bool rowsShown (headerfit::rows::Choice c, int windowWidth, bool smallMore)
     {

@@ -75,6 +75,48 @@ private Q_SLOTS:
     QCOMPARE (green, darkWorkedGreen ());
   }
 
+  // IC8TEM-Claude (31/12, voce 879): «Colori di serie» da' i colori della prima installazione, in tutte e due le serie, qualunque
+  // colore ci fosse prima; accensioni e ordine restano
+  void defaultColoursAreTheFirstInstall ()
+  {
+    using Model = DecodeHighlightingModel;
+    QFile in {QStringLiteral (NBM_SOURCE_DIR "/defaults/nbmodes-defaults.ini")};
+    QVERIFY (in.open (QIODevice::ReadOnly | QIODevice::Text));
+    auto const text = QString::fromUtf8 (in.readAll ());
+    auto const me = QMetaEnum::fromType<Model::Highlight> ();
+    for (bool const dark : {false, true})
+      {
+        Items mine = Model::default_items ();
+        for (auto& i : mine) {i.foreground_ = QBrush {QColor {1, 2, 3}}; i.background_ = QBrush {QColor {4, 5, 6}}; i.enabled_ = !i.enabled_;}
+        QColor worked, other;
+        auto const got = firstInstall (mine, dark, text, &worked, &other);
+        QCOMPARE (got.size (), mine.size ());
+        for (int k = 0; k < got.size (); ++k)
+          {
+            QVERIFY (got[k].type_ == mine[k].type_ && got[k].enabled_ == mine[k].enabled_);
+            QVERIFY2 (got[k].foreground_ != mine[k].foreground_ && got[k].background_ != mine[k].background_, me.valueToKey (int (got[k].type_)));
+          }
+        // ogni riga del file, com'e' scritta
+        QString const set = dark ? "scuro" : "chiaro";
+        int colours = 0;
+        for (auto const& e : nbm::defaults::parse (text).entries)
+          {
+            auto const p = e.key.split ('.');
+            if (p[0] != "colore" || p[1] != set) continue;
+            ++colours;
+            QColor have = p[2] == "Lavorato" ? worked : p[2] == "AltriStandard" ? other : QColor {};
+            for (auto const& i : got) if (p.size () == 4 && p[2] == me.valueToKey (int (i.type_))) have = (p[3] == "testo" ? i.foreground_ : i.background_).color ();
+            QVERIFY2 (have == QColor {e.value}, qPrintable (e.key));
+          }
+        QCOMPARE (colours, 19);
+        // quello che il file non dice: i colori di NBMODES
+        for (auto const& i : got)
+          for (auto const& p : Model::nbm_color_preset (dark))
+            if (p.type_ == i.type_ && (i.type_ == Model::Highlight::Wanted || i.type_ == Model::Highlight::DXpedition))
+              QCOMPARE (i.background_.color (), p.background_.color ());
+      }
+  }
+
   // chi aggiorna: il verde vecchio di serie passa al nuovo, uno scelto dall'operatore resta; una volta sola
   void darkWorkedGreenRenewed ()
   {

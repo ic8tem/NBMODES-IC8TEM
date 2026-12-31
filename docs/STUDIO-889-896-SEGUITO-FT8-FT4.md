@@ -91,6 +91,24 @@ sull'audio ripulito dagli impulsi, e i nominativi delle sue righe non entrano ne
 Righe false: nessuna in tutte le prove. CPU: nessuna differenza misurabile dallo spento. Sono tutte registrazioni simulate. La profondità «Veloce» e «Media» non lo usano. `NBM_SENS=0` lo spegne solo per
 le misure. Test: `test_nbm_ft4_sens`.
 
+### Col passaggio dei segnali deboli (voci 861 e 911)
+
+La tabella sopra è senza quel passaggio. Rimisurato il 31/12 col passaggio acceso, stesso programma, motore sensibile spento e acceso:
+
+| Prova FT4 | Periodi | Motore spento: vere | Motore acceso: vere |
+|---|---|---|---|
+| Banda affollata | 30 | 624 | 626 |
+| Rumore bianco, −17 / −18 / −19 / −20 dB | 400 | 99 / 87 / 55 / 16 | uguali |
+| Evanescenza, −15 / −16 / −17 / −18 / −19 dB | 500 | 95 / 86 / 58 / 29 / 9 | uguali |
+| Solo rumore | 200 | 0 | 0 |
+
+Il motore sensibile aggiunge ormai 2 righe in tutto (1160 contro 1158), solo in banda affollata, tutte e due vere e col «?». Sui segnali
+singoli non aggiunge niente: li legge già il passaggio nuovo. Righe false: nessuna. Righe perse: nessuna. CPU: differenza sotto l'1%.
+Non provato su registrazioni FT4 vere. **Decide IC8TEM** se tenerlo; per ora resta.
+
+Il passaggio nuovo gira prima del motore sensibile. Al contrario le sue righe sicure sarebbero uscite col «?», e una riga dubbia avrebbe
+coperto la stessa letta bene.
+
 ## Voce 890: segnali sovrapposti
 
 Mentre si legge, ogni segnale si toglie dall'audio con quello che si sa in quel momento: inizio arrotondato a 5 ms, e ampiezza stimata mentre i

@@ -6,30 +6,32 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 
 - **[SCRITTA il 30/12, 1.18, da provare] 858**, stati USA mancanti nel log: comando nel menu della finestra Log, solo i QSO senza stato, dal quadrato e da CALL3, coi numeri prima, la conferma e la copia del log.
 - **[SCRITTA il 30/12, 1.18, da provare] 870**, WAV salvati conservati un giorno solo («inserisci anche il salvataggio solo 1 giorno dei wave»).
-- **[DA FARE, 1.19] 921**, avviso «ti chiama» con «CQ: nessuno» (IC8TEM, 30/12: «Sì, nella 1.19»; segnalazione di IZ0BTV: «chiamo CQ JA, mi rispondono ma lui continua a chiamare»). 1.17.0, FT8 in 30 m, 21:59:00 e 21:59:30 UTC: JG1INC chiama, la scelta è «CQ: nessuno» e il CQ riparte; il programma fa il suo dovere, ma l'avviso (`nbmCqNoneNote`, `widgets/mainwindow_v768.cpp`) dura 10 s e torna al massimo ogni 10 minuti. Da fare: l'avviso resta a video finché qualcuno mi chiama e sparisce quando rispondo, cambio la scelta, fermo la TX o non chiama più nessuno. Niente risposte automatiche in più. Da unire con la 874 (avvisi a turno, «1 di 2»).
-- **[DA FARE] 859**, Wait and Pounce: casella «resta armato» (spenta di serie, si ferma col watchdog); insistenza uguale a «Ripetizioni senza risposta»; se il DX risponde a un altro aspetta e richiama; già lavorate sulla banda saltate di serie.
-- **[DA FARE] 860**, FT4: slot simultanei della Multi Answer, coi limiti dell'FT8, spenti di serie. **861**, FT4: più segnali deboli, misurando righe false e CPU. Risposto no: ripetizioni separate dall'FT8, avviso «DX attivo anche in FT8».
-- **[DA FARE] 862**, righe alterne in Attività di banda, scelta spenta di serie. **863**, Ctrl e rotella cambiano la grandezza del carattere delle decodifiche, Ctrl+0 torna a quella delle Impostazioni.
+- **[1.19, FATTA il 31/12, non provata in aria] 921**, avviso «ti chiama» con «CQ: nessuno» (IC8TEM, 30/12: «Sì, nella 1.19»; segnalazione di IZ0BTV: «chiamo CQ JA, mi rispondono ma lui continua a chiamare»). 1.17.0, FT8 in 30 m, 21:59:00 e 21:59:30 UTC: JG1INC chiama, la scelta è «CQ: nessuno» e il CQ riparte; il programma fa il suo dovere, ma l'avviso (`nbmCqNoneNote`, `widgets/mainwindow_v768.cpp`) dura 10 s e torna al massimo ogni 10 minuti. Da fare: l'avviso resta a video finché qualcuno mi chiama e sparisce quando rispondo, cambio la scelta, fermo la TX o non chiama più nessuno. Niente risposte automatiche in più. Da unire con la 874 (avvisi a turno, «1 di 2»).
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 924**, già lavorati barrati in ogni messaggio, non solo CQ e 73 (IZ8EDJ; IC8TEM: «devono avere sempre il barrato»); anche chi chiama me, che resta rosso.
+- **[1.19, FATTA il 31/12, non provata in aria] 859**, Wait and Pounce: casella «resta armato» (spenta di serie, si ferma col watchdog); insistenza uguale a «Ripetizioni senza risposta»; se il DX risponde a un altro aspetta e richiama; già lavorate sulla banda saltate di serie.
+- **[1.19, FATTA il 31/12, non provata in aria] 860**, FT4: slot simultanei della Multi Answer, coi limiti dell'FT8, spenti di serie. **[1.19, FATTA il 31/12, non provata in aria] 861**, FT4: più segnali deboli, misurando righe false e CPU. Risposto no: ripetizioni separate dall'FT8, avviso «DX attivo anche in FT8».
 - **[BOZZETTO] 864**, tema ad alto contrasto: «un nuovo bozzetto lo potrei prendere in considerazione». Nella 1.19 si curano «tutte» le viste.
-- **[DA FARE] 865**, Q65 EME, fine della finestra comune della Luna: «avvisi 10min 3min 1min». **866**, contatore dei periodi sommati accanto ad «Abilita Media», pari e dispari separati. Risposto no: riga fissa coi dati della Luna. Priorità del Q65: EME.
-- **[DA FARE] 867**, tabella dei 50 stati USA per banda dal log («Solo stati USA»). Risposto no: log in comune fra due PC.
-- **[DA FARE] 868**, segnalazione di un problema: «Crea pacchetto per l'assistenza» c'è già; manca la foto della finestra e una voce facile da trovare.
-- **[DA FARE] 869**, riascolto e nuova decodifica degli ultimi 10 minuti, spento di serie, solo ricezione.
-- **[DA FARE] 871**, righe nascoste dai filtri: JTAlert e GridTracker le ricevono lo stesso (prima controllare che cosa succede oggi).
-- **[DA FARE] 872**, ricezione da KiwiSDR: niente spot a PSK Reporter.
-- **[DA FARE] 873**, «IZ0DZX JN61FW»: il paese viene dal nominativo (seguito della 844).
-- **[DA FARE] 874**, riquadro rosso: gli avvisi a turno, «1 di 2», nessuno va perso (comprende la 594).
-- **[DA FARE] 875**, cambio del profilo leggero: chat KST e DM4X si ricollegano da sole col nominativo nuovo, senza mandare messaggi.
-- **[DA FARE] 876**, Test CAT e poi Annulla: la radio di prima si ricollega da sola (la 592). Il Monitor che si riaccende al ritorno della radio resta «come oggi»: quel punto della 591 è chiuso.
-- **[DA FARE] 877**, Fox: la risposta debole di chi è già in QSO passa subito (la 701).
-- **[DA FARE] 878**, importazione dei colori da JTDX: il verde di serie si corregge nei temi scuri. **879**, «Colori di serie» uguali alla prima installazione.
-- **[DA FARE] 880**, vista JTDX stretta: resta il livello audio.
-- **[DA FARE] 881**, importazione da Log4OM senza banda: si ricava dalla frequenza; senza frequenza il QSO si salta e si conta.
-- **[DA FARE] 882**, configurazioni di WSJT-X importate come profili completi, scelte da un elenco.
-- **[DA FARE] 883**, linguetta della banda larga cambiata in TX: avviso, e cambio da solo a fine trasmissione.
-- **[DA FARE] 884**, slot ridotti con un RR73 ancora da mandare: prima l'RR73, poi scendono (il caso XFAIL di `test_nbm_multianswer_sim`).
-- **[DA FARE] 885**, registro dettagliato scritto a gruppi ogni 2 secondi, errori e avvisi subito (la E1).
-- **[STUDIO] 886**, meno righe di codice; **887**, CPU, GPU e RAM («prepara le ottimizzazioni di righe di codice, oltre alle ottimizzazioni di cpu gpu ram»): prima lo studio `docs/STUDIO-886-887-OTTIMIZZAZIONI.md`, poi un pezzo per volta, con prove e misure prima e dopo.
+- **[1.19, FATTA il 31/12] 869**, riascolto e nuova decodifica degli ultimi 10 minuti, spento di serie, solo ricezione.
+- **[1.19, FATTA il 31/12] 874**, riquadro rosso: gli avvisi a turno, «1 di 2», nessuno va perso (comprende la 594).
+- **[1.19, FATTA il 31/12, non provata in rete] 875**, cambio del profilo leggero: chat KST e DM4X si ricollegano da sole col nominativo nuovo, senza mandare messaggi.
+- **[GIÀ FATTA il 22/12 con la 592, `test_nbm_reconnect`] 876**, Test CAT e poi Annulla: la radio di prima si ricollega da sola (la 592). Il Monitor che si riaccende al ritorno della radio resta «come oggi»: quel punto della 591 è chiuso.
+- **[GIÀ FATTA il 23/12 con la 701] 877**, Fox: la risposta debole di chi è già in QSO passa subito (la 701).
+- **[1.19, FATTA il 31/12, non provata con l'SDR vero] 883**, linguetta della banda larga cambiata in TX: avviso, e cambio da solo a fine trasmissione.
+- **[1.19, FATTA il 31/12, non provata in aria] 884**, slot ridotti con un RR73 ancora da mandare: prima l'RR73, poi scendono (il caso XFAIL di `test_nbm_multianswer_sim`).
+- **[1.19, FATTA e unita il 31/12] 885**, registro dettagliato scritto a gruppi ogni 2 secondi, errori e avvisi subito (la E1).
+- **[1.19, FATTE e unite il 31/12; A13 aspetta IC8TEM] 886**, meno righe di codice; **887**, CPU, GPU e RAM («prepara le ottimizzazioni di righe di codice, oltre alle ottimizzazioni di cpu gpu ram»): prima lo studio `docs/STUDIO-886-887-OTTIMIZZAZIONI.md`, poi un pezzo per volta, con prove e misure prima e dopo.
+- **[DA FARE, 1.19] 921**, avviso «ti chiama» con «CQ: nessuno» (IC8TEM, 30/12: «Sì, nella 1.19»; segnalazione di IZ0BTV: «chiamo CQ JA, mi rispondono ma lui continua a chiamare»). 1.17.0, FT8 in 30 m, 21:59:00 e 21:59:30 UTC: JG1INC chiama, la scelta è «CQ: nessuno» e il CQ riparte; il programma fa il suo dovere, ma l'avviso (`nbmCqNoneNote`, `widgets/mainwindow_v768.cpp`) dura 10 s e torna al massimo ogni 10 minuti. Da fare: l'avviso resta a video finché qualcuno mi chiama e sparisce quando rispondo, cambio la scelta, fermo la TX o non chiama più nessuno. Niente risposte automatiche in più. Da unire con la 874 (avvisi a turno, «1 di 2»).
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 862**, righe alterne in Attività di banda, scelta spenta di serie. **[FATTA il 31/12 per la 1.19, da guardare a video] 863**, Ctrl e rotella cambiano la grandezza del carattere delle decodifiche, Ctrl+0 torna a quella delle Impostazioni.
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 865**, Q65 EME, fine della finestra comune della Luna: «avvisi 10min 3min 1min». **[FATTA il 31/12 per la 1.19, da guardare a video] 866**, contatore dei periodi sommati accanto ad «Abilita Media», pari e dispari separati. Risposto no: riga fissa coi dati della Luna. Priorità del Q65: EME.
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 867**, tabella dei 50 stati USA per banda dal log («Solo stati USA»). Risposto no: log in comune fra due PC.
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 868**, segnalazione di un problema: «Crea pacchetto per l'assistenza» c'è già; manca la foto della finestra e una voce facile da trovare.
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 871**, righe nascoste dai filtri: JTAlert e GridTracker le ricevono lo stesso (prima controllare che cosa succede oggi).
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 872**, ricezione da KiwiSDR: niente spot a PSK Reporter.
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 873**, «IZ0DZX JN61FW»: il paese viene dal nominativo (seguito della 844).
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 878**, importazione dei colori da JTDX: il verde di serie si corregge nei temi scuri. **[FATTA il 31/12 per la 1.19, da guardare a video] 879**, «Colori di serie» uguali alla prima installazione.
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 880**, vista JTDX stretta: resta il livello audio.
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 881**, importazione da Log4OM senza banda: si ricava dalla frequenza; senza frequenza il QSO si salta e si conta.
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 882**, configurazioni di WSJT-X importate come profili completi, scelte da un elenco.
 
 **Decoder FT8** (IC8TEM: «fammi 16 domande per ottimizzazione e miglioramento decoder ft8»). Priorità: «Più segnali deboli», fino al 25% di CPU in più sui PC veloci, niente in più sui PC vecchi. Ogni voce entra solo con righe vere in più e nessuna falsa in più, misurate.
 
@@ -62,17 +64,15 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 
 - **[1.19, FATTA con la 888] 909**, FT8: passo profondo (OSD) anche lontano dalla frequenza RX, sui candidati migliori rimasti non letti. Prova con misure, entra se le false non aumentano.
 - **[1.19, FATTA in FT8] 910**, messaggi al limite trovati dal passo profondo: riga grigia con «?», mai nelle risposte automatiche né a PSK Reporter.
-- **[1.19, FT8 fatto con la 888; FT4 DA FARE] 911**, FT8 e FT4: più modi di pesare i bit (normale, Bessel, fase seguita) uniti prima della correzione, solo dove oggi non si legge niente. Insieme alle 888 e 763.
+- **[1.19, FATTA: FT8 con la 888, FT4 con la 861; non provata in aria] 911**, FT8 e FT4: più modi di pesare i bit (normale, Bessel, fase seguita) uniti prima della correzione, solo dove oggi non si legge niente. Insieme alle 888 e 763.
 - **[1.19, FATTA] 912**, passo veloce (BP): continua solo se sta migliorando, si ferma prima se è inutile; se fallisce si ripete con pesi diversi prima del passo profondo.
 - **[1.19, FATTA] 913**, secondo tentativo che pesa meno i pezzi coperti da scariche o da altri segnali, e di più i momenti forti (QSB).
 - **[1.19, FATTA, da provare in aria] 914**, DX in QSO: confronto diretto col segnale delle risposte possibili (rapporto, RR73, 73), sigla AP e «?» se al limite. Può mandare avanti il QSO solo sopra una soglia severa, ricavata dalle misure.
-- **[DA FARE] 915**, nominativi letti senza dubbi negli ultimi minuti sulla stessa banda: aiuto quando richiamano CQ.
-- **[DA FARE] 914**, DX in QSO: confronto diretto col segnale delle risposte possibili (rapporto, RR73, 73), sigla AP e «?» se al limite. Può mandare avanti il QSO solo sopra una soglia severa, ricavata dalle misure.
 - **[1.19, FATTA in FT8] 915**, nominativi letti senza dubbi negli ultimi minuti sulla stessa banda: aiuto quando richiamano CQ. Sigla «a7 (L)», al limite grigia con «?».
 - **[1.19, FATTA in FT8] 916**, messaggi al limite: più controlli insieme (distanza dal segnale, formato, paese e locatore coerenti). Righe false in più accettate: nessuna.
 - **[1.19, FATTA in FT8] 917**, passo profondo nella fase tardiva, righe con (L): prima chi chiama me e la zona della frequenza RX, poi i più forti. PC a 2 core: resta solo vicino alla frequenza RX.
-- **[1.19, FATTA il 31/12, non provata in aria] 918**, FT4: motore sensibile più leggero, solo sui segnali più promettenti, sempre automatico.
-- **[DA FARE] 919**, le migliorie che funzionano in FT8 e FT4 provate anche in MSK144.
+- **[1.19, FATTA il 31/12, non provata in aria] 918**, FT4: motore sensibile più leggero, solo sui segnali più promettenti, sempre automatico. Con la 861 aggiunge solo 2 righe su 1130 periodi: IC8TEM decide se tenerlo.
+- **[1.19, FATTA il 31/12, non provata in aria] 919**, le migliorie che funzionano in FT8 e FT4 provate anche in MSK144: entra il passo profondo di correzione in coda alla fase mobile, col controllo dei falsi. La fase seguita c'era già (828), la metrica di Bessel no (823).
 - **[1.19, FATTA il 31/12, da guardare a video] 920**, sicurezza della riga («sicura», «buona», «al limite») nel fumetto della riga.
 - Conti più veloci nella correzione: solo se le righe restano identiche.
 

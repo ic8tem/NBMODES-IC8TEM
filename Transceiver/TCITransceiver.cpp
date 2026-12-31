@@ -2285,12 +2285,6 @@ auto TCITransceiver::string_to_frequency (QString const& s) const -> Frequency
   return frequency;
 }
 
-void TCITransceiver::mysleep1 (int ms)
-{
-  if (ms) tci_timer1_->start(ms);
-  {++wait_depth_; tci_loop1_->exec(); --wait_depth_;}   // voce 485
-  if (tci_timer1_->isActive() && tci_Ready) tci_timer1_->stop();
-}
 void TCITransceiver::mysleep2 (int ms)
 {
   if (ms) tci_timer2_->start(ms);
@@ -2308,12 +2302,6 @@ void TCITransceiver::mysleep4 (int ms)
   if (ms) tci_timer4_->start(ms);
   {++wait_depth_; tci_loop4_->exec(); --wait_depth_;}   // voce 485
   if (tci_timer4_->isActive()) tci_timer4_->stop();
-}
-void TCITransceiver::mysleep6 (int ms)
-{
-  if (ms) tci_timer6_->start(ms);
-  {++wait_depth_; tci_loop6_->exec(); --wait_depth_;}   // voce 485
-  if (tci_timer6_->isActive()) tci_timer6_->stop();
 }
 void TCITransceiver::mysleep7 (int ms)
 {

@@ -10,6 +10,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "Logger.hpp"
+#include <boost/log/core.hpp>
 #include "widgets/NbmAircraft.hpp"
 #include "widgets/NbmLiveTropo.hpp"
 #include "widgets/NbmUpdater.hpp"
@@ -420,6 +421,7 @@ void MainWindow::nbmAutoTestFinish ()
 {
   auto& t = *m_nbmAuto;
   // copia del log verboso fin qui
+  boost::log::core::get ()->flush ();   // voce 885: il registro si scrive a gruppi
   auto const verbose = QDir {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)}.filePath ("NBMODES-verbose.log");
   if (QFileInfo::exists (verbose)) QFile::copy (verbose, QDir {t.out}.filePath ("NBMODES-verbose.log"));
   nbmAutoTestLine ("FINE", QString {"%1 OK, %2 avvisi, %3 errori in %4 s"}.arg (t.ok).arg (t.warn).arg (t.fail).arg (t.clock.elapsed () / 1000));
@@ -485,6 +487,7 @@ void MainWindow::nbmReportProblem ()
   // e i rapporti di crash (i nostri e, su macOS, quelli di DiagnosticReports). Vedi widgets/NbmReportLog.hpp
   auto const data = QDir {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
   auto const cutoff = now.addSecs (-15 * 60);
+  boost::log::core::get ()->flush ();   // voce 885: il registro si scrive a gruppi
   auto const extract = nbm::reportlog::extract (nbm::reportlog::verboseSources (data, cutoff), cutoff.toUTC ());
   qint64 const lines = extract.recentLines;
   {

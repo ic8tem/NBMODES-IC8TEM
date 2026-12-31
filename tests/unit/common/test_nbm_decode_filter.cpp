@@ -589,8 +589,10 @@ private Q_SLOTS:
                             "hiddenByFilters && !m_config.filters_for_Wait_and_Pounce_only (), bAvgMsg, for_us)) {"));
     // seconda revisione: «Riduci decodifiche false» nasconde a sinistra anche con Bypass, ma non e' un filtro: a destra no
     QVERIFY (main.contains ("bool hiddenByFilters {false}; applyExperimentalFT8Filter(decodedtext, filtered);"));
+    // voce 871: le righe tolte vanno comunque a JTAlert e GridTracker
     QVERIFY (main.contains ("bool const goOn = applyFiltering(decodedtext, hiddenByFilters, &classification); "
-                            "filtered = filtered || hiddenByFilters; if (!goOn) return;"));
+                            "filtered = filtered || hiddenByFilters; "
+                            "if (!goOn) { postDecode (true, decodedtext.string (), nbmDoubtful);"));
     QVERIFY (main.contains ("nbmLateRight = nbmLateShowRight (decodedtext) && !nbmRxFrequencyHides (decodedtext, filtered, "
                             "false, nbmLateRouting (decodedtext).forUs);"));
     QVERIFY (source ("widgets/mainwindow_apfilter.cpp").contains (
@@ -653,9 +655,9 @@ private Q_SLOTS:
                                    "bool const writtenLeft = keptLeft && !hiddenByWindow && !nbmCqOnlyHides (decodedtext1); "
                                    "if (!decodeContext.diskData && writtenLeft) "
                                    "ui->decodedTextBrowser->nbmPeriodLine (line_read, decodeContext.trPeriod);");
-    int const blank = main.indexOf ("if ((m_config.insert_blank () or m_config.alert_Enabled()) && (line_read.left(ntime) != m_tBlankLine)");
+    int const blank = main.indexOf ("if (m_config.insert_blank () && (line_read.left(ntime) != m_tBlankLine)");
     QVERIFY (heard > 0 && heard < filters && filters < line && line < blank);
-    QVERIFY (main.indexOf ("if (SpecOp::FOX != m_specOp && writtenLeft && m_config.insert_blank ()) {", blank) > 0);
+    QVERIFY (main.indexOf ("if (SpecOp::FOX != m_specOp && writtenLeft) {", blank) > 0);
     QVERIFY (main.contains ("bDisplayPoints, classification, hiddenByWindow);"));
     QVERIFY (main.contains ("if (hiddenByFilters) return; bool displayed;"));
     int const fastHeard = main.indexOf ("if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodHeard (text, m_TRperiod);");
@@ -666,9 +668,9 @@ private Q_SLOTS:
                                    "if (!m_diskData && writtenLeft) ui->decodedTextBrowser->nbmPeriodLine (text, m_TRperiod);");
     // anche una riga tardiva o a priori confermata puo' essere la prima che si vede del suo periodo
     QVERIFY (source ("widgets/mainwindow_apfilter.cpp").contains ("ui->decodedTextBrowser->nbmPeriodLine (e.d.line, m_TRperiod);"));
-    int const fastBlank = main.indexOf ("if (!m_nbmLateLine && (m_config.insert_blank() or m_config.alert_Enabled()) && !BlankLineInserted");
+    int const fastBlank = main.indexOf ("if (!m_nbmLateLine && m_config.insert_blank() && !BlankLineInserted");
     QVERIFY (fastHeard > 0 && fastHeard < fastFilters && fastFilters < fast && fast < fastBlank);
-    QVERIFY (main.indexOf ("if (m_config.insert_blank () && writtenLeft) {", fastBlank) > 0);
+    QVERIFY (main.indexOf ("if (writtenLeft) {", fastBlank) > 0);
     for (int const from : {blank, fastBlank})
       QVERIFY (!main.mid (from, 400).contains ("ui->decodedTextBrowser->new_period ();"));
   }
@@ -686,7 +688,9 @@ private Q_SLOTS:
     QVERIFY (main.contains ("filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide && !nbmFoxQueueLeft ()) {"));
     QVERIFY (late.contains ("auto const view = nbmLineView (DecodedText {l}); if (view == nbm::LineView::Nowhere) { ++hidden; "
                             "LOG_INFO (\"FASE TARDIVA \" << utc.toStdString () << \" (\" << src.toStdString () << \"): nuova ma nascosta dai filtri: \" "
-                            "<< l.toStdString ()); write_all (\"Rx\", DecoderAnnotations::late_marked (l)); continue; }"));   // voce 723: resta in ALL.TXT
+                            "<< l.toStdString ()); write_all (\"Rx\", DecoderAnnotations::late_marked (l)); "   // voce 723: resta in ALL.TXT
+                            "static QRegularExpression const apriori {QStringLiteral (\"\\\\sa[0-9]+\\\\s*$\")}; "
+                            "postDecode (true, DecoderAnnotations::late_marked (l), limit || apriori.match (l).hasMatch ()); continue; }"));   // voce 871
     // una volta sola: segnata come vista prima dei filtri, e le fonti dopo la saltano
     int const known = late.indexOf ("if (nbmLateAlreadySeen (msg)) {++known; continue;}");
     int const noted = late.indexOf ("m_nbmLateSeen[msg] = QDateTime::currentMSecsSinceEpoch ();", known);

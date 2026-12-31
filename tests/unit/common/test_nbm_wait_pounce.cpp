@@ -186,6 +186,69 @@ private Q_SLOTS:
     f.inIgnoreList = false;
     QVERIFY (!ignoredForAutoAnswer (f));
   }
+
+  // voce 859: resta armato
+  Q_SLOT void staysArmed ()
+  {
+    using S = nbm::wp::StayArmed;
+    QString const here {"FT8|20m|15"};
+    S s;
+    QVERIFY (S::Step::None == s.tick (false, false, false, true, here, 12));   // casella spenta: come prima
+    s.txStarted (1); s.qsoDone ("K1ABC"); s.mayRearm ();
+    QVERIFY (!s.on && !s.again && s.done.isEmpty ());
+
+    s.arm (here);
+    QVERIFY (S::Step::None == s.tick (true, false, false, true, here, 12));    // aspetta
+    QVERIFY (S::Step::None == s.tick (true, true, false, true, here, 12));     // ha scelto un CQ
+    for (int i = 0; i < 4; ++i) s.txStarted (1);
+    QVERIFY (S::Step::None == s.tick (false, true, true, true, here, 12));
+    s.mayRearm ();                                                             // ripetizioni finite, o DX con un altro
+    QVERIFY (S::Step::None == s.tick (false, false, true, true, here, 12));    // la TX in corso finisce
+    QVERIFY (S::Step::Rearm == s.tick (false, false, false, true, here, 12));
+    QCOMPARE (s.calls, 4);
+
+    QVERIFY (S::Step::None == s.tick (true, true, false, true, here, 12));     // un'altra stazione, che risponde
+    s.txStarted (1); s.txStarted (3); s.txStarted (5);                         // il 73 non e' una chiamata
+    QCOMPARE (s.calls, 6);
+    s.qsoDone ("K1ABC");
+    QCOMPARE (s.calls, 0);
+    QVERIFY (s.done.contains ("K1ABC"));
+    QVERIFY (S::Step::Rearm == s.tick (false, false, false, true, here, 12));
+  }
+
+  Q_SLOT void staysArmedEnds ()
+  {
+    using S = nbm::wp::StayArmed;
+    QString const here {"FT8|20m|15"};
+    auto calling = [&here] (int calls) {
+        S s;
+        s.arm (here);
+        s.tick (true, true, false, true, here, 12);
+        for (int i = 0; i < calls; ++i) s.txStarted (1);
+        return s;
+      };
+    // chiamate senza QSO fino al tempo del watchdog
+    auto s = calling (12);
+    s.mayRearm ();
+    QVERIFY (S::Step::LimitReached == s.tick (false, false, false, true, here, 12) && !s.on);
+    // TX spenta per un motivo che non si conosce: mai riarmarsi
+    s = calling (1);
+    QVERIFY (S::Step::Ended == s.tick (false, false, false, true, here, 12) && !s.on);
+    // il motivo buono di una stazione non vale per quella dopo
+    s = calling (1);
+    s.qsoDone ("K1ABC");
+    s.txStarted (1);
+    QVERIFY (S::Step::Ended == s.tick (false, false, false, true, here, 12) && !s.on);
+    // spento mentre aspettava (doppio clic, nominativo scritto a mano, «CQ:» cambiato)
+    s.arm (here);
+    QVERIFY (S::Step::Ended == s.tick (false, false, false, true, here, 12) && !s.on);
+    // banda o modo cambiati, o radio non pronta
+    s = calling (1);
+    QVERIFY (S::Step::Ended == s.tick (false, true, false, true, "FT8|40m|15", 12) && !s.on);
+    s = calling (1);
+    s.mayRearm ();
+    QVERIFY (S::Step::Ended == s.tick (false, false, false, false, here, 12) && !s.on);
+  }
 };
 
 QTEST_MAIN (NbmWaitPounceTest)

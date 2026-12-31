@@ -18247,6 +18247,18 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>Wait and Pounce: استعمال کے لیے Settings › General میں «Enable Wait features» آن کریں</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>ہر اسٹیشن کے بعد Wait and Pounce تیار رہتا ہے</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>QSO کے بعد، یا جب اسٹیشن جواب نہ دے یا کسی اور سے رابطہ کرے، W&amp;P اگلے CQ کا انتظار کرتا ہے۔ بینڈ پر پہلے سے کیے گئے اسٹیشن چھوڑ دیے جاتے ہیں۔ جب QSO کے بغیر کالیں Tx واچ ڈاگ کا وقت پورا کر دیں تو یہ رک جاتا ہے۔ ترسیل کرتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce بند: QSO کے بغیر %1 کالیں</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>جب میں CQ کروں تو سب کو جواب دیں (لاگ میں پہلے سے موجود کو بھی، اس یا دوسرے بینڈز پر)</translation>
@@ -18869,6 +18881,18 @@ This cannot be undone.</source>
         <translation>Q65، بیسل میٹرک (تنگ سگنل)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>آخری 10 منٹ کی آڈیو رکھیں</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>آخری 10 منٹ دوبارہ ڈیکوڈ کریں</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>آخری 10 منٹ کا فولڈر…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>پچھلے دنوں کی ترتیبات…</translation>
     </message>
@@ -18915,6 +18939,10 @@ This cannot be undone.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Other active alerts: %1</source>
         <translation>دیگر فعال انتباہات: %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%2 میں سے %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
@@ -32384,6 +32412,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <translation>مرکب پیغام SMSG (RR73 + رپورٹ، جیسے Fox)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>FT4 میں بھی کئی TX سلاٹ (FT8 جیسی حدود، 100 Hz کا فاصلہ، SMSG کے بغیر)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>آزاد سلاٹ میں CQ (MSHV کی طرح): سلاٹس سے کم QSOs ہوں تو ایک آزاد سلاٹ CQ بلاتا ہے</translation>
@@ -35485,6 +35517,10 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
         <translation>VHF اور اوپر، ٹرانسورٹر کے ساتھ</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>ترسیل جاری ہے: ترسیل ختم ہونے پر تبدیلی خود بخود شروع ہو جائے گی</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>صرف کھلا ٹیب سنتا ہے۔ ہر ایک اپنے چینل اور موڈ محفوظ رکھتا ہے</translation>
     </message>
@@ -35583,6 +35619,18 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>صرف Q65: کم ڈوپلر پھیلاؤ اور پہلے سے نامعلوم کال سائن والے زیادہ کمزور سگنل پڑھتا ہے، (B) کے نشان کے ساتھ۔ CPU کا استعمال تھوڑا زیادہ ہوتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>ڈسک پر صرف آخری 10 منٹ میں موجودہ بینڈ اور موڈ میں موصول آڈیو رکھتا ہے: تقریباً 15 MB۔</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>TX بند کرتا ہے، آخری 10 منٹ کی آڈیو واٹرفال اور ڈیکوڈر میں دوبارہ پڑھتا ہے، پھر سننے پر واپس آتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>آخری 10 منٹ کی WAV فائلوں کا فولڈر کھولتا ہے، تاکہ انہیں دوبارہ سنا جا سکے۔</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

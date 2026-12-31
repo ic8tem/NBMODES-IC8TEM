@@ -41,9 +41,7 @@ namespace nbm
     bool enabled () const;
     void setEnabled (bool);
     QString channel () const;            // "stabile" (build normali) o "sviluppo" (build NBM_SVILUPPO)
-    void setChannel (QString const&);    // voce 454: non cambia piu' niente (canale fisso)
     QString token () const;              // voce 454: sempre vuoto, il token non si usa piu'
-    bool setToken (QString const&);      // voce 454: non salva; cancella quello vecchio
     QString currentVersion () const {return current_;}
     QString stagedVersion () const {return stagedVersion_;}
     QString statusText () const {return status_;}

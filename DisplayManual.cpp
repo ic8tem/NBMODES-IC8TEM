@@ -131,11 +131,6 @@ DisplayManual::~DisplayManual ()
 {
 }
 
-void DisplayManual::display_html_url (QUrl const& url, QString const& name_we)
-{
-  m_->display (url, name_we);
-}
-
 void DisplayManual::display_html_file (QDir const& dir, QString const& name_we)
 {
   // try and find a localized manual

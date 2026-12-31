@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QVariant>
+#include <QVariantMap>
 #include <QString>
 #include <QStringList>
 
@@ -115,7 +116,9 @@ public:
   QStringList configurations () const;   // tutti, quello in uso compreso, in ordine alfabetico
   QVariant configuration_value (QString const& name, QString const& key, QVariant const& default_value = QVariant {}) const;
   QString name_problem (QString const& typed, QString const& renaming = QString {}) const;   // vedi nbm::fullprof::nameProblem
-  bool copy_configuration (QString const& new_name);   // copia di quello in uso, com'e' salvato nel .ini
+  // copia di quello in uso, com'e' salvato nel .ini; IC8TEM-Claude (31/12, voce 882): con questi valori sopra (chiave intera,
+  // valore non valido = chiave tolta), tutto in una scrittura sola
+  bool copy_configuration (QString const& new_name, QVariantMap const& instead = {});
   bool rename_configuration (QString const& name, QString const& new_name);
   bool remove_configuration (QString const& name);     // mai quello in uso
   // --config dopo il costruttore, prima della finestra: main.cpp lo usa se l'istanza era ancora aperta quando il .ini e' stato letto

@@ -7698,6 +7698,10 @@ Errore (%2):%3</translation>
         <translation>Altri avvisi attivi: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 di %2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
         <source>Transmission not started</source>
         <translation>Trasmissione non partita</translation>
@@ -20625,6 +20629,18 @@ Finché il file non torna, la decodifica non parte.</translation>
     <message>
         <source>skipped</source>
         <translation>saltato</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce resta armato dopo ogni stazione</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Dopo un QSO, o una stazione che non risponde o ne lavora un&apos;altra, il W&amp;P aspetta il prossimo CQ. Le stazioni già lavorate sulla banda si saltano. Si ferma quando le chiamate senza QSO riempiono il tempo del watchdog TX. Trasmette.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce spento: %1 chiamate senza QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
@@ -34711,6 +34727,52 @@ Gli stati già nel log non cambiano. Resta una copia del log.</translation>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Lasciati vuoti: %1 (quadrato a cavallo di più stati), %2 (senza locatore).</translation>
     </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>Stati USA per banda…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>Stati USA per banda</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>Lavorati: %1 su 50 · confermati: %2 su 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tutte</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <comment>state confirmed</comment>
+        <translation>C</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <comment>state worked</comment>
+        <translation>L</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>Confermato (LoTW o cartolina)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>Lavorato, non ancora confermato</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>Lavorati / confermati</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>L = lavorato, C = confermato da LoTW o cartolina. DC conta come Maryland, come nel diploma WAS dell&apos;ARRL.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>QSO con stazioni USA senza uno stato sicuro: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -34867,6 +34929,10 @@ Gli stati già nel log non cambiano. Resta una copia del log.</translation>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
         <source>Compound message SMSG (RR73 + report, like the Fox)</source>
         <translation>Messaggio composto SMSG (RR73 + rapporto, come il Fox)</translation>
+    </message>
+    <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Più slot TX anche in FT4 (stessi limiti dell&apos;FT8, a 100 Hz l&apos;uno dall&apos;altro, senza SMSG)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
@@ -37459,6 +37525,42 @@ La radio si ricollega quando premi OK: controlla il PTT prima di trasmettere.</t
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (NBMODES fa partire MSK144 sempre da %2 Hz)</translation>
     </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>Configurazioni come profili…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>premi «Configurazioni come profili…» per sceglierle</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>Configurazioni di WSJT-X come profili completi</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>Spunta le configurazioni che vuoi: ognuna diventa un profilo completo di NBMODES, con la sua radio, audio, nominativo, UDP, modo e frequenza. Colori, filtri e tutto il resto si copiano dal profilo in uso, che non cambia.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>Configurazione</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>in uso in WSJT-X</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>Crea i profili</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>Profili nuovi: %1.
+
+Sceglili dal menu dei profili (☰ › Profili). La prima volta controlla radio e PTT nelle Impostazioni prima di trasmettere.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -38520,6 +38622,10 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>VHF e oltre, con transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>In trasmissione: il cambio parte da solo quando la trasmissione finisce</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Ascolta solo la linguetta aperta. Ognuna tiene i suoi canali e i suoi modi</translation>
     </message>
@@ -38994,6 +39100,14 @@ Metti subito la radio in ricezione a mano (o spegnila).</translation>
     <message>
         <source>Preparing the support package…</source>
         <translation>Preparo il pacchetto per l&apos;assistenza…</translation>
+    </message>
+    <message>
+        <source>picture of the NBMODES window (callsigns, frequencies and messages on the screen)</source>
+        <translation>foto della finestra di NBMODES (nominativi, frequenze e messaggi a video)</translation>
+    </message>
+    <message>
+        <source>Include the picture of the window</source>
+        <translation>Includi la foto della finestra</translation>
     </message>
 </context>
 <context>
@@ -43669,6 +43783,18 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
         <translation>Gli ultimi 20 avvisi brevi con l&apos;ora: QSO registrati, rifiuti, errori.</translation>
     </message>
     <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Tiene su disco solo l&apos;audio ricevuto negli ultimi 10 minuti, nella banda e nel modo in uso: circa 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Spegne la TX, rilegge l&apos;audio degli ultimi 10 minuti nella cascata e nel decoder, poi torna in ascolto.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Apre la cartella coi file WAV degli ultimi 10 minuti, per riascoltarli.</translation>
+    </message>
+    <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Torna alle impostazioni di uno degli ultimi 7 giorni.</translation>
     </message>
@@ -43731,6 +43857,14 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Scrive lo stato USA nei QSO che non ce l&apos;hanno, dal locatore e da CALL3. Prima chiede.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>Una riga sì e una no su uno sfondo un po&apos; diverso, per seguire con l&apos;occhio le righe lunghe. I colori delle decodifiche restano sopra.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>Ctrl e rotella del mouse sulle decodifiche ingrandiscono o rimpiccioliscono il testo; questa voce riporta la grandezza scelta nelle Impostazioni.</translation>
     </message>
 </context>
 <context>
@@ -43799,8 +43933,49 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
         <translation>DX</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Tieni gli ultimi 10 minuti di audio</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Decodifica di nuovo gli ultimi 10 minuti</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Cartella degli ultimi 10 minuti…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>Impostazioni dei giorni scorsi…</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>saltati, senza banda e senza frequenza: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Righe alterne in Attività di banda</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>Carattere delle decodifiche: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>Carattere delle decodifiche come nelle Impostazioni</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <comment>summed Q65 periods</comment>
+        <translation>pari %1 · dispari %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>Periodi Q65 sommati finora per la media, pari e dispari. «Clear Avg» riparte da zero.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>La finestra della Luna con %1 finisce fra %2 min.</translation>
     </message>
 </context>
 <context>

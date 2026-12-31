@@ -26,11 +26,25 @@ class QTimer;
 
 namespace nbm
 {
-  // Indice compatto di CALL3.TXT: hash a 64 bit del nominativo e locatore (circa 16 byte a voce).
+  // Indice compatto di CALL3.TXT: hash a 64 bit del nominativo e locatore (12 byte a voce).
   class Call3Index
   {
   public:
-    struct Entry { quint64 key; char grid[6]; quint8 len; quint8 pinned; };
+    // IC8TEM-Claude (31/12, voce 887): locatore (gia' valido, maiuscolo), lunghezza e fissata in un numero solo: 12 byte a
+    // voce invece di 16, cioe' 5 MB in meno col CALL3.TXT di serie
+#pragma pack (push, 4)
+    struct Entry
+    {
+      Entry () = default;
+      Entry (quint64 k, char const * g, int n, bool pinned);
+      int len () const {return info & 1u ? 6 : 4;}
+      bool pinned () const {return info & 2u;}
+      QString grid () const;
+      quint64 key;
+      quint32 info;
+    };
+#pragma pack (pop)
+    static_assert (sizeof (Entry) == 12, "12 byte a voce");
     static quint64 hash (QString const& call);
     static std::shared_ptr<Call3Index> load (QString const& path);
     // 0 = assente, altrimenti 4 o 6; pinned = voce a mano, fissa (NBMODES-FISSI) o dal cluster
@@ -129,7 +143,6 @@ namespace nbm
     void reloadIndex ();          // dopo un aggiornamento di CALL3.TXT
     void request (QString const& call);
     void flush ();                // scrive in CALL3.TXT i locatori trovati (in un thread a parte)
-    void flushNow ();             // scrive subito, nel thread di chi chiama
     // voce 487: alla chiusura, scrittura in sottofondo (la finestra non resta ferma). voce 486 (sessione generale, IC8TEM
     // vuole tutto nella 1.11.0): 'update' e' la riscrittura dell'aggiornamento quotidiano di CALL3.TXT in corso (vuoto se
     // non c'e'): la chiusura la aspetta nel suo thread e scrive il suo lotto subito dopo, invece di saltare

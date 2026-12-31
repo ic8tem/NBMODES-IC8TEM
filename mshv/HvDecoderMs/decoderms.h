@@ -7,6 +7,7 @@
 #include <pthread.h>//IC8TEM: explicit (needed by clang/libc++, e.g. Windows ARM64)
 #include <atomic>//IC8TEM-Claude (20/12, voce 551): prima di complex.h
 #include <mutex>
+#include <vector>
 #include "../../widgets/NbmFsk441Accum.hpp"//IC8TEM-Claude (10/12, voce 150): somma dei ping FSK441 (prima di complex.h)
 
 #include "hvmsknoise.h"//IC8TEM: MSK144 noise blanker and carrier notch (before the complex macro)
@@ -1503,8 +1504,9 @@ protected:
     int s_zap_count;
     // IC8TEM-Claude T1 (4/12): SetZapData limita s_zap_count a 30*DEC_SAMPLE_RATE (max 360000) e avesp2 legge
     // al massimo fino a s_zap_count: bastano 31 s a 12000 Hz invece di 130 s (-14,3 MB prenotati per motore).
-    int s_zap_in[12000*31];
-    double s_zap_dat[12000*31];
+    // IC8TEM-Claude (30/12, voce 887): nessuno chiama SetZapData in NBMODES: si allocano solo alla prima chiamata (4,3 MB)
+    std::vector<int> s_zap_in;
+    std::vector<double> s_zap_dat;
 
     pthread_t th0;
     static void *ThrDec0(void *);

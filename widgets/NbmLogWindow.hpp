@@ -55,6 +55,7 @@ namespace nbm
     void findDuplicates ();
     void showStatistics ();
     void fillStates ();   // voce 858
+    void showStates ();   // voce 867
     void editQso (int record, bool isNew);
     void deleteSelected ();
     void newLog (bool keepOld);

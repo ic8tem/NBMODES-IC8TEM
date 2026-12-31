@@ -137,7 +137,6 @@ namespace nbm
     // IC8TEM-Claude (11/12, voce 210): secondo motore FSK441 «N» (solo FSK441), spento di serie
     void setFskEngineN (bool on);
     void applyFskEngineN (bool on);   // voce 210: come un clic (emette fskEngineNChanged se cambia)
-    bool fskEngineN () const;
     void setFskNoClicks (bool on);
     void applyFskNoClicks (bool on);   // voce 410: come un clic (emette fskNoClicksChanged se cambia)
     void setCleaningShown (bool on);   // voce 410: nella vista MSHV ZAP e NB2 stanno nel blocco di ascolto
@@ -341,7 +340,6 @@ namespace nbm
     int speed_ {9};
     int feedN_ {0};
     bool liveOn_ {true};
-    QRgb mapColour (float rel) const;
     void rebuildImage (PingPeriod & p) const;
     void applyPanels ();
     void savePeriod (PingPeriod const& p, QPushButton * button);

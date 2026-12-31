@@ -208,6 +208,7 @@ bool MainWindow::setAutoTxEnabled (bool checked, TxControlOrigin origin, TxEnabl
   // e' un Halt solo lo stop dell'operatore (Abilita TX tolta, Halt/Stop), il watchdog o un errore; uno
   // spegnimento automatico (fine QSO, Wait, ...) non la ferma: la TX la riaccende lei al passo dopo
   if (!checked && origin == TxControlOrigin::Local && wasAuto) m_nbmMaHalt = true;
+  if (!checked && origin == TxControlOrigin::Local && wasAuto) nbmWpStayEnd ("Abilita TX tolto dall'operatore");   // voce 859
   if (checked && ok) m_nbmTxOffWhy.clear ();   // voce 843
   else if (origin == TxControlOrigin::Local && wasAuto) m_nbmTxOffWhy = "Abilita TX tolto dall'operatore";
   if (!checked && origin != TxControlOrigin::Local && wasAuto && m_nbmMaOn)
@@ -310,6 +311,7 @@ void MainWindow::on_stopButton_clicked()                       //stopButton
     }
   }
   cancelAutomaticCQSelection ();
+  nbmWpStayEnd ("Stop");   // voce 859
   nbmTxOffForStop ("Stop");
   ui->autoButton->setChecked(false);  // ensure auoButton is unchecked
   filtered = false;
@@ -374,7 +376,7 @@ void MainWindow::on_ClrAvgButton_clicked()
     if(m_msgAvgWidget != NULL) {
       if(m_msgAvgWidget->isVisible()) m_msgAvgWidget->displayAvg("");
     }
-    if(m_mode=="Q65") ndecodes_label.setText("0  0");
+    if(m_mode=="Q65") nbmQ65Averages (0, 0);   // voce 866
   }
 }
 

@@ -311,11 +311,6 @@ void EPlotter::setSmooth(int n)                               //setSmooth()
   m_smooth=n;
 }
 
-int EPlotter::getSmooth()                                    //getSmooth()
-{
-  return m_smooth;
-}
-
 void EPlotter::setColors(qint32 n)                               //setSmooth()
 {
   m_nColor=n;

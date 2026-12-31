@@ -9,6 +9,8 @@
 #ifndef DECODEDTEXT_H
 #define DECODEDTEXT_H
 
+#include <functional>
+
 #include <QString>
 
 struct DecodedMessageFields
@@ -25,6 +27,11 @@ DecodedMessageFields parseDecodedMessage (QString message);
 // IC8TEM-Claude (30/12, voce 844): vero per un locatore di 4 caratteri (JN61) e per RR73, che ha la stessa forma: finiscono
 // con due cifre, un nominativo mai
 bool isLocatorWord (QString const& word);
+// IC8TEM-Claude (31/12, voce 873, IC8TEM: «IZ0DZX JN61FW»: il paese viene dal nominativo): come isLocatorWord, ma vale anche per
+// un locatore di 6 caratteri, che ha la forma di nominativi veri (HB50VC): lo e' se sta nel paese di call
+bool isLocatorOf (QString const& call, QString const& word);
+// prefisso DXCC di un nominativo, dall'elenco dei paesi del programma. Vuota = i 6 caratteri restano un nominativo
+std::function<QString (QString const&)>& callPrefixLookup ();
 // testo libero «NOMINATIVO LOCATORE», senza CQ ne' destinatario: paese e colori si', ma non e' un messaggio standard, quindi
 // niente spot, niente memoria dei locatori e niente conto dell'apertura (come prima della voce 844)
 bool isCallLocatorText (QString const& message);
@@ -61,7 +68,6 @@ public:
 
   void clear() { string_.clear(); };
 
-  QString CQersCall() const;
 
   bool isJT65() const;
   bool isJT9() const;

@@ -4,6 +4,7 @@
 
 #include <vector>
 #include "widgets/NbmHunt.hpp"
+#include "widgets/NbmLast10.hpp"   // voce 869
 #include "widgets/NbmRecentCq.hpp"   // voce 915
 #include "widgets/NbmWideUse.hpp"   // voce 829
 #include "widgets/NbmLiveTropo.hpp"
@@ -85,6 +86,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmQsoDone.hpp"   // voci 769 e 770
 #include "widgets/NbmCallArm.hpp"   // IC8TEM-Claude (9/12, voce 90)
 #include "widgets/NbmWaitCallKeep.hpp"
+#include "widgets/NbmWaitPounce.hpp"
 #include "lib/qra/q65/q65_limits.h"
 #include "FastDecode.hpp"
 #include "ReferenceSpectrum.hpp"
@@ -156,7 +158,9 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmRxHop.hpp"
 #include "widgets/NbmReconnect.hpp"
 #include "widgets/NbmAudioStall.hpp"   // IC8TEM-Claude (18/12, voce 495): audio fermo
+#include "widgets/NbmCqNone.hpp"       // voce 921
 #include "widgets/NbmAlerts.hpp"       // IC8TEM-Claude (22/12, voce 594): avvisi del riquadro rosso
+#include "widgets/NbmMoonEnd.hpp"      // IC8TEM-Claude (31/12, voce 865)
 #include "widgets/NbmResume.hpp"       // IC8TEM-Claude (18/12, voce 495): ripresa dopo standby
 #include "widgets/NbmPowerEvents.hpp"  // voce 495: nbm::power::uptimeMs, tempo che l'ora di Windows (voce 476) non sposta
 #include "widgets/NbmUdpPorts.hpp"     // IC8TEM-Claude (18/12, voce 495): porte UDP di piu' NBMODES
@@ -189,7 +193,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
-namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class WideFeeds; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
+namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class WideFeeds; class KstChat; class KstDialog; struct KstUser; struct KstSettings; struct KstStationRow;}
 namespace nbm {namespace livecq {class Sender; class Reader;}}   // voci 811 e 824
 class QLocalServer;
 namespace nbm {class LotwAuto; class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow; class Map65Window;}
@@ -343,7 +347,6 @@ public:
 
 #ifdef WIN32
   void initMMTTY(quint16 port);
-  MMTTYIF *getMmttyIf() const;
 #endif
 
   bool decoderBusy () const
@@ -483,7 +486,6 @@ public:
   void p1ReadFromStdout();
   void setXIT(int n, Frequency base = 0u);
   void setFreq4(int rxFreq, int txFreq);
-  void msgAvgDecode2();
   void fastPick(int x0, int x1, int y);
   void skedFreq(double sf);
   void jttyDecodeAgainAtSample(quint64 reception, qint64 sample);
@@ -815,7 +817,6 @@ private slots:
   void on_actionAstronomical_data_toggled (bool);
   void on_actionQSYMessage_Creator_triggered();
   void on_actionQSY_Monitor_triggered();
-  void alertQSYmessage();
   void on_actionShort_list_of_add_on_prefixes_and_suffixes_triggered();
   void monitor (bool);
   void applyMonitorEffects (bool checked, bool restored);
@@ -943,7 +944,6 @@ private:
     Automatic
   };
 
-  enum class DecodeAlertSound { None, DXcall, Wanted };
 
   struct Q65StationSelection
   {
@@ -971,13 +971,9 @@ private:
   CompetingCQSelection competingCQSelection () const;
   void cancelBestSPForCQSelection ();
   void completeBestSP (quint64 backendRequest);
-  void applyHighlighting(const DecodedText& dt, DisplayText * decodePane, bool updateAlertState,
-                         bool& play_Wanted, bool& play_DXcall, DecodeClassification const * classification = nullptr);
+  void applyHighlighting(const DecodedText& dt, DisplayText * decodePane, bool repeatDxHighlight,
+                         DecodeClassification const * classification = nullptr);
   void cycleRespondMode();
-  static DecodeAlertSound selectDecodeAlertSound(bool alertsEnabled, bool dxCallAlertEnabled, bool wantedAlertEnabled,
-                                                 bool play_Wanted, bool play_DXcall, bool hasDXCall);
-  void playDecodeAlertSound(bool play_Wanted, bool play_DXcall);
-  void playDecodeAlertSound(DecodeAlertSound sound);
   // known: classificazione gia' calcolata della stessa riga, modo e banda (voce 89), o nullptr
   void updateRespondTarget(const DecodedText& dt, const QString& text, bool pounce,
                            QDateTime const& decodePeriodStart, bool diskData,
@@ -989,22 +985,20 @@ private:
                               bool haveFSpread, float fSpread, bool bDisplayPoints,
                               DecodeClassification const& classification,
                               bool hiddenByFilters);
-  QString calculateDistanceAndBearing(const DecodedText& dt);
+  void nbmPeriodSeparator (QDateTime const& start, QString const& band, QString const& mode, QString const& shortBand);
+  QString calculateDistanceAndBearing(const DecodedText& dt, int * km = nullptr);   // km: 0 se la riga non ha un locatore
   void processSuperHoundVerification(const DecodedText& dt);
 
 private:
   Q_SIGNAL void initializeAudioOutputStream (QAudioDeviceInfo,
       unsigned channels, unsigned msBuffered) const;
-  Q_SIGNAL void stopAudioOutputStream () const;
   Q_SIGNAL void startAudioInputStream (QAudioDeviceInfo const&,
       int framesPerBuffer, AudioDevice * sink,
       unsigned downSampleFactor, AudioDevice::Channel) const;
   Q_SIGNAL void suspendAudioInputStream () const;
   Q_SIGNAL void resumeAudioInputStream () const;
   Q_SIGNAL void stopAudioInputStream () const;
-  Q_SIGNAL void startDetector (AudioDevice::Channel) const;
   Q_SIGNAL void FFTSize (unsigned) const;
-  Q_SIGNAL void detectorClose () const;
   Q_SIGNAL void finished () const;
   Q_SIGNAL void transmitFrequency (double) const;
   Q_SIGNAL void endTransmitMessage (bool quick = false) const;
@@ -1017,7 +1011,6 @@ private:
                                    TxAudioQueueEpoch epoch,
                                    qint64 enqueueId) const;
   Q_SIGNAL void outAttenuationChanged (qreal) const;
-  Q_SIGNAL void toggleShorthand () const;
   Q_SIGNAL void reset_audio_input_stream (bool report_dropped_frames) const;
 
 private:
@@ -1050,11 +1043,9 @@ private:
   void captureJttyTxEvidenceTotals (qint64 servedSamples, qint64 totalSamples,
                                     QString const& diagnostic);
   void astroUpdate ();
-  void writeAllTxt(QString message);
   void auto_sequence (DecodedText const& message, unsigned start_tolerance, unsigned stop_tolerance, bool noAutomaticAnswer = false);
   void trim_view (bool b);
   void foxTest();
-  void setColorHighlighting();
   void chkFT4();
   bool elide_tx1_not_allowed () const;
   void toggle_tx1_enabled_preference ();
@@ -1229,8 +1220,6 @@ private:
   void setDecodeHeadings(QString const& lh, QString const& rh);
   void updateDecodeAccessibility();
 
-  bool play_DXcall = false;
-  bool play_Wanted = false;
   bool inSettings = false;
 
   quint64 m_startup_trace_run {0};
@@ -1325,7 +1314,6 @@ private:
   qint64  m_msErase;
   qint64  m_secBandChanged;
   qint64  m_msDecStarted; //ft8md
-  qint64  m_freqMoon;
   qint64  m_fullFoxCallTime;
   qint64  m_msEchoTxStart=0;
 
@@ -1361,13 +1349,11 @@ private:
   bool m_gen_message_is_cq;
   bool m_send_RR73;
   qint32  m_timeout;
-  qint32  m_setftx;
   qint32  m_ndepth;
   qint32  m_ncandthin; //ft8md
 
   //ft8md
   qint32  m_nFT8Cycles;
-  qint32  m_nFT8SWLCycles;
   qint32  m_nFT8RXfSens;
   qint32  m_ft8threads;
   qint32  m_ft8Sensitivity;
@@ -1382,9 +1368,7 @@ private:
   qint32  m_nutc0;
   qint32  m_tx;
   quint64  m_mslastMon;
-  int     m_addtx;
   quint32 m_delay;
-  qint32  m_hsym;
   qint32  m_nsps;
   qint32  m_hsymStop;
   qint32  m_inGain;
@@ -1408,13 +1392,11 @@ private:
   qint32  m_wait;
   qint32  m_isort;
   qint32  m_max_dB;
-  qint32  m_nDXped=0;
   qint32  m_nSortedHounds=0;
   qint32  m_nHoundsCalling=0;
   qint32  m_Nlist=12;
   qint32  m_Nslots=5;
   qint32  m_Nslots0=0;
-  qint32  m_nFoxMsgTimes[5]={0,0,0,0,0};
   qint32  m_tAutoOn;
   qint32  m_tFoxTx=0;
   qint32  m_tFoxTx0=0;
@@ -1423,7 +1405,6 @@ private:
   qint32  m_foxCQtime=10;      //CQs at least every 5 minutes
   qint32  m_tFoxTxSinceCQ=999; //Fox Tx cycles since most recent CQ
   HoundTransmissionPolicy::State m_houndTransmissionState;
-  qint32  m_kin0=0;
   qint32  m_earlyDecode=41;
   qint32  m_earlyDecode2=47;
   qint32  m_nDecodes=0;
@@ -1618,7 +1599,6 @@ private:
   bool nbmMaFoxBlocks () const;
   QAction * m_nbmSuperFoxAct {nullptr};
   QString m_nbmSuperFoxHinted;            // Fox gia' segnalato nella barra di stato
-  void nbmMaSetup ();
   void nbmMaSet (bool on);
   void nbmMaCollect (DecodedText const&, bool stale = false);   // stale (6/12): riga lenta di un periodo superato, solo coda
   void nbmMaServeInPeriod (QString const& linePeriod, QString const& call);   // 6/12: entro 3 s, coda vuota
@@ -1908,6 +1888,9 @@ private:
     NbmMaEntry entry;      // voce 695: com'era in coda, per rimettercelo se un clic gli toglie lo slot
   };
   QList<NbmMaSlot> m_nbmMaSlots;
+  int nbmMaSlotsAllowed () const;          // voce 884: segnali permessi adesso
+  bool nbmMaDraining (int allowed) const;  // voce 884: slot portati a uno, partono ancora gli RR73
+  quint64 m_nbmMaMultiDial {0};            // voce 884: frequenza della radio all'ultimo passo a piu' slot
   int nbmMaSlotLimit (NbmMaSlot const& sl) const;   // voce 694: chiamate al massimo, da mostrare
   bool m_nbmMaCqAfterQso {false};   // 4/12 collaudo passo 4: QSO seriale chiuso dalla MA, a coda vuota si torna in CQ con la TX
   quint64 m_nbmMaCqDial {0};         // frequenza della radio a quel QSO: cambiata la banda, niente CQ automatico
@@ -2040,6 +2023,15 @@ private:
   void nbmWaitCallCheck ();
   bool m_nbmWaitCallKeep {false};   // solo mentre si ferma la TX per QRM
   int m_nbmWaitCallTx {0};          // TX fatte da quando il pulsante e' acceso
+  // IC8TEM-Claude (31/12, voce 859): W&P che resta armato
+  nbm::wp::StayArmed m_nbmWpStay;
+  bool m_nbmWpAutoStop {false};     // lo stop in corso viene dall'auto-sequenza, non dall'operatore
+  QAction * nbmWpStayAction ();
+  QString nbmWpStayPlace () const;
+  void nbmWpStayArm ();
+  void nbmWpStayEnd (char const * why);
+  void nbmWpStayTick ();
+  bool nbmWpStaySkips (QString const& message) const;   // riga di CQ a cui vale «gia' lavorati saltati»
   std::optional<nbm::waitcall::Where> m_nbmWaitCallKept;
   QLabel m_nbmCallArmLabel;
   QPointer<QFrame> m_nbmCallArmFrame;   // cornice arancione sopra Abilita TX
@@ -2096,6 +2088,19 @@ private:
   void nbmLotwSubmit (QString const& adif, QString const& call);
   void nbmLotwSetup ();
   void nbmFullCopyInstall ();
+  // voce 869: ultimi 10 minuti di audio (mainwindow_v869.cpp)
+  QList<QAction *> nbmLast10Actions ();
+  QDir nbmLast10Dir () const;
+  QString nbmLast10Key () const;
+  void nbmLast10Save (int samples, Frequency frequency);
+  void nbmLast10Decode ();
+  void nbmLast10Tick ();
+  nbm::Last10 m_nbmLast10;
+  bool m_nbmLast10On {false};
+  bool m_nbmLast10Active {false};
+  bool m_nbmLast10Resume {false};
+  int m_nbmLast10Idle {0};
+  QString m_nbmLast10Path;
   void nbmFullCopyCreate ();
   void nbmFullCopyRestore ();
   void nbmSettingsImport ();
@@ -2213,6 +2218,7 @@ private:
   void nbmShowFreqRefused (QString const& reason);   // la radio ha rifiutato la frequenza
   // il motivo non c'e' piu': si vede l'avviso dopo, se ce n'e' uno. retry: l'operatore riprova, l'esito si dice subito
   void nbmClearAlert (QString const& key, bool retry = false);
+  bool nbmHasAlert (QString const& key) const;
   void nbmCloseShownAlert ();                // «chiudi» dell'operatore
   void nbmDropAlerts (bool hold = false);    // solo per le prove: riquadro vuoto; hold: gli avvisi veri restano fuori
   void nbmRefreshAlerts ();
@@ -2285,6 +2291,8 @@ private:
   nbm::ClusterClient * m_nbmCluster {nullptr};   // G4 popup 5, 10, 11
   nbm::ClusterClient * m_nbmDm4x {nullptr};      // IC8TEM-Claude (8/12): cluster PSKReporter DM4X (sottolineature gialle, CALL3)
   void nbmDm4xApply (bool on);
+  QString nbmDm4xLogin () const;
+  void nbmChatsFollowCall ();   // voce 875: KST e DM4X rientrano col nominativo nuovo
   nbm::DxSummit * m_nbmDxSummit {nullptr};       // IC8TEM-Claude (4/12, JTDX-2): spot su DXSummit, creato al primo uso
 
   // 1.1.1 (bozzetto approvato 2/12 10:56): 5 nuove funzioni con interfaccia
@@ -2343,6 +2351,7 @@ private:
   void nbmKstWindow ();
   void nbmKstSettings ();
   void nbmKstApplySettings ();
+  nbm::KstSettings nbmKstSettingsNow ();
   QString nbmKstVhfRoom ();            // 4/12: stanza ON4KST scelta dall'operatore (50 MHz e su), numerazione vera
   QString nbmKstRoomForBand ();        // 4/12: stanza per la banda attuale (160/80 m -> Low Band), vuota = chat spenta
   QString m_nbmKstRoom;                // stanza della connessione in corso
@@ -2357,7 +2366,12 @@ private:
   void nbmEmeChat ();
   void nbmRepairEdge ();   // ripara Edge/WebView2 da dentro il programma (Windows), per la chat EME
   void nbmEmeTemps ();
-  bool nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd);
+  bool nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd, int ahead = 0);
+  // voce 865 (mainwindow_v862.cpp): Q65 in EME, avvisi 10, 3 e 1 minuto prima che la Luna tramonti per me o per il DX
+  void nbmMoonEndSetup ();
+  void nbmMoonEndCheck ();
+  void nbmMoonEndStep (QString const& dx, int left);   // left: secondi alla fine, -1 = niente da dire
+  nbm::moonend::Warner m_nbmMoonEnd;
   void nbmClusterRefresh ();
   void nbmClusterSpotDialog (QString const& decodedLine, bool dxSummit = false);   // IC8TEM-Claude (4/12, JTDX-2): dxSummit = spot su dxsummit.fi
   // IC8TEM-Claude (4/12, T2): la finestra di conferma dello spot, con i dati gia' pronti (anche dall'ascolto a banda larga)
@@ -2365,7 +2379,6 @@ private:
                       bool dialKnown = true);   // voce 579: false = kHz dalla dial ricordata, la radio non risponde
   int m_nbmWidePsk {0};   // IC8TEM-Claude (4/12, T2): spot a PSK Reporter dalla banda larga dall'ultima riga di log
   void nbmApplyClusterSettings ();
-  void nbmImportMshv ();   // G4 popup 6
   void nbmResourcesWindow ();   // T1: Aiuto › Risorse
   nbm::CpuLoadPage::Usage nbmCpuLoadUsage (bool restart);   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): stessa misura, per la linguetta «CPU LOAD»
   void nbmCpuLoadSetup ();   // voce 531: aggancio delle righe di «CPU LOAD» alle azioni dei menu (widgets/mainwindow_cpuload.cpp)
@@ -2449,7 +2462,14 @@ private:
   bool nbmJtdxViewOn () const;   // voce 478: vista JTDX (ha la sua barra di stato)
   void nbmModeBandRowsSetup ();
   bool nbmSmallMore () const;             // voce 740: schermo piccolo e «Piu' decodifiche sullo schermo piccolo» acceso
+  void nbmQ65Averages (int even, int odd);   // voce 866 (mainwindow_v862.cpp)
+  bool nbmHeardByKiwi () const;   // voce 872
+  qint64 m_nbmKiwiEnd {-1};       // quando la ricezione principale ha lasciato il KiwiSDR (uptimeMs)
   void nbmSmallMoreSetup ();
+  void nbmZoomDecodes (int step);         // voce 863: Ctrl e rotella (+1, -1), Ctrl+0 (0)
+  void nbmDecodeFontOnly (QFont const&);
+  int m_nbmDecodeZoom {0};                // punti in piu' del carattere delle Impostazioni
+  QTimer * m_nbmZoomTimer {nullptr};
   void nbmSmallMoreApply ();              // dopo un cambio della voce di menu
   int nbmCompactRightWidth (int total);   // voce 740: larghezza di serie della colonna destra della compatta (0 = il minimo)
   bool nbmMaCardWanted () const;          // voce 740: la scheda Multi Answer si vuole vedere in questa vista
@@ -2633,13 +2653,7 @@ private:
   // doppia passata: fusione a tolleranza. Le righe W/M del periodo si bufferizzano e si fondono per
   // (messaggio, |dT|<=0.6 s) in una riga per ping, marcata (W)/(M)/(WM). 'B' = entrambe.
   struct NbmDualPing {QString utc; int dB; double T; int col4; QString msg; char src; bool mobile {false};};
-  QList<NbmDualPing> m_nbmDualBuf;
-  QString m_nbmDualUtc;
   QList<NbmDualPing> m_nbmDualShown;   // IC8TEM-Claude (7/12): righe (W) gia' mostrate, per il segno (WM)
-  QTimer * m_nbmDualTimer {nullptr};
-  bool m_nbmDualFlushing {false};
-  void nbmDualAdd (QString const& utc, int dB, double T, int col4, QString const& msg, char src);
-  void nbmDualFlush ();
   QMenu * m_nbmFt8Menu {nullptr};   // menù «FT8/FT4»: assistenti operativi (FT8 Activity, Multi Answer, W&P)
   QPointer<QWidget> m_nbmPillStrip; // striscia verticale pillole bande/modi a destra (layout alternativo B)
   QAction * m_nbmLayoutSideAct {nullptr};   // Vista: scelta layout «bande e modi a destra» (alternativo a «in alto»)
@@ -2694,8 +2708,11 @@ private:
   void nbmSpotCheck (QString const& file);        // voce 765, prova senza schermo (ctest test_wsjtx_spot_mode)
   // voce 768 (DK5EW, widgets/mainwindow_v768.cpp): chiamo CQ, mi rispondono e la scelta e' «CQ: nessuno»
   void nbmCqNoneNote (DecodedText const& decode, bool diskData);
+  bool nbmCqNoneWaits () const;                   // voce 921: chiamo CQ e risponde solo l'operatore
+  void nbmCqNoneTick ();                          // voce 921: chi non chiama piu' esce, e l'avviso con lui
   void nbmQ65Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_q65_qso)
-  qint64 m_nbmCqNoneNoteMs {0};
+  nbm::cqnone::Callers m_nbmCqCallers;            // voce 921
+  QString m_nbmCqNoneText;
   // voce 769 (DK5EW, widgets/mainwindow_v769.cpp): QSO finito in Q65, caselle e Tx1-Tx5 si vuotano da soli
   QAction * nbmClearAfterQsoAction ();
   void nbmQsoDoneFinalSent (QStringList const& words);
@@ -2778,6 +2795,7 @@ private:
   void nbmV741HuntMenu (QWidget * w);
   void nbmV741ModeMenu (QComboBox * modes);
   void nbmV741WatchdogMenu ();
+  void nbmV862Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_finestre_viste)
   void nbmV827Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_lotw_rimandi_*)
   void nbmV741Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_comandi_viste)
   // IC8TEM-Claude (29/12, voce 815): i comandi di una o due viste sole, in tutte (widgets/mainwindow_v815.cpp)
@@ -3324,10 +3342,8 @@ private:
 #endif
 
   // start ft8md
-  bool    m_FT8EarlyStart;   
   bool    m_FT8WideDxCallSearch; 
   bool    m_skipTx1;
-  bool    m_swl; 
   bool    m_filter;
   bool    m_agcc;
   bool    m_hint;
@@ -3339,8 +3355,6 @@ private:
   bool    m_bMyCallStd;
   bool    m_bHisCallStd;
   bool    m_multInst;
-  bool    m_bandChanged;
-  bool 	  m_lasthint; 
   // end ft8md
 
   bool    m_saveDecoded;
@@ -3568,9 +3582,7 @@ private:
   QString m_msgSent0;
   QString m_calls;
   QString m_CQtype;
-  QString m_opCall;
   QString m_houndCallers;        //Sorted list of Hound callers
-  QString m_fm0;
   QString m_fm1;
   QString m_xSent;               //Contest exchange sent
   QMetaObject::Connection m_statusWarningConnection;
@@ -3611,14 +3623,6 @@ private:
   QMap<QString,QString> m_loggedByFox; //Key = HoundCall, value = logged band
   QMap<QString,qint32> m_annotated_callsigns;  //Key = HoundCall, value = provided by api call
 
-  struct FixupQSO       //Info for fixing Fox's log from file "FoxQSO.txt"
-  {
-    QString grid;       //Hound's declared locator
-    QString sent;       //Report sent to Hound
-    QString rcvd;       //Report received from Hound
-    QDateTime QSO_time;
-  };
-  QMap<QString,FixupQSO> m_fixupQSO;       //Key = HoundCall, value = info for QSO in progress
 
   struct ActiveCall
   {
@@ -3664,7 +3668,6 @@ private:
 
   QQueue<QString> m_houndQueue;        //Selected Hounds available for starting a QSO
   QQueue<QString> m_foxQSOinProgress;  //QSOs in progress: Fox has sent a report
-  QQueue<qint64>  m_foxRateQueue;
 
   QDateTime m_dateTimeQSOOn;
   QDateTime m_dateTimeLastTX;
@@ -3757,7 +3760,6 @@ private:
   bool m_PwrBandSetOK;
   bool m_bDisplayedOnce;
   double m_toneSpacing;
-  QTimer m_heartbeat;
   MessageClient * m_messageClient;
   PSKReporter m_psk_Reporter;
   DisplayManual m_manual;
@@ -3879,7 +3881,7 @@ private:
   void replyToCQ (QTime, qint32 snr, float delta_time, quint32 delta_frequency, QString const& mode, QString const& message_text, bool low_confidence, quint8 modifiers);
   void locationChange(QString const& location);
   void replayDecodes ();
-  void postDecode (bool is_new, QString const& message);
+  void postDecode (bool is_new, QString const& message, bool doubtful = false);
   void postWSPRDecode (bool is_new, QStringList message_parts);
   void enable_DXCC_entity (bool on);
   void switch_mode (Mode);
@@ -3918,12 +3920,10 @@ private:
   void updateRate();
   void write_all(QString txRx, QString message,
                  DecodeOperatingContext const * context = nullptr);
-  bool isWorked(int itype, QString key, float fMHz=0, QString="");
 
   void hound_reply (int foxFrequency);
   bool nbmHoundLine (DecodedText const& line, DecodedText const& shown, bool late);   // voce 683
   QString sortHoundCalls(QString t, int isort, int max_dB);
-  void rm_tb4(QString houndCall);
   void read_wav_file (QString const& fname);
   void wav_file_loaded ();
   void update_wav_file_actions ();
@@ -4009,7 +4009,6 @@ private:
   void removeHoundFromCallingList(QString callsign);
   void houndCallers();
   void updateFoxQSOsInProgressDisplay();
-  void foxQueueTopCallCommand();
   void foxRxSequencer(QString msg, QString houndCall, QString rptRcvd);
   bool foxTxSequencer();
   void foxGenWaveform(int i,QString fm);

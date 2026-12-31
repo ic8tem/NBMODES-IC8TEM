@@ -5,6 +5,7 @@
 
 #include <QCheckBox>
 #include <QColorDialog>
+#include <QFile>
 #include <QMetaEnum>
 #include <QGridLayout>
 #include <QGroupBox>
@@ -421,11 +422,13 @@ namespace nbm
 
   void NotifyPage::resetSet ()
   {
-    auto& items = editItems ();
-    items = notifyColors::withPreset (items, DecodeHighlightingModel::nbm_color_preset (editDark_));
-    if (!editDark_) items = notifyColors::noWhiteText (items);
+    // voce 879: gli stessi colori di una prima installazione (prima mancavano quelli del file delle impostazioni di serie)
     workedColor_ = notifyColors::defaultWorked (editDark_);
     otherStd_ = notifyColors::defaultOtherStd (editDark_);
+    QFile in {QStringLiteral (":/nbm/defaults/nbmodes-defaults.ini")};
+    auto const text = in.open (QIODevice::ReadOnly | QIODevice::Text) ? QString::fromUtf8 (in.readAll ()) : QString {};
+    auto& items = editItems ();
+    items = notifyColors::firstInstall (items, editDark_, text, &workedColor_, &otherStd_);
     otherStdChosen_ = true;
     refreshPreview ();
   }

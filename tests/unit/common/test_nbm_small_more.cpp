@@ -39,6 +39,19 @@ private slots:
     QCOMPARE (extraRows (400, 14.), 6);
   }
 
+  // voce 863: Ctrl e rotella, Ctrl+0
+  void decodeZoom ()
+  {
+    using nbm::smallmore::decodeZoom;
+    QCOMPARE (decodeZoom (10, 0, 1), 1);
+    QCOMPARE (decodeZoom (10, 3, -1), 2);
+    QCOMPARE (decodeZoom (10, 5, 0), 0);          // Ctrl+0: come nelle Impostazioni
+    QCOMPARE (decodeZoom (10, -4, -1), -4);       // mai sotto 6 pt
+    QCOMPARE (decodeZoom (10, 30, 1), 30);        // ne' sopra 40
+    QCOMPARE (decodeZoom (4, 0, -1), 0);          // scelto cosi' nelle Impostazioni: non lo cambia
+    QCOMPARE (decodeZoom (30, 25, 0, true), 10);  // salvato con un carattere piu' piccolo
+  }
+
   // idea D: righe piu' fitte
   void tightLine ()
   {

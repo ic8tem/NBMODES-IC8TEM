@@ -37,6 +37,7 @@
 #include <memory>
 
 extern bool pounce;
+extern qint32 g_iptt;
 void nbmCallArmTestShiftMs (qint64 ms);   // mainwindow_nbmcallarm.cpp, solo prove
 
 namespace
@@ -45,12 +46,95 @@ namespace
   QList<QPointer<QToolButton>> s_wpButtons;
   QList<QPointer<QAction>> s_mirrors;
   QPointer<QAction> s_wpAction;
+  char const * const stayKey = "NBM/WpStayArmed";
+}
+
+// ---- voce 859: W&P che resta armato (regola in nbm::wp::StayArmed) ----
+QString MainWindow::nbmWpStayPlace () const
+{
+  return m_mode + QLatin1Char ('|') + nominalRxBand () + QLatin1Char ('|') + QString::number (double (m_TRperiod));
+}
+
+void MainWindow::nbmWpStayArm ()
+{
+  cancelAutomaticCQSelection ();
+  m_autoRespondScores.reset ();
+  pounce = true;
+  check_button_color ();
+  cancelBestSPForCQSelection ();
+  cancelWaitRetry (true);
+  cancelWaitRetry (false);
+}
+
+void MainWindow::nbmWpStayEnd (char const * why)
+{
+  if (!m_nbmWpStay.on) return;
+  LOG_INFO ("W&P: non resta piu' armato (" << why << ")");
+  m_nbmWpStay.end ();
+}
+
+bool MainWindow::nbmWpStaySkips (QString const& message) const
+{
+  return m_nbmWpStay.on && message.contains (QStringLiteral (" CQ "));
+}
+
+void MainWindow::nbmWpStayTick ()
+{
+  if (!m_nbmWpStay.on) return;
+  using Step = nbm::wp::StayArmed::Step;
+  bool const can = nbm::wp::ClickOutcome::Arm == nbm::wp::clickOutcome (pounce, autoRespondPolicy () == AutoRespondPolicy::None
+                                                                        , m_auto, m_config.Wait_features_enabled (), SpecOp::FOX == m_specOp)
+    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())
+    && m_monitoring && !m_tune && !m_nbmMaOn && !m_nbmHuntOn && !nbmSwrTxBlocked () && !m_nbmFaultTxHeld;
+  int const calls = m_nbmWpStay.calls;
+  switch (m_nbmWpStay.tick (pounce, m_auto, m_transmitting || g_iptt == 1, can, nbmWpStayPlace ()
+                            , nbm::CallArm::maxCycles (m_config.watchdog (), m_TRperiod)))
+    {
+    case Step::None: break;
+    case Step::Rearm:
+      LOG_INFO ("W&P: resta armato, aspetto un altro CQ (" << calls << " chiamate senza QSO)");
+      nbmWpStayArm ();
+      break;
+    case Step::Ended:
+      LOG_INFO ("W&P: non resta piu' armato (TX o attesa chiuse, oppure cambiati modo, banda o periodo)");
+      break;
+    case Step::LimitReached:
+      LOG_INFO ("W&P: " << calls << " chiamate senza QSO, il tempo del watchdog: spento");
+      statusBar ()->showMessage (tr ("Wait and Pounce off: %1 calls without a QSO").arg (calls), 8000);
+      break;
+    }
+}
+
+QAction * MainWindow::nbmWpStayAction ()
+{
+  if (auto * a = findChild<QAction *> (QStringLiteral ("nbmActWpStay"))) return a;
+  auto * a = new QAction {tr ("Wait and Pounce stays armed after each station"), this};
+  a->setObjectName (QStringLiteral ("nbmActWpStay"));
+  a->setCheckable (true);
+  a->setChecked (m_settings->value (stayKey, false).toBool ());
+  a->setToolTip (tr ("After a QSO, or a station that does not answer or works another one, W&P waits for the next CQ. "
+                     "Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits."));
+  connect (a, &QAction::toggled, this, [this] (bool on) {
+      m_settings->setValue (stayKey, on);
+      // a W&P gia' in attesa vale subito
+      if (!on) nbmWpStayEnd ("casella spenta");
+      else if (pounce && !m_auto) m_nbmWpStay.arm (nbmWpStayPlace ());
+    });
+  return a;
 }
 
 void MainWindow::nbmWaitPounceClick ()
 {
   // stesso codice del clic destro su Abilita TX (WSJT-X 3.3, mousePressEvent); la decisione e' in
   // nbm::wp::clickOutcome (voce 101, provata da test_nbm_wp_collaudo)
+  if (m_nbmWpStay.on)   // voce 859: il pulsante e' acceso anche mentre chiama: il clic lo spegne, la TX in corso resta
+    {
+      nbmWpStayEnd ("spento dal pulsante");
+      cancelAutomaticCQSelection ();
+      check_button_color ();
+      nbmWaitPounceSync ();
+      return;
+    }
   auto const outcome = nbm::wp::clickOutcome (pounce, autoRespondPolicy () == AutoRespondPolicy::None, m_auto,
                                               m_config.Wait_features_enabled (), SpecOp::FOX == m_specOp);
   if (outcome == nbm::wp::ClickOutcome::NeedCqMode)
@@ -92,13 +176,8 @@ void MainWindow::nbmWaitPounceClick ()
         }
       if (outcome == nbm::wp::ClickOutcome::Arm)
         {
-          cancelAutomaticCQSelection ();
-          m_autoRespondScores.reset ();
-          pounce = true;
-          check_button_color ();
-          cancelBestSPForCQSelection ();
-          cancelWaitRetry (true);
-          cancelWaitRetry (false);
+          nbmWpStayArm ();
+          if (m_settings->value (stayKey, false).toBool ()) m_nbmWpStay.arm (nbmWpStayPlace ());
         }
       else
         {
@@ -118,7 +197,7 @@ void MainWindow::nbmWaitPounceSync ()
   QList<QToolButton *> buttons;
   s_wpButtons.removeAll (nullptr);   // quelli della vista JTDX spariscono uscendo dalla vista
   for (auto const& b : s_wpButtons) buttons << b.data ();
-  nbm::wp::sync (a, buttons, pounce, nbm::wp::modeHasWaitPounce (m_mode), enabled);
+  nbm::wp::sync (a, buttons, pounce || m_nbmWpStay.on, nbm::wp::modeHasWaitPounce (m_mode), enabled);
   // voce 101: il sottomenu «CQ:» c'e' quando c'e' la tendina per il modo (anche se la vista nasconde la sua scheda)
   // IC8TEM-Claude (30/12, voce 834): menu e voce si cercano una volta. Ogni 400 ms si scorrevano due volte tutti gli
   // oggetti della finestra (migliaia); se spariscono, il puntatore si azzera e si cercano di nuovo
@@ -165,7 +244,7 @@ QAction * MainWindow::nbmWaitPounceAction ()
     });
   // pounce cambia in molti punti di WSJT-X (timeout, QSO finito, testo DX scritto a mano): si rilegge ogni 400 ms
   auto * t = new QTimer {a};
-  connect (t, &QTimer::timeout, this, [this] {nbmWaitPounceSync ();});
+  connect (t, &QTimer::timeout, this, [this] {nbmWpStayTick (); nbmWaitPounceSync ();});
   t->start (400);
   return a;
 }
@@ -279,6 +358,7 @@ void MainWindow::nbmWaitPounceSetup ()
         });
       if (m_nbmFt8Menu) m_nbmFt8Menu->addMenu (sub);
     }
+  if (auto * stay = nbmWpStayAction (); m_nbmFt8Menu && !m_nbmFt8Menu->actions ().contains (stay)) m_nbmFt8Menu->addAction (stay);   // voce 859
   // voce 133: «rispondi a tutti» (spunta della finestra ⚙ di Caccia W&P+) anche in Accessori › FT8/FT4 e nel ☰
   if (auto * all = nbmAnswerAllAction (); m_nbmFt8Menu && !m_nbmFt8Menu->actions ().contains (all)) m_nbmFt8Menu->addAction (all);
   if (m_nbmWinMenu && !m_nbmWinMenu->actions ().contains (grid)) m_nbmWinMenu->addAction (grid);

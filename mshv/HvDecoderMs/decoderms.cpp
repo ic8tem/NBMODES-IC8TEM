@@ -2300,6 +2300,8 @@ void DecoderMs::SetZapData(int *dat, int count)
 {
     if (thred_busy || count<=128) return; //2.70 0ld=if (thred_busy || count<=0) return; // vazno pazi ot crash -> count_q<=0
     s_zap_count = fmin(fmin(30*DEC_SAMPLE_RATE,count), 12000*31);//IC8TEM-Claude T1 (4/12): mai oltre i buffer da 31 s //2.70 old=s_zap_count = fmin(60*DEC_SAMPLE_RATE,count);//1.36
+    s_zap_in.resize(12000*31);
+    s_zap_dat.resize(12000*31);
     for (int i = 0; i<s_zap_count; i++) s_zap_in[i] = dat[i];
 }
 void DecoderMs::CalcZapDat()
@@ -2312,7 +2314,7 @@ void DecoderMs::CalcZapDat()
         s_zap_in[i]=s_zap_in[i]-nave; //raw[i]=raw[i]-nave;
     }
     //c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
-    if (s_zap_count>14*DEC_SAMPLE_RATE) dtrim(s_zap_in,s_zap_count);//kogato e celia region ili >14s
+    if (s_zap_count>14*DEC_SAMPLE_RATE) dtrim(s_zap_in.data(),s_zap_count);//kogato e celia region ili >14s
     sum=0.0;
     for (int i = 0; i<s_zap_count; i++)//!Convert raw data from i*2 to real, remove DC
     {
@@ -2358,7 +2360,7 @@ void DecoderMs::StrtDecode()
             //qDebug()<<"ZAP Start";
             CalcZapDat();
             //qDebug()<<"ZAP Calc"<<s_zap_count;
-            avesp2(s_zap_dat,s_zap_count,2,s_mode,nfrz,MouseDF,G_DfTolerance,fzap);
+            avesp2(s_zap_dat.data(),s_zap_count,2,s_mode,nfrz,MouseDF,G_DfTolerance,fzap);
 
         }
         int nadd=1;

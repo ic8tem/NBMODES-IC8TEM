@@ -30,6 +30,7 @@
 #include <QVBoxLayout>
 
 #include "Logger.hpp"
+#include <boost/log/core.hpp>
 #include "NbmAirCheckup.hpp"
 #include "NbmCollaudo.hpp"   // nbm::ZipWriter
 
@@ -276,6 +277,7 @@ namespace
     void startSession ()
     {
       start_ = QDateTime::currentDateTimeUtc ();
+      boost::log::core::get ()->flush ();   // voce 885: il registro si scrive a gruppi
       QFileInfo const verbose {QDir {h_.verboseDir}.filePath (QStringLiteral ("NBMODES-verbose.log"))};
       verboseOffset_ = verbose.exists () ? verbose.size () : 0;
       st_->setValue (kGroup + QStringLiteral ("Inizio"), start_);
@@ -640,6 +642,7 @@ namespace
         {
           // 1) registro verboso dal punto d'inizio del collaudo
           bool cut = false;
+          boost::log::core::get ()->flush ();   // voce 885: il registro si scrive a gruppi
           auto const verbose = QDir {h_.verboseDir}.filePath (QStringLiteral ("NBMODES-verbose.log"));
           if (QFileInfo::exists (verbose))
             add (QStringLiteral ("NBMODES-verbose-collaudo.log"), readFrom (verbose, verboseOffset_, kVerboseMax, &cut));

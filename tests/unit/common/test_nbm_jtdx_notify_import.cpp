@@ -72,6 +72,27 @@ private Q_SLOTS:
     QCOMPARE (colours, 2);
   }
   // IC8TEM-Claude (17/12, voce 465): le due serie intere nel pacchetto, ognuna col suo prefisso
+  // IC8TEM-Claude (31/12, voce 878): il verde di serie di JTDX si corregge solo nella serie scura; uno scelto dall'operatore resta
+  void darkWorkedGreenCorrected ()
+  {
+    for (bool const dark : {false, true})
+      {
+        QVariantMap raw;
+        raw["colorWorkedCall"] = QColor {0, 0xbf, 0};        // sul chiaro l'ha scelto l'operatore
+        raw["colorWorkedCall_dark"] = QColor {0, 0xbf, 0};
+        raw["colorNewDXCC_dark"] = QColor {0, 0xbf, 0};      // un altro colore uguale non c'entra
+        auto const p = nbm::jtdxNotify::payload (raw, dark);
+        QCOMPARE (p["light/worked/color"].value<QColor> (), QColor (0, 0xbf, 0));
+        QCOMPARE (p["dark/worked/color"].value<QColor> (), QColor (0x1a, 0x44, 0x1a));
+        QCOMPARE (p["worked/color"].value<QColor> (), dark ? QColor (0x1a, 0x44, 0x1a) : QColor (0, 0xbf, 0));
+        QCOMPARE (p["dark/bg/DXCC"].value<QColor> (), QColor (0, 0xbf, 0));
+        raw["colorWorkedCall_dark"] = QStringLiteral ("#00bf00");   // scritto come testo
+        QCOMPARE (nbm::jtdxNotify::payload (raw, dark)["dark/worked/color"].value<QColor> (), QColor (0x1a, 0x44, 0x1a));
+        raw["colorWorkedCall_dark"] = QColor {0, 0xbe, 0};
+        QCOMPARE (nbm::jtdxNotify::payload (raw, dark)["dark/worked/color"].value<QColor> (), QColor (0, 0xbe, 0));
+      }
+  }
+
   void bothSets ()
   {
     int colours = -1, others = -1;

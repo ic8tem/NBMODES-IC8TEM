@@ -10,6 +10,7 @@
 #include <QAction>
 #include <QList>
 #include <QMenu>
+#include <QSet>
 #include <QSignalBlocker>
 #include <QString>
 #include <QToolButton>
@@ -186,5 +187,52 @@ namespace nbm
       if (f.ignoreToday && f.workedToday) return true;
       return f.ignoreB4 && f.armedOrTx && !f.bypass && f.workedOnBand;
     }
+
+    // IC8TEM-Claude (31/12, voce 859, IC8TEM: casella «resta armato», spenta di serie, si ferma col watchdog; insistenza
+    // uguale a «Ripetizioni senza risposta»; se il DX risponde a un altro aspetta e richiama). Il W&P di WSJT-X prende un
+    // CQ solo e si spegne. Qui si riarma da solo, ma SOLO dopo uno spegnimento della TX di cui si conosce il motivo buono
+    // (mayRearm: QSO finito, ripetizioni finite, DX occupato): ogni altro spegnimento (operatore, watchdog, errore, ROS,
+    // protezioni) lo chiude. Le chiamate senza QSO si sommano fra una stazione e l'altra e finiscono col tempo del watchdog.
+    struct StayArmed
+    {
+      enum class Step {None, Rearm, Ended, LimitReached};
+      bool on {false};
+      bool waiting {false};        // armato, in attesa di un CQ
+      bool again {false};          // la TX si sta spegnendo per un motivo dopo il quale ci si riarma
+      int calls {0};               // TX fatte dall'ultimo QSO
+      QString place;               // modo, banda e periodo: se cambiano, finisce
+      QSet<QString> done;          // fatti da quando e' armato: anche se il QSO non e' ancora nel log non si richiamano
+
+      void arm (QString const& where) {*this = StayArmed {}; on = waiting = true; place = where;}
+      void end () {*this = StayArmed {};}
+      void mayRearm () {if (on) again = true;}
+      void qsoDone (QString const& baseCall)
+      {
+        if (!on) return;
+        if (!baseCall.isEmpty ()) done.insert (baseCall);
+        calls = 0;
+        again = true;
+      }
+      void txStarted (int ntx)     // Tx1..Tx3: lo sto chiamando
+      {
+        if (!on || ntx < 1 || ntx > 3) return;
+        ++calls;
+        again = false;
+      }
+      Step tick (bool pounce, bool txEnabled, bool onAir, bool canArm, QString const& where, int maxCalls)
+      {
+        if (!on) return Step::None;
+        if (where != place) {end (); return Step::Ended;}
+        if (txEnabled) {waiting = false; return Step::None;}
+        if (pounce) {waiting = true; return Step::None;}
+        if (waiting || !again) {end (); return Step::Ended;}   // spento da altri mentre aspettava, o TX tolta per altro
+        if (onAir) return Step::None;                          // si finisce la TX in corso
+        if (calls >= maxCalls) {end (); return Step::LimitReached;}
+        if (!canArm) {end (); return Step::Ended;}
+        again = false;
+        waiting = true;
+        return Step::Rearm;
+      }
+    };
   }
 }

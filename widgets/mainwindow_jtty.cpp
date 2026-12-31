@@ -5,6 +5,7 @@
 #include "commons.h"
 #include "JttyKeyRouter.hpp"
 #include "NbmWsprGuard.hpp"
+#include "NbmSmallMore.hpp"
 #include "JttyMessages.hpp"
 #include "JttyN1mm.hpp"
 #include "JttyReceiveLine.hpp"
@@ -913,6 +914,9 @@ QFont MainWindow::jttyDisplayFont() const
   QFont font = m_config.decoded_text_font ();
   if (m_mode == "JTTY" && m_jttyFontZoom && font.pointSize () > 0) {
     font.setPointSize (qMax (6, font.pointSize () + m_jttyFontZoom));
+  }
+  else if (m_mode != "JTTY" && m_nbmDecodeZoom && font.pointSize () > 0) {   // voce 863
+    font.setPointSize (font.pointSize () + nbm::smallmore::decodeZoom (font.pointSize (), m_nbmDecodeZoom, 0, true));
   }
   return font;
 }
@@ -1859,7 +1863,4 @@ void MainWindow::initMMTTY(quint16 port) {
     QTimer::singleShot(3000, this, &MainWindow::switchToJttyAfterMmttyStartup);
 }
 
-MMTTYIF *MainWindow::getMmttyIf() const {
-    return m_mmttyif;
-}
 #endif

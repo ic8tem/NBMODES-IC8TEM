@@ -7255,6 +7255,10 @@ Napaka: %2 - %3</translation>
         <translation>Druga aktivna opozorila: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 od %2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
         <source>Transmission not started</source>
         <translation>Oddaja se ni začela</translation>
@@ -18332,6 +18336,18 @@ Dokler datoteke ni nazaj, se dekodiranje ne začne.</translation>
     <message>
         <source>skipped</source>
         <translation>preskočeno</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce ostane pripravljen po vsaki postaji</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Po QSO ali postaji, ki ne odgovori ali dela drugo, W&amp;P čaka na naslednji CQ. Postaje, že narejene na pasu, se preskočijo. Ustavi se, ko klici brez QSO zapolnijo čas nadzornika oddaje. Oddaja.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce izklopljen: %1 klicev brez QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
@@ -32057,6 +32073,10 @@ Države, ki so že v dnevniku, se ne spremenijo. Kopija dnevnika se ohrani.</tra
         <translation>Sestavljeno sporočilo SMSG (RR73 + raport, kot Fox)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Več TX-rež tudi v FT4 (enake omejitve kot FT8, razmik 100 Hz, brez SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ v prosti reži (kot MSHV): kadar je zvez manj kot rež, ena prosta reža kliče CQ</translation>
@@ -35635,6 +35655,10 @@ Costantino IC8TEM</translation>
     <message>
         <source>VHF and up, with transverter</source>
         <translation>VHF in višje, s transverterjem</translation>
+    </message>
+    <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Oddajanje poteka: sprememba se izvede sama, ko se oddajanje konča</translation>
     </message>
     <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
@@ -40767,6 +40791,18 @@ NBMODES se zdaj zapre: znova ga odprite in vse bo tam.</translation>
         <translation>Zadnjih 20 kratkih obvestil z uro: vpisane zveze, zavrnitve, napake.</translation>
     </message>
     <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Na disku hrani samo zvok, sprejet v zadnjih 10 minutah na trenutnem pasu in v trenutnem načinu: približno 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Izklopi oddajo, znova prebere zvok zadnjih 10 minut v slap in dekodirnik ter se nato vrne na sprejem.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Odpre mapo z datotekami WAV zadnjih 10 minut za ponovno poslušanje.</translation>
+    </message>
+    <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Vrne nastavitve enega od zadnjih 7 dni.</translation>
     </message>
@@ -40903,6 +40939,18 @@ NBMODES se zdaj zapre: znova ga odprite in vse bo tam.</translation>
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Obdrži zadnjih 10 minut zvoka</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Znova dekodiraj zadnjih 10 minut</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Mapa zadnjih 10 minut…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>

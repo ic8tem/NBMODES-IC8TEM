@@ -145,6 +145,42 @@ private Q_SLOTS:
     QCOMPARE (read (), after);
   }
 
+  // voce 867: la tabella dal menu della finestra Log; il file non cambia
+  void usStatesTable ()
+  {
+    auto const read = [this] {QFile f {path_}; return f.open (QIODevice::ReadOnly) ? f.readAll () : QByteArray {};};
+    {
+      QFile f {path_};
+      QVERIFY (f.open (QIODevice::WriteOnly | QIODevice::Append));
+      f.write ("<CALL:5>K8ABC <BAND:3>20m <STATE:2>OH <QSO_DATE:8>20261213 <TIME_ON:6>040100 <LOTW_QSL_RCVD:1>Y <EOR>\n"
+               "<CALL:5>K7XYZ <BAND:3>40m <STATE:2>CO <QSO_DATE:8>20261213 <TIME_ON:6>040200 <EOR>\n");
+    }
+    QSettings s {dir_.filePath ("s.ini"), QSettings::IniFormat};
+    nbm::LogWindow::Hooks h;
+    h.isUsa = [] (QString const& c) {return c.startsWith ('K');};
+    nbm::LogWindow w {path_, &s, h};
+    auto const before = read ();
+    auto * a = w.findChild<QAction *> ("nbmActLogStatesTable");
+    QVERIFY (a);
+    QStringList got;
+    QTimer look;
+    connect (&look, &QTimer::timeout, &look, [&got] {
+        auto * d = qobject_cast<QDialog *> (QApplication::activeModalWidget ());
+        auto * t = d ? d->findChild<QTableWidget *> ("nbmStatesTable") : nullptr;
+        if (!t) return;
+        got.clear ();
+        for (int c = 0; c < t->columnCount (); ++c) got << t->horizontalHeaderItem (c)->text () + ' ' + t->item (0, c)->text ();
+        for (int r = 1; r < t->rowCount (); ++r)
+          for (int c = 1; c < t->columnCount (); ++c)
+            if (t->item (r, c)) got << t->verticalHeaderItem (r)->text () + ' ' + t->horizontalHeaderItem (c)->text () + ' ' + t->item (r, c)->text ();
+        d->reject ();
+      });
+    look.start (20);
+    a->trigger ();
+    QCOMPARE (got, (QStringList {"All 2 / 1", "40m 1 / 0", "20m 1 / 1", "CO 40m W", "OH 20m C"}));
+    QCOMPARE (read (), before);
+  }
+
   void bigDeletionsHaveTheirOwnCopies ()
   {
     QSettings s {dir_.filePath ("s.ini"), QSettings::IniFormat};

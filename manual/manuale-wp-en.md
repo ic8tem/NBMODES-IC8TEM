@@ -68,7 +68,18 @@ The button exists only in the modes with automatic answer to CQ: **FT8, FT4, FST
 
 ![Compact view: W&P button green at the top right; W&P took the CQ of F5RXL and Enable Tx is red (Italian interface).](wp-img/wp-armato-compatta.png){width=520}
 
-W&P is **single-shot**: it answers one CQ and then turns off. To wait for the next one, press **W&P** again (with Enable Tx off).
+W&P is **single-shot**: it answers one CQ and then turns off. To wait for the next one, press **W&P** again (with Enable Tx off), or use the option below.
+
+## Stays armed (from 1.19.0)
+
+The option **Wait and Pounce stays armed after each station** (**☰ › Automation**) is off by default. When on, W&P does not stop at the first station:
+
+- after a **QSO** it waits for the next CQ;
+- if the station **does not answer**, it insists for the number of **Repeats without answer** (no longer for 6.2 periods, in FT8 and FT4), then waits for another CQ;
+- if the station **works another one** on your TX frequency, it stops calling and calls again at the station's next CQ;
+- stations **already worked on the band** are skipped, unless **Bypass** is on.
+
+The W&P button stays green while it calls too; a click turns it off without stopping the transmission in progress. It turns itself off when the calls without a QSO fill the **watchdog** time (with 6 minutes in FT8: 12 transmissions; every QSO restarts the count), with Halt, when Enable Tx is switched off, after an error or when mode or band change. Stay at the radio: in this way the program transmits by itself several times.
 
 ## What the click does, case by case
 
@@ -342,7 +353,7 @@ It means W&P is armed and waiting. It turns red when it chooses a station and tr
 That is intended: the right click is the **call lock** of the callsign written in DX Call. W&P has its own button.
 
 **I want to answer the same DX every time, even after a while.**
-Use the **call lock** (right click on Enable Tx): it stays armed even after the watchdog. W&P instead takes any CQ, once.
+Use the **call lock** (right click on Enable Tx): it stays armed even after the watchdog. W&P instead takes any CQ: once, or several times with the «stays armed» option.
 
 **I want NBMODES to hunt by itself for an hour.**
 Use **Hunt W&P+** (FT8/FT4 only), with the QSO limit and the inactivity stop on. Staying at the radio remains the operator's responsibility.

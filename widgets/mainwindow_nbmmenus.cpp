@@ -329,8 +329,10 @@ void MainWindow::nbmMenuTree ()
       if (QDialog::Accepted == d.exec ()) QTimer::singleShot (0, this, [this] {close ();});
     });
   nbmFullCopyInstall ();   // voce 798
+  auto const last10 = nbmLast10Actions ();   // voce 869
   place (ui->menuFile, {ui->actionOpen, ui->actionOpen_next_in_directory, ui->actionDecode_remaining_files_in_directory,
                         ui->menuSave->menuAction (), act ("nbmActSdrSource"), SEP,
+                        last10[0], last10[1], last10[2], SEP,
                         fileLog->menuAction (), fileLists->menuAction (), fileVerbose->menuAction (), SEP,
                         act ("nbmActImportSettings"), iniDays, act ("nbmActFullCopy"), act ("nbmActFullCopyRestore"), act ("nbmActGuidedReconfig"), ui->actionSettings, SEP,
                         ui->actionExit});
@@ -368,7 +370,7 @@ void MainWindow::nbmMenuTree ()
   ui->actionFast_Graph->setText (tr ("Meteor scatter display"));
   place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActMsDisplay2"), viewLines->menuAction (), act ("nbmActSpectrumControls"), viewQsy->menuAction (), SEP,   // voce 381: nbmActMsDisplay2
                         sub ("nbmMenuArrangement"), act ("nbmActCompact"), act ("nbmActInstanceColor"), ui->actionBand_Buttons, ui->actionVHF_UHF_Buttons,
-                        act ("nbmActModeBandButtons"), act ("nbmActModeBandRows"), act ("nbmActSmallMore"), act ("nbmActTightLines"), act ("nbmActSmallHash"), act ("nbmActMenuRow"), act ("nbmActTxCallsMe"), act ("nbmActMaCard"), SEP,   // voce 99: Chi mi chiama, prima in fondo; voce 524: scheda MA
+                        act ("nbmActModeBandButtons"), act ("nbmActModeBandRows"), act ("nbmActSmallMore"), act ("nbmActTightLines"), act ("nbmActSmallHash"), act ("nbmActBandStripes"), act ("nbmActDecodeSize"), act ("nbmActMenuRow"), act ("nbmActTxCallsMe"), act ("nbmActMaCard"), SEP,   // voce 99: Chi mi chiama, prima in fondo; voce 524: scheda MA
                         viewLook->menuAction (), menuTips, ui->actionSWL_Mode});
 
   // ---- Decodifica ----

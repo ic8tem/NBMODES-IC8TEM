@@ -53,18 +53,6 @@ namespace nbm
     return none;
   }
 
-  inline QString bandGroupName (BandGroup g)
-  {
-    switch (g)
-      {
-      case BandGroup::HF: return QStringLiteral ("HF");
-      case BandGroup::VHF: return QStringLiteral ("VHF");
-      case BandGroup::UHF: return QStringLiteral ("UHF");
-      case BandGroup::Up: return QStringLiteral ("Up");
-      default: return {};
-      }
-  }
-
   // Prefisso WPX: IC8TEM -> IC8, 3DA0XX -> 3DA0, F/IC8TEM -> F0, IC8TEM/P -> IC8,
   // senza cifra nella parte prima della barra si aggiunge 0 (regola CQ WPX).
   inline QString wpxPrefix (QString const& rawCall)

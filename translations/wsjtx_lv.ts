@@ -11173,6 +11173,18 @@ Nomainiet CQ: None uz citu opciju.</translation>
         <translation>W&amp;&amp;P</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce paliek gatavībā pēc katras stacijas</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Pēc QSO vai stacijas, kas neatbild vai strādā ar citu, W&amp;P gaida nākamo CQ. Diapazonā jau nostrādātās stacijas izlaiž. Apstājas, kad izsaukumi bez QSO aizpilda raidīšanas sargsuņa laiku. Raida.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce izslēgts: %1 izsaukumi bez QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Kad izsaucu CQ, atbildēt visiem (arī jau žurnālā esošajiem, šajā vai citos diapazonos)</translation>
@@ -21900,6 +21912,10 @@ Zvana signāls, SNR dB, attālums vai valsts, azimuts, minūtes atpakaļ. ⧉ at
         <translation>Citi aktīvi brīdinājumi: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 no %2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Raidīšana nesākās</translation>
     </message>
@@ -22614,6 +22630,18 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65, Besela metrika (šauri signāli)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Saglabāt pēdējās 10 skaņas minūtes</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Vēlreiz dekodēt pēdējās 10 minūtes</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Pēdējo 10 minūšu mape…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -32505,6 +32533,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <translation>Bez atbloķēšanas ir spēkā LZ2HV ierobežojumi: tikai 1 slots HF apakšdiapazonos, Q65 un Eiropas VHF, un tikai standarta protokols. Ar ieslēgtu «FT8 Activity»: 1 slots un bez SMSG. Ar vairākiem slotiem (FT8) jauda tiek sadalīta starp tiem, kā Fox.</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Vairāki TX sloti arī FT4 (tie paši ierobežojumi kā FT8, 100 Hz atstatums, bez SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ brīvā slotā (kā MSHV): ja QSO ir mazāk nekā slotu, brīvs slots izsauc CQ</translation>
@@ -35531,6 +35563,10 @@ no Costantino IC8TEM</translation>
     <message>
         <source>VHF and up, with transverter</source>
         <translation>VHF un augstāk, ar transverteru</translation>
+    </message>
+    <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Notiek raidīšana: izmaiņa sāksies pati, kad raidīšana beigsies</translation>
     </message>
     <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
@@ -40441,6 +40477,18 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Tikai Q65: nolasa vairāk vāju signālu ar mazu Doplera izkliedi un iepriekš nezināmiem izsaukuma signāliem, atzīmēti (B). Patērē nedaudz vairāk CPU.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Diskā glabā tikai pēdējās 10 minūtēs pašreizējā joslā un režīmā uztverto skaņu: apmēram 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Izslēdz raidīšanu, vēlreiz nolasa pēdējo 10 minūšu skaņu ūdenskritumā un dekoderī, tad atgriežas uztveršanā.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Atver mapi ar pēdējo 10 minūšu WAV failiem, lai tos noklausītos vēlreiz.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

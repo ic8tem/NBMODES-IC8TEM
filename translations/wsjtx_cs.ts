@@ -18249,6 +18249,18 @@ je již v CALL3.TXT, chcete jej nahradit?</translation>
         <translation>Wait and Pounce: zapněte «Enable Wait features» v Nastavení › Obecné</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce zůstane po každé stanici zapnutý</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Po QSO nebo po stanici, která neodpoví či pracuje s jinou, čeká W&amp;P na další CQ. Stanice již udělané na pásmu se přeskočí. Skončí, když volání bez QSO vyplní dobu hlídače vysílání. Vysílá.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce vypnuto: %1 volání bez QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Když volám CQ, odpovědět všem (i těm již v logu, na tomto nebo jiných pásmech)</translation>
@@ -18871,6 +18883,18 @@ Tuto akci nelze vrátit zpět.</translation>
         <translation>Q65, Besselova metrika (úzké signály)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Uchovávat posledních 10 minut zvuku</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Znovu dekódovat posledních 10 minut</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Složka posledních 10 minut…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>Nastavení z minulých dnů…</translation>
     </message>
@@ -18917,6 +18941,10 @@ Tuto akci nelze vrátit zpět.</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Other active alerts: %1</source>
         <translation>Další aktivní upozornění: %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 z %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
@@ -32388,6 +32416,10 @@ Státy, které už v deníku jsou, se nemění. Kopie deníku se uloží.</trans
         <translation>Složená zpráva SMSG (RR73 + report, jako Fox)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Více vysílacích slotů i ve FT4 (stejná omezení jako FT8, rozestup 100 Hz, bez SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ ve volném slotu (jako MSHV): při méně QSO než slotů volá CQ jeden volný slot</translation>
@@ -35491,6 +35523,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
         <translation>VKV a výše, s transvertorem</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Probíhá vysílání: změna se provede sama po skončení vysílání</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Poslouchá jen otevřená karta. Každá má své vlastní kanály a módy</translation>
     </message>
@@ -35589,6 +35625,18 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Pouze Q65: přečte více slabých signálů s malým Dopplerovým rozšířením a předem neznámými značkami, označené (B). Zabere trochu více CPU.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Na disku uchovává jen zvuk přijatý za posledních 10 minut v aktuálním pásmu a módu: asi 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Vypne vysílání, znovu přečte zvuk posledních 10 minut do vodopádu a dekodéru a pak se vrátí k příjmu.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Otevře složku se soubory WAV z posledních 10 minut k opětovnému poslechu.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

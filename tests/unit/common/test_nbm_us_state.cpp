@@ -256,6 +256,37 @@ private Q_SLOTS:
     QVERIFY (t.elapsed () < 10000);
   }
 
+  // voce 867: i 50 stati per banda dal log
+  void statesByBand ()
+  {
+    auto const rec = [] (QString const& call, QString const& band, QString const& more) {
+        return QString {"<CALL:%1>%2 <BAND:%3>%4 %5"}.arg (call.size ()).arg (call).arg (band.size ()).arg (band, more);
+      };
+    auto const isUsa = [] (QString const& c) {return c.startsWith ('K') || c.startsWith ('W');};
+    auto const stateOf = [] (QString const&, QString const& g) {return g == "DN71" ? QString {"WY"} : QString {};};
+    auto const t = nbm::logbook::usStatesByBand ({
+        rec ("K8AA", "20m", "<STATE:2>OH"), rec ("K8AB", "20M", "<STATE:2>OH <LOTW_QSL_RCVD:1>Y"), rec ("K8AC", "70cm", "<STATE:2>oh"),
+        rec ("W3AA", "160m", "<STATE:2>DC <QSL_RCVD:1>Y"),                 // vale Maryland
+        rec ("K7AA", "20m", "<GRIDSQUARE:4>DN71"),                         // dal quadrato
+        rec ("K9AA", "20m", "<GRIDSQUARE:4>EN91"),                         // incerto
+        rec ("IT9AA", "20m", "<STATE:2>PA"), rec ("IK2AA", "20m", "<STATE:2>MI <DXCC:3>248"), rec ("KB3AA", "20m", "<STATE:2>PA <DXCC:3>248"),
+        rec ("KL7AA", "2m", "<STATE:2>AK <DXCC:1>6"), rec ("K1AA", "", "<STATE:2>CT")}, isUsa, stateOf);
+    QCOMPARE (t.states.size (), 50);
+    QCOMPARE (t.bands, (QStringList {"160m", "20m", "2m", "70cm"}));
+    QCOMPARE (t.at ("OH", "20m"), 2);
+    QCOMPARE (t.at ("OH", "70cm"), 1);
+    QCOMPARE (t.at ("OH", "2m"), 0);
+    QCOMPARE (t.at ("MD", "160m"), 2);
+    QCOMPARE (t.at ("WY", "20m"), 1);
+    QCOMPARE (t.at ("AK", "2m"), 1);
+    for (auto const * s : {"PA", "MI", "CT"}) QCOMPARE (t.any (s), 0);
+    QCOMPARE (t.unknown, 1);
+    QCOMPARE (t.count ("20m", 1), 2);
+    QCOMPARE (t.count ("20m", 2), 1);
+    QCOMPARE (t.count ({}, 1), 4);
+    QCOMPARE (t.count ({}, 2), 2);
+  }
+
   // PC lenti: il costo di una riga e del rifacimento con 20.000 QSO
   void cost ()
   {

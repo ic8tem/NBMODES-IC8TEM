@@ -11211,6 +11211,18 @@ Change CQ: None to another option.</source>
         <translation>W&amp;&amp;P</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>A Wait and Pounce minden állomás után élesítve marad</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>QSO után, vagy ha az állomás nem válaszol vagy mással dolgozik, a W&amp;P a következő CQ-ra vár. A sávon már ledolgozott állomásokat kihagyja. Leáll, amikor a QSO nélküli hívások kitöltik az adásfelügyelő idejét. Ad.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce kikapcsolva: %1 hívás QSO nélkül</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>CQ hívásakor válasz mindenkinek (a naplóban már szereplőknek is, ezen vagy más sávokon)</translation>
@@ -22219,6 +22231,10 @@ Hívójel, SNR dB-ben, távolság vagy ország, azimut, hány perce. A ⧉ megny
         <translation>További aktív figyelmeztetések: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Az adás nem indult el</translation>
     </message>
@@ -22933,6 +22949,18 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65, Bessel-metrika (keskeny jelek)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Az utolsó 10 perc hangjának megőrzése</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Az utolsó 10 perc újradekódolása</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Az utolsó 10 perc mappája…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -32952,6 +32980,10 @@ A naplóban már szereplő államok nem változnak. A naplóról másolat kész�
         <translation>Feloldás nélkül az LZ2HV korlátai érvényesek: csak 1 slot a HF alsávokban, Q65-ben és az európai VHF-en, és csak szabványos protokoll. «FT8 Activity» bekapcsolva: 1 slot és nincs SMSG. Több slot esetén (FT8) a teljesítmény megoszlik közöttük, mint a Fox-nál.</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Több TX-slot FT4-ben is (az FT8-cal azonos korlátok, 100 Hz távolság, SMSG nélkül)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ szabad slotban (mint az MSHV): ha kevesebb a QSO, mint a slot, egy szabad slot CQ-t hív</translation>
@@ -35974,6 +36006,10 @@ Fájl › Beállítások › Frekvenciák lapról jön (kattintson ide a megnyit
     <message>
         <source>VHF and up, with transverter</source>
         <translation>VHF és feljebb, transzverterrel</translation>
+    </message>
+    <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Adás folyamatban: a váltás magától megtörténik, amikor az adás véget ér</translation>
     </message>
     <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
@@ -40881,6 +40917,18 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Csak Q65: több gyenge, kis Doppler-szórású, előre nem ismert hívójelű jelet olvas ki, (B) jelöléssel. Kicsit több CPU-t használ.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Csak az utolsó 10 percben, az aktuális sávon és üzemmódban vett hangot tartja a lemezen: kb. 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Kikapcsolja az adást, újra beolvassa az utolsó 10 perc hangját a vízesésbe és a dekóderbe, majd visszatér a vételhez.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Megnyitja az utolsó 10 perc WAV fájljainak mappáját, hogy újra meghallgathatók legyenek.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

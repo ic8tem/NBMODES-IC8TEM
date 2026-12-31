@@ -18247,6 +18247,18 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>Wait and Pounce: για χρήση ενεργοποιήστε το «Enable Wait features» στις Ρυθμίσεις › Γενικά</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Το Wait and Pounce μένει οπλισμένο μετά από κάθε σταθμό</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Μετά από QSO, ή από σταθμό που δεν απαντά ή δουλεύει άλλον, το W&amp;P περιμένει το επόμενο CQ. Σταθμοί που έχουν ήδη δουλευτεί στη μπάντα παραλείπονται. Σταματά όταν οι κλήσεις χωρίς QSO γεμίσουν τον χρόνο του watchdog εκπομπής. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce ανενεργό: %1 κλήσεις χωρίς QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Όταν καλώ CQ, απάντηση σε όλους (και σε όσους είναι ήδη στο log, σε αυτή ή σε άλλες μπάντες)</translation>
@@ -18869,6 +18881,18 @@ This cannot be undone.</source>
         <translation>Q65, μετρική Bessel (στενά σήματα)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Διατήρηση των τελευταίων 10 λεπτών ήχου</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Νέα αποκωδικοποίηση των τελευταίων 10 λεπτών</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Φάκελος των τελευταίων 10 λεπτών…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>Ρυθμίσεις των προηγούμενων ημερών…</translation>
     </message>
@@ -18915,6 +18939,10 @@ This cannot be undone.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Other active alerts: %1</source>
         <translation>Άλλες ενεργές ειδοποιήσεις: %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 από %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
@@ -32384,6 +32412,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <translation>Σύνθετο μήνυμα SMSG (RR73 + αναφορά, όπως το Fox)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Πολλά slot εκπομπής και στο FT4 (ίδια όρια με το FT8, απόσταση 100 Hz, χωρίς SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ σε ελεύθερη θυρίδα (όπως το MSHV): με λιγότερα QSO από θυρίδες, μία ελεύθερη θυρίδα καλεί CQ</translation>
@@ -35485,6 +35517,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>VHF και πάνω, με transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Εκπομπή σε εξέλιξη: η αλλαγή γίνεται μόνη της όταν τελειώσει η εκπομπή</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Ακούει μόνο η ανοιχτή καρτέλα. Κάθε μία κρατά τα δικά της κανάλια και modes</translation>
     </message>
@@ -35583,6 +35619,18 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Μόνο Q65: διαβάζει περισσότερα ασθενή σήματα με μικρή διεύρυνση Doppler και άγνωστα από πριν σήματα κλήσης, με σήμανση (B). Λίγο περισσότερη CPU.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Κρατά στον δίσκο μόνο τον ήχο που λήφθηκε τα τελευταία 10 λεπτά, στην τρέχουσα μπάντα και τρόπο: περίπου 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Σβήνει την εκπομπή, ξαναδιαβάζει τον ήχο των τελευταίων 10 λεπτών στον καταρράκτη και στον αποκωδικοποιητή και επιστρέφει στη λήψη.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Ανοίγει τον φάκελο με τα αρχεία WAV των τελευταίων 10 λεπτών, για να τα ξανακούσετε.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

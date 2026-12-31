@@ -18247,6 +18247,18 @@ finnes allerede i CALL3.TXT, vil du erstatte den?</translation>
         <translation>Wait and Pounce: slå på «Enable Wait features» i Innstillinger › Generelt for å bruke den</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce forblir aktivert etter hver stasjon</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Etter en QSO, eller en stasjon som ikke svarer eller kjører en annen, venter W&amp;P på neste CQ. Stasjoner som allerede er kjørt på båndet, hoppes over. Den stopper når kall uten QSO fyller Tx-watchdogens tid. Sender.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce av: %1 kall uten QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Når jeg kaller CQ, svar alle (også de som allerede er i loggen, på dette eller andre bånd)</translation>
@@ -18869,6 +18881,18 @@ Dette kan ikke angres.</translation>
         <translation>Q65, Bessel-metrikk (smale signaler)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Behold de siste 10 minuttene med lyd</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Dekod de siste 10 minuttene på nytt</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Mappe for de siste 10 minuttene…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>Innstillinger fra de siste dagene…</translation>
     </message>
@@ -18915,6 +18939,10 @@ Dette kan ikke angres.</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Other active alerts: %1</source>
         <translation>Andre aktive varsler: %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 av %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
@@ -32384,6 +32412,10 @@ Stater som allerede er i loggen, endres ikke. En kopi av loggen beholdes.</trans
         <translation>Sammensatt melding SMSG (RR73 + rapport, som Fox)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Flere TX-slotter også i FT4 (samme grenser som FT8, 100 Hz avstand, uten SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ i ledig tidsluke (som MSHV): med færre QSO-er enn tidsluker kaller én ledig tidsluke CQ</translation>
@@ -35485,6 +35517,10 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <translation>VHF og høyere, med transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Sender: endringen skjer av seg selv når sendingen er ferdig</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Bare den åpne fanen lytter. Hver fane beholder sine egne kanaler og moder</translation>
     </message>
@@ -35583,6 +35619,18 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Bare Q65: leser flere svake signaler med liten Doppler-spredning og kallesignaler som ikke er kjent på forhånd, merket (B). Bruker litt mer CPU.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Beholder på disken bare lyden mottatt de siste 10 minuttene, på gjeldende bånd og modus: ca. 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Slår av TX, leser lyden fra de siste 10 minuttene på nytt i fossefallet og dekoderen, og går så tilbake til lytting.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Åpner mappen med WAV-filene fra de siste 10 minuttene, så de kan høres på nytt.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

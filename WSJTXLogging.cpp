@@ -2,12 +2,19 @@
 
 #include <string>
 #include <exception>
+#include <functional>
 #include <iostream>
 #include <memory>
 #include <sstream>
+#include <atomic>
+#include <chrono>
+#include <condition_variable>
+#include <mutex>
+#include <thread>
 
 #include <boost/version.hpp>
 #include <boost/log/core.hpp>
+#include <boost/log/attributes/value_extraction.hpp>
 #include <boost/log/utility/exception_handler.hpp>
 #include <boost/log/trivial.hpp>
 #include <boost/log/utility/setup/from_settings.hpp>
@@ -128,6 +135,92 @@ namespace
 #ifdef Q_OS_WIN
   void add_nbm_verbose_sink (QDir const& app_data);
 
+#ifdef NBM_VERBOSE_LOG
+  // IC8TEM-Claude (30/12, voce 885, IC8TEM: registro dettagliato «a gruppi ogni 2 s, errori e avvisi subito»): prima ogni
+  // riga andava su disco da sola, circa 125 scritture per periodo FT8. Il thread dorme finche' non arriva una riga, poi dopo
+  // 2 s scrive tutto quello che si e' accumulato: funziona anche con la finestra ferma, che e' quando il registro serve
+  class verbose_flusher final
+  {
+  public:
+    explicit verbose_flusher (std::function<void ()> flush)
+      : flush_ {std::move (flush)}
+      , thread_ {[this] {run ();}}
+    {
+    }
+
+    ~verbose_flusher ()
+    {
+      {
+        std::lock_guard<std::mutex> lock {mutex_};
+        stop_ = true;
+      }
+      changed_.notify_one ();
+      thread_.join ();
+    }
+
+    void line_written ()   // da ogni thread che scrive nel registro
+    {
+      if (pending_.exchange (true)) return;
+      {std::lock_guard<std::mutex> lock {mutex_};}
+      changed_.notify_one ();
+    }
+
+  private:
+    void run ()
+    {
+      std::unique_lock<std::mutex> lock {mutex_};
+      while (!stop_)
+        {
+          changed_.wait (lock, [this] {return stop_ || pending_;});
+          changed_.wait_for (lock, std::chrono::seconds {2}, [this] {return stop_;});
+          pending_ = false;
+          lock.unlock ();
+          flush_ ();
+          lock.lock ();
+        }
+    }
+
+    std::function<void ()> flush_;
+    std::mutex mutex_;
+    std::condition_variable changed_;
+    std::atomic<bool> pending_ {false};
+    bool stop_ {false};
+    std::thread thread_;   // per ultimo: parte quando il resto e' pronto
+  };
+
+  std::unique_ptr<verbose_flusher> flusher;
+
+  class verbose_backend final
+    : public sinks::text_file_backend
+  {
+  public:
+    using sinks::text_file_backend::text_file_backend;
+
+    void consume (logging::record_view const& record, string_type const& line)
+    {
+      sinks::text_file_backend::consume (record, line);
+      auto const level = record[severity];
+      if (level && level.get () >= trivial::warning) flush ();   // e con lei tutte le righe di prima
+      else if (flusher) flusher->line_written ();
+    }
+  };
+
+  boost::shared_ptr<sinks::synchronous_sink<verbose_backend>> verbose_sink;
+
+  // le righe degli altri threads passano da consume () col blocco del registro: il thread si stacca con lo stesso blocco
+  void stop_verbose_flusher ()
+  {
+    if (!verbose_sink) return;
+    std::unique_ptr<verbose_flusher> last;
+    {
+      auto const backend = verbose_sink->locked_backend ();
+      last = std::move (flusher);
+    }
+    last.reset ();   // scrive quello che manca e finisce
+    verbose_sink.reset ();
+  }
+#endif
+
   void default_log_config (QDir const& app_data)
   {
     auto core = logging::core::get ();
@@ -203,18 +296,18 @@ namespace
 #else
     auto core = logging::core::get ();
     // NBMODES-IC8TEM (collaudo): log verboso di tutto (tutti i canali, da
-    // trace in su) in NBMODES-verbose.log, scritto subito su disco per non
-    // perdere nulla in caso di blocco.
+    // trace in su) in NBMODES-verbose.log, scritto su disco ogni 2 s, errori e
+    // avvisi subito (voce 885; prima ogni riga subito).
     // IC8TEM 3/12: FILE UNICO, SENZA limite di peso e sempre in append, cosi'
     // non si ferma mai. Tolti rotation_size / target_file_name / collector /
     // scan_for_files: erano la causa dello stop (il 2/12 il file si e' fermato
     // a 5,25 MB con chiusura pulita e i run successivi non riprendevano piu' a
     // scrivere su NBMODES-verbose.log; eventuali errori di init del sink
     // venivano inoltre inghiottiti dall'exception handler -> stop silenzioso).
-    auto nbm_sink = boost::make_shared<sinks::synchronous_sink<sinks::text_file_backend>>
+    auto nbm_sink = boost::make_shared<sinks::synchronous_sink<verbose_backend>>
       (
        keywords::file_name = app_data.absoluteFilePath ("NBMODES-verbose.log").toStdWString ()
-       , keywords::auto_flush = true
+       , keywords::auto_flush = false
        , keywords::open_mode = std::ios_base::out | std::ios_base::app
        );
     nbm_sink->set_formatter
@@ -232,6 +325,10 @@ namespace
       nbm_sink->set_filter (!(channel == "RIGCTRL" && severity < trivial::debug));
     else
       nbm_sink->set_filter (!(channel == "RIGCTRL" && severity < trivial::info));
+    verbose_sink = nbm_sink;
+    flusher.reset (new verbose_flusher {[nbm_sink] {
+        try {nbm_sink->flush ();} catch (std::exception const&) {}   // disco pieno: si riprova al giro dopo
+      }});
     core->add_sink (nbm_sink);
 #endif
   }
@@ -407,6 +504,9 @@ WSJTXLogging::WSJTXLogging (QString const& configuration_file, QDir const& app_d
 WSJTXLogging::~WSJTXLogging ()
 {
   LOG_INFO ("Log Finish");
+#if defined (Q_OS_WIN) && defined (NBM_VERBOSE_LOG)
+  stop_verbose_flusher ();
+#endif
   auto core = logging::core::get ();
   core->flush ();
   core->remove_all_sinks ();

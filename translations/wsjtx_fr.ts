@@ -11291,6 +11291,18 @@ Remplacez « CQ: Aucun » par une autre option.</translation>
         <translation>W&amp;&amp;P</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce reste armé après chaque station</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Après un QSO, ou une station qui ne répond pas ou en contacte une autre, W&amp;P attend le CQ suivant. Les stations déjà contactées sur la bande sont ignorées. Il s&apos;arrête quand les appels sans QSO atteignent la durée du watchdog d&apos;émission. Émet.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce arrêté : %1 appels sans QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Quand je lance CQ, répondre à tous (même déjà dans le log, sur cette bande ou sur d'autres)</translation>
@@ -22018,6 +22030,10 @@ Indicatif, SNR en dB, distance ou pays, azimut, minutes écoulées. ⧉ ouvre la
         <translation>Autres alertes actives : %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 sur %2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Émission non lancée</translation>
     </message>
@@ -22732,6 +22748,18 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65, métrique de Bessel (signaux étroits)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Garder les 10 dernières minutes d&apos;audio</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Décoder à nouveau les 10 dernières minutes</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Dossier des 10 dernières minutes…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -32802,6 +32830,10 @@ Les États déjà présents dans le journal ne changent pas. Une copie du journa
         <translation>Sans déblocage, les limites de LZ2HV s&apos;appliquent : 1 seul slot dans les sous-bandes HF, en Q65 et en VHF Europe, et protocole standard uniquement. Avec « FT8 Activity » activé : 1 slot et pas de SMSG. Avec plusieurs slots (FT8), la puissance est répartie entre eux, comme le Fox.</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Plusieurs slots TX aussi en FT4 (mêmes limites que FT8, espacés de 100 Hz, sans SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ dans un slot libre (comme MSHV) : avec moins de QSO que de slots, un slot libre lance CQ</translation>
@@ -35826,6 +35858,10 @@ par Costantino IC8TEM</translation>
     <message>
         <source>VHF and up, with transverter</source>
         <translation>VHF et plus, avec transverter</translation>
+    </message>
+    <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Émission en cours : le changement se fait tout seul à la fin de l&apos;émission</translation>
     </message>
     <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
@@ -40735,6 +40771,18 @@ Mon suffixe = %O   Son suffixe = %H   Chiffre séparateur + mon suffixe = %SO   
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Q65 seulement : lit plus de signaux faibles à faible étalement Doppler et indicatifs inconnus à l&apos;avance, marqués (B). Un peu plus de CPU.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Garde sur le disque seulement l&apos;audio reçu pendant les 10 dernières minutes, sur la bande et dans le mode en cours : environ 15 Mo.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Coupe la TX, relit l&apos;audio des 10 dernières minutes dans la cascade et le décodeur, puis revient à l&apos;écoute.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Ouvre le dossier des fichiers WAV des 10 dernières minutes, pour les réécouter.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

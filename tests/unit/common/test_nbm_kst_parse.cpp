@@ -2,6 +2,9 @@
 // IC8TEM-Claude (8/12, bozzetto KST approvato): righe vere di ON4KST (schermata di IC8TEM, 8/12) -> messaggi, utenti,
 // inviti da nascondere.
 #include <QtTest>
+#include <QTcpServer>
+#include <QTcpSocket>
+#include <QTimer>
 #include "widgets/NbmKstChat.hpp"
 
 class TestNbmKstParse : public QObject
@@ -55,6 +58,43 @@ private slots:
     QVERIFY (nbm::parseKstUser ("PA2RU            JO32LT René", u));
     QVERIFY (!u.away);
     QVERIFY (!nbm::parseKstUser ("1056 IC8TEM  Costy> JN70 test", u));
+  }
+
+  // voce 875: cambiato il profilo leggero la chat esce e rientra col nominativo nuovo, senza mandare messaggi
+  void reloginWithTheNewCall ()
+  {
+    QTcpServer server;
+    QVERIFY (server.listen (QHostAddress::LocalHost));
+    QList<QByteArray> got;
+    connect (&server, &QTcpServer::newConnection, &server, [&server, &got] {
+        while (auto * s = server.nextPendingConnection ())
+          {
+            int const n = got.size ();
+            got << QByteArray {};
+            connect (s, &QTcpSocket::readyRead, &server, [s, n, &got] {got[n] += s->readAll ();});
+            s->write ("Login: ");
+          }
+      });
+    nbm::KstChat chat;
+    nbm::KstSettings s;
+    s.server = QStringLiteral ("127.0.0.1:%1").arg (server.serverPort ());
+    s.callsign = QStringLiteral ("IC8TEM");
+    QVERIFY (!chat.relogin (s));                 // chat chiusa: si cambiano solo i dati
+    QCOMPARE (chat.settings ().callsign, QString {"IC8TEM"});
+    QTest::qWait (50);
+    QCOMPARE (got.size (), 0);
+    chat.connectToChat ();
+    QTRY_COMPARE (got.value (0), QByteArray {"IC8TEM\r\n"});
+    chat.sendChat (QStringLiteral ("sked?"));     // scritto prima di entrare: resta in attesa
+    s.callsign = QStringLiteral ("IC8TEM/P");
+    s.chatGroup = QStringLiteral ("2");
+    QVERIFY (chat.relogin (s));
+    QTRY_COMPARE (got.value (1), QByteArray {"IC8TEM/P\r\n"});
+    for (auto const * t : chat.findChildren<QTimer *> ()) QVERIFY (!t->isActive ());   // nessun tentativo in attesa
+    QTRY_COMPARE_WITH_TIMEOUT (got.value (1), QByteArray {"IC8TEM/P\r\n2\r\n"}, 5000);
+    QTest::qWait (300);
+    QVERIFY (!got.value (0).contains ("sked") && !got.value (1).contains ("sked"));
+    QCOMPARE (got.size (), 2);
   }
 };
 

@@ -1588,6 +1588,13 @@ add_test (NAME test_nbm_tx_window COMMAND test_nbm_tx_window)
 set_tests_properties (test_nbm_tx_window PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (17/12, voce 458): la pulizia dei file salvati tocca solo i nomi del programma
+# IC8TEM-Claude (31/12, voce 869): ultimi 10 minuti di audio
+add_executable (test_nbm_last10 test_nbm_last10.cpp)
+target_include_directories (test_nbm_last10 PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_last10 Qt5::Test)
+add_test (NAME test_nbm_last10 COMMAND test_nbm_last10)
+set_tests_properties (test_nbm_last10 PROPERTIES TIMEOUT 30)
+
 add_executable (test_nbm_saved_files test_nbm_saved_files.cpp)
 target_include_directories (test_nbm_saved_files PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_saved_files Qt5::Test)
@@ -2945,3 +2952,16 @@ if (NBM_NODE_EXECUTABLE)
   add_test (NAME test_nbm_confronto_notturno COMMAND ${NBM_NODE_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/confronto-notturno/prova.js)
   set_tests_properties (test_nbm_confronto_notturno PROPERTIES TIMEOUT 60)
 endif ()
+# IC8TEM-Claude (31/12, voce 882): configurazioni di WSJT-X importate come profili completi
+add_executable (test_nbm_wsjtx_profiles test_nbm_wsjtx_profiles.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_wsjtx_profiles PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_wsjtx_profiles wsjt_qt wsjt_cxx wsjt_fort_common Boost::log_setup Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_wsjtx_profiles COMMAND test_nbm_wsjtx_profiles)
+set_tests_properties (test_nbm_wsjtx_profiles PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (31/12, voce 865): fine della finestra comune della Luna (Q65 EME)
+add_executable (test_nbm_moon_end test_nbm_moon_end.cpp)
+target_include_directories (test_nbm_moon_end PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_moon_end Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_moon_end COMMAND test_nbm_moon_end)
+set_tests_properties (test_nbm_moon_end PROPERTIES TIMEOUT 30)

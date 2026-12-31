@@ -18247,6 +18247,18 @@ staat al in CALL3.TXT, wil je het vervangen?</translation>
         <translation>Wait and Pounce: zet «Wait-functies inschakelen» aan in Instellingen › Algemeen om het te gebruiken</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce blijft na elk station actief</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Na een QSO, of een station dat niet antwoordt of een ander werkt, wacht W&amp;P op de volgende CQ. Op de band al gewerkte stations worden overgeslagen. Het stopt als de aanroepen zonder QSO de tijd van de Tx-watchdog vullen. Zendt.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce uit: %1 aanroepen zonder QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Als ik CQ roep, iedereen antwoorden (ook al in het log, op deze of andere banden)</translation>
@@ -18869,6 +18881,18 @@ Dit kan niet ongedaan worden gemaakt.</translation>
         <translation>Q65, Bessel-metriek (smalle signalen)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>De laatste 10 minuten audio bewaren</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>De laatste 10 minuten opnieuw decoderen</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Map van de laatste 10 minuten…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>Instellingen van de afgelopen dagen…</translation>
     </message>
@@ -18915,6 +18939,10 @@ Dit kan niet ongedaan worden gemaakt.</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Other active alerts: %1</source>
         <translation>Andere actieve meldingen: %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 van %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
@@ -32384,6 +32412,10 @@ Staten die al in het log staan veranderen niet. Er wordt een kopie van het log b
         <translation>Samengesteld bericht SMSG (RR73 + rapport, zoals de Fox)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Meerdere TX-slots ook in FT4 (dezelfde grenzen als FT8, 100 Hz uit elkaar, zonder SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ in een vrij slot (zoals MSHV): met minder QSO&apos;s dan slots roept één vrij slot CQ</translation>
@@ -35485,6 +35517,10 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <translation>VHF en hoger, met transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Bezig met zenden: de wijziging gaat vanzelf in als de uitzending eindigt</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Alleen het geopende tabblad luistert. Elk tabblad bewaart zijn eigen kanalen en modes</translation>
     </message>
@@ -35583,6 +35619,18 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Alleen Q65: leest meer zwakke signalen met weinig Dopplerspreiding en vooraf onbekende roepnamen, gemarkeerd (B). Gebruikt iets meer CPU.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Bewaart op schijf alleen de audio die de laatste 10 minuten is ontvangen, op de huidige band en in de huidige mode: ongeveer 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Zet TX uit, leest de audio van de laatste 10 minuten opnieuw in de waterval en de decoder, en gaat dan terug naar ontvangst.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Opent de map met de WAV-bestanden van de laatste 10 minuten, om ze opnieuw te beluisteren.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

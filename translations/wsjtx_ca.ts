@@ -11275,6 +11275,18 @@ Canvia CQ: cap a una altra opció.</translation>
         <translation>W&amp;&amp;P</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce continua armat després de cada estació</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Després d&apos;un QSO, o d&apos;una estació que no respon o en treballa una altra, W&amp;P espera el CQ següent. Les estacions ja treballades a la banda se salten. S&apos;atura quan les crides sense QSO omplen el temps del watchdog de TX. Transmet.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce apagat: %1 crides sense QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Quan crido CQ, respon a tothom (també als que ja són al log, en aquesta o altres bandes)</translation>
@@ -22402,6 +22414,10 @@ Indicatiu, SNR en dB, distància o país, azimut, minuts enrere. ⧉ obre la lli
         <translation>Altres avisos actius: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 de %2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Transmissió no iniciada</translation>
     </message>
@@ -23116,6 +23132,18 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65, mètrica de Bessel (senyals estrets)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Conserva els últims 10 minuts d&apos;àudio</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Torna a descodificar els últims 10 minuts</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Carpeta dels últims 10 minuts…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -33233,6 +33261,10 @@ Els estats que ja són al registre no canvien. Es conserva una còpia del regist
         <translation>Sense desbloqueig s&apos;apliquen els límits de LZ2HV: només 1 slot a les subbandes d&apos;HF, en Q65 i en VHF Europa, i només protocol estàndard. Amb «FT8 Activity» activat: 1 slot i sense SMSG. Amb més slots (FT8) la potència es reparteix entre ells, com el Fox.</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Diversos slots de TX també en FT4 (mateixos límits que FT8, a 100 Hz l&apos;un de l&apos;altre, sense SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ en un slot lliure (com MSHV): amb menys QSO que slots, un slot lliure crida CQ</translation>
@@ -36257,6 +36289,10 @@ Fitxer › Configuració › Freqüències (fes clic aquí per obrir-la).</trans
     <message>
         <source>VHF and up, with transverter</source>
         <translation>VHF i superiors, amb transvertidor</translation>
+    </message>
+    <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>En transmissió: el canvi comença sol quan acaba la transmissió</translation>
     </message>
     <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
@@ -41165,6 +41201,18 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Només Q65: llegeix més senyals febles amb poc eixamplament Doppler i indicatius no coneguts abans, marcats (B). Fa servir una mica més de CPU.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Conserva al disc només l&apos;àudio rebut en els últims 10 minuts, a la banda i el mode en ús: uns 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Apaga la TX, rellegeix l&apos;àudio dels últims 10 minuts a la cascada i al descodificador, i torna a l&apos;escolta.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Obre la carpeta amb els fitxers WAV dels últims 10 minuts, per tornar-los a escoltar.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
