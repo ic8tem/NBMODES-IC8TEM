@@ -23376,6 +23376,10 @@ Until the file is back, decoding does not start.</source>
         <source>1 day</source>
         <translation>1 день</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Декодер остановлен: ни декодирования, ни передачи, пока он не запустится снова. Журнал и радио продолжают работать.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

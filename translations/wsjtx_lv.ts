@@ -23036,6 +23036,10 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>1 day</source>
         <translation>1 diena</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekoders ir apturēts: kamēr tas atkal nesāk darboties, nav ne dekodēšanas, ne raidīšanas. Žurnāls un radio turpina darboties.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

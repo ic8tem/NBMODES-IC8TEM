@@ -23157,6 +23157,10 @@ Enquanto o ficheiro não voltar, a descodificação não arranca.</translation>
         <source>1 day</source>
         <translation>1 dia</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>O descodificador está parado: sem descodificação nem transmissão até voltar a arrancar. O log e o rádio continuam a funcionar.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

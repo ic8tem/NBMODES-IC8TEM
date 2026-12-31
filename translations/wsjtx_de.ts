@@ -23596,6 +23596,10 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>1 day</source>
         <translation>1 Tag</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Der Decoder steht: keine Dekodierung und keine Aussendung, bis er wieder startet. Log und Funkgerät arbeiten weiter.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

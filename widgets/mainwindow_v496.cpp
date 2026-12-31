@@ -117,33 +117,91 @@ void MainWindow::nbmDecoderExitRestart (int tries)
 
 // IC8TEM-Claude (18/12, voce 496, revisione): il decoder nuovo non riesce a partire dopo un'uscita da solo (es. memoria
 // che manca su un PC da 4 GB). Prima: messaggio sull'avvio e chiusura di NBMODES; ora altri tentativi dopo 5, 15 e 60 s,
-// poi il comportamento di prima. Vero se il guasto e' stato preso qui
+// poi nbmDecoderStaysDown (voce 929). Vero se il guasto e' stato preso qui
 bool MainWindow::nbmDecoderReplacementFailed (DecoderBackend::Failure const& failure)
 {
   using Kind = DecoderBackend::Failure::Kind;
   bool const startup = Kind::StartError == failure.kind || Kind::StartExit == failure.kind
     || Kind::StartTimeout == failure.kind || Kind::HandshakeInvalid == failure.kind
-    || Kind::HandshakeRefused == failure.kind || Kind::HandshakeMalformed == failure.kind;
+    || Kind::HandshakeRefused == failure.kind || Kind::HandshakeMalformed == failure.kind
+    || Kind::StopFailed == failure.kind || Kind::StateUnavailable == failure.kind;   // voce 929
   if (!startup || !m_nbmDecExitPending || m_closing || m_automated_test) return false;
   auto const delay = nbm::decrestart::startRetryDelayMs (++m_nbmDecStartRetries);
   if (delay <= 0)
     {
       LOG_WARN ("DECODER: non riparte neanche al tentativo " << m_nbmDecStartRetries
-                << " (tipo " << int (failure.kind) << ", codice " << failure.code << "): messaggio come prima");
+                << " (tipo " << int (failure.kind) << ", codice " << failure.code << ")");
       m_nbmDecExitPending = false;
-      return false;
+      // con il file bloccato dal sistema lo spiega il popup del file mancante, che ha gia' «Riprova»
+      if (nbmDecoderFileMissing (failure)) return true;
+      nbmDecoderStaysDown (failure);
+      return true;
     }
   LOG_WARN ("DECODER: il decoder nuovo non e' partito (tipo " << int (failure.kind) << ", codice " << failure.code
             << ", " << failure.reason.toStdString () << "), nuovo tentativo fra " << delay / 1000 << " s");
-  // IC8TEM-Claude (22/12, voce 551, seconda revisione): fuori da Windows si arriva qui anche con un decoder fermato da
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): si arriva qui anche con un decoder fermato da
   // NBMODES (bloccato sotto carico) e uno nuovo che non e' ancora partito: «si e' chiuso da solo: riavviato» diceva il
   // contrario. Nel riquadro rosso, che si vede in ogni vista; lo toglie il decoder pronto (nbmV496Setup)
-  if (nbm::decrestart::retriesOnAutomaticRestart ())
-    nbmShowAlert (QStringLiteral ("decoder"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Decoder Error"), tr ("The decoder did not start: new attempt in %1 s").arg (delay / 1000));
-  else
-    showStatusMessage (tr ("Decoder closed by itself: restarted"));
+  nbmShowAlert (QStringLiteral ("decoder"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Decoder Error"), tr ("The decoder did not start: new attempt in %1 s").arg (delay / 1000));
   QTimer::singleShot (delay, this, [this] {nbmDecoderExitRestart (0);});
   return true;
+}
+
+// IC8TEM-Claude (1/1/2027, voce 929, IC8TEM: «poi NBMODES resta aperto con TX ferma e pulsante «Riprova»»): prima, finite le
+// riprove, NBMODES si chiudeva e con lui il log aperto e il collegamento con la radio. Ora si ferma solo la TX (senza decoder si
+// chiamerebbe alla cieca) e niente la riaccende finche' il decoder non torna. «Riprova» sta nel messaggio, che non blocca la
+// finestra, e nel riquadro rosso, che per questo avviso non si chiude: se no non ci sarebbe piu' modo di riprovare
+void MainWindow::nbmDecoderStaysDown (DecoderBackend::Failure const& failure)
+{
+  using Kind = DecoderBackend::Failure::Kind;
+  QString reason = Kind::StopFailed == failure.kind ? tr ("The decoder subprocess could not be stopped.")
+    : tr ("The decoder did not start after %1 attempts.").arg (nbm::decrestart::kStartRetries + 1);
+  if (!failure.reason.isEmpty ()) reason += QLatin1Char {'\n'} + failure.reason;
+  if (failure.code) reason += QStringLiteral (" (0x%1)").arg (quint32 (failure.code), 8, 16, QLatin1Char {'0'});
+  auto const detail = m_decoderBackend->failureDetail (reason).trimmed ();
+  LOG_ERROR ("DECODER: fermo dopo tutte le riprove, NBMODES resta aperto senza decodifica: "
+             << detail.simplified ().toStdString ());
+  nbmMessageStopTx (tr ("Decoder Error"));
+  m_nbmDecoderDown = true;
+  m_nbmDecStartRetries = 0;
+  nbmClearAlert (QStringLiteral ("decoder"), true);   // anche se l'operatore aveva chiuso quello delle riprove
+  nbmShowAlert (QStringLiteral ("decoder"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Decoder Error"),
+                tr ("The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working."),
+                nbm::alerts::kFrontMs);
+  // fuori dal segnale del processo, che puo' arrivare dentro restart ()
+  QTimer::singleShot (0, this, [this, detail] {
+      if (!m_closing && nbmDecoderRetryOffered ()) nbmDecoderDownBox (detail);
+    });
+}
+
+void MainWindow::nbmDecoderDownBox (QString const& detail)
+{
+  if (m_nbmDecoderDownBox) m_nbmDecoderDownBox->close ();
+  auto * box = new QMessageBox {QMessageBox::Warning, tr ("Decoder Error"),
+                                tr ("The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.")
+                                + QStringLiteral ("\n\n") + detail, QMessageBox::NoButton, this};
+  m_nbmDecoderDownBox = box;
+  box->setObjectName (QStringLiteral ("nbmDecoderDownBox"));
+  box->setTextFormat (Qt::PlainText);   // la coda dello stderr
+  box->setAttribute (Qt::WA_DeleteOnClose);
+  box->setAttribute (Qt::WA_ShowWithoutActivating);   // chi sta scrivendo nel log non preme niente per sbaglio
+  box->setWindowModality (Qt::NonModal);
+  auto * again = box->addButton (tr ("Retry"), QMessageBox::AcceptRole);
+  box->setEscapeButton (box->addButton (QMessageBox::Close));
+  connect (again, &QPushButton::clicked, this, [this] {QTimer::singleShot (0, this, [this] {nbmDecoderRetry ();});});
+  if (m_splash && m_splash->isVisible ()) m_splash->hide ();
+  box->show ();
+}
+
+// «Riprova»: un tentativo subito e, se non va, di nuovo dopo 5, 15 e 60 s (requestDecoderRestart arma le riprove)
+void MainWindow::nbmDecoderRetry ()
+{
+  if (m_closing || !nbmDecoderRetryOffered ()
+      || m_decoderBackend->restartInProgress () || m_decoderBackend->available ()) return;
+  LOG_INFO ("DECODER: nuovo tentativo chiesto dall'operatore");
+  if (m_nbmDecoderDownBox) m_nbmDecoderDownBox->close ();
+  // il riquadro resta: con wsprd al lavoro il tentativo aspetta, e se non va serve ancora «Riprova»
+  nbmDecoderExitRestart (0);
 }
 
 // IC8TEM-Claude (22/12, voce 604, revisione): decoder fuori uso, messaggio che aspetta l'operatore e poi chiusura. Con
@@ -254,7 +312,7 @@ bool MainWindow::nbmTxOnOrStarting () const
 // la finestra senza exec (): il pedale rimetteva la portante sull'antenna guasta con l'avviso ancora aperto
 bool MainWindow::nbmTxHeldByMessage () const
 {
-  return nbm::txmsg::refused (m_nbmDecoderLost, m_nbmTxMessages + (m_swrWarning ? 1 : 0));
+  return nbm::txmsg::refused (m_nbmDecoderLost || m_nbmDecoderDown, m_nbmTxMessages + (m_swrWarning ? 1 : 0));
 }
 
 // WAV del periodo (gli ultimi m_TRperiod secondi di dec_data.d2, come «Salva tutto»), scritto fuori dalla finestra.
@@ -451,7 +509,7 @@ namespace
 }
 
 // IC8TEM-Claude (22/12, voce 551, seconda revisione): il sistema non ha avviato un eseguibile che c'e', durante un riavvio
-// automatico: prima le riprove, poi il popup (nbm::decrestart::retryBeforeMissingPopup; su Windows sempre falso)
+// automatico: prima le riprove, poi il popup (nbm::decrestart::retryBeforeMissingPopup)
 bool MainWindow::nbmDecoderStartRefused (DecoderBackend::Failure const& failure) const
 {
   auto const exe = nbm::decmissing::exeFile (failure.program, nbmWindows);
@@ -599,7 +657,10 @@ void MainWindow::nbmV496Setup ()
       if (m_nbmDecExitPending) LOG_INFO ("DECODER: ripartito dopo l'uscita da solo o il riavvio automatico");   // voce 551
       m_nbmDecExitPending = false;
       m_nbmDecStartRetries = 0;
-      if (nbm::decrestart::retriesOnAutomaticRestart ()) nbmClearAlert (QStringLiteral ("decoder"));   // voce 551
+      if (m_nbmDecoderDown) LOG_INFO ("DECODER: di nuovo pronto dopo «Riprova»; la TX la riaccende l'operatore");   // voce 929
+      m_nbmDecoderDown = false;
+      if (m_nbmDecoderDownBox) m_nbmDecoderDownBox->close ();
+      nbmClearAlert (QStringLiteral ("decoder"));   // voce 551
       if (!m_nbmMissingFile.isEmpty ())
         {
           LOG_INFO ("DECODER: il file che mancava e' tornato, decoder pronto");

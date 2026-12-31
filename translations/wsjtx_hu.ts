@@ -23355,6 +23355,10 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <source>1 day</source>
         <translation>1 nap</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>A dekóder leállt: amíg újra el nem indul, nincs dekódolás és nincs adás. A napló és a rádió tovább működik.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

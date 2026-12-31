@@ -221,13 +221,9 @@ void TestDecoderProcessSupervisor::missingHandshakeFailsAtTheFiveSecondDeadline 
   QCOMPARE (harness.supervisor.phase (), DecoderProcessSupervisor::Phase::Failed);
   QCOMPARE (harness.transport.startupFailures, 1);
   QCOMPARE (harness.ready.count (), 0);
-  // IC8TEM-Claude (22/12, voce 551): fuori da Windows l'avvio dopo aspetta il doppio; decoder pronto, da capo
+  // IC8TEM-Claude (22/12, voce 551; voce 929: anche su Windows): l'avvio dopo aspetta il doppio; decoder pronto, da capo
   QCOMPARE (harness.supervisor.startLimit (), 5000);
-#ifdef Q_OS_WIN
-  QCOMPARE (harness.supervisor.currentStartLimit (), 5000);
-#else
   QCOMPARE (harness.supervisor.currentStartLimit (), 10000);
-#endif
   harness.supervisor.markReady ();
   QCOMPARE (harness.supervisor.currentStartLimit (), 5000);
 }
@@ -406,6 +402,14 @@ void TestDecoderProcessSupervisor::restartWithoutReplacementStateFails ()
   QCOMPARE (harness.failures.count (), exits + 1);
   QCOMPARE (harness.failure (exits).kind, Kind::StateUnavailable);
   QCOMPARE (harness.launched.count (), 1);
+
+  // IC8TEM-Claude (1/1/2027, voce 929): NBMODES resta aperto, quindi il tentativo dopo deve poter partire
+  QVERIFY (!harness.supervisor.restartInProgress ());
+  QFile::remove (harness.transport.stopFile);
+  harness.transport.stopCooperates = false;
+  harness.transport.replacementAvailable = true;
+  harness.supervisor.restart ();
+  QTRY_COMPARE_WITH_TIMEOUT (harness.ready.count (), 2, 20000);
 }
 
 void TestDecoderProcessSupervisor::closeStopsACooperativeDecoderWithoutEscalation ()

@@ -24324,6 +24324,10 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>1 day</source>
         <translation>1 dag</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekoderen er stoppet: ingen dekodning og ingen sending, før den starter igen. Log og radio virker stadig.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

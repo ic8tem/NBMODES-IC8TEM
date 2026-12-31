@@ -23032,6 +23032,10 @@ Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner he
         <source>1 day</source>
         <translation>1 dag</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekoderen er stoppet: ingen dekoding og ingen sending før den starter igjen. Logg og radio virker fortsatt.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

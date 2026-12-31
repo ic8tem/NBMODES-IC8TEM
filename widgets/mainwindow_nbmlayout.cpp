@@ -2537,7 +2537,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     err->setTextInteractionFlags (Qt::TextBrowserInteraction);
     err->hide ();
     // voce 479: «Dettagli» apre il debug di Hamlib e lascia il riquadro dov'e'. Voce 594: chiuso questo si vede quello dopo
-    connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {if (link != QLatin1String ("catdetails")) nbmCloseShownAlert ();});
+    connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {if (link != QLatin1String ("catdetails") && link != QLatin1String ("decoderretry")) nbmCloseShownAlert ();});
+    // IC8TEM-Claude (1/1/2027, voce 929): decoder fermo dopo tutte le riprove. Fuori dal clic: il riquadro cambia testo
+    connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {
+        if (link == QLatin1String ("decoderretry")) QTimer::singleShot (0, this, [this] {nbmDecoderRetry ();});
+      });
     // IC8TEM-Claude (9/12, voce 31): al posto della finestra «Rig Control Error» il riquadro porta alle Impostazioni
     connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {
         // IC8TEM-Claude (17/12, voce 479, IK0LYL, FTDX-10): il riquadro mostra solo la frase dell'errore; il debug grezzo
@@ -9052,7 +9056,8 @@ void MainWindow::nbmRefreshAlerts ()
     + t.toHtmlEscaped ().replace ('\n', "<br>");
   if (a->catLinks)
     html += link ("catdetails", tr ("Details")) + link ("settings", tr ("Settings")) + link ("catsearch", tr ("Find CAT settings..."));
-  html += link ("close", tr ("close"));
+  if (a->key == QLatin1String ("decoder") && nbmDecoderRetryOffered ()) html += link ("decoderretry", tr ("Retry"));   // voce 929: non si chiude
+  else html += link ("close", tr ("close"));
   auto const others = mk.alerts.waiting (now);
   QString const tip = others.isEmpty () ? QString {} : tr ("Other active alerts: %1").arg (others.join (QStringLiteral (", ")));
   if (banner->toolTip () != tip) banner->setToolTip (tip);

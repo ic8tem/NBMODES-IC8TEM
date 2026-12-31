@@ -23044,6 +23044,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>يوم واحد</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>توقف برنامج فك الترميز: لا فك ترميز ولا إرسال حتى يعمل من جديد. يستمر السجل والراديو في العمل.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -24332,6 +24332,10 @@ Hasta que el archivo vuelva, la decodificación no arranca.</translation>
         <source>1 day</source>
         <translation>1 día</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>El decodificador está detenido: sin decodificación ni transmisión hasta que vuelva a arrancar. El log y la radio siguen funcionando.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

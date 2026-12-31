@@ -23032,6 +23032,10 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <source>1 day</source>
         <translation>1 dagur</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Afkóðarinn er stöðvaður: engin afkóðun og engin sending fyrr en hann fer aftur í gang. Dagbók og talstöð virka áfram.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

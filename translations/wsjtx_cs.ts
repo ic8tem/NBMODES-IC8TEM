@@ -23035,6 +23035,10 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <source>1 day</source>
         <translation>1 den</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekodér je zastaven: dokud se znovu nespustí, nedekóduje se ani nevysílá. Deník a rádio fungují dál.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

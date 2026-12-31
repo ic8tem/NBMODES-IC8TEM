@@ -23029,6 +23029,10 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>1 day</source>
         <translation>1 hari</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekoder berhenti: tidak ada dekode dan tidak ada pancaran sampai dekoder berjalan lagi. Log dan radio tetap bekerja.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

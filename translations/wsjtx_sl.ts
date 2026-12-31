@@ -22444,6 +22444,10 @@ Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ o
         <source>1 day</source>
         <translation>1 dan</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekoder je ustavljen: dokler se znova ne zažene, ni dekodiranja ne oddajanja. Dnevnik in radio delujeta naprej.</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>

@@ -23032,6 +23032,10 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <source>1 day</source>
         <translation>1 dag</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>De decoder staat stil: geen decodering en geen uitzending totdat hij weer start. Log en radio blijven werken.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

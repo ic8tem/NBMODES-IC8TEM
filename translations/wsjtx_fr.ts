@@ -23154,6 +23154,10 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <source>1 day</source>
         <translation>1 jour</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Le décodeur est arrêté : ni décodage ni émission tant qu&apos;il n&apos;a pas redémarré. Le journal et la radio continuent de fonctionner.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

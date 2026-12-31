@@ -23692,6 +23692,10 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <source>1 day</source>
         <translation>1 dzień</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekoder jest zatrzymany: brak dekodowania i nadawania, dopóki nie uruchomi się ponownie. Dziennik i radio działają dalej.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -24711,6 +24711,10 @@ Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elen
         <source>1 day</source>
         <translation>1 giorno</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Il decoder è fermo: niente decodifica e niente trasmissione finché non riparte. Log e radio continuano a funzionare.</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>

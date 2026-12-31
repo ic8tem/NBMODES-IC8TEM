@@ -8024,7 +8024,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     {
       ui->DecodeButton->setChecked (false);
       // voce 496 pezzo 4: decoder fermo perche' manca un file, la scritta fissa nella barra lo dice gia'
-      if (m_nbmMissingFile.isEmpty ()) showStatusRefusal (tr ("Decoder is starting; decode request skipped."));
+      if (m_nbmMissingFile.isEmpty () && !m_nbmDecoderDown) showStatusRefusal (tr ("Decoder is starting; decode request skipped."));
       return;
     }
   if (!m_dataAvailable || m_TRperiod == 0.0)
@@ -8900,15 +8900,14 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
   // IC8TEM-Claude (18/12, voce 496, revisione): il decoder rilanciato dopo un'uscita da solo che non parte si riprova
   // (5, 15, 60 s) invece di chiudere il programma (widgets/mainwindow_v496.cpp)
   // voce 496 pezzo 4 (IC8TEM: «Spiego cosa fare»): decoder o sua DLL mancante (antivirus): popup, niente riprove
-  // IC8TEM-Claude (22/12, voce 551, seconda revisione): fuori da Windows anche il primo avvio che supera il tempo (Mac
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): anche il primo avvio che supera il tempo (Mac
   // carico, disco lento, controllo di macOS sui file nuovi) usa le riprove 5/15/60 s invece di chiudere NBMODES; e un
   // avvio rifiutato dal sistema con il file al suo posto si riprova prima di dire «file mancante o bloccato»
   if (Kind::StartTimeout == failure.kind)
     nbm::decrestart::armOnAutomaticRestart (m_nbmDecExitPending, m_nbmDecStartRetries);
   bool const refused = nbmDecoderStartRefused (failure);
   if (!refused && nbmDecoderFileMissing (failure)) return;
-  if (nbmDecoderReplacementFailed (failure)) return;
-  if (refused && nbmDecoderFileMissing (failure)) return;
+  if (nbmDecoderReplacementFailed (failure)) return;   // voce 929: finite le riprove il popup o «Riprova», mai la chiusura
   switch (failure.kind)
     {
     case Kind::StartError:
@@ -8922,9 +8921,7 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
       return;
     case Kind::StartTimeout:
       if (m_closing || !m_valid) return;   // IC8TEM-Claude (20/12, voce 551): come StartError e StartExit
-      failDecoderStartup (m_nbmDecStartRetries > 1 && nbm::decrestart::retriesOnAutomaticRestart ()
-                            ? tr ("The decoder did not start after %1 attempts.").arg (m_nbmDecStartRetries)   // voce 551
-                            : tr ("The decoder did not complete its startup handshake within thirty seconds."));
+      failDecoderStartup (tr ("The decoder did not complete its startup handshake within thirty seconds."));
       return;
     case Kind::HandshakeInvalid:
       if (m_closing || !m_valid) return;   // voce 551
@@ -8977,30 +8974,11 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
       }
       return;
     case Kind::StopFailed:
-      LOG_ERROR ("DECODER: il decoder non si e' fermato per il riavvio: chiusura del programma");
-      m_valid = false;   // voce 604: prima del messaggio, come qui sotto. Un secondo guasto ne apriva un altro sopra
-      nbmDecoderLostStopTx ();
-      MessageBox::critical_message (this, tr ("Decoder Error"),
-                                    tr ("The decoder subprocess could not be stopped.")
-                                    + QStringLiteral ("\n\n") + tr ("NBMODES will now close."));   // voce 651
-      QTimer::singleShot (0, this, SLOT (close ()));
-      return;
     case Kind::StateUnavailable:
-      // IC8TEM-Claude (19/12, voce 543, IK0LYL su macOS: «il programma è terminato all'improvviso»): qui la finestra si
-      // chiudeva senza una parola e senza una riga nel registro. Ora la riga c'e' e, a programma aperto, anche il perche'
-      LOG_ERROR ("DECODER: lo stato condiviso del decoder non si puo' preparare per il riavvio: chiusura del programma");
-      {
-        // m_valid spento prima della finestra modale (revisione): il suo ciclo di eventi non deve rientrare qui
-        bool const tell = !m_closing && m_valid && isVisible ();
-        m_valid = false;
-        if (tell)
-          {
-            nbmDecoderLostStopTx ();   // voce 604
-            MessageBox::critical_message (this, tr ("Decoder Error"),
-                                        tr ("The decoder could not be restarted (its shared memory could not be prepared). "
-                                            "NBMODES will close: start it again and use Report a problem."));
-          }
-      }
+      // IC8TEM-Claude (1/1/2027, voce 929): arrivano solo durante un riavvio, quindi li prende nbmDecoderReplacementFailed:
+      // riprove, poi NBMODES resta aperto. Qui solo le prove automatiche e la chiusura
+      LOG_ERROR ("DECODER: riavvio non riuscito (tipo " << int (failure.kind) << "): chiusura del programma");
+      m_valid = false;
       QTimer::singleShot (0, this, SLOT (close ()));
       return;
     case Kind::Unresponsive:
@@ -9345,7 +9323,7 @@ void MainWindow::requestDecoderRestart (QString const& reason)
   if (DecodeOwner::Wsprd == m_decodeOwner) return;
 
   logDecoderAbnormalClear (reason);
-  // IC8TEM-Claude (20/12, voce 551): fuori da Windows anche il riavvio automatico (decoder bloccato sotto carico,
+  // IC8TEM-Claude (20/12, voce 551; voce 929: anche su Windows): il riavvio automatico (decoder bloccato sotto carico,
   // pubblicazione fallita...) usa le riprove 5/15/60 s se il sostituto non parte, invece di chiudere NBMODES
   nbm::decrestart::armOnAutomaticRestart (m_nbmDecExitPending, m_nbmDecStartRetries);
   m_decoderBackend->restart ();

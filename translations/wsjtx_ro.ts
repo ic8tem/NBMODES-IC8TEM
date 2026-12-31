@@ -23035,6 +23035,10 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>1 day</source>
         <translation>1 zi</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Decodorul este oprit: fără decodare și fără emisie până când repornește. Jurnalul și radioul funcționează în continuare.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

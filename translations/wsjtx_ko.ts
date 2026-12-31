@@ -23029,6 +23029,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>1일</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>디코더가 멈췄습니다. 다시 시작될 때까지 디코딩과 송신을 하지 않습니다. 로그와 무전기는 계속 작동합니다.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

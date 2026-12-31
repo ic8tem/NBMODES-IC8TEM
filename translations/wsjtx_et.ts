@@ -23161,6 +23161,10 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>1 day</source>
         <translation>1 päev</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekooder on peatunud: kuni see uuesti käivitub, ei dekodeerita ega saadeta. Logi ja raadio töötavad edasi.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

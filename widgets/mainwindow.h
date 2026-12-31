@@ -4090,6 +4090,13 @@ private:
   void nbmDecoderExitRestart (int tries);
   void nbmDecoderExitWav ();
   bool nbmDecoderReplacementFailed (DecoderBackend::Failure const& failure);
+  // IC8TEM-Claude (1/1/2027, voce 929): finite le riprove NBMODES resta aperto, senza decoder e con la TX ferma
+  void nbmDecoderStaysDown (DecoderBackend::Failure const& failure);
+  void nbmDecoderDownBox (QString const& detail);
+  void nbmDecoderRetry ();
+  bool nbmDecoderRetryOffered () const {return m_nbmDecoderDown && !m_nbmDecExitPending;}
+  bool m_nbmDecoderDown {false};              // finche' il decoder non e' di nuovo pronto la TX non si accende
+  QPointer<QMessageBox> m_nbmDecoderDownBox;
   // IC8TEM-Claude (18/12, voce 496 pezzo 4, IC8TEM: «Spiego cosa fare»): decoder che manca (antivirus)
   bool nbmDecoderFileMissing (DecoderBackend::Failure const& failure);
   bool nbmDecoderStartRefused (DecoderBackend::Failure const& failure) const;   // IC8TEM-Claude (22/12, voce 551)

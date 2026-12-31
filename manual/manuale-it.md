@@ -7176,6 +7176,9 @@ l'elenco, con le voci dei lavori fra parentesi.
 ### Decoder, file e finestre
 
 - **Il decoder si chiude** (voce 496): riparte da solo.
+- **Il decoder non riparte** (voce 929, dalla 1.19.0): NBMODES riprova dopo 5, 15 e 60 secondi, anche su Windows. Se non basta
+  resta aperto: log e radio funzionano, ma non decodifica e non trasmette. Premi **Riprova** nella finestra o nel riquadro
+  rosso. Quando il decoder è ripartito, **Abilita TX** lo riaccendi tu.
 - **Decoder rimasto acceso** (voce 549, dopo la 1.12.0): se NBMODES si chiude di colpo, anche su macOS e Linux il decoder
   finisce da solo in pochi secondi. Se all'avvio dopo ce n'è ancora uno, NBMODES parte lo stesso e non chiude i programmi
   degli altri (WSJT-X, JTDX, un altro NBMODES).

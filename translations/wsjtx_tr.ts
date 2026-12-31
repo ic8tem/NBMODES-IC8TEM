@@ -23155,6 +23155,10 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>1 day</source>
         <translation>1 gün</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Kod çözücü durdu: yeniden başlayana kadar kod çözme ve gönderme yok. Kayıt defteri ve telsiz çalışmaya devam ediyor.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

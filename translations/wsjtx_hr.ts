@@ -23164,6 +23164,10 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>1 day</source>
         <translation>1 dan</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekoder je zaustavljen: nema dekodiranja ni odašiljanja dok se ponovno ne pokrene. Dnevnik i radio rade dalje.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

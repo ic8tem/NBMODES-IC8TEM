@@ -23035,6 +23035,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>1 d.</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekoderis sustabdytas: kol jis vėl nepasileis, nebus nei dekodavimo, nei perdavimo. Žurnalas ir radijas veikia toliau.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

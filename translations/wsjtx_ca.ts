@@ -23538,6 +23538,10 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>1 day</source>
         <translation>1 dia</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>El descodificador està aturat: sense descodificació ni transmissió fins que torni a arrencar. El registre i la ràdio continuen funcionant.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

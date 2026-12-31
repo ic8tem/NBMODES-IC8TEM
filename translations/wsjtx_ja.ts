@@ -24197,6 +24197,10 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>1 day</source>
         <translation>1日</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>デコーダーが停止しています。再び起動するまで、デコードも送信も行いません。ログと無線機は引き続き使えます。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
