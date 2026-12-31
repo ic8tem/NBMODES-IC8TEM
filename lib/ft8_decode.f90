@@ -3,6 +3,7 @@ module ft8_decode
   use nbm_srcstat, only: nbm_src_note   ! IC8TEM-Claude (6/12): benchmark dei decoder (passate 1-3)
   use nbm_plaus, only: nbm_plaus_ok     ! IC8TEM-Claude (16/12): righe false di b8 in aggiunta
   use nbm_ft8_phase_pass, only: fp_pass,fp_line,FP_MAXNEW   ! voce 888
+  use nbm_ft8_dxlist, only: dx_pass,dx_result               ! voce 914
   use nbm_blank, only: nbm_blank_real   ! voce 370: impulsi azzerati o riparati, comune a FT8, FT4 e Q65
   use decoder_engine_types, only: ft8_signal_evidence
 
@@ -180,7 +181,8 @@ contains
     type(ft8_signal_evidence) :: evidence
     type(pack77_state), pointer :: codec
     type(fp_line), allocatable :: fpl(:)   ! voce 888
-    integer :: nfpl
+    integer :: nfpl,ndx                    ! ndx, dxr: voce 914
+    type(dx_result) :: dxr
     real, allocatable :: dd_p2(:)          ! IC8TEM-Claude (9/12, voce 1): residuo all'inizio della passata 2
     call this%initialize()
     associate(dd=>this%dd,dd1=>this%dd1,nutc0=>this%nutc0, &
@@ -477,6 +479,7 @@ contains
             if(plog.lt.-147.0) qual=0.16
             call this%callback(sync,nsnr,xdt,fbest,msg37,iaptype,qual,evidence)
             call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in the a7 table
+            la8=.false.                          ! voce 914: il DX e' gia' letto
          endif
       endif
    endif
@@ -489,8 +492,14 @@ contains
       call timer('ft8phase',0)
       call fp_pass(dd,nfa,nfb,nfqso,allmessages,ndecodes,codec,fpl,nfpl,nbm_phase_seconds())
       call timer('ft8phase',1)
+      ! voce 914: il DX in QSO confrontato con le sue risposte possibili (sigla a0); ndx 2 = sicura, 1 = al limite
+      ndx=0
+      if(lft8apon .and. la8) call dx_pass(dd,nfqso,mycall12,hiscall12,                                  &
+           [allmessages(1:ndecodes),pack(fpl(1:nfpl)%msg,.not.fpl(1:nfpl)%limite)],                    &
+           [f1_save(1:ndecodes),pack(fpl(1:nfpl)%freq,.not.fpl(1:nfpl)%limite)],codec,dxr,ndx)
       do i=1,nfpl
          if(.not.associated(this%callback)) exit
+         if(ndx.gt.0 .and. fpl(i)%limite .and. fpl(i)%msg.eq.dxr%msg) cycle
          xdt=fpl(i)%dt-0.5
          if(emedelay.ne.0) xdt=xdt+2.0
          ! voce 910: -99 = riga al limite, «?» nella riga (decoder_callbacks.f90); non entra nella memoria della a7
@@ -498,6 +507,8 @@ contains
               merge(-99.0,1.0,fpl(i)%limite),fpl(i)%evidence)
          if(.not.fpl(i)%limite) call ft8_a7_save(jseq,xdt,fpl(i)%freq,fpl(i)%msg)
       enddo
+      if(ndx.gt.0 .and. associated(this%callback)) call this%callback(10.0,nint(dxr%snr),dxr%dt-0.5+       &
+           merge(2.0,0.0,emedelay.ne.0),dxr%freq,dxr%msg,20,merge(1.0,-99.0,ndx.eq.2),dxr%evidence)
    endif
 
    end associate

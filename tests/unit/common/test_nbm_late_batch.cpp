@@ -308,6 +308,16 @@ private slots:
     QVERIFY (!atLimit (line ("JM1LIK 9A7Y RR73", " (L)")));
     QVERIFY (!atLimit (line ("JM1LIK 9A7Y RR73", "? a1")));      // a priori: come prima
     QVERIFY (!atLimit (line ("JM1LIK 9A7Y RR73", "? a1 (L)")));
+    // voce 914: risposta del DX trovata dal confronto diretto; al limite si vede soltanto, sicura guida come le altre tardive
+    QVERIFY (atLimit (line ("IC8TEM JA1XYZ RR73", "? a0")));
+    QVERIFY (atLimit (line ("IC8TEM JA1XYZ RR73", "? a0 (L)")));
+    QVERIFY (atLimit (line ("IC8TEM <PJ4/K1ABC> -12", "? a0 (L)")));
+    QVERIFY (!atLimit (line ("IC8TEM JA1XYZ RR73", "  a0 (L)")));
+    QVERIFY (dxCompared (line ("IC8TEM JA1XYZ RR73", "? a0")));
+    QVERIFY (dxCompared (line ("IC8TEM JA1XYZ RR73", "  a0 (L)")));
+    QVERIFY (!dxCompared (line ("IC8TEM JA1XYZ RR73", "  a8 (L)")));
+    QVERIFY (!dxCompared (line ("IC8TEM JA1XYZ RR73", "?")));
+    QCOMPARE (lateNorm ("IC8TEM <JA1XYZ> RR73                ? a0 (L)"), QStringLiteral ("IC8TEM JA1XYZ RR73"));
     for (auto const& m : {"JM1LIK 9A7Y RR73", "R3ICO F5AUI +03", "IN3ADG OZ3AAF R-08", "BA6CC RA6YZ LN04", "CQ M8SFC IO91", "CQ EG26XMAS IM99", "IK4PLU PE1BOL 73"})
       QVERIFY2 (atLimitShape (m), m);
     // le sei del banco che il rumore ha portato sopra lo zero, e altre forme rare

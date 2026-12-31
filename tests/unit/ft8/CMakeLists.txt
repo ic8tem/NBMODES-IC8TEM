@@ -219,3 +219,13 @@ target_compile_options (test_nbm_ft8_phase PRIVATE
   $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
 add_test (NAME test_nbm_ft8_phase COMMAND test_nbm_ft8_phase)
 set_tests_properties (test_nbm_ft8_phase PROPERTIES TIMEOUT 120)
+
+# NBMODES-IC8TEM (voce 914, 31/12): DX in QSO, confronto diretto con le sue risposte possibili
+add_executable (test_nbm_ft8_dxlist
+  test_nbm_ft8_dxlist.f90)
+target_include_directories (test_nbm_ft8_dxlist PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft8_dxlist)
+target_compile_options (test_nbm_ft8_dxlist PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft8_dxlist COMMAND test_nbm_ft8_dxlist)
+set_tests_properties (test_nbm_ft8_dxlist PROPERTIES TIMEOUT 120)
