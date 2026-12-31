@@ -699,7 +699,7 @@ private Q_SLOTS:
     QVERIFY (main.contains ("? nbm::dualLineForMe (decodedtext.string (), m_config.my_callsign ()) : QString {}; if (!dual.isEmpty ())"));
     QVERIFY (!main.contains ("<([^>]+)>\\s*([+-]\\d+)?"));   // una regola sola per le righe doppie
     QVERIFY (!main.contains (",m_rptRcvd)") && !main.contains (", m_rptRcvd)"));
-    QVERIFY (main.contains ("!nbmStar && (m_nbmLateLine || !m_nbmSecondChannelLine)) nbmTakeReport (decodedtext);"));
+    QVERIFY (main.contains ("!nbmStar && !(m_nbmLateLine && nbmMsDoubt) && (m_nbmLateLine || !m_nbmSecondChannelLine)) nbmTakeReport (decodedtext);"));
     // il registro non dice che una riga tardiva guida la sequenza dove si vede soltanto
     QVERIFY (main.contains ("bool const drives = SpecOp::FOX != now.specOp && now.autoEnabled && now.autoSequenceEnabled; "
                             "LOG_INFO (\"FASE TARDIVA: riga per il QSO in corso, \" << (drives ? \"guida la sequenza: \" : \"solo mostrata: \")"));
