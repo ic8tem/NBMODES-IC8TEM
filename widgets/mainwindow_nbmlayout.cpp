@@ -514,13 +514,13 @@ namespace
       else setFixedSize (72, 12);
     }
   protected:
-    void paintEvent (QPaintEvent *) override
     bool event (QEvent * e) override
     {
       if (upright_ && e->type () == QEvent::ToolTip)   // i dB di adesso, senza riscriverli dodici volte al secondo
         setToolTip (QCoreApplication::translate ("MainWindow", "Audio level") + QStringLiteral (": %1 dB").arg (int (*db_ + 0.5f)));
       return QWidget::event (e);
     }
+    void paintEvent (QPaintEvent *) override
     {
       QPainter p {this};
       // IC8TEM-Claude (5/12, tema scuro): pista nel colore del tema scuro (proprieta' nbmTrack, messa da
@@ -528,7 +528,6 @@ namespace
       auto const track = property ("nbmTrack").value<QColor> ();
       p.fillRect (rect (), track.isValid () ? track : QColor {0xe0, 0xe0, 0xe0});
       float const v = std::max (0.f, std::min (90.f, *db_));
-      int const w = int (width () * v / 90.f);
       if (upright_)
         {
           int const h = int (height () * v / 90.f), top = int (height () * 0.72);
@@ -536,14 +535,15 @@ namespace
           if (h > top) p.fillRect (0, height () - h, width (), h - top, QColor {0xe0, 0x20, 0x20});
           return;
         }
+      int const w = int (width () * v / 90.f);
       int const green = int (width () * 0.72);
       p.fillRect (0, 0, std::min (w, green), height (), QColor {0x1e, 0xc0, 0x1e});
       if (w > green) p.fillRect (green, 0, w - green, height (), QColor {0xe0, 0x20, 0x20});
     }
   private:
     float const * db_;
-  };
     bool upright_;
+  };
 
   // IC8TEM-Claude (5/12, tema scuro): pulsante «Caccia W&P+». Sui temi chiari e su WSJT-X classico gli
   // stessi colori di prima (spento bianco con scritta blu, acceso blu pieno); sui temi scuri spento nel
@@ -700,8 +700,8 @@ struct MainWindow::NbmMockup
   QPointer<QCheckBox> hopActive;
   QPointer<QLabel> hopNow;
   QPointer<QWidget> wsprLevel;
-  QPointer<QLabel> wsprLevelLabel;
   QPointer<QWidget> jtdxLevel;   // voce 880: il livello sottile accanto a Vol TX, quando lo strumento non ci sta
+  QPointer<QLabel> wsprLevelLabel;
   QList<qint64> wsprTxSlots;   // inizio (ms UTC) delle mie trasmissioni WSPR
   bool wspr {false};
   bool wsprBuilt {false};
@@ -8958,6 +8958,8 @@ void MainWindow::nbmShowFreqRefused (QString const& reason)
                 tr ("Rig Control Error"), reason, tci ? nbm::alerts::kFrontMs : 0);
 }
 
+bool MainWindow::nbmHasAlert (QString const& key) const {return m_nbmMock && m_nbmMock->alerts.has (key);}
+
 void MainWindow::nbmClearAlert (QString const& key, bool retry)
 {
   if (!m_nbmMock) return;
@@ -10808,12 +10810,12 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                   if (c->text () != text) c->setText (text);
                 }
               ui->signal_meter_widget->setVisible (!narrow && pulled < 2 && !nbmIsMsMode ());   // nei modi MS c'e' la barretta (nbmRefreshMockup)
+              if (auto * lv = m_nbmMock->jtdxLevel.data ()) lv->setVisible ((narrow || pulled > 1) && !nbmIsMsMode ());   // voce 880
               // IC8TEM-Claude (30/12): il minimo si rifa' ogni volta. Preso una volta sola all'ingresso, contava ancora la testata della
               // vista di prima, con «Bypass»: venendo dalla normale restava 368 px invece di 295, e in MSK144 a 1024 px «Nominativo DX»
               // era tagliato; partendo gia' in JTDX no
               int const bandLow = std::min (w49, nbmBandPaneMinWidth (ui->decodedTextBrowser, band, true));
               setMin (band, narrow ? std::min (bandLow, total * 36 / 100) : bandLow);
-              if (auto * lv = m_nbmMock->jtdxLevel.data ()) lv->setVisible ((narrow || pulled > 1) && !nbmIsMsMode ());   // voce 880
               // la griglia in alto ha cinque colonne uguali: comandano «Nominativo DX», l'orologio e «Ricercati, Nascondi, Colore»
               nbmJtdxNarrowTop (tight);
               // IC8TEM-Claude (30/12): col pulsante «DX» corto la prima colonna si stringeva e il nominativo non si leggeva intero
@@ -15732,10 +15734,10 @@ void MainWindow::nbmBuildMainMenu ()
             manual->setText (tr ("NBMODES manual…") + (f1 ? QStringLiteral ("\tF1") : QString {}));
           });
     }
-  connect (automation, &QMenu::aboutToShow, this, fill);
-  fill ();
   // voce 868: anche il pacchetto per l'assistenza in fondo a ☰, accanto al manuale; in Aiuto resta la stessa voce
   if (auto * bundle = findChild<QAction *> (QStringLiteral ("nbmActSupportBundle"))) root->addAction (bundle);
+  connect (automation, &QMenu::aboutToShow, this, fill);
+  fill ();
   if (m_nbmMock && m_nbmMock->compactMenuBtn) m_nbmMock->compactMenuBtn->setMenu (root);
   nbmApplyMenuRow ();   // voce 568
   // IC8TEM-Claude (16/12, voce 402): pulsante con lo stato Fox/Hound, nella barra in alto e nella riga della compatta
@@ -16312,6 +16314,7 @@ void MainWindow::nbmLevel (float db, float peakDb)
     }
   if (m_nbmMock) m_nbmMock->lastDb = db;
   if (m_nbmMock && m_nbmMock->wsprLevel && m_nbmMock->wsprLevel->isVisible ()) m_nbmMock->wsprLevel->update ();
+  if (m_nbmMock && m_nbmMock->jtdxLevel && m_nbmMock->jtdxLevel->isVisible ()) m_nbmMock->jtdxLevel->update ();   // voce 880
   if (!m_nbmMock || !m_nbmMock->msBar || !m_nbmMock->msBar->isVisible ()) return;
   // 0 dB della barra MS = 30 dB della scala di WSJT-X (rumore di fondo consigliato)
   m_nbmMock->msBar->set (db - 30.f, peakDb - 30.f);
@@ -16319,7 +16322,6 @@ void MainWindow::nbmLevel (float db, float peakDb)
 
 void MainWindow::nbmTciAgcFeed (float db, float peakDb)
 {
-  if (m_nbmMock && m_nbmMock->jtdxLevel && m_nbmMock->jtdxLevel->isVisible ()) m_nbmMock->jtdxLevel->update ();   // voce 880
   // IC8TEM-Claude (9/12, voce 91, proposta di IZ0JNY): «Consenti a NBMODES di regolare l'AGC».
   // Solo con la radio TCI collegata e la spunta accesa; la decisione è in Audio/NbmTciAgc.hpp:
   // media del periodo, isteresi attorno a 30 dB, un passo ogni N periodi, periodi con TX scartati.
@@ -21361,10 +21363,10 @@ void MainWindow::nbmApplySdrConfig (bool restart, bool operatorRetry)
   auto const nbmRxNow = qint64 (m_operatingFrequency.rx ());
   bool const sdrHere = nbm::satband::sdrReaches (double (nbmRxNow), nbmSdrLoHz (nbmRxNow))
     && (!nbmRs44Dial (nbmRxNow) || nbmSdrMainRx ());   // voce 660: su RS-44 l'operatore puo' volere la radio
-  m_nbmSdrMain = nbmSdrMainRx ();
-  m_nbmSdrMainLo = nbmSdrLoHz (nbmRxNow);
   // voce 872: ha ricevuto lui fino ad adesso. Se resta il KiwiSDR, nbmHeardByKiwi lo sa gia'
   if (nbm::spotgate::isKiwi (m_nbmSdrBackend) && m_nbmSdrMain == 1) m_nbmKiwiEnd = nbm::power::uptimeMs ();
+  m_nbmSdrMain = nbmSdrMainRx ();
+  m_nbmSdrMainLo = nbmSdrLoHz (nbmRxNow);
   c["enabled"] = m_settings->value ("NBM/Sdr/Enabled", false).toBool () && sdrHere;
   c["backend"] = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
   c["device"] = m_settings->value ("NBM/Sdr/Device").toString ();
@@ -22459,11 +22461,11 @@ void MainWindow::nbmWideWatch ()
       connect (m_nbmWide.data (), &nbm::WideWatch::spotted, this,
                [this] (QString utc, double rf, int db, QString message, QString mode) {
           // voce 579: la frequenza e' dell'SDR, non del CAT; voce 596: tranne con l'I/Q diretto dell'IC-7610
-          if (!m_nbmWide || !m_nbmWide->pskReporting () || !m_config.psk_reporter_open () || !nbmWideDialTrue ()
-              || qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;
           // voce 872: niente spot con le orecchie di un KiwiSDR
-          // decodifiche incerte (a priori, '?') come isLowConfidence: non si segnalano
+          if (!m_nbmWide || !m_nbmWide->pskReporting () || !m_config.psk_reporter_open () || !nbmWideDialTrue ()
               || nbm::spotgate::isKiwi (m_nbmSdrBackend)
+              || qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;
+          // decodifiche incerte (a priori, '?') come isLowConfidence: non si segnalano
           static QRegularExpression const unsure {"\\?|\\sa[0-9]+$"};
           if (unsure.match (message).hasMatch ()) return;
           QString call, grid;

@@ -2217,6 +2217,7 @@ private:
   void nbmShowFreqRefused (QString const& reason);   // la radio ha rifiutato la frequenza
   // il motivo non c'e' piu': si vede l'avviso dopo, se ce n'e' uno. retry: l'operatore riprova, l'esito si dice subito
   void nbmClearAlert (QString const& key, bool retry = false);
+  bool nbmHasAlert (QString const& key) const;
   void nbmCloseShownAlert ();                // «chiudi» dell'operatore
   void nbmDropAlerts (bool hold = false);    // solo per le prove: riquadro vuoto; hold: gli avvisi veri restano fuori
   void nbmRefreshAlerts ();
@@ -2458,25 +2459,24 @@ private:
   bool nbmJtdxViewOn () const;   // voce 478: vista JTDX (ha la sua barra di stato)
   void nbmModeBandRowsSetup ();
   bool nbmSmallMore () const;             // voce 740: schermo piccolo e «Piu' decodifiche sullo schermo piccolo» acceso
-  void nbmSmallMoreSetup ();
   void nbmQ65Averages (int even, int odd);   // voce 866 (mainwindow_v862.cpp)
   bool nbmHeardByKiwi () const;   // voce 872
   qint64 m_nbmKiwiEnd {-1};       // quando la ricezione principale ha lasciato il KiwiSDR (uptimeMs)
+  void nbmSmallMoreSetup ();
+  void nbmZoomDecodes (int step);         // voce 863: Ctrl e rotella (+1, -1), Ctrl+0 (0)
+  void nbmDecodeFontOnly (QFont const&);
+  int m_nbmDecodeZoom {0};                // punti in piu' del carattere delle Impostazioni
+  QTimer * m_nbmZoomTimer {nullptr};
   void nbmSmallMoreApply ();              // dopo un cambio della voce di menu
   int nbmCompactRightWidth (int total);   // voce 740: larghezza di serie della colonna destra della compatta (0 = il minimo)
   bool nbmMaCardWanted () const;          // voce 740: la scheda Multi Answer si vuole vedere in questa vista
   void nbmLegendPlace ();                 // legenda in basso e scarto NTP (in basso o nella barra blu)
   void nbmApplyMenuRow ();                 // voce 568
   QPointer<QAction> m_nbmMenuRowAct;       // Vista › Voci del menu in orizzontale
-  void nbmQ65Averages (int even, int odd);   // voce 866 (mainwindow_v862.cpp)
   // operatorRetry (voce 830): l'operatore ha confermato la sorgente, si riprova anche un KiwiSDR che ha rifiutato
   void nbmApplySdrConfig (bool restart, bool operatorRetry = false);
   // voce 392, revisione della sera punto 9: stato di TX alla sorgente SDR appena cambia (-1 = mai mandato)
   void nbmSdrTxNotify ();
-  void nbmZoomDecodes (int step);         // voce 863: Ctrl e rotella (+1, -1), Ctrl+0 (0)
-  void nbmDecodeFontOnly (QFont const&);
-  int m_nbmDecodeZoom {0};                // punti in piu' del carattere delle Impostazioni
-  QTimer * m_nbmZoomTimer {nullptr};
   int m_nbmSdrTxSent {-1};
   double m_nbmSdrDial {0};
   double m_nbmSdrShift {0};            // voce 565: radio meno frequenza mostrata (transverter, Doppler), per l'I/Q dell'IC-7610
@@ -2795,6 +2795,7 @@ private:
   void nbmV741HuntMenu (QWidget * w);
   void nbmV741ModeMenu (QComboBox * modes);
   void nbmV741WatchdogMenu ();
+  void nbmV862Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_finestre_viste)
   void nbmV827Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_lotw_rimandi_*)
   void nbmV741Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_comandi_viste)
   // IC8TEM-Claude (29/12, voce 815): i comandi di una o due viste sole, in tutte (widgets/mainwindow_v815.cpp)
