@@ -23040,6 +23040,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 QSO bíða í röðinni og eru send þegar þú lagar eQSL-stillingarnar eða við næstu ræsingu.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Einnig leiðrétt í sendingarröðinni: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Leiðrétt QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Leiðrétt í dagbókinni: %1.
+
+Senda aftur til %2?
+
+Ef ranga útgáfan er þegar á netinu skaltu fyrst eyða henni handvirkt á vefnum: annars verður hún þar áfram eða vefurinn telur þá réttu tvítekna.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

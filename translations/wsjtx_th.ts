@@ -23037,6 +23037,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 QSO ยังอยู่ในคิวและจะถูกส่งเมื่อคุณแก้การตั้งค่า eQSL หรือเมื่อเริ่มโปรแกรมครั้งถัดไป</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>แก้ไขในคิวอัปโหลดด้วย: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO ที่แก้ไขแล้ว</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>แก้ไขในล็อกแล้ว: %1
+
+ส่งอีกครั้งไปยัง %2 หรือไม่?
+
+หากฉบับที่ผิดออนไลน์อยู่แล้ว ให้ลบด้วยตนเองบนเว็บไซต์ก่อน มิฉะนั้นจะยังอยู่ที่นั่น หรือเว็บไซต์จะถือว่าฉบับที่ถูกเป็นรายการซ้ำ</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

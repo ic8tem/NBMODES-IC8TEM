@@ -23384,6 +23384,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 QSO остаются в очереди и будут отправлены после исправления настроек eQSL или при следующем запуске.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Исправлено и в очереди отправки: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Исправленное QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Исправлено в журнале: %1.
+
+Отправить снова в %2?
+
+Если неверная версия уже на сайте, сначала удалите её там вручную: иначе она останется или сайт примет правильную за дубликат.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

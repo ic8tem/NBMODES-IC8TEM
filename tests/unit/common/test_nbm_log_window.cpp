@@ -5,6 +5,7 @@
 #include <QAction>
 #include <QApplication>
 #include <QHeaderView>
+#include <QLineEdit>
 #include <QLockFile>
 #include <QMessageBox>
 #include <QPushButton>
@@ -179,6 +180,39 @@ private Q_SLOTS:
     a->trigger ();
     QCOMPARE (got, (QStringList {"All 2 / 1", "40m 1 / 0", "20m 1 / 1", "CO 40m W", "OH 20m C"}));
     QCOMPARE (read (), before);
+  }
+
+  // voce 940: la correzione arriva al programma solo se il log e' stato scritto e qualcosa e' davvero cambiato
+  void correctedQsoIsReported ()
+  {
+    nbm::LogWindow::Hooks h;
+    nbm::qsofix::Pairs got;
+    int calls = 0;
+    h.corrected = [&] (nbm::qsofix::Pairs const& p, bool group) {got = p; ++calls; QVERIFY (!group);};
+    QSettings s {dir_.filePath ("prova.ini"), QSettings::IniFormat};
+    nbm::LogWindow w {path_, &s, h};
+    auto * t = w.findChild<QTableWidget *> ();
+    auto edit = [t] (QString const& call, QString const& to) {
+        int row = 0;
+        while (row < t->rowCount () && t->item (row, 3)->text () != call) ++row;
+        QVERIFY (row < t->rowCount ());
+        QTimer::singleShot (50, t, [to] {
+            auto * d = qobject_cast<QDialog *> (QApplication::activeModalWidget ());
+            QVERIFY (d);
+            d->findChildren<QLineEdit *> ().first ()->setText (to);
+            d->accept ();
+          });
+        Q_EMIT t->cellDoubleClicked (row, 0);
+      };
+    edit ("I12AA", "I12AA");
+    QCOMPARE (calls, 0);
+    edit ("I12AA", "I12BB");
+    QCOMPARE (calls, 1);
+    QCOMPARE (got.size (), 1);
+    QCOMPARE (callOf (got[0].first), QString {"I12AA"});
+    QCOMPARE (callOf (got[0].second), QString {"I12BB"});
+    QVERIFY (onDisk ().contains ("I12BB"));
+    QVERIFY (!onDisk ().contains ("I12AA"));
   }
 
   void bigDeletionsHaveTheirOwnCopies ()

@@ -23155,6 +23155,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 QSO:na ligger kvar i kön och skickas när du rättar eQSL-inställningarna eller vid nästa start.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Även rättat i uppladdningskön: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO:n</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Rättat QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Rättat i loggen: %1.
+
+Skicka igen till %2?
+
+Om den felaktiga versionen redan är online, ta först bort den för hand på webbplatsen: annars blir den kvar, eller så tar webbplatsen den rätta för en dubblett.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

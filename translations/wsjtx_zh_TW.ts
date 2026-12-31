@@ -23801,6 +23801,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 QSO 保留在佇列中，更正 eQSL 設定後或下次啟動時傳送。</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>上傳佇列中也已更正：%1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 個 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>已更正的 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>日誌中已更正：%1。
+
+重新傳送到 %2？
+
+如果錯誤版本已在網上，請先在網站上手動刪除：否則它會留在那裡，或者網站會把正確的當作重複。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -6163,6 +6163,17 @@ The rules come from **Club Log Universal Listener** by IK2JUB, rewritten:
 
 With **sub-profiles** every QSO is sent with its own callsign (STATION_CALLSIGN); see «Sub-profiles per callsign».
 
+### QSO corrected in the log
+
+When you correct a QSO in the log window (item 940, from 1.19):
+
+- if it is still in an upload queue it is corrected there too, and the wrong version is not sent;
+- for the other services you have on, NBMODES asks once whether to send it again. The question does not block the program;
+- NBMODES deletes nothing online: remove the wrong version **by hand** on the site **before** answering Yes. On LoTW QSOs cannot be
+  removed: the wrong one simply stays unconfirmed.
+
+With **Fill in the missing US states…** there is one question for all the QSOs, and the suggested answer is No.
+
 ### Common mistakes
 
 - **Credentials refused**: uploading stops and **only one** warning appears, which does not block the window (you may be

@@ -2941,6 +2941,14 @@ add_executable (test_nbm_eqsl_queue test_nbm_eqsl_queue.cpp
 target_include_directories (test_nbm_eqsl_queue PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
 target_link_libraries (test_nbm_eqsl_queue wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
 add_test (NAME test_nbm_eqsl_queue COMMAND test_nbm_eqsl_queue)
+# IC8TEM-Claude (1/1/2027, voce 940): QSO corretto nel log mentre aspetta in coda o e' in viaggio
+add_executable (test_nbm_qso_fix test_nbm_qso_fix.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmLogUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogBatchUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKeychain.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmLotwAuto.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_qso_fix PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_qso_fix wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
+add_test (NAME test_nbm_qso_fix COMMAND test_nbm_qso_fix)
+set_tests_properties (test_nbm_qso_fix PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
 set_tests_properties (test_nbm_eqsl_queue PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
 add_executable (test_nbm_lotw_auto test_nbm_lotw_auto.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmLotwAuto.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogBatchUpload.cpp

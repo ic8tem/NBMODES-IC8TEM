@@ -27,6 +27,7 @@
 #include <functional>
 
 #include "widgets/NbmLogUploadPolicy.hpp"
+#include "widgets/NbmQsoFix.hpp"
 
 class QNetworkAccessManager;
 
@@ -49,6 +50,10 @@ namespace nbm
     void setMyCall (QString const& call);
     // record ADIF di un QSO appena registrato: si mette in coda e parte appena le regole lo permettono
     void submit (QString const& adifRecord);
+    // voce 940: gli stessi QSO, gia' corretti nel log, di nuovo a un servizio solo (se e' acceso); lo chiede l'operatore
+    void resend (Service s, QStringList const& records);
+    // voce 940: QSO corretto nel log. Se e' in coda si corregge li'; torna i servizi accesi che non l'avevano in coda
+    QList<Service> correct (QString const& from, QString const& to);
     void retryQueued ();
     int queued (Service s) const {return lane (s).queue.size ();}
     static QString service (Service s)
@@ -72,12 +77,17 @@ namespace nbm
       bool on {false};
       uploadpolicy::State state;
       bool stoppedForCredentials {false};
+      qsofix::Flight flight;     // voce 940: quanti QSO in testa sono in viaggio, e le correzioni arrivate intanto
       QByteArray refusedPrint;   // impronta (SHA-256) delle credenziali rifiutate, mai le credenziali
     };
     Lane& lane (Service s) {return lanes_[int (s)];}
     Lane const& lane (Service s) const {return lanes_[int (s)];}
     QStringList& queue (Service s) {return lane (s).queue;}
     void resumeIfChanged (Service s);
+    void enqueue (Service s, QString const& record);
+    void leave (Service s, int count);
+    bool landed (Service s);
+    void again (Service s);
     Creds credentials (Service s) const;
     static QByteArray print (Creds const& c);
     QString url (Service s, bool batch, bool token = false) const;

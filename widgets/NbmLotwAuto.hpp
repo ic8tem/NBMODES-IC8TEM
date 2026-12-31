@@ -17,6 +17,8 @@
 #include <QTimer>
 #include <QVector>
 
+#include "widgets/NbmQsoFix.hpp"
+
 class QTemporaryFile;
 
 namespace nbm
@@ -92,6 +94,8 @@ namespace nbm
     void setBusyCheck (std::function<bool ()> f) {busy_ = std::move (f);}
     // myCall: vale se il record non ha STATION_CALLSIGN. Un QSO di un altro nominativo non si firma con questa posizione
     void submit (QString const& adifRecord, QString const& myCall);
+    // voce 940: QSO corretto nel log; vero se era in coda e adesso e' corretto anche li'
+    bool correct (QString const& from, QString const& to);
     int queued () const {return queue_.size ();}
     bool stopped () const {return state_.stopped;}
     static QString stationCall (QString const& adifRecord);   // vuoto se manca
@@ -101,6 +105,7 @@ namespace nbm
     Q_SIGNAL void failed (QString detail);                     // un avviso solo per serie di errori
   private:
     struct Entry {QString location, record;};
+    friend QString& textOf (Entry& e) {return e.record;}   // qsofix
     void pump ();
     void run ();
     void ended (int code, QString const& output);
@@ -113,6 +118,7 @@ namespace nbm
     QString tqsl_, location_, call_;
     lotwpolicy::State state_;
     int sent_ {0};
+    qsofix::Flight flight_;   // voce 940
     std::function<bool ()> busy_;
     QPointer<QProcess> process_;
     QTemporaryFile * file_ {nullptr};

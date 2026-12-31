@@ -23037,6 +23037,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 QSO tetap di antrean dan dikirim saat Anda memperbaiki pengaturan eQSL atau pada awal berikutnya.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Diperbaiki juga di antrean unggah: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO yang diperbaiki</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Diperbaiki di log: %1.
+
+Kirim lagi ke %2?
+
+Jika versi yang salah sudah daring, hapus dulu secara manual di situsnya: jika tidak, versi itu tetap ada, atau situs menganggap yang benar sebagai duplikat.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

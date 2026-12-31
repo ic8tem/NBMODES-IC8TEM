@@ -23044,6 +23044,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 QSO paliek rindā un tiek nosūtīti, kad izlabojat eQSL iestatījumus vai nākamajā palaišanā.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Izlabots arī augšupielādes rindā: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Izlabots QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Izlabots žurnālā: %1.
+
+Sūtīt vēlreiz uz %2?
+
+Ja kļūdainā versija jau ir tiešsaistē, vispirms izdzēsiet to vietnē ar roku: citādi tā tur paliks vai vietne pareizo uzskatīs par dublikātu.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

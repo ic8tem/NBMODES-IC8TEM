@@ -23546,6 +23546,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 Els QSO queden a la cua i s&apos;envien quan corregiu la configuració d&apos;eQSL o en el pròxim inici.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Corregits també a la cua d&apos;enviament: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO corregit</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Corregit al registre: %1.
+
+Tornar a enviar a %2?
+
+Si la versió incorrecta ja és en línia, primer esborreu-la a mà al lloc web: si no, s&apos;hi queda, o el lloc pren la correcta per un duplicat.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

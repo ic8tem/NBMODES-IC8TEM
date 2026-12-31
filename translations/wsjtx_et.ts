@@ -23169,6 +23169,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 QSO-d jäävad järjekorda ja saadetakse, kui parandate eQSL-i seaded, või järgmisel käivitusel.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Parandatud ka üleslaadimise järjekorras: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO-d</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Parandatud QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Logis parandatud: %1.
+
+Saata uuesti: %2?
+
+Kui vale versioon on juba veebis, kustutage see enne saidil käsitsi: muidu jääb see sinna või peab sait õiget duplikaadiks.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

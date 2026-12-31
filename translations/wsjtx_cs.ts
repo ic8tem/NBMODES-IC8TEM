@@ -23043,6 +23043,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 QSO zůstávají ve frontě a odešlou se po opravě nastavení eQSL nebo při příštím spuštění.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Opraveno i ve frontě odesílání: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Opravené QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Opraveno v deníku: %1.
+
+Odeslat znovu na %2?
+
+Je-li chybná verze už online, nejprve ji na webu ručně smažte: jinak tam zůstane, nebo web vezme správnou jako duplikát.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

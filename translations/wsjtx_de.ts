@@ -23604,6 +23604,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 Die QSOs bleiben in der Warteschlange und werden gesendet, wenn die eQSL-Einstellungen korrigiert sind oder beim nächsten Start.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Auch in der Upload-Warteschlange korrigiert: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSOs</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Korrigiertes QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Im Log korrigiert: %1.
+
+Erneut an %2 senden?
+
+Ist die falsche Fassung schon online, löschen Sie sie zuerst von Hand auf der Website: sonst bleibt sie dort, oder die Website hält die richtige für ein Duplikat.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

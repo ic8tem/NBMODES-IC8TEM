@@ -23037,6 +23037,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 QSO는 대기열에 남아 있으며 eQSL 설정을 고치거나 다음에 시작할 때 전송됩니다.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>업로드 대기열에서도 수정됨: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>수정된 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>로그에서 수정됨: %1.
+
+%2(으)로 다시 보낼까요?
+
+잘못된 버전이 이미 온라인에 있으면 먼저 사이트에서 직접 삭제하십시오. 그렇지 않으면 그대로 남거나 사이트가 올바른 것을 중복으로 처리합니다.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -24719,6 +24719,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 I QSO restano in coda e partono quando correggi le impostazioni di eQSL o al prossimo avvio.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Corretti anche nella coda di invio: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO corretto</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Corretto nel log: %1.
+
+Rimandarlo a %2?
+
+Se la versione sbagliata è già online, prima toglila a mano dal sito: altrimenti resta lì, o il sito prende quella giusta per un doppione.</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>

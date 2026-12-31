@@ -24205,6 +24205,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 QSO はキューに残り、eQSL の設定を直したとき、または次回起動時に送信されます。</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>アップロードキューでも修正しました: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>修正した QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>ログで修正しました: %1。
+
+%2 に再送信しますか？
+
+誤った版がすでにオンラインにある場合は、先にサイトで手動で削除してください。そうしないと残ったままになるか、正しい版が重複とみなされます。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

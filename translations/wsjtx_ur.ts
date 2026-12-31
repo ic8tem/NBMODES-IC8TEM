@@ -23040,6 +23040,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 QSO قطار میں رہتے ہیں اور eQSL کی ترتیبات درست کرنے پر یا اگلی بار چلانے پر بھیجے جاتے ہیں۔</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>اپ لوڈ قطار میں بھی درست کیے گئے: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>درست کیا گیا QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>لاگ میں درست کیا گیا: %1۔
+
+دوبارہ %2 کو بھیجیں؟
+
+اگر غلط نسخہ پہلے سے آن لائن ہے تو پہلے اسے سائٹ پر ہاتھ سے حذف کریں: ورنہ وہ وہیں رہے گا، یا سائٹ درست نسخے کو نقل سمجھے گی۔</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

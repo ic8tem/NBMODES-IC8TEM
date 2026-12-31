@@ -23040,6 +23040,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 De QSO&apos;s blijven in de wachtrij en worden verzonden als u de eQSL-instellingen verbetert of bij de volgende start.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Ook verbeterd in de uploadwachtrij: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO&apos;s</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Verbeterd QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Verbeterd in het log: %1.
+
+Opnieuw verzenden naar %2?
+
+Staat de foute versie al online, verwijder die dan eerst met de hand op de site: anders blijft ze staan, of ziet de site de juiste als een duplicaat.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

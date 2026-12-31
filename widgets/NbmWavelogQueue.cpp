@@ -63,6 +63,13 @@ namespace nbm
       pump ();
     }
 
+    bool Queue::correct (QString const& from, QString const& to)
+    {
+      if (!qsofix::replace (records_, flight_, from, to)) return false;
+      saveQueue (file_, records_);
+      return true;
+    }
+
     void Queue::pump ()
     {
       if (records_.isEmpty ()) return;
@@ -75,6 +82,8 @@ namespace nbm
       auto const now = QDateTime::currentMSecsSinceEpoch ();
       if (busy_ && now - busySinceMs_ < 120000) return;   // uno alla volta
       timer_->stop ();
+      if (qsofix::land (records_, flight_)) saveQueue (file_, records_);   // risposta mai arrivata
+      flight_.count = 1;
       busy_ = true;
       busySinceMs_ = now;
       cloudlog_->logQso (records_.first ().toUtf8 ());
@@ -92,6 +101,7 @@ namespace nbm
       switch (outcome (result.status, result.httpStatusCode, oddTries_))
         {
         case Outcome::Done:
+          flight_ = {};
           if (!records_.isEmpty ()) records_.removeFirst ();
           saveQueue (file_, records_);
           retries_ = 0;
@@ -100,7 +110,8 @@ namespace nbm
           pump ();
           break;
         case Outcome::Drop:
-          if (!records_.isEmpty ()) records_.removeFirst ();
+          // rifiutata la versione sbagliata, corretta mentre era in viaggio: adesso si prova quella giusta
+          if (!qsofix::land (records_, flight_) && !records_.isEmpty ()) records_.removeFirst ();
           saveQueue (file_, records_);
           oddTries_ = 0;
           message = tr ("QSO discarded: %1").arg (message);
@@ -108,6 +119,7 @@ namespace nbm
           pump ();
           break;
         case Outcome::Retry:
+          if (qsofix::land (records_, flight_)) saveQueue (file_, records_);
           Q_EMIT status (false, message, records_.size ());
           scheduleRetry ();
           break;

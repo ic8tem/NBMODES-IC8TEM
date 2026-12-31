@@ -23052,6 +23052,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 تبقى اتصالات QSO في قائمة الانتظار وتُرسل عند تصحيح إعدادات eQSL أو عند التشغيل التالي.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>صُحّح أيضًا في قائمة انتظار الرفع: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO مصحّح</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>صُحّح في السجل: %1.
+
+هل تريد الإرسال مجددًا إلى %2؟
+
+إذا كانت النسخة الخاطئة منشورة بالفعل، فاحذفها أولًا يدويًا من الموقع: وإلا بقيت هناك، أو اعتبر الموقع النسخة الصحيحة مكررة.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

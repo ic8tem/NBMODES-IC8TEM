@@ -23040,6 +23040,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 ה-QSO נשארים בתור ונשלחים כשתתקן את הגדרות eQSL או בהפעלה הבאה.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>תוקן גם בתור ההעלאה: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO מתוקן</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>תוקן ביומן: %1.
+
+לשלוח שוב אל %2?
+
+אם הגרסה השגויה כבר מקוונת, מחק אותה תחילה ידנית באתר: אחרת היא תישאר שם, או שהאתר יחשיב את הנכונה ככפולה.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -22452,6 +22452,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 QSO-ji ostanejo v vrsti in se pošljejo, ko popravite nastavitve eQSL, ali ob naslednjem zagonu.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Popravljeno tudi v vrsti za pošiljanje: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO-jev</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Popravljen QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Popravljeno v dnevniku: %1.
+
+Poslati znova na %2?
+
+Če je napačna različica že na spletu, jo najprej ročno izbrišite na strani: sicer ostane tam ali pa stran pravilno šteje za dvojnik.</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>

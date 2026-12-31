@@ -23040,6 +23040,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 Τα QSO μένουν στην ουρά και στέλνονται όταν διορθώσετε τις ρυθμίσεις του eQSL ή στην επόμενη εκκίνηση.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Διορθώθηκαν και στην ουρά αποστολής: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Διορθωμένο QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Διορθώθηκε στο ημερολόγιο: %1.
+
+Νέα αποστολή στο %2;
+
+Αν η λάθος έκδοση είναι ήδη online, διαγράψτε την πρώτα με το χέρι στον ιστότοπο: αλλιώς μένει εκεί, ή ο ιστότοπος θεωρεί τη σωστή διπλότυπη.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

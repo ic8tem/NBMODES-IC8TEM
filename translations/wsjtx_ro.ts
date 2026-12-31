@@ -23043,6 +23043,30 @@ The QSOs stay in the queue and are sent when you correct the eQSL settings or at
 
 QSO-urile rămân în coadă și pleacă după corectarea setărilor eQSL sau la următoarea pornire.</translation>
     </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Corectate și în coada de trimitere: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO-uri</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO corectat</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Corectat în log: %1.
+
+Se trimite din nou la %2?
+
+Dacă versiunea greșită este deja online, ștergeți-o întâi manual pe site: altfel rămâne acolo sau site-ul o ia pe cea corectă drept duplicat.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

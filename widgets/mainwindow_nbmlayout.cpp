@@ -6618,6 +6618,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           h.usState = [this] (QString const& call, QString const& grid) {
               return nbm::sureUsState (QStringLiteral ("K"), nbm::usState (*m_logBook.countries (), call, grid));
             };
+          h.corrected = [this] (nbm::qsofix::Pairs const& pairs, bool group) {nbmQsosCorrected (pairs, group);};   // voce 940
           m_nbmLogWindow = new nbm::LogWindow {m_config.adif_log_file_path (), m_settings, h, this};
           m_nbmLogWindow->show ();
         });

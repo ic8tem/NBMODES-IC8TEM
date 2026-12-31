@@ -2085,6 +2085,11 @@ private:
   void nbmClubLogToken ();
   void nbmLotwInstall (QMenu * menu);
   void nbmLotwSubmit (QString const& adif, QString const& call);
+  // voce 940: QSO corretti nella finestra Log (com'erano, come sono), code di invio e domanda per rimandarli
+  void nbmQsosCorrected (QList<QPair<QString, QString>> const& pairs, bool group);
+  void nbmResend (int target, QStringList const& records);
+  QPointer<QMessageBox> m_nbmFixBox;
+  QMap<int, QStringList> m_nbmFixAsk;
   void nbmLotwSetup ();
   void nbmFullCopyInstall ();
   // voce 869: ultimi 10 minuti di audio (mainwindow_v869.cpp)

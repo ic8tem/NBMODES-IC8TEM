@@ -11,6 +11,8 @@
 #include <QStringList>
 #include <functional>
 
+#include "widgets/NbmQsoFix.hpp"
+
 class QCheckBox;
 class QLabel;
 class QLineEdit;
@@ -34,6 +36,8 @@ namespace nbm
       std::function<void (int target, QStringList records)> upload;   // 0 Club Log, 1 QRZ, 2 eQSL, 3 LoTW (voce 57)
       std::function<bool (QString const& call)> isUsa;                                   // voce 858: stazione dei 50 stati
       std::function<QString (QString const& call, QString const& grid)> usState;         // stato sicuro oppure vuoto
+      // voce 940: QSO appena corretti (com'erano, come sono). group = tanti insieme: una domanda sola
+      std::function<void (qsofix::Pairs const& pairs, bool group)> corrected;
       std::function<void ()> fictChanged;                // azzeramento fittizio cambiato (vale anche per il «gia' lavorato»)
     };
     LogWindow (QString const& adifPath, QSettings * settings, Hooks hooks, QWidget * parent = nullptr);

@@ -102,6 +102,13 @@ namespace nbm
     pump ();
   }
 
+  bool LotwAuto::correct (QString const& from, QString const& to)
+  {
+    if (!qsofix::replace (queue_, flight_, from, to)) return false;
+    save ();
+    return true;
+  }
+
   void LotwAuto::save ()
   {
     if (queue_.isEmpty ()) {QFile::remove (queueFile_); return;}
@@ -153,6 +160,8 @@ namespace nbm
     while (records.size () < queue_.size () && records.size () < kMaxRecords && queue_[records.size ()].location == location)
       records << queue_[records.size ()].record;
     sent_ = records.size ();
+    flight_ = {};
+    flight_.count = sent_;
     delete file_;
     file_ = new QTemporaryFile {QDir::temp ().absoluteFilePath ("nbmodes-lotw-XXXXXX.adi")};
     auto const data = LogBatchUpload::adif (records).toUtf8 ();
@@ -193,6 +202,14 @@ namespace nbm
     file_ = nullptr;
     auto const o = outcome (code);
     apply (state_, o, clock_.elapsed ());
+    // voce 940: QSO corretti mentre TQSL lavorava: da qui in poi (di nuovo in coda, o messi da parte) valgono corretti
+    if (o == Outcome::Done) flight_ = {};
+    else if (o == Outcome::DoneSome)
+      {
+        for (auto it = flight_.newer.constBegin (); it != flight_.newer.constEnd (); ++it) if (it.key () < queue_.size ()) queue_[it.key ()].record = it.value ();
+        flight_ = {};
+      }
+    else if (qsofix::land (queue_, flight_)) save ();
     LOG_INFO ("LOTW automatico: TQSL codice " << code << " " << output.left (200).toStdString ());
     auto const detail = tr ("TQSL error %1: %2").arg (code).arg (output.left (160));
     switch (o)

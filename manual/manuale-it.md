@@ -6882,6 +6882,17 @@ Le regole vengono da **Club Log Universal Listener** di IK2JUB, riscritte:
 
 Con i **sottoprofili** ogni QSO parte col suo nominativo (STATION_CALLSIGN); vedi «Sottoprofili per nominativo».
 
+### QSO corretto nel log
+
+Quando correggi un QSO nella finestra del log (voce 940, dalla 1.19):
+
+- se è ancora in una coda di invio si corregge anche lì, e la versione sbagliata non parte;
+- per gli altri servizi accesi NBMODES chiede una volta sola se rimandarlo. La domanda non blocca il programma;
+- NBMODES non cancella niente online: la versione sbagliata toglila **a mano** dal sito **prima** di rispondere Sì. Su LoTW i QSO non si
+  possono togliere: quello sbagliato resta senza conferma.
+
+Con **Completa gli stati USA mancanti…** la domanda è una sola per tutti i QSO, e la risposta proposta è No.
+
 ### Errori comuni
 
 - **Credenziali rifiutate**: l'invio si ferma e compare **un solo** avviso, che non blocca la finestra (puoi essere in
