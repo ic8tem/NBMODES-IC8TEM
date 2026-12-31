@@ -187,7 +187,6 @@ private:
 
   qint32 m_waterfallAvg;
   qint32 m_nsps;
-  qint32 m_fMax;
   qint32 m_nSubMode;
   qint32 m_nsmo;
   qint32 m_Percent2DScreen;

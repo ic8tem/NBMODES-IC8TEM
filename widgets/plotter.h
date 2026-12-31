@@ -211,7 +211,6 @@ private:
   double m_callStripX0 {0.}, m_callStripX1 {0.};
   QVector<WaterfallCalls::Label> m_callLabels;
 
-  QAction * m_set_freq_action;
 
   bool    m_bScaleOK;
   bool    m_bCurrent;
@@ -316,7 +315,6 @@ private:
   qint32  m_dBStepSize;
   qint32  m_line;
   qint32  m_fSample;
-  qint32  m_xClick;
   qint32  m_nsps;
   qint32  m_Percent2DScreen;
   qint32  m_Percent2DScreen0;
@@ -338,7 +336,6 @@ private:
   qint32  m_lastMouseX;
   qint32  m_lastPaintedX;
   qint32  m_j;
-  char    m_sutc[6];
 
   WaterfallScale m_scale;
 

@@ -135,9 +135,6 @@ private slots:
 
 signals:
   void sendIqData(int, quint32, float*, bool);
-  void sendAudioData(int, quint32, float*);
-  void receiveIQ(bool,int);
-  void txAudioChrono(quint32);
   void txChronoDiagnostic (QString const& stage, qint64 bytes, qint64 expectedBytes);
   void tci_done1();
   void tci_done2();
