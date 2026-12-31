@@ -62,8 +62,7 @@ void MainWindow::nbmWantedToRight (nbm::WantedCopy c, DecodedText const& shown, 
   nbmRightBandSeparator (false);
   ui->decodedTextBrowser2->displayDecodedText (shown, m_config.my_callsign (), m_mode, m_config.DXCC (), m_logBook, nominalRxBand (),
                                                m_config.ppfx (), false, false, 0.0, false, -99, "", true, classification);
-  bool wantedSound {false}, dxSound {false};   // buttati: gli avvisi li da' la riga di sinistra
-  applyHighlighting (logic, ui->decodedTextBrowser2, false, wantedSound, dxSound, classification);
+  applyHighlighting (logic, ui->decodedTextBrowser2, false, classification);
 }
 
 void MainWindow::nbmWantedComplete ()

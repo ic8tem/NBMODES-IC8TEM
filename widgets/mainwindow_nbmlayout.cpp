@@ -6361,8 +6361,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                   bool f = false;
                   if (!applyFiltering (dt, f, &c)) continue;
                   displayDecodedTextLine (dt, line, QString {}, false, 0.f, false, c, nbmFilterHides (dt));
-                  bool pw = false, pd = false;
-                  applyHighlighting (dt, b, true, pw, pd, &c);
+                  applyHighlighting (dt, b, true, &c);
                 }
               QApplication::processEvents ();
               auto * sb = b->verticalScrollBar ();

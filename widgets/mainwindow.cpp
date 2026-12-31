@@ -5063,9 +5063,6 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
           }
       }
 
-      // mute audible alerts when callsign is on the Ignored List for MSK144
-      if (m_config.alert_Enabled() && !ui->cbBypass->isChecked() && deCall!="" && nbm_ignore_has(ignoreList, deCall)) m_muted = true;
-
       // voce 597: come le righe normali. Anche una riga tardiva puo' essere la prima che si vede del suo periodo, se i filtri
       // hanno tolto le altre: con «Nuovo periodo in alto» si scriveva sotto la parte visibile
       bool const writtenLeft = !nbmCqOnlyHides (decodedtext);
@@ -5129,14 +5126,14 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
           nbmCopy.goesRight = true;
           ui->decodedTextBrowser2->displayDecodedText (decodedtext, m_config.my_callsign (), m_mode, m_config.DXCC (),
             m_logBook, nominalRxBand (), m_config.ppfx (), false, false, 0.0, false, -99, "", m_muted);
-          applyHighlighting(decodedtext, ui->decodedTextBrowser2, false, play_Wanted, play_DXcall);
+          applyHighlighting(decodedtext, ui->decodedTextBrowser2, false);
       }
   }
   if (nbmLateRight)
     {
       ui->decodedTextBrowser2->displayDecodedText (decodedtext, m_config.my_callsign (), m_mode, m_config.DXCC (),
         m_logBook, nominalRxBand (), m_config.ppfx (), false, false, 0.0, false, -99, "", m_muted);
-      applyHighlighting (decodedtext, ui->decodedTextBrowser2, false, play_Wanted, play_DXcall);
+      applyHighlighting (decodedtext, ui->decodedTextBrowser2, false);
     }
   else nbmWantedToRight (nbmCopy, decodedtext, decodedtext);   // voce 794
 
@@ -5150,39 +5147,32 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
       if (m_config.highlight_orange() && deCall.size()>2
           && HighlightingRules::matchesCallsignPrefix(m_config.highlight_orange_callsigns(), deCall)) {
         ui->decodedTextBrowser->highlight_callsign(deCall, QColor(225,75,0), QColor(255,255,255), true);
-        if (m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
       }
       if (m_config.highlight_orange() && deGrid.size()>3 && m_config.highlight_orange_callsigns().contains(deGrid)) {
         ui->decodedTextBrowser->highlight_callsign(deGrid, QColor(225,75,0), QColor(255,255,255), true);
-        if (m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
       }
       if (m_config.highlight_blue() && deCall.size()>2
           && HighlightingRules::matchesCallsignPrefix(m_config.highlight_blue_callsigns(), deCall)) {
         ui->decodedTextBrowser->highlight_callsign(deCall, QColor(0,100,255), QColor(255,255,255), true);
-        if (m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
       }
       if (m_config.highlight_blue() && deGrid.size()>3 && m_config.highlight_blue_callsigns().contains(deGrid)) {
         ui->decodedTextBrowser->highlight_callsign(deGrid, QColor(0,100,255), QColor(255,255,255), true);
-        if (m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
       }
       // highlight directional calls
       if (tw.size () > 2) {
         if (m_config.highlight_orange() && tw[0]=="CQ"
             && HighlightingRules::matchesDirectionalCall(m_config.highlight_orange_callsigns(), tw[1])) {
           ui->decodedTextBrowser->highlight_callsign(tw[1], QColor(225,75,0), QColor(255,255,255), true);
-          if (m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted && tw[1]!="") play_Wanted = true;
         }
         if (m_config.highlight_blue() && tw[0]=="CQ"
             && HighlightingRules::matchesDirectionalCall(m_config.highlight_blue_callsigns(), tw[1])) {
           ui->decodedTextBrowser->highlight_callsign(tw[1], QColor(0,100,255), QColor(255,255,255), true);
-          if (m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted && tw[1]!="") play_Wanted = true;
         }
       }
       // highlight Whitelist entries
       if (ui->actionHighlight_Whitelist_entries->isChecked() && deCall.size()>2 &&
           MessageFilter::containsAny(deCall, m_config.whitelist_keywords())) {
         ui->decodedTextBrowser->highlight_callsign(deCall, QColor(170,0,127), QColor(255,255,255), true);
-        if (m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
       }
   }
 
@@ -5233,9 +5223,8 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
   }
 
   // Highlight DX Call/Grid for MSK144
-  if (!pounce && (m_config.highlight_DXcall () or m_config.alert_Enabled()) && (m_hisCall!="") && ((text.contains(nbmDxCallRegex (m_hisCall)[0]))
+  if (!pounce && m_config.highlight_DXcall () && (m_hisCall!="") && ((text.contains(nbmDxCallRegex (m_hisCall)[0]))
       || (decodedtext.string().contains("<...> " + m_hisCall))))  {
-    if (m_config.alert_Enabled() && m_config.alert_DXcall() && !m_muted) play_DXcall = true;
     if (m_config.highlight_DXcall()) {
       // repeated highlighting to override JTAlert
       ui->decodedTextBrowser->highlight_callsign(m_hisCall, QColor(255,0,0), QColor(255,255,255), true);
@@ -5244,13 +5233,9 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
       QTimer::singleShot (2500, this, [=] {ui->decodedTextBrowser->highlight_callsign(m_hisCall, QColor(255,0,0), QColor(255,255,255), true);});
     }
   }
-  if (!pounce && (m_config.highlight_DXgrid () or m_config.alert_Enabled()) && (m_hisGrid!="") && (decodedtext.string().contains(m_hisGrid.left(4))))  {
+  if (!pounce && m_config.highlight_DXgrid () && (m_hisGrid!="") && (decodedtext.string().contains(m_hisGrid.left(4))))  {
     if (m_config.highlight_DXgrid()) ui->decodedTextBrowser->highlight_callsign(m_hisGrid.left(4), QColor(0,0,200), QColor(255,255,255), true);
-    if (m_config.alert_Enabled() && m_config.alert_DXcall() && !m_muted) play_DXcall = true;
   }
-  playDecodeAlertSound(play_Wanted, play_DXcall);
-  play_Wanted = play_DXcall = false;
-
   m_bDecoded=true;
   // IC8TEM-Claude (6/12, voce 9b): ping del corrispondente (lui trasmette: secondo campo, o CQ/QRZ col suo
   // nominativo); serve alla rinuncia del QSO random nei modi MS
@@ -5385,7 +5370,6 @@ void MainWindow::showQSYMessage(QString message)
           m_QSYMessageWidget->activateWindow();
         }
         if(m_qsymonitorWidget && qsy.message.type == QSYMessageParser::Type::Frequency) m_qsymonitorWidget->getQSYData(QString(bhList[0]) + " " + the_call + " " + finalMatch);
-        if (m_config.alert_Enabled() && m_config.alert_QSYmessage() && (the_line.contains(qCall) or the_line.contains(qDXCall))) alertQSYmessage();
       }
     }
     else if (((the_line.mid(22).contains(qDXCall + QString(".") + "OKQSY") || the_line.mid(22).contains(qDXCall +QString(".") + "NOQSY"))) && ui->actionEnable_QSY_Popups->isChecked()) {
@@ -5404,7 +5388,6 @@ void MainWindow::showQSYMessage(QString message)
       m_QSYMessageWidget->show();
       m_QSYMessageWidget->raise();
       m_QSYMessageWidget->activateWindow();
-      if (m_config.alert_Enabled() && m_config.alert_QSYmessage() && (the_line.contains(qCall) or the_line.contains(qDXCall))) alertQSYmessage();
     }
   }
 }
@@ -10495,7 +10478,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         }
         if (m_mode=="FT8" && ((m_multithreadFT8 && m_ft8DecoderStart<2) or m_operatingFrequency.rx ()>45000000)) earlyDecodes.append(line_read); //ft8md
 
-        applyHighlighting(decodedtext, ui->decodedTextBrowser, true, play_Wanted, play_DXcall, &classification);
+        applyHighlighting(decodedtext, ui->decodedTextBrowser, true, &classification);
 
         if((m_mode=="FT4" or m_mode=="FT8") and bDisplayPoints and decodedtext1.isStandardMessage()) {
          if (classification.workedOnBand && classification.workedOnBand->call)
@@ -10549,9 +10532,6 @@ void MainWindow::readFromStdout()                             //readFromStdout
                                 decodeContext.diskData, same ? &classification : nullptr);
           }
 
-
-        playDecodeAlertSound(play_Wanted, play_DXcall);
-        play_Wanted = play_DXcall = false;
 
         }
       }
@@ -10670,10 +10650,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
 
         if (!nbmRightClosed ()) {
           nbmRightBandSeparator (true);   // insert blank line when band was changed
-          if (m_config.alert_Enabled() && ui->actionInclude_averaging->isVisible() && ui->actionInclude_averaging->isChecked()) ui->decodedTextBrowser->new_period (); // ensure alerts are played
           ui->decodedTextBrowser2->displayDecodedText (decodedtext0, m_config.my_callsign (), m_mode, m_config.DXCC (),
             m_logBook, nominalRxBand (), m_config.ppfx (), false, false, 0.0, bDisplayPoints, m_points, "", m_muted, &classification);
-          applyHighlighting(decodedtext, ui->decodedTextBrowser2, false, play_Wanted, play_DXcall, &classification);
+          applyHighlighting(decodedtext, ui->decodedTextBrowser2, false, &classification);
         } else if (bAvgMsg && for_us) {
           // voce 576 (revisione): una media (Q65, JT65, JT4) si scrive solo qui. Se e' per me e la finestra e' ferma (W&P
           // armato) va in Attivita' di banda
@@ -21916,31 +21895,6 @@ void MainWindow::remove_old_files(const QString &directoryPath, int daysOld)
               << " *.wav/*.c2 vecchi con un nome non del programma, in " << QDir::toNativeSeparators (dir.absolutePath ()).toStdString ());
 }
 
-void MainWindow::alertQSYmessage ()
-{
-  // IC8TEM-Claude (5/12 notte, IC8TEM: «avvisi sonori mai»): nessun suono, qualunque impostazione ereditata
-  LOG_DEBUG ("avviso sonoro QSY non suonato (avvisi sonori mai)");
-  if ((true)) return;
-#ifdef WIN32
-  QAudioOutput info(QAudioDeviceInfo::defaultOutputDevice());
-  QAudioFormat format;
-  format.setCodec("audio/pcm");
-  format.setSampleRate (48000);
-  format.setChannelCount (1);
-  format.setSampleSize (16);
-  format.setSampleType(QAudioFormat::SignedInt);
-  QAudioOutput* audio;
-  audio = new QAudioOutput(format, this);
-  connect(audio, SIGNAL(stateChanged(QAudio::State)), this, SLOT(handleStateChanged(QAudio::State)));
-  QFile *effect1 = new QFile(this);
-  effect1->setFileName (app_sounds_directory ().absoluteFilePath ("Message.wav"));
-  effect1->open(QIODevice::ReadOnly);
-  audio->start(effect1);
-#else
-  QSound::play (app_sounds_directory ().absoluteFilePath ("Message.wav"));  // for Linux and macOS
-#endif
-}
-
 void MainWindow::applyExperimentalFT8Filter(const DecodedText& decodedtext, bool& filtered)
 {
   DecodeOutputPlan::ExperimentalFilterContext context;
@@ -22303,8 +22257,8 @@ void MainWindow::nbmRightBandSeparator (bool consume)
   else m_nbmRightSepBand = m_currentBandPeriod;
 }
 
-void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText * decodePane, bool updateAlertState,
-                                   bool& play_Wanted, bool& play_DXcall, DecodeClassification const * classification)
+void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText * decodePane, bool repeatDxHighlight,
+                                   DecodeClassification const * classification)
 {
   if (!decodePane) return;
 
@@ -22357,20 +22311,16 @@ void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText *
     if (m_config.highlight_orange() && deCall.size()>2
         && HighlightingRules::matchesCallsignPrefix(m_config.highlight_orange_callsigns(), deCall)) {
       decodePane->highlight_callsign(deCall, QColor(225,75,0), QColor(255,255,255), true);
-      if (updateAlertState && m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
     }
     if (m_config.highlight_orange() && deGrid.size()>3 && m_config.highlight_orange_callsigns().contains(deGrid)) {
       decodePane->highlight_callsign(deGrid, QColor(225,75,0), QColor(255,255,255), true);
-      if (updateAlertState && m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
     }
     if (m_config.highlight_blue() && deCall.size()>2
         && HighlightingRules::matchesCallsignPrefix(m_config.highlight_blue_callsigns(), deCall)) {
       decodePane->highlight_callsign(deCall, QColor(0,100,255), QColor(255,255,255), true);
-      if (updateAlertState && m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
     }
     if (m_config.highlight_blue() && deGrid.size()>3 && m_config.highlight_blue_callsigns().contains(deGrid)) {
       decodePane->highlight_callsign(deGrid, QColor(0,100,255), QColor(255,255,255), true);
-      if (updateAlertState && m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
     }
     // highlight directional calls
     QStringList tw;
@@ -22383,32 +22333,28 @@ void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText *
       if (m_config.highlight_orange() && tw[0]=="CQ"
           && HighlightingRules::matchesDirectionalCall(m_config.highlight_orange_callsigns(), tw[1])) {
         decodePane->highlight_callsign(tw[1], QColor(225,75,0), QColor(255,255,255), true);
-        if (updateAlertState && m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted && tw[1]!="") play_Wanted = true;
       }
       if (m_config.highlight_blue() && tw[0]=="CQ"
           && HighlightingRules::matchesDirectionalCall(m_config.highlight_blue_callsigns(), tw[1])) {
         decodePane->highlight_callsign(tw[1], QColor(0,100,255), QColor(255,255,255), true);
-        if (updateAlertState && m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted && tw[1]!="") play_Wanted = true;
       }
     }
     // highlight Whitelist entries
     if (ui->actionHighlight_Whitelist_entries->isChecked() && deCall.size()>2 &&
         MessageFilter::containsAny(deCall, m_config.whitelist_keywords())) {
       decodePane->highlight_callsign(deCall, QColor(170,0,127), QColor(255,255,255), true);
-      if (updateAlertState && m_config.alert_Enabled() && m_config.alert_Wanted() && !m_muted) play_Wanted = true;
     }
   }
 
   // Highlight DX Call/Grid
-  if (!pounce && (m_config.highlight_DXcall() or (updateAlertState && m_config.alert_Enabled())) && (m_hisCall != "") &&
+  if (!pounce && m_config.highlight_DXcall() && (m_hisCall != "") &&
       ((decodedtext.string().contains(nbmDxCallRegex (m_hisCall)[0]))
        || (decodedtext.string().contains(nbmDxCallRegex (m_hisCall)[1]))
        || (decodedtext.string().contains(nbmDxCallRegex (m_hisCall)[2]))
        || (decodedtext.string().contains(nbmDxCallRegex (m_hisCall)[3])))) {
-    if (updateAlertState && m_config.alert_Enabled() && m_config.alert_DXcall() && !m_muted) play_DXcall = true;
     if (m_config.highlight_DXcall()) {
       decodePane->highlight_callsign(m_hisCall, QColor(255,0,0), QColor(255,255,255), true);
-      if (updateAlertState) {
+      if (repeatDxHighlight) {
         auto pane = QPointer<DisplayText> {decodePane};
         auto call = m_hisCall;
         // Repeated highlighting keeps the Band Activity marking visible when external clients update it.
@@ -22418,10 +22364,9 @@ void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText *
       }
     }
   }
-  if (!pounce && (m_config.highlight_DXgrid () or (updateAlertState && m_config.alert_Enabled())) && (m_hisGrid!="") &&
+  if (!pounce && m_config.highlight_DXgrid () && (m_hisGrid!="") &&
       (decodedtext.string().contains(m_hisGrid.left(4))))  {
     if (m_config.highlight_DXgrid()) decodePane->highlight_callsign(m_hisGrid.left(4), QColor(0,0,200), QColor(255,255,255), true);
-    if (updateAlertState && m_config.alert_Enabled() && m_config.alert_DXcall() && !m_muted) play_DXcall = true;
   }
 }
 
@@ -22442,56 +22387,6 @@ std::array<QRegularExpression, 4> const& MainWindow::nbmDxCallRegex (QString con
             QRegularExpression {"<(\\w+)> " + call}, QRegularExpression {"<...> " + call}};
     }
   return re;
-}
-
-void MainWindow::playDecodeAlertSound(bool play_Wanted, bool play_DXcall)
-{
-  QTimer::singleShot (100, this, [this, play_Wanted, play_DXcall] {
-    auto const sound = selectDecodeAlertSound(m_config.alert_Enabled(), m_config.alert_DXcall(), m_config.alert_Wanted(),
-                                              play_Wanted, play_DXcall, !m_hisCall.isEmpty());
-    playDecodeAlertSound(sound);
-  });
-}
-
-void MainWindow::playDecodeAlertSound(DecodeAlertSound sound)
-{
-  if (sound == DecodeAlertSound::None) return;
-  // IC8TEM-Claude (5/12 notte, IC8TEM: «avvisi sonori mai»): DXcall.wav/Wanted.wav non suonano piu',
-  // qualunque impostazione ereditata (JTDX)
-  LOG_DEBUG ("avviso sonoro DX/Wanted non suonato (avvisi sonori mai)");
-  if ((true)) return;
-
-#ifdef WIN32
-  QAudioOutput info(QAudioDeviceInfo::defaultOutputDevice());
-  QString audioPath = m_config.voice_directory ().absolutePath ();
-  QAudioFormat format;
-  format.setCodec("audio/pcm");
-  format.setSampleRate (48000);
-  format.setChannelCount (1);
-  format.setSampleSize (16);
-  format.setSampleType(QAudioFormat::SignedInt);
-  QAudioOutput* audio;
-  audio = new QAudioOutput(format, this);
-  connect(audio, SIGNAL(stateChanged(QAudio::State)), this, SLOT(handleStateChanged(QAudio::State)));
-  QFile *effect1 = new QFile(this);
-  if (sound == DecodeAlertSound::DXcall) effect1->setFileName(QString("%1/%2").arg(audioPath, "DXcall.wav"));
-  else if (sound == DecodeAlertSound::Wanted) effect1->setFileName(QString("%1/%2").arg(audioPath, "Wanted.wav"));
-  effect1->open(QIODevice::ReadOnly);
-  audio->start(effect1);
-#else
-  if (sound == DecodeAlertSound::DXcall) QSound::play (m_config.voice_directory ().absoluteFilePath ("DXcall.wav"));  // for Linux and macOS
-  else if (sound == DecodeAlertSound::Wanted) QSound::play (m_config.voice_directory ().absoluteFilePath ("Wanted.wav"));  // for Linux and macOS
-#endif
-}
-
-MainWindow::DecodeAlertSound MainWindow::selectDecodeAlertSound(bool alertsEnabled, bool dxCallAlertEnabled,
-                                                                bool wantedAlertEnabled, bool play_Wanted,
-                                                                bool play_DXcall, bool hasDXCall)
-{
-  if (!alertsEnabled) return DecodeAlertSound::None;
-  if (dxCallAlertEnabled && play_DXcall && hasDXCall) return DecodeAlertSound::DXcall;
-  if (wantedAlertEnabled && play_Wanted) return DecodeAlertSound::Wanted;
-  return DecodeAlertSound::None;
 }
 
 bool MainWindow::tryAutomaticSelection(DecodedText const& message, bool * block_right_display)

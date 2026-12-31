@@ -19,8 +19,6 @@
 #include <cmath>
 
 #include <QAudio>
-#include <QAudioOutput>
-#include <QSound>
 #include <QDir>
 #include <QCoreApplication>
 #include <QApplication>
@@ -64,19 +62,6 @@
 #include "qt_helpers.hpp"
 #include "moc_displaytext.cpp"
 
-bool play_CQ = false;
-bool play_MyCall = false;
-bool play_DXCC = false;
-bool play_DXCCOB = false;
-bool play_Grid = false;
-bool play_GridOB = false;
-bool play_Continent = false;
-bool play_ContinentOB = false;
-bool play_CQZ = false;
-bool play_CQZOB = false;
-bool play_ITUZ = false;
-bool play_ITUZOB = false;
-bool muted = false;
 
 namespace
 {
@@ -1749,17 +1734,6 @@ void DisplayText::nbmPeriodView ()
     document ()->setMaximumBlockCount (s_nbmMaxLines - 200);
     document ()->setMaximumBlockCount (s_nbmMaxLines);
   }
-  alertsTimer.stop ();
-  disconnect (&alertsTimer, &QTimer::timeout, this, &DisplayText::AudioAlerts);
-  if (m_config->alert_Enabled() && (m_config->alert_MyCall() || m_config->alert_DXCC() || m_config->alert_DXCCOB() ||
-      m_config->alert_Grid() || m_config->alert_GridOB() || m_config->alert_Continent() || m_config->alert_ContinentOB() ||
-      m_config->alert_CQZ() || m_config->alert_CQZOB() || m_config->alert_ITUZ() || m_config->alert_ITUZOB() ||
-      m_config->alert_CQ())) {
-      connect (&alertsTimer, &QTimer::timeout, this, &DisplayText::AudioAlerts);
-      alertsTimer.setSingleShot (true);
-      alertsTimer.start (1000);
-  }
-
   extend_vertical_scrollbar (verticalScrollBar ()->minimum (), verticalScrollBar ()->maximum ());
   if (high_volume_ && m_config && m_config->decodes_from_top () && !vertical_scroll_connection_)
     {
@@ -1801,19 +1775,6 @@ QString DisplayText::appendWorkedB4 (QString message, DecodeClassification const
   if (classification.workedOnBand && classification.workedOnBand->call) m_points = 0;
   message = message.trimmed ();
   auto const& types = classification.highlights;
-  auto alert = [&] (Highlight type, bool enabled, bool& pending) {
-    if (!muted && enabled && std::find (types.begin (), types.end (), type) != types.end ()) pending = true;
-  };
-  alert (Highlight::DXCC, m_config->alert_DXCC (), play_DXCC);
-  alert (Highlight::DXCCBand, m_config->alert_DXCCOB (), play_DXCCOB);
-  alert (Highlight::Grid, m_config->alert_Grid (), play_Grid);
-  alert (Highlight::GridBand, m_config->alert_GridOB (), play_GridOB);
-  alert (Highlight::Continent, m_config->alert_Continent (), play_Continent);
-  alert (Highlight::ContinentBand, m_config->alert_ContinentOB (), play_ContinentOB);
-  alert (Highlight::CQZone, m_config->alert_CQZ (), play_CQZ);
-  alert (Highlight::CQZoneBand, m_config->alert_CQZOB (), play_CQZOB);
-  alert (Highlight::ITUZone, m_config->alert_ITUZ (), play_ITUZ);
-  alert (Highlight::ITUZoneBand, m_config->alert_ITUZOB (), play_ITUZOB);
   auto top_highlight = set_colours (m_config, bg, fg, types);
 
   switch (top_highlight)
@@ -1892,7 +1853,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
                                      bool displayDXCCEntity, LogBook const& logBook,
                                      QString const& currentBand, bool ppfx, bool bCQonly,
                                      bool haveFSpread, float fSpread, bool bDisplayPoints,
-                                     int points, QString distance, bool alertsMuted,
+                                     int points, QString distance, bool /*alertsMuted: niente avvisi sonori*/,
                                      DecodeClassification const * classification)
 {
   bool nbmGreyRow = false;   // voce 441: riga grigia (dubbia N2/N5/MS, CQ non per me): l'evidenza non la ricolora
@@ -1906,7 +1867,6 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   m_points=points;
   m_bDisplayPoints=bDisplayPoints;
   m_bPrincipalPrefix=ppfx;
-  muted=alertsMuted;
   QColor bg;
   QColor fg;
   bool CQcall = false;
@@ -1924,11 +1884,6 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     nbm::n2Seen (facts.sender, n2Period, n2Now, mode + ' ' + currentBand);
   auto const messageWords = decodedText.messageWords ();
   auto is_73 = messageWords.filter (message_73_regexp).size();
-  if (decodedText.string ().contains (" CQ ")) {
-    if (m_config->alert_CQ()) {
-      if (!muted) play_CQ = true;
-    }
-  }
   if (nbm::listen::keptByCqOnly (decodedText.string (), messageWords, m_config->highlight_73 ()))
     {
       CQcall = true;
@@ -2239,7 +2194,6 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
                   && Radio::base_callsign (facts.sender) == Radio::base_callsign (dx);
                 nbmMark |= partner ? 16 : 8;
               }
-            if (m_config->alert_MyCall()) play_MyCall = true;
           } else {
             highlight_types types {Highlight::Tx};
             if (nbmOtherStdFg && fg == nbm::workedStyle ().otherStd) fg = nbmFgBeforeOther;
@@ -2366,19 +2320,6 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       } else {
          message = leftJustifyAppendage (message, "[" + distance + "]");
       }
-  }
-
-  // initialize audible alerts for MSK144 (still experimental)
-  if(mode=="MSK144") {
-    if ((m_config->alert_Enabled()) && ((m_config->alert_DXCC()) || (m_config->alert_DXCCOB()) || (m_config->alert_Grid()) ||
-        (m_config->alert_GridOB()) || (m_config->alert_Continent()) || (m_config->alert_ContinentOB()) || (m_config->alert_CQZ()) ||
-        (m_config->alert_CQZOB()) || (m_config->alert_ITUZ()) || (m_config->alert_ITUZOB()) || (m_config->alert_CQ()))) {
-      alertsTimer.stop ();
-      disconnect (&alertsTimer, &QTimer::timeout, this, &DisplayText::AudioAlerts);
-      connect (&alertsTimer, &QTimer::timeout, this, &DisplayText::AudioAlerts);
-      alertsTimer.setSingleShot (true);
-      alertsTimer.start (1000);
-    }
   }
 
   // Caccia W&P+ (bozzetto approvato 30/11): ▶ n per chi e' nella coda di priorita', 📶 per chi mi riceve
@@ -2959,299 +2900,6 @@ void DisplayText::highlight_callsign (QString const& callsign, QColor const& bg,
     }
   setCurrentCharFormat (old_format);
   nbmScrollLeft ();   // voce 132: dopo ricerche ed evidenze la vista resta a sinistra
-}
-
-void DisplayText::AudioAlerts()
-{
-  // IC8TEM-Claude (5/12 notte, IC8TEM: «avvisi sonori mai»): nessun avviso sonoro, qualunque sia l'impostazione
-  // ereditata da JTDX; le evidenze restano solo a schermo
-  return;
-#ifdef WIN32
-  if(m_config->alert_Enabled()) {
-        QAudioOutput info(QAudioDeviceInfo::defaultOutputDevice());
-        QString audioPath = m_config->voice_directory ().absolutePath () + QChar {'/'};
-        QAudioFormat format;
-        format.setCodec("audio/pcm");
-        format.setSampleRate (48000);
-        format.setChannelCount (1);
-        format.setSampleSize (16);
-        format.setSampleType(QAudioFormat::SignedInt);
-        QAudioOutput* audio;
-        audio = new QAudioOutput(format, this);
-        connect(audio, SIGNAL(stateChanged(QAudio::State)), this, SLOT(handleStateChanged(QAudio::State)));
-#else
-  if(m_config->alert_Enabled()) {
-        QString audioPath = m_config->voice_directory ().absolutePath () + QChar {'/'};
-#endif
-#ifdef WIN32
-        QFile *effect2 = new QFile(this);
-        QFile *effect3 = new QFile(this);
-        QFile *effect4 = new QFile(this);
-        QFile *effect5 = new QFile(this);
-        QFile *effect6 = new QFile(this);
-        QFile *effect7 = new QFile(this);
-        QFile *effect8 = new QFile(this);
-        QFile *effect9 = new QFile(this);
-        QFile *effect10 = new QFile(this);
-        QFile *effect11 = new QFile(this);
-        QFile *effect12 = new QFile(this);
-        QFile *effect13 = new QFile(this);
-        effect2->setFileName(QString("%1/%2").arg(audioPath, "MyCall.wav"));
-        effect3->setFileName(QString("%1/%2").arg(audioPath, "DXCC.wav"));
-        effect4->setFileName(QString("%1/%2").arg(audioPath, "DXCCOnBand.wav"));
-        effect5->setFileName(QString("%1/%2").arg(audioPath, "Continent.wav"));
-        effect6->setFileName(QString("%1/%2").arg(audioPath, "ContinentOnBand.wav"));
-        effect7->setFileName(QString("%1/%2").arg(audioPath, "CQZone.wav"));
-        effect8->setFileName(QString("%1/%2").arg(audioPath, "CQZoneOnBand.wav"));
-        effect9->setFileName(QString("%1/%2").arg(audioPath, "ITUZone.wav"));
-        effect10->setFileName(QString("%1/%2").arg(audioPath, "ITUZoneOnBand.wav"));
-        effect11->setFileName(QString("%1/%2").arg(audioPath, "Grid.wav"));
-        effect12->setFileName(QString("%1/%2").arg(audioPath, "GridOnBand.wav"));
-        effect13->setFileName(QString("%1/%2").arg(audioPath, "CQ.wav"));
-#endif
-        static int startIndex = 0;
-        int nextStartIndex = startIndex +1;
-        switch (startIndex) {
-        case 0:
-            if (play_MyCall) {
-#ifdef WIN32
-                effect2->open(QIODevice::ReadOnly);
-                audio->start(effect2);
-#else
-                QSound::play(audioPath + "MyCall.wav");  // for Linux and macOS
-#endif
-                play_MyCall = false;
-                alertsTimer.start (1000);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 1:
-            if (play_DXCC) {
-#ifdef WIN32
-                effect3->open(QIODevice::ReadOnly);
-                audio->start(effect3);
-#else
-                QSound::play(audioPath + "DXCC.wav");  // for Linux and macOS
-#endif
-                play_DXCC = false;
-                play_DXCCOB = false;
-                alertsTimer.start (1200);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 2:
-            if (play_DXCCOB && !play_DXCC) {
-#ifdef WIN32
-                effect4->open(QIODevice::ReadOnly);
-                audio->start(effect4);
-#else
-                QSound::play(audioPath + "DXCCOnBand.wav");  // for Linux and macOS
-#endif
-                play_DXCCOB = false;
-                alertsTimer.start (1800);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 3:
-            if (play_Continent) {
-#ifdef WIN32
-                effect5->open(QIODevice::ReadOnly);
-                audio->start(effect5);
-#else
-                QSound::play(audioPath + "Continent.wav");  // for Linux and macOS
-#endif
-                play_Continent = false;
-                play_ContinentOB = false;
-                play_GridOB = false;
-                play_CQZOB = false;
-                play_ITUZOB = false;
-                alertsTimer.start (1000);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 4:
-            if (play_ContinentOB && !play_Continent) {
-#ifdef WIN32
-                effect6->open(QIODevice::ReadOnly);
-                audio->start(effect6);
-#else
-                QSound::play(audioPath + "ContinentOnBand.wav");  // for Linux and macOS
-#endif
-                play_ContinentOB = false;
-                play_GridOB = false;
-                play_CQZOB = false;
-                play_ITUZOB = false;
-                alertsTimer.start (2000);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 5:
-            if (play_CQZ) {
-#ifdef WIN32
-                effect7->open(QIODevice::ReadOnly);
-                audio->start(effect7);
-#else
-                QSound::play(audioPath + "CQZone.wav");  // for Linux and macOS
-#endif
-                play_CQZ = false;
-                play_CQZOB = false;
-                alertsTimer.start (1500);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 6:
-            if (play_CQZOB && !play_CQZ) {
-#ifdef WIN32
-                effect8->open(QIODevice::ReadOnly);
-                audio->start(effect8);
-#else
-                QSound::play(audioPath + "CQZoneOnBand.wav");  // for Linux and macOS
-#endif
-                play_CQZOB = false;
-                alertsTimer.start (1800);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 7:
-            if (play_ITUZ) {
-#ifdef WIN32
-                effect9->open(QIODevice::ReadOnly);
-                audio->start(effect9);
-#else
-                QSound::play(audioPath + "ITUZone.wav");  // for Linux and macOS
-#endif
-                play_ITUZ = false;
-                play_ITUZOB = false;
-                play_GridOB = false;
-                alertsTimer.start (1500);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 8:
-            if (play_ITUZOB && !(play_ITUZ)) {
-#ifdef WIN32
-                effect10->open(QIODevice::ReadOnly);
-                audio->start(effect10);
-#else
-                QSound::play(audioPath + "ITUZoneOnBand.wav");  // for Linux and macOS
-#endif
-                play_ITUZOB = false;
-                play_GridOB = false;
-                alertsTimer.start (1900);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 9:
-            if (play_Grid) {
-#ifdef WIN32
-                effect11->open(QIODevice::ReadOnly);
-                audio->start(effect11);
-#else
-                QSound::play(audioPath + "Grid.wav");  // for Linux and macOS
-#endif
-                play_Grid = false;
-                play_GridOB = false;
-                alertsTimer.start (1000);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 10:
-            if (play_GridOB && !play_Grid) {
-#ifdef WIN32
-                effect12->open(QIODevice::ReadOnly);
-                audio->start(effect12);
-#else
-                QSound::play(audioPath + "GridOnBand.wav");  // for Linux and macOS
-#endif
-                play_GridOB = false;
-                alertsTimer.start (1500);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 11:
-            if (play_CQ) {
-#ifdef WIN32
-                effect13->open(QIODevice::ReadOnly);
-                audio->start(effect13);
-#else
-                QSound::play(audioPath + "CQ.wav");  // for Linux and macOS
-#endif
-                play_CQ = false;
-                alertsTimer.start (1000);
-                nextStartIndex++;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 12:
-            // stop any running alerts timer, clear temp data, and restart alerts timer
-            alertsTimer.stop ();
-#ifdef WIN32
-            effect2->close();
-            effect2->deleteLater();
-            effect3->close();
-            effect3->deleteLater();
-            effect4->close();
-            effect4->deleteLater();
-            effect5->close();
-            effect5->deleteLater();
-            effect6->close();
-            effect6->deleteLater();
-            effect7->close();
-            effect7->deleteLater();
-            effect8->close();
-            effect8->deleteLater();
-            effect9->close();
-            effect9->deleteLater();
-            effect10->close();
-            effect10->deleteLater();
-            effect11->close();
-            effect11->deleteLater();
-            effect12->close();
-            effect12->deleteLater();
-            effect13->close();
-            effect13->deleteLater();
-            audio->deleteLater();  // remove QAudioSink to avoid a memory leak
-#endif
-            alertsTimer.start (1250);
-            startIndex = 0;
-            return;
-        }
-  }
 }
 
 // NBMODES: segni disegnati sopra il testo (Qt non ha sottolineature di spessore a scelta)

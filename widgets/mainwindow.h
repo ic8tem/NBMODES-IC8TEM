@@ -812,7 +812,6 @@ private slots:
   void on_actionAstronomical_data_toggled (bool);
   void on_actionQSYMessage_Creator_triggered();
   void on_actionQSY_Monitor_triggered();
-  void alertQSYmessage();
   void on_actionShort_list_of_add_on_prefixes_and_suffixes_triggered();
   void monitor (bool);
   void applyMonitorEffects (bool checked, bool restored);
@@ -941,7 +940,6 @@ private:
     Automatic
   };
 
-  enum class DecodeAlertSound { None, DXcall, Wanted };
 
   struct Q65StationSelection
   {
@@ -969,13 +967,9 @@ private:
   CompetingCQSelection competingCQSelection () const;
   void cancelBestSPForCQSelection ();
   void completeBestSP (quint64 backendRequest);
-  void applyHighlighting(const DecodedText& dt, DisplayText * decodePane, bool updateAlertState,
-                         bool& play_Wanted, bool& play_DXcall, DecodeClassification const * classification = nullptr);
+  void applyHighlighting(const DecodedText& dt, DisplayText * decodePane, bool repeatDxHighlight,
+                         DecodeClassification const * classification = nullptr);
   void cycleRespondMode();
-  static DecodeAlertSound selectDecodeAlertSound(bool alertsEnabled, bool dxCallAlertEnabled, bool wantedAlertEnabled,
-                                                 bool play_Wanted, bool play_DXcall, bool hasDXCall);
-  void playDecodeAlertSound(bool play_Wanted, bool play_DXcall);
-  void playDecodeAlertSound(DecodeAlertSound sound);
   // known: classificazione gia' calcolata della stessa riga, modo e banda (voce 89), o nullptr
   void updateRespondTarget(const DecodedText& dt, const QString& text, bool pounce,
                            QDateTime const& decodePeriodStart, bool diskData,
@@ -1227,8 +1221,6 @@ private:
   void setDecodeHeadings(QString const& lh, QString const& rh);
   void updateDecodeAccessibility();
 
-  bool play_DXcall = false;
-  bool play_Wanted = false;
   bool inSettings = false;
 
   quint64 m_startup_trace_run {0};
