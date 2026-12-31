@@ -3953,6 +3953,30 @@ Pogreška: %2 - %3</translation>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Pouzdanost: sigurna. Glavni dekoder pročitao ju je cijelu, bez pomoći.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Pouzdanost: dobra. Pročitana cijela, ali samo u kasnoj fazi (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Pouzdanost: dobra. Pročitana uz pomoć onoga što je već bilo poznato (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Pouzdanost: dobra. Pročitana u kasnoj fazi (L) uz pomoć onoga što je već bilo poznato (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Pouzdanost: na granici (?). Može biti pogrešna: provjerite je prije odgovora.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Pouzdanost: na granici (⚠). Može biti pogrešna: provjerite je prije odgovora.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>&amp;Obriši</translation>

@@ -3940,6 +3940,30 @@ Kļūda: %2 - %3</translation>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Ticamība: droša. Galvenais dekoders to nolasīja pilnībā, bez palīdzības.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Ticamība: laba. Nolasīta pilnībā, bet tikai vēlajā fāzē (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Ticamība: laba. Nolasīta ar jau zināmā palīdzību (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Ticamība: laba. Nolasīta vēlajā fāzē (L) ar jau zināmā palīdzību (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Ticamība: uz robežas (?). Tā var būt kļūdaina: pārbaudiet pirms atbildes.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Ticamība: uz robežas (⚠). Tā var būt kļūdaina: pārbaudiet pirms atbildes.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>&amp;Notīrīt</translation>

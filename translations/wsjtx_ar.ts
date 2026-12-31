@@ -3936,6 +3936,30 @@ Error: %2 - %3</source>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>الثقة: مؤكدة. قرأها مفكك الترميز الرئيسي كاملةً دون مساعدة.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>الثقة: جيدة. قُرئت كاملةً، ولكن في المرحلة المتأخرة فقط (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>الثقة: جيدة. قُرئت بمساعدة ما كان معروفًا من قبل (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>الثقة: جيدة. قرأتها المرحلة المتأخرة (L) بمساعدة ما كان معروفًا من قبل (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>الثقة: على الحد (?). قد تكون خاطئة: تحقق منها قبل الرد.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>الثقة: على الحد (⚠). قد تكون خاطئة: تحقق منها قبل الرد.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>مسح(&amp;E)</translation>

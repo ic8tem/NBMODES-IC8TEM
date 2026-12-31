@@ -3950,6 +3950,30 @@ Hata: %2 - %3</translation>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Güvenilirlik: kesin. Ana kod çözücü yardım almadan tamamını okudu.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Güvenilirlik: iyi. Tamamı okundu, ancak yalnızca geç aşamada (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Güvenilirlik: iyi. Önceden bilinenlerin yardımıyla okundu (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Güvenilirlik: iyi. Geç aşamada (L), önceden bilinenlerin yardımıyla okundu (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Güvenilirlik: sınırda (?). Yanlış olabilir: yanıtlamadan önce kontrol edin.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Güvenilirlik: sınırda (⚠). Yanlış olabilir: yanıtlamadan önce kontrol edin.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>&amp;Temizle</translation>

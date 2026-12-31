@@ -3927,6 +3927,30 @@ Error: %2 - %3</translation>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Confiança: segura. Llegida sencera pel descodificador principal, sense ajudes.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Confiança: bona. Llegida sencera, però només per la fase tardana (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Confiança: bona. Llegida amb l&apos;ajuda del que ja se sabia (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Confiança: bona. Llegida per la fase tardana (L) amb l&apos;ajuda del que ja se sabia (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Confiança: al límit (?). Pot ser errònia: comprova-la abans de respondre.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Confiança: al límit (⚠). Pot ser errònia: comprova-la abans de respondre.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>&amp;Esborrar</translation>

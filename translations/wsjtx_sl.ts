@@ -3930,6 +3930,30 @@ Napaka: %2 - %3</translation>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Zanesljivost: zanesljiva. Glavni dekoder jo je prebral v celoti, brez pomoči.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Zanesljivost: dobra. Prebrana v celoti, a samo v pozni fazi (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Zanesljivost: dobra. Prebrana s pomočjo že znanega (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Zanesljivost: dobra. Prebrana v pozni fazi (L) s pomočjo že znanega (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Zanesljivost: na meji (?). Lahko je napačna: preverite jo pred odgovorom.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Zanesljivost: na meji (⚠). Lahko je napačna: preverite jo pred odgovorom.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>&amp;Pobriši</translation>

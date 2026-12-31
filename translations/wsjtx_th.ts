@@ -3931,6 +3931,30 @@ Error: %2 - %3</source>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>ความเชื่อมั่น: แน่นอน ตัวถอดรหัสหลักอ่านได้ครบโดยไม่ต้องช่วย</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>ความเชื่อมั่น: ดี อ่านได้ครบ แต่เฉพาะในช่วงท้าย (L)</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>ความเชื่อมั่น: ดี อ่านได้โดยใช้ข้อมูลที่ทราบอยู่แล้วช่วย (a1, a2…)</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>ความเชื่อมั่น: ดี อ่านได้ในช่วงท้าย (L) โดยใช้ข้อมูลที่ทราบอยู่แล้วช่วย (a1, a2…)</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>ความเชื่อมั่น: ก้ำกึ่ง (?) อาจผิดได้ ตรวจสอบก่อนตอบ</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>ความเชื่อมั่น: ก้ำกึ่ง (⚠) อาจผิดได้ ตรวจสอบก่อนตอบ</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>ลบ(&amp;E)</translation>

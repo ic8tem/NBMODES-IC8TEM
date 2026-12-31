@@ -3936,6 +3936,30 @@ Fehler: %2 - %3</translation>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Zuverlässigkeit: sicher. Vom Hauptdecoder vollständig und ohne Hilfe gelesen.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Zuverlässigkeit: gut. Vollständig gelesen, aber nur von der späten Phase (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Zuverlässigkeit: gut. Mit Hilfe des bereits Bekannten gelesen (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Zuverlässigkeit: gut. Von der späten Phase (L) mit Hilfe des bereits Bekannten gelesen (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Zuverlässigkeit: an der Grenze (?). Sie kann falsch sein: vor dem Antworten prüfen.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Zuverlässigkeit: an der Grenze (⚠). Sie kann falsch sein: vor dem Antworten prüfen.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>&amp;Löschen</translation>

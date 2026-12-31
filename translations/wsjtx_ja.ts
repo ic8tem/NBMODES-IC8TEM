@@ -3969,6 +3969,30 @@ Error: %2 - %3</source>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>信頼度：確実。メインデコーダーが補助なしで全文を解読しました。</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>信頼度：良好。全文を解読しましたが、後段処理 (L) のみです。</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>信頼度：良好。既知の情報を補助に使って解読しました (a1, a2…)。</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>信頼度：良好。後段処理 (L) が既知の情報を補助に使って解読しました (a1, a2…)。</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>信頼度：限界 (?)。誤りの可能性があります。応答する前に確認してください。</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>信頼度：限界 (⚠)。誤りの可能性があります。応答する前に確認してください。</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>消去(&amp;E)</translation>

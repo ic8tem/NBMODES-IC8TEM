@@ -3945,6 +3945,30 @@ Fel: %2 - %3</translation>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Säkerhet: säker. Läst i sin helhet av huvuddekodern, utan hjälp.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Säkerhet: god. Läst i sin helhet, men bara av den sena fasen (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Säkerhet: god. Läst med hjälp av det som redan var känt (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Säkerhet: god. Läst av den sena fasen (L) med hjälp av det som redan var känt (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Säkerhet: på gränsen (?). Den kan vara fel: kontrollera den innan du svarar.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Säkerhet: på gränsen (⚠). Den kan vara fel: kontrollera den innan du svarar.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>&amp;Radera</translation>

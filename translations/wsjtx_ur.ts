@@ -3932,6 +3932,30 @@ Error: %2 - %3</source>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>اعتماد: یقینی۔ مرکزی ڈیکوڈر نے بغیر مدد کے پوری پڑھی۔</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>اعتماد: اچھا۔ پوری پڑھی گئی، مگر صرف آخری مرحلے (L) میں۔</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>اعتماد: اچھا۔ پہلے سے معلوم باتوں کی مدد سے پڑھی گئی (a1, a2…)۔</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>اعتماد: اچھا۔ آخری مرحلے (L) میں پہلے سے معلوم باتوں کی مدد سے پڑھی گئی (a1, a2…)۔</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>اعتماد: حد پر (?)۔ غلط ہو سکتی ہے: جواب دینے سے پہلے جانچ لیں۔</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>اعتماد: حد پر (⚠)۔ غلط ہو سکتی ہے: جواب دینے سے پہلے جانچ لیں۔</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>مٹائیں(&amp;E)</translation>

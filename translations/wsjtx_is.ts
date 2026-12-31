@@ -3932,6 +3932,30 @@ Villa: %2 - %3</translation>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Áreiðanleiki: örugg. Lesin að fullu af aðalafkóðaranum, án hjálpar.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Áreiðanleiki: góður. Lesin að fullu, en aðeins í síðbúna fasanum (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Áreiðanleiki: góður. Lesin með hjálp þess sem þegar var vitað (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Áreiðanleiki: góður. Lesin í síðbúna fasanum (L) með hjálp þess sem þegar var vitað (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Áreiðanleiki: á mörkunum (?). Hún getur verið röng: athugaðu hana áður en þú svarar.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Áreiðanleiki: á mörkunum (⚠). Hún getur verið röng: athugaðu hana áður en þú svarar.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>&amp;Eyða</translation>
