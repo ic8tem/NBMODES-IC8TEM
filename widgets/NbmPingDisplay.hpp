@@ -215,6 +215,7 @@ namespace nbm
     Q_SIGNAL void periodCompleted (nbm::PingPeriod const& period);
 
   protected:
+    bool eventFilter (QObject * o, QEvent * e) override;   // la riga del modo si accorcia prima di tagliare (fitStatus)
     void resizeEvent (QResizeEvent * e) override;   // voce 464: altezza minima della finestra a parte secondo la larghezza
     bool event (QEvent * e) override;
     void moveEvent (QMoveEvent * e) override;
@@ -333,6 +334,13 @@ namespace nbm
     int rxHz_ {-1}, txHz_ {-1};
     QLabel * txLab_ {nullptr};
     QLabel * levelLab_ {nullptr};
+    // IC8TEM-Claude (1/1, foto della 1.19: FSK441 nella vista MSHV a 1366 e 1024): quanto e' accorciata la riga del modo, 0-4
+    QLabel * fskThresholdLab_ {nullptr};
+    int statusLevel_ {0};
+    int txFullW_ {0};
+    int statusSaved (int level) const;
+    void setStatusLevel (int level);
+    void fitStatus ();
     int tone_ {50};
     int contrast_ {50};
     int startHz_ {0};

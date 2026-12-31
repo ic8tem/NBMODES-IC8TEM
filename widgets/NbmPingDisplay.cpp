@@ -974,6 +974,7 @@ namespace nbm
         fh->setContentsMargins (0, 0, 0, 0);
         fh->setSpacing (4);
         auto * l = new QLabel {tr ("Threshold"), fskBox_};
+        fskThresholdLab_ = l;
         l->setObjectName ("nbmMuted");
         fskThreshold_ = new QSpinBox {fskBox_};
         fskThreshold_->setObjectName ("nbmFskThreshold");
@@ -1119,7 +1120,8 @@ namespace nbm
       txLab_->setObjectName ("nbmPingTxBox");
       txLab_->setTextFormat (Qt::PlainText);
       txLab_->setToolTip (tr ("Message being sent or about to be sent"));
-      txLab_->setMinimumWidth (QFontMetrics {txLab_->font ()}.horizontalAdvance (QStringLiteral ("JL2TAW/P IC8TEM R-15")) + 20);
+      txFullW_ = QFontMetrics {txLab_->font ()}.horizontalAdvance (QStringLiteral ("JL2TAW/P IC8TEM R-15")) + 20;
+      txLab_->setMinimumWidth (txFullW_);
       h->addWidget (txLab_);
       h->addStretch (1);
       levelLab_ = new QLabel {status_};
@@ -1131,6 +1133,7 @@ namespace nbm
           "QPushButton#nbmPingToggle {padding: 3px 10px;}"
           "QPushButton#nbmPingToggle:checked {background: #1f7a2e; color: #e9ffe9; border: 1px solid #2fa443;}"));
       status_->hide ();
+      status_->installEventFilter (this);
       v->addWidget (status_);
     }
     refreshList ();
@@ -1642,10 +1645,60 @@ namespace nbm
     return done;
   }
 
+  // IC8TEM-Claude (1/1, foto della 1.19, FSK441 nella vista MSHV): la riga del modo (Soglia, Parziali, 2° decoder, Sked, No
+  // impulsi, Anche MSK144, ..., livello e Watchdog) non entrava in 1366 punti e Qt stringeva i comandi uno sull'altro: «2° de»,
+  // «No impu», «60 r». Quando non entra si accorciano, in quest'ordine, le scritte che si capiscono anche corte (il suggerimento
+  // resta intero): «(N)», «+MSK144», la parola «Soglia», il riquadro del messaggio TX. Torna lo spazio, tornano intere.
+  int PingDisplay::statusSaved (int level) const
+  {
+    int const gap = 4;   // spazio fra i comandi di fskBox_
+    int w = 0;
+    auto const cut = [] (QWidget const * x, QString const& full, QString const& brief) {
+        QFontMetrics const fm {x->font ()};
+        return std::max (0, fm.horizontalAdvance (full) - fm.horizontalAdvance (brief));
+      };
+    bool const fsk = !fskBox_->isHidden ();
+    if (level >= 1 && fsk && !fskEngineN_->isHidden ()) w += cut (fskEngineN_, tr ("2nd decoder (N)"), QStringLiteral ("(N)"));
+    if (level >= 2 && !mskAlso_->isHidden ()) w += cut (mskAlso_, tr ("Also MSK144"), QStringLiteral ("+MSK144"));
+    if (level >= 3 && fsk) w += fskThresholdLab_->sizeHint ().width () + gap;
+    if (level >= 4) w += std::max (0, txFullW_ - 140);
+    return w;
+  }
+
+  void PingDisplay::setStatusLevel (int level)
+  {
+    if (level == statusLevel_) return;
+    statusLevel_ = level;
+    fskEngineN_->setText (level >= 1 ? QStringLiteral ("(N)") : tr ("2nd decoder (N)"));
+    mskAlso_->setText (level >= 2 ? QStringLiteral ("+MSK144") : tr ("Also MSK144"));
+    fskThresholdLab_->setVisible (level < 3);
+    txLab_->setMinimumWidth (level >= 4 ? std::min (140, txFullW_) : txFullW_);
+  }
+
+  void PingDisplay::fitStatus ()
+  {
+    if (!embedded_ || !status_->layout ()) return;
+    int const have = status_->width ();
+    int const full = status_->layout ()->minimumSize ().width () + statusSaved (statusLevel_);   // quanto vorrebbe tutta intera
+    int level = 0;
+    while (level < 4 && full - statusSaved (level) > have) ++level;
+    // per riallungare ci vuole un po' di spazio in piu': senza, sul filo la riga cambierebbe a ogni giro
+    if (level < statusLevel_)
+      while (level < statusLevel_ && full - statusSaved (level) + 12 > have) ++level;
+    setStatusLevel (level);
+  }
+
+  bool PingDisplay::eventFilter (QObject * o, QEvent * e)
+  {
+    if (o == status_ && (e->type () == QEvent::Resize || e->type () == QEvent::LayoutRequest || e->type () == QEvent::Show)) fitStatus ();
+    return QWidget::eventFilter (o, e);
+  }
+
   void PingDisplay::setEmbedded (bool on)
   {
     if (embedded_ == on) return;
     embedded_ = on;
+    if (!on) setStatusLevel (0);   // le altre viste copiano queste scritte (voce 815)
     if (on) setMinimumSize (0, 0);   // voce 464: dentro la finestra principale i minimi non sono piu' della finestra a parte
     head_->setVisible (!on);
     stats_->setVisible (!on);

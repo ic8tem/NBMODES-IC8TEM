@@ -7,6 +7,7 @@
 #include <QAbstractButton>
 #include <QApplication>
 #include <QBackingStore>
+#include <QCheckBox>
 #include <QComboBox>
 #include <QSlider>
 #include <QLabel>
@@ -416,6 +417,47 @@ private Q_SLOTS:
     QVERIFY (hint->width () >= hint->sizeHint ().width ());
   }
 
+  // foto della 1.19 (1/1): FSK441 nella vista MSHV a 1366 e 1024, i comandi del modo si coprivano
+  void mode_row_shortens_instead_of_clipping ()
+  {
+    QWidget host;
+    nbm::PingDisplay d {&host};
+    d.setEmbedded (true);
+    auto * mode = d.findChild<QPushButton *> ("nbmPingMode_FSK441");
+    QVERIFY (mode);
+    mode->click ();
+    host.resize (2400, 700);
+    d.setGeometry (0, 0, 2400, 600);
+    host.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&host));
+    auto * row = d.findChild<QWidget *> ("nbmPingStatus");
+    auto * n = d.findChild<QCheckBox *> ("nbmFskEngineN");
+    QVERIFY (row && n && row->isVisible () && n->isVisible ());
+    QString const whole = n->text ();
+    QVERIFY (whole.size () > 3);
+    int const need = row->layout ()->minimumSize ().width (), frame = d.width () - row->width ();
+    auto const clipped = [row] {
+        QStringList out;
+        for (auto * w : row->findChildren<QWidget *> ())
+          if (w->isVisible () && !w->inherits ("QLineEdit") && w->width () < w->minimumSizeHint ().width ())
+            out << QString {"%1 «%2»: %3 su %4"}.arg (w->metaObject ()->className (), w->objectName ()).arg (w->width ()).arg (w->minimumSizeHint ().width ());
+        return out.join ("; ");
+      };
+    for (int less : {0, 20, 60, 100, 130, 100, 20, 0})   // stringendo e riallargando
+      {
+        d.setGeometry (0, 0, need + frame - less, 600);
+        QTest::qWait (30);
+        QVERIFY2 (clipped ().isEmpty (), qPrintable (QString {"meno %1: "}.arg (less) + clipped ()));
+        if (less >= 20) QCOMPARE (n->text (), QString {"(N)"});
+      }
+    d.setGeometry (0, 0, need + frame + 40, 600);
+    QTest::qWait (30);
+    QCOMPARE (n->text (), whole);
+    d.setGeometry (0, 0, need + frame - 100, 600);
+    QTest::qWait (30);
+    d.setEmbedded (false);            // fuori dalla finestra le altre viste copiano la scritta intera
+    QCOMPARE (n->text (), whole);
+  }
   void window_2d_30s () {run (false, false, 30, 9);}
   void window_2d_15s_speed4 () {run (false, false, 15, 4);}
   void embedded_2d_30s () {run (true, false, 30, 9);}

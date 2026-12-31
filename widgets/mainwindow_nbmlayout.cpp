@@ -422,12 +422,17 @@ namespace
   public:
     explicit MsLevelBar (QWidget * parent) : QWidget {parent}
     {
-      setMinimumSize (240, 30);
+      setMinimumHeight (30);
+      setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Preferred);
       setMaximumWidth (300);
       setMaximumHeight (34);
       setCursor (Qt::SizeHorCursor);
       setToolTip (QObject::tr ("Receive level in MS modes: adjust Vol RX (or the radio's volume) until the noise sits at 0 dB, with the radio's AGC off"));
     }
+    // IC8TEM-Claude (1/1, foto della 1.19): 240 punti dove ci sono; nella riga FSK441 della vista MSHV cede fino a 170, e i
+    // numeri si leggono ancora
+    QSize sizeHint () const override {return {240, 30};}
+    QSize minimumSizeHint () const override {return {170, 30};}
     void set (float rel, float peakRel) {m_rel = rel; m_peak = peakRel; update ();}
     // IC8TEM-Claude (7/12, IC8TEM: «la linea di riferimento dello 0 dB deve essere mobile in msk144 e fsk441»):
     // la linea dello 0 dB si trascina col mouse (doppio clic: torna al punto di serie); la zona verde la segue
