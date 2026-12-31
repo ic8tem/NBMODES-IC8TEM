@@ -4737,6 +4737,11 @@ uguali; quelle in più hanno lo stesso segno **(W)** ed escono un secondo e mezz
 tempo reale non lavora con la profondità **Veloce** né con **Solo MSHV**, e si ferma da sola se il PC non tiene il passo: in
 questi casi resta nella lettura del ping, automatica o col clic.
 
+**Aiuto coi due nominativi noti** (dalla 1.19): quando hai scelto un corrispondente, NBMODES sa quali messaggi può mandarti:
+la chiamata, i rapporti, RRR, RR73 e 73. Se un tratto di ping non si legge, lo confronta con quei messaggi e lo mostra solo se
+uno somiglia molto e stacca bene gli altri. La riga porta la sigla **a2**, come negli altri modi. Non vale per i nominativi
+composti.
+
 > **PC vecchi**: se le decodifiche arrivano tardi, prova **Solo MSHV** o **Solo WSJT-X**: un decoder solo lavora meno.
 
 ### Ricevere in un solo periodo

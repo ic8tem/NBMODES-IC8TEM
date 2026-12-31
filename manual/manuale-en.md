@@ -4296,6 +4296,11 @@ extra ones carry the same **(W)** mark and appear a second and a half later, onl
 time it does not run with the **Fast** depth or with **MSHV only**, and it stops by itself if the PC cannot keep up: in these
 cases it remains in the reading of the ping, automatic or by click.
 
+**Help from the two known callsigns** (since 1.19): once you have chosen a DX station, NBMODES knows which messages it can send
+you: the call, the reports, RRR, RR73 and 73. If a stretch of ping cannot be read, it is compared with those messages and shown
+only if one is very similar and clearly ahead of the others. The line carries the **a2** tag, as in the other modes. It does not
+work with compound callsigns.
+
 > **Old PCs**: if the decodes arrive late, try **MSHV only** or **WSJT-X only**: one decoder alone does less work.
 
 ### Receiving in one period only

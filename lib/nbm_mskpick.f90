@@ -51,6 +51,7 @@ subroutine nbm_msk144_pick(id2,npts,t0,t1,nutc0,ntol,nrxfreq,ndepth,pcoeffs,    
         if(nmore.lt.20) then
            nmore=nmore+1
            more(nmore)=line0
+           more(nmore)(80:80)=merge('a','m',mob.eq.2)   ! voce 900: «a» = letta coi due nominativi noti
         endif
         cycle
      endif
@@ -70,6 +71,6 @@ subroutine nbm_msk144_pick(id2,npts,t0,t1,nutc0,ntol,nrxfreq,ndepth,pcoeffs,    
      if(dupe .or. nlines.ge.20) cycle
      nlines=nlines+1
      lines(nlines)=more(k)
-     lines(nlines)(80:80)='m'
+     if(lines(nlines)(80:80).ne.'a') lines(nlines)(80:80)='m'
   enddo
 end subroutine nbm_msk144_pick

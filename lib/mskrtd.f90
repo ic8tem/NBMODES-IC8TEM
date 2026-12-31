@@ -8,6 +8,7 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
   use packjt77
   use nbm_mskavg, only: nbm_msk_single, nbm_msk_pick_call   ! NBMODES voce 9e, voce 96
   use nbm_mskmobile   ! NBMODES voce 828
+  use nbm_mskap, only: nbm_msk_ap_list   ! NBMODES voce 900
 
   parameter (NZ=7168)                !Block size
   parameter (NSPM=864)               !Number of samples per message frame
@@ -228,14 +229,15 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
   call system_clock(nt1,nrate)
   if(nbm_msk_mobile.ne.0 .and. ndepth.ne.1 .and. .not.btrain .and. frames%n.gt.0 .and.                &
        (k_pick .or. (nt1-nt0)*1000.lt.int(nbm_msk_mobile_ms,8)*nrate)) then
+     if(nbm_msk_ap.ne.0) call nbm_msk_ap_list(mycall,hiscall)
      call nbm_msk_mobile_decode(frames,fmsg,fest,tdec,nfok)
 ! stesso messaggio gia' mostrato nei due blocchi prima (che si sovrappongono a questo): niente seconda riga
-     if(nfok.eq.1 .and. .not.k_pick .and. fmsg.eq.shown .and. abs(tsec-tshown).lt.0.7) nfok=0
-     if(nfok.eq.1) then
+     if(nfok.ge.1 .and. .not.k_pick .and. fmsg.eq.shown .and. abs(tsec-tshown).lt.0.7) nfok=0
+     if(nfok.ge.1) then
         nsnr=0
         if(pnoise0.gt.0.0 .and. pmax.gt.pnoise0) nsnr=nint(max(-8.0,min(24.0,10.0*log10(pmax/pnoise0-1.0))))
         write(line,1021) nutc0,nsnr,tsec+tdec,nint(fest),' &  ',fmsg,char(0)
-        nbm_msk_mobile_line=1
+        nbm_msk_mobile_line=nfok   ! 2 = letta coi due nominativi noti (voce 900)
         if(.not.k_pick) then
            shown=fmsg
            tshown=tsec

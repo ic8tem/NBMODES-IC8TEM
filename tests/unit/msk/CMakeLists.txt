@@ -66,6 +66,14 @@ wsjt_link_common_fortran (test_msk144_mobile_phase)
 add_test (NAME test_msk144_mobile_phase COMMAND test_msk144_mobile_phase)
 set_tests_properties (test_msk144_mobile_phase PROPERTIES TIMEOUT 600 LABELS "msk144")
 
+# IC8TEM-Claude (30/12, voce 900): MSK144, aiuto coi due nominativi noti: righe di oggi identiche e messaggi in piu'
+add_executable (test_msk144_ap test_msk144_ap.f90)
+set_source_files_properties (test_msk144_ap.f90 PROPERTIES
+  COMPILE_FLAGS "-Wno-unused-dummy-argument")
+wsjt_link_common_fortran (test_msk144_ap)
+add_test (NAME test_msk144_ap COMMAND test_msk144_ap)
+set_tests_properties (test_msk144_ap PROPERTIES TIMEOUT 600 LABELS "msk144")
+
 # IC8TEM-Claude (9/12, voce 96): mskrtd chiamato insieme da hspec (tempo reale) e dal clic del display MS
 add_executable (test_mskrtd_threads test_mskrtd_threads.cpp)
 target_link_libraries (test_mskrtd_threads PRIVATE Qt5::Test)

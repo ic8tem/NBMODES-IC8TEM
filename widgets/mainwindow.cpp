@@ -454,7 +454,8 @@ extern "C" {
                 int* nhsym, int* npts8, float *m_pxmax, int* npct);
 
   void nbm_msk_set_mobile_ (int * on, int * totalMs, int * ownMs);   // voce 828: la fase mobile e' spenta di serie (jt9), la accende la finestra
-  int nbm_msk_last_mobile_ ();   // lib/nbm_mskmobile.f90, voce 828: 1 se la riga di hspec viene dalla fase mobile
+  int nbm_msk_last_mobile_ ();   // lib/nbm_mskmobile.f90, voce 828: 1 se la riga di hspec viene dalla fase mobile, 2 = coi due nominativi noti
+  void nbm_msk_set_ap_ (int * on);   // lib/nbm_mskap.f90, voce 900
 
   void hspec_(short int d2[], int* k, int* nutc0, int* ntrperiod, int* nrxfreq, int* ntol,
               bool* bmsk144, bool* btrain, double const pcoeffs[], int* ingain,
@@ -4578,7 +4579,7 @@ void MainWindow::fastSink(qint64 frames)
     }
   // IC8TEM-Claude (9/12, voce 97): periodo escluso dalla ricezione (RX solo 1o/2o, TX spento): mskrtd non gira
   if (bmskRt && !nbmRxPeriodOk (nutc0, false, "tempo reale (mskrtd)")) bmskRt = false;
-  static bool const mobileOn = [] {int on = 1, keep = 0; nbm_msk_set_mobile_ (&on, &keep, &keep); return true;} ();   // voce 828
+  static bool const mobileOn = [] {int on = 1, keep = 0; nbm_msk_set_mobile_ (&on, &keep, &keep); nbm_msk_set_ap_ (&on); return true;} ();   // voci 828 e 900
   Q_UNUSED (mobileOn)
   QElapsedTimer mskTook;   // voce 904
   mskTook.start ();
@@ -4615,7 +4616,7 @@ void MainWindow::fastSink(qint64 frames)
     }
 
 
-  if (bmsk144 && line[0] != 0 && nbm_msk_last_mobile_ ()) nbmMobileLine (QString::fromLatin1 (line), false);   // voce 828
+  if (bmsk144 && line[0] != 0 && nbm_msk_last_mobile_ ()) nbmMobileLine (QString::fromLatin1 (line), false, nbm_msk_last_mobile_ () == 2);   // voci 828 e 900
   else if(bmsk144 and (line[0]!=0)) nbmFastDecodeLine (QString::fromLatin1 (line), 'W');   // provenienza WSJT-X (doppia passata)
 
   float fracTR=float(k)/(12000.0*m_TRperiod);
@@ -4754,26 +4755,26 @@ void MainWindow::nbmDualFlush ()
 // IC8TEM-Claude (29/12, voce 828): riga della fase mobile di MSK144 (lib/nbm_mskmobile.f90). Aspetta che il decoder di oggi, la
 // lettura del ping e MSHV abbiano avuto la loro occasione sullo stesso ping: se uno di loro l'ha letto non si mostra. Se intanto
 // l'operatore ha cambiato modo o banda si lascia perdere (registro e PSK Reporter avrebbero la banda sbagliata)
-void MainWindow::nbmMobileLine (QString const& line, bool picked)
+void MainWindow::nbmMobileLine (QString const& line, bool picked, bool ap)
 {
   bool ok = false;
   int const hms = line.trimmed ().section (QLatin1Char (' '), 0, 0).toInt (&ok);
   if (ok && nbmRxPeriodOk (hms, false, "righe dei decoder", true)) nbmMsNoDecodeNote (hms, false);   // il periodo ha una riga
   auto const band = nominalRxBand ();
-  QTimer::singleShot (nbm::mskmobile::kHoldMs, this, [this, line, picked, band] {
+  QTimer::singleShot (nbm::mskmobile::kHoldMs, this, [this, line, picked, band, ap] {
       if (m_mode != "MSK144" || nominalRxBand () != band) return;
       if (m_nbmPing) m_nbmPing->addDecodeLine (line, picked, false, true);
       // parte pulita (voce 396) e rimette i segni com'erano: la riga di oggi che viene dopo non deve ereditare i suoi
       bool const f0 = filtered, i0 = ignored, m0 = m_muted;
       filtered = ignored = m_muted = false;
-      nbmFastDecodeLine (line.trimmed (), 'W', true);
+      nbmFastDecodeLine (line.trimmed (), 'W', true, ap);
       filtered = f0;
       ignored = i0;
       m_muted = m0;
     });
 }
 
-void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
+void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile, bool ap)
 {
   // IC8TEM-Claude (12/12, voce 396): filtered/ignored/m_muted sono globali e si azzerano solo per le righe del decoder e
   // in fastSink (MSK144): la riga del secondo canale ereditava quelli dell'ultima riga della radio (nascosta = anche la
@@ -4846,6 +4847,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
   // IC8TEM-Claude (8/12, IC8TEM: «non mi sta indicando con quale motore lo decodifica»): in MSK144 il segno (W)/(M)/(WM) c'e'
   // sempre, qualunque sia la scelta dei decoder
   nbm::decodeSourceMark () = (m_nbmMsk144Dual || m_mode == "MSK144") ? source : 0;
+  if (ap) message = nbm::mskmobile::withApTag (message);   // voce 900: dopo il confronto coi doppioni, che guarda il testo
   DecodedText decodedtext {message.replace (QChar::LineFeed, "")};
   // voce 659: come nelle righe normali (readFromStdout): la mia eco si mostra e basta, un periodo trasmesso non guida niente
   if (nbmOwnEcho (decodedtext))

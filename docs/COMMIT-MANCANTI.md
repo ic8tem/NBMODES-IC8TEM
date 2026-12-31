@@ -47,7 +47,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 **Meteor scatter** (IC8TEM: «fammi 16 domande per migliore decodifica msk144 e fsk441»). Priorità: «Più ping deboli». Le prove entrano solo con righe vere in più e nessuna falsa in più.
 
 - **[1.18] 898**, FSK441: secondo decoder (N) acceso di serie («Sì, subito»). **[FATTA il 30/12 per la 1.19, da provare in aria] 899**, una riga (N) intera, coi due nominativi giusti, guida la sequenza.
-- **[DA FARE] 900**, MSK144: aiuto coi due nominativi noti (AP), prova con misure, righe con la sigla.
+- **[FATTA il 30/12 per la 1.19, da provare in aria] 900**, MSK144: aiuto coi due nominativi noti (AP), righe con la sigla a2, solo in aggiunta. Banco (`tools/msk_mobile/banco.cpp`, segnali finti, F Tol 100): coi ping del DX per me da 80-200 ms, fra 0 e -5 dB, 264 righe in più dove il decoder in tempo reale legge 38 dei 485 messaggi diversi; nessuna riga con un testo mai inviato. Stesso DX che chiama altri (216 ping): nessuna riga. MSHV escluso da queste scene, quindi parte del guadagno può essere già sua: le righe che ha letto MSHV non si ripetono. Prove: test_msk144_ap, test_nbm_msk_mobile_rows.
 - **[DA FARE] 901**, MSK144: fase mobile anche nel decoder MSHV, dopo i riscontri in aria della 828.
 - **[DA FARE] 902**, MSK144: segnale forte tolto per cercare quello sotto, prova con misure.
 - **[DA FARE] 903**, ping forte non letto riprovato negli altri modi MS, spento di serie. **[904 FATTA il 30/12 per la 1.19, da guardare a video]**, MSK144 sui PC lenti: solo un avviso che suggerisce di stringere F Tol.

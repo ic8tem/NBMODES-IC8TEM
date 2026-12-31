@@ -2590,8 +2590,8 @@ private:
   QPointer<nbm::PingDisplay> m_nbmPing;   // G3
   nbm::MshvEngine * m_nbmMshv {nullptr};   // D5: modi MS di MSHV
   nbm::fsk441rx::PeriodPolicy m_nbmFskTr;   // IC8TEM-Claude (10/12, voce 110): periodo T/R FSK441 (15/30 s)
-  void nbmMobileLine (QString const& line, bool picked);   // voce 828: riga della fase mobile di MSK144, si mostra dopo un'attesa
-  void nbmFastDecodeLine (QString message, char source = 0, bool mobile = false);   // source 'W'/'M' = doppia passata MSK144
+  void nbmMobileLine (QString const& line, bool picked, bool ap = false);   // voce 828: riga della fase mobile di MSK144, si mostra dopo un'attesa; ap: voce 900, sigla a2
+  void nbmFastDecodeLine (QString message, char source = 0, bool mobile = false, bool ap = false);   // source 'W'/'M' = doppia passata MSK144
   bool m_nbmMsk144Dual {false};   // doppia passata MSK144 (WSJT-X + MSHV): sperimentale, spenta di default
   // IC8TEM-Claude (6/12, voce 9c): decoder MSK144 scelti (NBM/Msk144Decoders: auto, both, wsjtx, mshv) e misura
   nbm::MskSlow m_nbmMskTolAdvice;   // voce 904: avviso «MSK144 lento, stringi F Tol»

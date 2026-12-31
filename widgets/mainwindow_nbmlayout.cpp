@@ -8818,7 +8818,12 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
                   self->nbmRereadLine (l.left (62));
                   continue;
                 }
-              if (lines.at (i * 80 + 79) == 'm') {self->nbmMobileLine (l, !live); continue;}   // voce 828: riga della fase mobile
+              char const how = lines.at (i * 80 + 79);
+              if (how == 'm' || how == 'a')   // voce 828: riga della fase mobile; voce 900: «a», coi due nominativi noti
+                {
+                  self->nbmMobileLine (l.left (79), !live, how == 'a');
+                  continue;
+                }
               self->m_nbmPing->addDecodeLine (l, !live);
               // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi col metodo wsjt-x li voglio vedere subito», «verificare pure sul
               // periodo precedente se ci siano delle decodifiche da assegnarti»): ogni decodifica del display (automatica del
