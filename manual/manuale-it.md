@@ -83,7 +83,6 @@ NBMODES-IC8TEM è pensato anche per PC vecchi: Windows 7, 4 GB di RAM, 2 core. Q
 | 1.12.0 | File per il decoder, riscritti solo se cambiano | −88% del tempo |
 | 1.12.0 | Timer del decoder | −93% a chiamata |
 | 1.13.0 | Motore MSHV in FT8, stesse righe trovate | 55,0 → 38,2 s (−31%) |
-| 1.13.0 | Decodium spento da solo se non contribuisce | −95% del suo tempo, 0,2% di righe perse |
 | 1.13.0 | Riga nuova con Attività di banda piena | 8,8 → 0,9 ms |
 | 1.13.0 | Avvio del programma | 20,4 → 15,6 s di CPU |
 | 1.14.0 | Decoder FT8 con 2 thread, stesse righe trovate | 4,78 → 1,88 s (−61%) |
@@ -291,7 +290,7 @@ lavorato», regge meglio radio e schede audio che non rispondono, corregge Q65, 
 di NBMODES nelle linguette di WSJT-X. Le scelte nuove (log della Multi Answer, ADIF di un altro programma, pillole
 nuove dei filtri, FTOL multiplo del Q65) sono spente di serie. Senza toccare niente cambiano invece la pulizia dei WAV
 salvati, la disposizione della vista normale sugli schermi piccoli, **AP storico** che si riaccende una volta per
-tutti, Decodium che si spegne da solo se non trova quasi niente e, con i Filtri accesi, qualche stazione in più che si
+tutti, la scelta automatica dei motori della fase tardiva e, con i Filtri accesi, qualche stazione in più che si
 vede (vedi sotto).
 
 ## Come passare alla 1.13.0 (da leggere prima)
@@ -554,11 +553,8 @@ Vedi «Filtri» nel capitolo **Colori, notifiche e filtri**.
 
 ## Decodifica
 
-- **Fase tardiva più leggera** (voce 516, IW2DNI): Decodium, il motore più pesante, parte solo se il decoder principale
-  ha almeno 10 righe, oppure un periodo su 4. Con un QSO in corso, la TX abilitata o un nominativo nella casella DX
-  parte sempre. Sui registri veri il tempo di Decodium scende del 48% (2 righe perse su 19) e, con la banda affollata,
-  del 5,5% (11 righe perse su 1090); nessuna riga persa conteneva il nominativo dell'operatore. Su Windows 7 non cambia
-  niente: lì Decodium non parte. Vedi «FT8 e FT4 in tre tempi».
+- **Fase tardiva più leggera** (voce 516, IW2DNI): nella 1.13.0 uno dei suoi motori partiva solo quando
+  serviva. Dalla 1.14 quel motore non c'è più. Vedi «FT8 e FT4 in tre tempi».
 - **La fase tardiva non butta più via i CQ direzionali** (voce 642, IK0NHT): «CQ DX», «CQ POTA» e simili si scartavano
   come messaggi sbagliati. Lo stesso per le righe doppie delle DXpedition («SP2LQR RR73; SP9IML <EA8ABC> -06») e per gli
   scambi dei contest (voce 643). Nei suoi registri le righe perse così erano 43 in tre giorni. I nominativi devono essere
@@ -823,16 +819,8 @@ la radio TCI rimasta in trasmissione, MAP65 / QMAP / MSKMAP dall'SDR. Chi li usa
 
 > **Solo nella 1.13.0.** Dalla 1.14 Decodium non c'è più in FT8 e FT4, e questo menu è stato tolto.
 
-Nuovo menu **☰ › Decodifica › Motore Decodium (SuperLDPC)** con tre scelte (voce 601, IC8TEM). Decodium è il motore
-della fase tardiva che consuma di più.
-
-- **Automatico** (di serie): dopo 10 periodi in FT8 o FT4 NBMODES conta le righe trovate **solo** da Decodium. Se sono
-  meno del **3%** di tutte le righe di quei periodi, lo spegne fino alla chiusura del programma. La voce del menu dice
-  la percentuale trovata.
-- **Sempre**: resta acceso anche se trova poco.
-- **Mai**: non parte, come togliere la spunta in **Impostazioni › Avanzate**.
-- **Sui PC lenti** (2 core, 4 GB di RAM, o finestra apparsa dopo più di 15 secondi) Decodium salta i primi **4 periodi**
-  dopo l'avvio, così NBMODES finisce di aprirsi senza il suo primo caricamento addosso (voce 602).
+Nella 1.13.0 il menu **☰ › Decodifica › Motore Decodium (SuperLDPC)** decideva quando usare questa fonte della fase
+tardiva: in automatico, sempre o mai (voci 601 e 602, IC8TEM).
 
 Vedi «FT8 e FT4 in tre tempi» nel capitolo **Decodifica**.
 
@@ -3423,6 +3411,10 @@ In FT8 un periodo dura 15 secondi. Se NBMODES aspettasse la fine del periodo per
 3. **Fase tardiva**: durante il periodo successivo, mentre tu trasmetti o ascolti, lo stesso audio viene riletto da altri due decoder: **beta8** (il decoder di WSJT-X 3.3.0-beta8, a una passata) e **MSHV** (già dentro NBMODES). Le righe nuove trovate così arrivano qualche secondo dopo, con **(L)** nella colonna delle sigle AP (L = tardiva).
 
 In FT4 (periodo di 7,5 s) la catena è la stessa: decodifica normale e poi fase tardiva sullo stesso audio.
+
+**Segnali FT4 deboli** (dalla 1.19.0): alla fine della decodifica normale NBMODES ripulisce l'audio dalle righe già lette e riprova
+quello che resta, seguendo il segnale passo per passo. Nelle prove simulate a −18 dB legge 87 segnali su 100 invece di 34. Le righe
+di prima restano tutte. Lavora da solo con la decodifica **Deep** e si ferma dopo 0,4 secondi (0,2 sui PC con meno di 4 thread).
 
 ### Dove si accende
 

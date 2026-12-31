@@ -83,7 +83,6 @@ NBMODES-IC8TEM is designed for old PCs too: Windows 7, 4 GB of RAM, 2 cores. The
 | 1.12.0 | Decoder files, rewritten only when they change | −88% of the time |
 | 1.12.0 | Decoder timer | −93% per call |
 | 1.13.0 | MSHV engine in FT8, same lines found | 55.0 → 38.2 s (−31%) |
-| 1.13.0 | Decodium turned off by itself when it adds nothing | −95% of its time, 0.2% of lines lost |
 | 1.13.0 | New line with a full Band Activity panel | 8.8 → 0.9 ms |
 | 1.13.0 | Program start-up | 20.4 → 15.6 s of CPU |
 | 1.14.0 | FT8 decoder with 2 threads, same lines found | 4.78 → 1.88 s (−61%) |
@@ -283,7 +282,7 @@ These features have been tested on a PC, not yet on the air. If you use them, pl
 
 # What is new in 1.13.0
 
-1.13.0 lets you change station on the fly in FT8, brings back the profiles with radio, audio and all the settings, lets you choose how the Multi Answer logs its QSOs, reads the ADIF of another program for «worked before» and moves the NBMODES settings into the WSJT-X tabs. It also makes NBMODES more robust when the radio or the audio do not answer, fixes Q65, the IC-7610 and the Mac, and gives more room to the decodes. The new options are off by default; the changes you notice at once are the saved WAV files (read below), the window arrangement at 1024×768, **AP history** turned on once for everybody, Decodium switching itself off when it finds almost nothing and, with the Filters on, a few more stations shown.
+1.13.0 lets you change station on the fly in FT8, brings back the profiles with radio, audio and all the settings, lets you choose how the Multi Answer logs its QSOs, reads the ADIF of another program for «worked before» and moves the NBMODES settings into the WSJT-X tabs. It also makes NBMODES more robust when the radio or the audio do not answer, fixes Q65, the IC-7610 and the Mac, and gives more room to the decodes. The new options are off by default; the changes you notice at once are the saved WAV files (read below), the window arrangement at 1024×768, **AP history** turned on once for everybody, the automatic choice of the late-phase engines and, with the Filters on, a few more stations shown.
 
 ## How to move to 1.13.0 (read this first)
 
@@ -429,7 +428,7 @@ See «Normal view arrangement and small screens» and «Mode and band pills» in
 
 ## Decoding and filters
 
-- **Lighter late phase** (item 516, IW2DNI): Decodium, the heaviest engine, starts only if the main decoder has at least 10 lines, or one period in 4. With a QSO in progress, TX enabled or a callsign in the DX box it always starts. Checked on real logs: for IW2DNI Decodium's time drops by 48%, with 2 lines lost out of 19; on a crowded band by 5.5%, with 11 lines lost out of 1090. No lost line contained the operator's callsign. On Windows 7 nothing changes: there Decodium does not start.
+- **Lighter late phase** (item 516, IW2DNI): in 1.13.0 one of its engines started only when it was useful. Since 1.14 that engine is no longer there. See «FT8 and FT4 in three steps».
 - **The late phase no longer throws away directional CQs** (item 642, IK0NHT): «CQ DX», «CQ POTA» and the like were discarded as wrong messages. The same happened to the double lines of DXpeditions («SP2LQR RR73; SP9IML <EA8ABC> -06») and to contest exchanges (item 643). In his logs 43 lines were lost this way in three days. The callsigns must be known, as before. Multi Answer now reads double lines correctly: before, it could put the word «RR73;» in the queue. And if the DXpedition has a special callsign (EM35UARL, VP2V/WE9G), the sequence also follows the report for you written in a double line.
 - **The received report in the log is the right one** (item 643, found during review). If the late phase read a line from your DX to another station («R6NA A33AA +12»), the other station's report went into the log; the same with a double click on such a line. In IC8TEM's logs it happened in 3 QSOs out of the 283 checked.
 - **With Bypass on you also see the a-priori decodes that are being held** (item 646), in grey with the mark **[BYP]**: they are only for reading. When the confirmation arrives only the confirmed line stays, and none of them removes a good line of the same station from the list any more. In the **More…** panel the row **Hold weak unconfirmed AP decodes** can also be used in Q65, JT65 and FST4, and the threshold goes from −30 to +30 dB. See «A-priori decodes».
@@ -562,16 +561,8 @@ Nobody has tried these yet with a real radio: change of station on the fly in FT
 
 > **Only in 1.13.0.** Since 1.14 Decodium is no longer used in FT8 and FT4, and this menu has been removed.
 
-New menu **☰ › Decode › Decodium engine (SuperLDPC)** with three choices (item 601, IC8TEM). Decodium is the late-phase
-engine that needs the most CPU.
-
-- **Automatic** (default): after 10 FT8 or FT4 periods NBMODES counts the lines found **only** by Decodium. If they are
-  less than **3%** of all the lines of those periods, it switches it off until the program is closed. The menu entry
-  shows the percentage found.
-- **Always**: stays on even if it finds little.
-- **Never**: does not start, the same as clearing the box in **Settings › Advanced**.
-- **On slow PCs** (2 cores, 4 GB of RAM, or a window that took more than 15 seconds to appear) Decodium skips the first
-  **4 periods** after start, so NBMODES finishes opening without its first load on top (item 602).
+In 1.13.0 the menu **☰ › Decode › Decodium engine (SuperLDPC)** decided when to use this source of the late phase:
+automatically, always or never (items 601 and 602, IC8TEM).
 
 See «FT8 and FT4 in three steps» in the **Decoding** chapter.
 
@@ -3005,6 +2996,10 @@ In FT8 a period lasts 15 seconds. If NBMODES waited for the end of the period to
 3. **Late phase**: during the next period, while you transmit or listen, the same audio is read again by two other decoders: **beta8** (the WSJT-X 3.3.0-beta8 decoder, single pass) and **MSHV** (already inside NBMODES). The new lines found this way arrive a few seconds later, with **(L)** in the AP marks column (L = late).
 
 In FT4 (7.5 s period) the chain is the same: normal decode and then late phase on the same audio.
+
+**Weak FT4 signals** (from 1.19.0): at the end of the normal decode NBMODES cleans the audio of the lines already read and tries again
+on what is left, following the signal step by step. In simulated tests at −18 dB it reads 87 signals out of 100 instead of 34. All the
+previous lines stay. It works by itself with **Deep** decoding and stops after 0.4 seconds (0.2 on PCs with fewer than 4 threads).
 
 ### Where to switch it on
 
