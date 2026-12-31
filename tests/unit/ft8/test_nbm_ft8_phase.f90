@@ -1,5 +1,6 @@
 ! NBMODES-IC8TEM (30/12, voci 888, 909, 911): passaggio a fase seguita su segnali fatti qui, con rumore a seme fisso.
 ! - segnali deboli a -21 dB: deve leggerne quasi tutti, a frequenza, ritardo e messaggio giusti;
+! - voce 913, dieci scariche brevi sopra un segnale a -16 dB: ne legge 7 su 10 (3 senza la correzione), niente righe false;
 ! - solo rumore: nessuna riga; - un messaggio gia' noto non si ripete; - senza tempo non fa niente.
 program test_nbm_ft8_phase
   use nbm_ft8_phase_pass
@@ -53,8 +54,45 @@ program test_nbm_ft8_phase
   if(nl.ne.0) error stop 'riga gia nota ripetuta'
   call fp_pass(dd,200,4000,1500,known,0,codec,lines,nl,1.e-6)
   if(nl.ne.0) error stop 'tempo finito non rispettato'
+  call scariche(ok,fals)
+  print *,'con scariche: letti',ok,'su 10, falsi',fals
+  if(ok.lt.5 .or. fals.ne.0) error stop 'scariche'
   print *,'tutto giusto'
 contains
+! 10 scariche di 0,16 s a tutta banda, 4 volte il rumore
+  subroutine scariche(letti,falsi)
+    integer, intent(out) :: letti,falsi
+    integer :: c,m,b,k0,k
+    real :: u,v
+    letti=0; falsi=0
+    known=' '
+    do c=1,10
+       call noise()
+       f=600.+171.3*c
+       i3=-1; n3=-1
+       call genft8(msgs(mod(c,4)+1),i3,n3,sent,bits,itone)
+       call gen_ft8wave(itone,79,1920,2.0,12000.0,f,xjunk,wave,0,NW)
+       amp=100.*sqrt(2.*2500./6000.*10.**(-1.6))
+       dd(6001:6000+NW)=dd(6001:6000+NW)+amp*wave
+       do b=1,10
+          call random_number(u)
+          k0=6000+int(u*(NW-1920))
+          do k=1,1920
+             call random_number(u); call random_number(v)
+             dd(k0+k)=dd(k0+k)+400.*sqrt(-2.*log(1.-u))*cos(6.2831853*v)
+          enddo
+       enddo
+       call fp_pass(dd,200,4000,1500,known,0,codec,lines,nl,0.)
+       do m=1,nl
+          if(lines(m)%msg.eq.sent) then
+             letti=letti+1
+          else
+             falsi=falsi+1
+          endif
+       enddo
+    enddo
+  end subroutine scariche
+
   subroutine noise()
     integer :: k
     real :: u,v

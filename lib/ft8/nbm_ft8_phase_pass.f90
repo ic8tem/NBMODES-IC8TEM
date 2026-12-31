@@ -32,8 +32,8 @@ contains
     integer, parameter :: NH1=1920
     real :: sbase(NH1),cand(3,1000),f1,xdt,xbase
     type(fp_line) :: r
-    logical :: newdat,ok
-    integer :: ic,ncand,i,maxc
+    logical :: newdat,ok,disturbi,rifare(1000)
+    integer :: ic,ncand,i,maxc,it
     integer(int64) :: t0,t1,rate
     call system_clock(t0,rate)
     nlines=0
@@ -41,40 +41,48 @@ contains
     call sync8(dd,180000,nfa,nfb,fp_syncmin,nfqso,maxc,cand,ncand,sbase)
     newdat=.true.
     fp_ncand=ncand; fp_ntry=0
-    do ic=1,min(ncand,fp_maxcand)
-       if(nlines.ge.FP_MAXNEW) exit
-       if(deadline.gt.0.) then
-          call system_clock(t1)
-          if(real(t1-t0)/real(rate).gt.deadline) exit
-       endif
-       f1=cand(1,ic); xdt=cand(2,ic)
-       xbase=10.0**(0.1*(sbase(min(max(nint(f1/3.125),1),NH1))-40.0))
-       call fp_try(dd,newdat,f1,xdt,xbase,codec,r,ok)
-       if(.not.ok) cycle
-       r%sync=cand(3,ic)
-       do i=1,nknown
-          if(known(i).eq.r%msg) ok=.false.
+! voce 913: primo giro coi pezzi disturbati che contano meno; poi, se resta tempo, quelli disturbati non letti si riprovano
+! coi pesi normali
+    rifare=.false.
+    do it=1,2
+       do ic=1,min(ncand,fp_maxcand)
+          if(nlines.ge.FP_MAXNEW) exit
+          if(it.eq.2 .and. .not.rifare(ic)) cycle
+          if(deadline.gt.0.) then
+             call system_clock(t1)
+             if(real(t1-t0)/real(rate).gt.deadline) exit
+          endif
+          f1=cand(1,ic); xdt=cand(2,ic)
+          xbase=10.0**(0.1*(sbase(min(max(nint(f1/3.125),1),NH1))-40.0))
+          call fp_try(dd,newdat,f1,xdt,xbase,codec,it.eq.1,r,ok,disturbi)
+          rifare(ic)=disturbi .and. .not.ok
+          if(.not.ok) cycle
+          r%sync=cand(3,ic)
+          do i=1,nknown
+             if(known(i).eq.r%msg) ok=.false.
+          enddo
+          do i=1,nlines
+             if(lines(i)%msg.eq.r%msg) ok=.false.
+          enddo
+          if(.not.ok) cycle
+          nlines=nlines+1
+          lines(nlines)=r
+          call subtractft8(dd,r%itone,r%freq,r%dt,.true.)
+          newdat=.true.
        enddo
-       do i=1,nlines
-          if(lines(i)%msg.eq.r%msg) ok=.false.
-       enddo
-       if(.not.ok) cycle
-       nlines=nlines+1
-       lines(nlines)=r
-       call subtractft8(dd,r%itone,r%freq,r%dt,.true.)
-       newdat=.true.
     enddo
   end subroutine fp_pass
 
 ! un candidato: allineamento come nella beta8 (ft8b), poi i giri fra fase e correzione d'errore
-  subroutine fp_try(dd,newdat,f1,xdt,xbase,codec,r,ok)
+  subroutine fp_try(dd,newdat,f1,xdt,xbase,codec,pesa,r,ok,disturbi)
     use packjt77, only: unpack77_for_state
     real, intent(in) :: dd(180000),xbase
     logical, intent(inout) :: newdat
     real, intent(inout) :: f1,xdt
     type(pack77_state), pointer, intent(in) :: codec
     type(fp_line), intent(out) :: r
-    logical, intent(out) :: ok
+    logical, intent(in) :: pesa
+    logical, intent(out) :: ok,disturbi
     integer, parameter :: NP2=2812
     integer, parameter :: icos7(0:6)=(/3,1,4,0,6,5,2/)
     complex :: cd0(0:3199),ctwk(32),csymb(32),cs(0:7,79)
@@ -85,7 +93,7 @@ contains
     character(len=37) :: msg
     type(fp_signal), save :: s
     logical :: good
-    ok=.false.
+    ok=.false.; disturbi=.false.
     twopi=8.0*atan(1.0); fs2=200.0; dt2=1.0/fs2
     ctwk=(1.,0.)
     call ft8_downsample(dd,newdat,f1,cd0)
@@ -133,7 +141,7 @@ contains
     enddo
     if(nsync.lt.fp_minnsync) return
     fp_ntry=fp_ntry+1
-    call fp_prepare(cs,s)
+    call fp_prepare(cs,s,pesa,disturbi)
     pr=0.; apmask=0; good=.false.
     do ir=1,fp_rounds
        call fp_bits(s,pr,llr,ir.le.2)

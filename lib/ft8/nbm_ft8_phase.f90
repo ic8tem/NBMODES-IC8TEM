@@ -22,6 +22,7 @@ module nbm_ft8_phase
   integer, parameter :: NA=3                        ! livelli dell'ampiezza, rispetto a quella media: evanescenza
   integer, parameter :: NS=NP*NA
   real, parameter :: LIV(NA)=(/0.40,0.90,1.45/),CAMBIO=0.08   ! probabilita' di cambiare livello a ogni simbolo
+  real, parameter :: DISTURBO=4.                    ! voce 913: rumore locale oltre tante volte la media = scarica o portante
 
   type, public :: fp_signal
      real :: g(NS,0:7,NN)=0.       ! verosimiglianza del tono i con fase p al simbolo k, scalata per simbolo
@@ -59,13 +60,16 @@ contains
     ker=ker/sum(ker)
   end subroutine kernel
 
-! cs(i,k): spettro complesso del simbolo k al tono i
-  subroutine fp_prepare(cs,s)
+! cs(i,k): spettro complesso del simbolo k al tono i. pesa: i pezzi disturbati contano meno (voce 913); disturbi: ce n'erano
+  subroutine fp_prepare(cs,s,pesa,disturbi)
     complex, intent(in) :: cs(0:7,NN)
     type(fp_signal), intent(inout) :: s
+    logical, intent(in) :: pesa
+    logical, intent(out) :: disturbi
     real :: pn,ps,pt,var,a2,a2s,a2t,ph,twopi,u(NS),v(NP),big
+    real :: pw(0:7,NN),vk(0:7,NN),vsimb,vtono,vloc
     complex :: rot(NP)
-    integer :: k,b,i,p,n,l
+    integer :: k,b,i,p,n,l,k1
     twopi=8.0*atan(1.0)
     pn=0.; ps=0.; n=0
     do b=0,2
@@ -91,12 +95,32 @@ contains
        ph=twopi*(p-1)/NP
        rot(p)=cmplx(cos(ph),-sin(ph))
     enddo
+! voce 913 (31/12, IC8TEM: disturbi brevi e portanti): dove il rumore supera di molto la media, quel simbolo (scarica, su tutti
+! i toni) o quel tono (portante, su 11 simboli) pesa di meno. Con la mediana il segnale stesso non si conta come disturbo;
+! 0,80 riporta la mediana alla media. Sotto DISTURBO non cambia niente.
+    vk=var
+    disturbi=.false.
+    do k=1,NN
+       pw(:,k)=sqv(cs(:,k))
+    enddo
+    do k=1,NN
+       if(.not.pesa) exit
+       vsimb=mediana(pw(:,k),8)/0.80
+       k1=max(1,min(k-5,NN-10))
+       do i=0,7
+          vtono=mediana(pw(i,k1:k1+10),11)/0.80
+          vloc=max(vsimb,vtono)
+          if(vloc.le.DISTURBO*var) cycle
+          vk(i,k)=vloc
+          disturbi=.true.
+       enddo
+    enddo
     do k=1,NN
        big=-1.e30
        do i=0,7
           v=real(cs(i,k)*rot)
           do l=1,NA
-             u((l-1)*NP+1:l*NP)=(2.*LIV(l)*s%ampl*v-LIV(l)**2*a2)/var
+             u((l-1)*NP+1:l*NP)=(2.*LIV(l)*s%ampl*v-LIV(l)**2*a2)/vk(i,k)
           enddo
           s%g(:,i,k)=u
           big=max(big,maxval(u))
@@ -105,6 +129,22 @@ contains
        s%g(:,:,k)=exp(s%g(:,:,k)-big)
     enddo
   contains
+    real function mediana(x,m)
+      integer, intent(in) :: m
+      real, intent(in) :: x(m)
+      real :: y(m),h
+      integer :: a,c
+      y=x
+      do a=2,m
+         h=y(a); c=a-1
+         do while(c.ge.1)
+            if(y(c).le.h) exit
+            y(c+1)=y(c); c=c-1
+         enddo
+         y(c+1)=h
+      enddo
+      mediana=0.5*(y((m+1)/2)+y(m/2+1))
+    end function mediana
     real function sq(z)
       complex, intent(in) :: z
       sq=real(z)**2+aimag(z)**2

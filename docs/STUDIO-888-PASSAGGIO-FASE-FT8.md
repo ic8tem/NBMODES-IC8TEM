@@ -96,3 +96,44 @@ build, quindi i tempi ballano di qualche punto. La percentuale è sul solo proce
 Le righe in più della tabella sopra vengono da questo decoder.
 
 Non provato in aria.
+
+## Voce 913: scariche e portanti
+
+31 dicembre, per la 1.19. Stesso passaggio, stesso posto. Test: `test_nbm_ft8_phase`, parte «scariche».
+
+Prima il rumore era uno solo per tutto il messaggio. Ora si guarda anche simbolo per simbolo e tono per tono:
+
+- scarica: gli 8 toni di quel simbolo sono tutti forti;
+- portante, o resto di un altro segnale: lo stesso tono è forte per 11 simboli di fila.
+
+Dove il rumore supera 4 volte la media, quel pezzo conta di meno. Sotto quella soglia non cambia niente.
+I momenti forti del segnale (QSB) contavano già di più con la 888, che segue la forza simbolo per simbolo.
+
+Chi non si legge così, e aveva pezzi disturbati, si riprova coi pesi normali. Questi secondi tentativi vengono dopo
+tutti i primi: se il secondo di tempo finisce, si perdono solo loro.
+
+### Misure
+
+200 periodi veri di 20 m, il passaggio da solo, senza limite di tempo:
+
+| Prova | In più, confermate | In più, probabili | Senza riscontro |
+|---|---|---|---|
+| Come la 888 (decoder finale, limite 1 s) | 56 | 24 | 0 |
+| Solo scariche | 61 | 26 | 0 |
+| Scariche e portanti | 69 | 31 | 0 |
+| **Scariche e portanti, più il secondo tentativo** | **75** | **34** | **0** |
+
+- Righe false: 0 su 200 periodi di rumore e 0 su 40 al contrario.
+- `ft8-vere`: 16 righe in più invece di 12, qui senza righe di altri programmi per confermarle.
+- Dieci scariche di 0,16 s, 4 volte il rumore, sopra un segnale a -16 dB: 7 letti su 10, prima 3.
+- Scariche 8 o 16 volte il rumore: 0-2 letti su 10, prima 0. Lì è la ricerca del segnale che non lo trova più.
+- Portante fissa sopra un segnale simulato, 3 volte più forte o oltre: 0 letti su 10, come prima.
+
+Col decoder finale e il limite di 1 secondo, 270 periodi contro la beta8 di oggi (al contrario: 40 periodi, 0 righe):
+
+- righe di oggi perse o cambiate: 0;
+- 20 m: 73 confermate, 34 probabili, 0 senza riscontro; `ft8-vere` 16 in più; banda simulata 18;
+- rispetto alla sola 888: 34 righe nuove e 4 in meno. Le 4 non sono righe di oggi: le trovava solo la 888.
+
+CPU: il passaggio da solo passa da circa 0,75 a 1,1 s a periodo senza limite, quindi a banda piena arriva spesso al limite.
+Il giro finale non è confrontabile coi tempi di ieri, perché il PC era più scarico. Non provato in aria.
