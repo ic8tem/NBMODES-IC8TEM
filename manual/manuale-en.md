@@ -4336,6 +4336,10 @@ Since 1.19.0 **ZAP and NB2 also in FSK441** (receive options, *Signal cleaning*;
 
 **Where they come from.** ZAP follows the ZAP of the old **WSJT** by **Joe Taylor, K1JT**, and the WSJT Development Group (idea only); NB2 follows the NB2 noise blanker of WDSP by **Warren Pratt, NR0V**. The code is written for NBMODES. See «Code provenance: who did what».
 
+### Strong pings in another mode
+
+**Decode › Meteor scatter: try strong unread pings in the other modes** (since 1.19.0, off by default): a strong ping that no decoder has read may come from a station using another mode. NBMODES tries it again in MSK144, FSK441, JTMS, ISCAT and JT6M, at most three pings per period, when the main decoder is idle. The line appears with the name of its mode, one period later, only if it has two callsigns (or CQ and one). It does not change your mode and does not move the sequence.
+
 ### Line for empty periods
 
 **Decode › Meteor scatter: line for periods without decodes**: on by default, it puts a dashed «no decodes» line in Band Activity for every receive period without lines, as MSHV does. It does not apply in TX periods or in excluded periods.

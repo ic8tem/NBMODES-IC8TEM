@@ -216,6 +216,7 @@ namespace nbm
         {"nbmActMskDouble", QT_TRANSLATE_NOOP ("NbmMenuTips", "Which decoder to use for MSK144 pings."), nullptr, false, false},
         {"nbmActMskFrameSum", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sums the frames of one ping: helps with weak pings."), nullptr, false, false},
         {"nbmActMsNoDecodeLine", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes a line also for periods with no decodes, to see that reception goes on."), nullptr, false, false},
+        {"nbmActMsOtherModes", QT_TRANSLATE_NOOP ("NbmMenuTips", "Tries a strong unread ping again in the other meteor scatter modes."), nullptr, false, false},
         {"nbmActFsk441N", QT_TRANSLATE_NOOP ("NbmMenuTips", "A second FSK441 decoder next to the first one."), nullptr, false, false},
         {"nbmActSwl", QT_TRANSLATE_NOOP ("NbmMenuTips", "Also shows the short MSK144 messages between other stations."), nullptr, false, false},
         {"nbmMenuPcPower", QT_TRANSLATE_NOOP ("NbmMenuTips", "For slow PCs: how to lighten the decoder."), nullptr, false, false},

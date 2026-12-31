@@ -4788,6 +4788,13 @@ prima dei decoder FSK441, a fine periodo e quando clicchi un ping. Da solo non f
 
 **Da dove vengono.** Lo ZAP segue lo ZAP del vecchio **WSJT** di **Joe Taylor, K1JT**, e del WSJT Development Group (solo idea); l'NB2 segue il noise blanker NB2 di WDSP di **Warren Pratt, NR0V**. Il codice è scritto per NBMODES. Vedi «Provenienza del codice: chi ha fatto cosa».
 
+### Ping forti di un altro modo
+
+**Decodifica › Meteor scatter: prova i ping forti non letti negli altri modi** (dalla 1.19.0, di serie spento): un ping forte che
+nessun decoder ha letto può venire da chi trasmette in un altro modo. NBMODES lo riprova in MSK144, FSK441, JTMS, ISCAT e JT6M,
+al massimo tre ping per periodo, quando il decoder principale è fermo. La riga esce col nome del suo modo, un periodo dopo, solo se
+ha due nominativi (o CQ e uno). Non cambia il tuo modo e non muove la sequenza.
+
 ### Riga per i periodi vuoti
 
 **Decodifica › Meteor scatter: riga per i periodi senza decodifiche** (a video la voce può uscire in inglese, «Meteor

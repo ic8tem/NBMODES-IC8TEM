@@ -211,6 +211,8 @@ namespace nbm
 
     Q_SIGNAL void pick (double t0, double t1, bool wide);
     Q_SIGNAL void mainWindowRequested ();
+    // voce 903: periodo uscito dal display, coi ping che nessuno ha letto
+    Q_SIGNAL void unreadPings (QVector<nbm::PingSeg> const& segs, QVector<short> const& samples, QString const& utc, double trPeriod);
     Q_SIGNAL void periodCompleted (nbm::PingPeriod const& period);
 
   protected:

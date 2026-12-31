@@ -2000,9 +2000,11 @@ namespace nbm
     // voce 908: i ping rimasti senza riga; un periodo escluso dalla ricezione non conta
     if (channel_ == Channel::First && !(rxExcluded && rxExcluded (p.utc)))
       {
+        QVector<PingSeg> unread;   // voce 903
         for (auto const& s : p.segs)
           if (!pingDecoded (s, times))
             {
+              unread << s;
               LostPing l;
               l.seg = s;
               l.utc = p.utc;
@@ -2013,6 +2015,7 @@ namespace nbm
             }
         while (lost_.size () > kLostMax) lost_.removeLast ();
         refreshLost ();
+        if (!unread.isEmpty ()) Q_EMIT unreadPings (unread, p.samples, p.utc, p.trPeriod);
       }
     // IC8TEM-Claude (11/12, voce 11): esito delle zone che la N1 ha fatto provare (il periodo esce del tutto: le
     // righe della doppia passata e dei clic sono gia' arrivate)

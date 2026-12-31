@@ -205,6 +205,7 @@ namespace nbm {namespace station {struct Context;}}   // IC8TEM-Claude (10/12, v
 namespace nbm {namespace txlock {class Shared;}}      // IC8TEM-Claude (10/12, voce 212)
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
 namespace nbm {class SatStrip;}    // IC8TEM-Claude (22/12, voce 659)
+namespace nbm {class MsOtherModes;}   // voce 903
 namespace nbm {namespace ft4alert {class Watch;}}   // voce 748
 namespace nbm {struct Rs44;}       // IC8TEM-Claude (22/12, voce 660)
 namespace nbm {class MissedCqWindow;}   // IC8TEM-Claude (10/12, voce 183)
@@ -2926,6 +2927,7 @@ private:
   bool m_nbmFskLastNoSpot {false};                  // riga parziale/mediata/sommata: niente spot
   void nbmPingPick (double t0, double t1, bool wide);
   void nbmRereadLine (QString const& line);   // voce 908
+  nbm::MsOtherModes * m_nbmMsOther {nullptr};   // voce 903
   void nbmLoadFilter ();
   void nbmFilterDialog ();
   bool nbmFilterAccepts (DecodedText const&);

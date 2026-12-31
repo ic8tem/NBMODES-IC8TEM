@@ -7543,6 +7543,18 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteor scatter: prova i ping forti non letti negli altri modi</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>Di serie spento. Un ping forte che nessun decoder ha letto si riprova negli altri modi meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M). Escono solo le righe con due nominativi, o CQ e uno; non muovono mai la sequenza</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>Ping forte delle %1 letto in %2: %3</translation>
+    </message>
+    <message>
         <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
         <translation>MSK144 pesa troppo per questo PC (%1 ms su %2): F Tol è a %3 Hz, prova %4 Hz</translation>
     </message>
@@ -41864,6 +41876,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
 </context>
 <context>
     <name>NbmMenuTips</name>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>Riprova un ping forte non letto negli altri modi meteor scatter.</translation>
+    </message>
     <message>
         <source>Uses ZAP and NB2 also before decoding FSK441.</source>
         <translation>Usa ZAP e NB2 anche prima di decodificare FSK441.</translation>

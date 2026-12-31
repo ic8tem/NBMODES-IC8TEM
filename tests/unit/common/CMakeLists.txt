@@ -2600,6 +2600,19 @@ if (WIN32)
 endif ()
 add_test (NAME test_nbm_mshv_threads COMMAND test_nbm_mshv_threads)
 set_tests_properties (test_nbm_mshv_threads PROPERTIES TIMEOUT 1200)
+# IC8TEM-Claude (30/12, voce 903): ping forte non letto riprovato negli altri modi MS (motore di MSHV vero)
+add_executable (test_nbm_ms_other test_nbm_ms_other.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmMsOther.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmMsPriori.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmMshvEngine.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmFsk441N.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmApFilter.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPskConfirm.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmApPskQuery.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPskHeard.cpp)
+target_include_directories (test_nbm_ms_other PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets ${CMAKE_SOURCE_DIR}/mshv)
+target_link_libraries (test_nbm_ms_other wsjt_qt wsjt_cxx mshvms Qt5::Test Qt5::Network Boost::log_setup)
+set_target_properties (test_nbm_ms_other PROPERTIES CXX_EXTENSIONS ON)
+if (WIN32)
+  set_property (TARGET test_nbm_ms_other APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--stack,16777216")
+endif ()
+add_test (NAME test_nbm_ms_other COMMAND test_nbm_ms_other)
+set_tests_properties (test_nbm_ms_other PROPERTIES TIMEOUT 300)
 # IC8TEM-Claude (28/12, voce 809): LDPC di MSHV a bit impacchettati, stesse uscite del codice di prima fino all'ultimo bit
 add_executable (test_nbm_mshv_ldpc test_nbm_mshv_ldpc.cpp)
 target_include_directories (test_nbm_mshv_ldpc PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/mshv)

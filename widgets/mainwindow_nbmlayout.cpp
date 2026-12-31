@@ -232,6 +232,7 @@
 #include "NbmSideService.hpp"   // IC8TEM-Claude (28/12, voce 807)
 #include "NbmDxSummit.hpp"   // IC8TEM-Claude (4/12, JTDX-2): spot su dxsummit.fi
 #include "NbmPingDisplay.hpp"
+#include "NbmMsOther.hpp"   // voce 903
 #include "NbmMshvEngine.hpp"
 #include "NbmFsk441NRunner.hpp"   // IC8TEM-Claude (11/12, voce 210): secondo motore FSK441 «N»
 #include "nbm_ms_txgen.hpp"
@@ -8652,6 +8653,29 @@ void MainWindow::nbmEnsurePingDisplay ()
       connect (m_nbmPing.data (), &nbm::PingDisplay::saved, this, [] (QString const& path, bool ok) {
           if (path.isEmpty ()) LOG_INFO ("Display MS: niente da salvare (display vuoto)");
           else LOG_INFO ("Display MS: periodo salvato " << (ok ? "in " : "NON riuscito in ") << QDir::toNativeSeparators (path).toStdString ());
+        });
+      // IC8TEM-Claude (30/12, voce 903): ping forte non letto riprovato negli altri modi MS, spento di serie
+      connect (m_nbmPing.data (), &nbm::PingDisplay::unreadPings, this,
+               [this] (QVector<nbm::PingSeg> const& segs, QVector<short> const& samples, QString const& utc, double trPeriod) {
+          if (m_mode != "MSK144" || !m_settings->value ("NBM/MsOtherModes", false).toBool ()) return;
+          auto const strong = nbm::msother::strong (segs);
+          if (strong.isEmpty ()) return;
+          if (!m_nbmMsOther)
+            {
+              m_nbmMsOther = new nbm::MsOtherModes {this};
+              m_nbmMsOther->busy = [this] {return m_nbmMshv && m_nbmMshv->busy ();};
+              connect (m_nbmMsOther, &nbm::MsOtherModes::found, this,
+                       [this] (QString const& mode, QString const& at, double t, int ms, int db, int df, QString const& text) {
+                  Q_UNUSED (ms)
+                  if (m_mode != "MSK144") return;
+                  m_nbmFastModeLabel = mode;
+                  nbmRereadLine (QString::asprintf ("%06d%4d%5.1f%5d &  ", at.left (6).toInt (), qBound (-99, db, 999), t, df)
+                                 + text.left (37).leftJustified (37));
+                  m_nbmFastModeLabel.clear ();
+                  showStatusMessage (tr ("Strong ping of %1 read in %2: %3").arg (at, mode, text));
+                });
+            }
+          for (auto const& s : strong) m_nbmMsOther->add (samples, utc, s, trPeriod, m_nbmPing->msMode ());
         });
       connect (m_nbmPing.data (), &nbm::PingDisplay::liveChanged, this, [] (bool on) {
           LOG_INFO ("Display MS: decodifica in tempo reale dei ping " << (on ? "accesa" : "spenta"));
