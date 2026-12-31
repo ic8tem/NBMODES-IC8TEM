@@ -110,7 +110,7 @@ jobs:
       - name: Sorgente per makepkg
         env:
           DIR: ${{ matrix.dir }}
-          NBM_VERSION: ${{ inputs.version || (github.ref_name == 'prova-distribuzioni' && '1.18.0-prova') || '1.17.0' }}
+          NBM_VERSION: ${{ inputs.version || (github.ref_name == 'prova-distribuzioni' && '1.18.0-prova') || '1.18.0' }}
         run: |
           set -euo pipefail
           # voce 816: il pkgver segue la versione da sola quando e' intera (1.18.0): dimenticarlo lasciava pacman fermo alla
@@ -152,7 +152,7 @@ jobs:
           key: ${{ steps.qtcache.outputs.cache-primary-key }}
       - name: makepkg
         env:
-          NBM_VERSION: ${{ inputs.version || (github.ref_name == 'prova-distribuzioni' && '1.18.0-prova') || '1.17.0' }}
+          NBM_VERSION: ${{ inputs.version || (github.ref_name == 'prova-distribuzioni' && '1.18.0-prova') || '1.18.0' }}
           IMAGE: ${{ matrix.image }}
           PLATFORM: ${{ matrix.platform }}
           KEYRING: ${{ matrix.keyring }}

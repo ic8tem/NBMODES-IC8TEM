@@ -22,7 +22,7 @@ jobs:
     if: ${{ (github.ref_name != 'prova-distribuzioni' || !contains(github.event.head_commit.message, '[salta win64]')) }}
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: ${{ (github.ref_name == 'prova-distribuzioni' && '1.18.0-prova') || '1.17.0' }}
+      version: ${{ (github.ref_name == 'prova-distribuzioni' && '1.18.0-prova') || '1.18.0' }}
       hamlib_branch: "4.7.2"
       artifact_retention_days: 30
       # prove pubblicate ma non bloccanti per il pacchetto (vedi build-windows.yml, tests_gate)
