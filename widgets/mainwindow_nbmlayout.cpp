@@ -473,7 +473,10 @@ namespace
       p.drawLine (QPointF {x (m_rel), bar.top () - 2}, QPointF {x (m_rel), bar.bottom () + 2});
       p.setPen (QPen {Qt::black, 1});
       p.drawLine (QPointF {x (m_peak), bar.top ()}, QPointF {x (m_peak), bar.bottom ()});
-      p.setPen (palette ().color (QPalette::WindowText));
+      // IC8TEM-Claude (1/1, foto della 1.19 col tema Notte): i temi scuri sono fogli di stile e la tavolozza resta nera, quindi
+      // numeri e tacche erano neri sul blu scuro. Il colore del testo del tema arriva da nbmRefreshMockup, come per «livello»
+      auto const ink = property ("nbmInk").value<QColor> ();
+      p.setPen (ink.isValid () ? ink : palette ().color (QPalette::WindowText));
       auto f = font (); f.setPointSizeF (f.pointSizeF () * 0.8); p.setFont (f);
       // tacche relative alla linea dello 0 dB
       for (int db = -40; db <= 40; db += 10)
@@ -7824,6 +7827,15 @@ void MainWindow::nbmRefreshMockup ()
           {
             m_nbmHuntStatus->setStyleSheet (css);
             nbmHuntUpdate ();   // IC8TEM-Claude (5/12, tema scuro): rifa' anche i colori delle parole evidenziate
+          }
+      }
+    if (mk.msBar)   // numeri della scala dei modi MS
+      {
+        QColor const ink = fore.isEmpty () ? QColor {} : QColor {fore};
+        if (mk.msBar->property ("nbmInk").value<QColor> () != ink)
+          {
+            mk.msBar->setProperty ("nbmInk", ink);
+            mk.msBar->update ();
           }
       }
     for (QWidget * lv : {mk.wsprLevel.data (), mk.jtdxLevel.data ()})
