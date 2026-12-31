@@ -300,6 +300,70 @@ namespace nbm
       return s;
     }
 
+    bool wholeForMe (QString const& text, QString const& myCall, QString const& hisCall, int exchange)
+    {
+      auto const w = words (text);
+      int const n = w.size ();
+      if (n < 3 || myCall.trimmed ().isEmpty () || hisCall.trimmed ().isEmpty () || sameCall (myCall, hisCall)) return false;
+      // parola che non e' un nominativo ma porta lo scambio: rapporto, RRR, 73, locatore; vuota = niente di noto
+      auto const payloadOf = [exchange] (QString const& t) {
+          if (kRrr.match (t).hasMatch ()) return QStringLiteral ("RRR");
+          if (kReport.match (t).hasMatch () || t == QLatin1String ("73") || t == QLatin1String ("RR73")) return t;
+          if (exchange == MacroGrid && kGrid.match (t).hasMatch ()) return t;
+          return QString {};
+        };
+      QStringList payloads {QString {}};
+      for (auto const& t : w)
+        {
+          auto const p = payloadOf (t);
+          if (!p.isEmpty () && !payloads.contains (p)) payloads << p;
+        }
+      // la riga deve essere il giro di uno solo di questi messaggi: «mio suo», «mio suo X», «mio suo X X»
+      for (auto const& x : payloads)
+        for (int copies = x.isEmpty () ? 0 : 1; copies <= (x.isEmpty () ? 0 : 2); ++copies)
+          {
+            int const len = 2 + copies;
+            auto const equal = [&] (QString const& t, int k) {
+                return k == 0 ? sameCall (t, myCall) : k == 1 ? sameCall (t, hisCall) : payloadOf (t) == x;
+              };
+            auto const full = [&] (int k) {
+                return k == 0 ? myCall.trimmed ().toUpper () : k == 1 ? hisCall.trimmed ().toUpper ()
+                  : x == QLatin1String ("RRR") ? QStringLiteral ("RRRR") : x;
+              };
+            // prima e ultima parola: anche tagliate dal ping o sporcate dal rumore, ma non un altro scambio o nominativo
+            auto const edge = [&] (QString const& t, int k, bool tail) {
+                if (equal (t, k) || (tail ? full (k).endsWith (t) : full (k).startsWith (t))) return true;
+                return payloadOf (t).isEmpty () && !looksLikeCall (t);
+              };
+            for (int phase = 0; phase < len; ++phase)
+              {
+                bool ok = true, whole = false;
+                for (int i = 0; ok && i < n; ++i)
+                  {
+                    int const k = (phase + i) % len;
+                    ok = i == 0 ? edge (w[i], k, true) : i == n - 1 ? edge (w[i], k, false) : equal (w[i], k);
+                    if (!ok || k || i + len > n) continue;
+                    bool copy = true;
+                    for (int j = 0; j < len; ++j) copy = copy && equal (w[i + j], j);
+                    // senza scambio deve ricominciare col mio nominativo: se no il rapporto puo' essere stato tagliato
+                    if (copy && !copies)
+                      copy = i + len < n && w[i + len].size () >= 2
+                        && (sameCall (w[i + len], myCall) || full (0).startsWith (w[i + len]));
+                    whole = whole || copy;
+                  }
+                if (ok && whole) return true;
+              }
+          }
+      return false;
+    }
+
+    bool freshPeriod (int hhmmss, int nowSecondOfDay, double trPeriod)
+    {
+      int const start = hhmmss / 10000 * 3600 + hhmmss / 100 % 100 * 60 + hhmmss % 100;
+      int const age = ((nowSecondOfDay - start) % 86400 + 86400) % 86400;
+      return trPeriod > 0 && age < 2 * trPeriod;
+    }
+
     Step pick (QString const& text, QString const& myCall, int exchange)
     {
       auto s = next (6, text, myCall, {}, exchange);

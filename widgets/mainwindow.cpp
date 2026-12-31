@@ -454,7 +454,10 @@ extern "C" {
                 int* nhsym, int* npts8, float *m_pxmax, int* npct);
 
   void nbm_msk_set_mobile_ (int * on, int * totalMs, int * ownMs);   // voce 828: la fase mobile e' spenta di serie (jt9), la accende la finestra
-  int nbm_msk_last_mobile_ ();   // lib/nbm_mskmobile.f90, voce 828: 1 se la riga di hspec viene dalla fase mobile
+  int nbm_msk_last_mobile_ ();   // lib/nbm_mskmobile.f90, voce 828: 1 se la riga di hspec viene dalla fase mobile, 2 = coi due nominativi noti
+  void nbm_msk_set_ap_ (int * on);   // lib/nbm_mskap.f90, voce 900
+  void nbm_msk_set_under_ (int * on);   // lib/nbm_mskunder.f90, voce 902
+  void nbm_msk_take_under_ (char line[], fortran_charlen_t);
 
   void hspec_(short int d2[], int* k, int* nutc0, int* ntrperiod, int* nrxfreq, int* ntol,
               bool* bmsk144, bool* btrain, double const pcoeffs[], int* ingain,
@@ -4578,13 +4581,22 @@ void MainWindow::fastSink(qint64 frames)
     }
   // IC8TEM-Claude (9/12, voce 97): periodo escluso dalla ricezione (RX solo 1o/2o, TX spento): mskrtd non gira
   if (bmskRt && !nbmRxPeriodOk (nutc0, false, "tempo reale (mskrtd)")) bmskRt = false;
-  static bool const mobileOn = [] {int on = 1, keep = 0; nbm_msk_set_mobile_ (&on, &keep, &keep); return true;} ();   // voce 828
+  static bool const mobileOn = [] {int on = 1, keep = 0; nbm_msk_set_mobile_ (&on, &keep, &keep); nbm_msk_set_ap_ (&on); nbm_msk_set_under_ (&on); return true;} ();   // voci 828, 900 e 902
   Q_UNUSED (mobileOn)
+  QElapsedTimer mskTook;   // voce 904
+  mskTook.start ();
   hspec_(hspecAudio,&k,&nutc0,&nTRpDepth,&RxFreq,&ftol,&bmskRt,
       &m_bTrain,m_phaseEqCoefficients.constData(),&m_inGain,&dec_data.params.mycall[0],
       &dec_data.params.hiscall[0],&bshmsg,&bswl,
       data_dir.constData (),fast_green,fast_s,&fast_jh,&pxmax,&rmsNoGain,&line[0],(FCL)12,
       (FCL)12,(FCL)data_dir.size (),(FCL)80);
+  // IC8TEM-Claude (30/12, voce 904): PC lento in MSK144, solo un avviso; F Tol lo cambia l'operatore
+  if (bmskRt && !m_diskData && m_nbmMskTolAdvice.observe (mskTook.nsecsElapsed () / 1e6, ftol))
+    {
+      LOG_INFO ("MSK144: decoder in tempo reale lento, " << m_nbmMskTolAdvice.meanMs () << " ms per blocco di " << nbm::MskSlow::kBlockMs << " con F Tol " << ftol);
+      showStatusWarning (tr ("MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz")
+                         .arg (m_nbmMskTolAdvice.meanMs ()).arg (nbm::MskSlow::kBlockMs).arg (ftol).arg (nbm::MskSlow::kAdviceHz));
+    }
   float px = fast_green[fast_jh];
   QString t;
   t = t.asprintf(" Rx noise: %5.1f ",px);
@@ -4606,8 +4618,16 @@ void MainWindow::fastSink(qint64 frames)
     }
 
 
-  if (bmsk144 && line[0] != 0 && nbm_msk_last_mobile_ ()) nbmMobileLine (QString::fromLatin1 (line), false);   // voce 828
+  if (bmsk144 && line[0] != 0 && nbm_msk_last_mobile_ ()) nbmMobileLine (QString::fromLatin1 (line), false, nbm_msk_last_mobile_ () == 2);   // voci 828 e 900
   else if(bmsk144 and (line[0]!=0)) nbmFastDecodeLine (QString::fromLatin1 (line), 'W');   // provenienza WSJT-X (doppia passata)
+
+  // IC8TEM-Claude (30/12, voce 902): riga trovata sotto un segnale forte appena letto: in aggiunta, come quelle della fase mobile
+  if (bmsk144)
+    {
+      char under[81] {};
+      nbm_msk_take_under_ (under, (fortran_charlen_t) 80);
+      if (under[0]) nbmMobileLine (QString::fromLatin1 (under, 62), false);
+    }
 
   float fracTR=float(k)/(12000.0*m_TRperiod);
   decodeNow=false;
@@ -4745,26 +4765,26 @@ void MainWindow::nbmDualFlush ()
 // IC8TEM-Claude (29/12, voce 828): riga della fase mobile di MSK144 (lib/nbm_mskmobile.f90). Aspetta che il decoder di oggi, la
 // lettura del ping e MSHV abbiano avuto la loro occasione sullo stesso ping: se uno di loro l'ha letto non si mostra. Se intanto
 // l'operatore ha cambiato modo o banda si lascia perdere (registro e PSK Reporter avrebbero la banda sbagliata)
-void MainWindow::nbmMobileLine (QString const& line, bool picked)
+void MainWindow::nbmMobileLine (QString const& line, bool picked, bool ap)
 {
   bool ok = false;
   int const hms = line.trimmed ().section (QLatin1Char (' '), 0, 0).toInt (&ok);
   if (ok && nbmRxPeriodOk (hms, false, "righe dei decoder", true)) nbmMsNoDecodeNote (hms, false);   // il periodo ha una riga
   auto const band = nominalRxBand ();
-  QTimer::singleShot (nbm::mskmobile::kHoldMs, this, [this, line, picked, band] {
+  QTimer::singleShot (nbm::mskmobile::kHoldMs, this, [this, line, picked, band, ap] {
       if (m_mode != "MSK144" || nominalRxBand () != band) return;
       if (m_nbmPing) m_nbmPing->addDecodeLine (line, picked, false, true);
       // parte pulita (voce 396) e rimette i segni com'erano: la riga di oggi che viene dopo non deve ereditare i suoi
       bool const f0 = filtered, i0 = ignored, m0 = m_muted;
       filtered = ignored = m_muted = false;
-      nbmFastDecodeLine (line.trimmed (), 'W', true);
+      nbmFastDecodeLine (line.trimmed (), 'W', true, ap);
       filtered = f0;
       ignored = i0;
       m_muted = m0;
     });
 }
 
-void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
+void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile, bool ap)
 {
   // IC8TEM-Claude (12/12, voce 396): filtered/ignored/m_muted sono globali e si azzerano solo per le righe del decoder e
   // in fastSink (MSK144): la riga del secondo canale ereditava quelli dell'ultima riga della radio (nascosta = anche la
@@ -4837,6 +4857,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
   // IC8TEM-Claude (8/12, IC8TEM: «non mi sta indicando con quale motore lo decodifica»): in MSK144 il segno (W)/(M)/(WM) c'e'
   // sempre, qualunque sia la scelta dei decoder
   nbm::decodeSourceMark () = (m_nbmMsk144Dual || m_mode == "MSK144") ? source : 0;
+  if (ap) message = nbm::mskmobile::withApTag (message);   // voce 900: dopo il confronto coi doppioni, che guarda il testo
   DecodedText decodedtext {message.replace (QChar::LineFeed, "")};
   // voce 659: come nelle righe normali (readFromStdout): la mia eco si mostra e basta, un periodo trasmesso non guida niente
   if (nbmOwnEcho (decodedtext))
@@ -4873,6 +4894,10 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
           nbmMsDoubt = v.doubtful;
         }
     }
+  // voce 905: la riga sommata (★) non passa dal riconoscitore (non deve insegnargli niente), ma se non ha niente di
+  // riconoscibile va in grigio anche lei
+  if (nbmStar && nbm::msFskMode (m_nbmFastModeLabel) && nbmMsNothingRecognised (decodedtext.message ()))
+    nbm::msPrioriMark () = {QStringLiteral ("?"), true};
 
   QString text = decodedtext.string().replace("<","").replace(">","");   // for Wait features
   if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodHeard (text, m_TRperiod);   // voce 597: prima dei filtri
@@ -5254,7 +5279,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
   m_bDecoded=true;
   // IC8TEM-Claude (6/12, voce 9b): ping del corrispondente (lui trasmette: secondo campo, o CQ/QRZ col suo
   // nominativo); serve alla rinuncia del QSO random nei modi MS
-  if (nbmIsMsMode () && !m_nbmSecondChannelLine && !nbmStar)   // voce 150: non la riga sommata
+  if (nbmIsMsMode () && (!m_nbmSecondChannelLine || m_nbmFskNGuide) && !nbmStar)   // voce 150: non la riga sommata; 899: (N) intera si'
     {
       auto const w = decodedtext.message ().simplified ().split (' ');
       auto const dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
@@ -5323,7 +5348,8 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
   if (fsk441)
     {
       // IC8TEM-Claude (8/12, voce 10): auto-sequenza IARU di FSK441 come MSHV; il secondo canale SDR non la guida
-      if (!m_nbmSecondChannelLine) nbmFsk441Decode (message);
+      // voce 899: la riga (N) intera, coi due nominativi giusti, la guida (m_nbmFskNGuide)
+      if (!m_nbmSecondChannelLine || (m_nbmFskNGuide && !nbmShowOnly && !nbmMsDoubt)) nbmFsk441Decode (message);
       // IC8TEM-Claude (11/12, voce 178, proposta 14): spot a PSK Reporter col modo vero (FSK441/JT6M); solo le righe di
       // MSHV (non quelle MSK144 di WSJT-X), non dubbie, non del secondo canale SDR (come pskPost qui sotto)
       if (nbmMsText && !m_nbmSecondChannelLine && !nbmMsDoubt) nbmFsk441Spot (decodedtext);

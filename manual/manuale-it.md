@@ -4695,7 +4695,9 @@ in 2 m) e per la chat KST.
    scatter**.
 3. La casella **T/R** si mette da sola secondo la banda: **30 s in 2 m**, **15 s in 6 m e 4 m**, 30 s sulle altre. Se
    la cambi, NBMODES ricorda il tuo valore per quella banda.
-4. **F Tol** riparte sempre da **500 Hz** (il massimo) ogni volta che entri in MSK144.
+4. **F Tol** riparte sempre da **500 Hz** (il massimo) ogni volta che entri in MSK144. Se il PC non ce la fa, dalla 1.19.0
+   un avviso suggerisce di scendere a 100 Hz: il decoder lavora molto meno, ma perde le stazioni più lontane in frequenza.
+   NBMODES non cambia mai F Tol da solo.
 5. La casella **Sh** (messaggi corti) è spenta di serie.
 6. Ogni volta che passi a un modo MS da un modo non MS compare l'avviso **«Modi meteor scatter: AGC spento»** (vedi
    sotto), finché non spunti «Non mostrare più» o scegli lo spegnimento via CAT.
@@ -4735,6 +4737,15 @@ uguali; quelle in più hanno lo stesso segno **(W)** ed escono un secondo e mezz
 tempo reale non lavora con la profondità **Veloce** né con **Solo MSHV**, e si ferma da sola se il PC non tiene il passo: in
 questi casi resta nella lettura del ping, automatica o col clic.
 
+**Aiuto coi due nominativi noti** (dalla 1.19): quando hai scelto un corrispondente, NBMODES sa quali messaggi può mandarti:
+la chiamata, i rapporti, RRR, RR73 e 73. Se un tratto di ping non si legge, lo confronta con quei messaggi e lo mostra solo se
+uno somiglia molto e stacca bene gli altri. La riga porta la sigla **a2**, come negli altri modi. Non vale per i nominativi
+composti.
+
+**Segnale sotto un altro** (dalla 1.19): quando due stazioni arrivano nello stesso ping, il decoder legge la più forte.
+NBMODES ora la toglie dall'audio e cerca quella rimasta sotto. È sempre attivo e solo in aggiunta: la riga di prima resta
+uguale, quella in più esce un secondo e mezzo dopo.
+
 > **PC vecchi**: se le decodifiche arrivano tardi, prova **Solo MSHV** o **Solo WSJT-X**: un decoder solo lavora meno.
 
 ### Ricevere in un solo periodo
@@ -4772,7 +4783,17 @@ Due scelte, spente di serie, lavorano prima del decoder MSK144. Sono i pulsanti 
 
 Accendile se vedi righe verticali fisse sulla cascata (ZAP) o scariche dei motori e dei termostati (NB2).
 
+Dalla 1.19.0 **ZAP e NB2 anche in FSK441** (blocco di ascolto, *Pulizia del segnale*; di serie spento) usa gli stessi due filtri anche
+prima dei decoder FSK441, a fine periodo e quando clicchi un ping. Da solo non fa niente: serve almeno uno dei due acceso.
+
 **Da dove vengono.** Lo ZAP segue lo ZAP del vecchio **WSJT** di **Joe Taylor, K1JT**, e del WSJT Development Group (solo idea); l'NB2 segue il noise blanker NB2 di WDSP di **Warren Pratt, NR0V**. Il codice è scritto per NBMODES. Vedi «Provenienza del codice: chi ha fatto cosa».
+
+### Ping forti di un altro modo
+
+**Decodifica › Meteor scatter: prova i ping forti non letti negli altri modi** (dalla 1.19.0, di serie spento): un ping forte che
+nessun decoder ha letto può venire da chi trasmette in un altro modo. NBMODES lo riprova in MSK144, FSK441, JTMS, ISCAT e JT6M,
+al massimo tre ping per periodo, quando il decoder principale è fermo. La riga esce col nome del suo modo, un periodo dopo, solo se
+ha due nominativi (o CQ e uno). Non cambia il tuo modo e non muove la sequenza.
 
 ### Riga per i periodi vuoti
 
@@ -4785,6 +4806,10 @@ esclusi.
 
 Nei modi MS a testo (FSK441, JTMS, ISCAT, JT6M) una riga con meno di due nominativi è spesso rumore: esce grigia col segno
 **⚠**. Passa il mouse sul segno per leggere il perché. La riga non viene tolta: controllala prima di rispondere.
+
+In **FSK441**, dalla 1.19.0, una riga senza **niente di riconoscibile** (nessun nominativo, rapporto, locatore, CQ, RRR o 73,
+e nessun pezzo del tuo nominativo o di quello del DX) è sempre grigia col segno **?**, anche
+nelle righe ★. Non viene mai tolta: un ping debole può portare un pezzo che solo tu sai leggere.
 
 ### Rientro sulla frequenza di CQ
 
@@ -4872,6 +4897,7 @@ stazione sente bene.
 | **Rx** | colonna a destra | riga verde della frequenza audio Rx (centro della finestra F Tol) |
 | **Velocità** (1-9) | riga sotto | ogni quanto si ridisegna il display; 1 = il più lento, meno CPU |
 | **Inizio** e **Banda** | riga sotto | frequenza audio più bassa e larghezza mostrata |
+| **Non letti: N** | riga sotto | gli ultimi 20 ping che nessun decoder ha letto, col loro audio: scegline uno per rileggerlo col modo e le impostazioni di adesso. La riga esce in **Attività di banda** e accanto al ping nel menu; non muove mai la sequenza |
 | **Salva 1** / **Salva 2** | riga sotto | salva il periodo corrente o il precedente come WAV nella cartella Save |
 | **Livello della riga bianca** e **0 dB** | riga sotto | alza o abbassa solo il disegno della curva bianca; il pulsante la riporta a zero |
 | **ZAP portanti**, **NB2 (risparmia i ping)** | riga sotto | come sopra |
@@ -4913,7 +4939,7 @@ stazione sente bene.
 
 | Comando | Di serie | Cosa fa |
 |---|---|---|
-| **Soglia** (da -2 a +6 dB) | -1 dB | forza minima del ping per decodificarlo (MSHV usa +1 dB). Più bassa = più ping deboli, ma anche più righe false |
+| **Soglia** (da -2 a +6 dB, o **Auto**) | -1 dB | forza minima del ping per decodificarlo (MSHV usa +1 dB). Più bassa = più ping deboli, ma anche più righe false. **Auto** (sotto -2 dB, dalla 1.19.0): resta a -1 dB col rumore fermo e sale da sola, periodo per periodo, quando il rumore va su e giù e riempirebbe la finestra di righe false |
 | **Parziali** | acceso | anche i ping corti (fino a 120 ms) mostrano il pezzo di messaggio che portano |
 | **2° decoder (N)** | acceso | secondo decoder FSK441 (vedi sotto) |
 | **Sked** e minuti (5-240) | 60 min | durante lo sked il periodo di TX (1st/2nd) resta quello scelto; finiti i minuti la TX si disabilita da sola |
@@ -4936,7 +4962,10 @@ Acceso di serie dalla 1.18.0 (chi aggiorna lo trova acceso una volta; se lo speg
 - Lavora dopo MSHV sullo stesso audio, cerca i ping solo sui 4 toni e scarta gli impulsi a larga banda.
 - Le righe che trova solo lui escono con **(N)** nella colonna delle annotazioni; quelle già date da MSHV non si
   ripetono.
-- Le righe (N) si vedono e vanno nel registro, ma **non fanno avanzare l'auto-sequenza** e non contano come DX sentito.
+- Le righe (N) si vedono e vanno nel registro. **Fanno avanzare l'auto-sequenza solo se sono intere**: tutto il
+  messaggio, dal DX del QSO per te, coi due nominativi giusti (per esempio `IC8TEM K1ABC 26 26`). Una riga tagliata, con un
+  nominativo sbagliato, con due rapporti diversi o arrivata troppo tardi si vede soltanto. `RRR` e `73` da soli non hanno i
+  nominativi: dal decoder (N) non bastano.
 - CPU: circa 20 ms per periodo da 30 s su un PC recente, qualche volta di più su uno vecchio.
 - Nel registro verboso: «FSK441-N periodo …: righe MSHV x, righe N y (nuove z, doppioni w)».
 - Idee prese da wstools (G4KLX), FSK441-PLUS e M1GEO.

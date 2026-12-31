@@ -47,14 +47,15 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 
 **Meteor scatter** (IC8TEM: «fammi 16 domande per migliore decodifica msk144 e fsk441»). Priorità: «Più ping deboli». Le prove entrano solo con righe vere in più e nessuna falsa in più.
 
-- **[1.18] 898**, FSK441: secondo decoder (N) acceso di serie («Sì, subito»). **[DA FARE] 899**, una riga (N) intera, coi due nominativi giusti, guida la sequenza.
-- **[DA FARE] 900**, MSK144: aiuto coi due nominativi noti (AP), prova con misure, righe con la sigla.
+- **[1.18] 898**, FSK441: secondo decoder (N) acceso di serie («Sì, subito»). **[FATTA il 30/12 per la 1.19, da provare in aria] 899**, una riga (N) intera, coi due nominativi giusti, guida la sequenza.
+- **[FATTA il 30/12 per la 1.19, da provare in aria] 900**, MSK144: aiuto coi due nominativi noti (AP), righe con la sigla a2, solo in aggiunta. Banco (`tools/msk_mobile/banco.cpp`, segnali finti, F Tol 100): coi ping del DX per me da 80-200 ms, fra 0 e -5 dB, 264 righe in più dove il decoder in tempo reale legge 38 dei 485 messaggi diversi; nessuna riga con un testo mai inviato. Stesso DX che chiama altri (216 ping): nessuna riga. MSHV escluso da queste scene, quindi parte del guadagno può essere già sua: le righe che ha letto MSHV non si ripetono. Prove: test_msk144_ap, test_nbm_msk_mobile_rows.
 - **[DA FARE] 901**, MSK144: fase mobile anche nel decoder MSHV, dopo i riscontri in aria della 828.
-- **[DA FARE] 902**, MSK144: segnale forte tolto per cercare quello sotto, prova con misure.
-- **[DA FARE] 903**, ping forte non letto riprovato negli altri modi MS, spento di serie. **904**, MSK144 sui PC lenti: solo un avviso che suggerisce di stringere F Tol.
-- **[DA FARE] 905**, FSK441: righe senza niente di riconoscibile in grigio, mai tolte. **906**, soglia «Auto» secondo il rumore, spenta di serie.
-- **[DA FARE] 907**, FSK441: somma delle ripetizioni dentro lo stesso ping, prova con misure; ZAP e NB2 anche in FSK441, spenti di serie.
-- **[DA FARE] 908**, elenco degli ultimi 20 ping non letti, da rileggere con un clic. Registrazioni: MSK144 in 2 metri.
+- **[FATTA il 30/12 per la 1.19, da provare in aria] 902**, MSK144: segnale forte tolto per cercare quello sotto, solo in aggiunta. Banco (`tools/msk_mobile/banco_togli.cpp`, segnali finti, F Tol 200), sul codice del programma: con due segnali nello stesso ping (8 e 2 dB) si legge anche il secondo in 34 ping su 36, dove oggi (senza MSHV) se ne leggono 0; con un segnale solo nessuna riga in più. Nella prova di studio, con 5-15 dB di differenza dal più debole, 130 su 135; con segnali uguali il guadagno è piccolo, 5 su 27, perché ne legge già molti il decoder di oggi. Nessuna riga falsa. Il tempo di un blocco resta quello di un blocco non letto. Prova: test_msk144_under.
+- **[FATTA il 30/12 per la 1.19, da guardare a video] 903**, ping forte non letto riprovato negli altri modi MS, spento di serie. **[904 FATTA il 30/12 per la 1.19, da guardare a video]**, MSK144 sui PC lenti: solo un avviso che suggerisce di stringere F Tol.
+- **[FATTA il 30/12 per la 1.19, da guardare a video] 905**, FSK441: righe senza niente di riconoscibile in grigio, mai tolte (Attività di banda, anche righe ★).
+- **[FATTA il 30/12 per la 1.19, da guardare a video] 906**, soglia «Auto» secondo il rumore, spenta di serie.
+- **[FATTA il 30/12 per la 1.19, da guardare a video] 907**, FSK441: ZAP e NB2 anche in FSK441, spenti di serie. La somma delle ripetizioni dentro lo stesso ping è stata misurata e **non entra**: banco `tools/ms_bessel/banco_fsk_filtro.cpp`, ping finti da 200, 300 e 500 ms fra -1 e 2 dB, 15 scene da 40 periodi: 0 messaggi giusti in più oltre ai 457 letti oggi, e una sola riga proposta, sbagliata.
+- **[FATTA il 30/12 per la 1.19, da guardare a video] 908**, elenco degli ultimi 20 ping non letti, da rileggere con un clic. Registrazioni: MSK144 in 2 metri.
 - Risposto no: somma fra ping diversi (resta il divieto), messaggi Sh accesi da soli.
 
 **Correzione d'errore (LDPC)** (IC8TEM: «fammi 4 domande su ldpc per migliorare decode»). Si comincia dall'FT8; entro il 25% di CPU in più, solo PC veloci; le righe di oggi restano tutte. Niente codice di Decodium (757).

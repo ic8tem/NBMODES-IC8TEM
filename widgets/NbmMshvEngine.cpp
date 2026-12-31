@@ -203,11 +203,11 @@ namespace nbm
 
   void MshvEngine::setFskRx (int thresholdDb, bool partial)
   {
-    fskThresholdDb_ = fsk441rx::clampThreshold (thresholdDb);
+    fskThresholdDb_ = fsk441rx::savedThreshold (thresholdDb);
     fskPartial_ = partial;
     // a thread fermo: le soglie si leggono durante la decodifica; altrimenti valgono dal prossimo cambio di modo/periodo
     if (dec_ && !dec_->nbmThreadBusy ()) applyFskRx ();
-    LOG_INFO ("Modi MS di MSHV: FSK, soglia dei ping " << fskThresholdDb_ << " dB, testo parziale dei ping corti "
+    LOG_INFO ("Modi MS di MSHV: FSK, soglia dei ping " << (fskThresholdDb_ == fsk441rx::kThresholdAuto ? QStringLiteral ("Auto") : QString::number (fskThresholdDb_) + QStringLiteral (" dB")) << ", testo parziale dei ping corti "
               << (partial ? "acceso" : "spento"));
   }
 
@@ -230,7 +230,7 @@ namespace nbm
     bool const fsk = mode_ == "FSK441" || mode_ == "FSK315";
     // F Tol sempre al massimo del modo (400 Hz, il valore di MSHV); fuori dai modi FSK i valori di MSHV
     // IC8TEM-Claude (11/12, voce 220): JTMS, ISCAT e JT6M col loro «S Limit»; gli altri modi col valore di MSHV
-    dec_->SetDfSdb (fsk ? fskThresholdDb_ : sLimit (mode_), fsk441rx::kDfTolMax);
+    dec_->SetDfSdb (fsk ? (fskThresholdDb_ == fsk441rx::kThresholdAuto ? fskAutoDb_ : fskThresholdDb_) : sLimit (mode_), fsk441rx::kDfTolMax);
     // IC8TEM-Claude (11/12, voce MSHV 231): MSK144 di MSHV, «Sh» e «SWL» come le caselle della scheda MSK144 (messaggi
     // brevi, ascolto degli altri QSO). Si danno a ogni periodo, a thread fermo (startDecode). I messaggi brevi del mio QSO
     // (<MIO SUO> R+06) si riconoscono solo con gli hash dei due nominativi: senza DX nessun hash (posti vuoti = "FALSE").
@@ -389,6 +389,14 @@ namespace nbm
     runGen_ = gen;   // la fine che arrivera' e' di questa richiesta
     runUtc_ = utc;
     runMode_ = mode_;   // voce 551: qui mode_ e' il modo della richiesta (reqMode_)
+    // IC8TEM-Claude (30/12, voce 906): soglia «Auto», dal rumore del periodo intero; un clic (quasi tutto ping) usa l'ultima
+    if (side == 0 && fskThresholdDb_ == fsk441rx::kThresholdAuto && (mode_ == "FSK441" || mode_ == "FSK315"))
+      {
+        double const spread = fsk441rx::noiseSpreadDb (buf_.data (), int (buf_.size ()), 11025);
+        int const db = fsk441rx::autoThreshold (spread);
+        if (db != fskAutoDb_) LOG_INFO ("Modi MS di MSHV: FSK, soglia Auto da " << fskAutoDb_ << " a " << db << " dB (respiro del rumore " << spread << " dB)");
+        fskAutoDb_ = db;
+      }
     applyFskRx ();   // IC8TEM-Claude (10/12, voce 110): soglia e parziali scelti anche durante la decodifica precedente
     // IC8TEM-Claude (17/12, voce 483 seguito): limite alto di FT8/FT4/FT2/Q65; frequenza RX (1270.46) e inizio (200 Hz)
     // restano i valori di serie di DecoderMs, che NBMODES non ha mai cambiato. A thread fermo, come applyFskRx

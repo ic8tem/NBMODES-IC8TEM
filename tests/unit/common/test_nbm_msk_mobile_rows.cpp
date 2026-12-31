@@ -29,6 +29,17 @@ class TestNbmMskMobileRows : public QObject
   Q_OBJECT
 
 private slots:
+  // voce 900: la sigla «a2» sta fuori dal messaggio
+  void apTag ()
+  {
+    QString const l = "120000  -3  4.1 1500 &  IC8TEM IK3BNO R-07";
+    QString const t = withApTag (l);
+    QVERIFY (t.endsWith (" a2"));
+    QCOMPARE (t.mid (24, 37).trimmed (), QString {"IC8TEM IK3BNO R-07"});
+    QCOMPARE (t.size (), 24 + 37 + 3);
+    QCOMPARE (withApTag ("riga strana"), QString {"riga strana"});
+  }
+
   // la riga di oggi (o di MSHV) arriva dopo quella mobile: passa lo stesso, coi suoi dB
   void todayAfterMobile ()
   {

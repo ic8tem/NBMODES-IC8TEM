@@ -20,6 +20,9 @@ extern float __nbm_mskmobile_MOD_nbm_msk_mobile_spent;
 extern int __nbm_mskmobile_MOD_nbm_msk_mobile_line;
 extern float __nbm_mskmobile_MOD_nbm_msk_mobile_sig;
 }
+static char g_his[13] = "            ";
+extern "C" { void nbm_msk_set_ap_ (int *); extern float __nbm_mskap_MOD_nbm_msk_ap_min, __nbm_mskap_MOD_nbm_msk_ap_gap, __nbm_mskmobile_MOD_apbest, __nbm_mskmobile_MOD_apgap; }
+static std::map<std::string, std::pair<double, double>> g_ap;
 static int g_tol = 500, g_lim = 1000000, g_own = 1000000;
 static std::vector<float> g_speso;   // ms della sola fase mobile, un valore per blocco in cui e' partita
 static void mobile (int on) {nbm_msk_set_mobile_ (&on, &g_lim, &g_own);}
@@ -35,7 +38,8 @@ static std::string blocco (short * p, int nutc, float tsec, char const * my)
 {
   int nrx = 1500, nd = 3; bool sh = false, tr = false, swl = false; double const pc[5] {};
   char line[81]; std::memset (line, ' ', 80); line[0] = 0; line[80] = 0;
-  mskrtd_ (p, &nutc, &tsec, &g_tol, &nrx, &nd, my, "            ", &sh, &tr, pc, &swl, ".", line, 12, 12, 1, 80);
+  mskrtd_ (p, &nutc, &tsec, &g_tol, &nrx, &nd, my, g_his, &sh, &tr, pc, &swl, ".", line, 12, 12, 1, 80);
+  if (getenv ("DISTR") && __nbm_mskmobile_MOD_apbest > 0) std::printf ("D %.3f %.3f\n", __nbm_mskmobile_MOD_apbest, __nbm_mskmobile_MOD_apgap);
   if (__nbm_mskmobile_MOD_nbm_msk_mobile_spent > 0) g_speso.push_back (__nbm_mskmobile_MOD_nbm_msk_mobile_spent);
   return line[0] ? trim (std::string (line, 62)) + std::string () : std::string ();
 }
@@ -51,6 +55,7 @@ static void passata (std::vector<short> & x, int nutc, std::vector<std::string> 
       auto l = blocco (x.data () + k - 7168, nutc, (k - 7168) / 12000.0f, "IC8TEM      ");
       if (l.empty ()) continue;
       l.resize (62, ' ');
+      if (__nbm_mskmobile_MOD_nbm_msk_mobile_line == 2) g_ap[l] = {__nbm_mskmobile_MOD_apbest, __nbm_mskmobile_MOD_apgap};
       (__nbm_mskmobile_MOD_nbm_msk_mobile_line ? piu : oggi).push_back (l);
     }
 }
@@ -60,12 +65,12 @@ static void speso ()
   std::printf ("SPESO dalla sola fase mobile: %d blocchi, media %.2f ms, mediana %.2f, 95%% %.2f, 99%% %.2f, massimo %.1f\n",
                int (v.size ()), s / v.size (), v[v.size () / 2], v[v.size () * 95 / 100], v[v.size () * 99 / 100], v.back ());
 }
-// una lettura sola da' le righe di oggi e quelle in piu' (con la «m» in colonna 80); che le prime siano le stesse lo verifica la prova automatica
+// una lettura sola da' le righe di oggi e quelle in piu' (con la ï¿½mï¿½ in colonna 80); che le prime siano le stesse lo verifica la prova automatica
 static std::set<std::string> clic (std::vector<short> & x, double t0, double t1, std::set<std::string> & mob)
 {
   int npts = x.size (), nutc = 0, nrx = 1500, nd = 3, n = 0; float a = float (t0), b = float (t1); double const pc[5] {};
   std::string l (1600, ' ');
-  nbm_msk144_pick_ (x.data (), &npts, &a, &b, &nutc, &g_tol, &nrx, &nd, pc, "IC8TEM      ", "            ", ".", &l[0], &n, 12, 12, 1, 80);
+  nbm_msk144_pick_ (x.data (), &npts, &a, &b, &nutc, &g_tol, &nrx, &nd, pc, "IC8TEM      ", g_his, ".", &l[0], &n, 12, 12, 1, 80);
   std::set<std::string> s; for (int i = 0; i < n; ++i) (l[i * 80 + 79] == 'm' ? mob : s).insert (testo (l.substr (i * 80, 79)));
   return s;
 }
@@ -77,6 +82,10 @@ int main (int argc, char ** argv)
   if (getenv ("MSLIM")) g_lim = atoi (getenv ("MSLIM"));
   if (getenv ("OWN")) g_own = atoi (getenv ("OWN"));
   if (getenv ("SIG")) __nbm_mskmobile_MOD_nbm_msk_mobile_sig = float (atof (getenv ("SIG")));
+  if (getenv ("HIS")) {std::string h = getenv ("HIS"); h.resize (12, ' '); std::memcpy (g_his, h.data (), 12); int on = 1; nbm_msk_set_ap_ (&on);}
+  if (getenv ("APOFF")) {int off = 0; nbm_msk_set_ap_ (&off);}
+  if (getenv ("APMIN")) __nbm_mskap_MOD_nbm_msk_ap_min = float (atof (getenv ("APMIN")));
+  if (getenv ("APGAP")) __nbm_mskap_MOD_nbm_msk_ap_gap = float (atof (getenv ("APGAP")));
   std::string const cosa = argc > 1 ? argv[1] : "";
   std::normal_distribution<double> G (0, 1);
   if (cosa == "tempo")
@@ -136,7 +145,8 @@ int main (int argc, char ** argv)
       std::vector<double> y (N, 0.0); std::map<std::string, double> veri;
       if (sim) for (int q = 0; q < 18; ++q)
         {
-          std::string sent (37, ' '), m = nominativo (r) + " " + nominativo (r) + " " + locatore (r); m.resize (37, ' '); int tono[144];
+          std::string sent (37, ' '), m = nominativo (r) + " " + nominativo (r) + " " + locatore (r); if (getenv ("QSO")) {char c[12]; std::snprintf (c, 12, " %s%+03d", r () % 2 ? "R" : "", int (r () % 51) - 20); m = (atoi (getenv ("QSO")) == 2 ? nominativo (r) : std::string ("IC8TEM")) + " " + trim (g_his) + c;}
+          m.resize (37, ' '); int tono[144];
           v823_tones_ (m.c_str (), tono, &sent[0], 37, 37);
           int const i0 = int ((0.8 + q * 1.6 + 0.6 * U (r)) * 12000), s0 = int (U (r) * 864);
           veri[trim (sent)] = i0 / 12000.0;
@@ -153,18 +163,27 @@ int main (int argc, char ** argv)
       std::vector<std::string> o, m1, o0, m0;
       mobile (1); passata (x, 100000 + p, o, m1); rMob += m1.size ();
       if (ug) {mobile (0); passata (x, 100000 + p, o0, m0); diversi += o0 != o;}
-      auto const M = mshv (x);
+      bool const veloce = getenv ("VELOCE");
+      auto const M = veloce ? std::set<std::string> {} : mshv (x);
       std::set<std::string> W, B; for (auto const& s : o) W.insert (testo (s)); for (auto const& s : m1) B.insert (testo (s));
       for (auto const& v : veri)
         {
           ++ping; bool const w = W.count (v.first), wm = w || M.count (v.first), b = B.count (v.first);
           nW += w; nWM += wm; if (wm) {++nT; continue;}
           double const t0 = v.second - 0.2, t1 = v.second + L / 12000.0 + 0.2;
-          std::set<std::string> cm; mobile (1); bool const c = clic (x, t0, t1, cm).count (v.first); nT += c; if (b) ++pMob;
+          std::set<std::string> cm; mobile (1); bool const c = !veloce && clic (x, t0, t1, cm).count (v.first); nT += c; if (b) ++pMob;
           if (!c && (b || cm.count (v.first))) ++pTot;
           for (auto const& s : cm) if (!veri.count (s)) {++fM; std::printf ("falsa del clic con fase mobile: %s\n", s.c_str ());}
         }
       for (auto const& s : W) if (!veri.count (s)) {++fO; std::printf ("falsa di oggi: %s\n", s.c_str ());}
+      for (auto const& s : m1)
+        {
+          double const t = atof (s.substr (10, 5).c_str ()); bool g = false;
+          for (auto const& v : veri) g = g || (v.first == testo (s) && std::abs (v.second - t) < 0.8);
+          auto const q = g_ap.count (s) ? g_ap[s] : std::make_pair (0.0, 0.0);
+          std::printf ("A %d %.3f %.3f %d | %s\n", q.first > 0 ? 2 : 1, q.first, q.second, int (g), s.c_str ());
+        }
+      g_ap.clear ();
       for (auto const& s : m1) if (!veri.count (testo (s))) {++fM; std::printf ("falsa fase mobile: %s\n", s.c_str ());}
     }
   std::printf ("RIS %s ms %g dB %g spread %g deriva %g forma %d tol %d sig %.2f seme %d ping %ld | mskrtd %ld con MSHV %ld con clic %ld | mobile oltre mskrtd+MSHV %ld, oltre tutto %ld | righe mobili %ld false oggi %ld mobili %ld | periodi %d, righe di oggi cambiate in %ld%s\n",

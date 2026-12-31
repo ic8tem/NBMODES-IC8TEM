@@ -59,6 +59,9 @@ namespace
     auto look = [c, label] (QSpinBox * s) {
         if (c->minimum () != s->minimum () || c->maximum () != s->maximum ()) c->setRange (s->minimum (), s->maximum ());
         if (c->suffix () != s->suffix ()) c->setSuffix (s->suffix ());
+        if (s->specialValueText ().isEmpty ()) {if (!c->specialValueText ().isEmpty ()) c->setSpecialValueText (QString {});}
+        else if (c->specialValueText () != label () + QLatin1Char (' ') + s->specialValueText ())   // voce 906: senza prefisso Qt
+          c->setSpecialValueText (label () + QLatin1Char (' ') + s->specialValueText ());
         QString const l = label ();   // «S Limit» o «Sync» secondo il modo
         QString const p = l.isEmpty () ? s->prefix () : l + QLatin1Char (' ');
         if (c->prefix () != p) c->setPrefix (p);

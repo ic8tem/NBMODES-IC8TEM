@@ -4263,7 +4263,7 @@ MSK144 is the most used MS mode on 6 m and 2 m. Use it for skeds and random QSOs
 1. Choose **MSK144** from the mode pills or from **Decode › Mode ▸ MSK144**.
 2. The **MS display** opens by itself (instead of the WSJT-X Fast Graph). If you closed it: **View › Meteor scatter display**.
 3. The **T/R** box sets itself according to the band: **30 s on 2 m**, **15 s on 6 m and 4 m**, 30 s on the other bands. If you change it, NBMODES remembers your value for that band.
-4. **F Tol** always starts again from **500 Hz** (the maximum) every time you enter MSK144.
+4. **F Tol** always starts again from **500 Hz** (the maximum) every time you enter MSK144. If the PC cannot keep up, since 1.19.0 a notice suggests going down to 100 Hz: the decoder works much less, but misses the stations further off frequency. NBMODES never changes F Tol by itself.
 5. The **Sh** box (short messages) is off by default.
 6. Every time you move to an MS mode from a non-MS mode the warning **«Meteor scatter modes: AGC off»** appears (see below), until you tick «Don't show again» or choose to turn it off via CAT.
 
@@ -4296,6 +4296,15 @@ extra ones carry the same **(W)** mark and appear a second and a half later, onl
 time it does not run with the **Fast** depth or with **MSHV only**, and it stops by itself if the PC cannot keep up: in these
 cases it remains in the reading of the ping, automatic or by click.
 
+**Help from the two known callsigns** (since 1.19): once you have chosen a DX station, NBMODES knows which messages it can send
+you: the call, the reports, RRR, RR73 and 73. If a stretch of ping cannot be read, it is compared with those messages and shown
+only if one is very similar and clearly ahead of the others. The line carries the **a2** tag, as in the other modes. It does not
+work with compound callsigns.
+
+**Signal under another one** (since 1.19): when two stations arrive in the same ping, the decoder reads the stronger one.
+NBMODES now removes it from the audio and looks for the one left underneath. It is always on and only adds: the line you had
+before stays the same, and the extra one appears a second and a half later.
+
 > **Old PCs**: if the decodes arrive late, try **MSHV only** or **WSJT-X only**: one decoder alone does less work.
 
 ### Receiving in one period only
@@ -4323,7 +4332,13 @@ In the MS display there are two boxes, off by default, that work before the MSK1
 
 Turn them on if you see steady vertical lines on the waterfall (ZAP) or crackles from motors and thermostats (NB2).
 
+Since 1.19.0 **ZAP and NB2 also in FSK441** (receive options, *Signal cleaning*; off by default) uses the same two filters also before the FSK441 decoders, at the end of the period and when you click a ping. It does nothing by itself: at least one of the two must be on.
+
 **Where they come from.** ZAP follows the ZAP of the old **WSJT** by **Joe Taylor, K1JT**, and the WSJT Development Group (idea only); NB2 follows the NB2 noise blanker of WDSP by **Warren Pratt, NR0V**. The code is written for NBMODES. See «Code provenance: who did what».
+
+### Strong pings in another mode
+
+**Decode › Meteor scatter: try strong unread pings in the other modes** (since 1.19.0, off by default): a strong ping that no decoder has read may come from a station using another mode. NBMODES tries it again in MSK144, FSK441, JTMS, ISCAT and JT6M, at most three pings per period, when the main decoder is idle. The line appears with the name of its mode, one period later, only if it has two callsigns (or CQ and one). It does not change your mode and does not move the sequence.
 
 ### Line for empty periods
 
@@ -4332,6 +4347,8 @@ Turn them on if you see steady vertical lines on the waterfall (ZAP) or crackles
 ### Suspicious lines
 
 In the text MS modes (FSK441, JTMS, ISCAT, JT6M) a line with fewer than two callsigns is often noise: it comes out grey with the **⚠** mark. Hover the mouse over the mark to read why. The line is not removed: check it before answering.
+
+In **FSK441**, since 1.19.0, a line with **nothing recognisable** (no callsign, report, locator, CQ, RRR or 73, and no piece of your callsign or of the DX callsign) is always grey with the **?** mark, also in the ★ lines. It is never removed: a weak ping can carry a piece that only you can read.
 
 ### Back to the CQ frequency
 
@@ -4395,6 +4412,7 @@ Under the panels (window of its own) a line says for example: «Session: 12 peri
 | **Rx** | right column | green line of the Rx audio frequency (centre of the F Tol window) |
 | **Speed** (1-9) | row below | how often the display is redrawn; 1 = the slowest, less CPU |
 | **Start** and **Width** | row below | lowest audio frequency and width shown |
+| **Unread: N** | row below | the last 20 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The line appears in **Band Activity** and next to the ping in the menu; it never moves the sequence |
 | **Save 1** / **Save 2** | row below | saves the current or the previous period as WAV in the Save folder |
 | **White line level** and **0 dB** | row below | raises or lowers only the drawing of the white curve; the button brings it back to zero |
 | **ZAP carriers**, **NB2 (spares the pings)** | row below | as above |
@@ -4427,7 +4445,7 @@ Under the panels (window of its own) a line says for example: «Session: 12 peri
 
 | Control | Default | What it does |
 |---|---|---|
-| **Threshold** (from -2 to +6 dB) | -1 dB | minimum ping strength for decoding (MSHV uses +1 dB). Lower = more weak pings, but also more false lines |
+| **Threshold** (from -2 to +6 dB, or **Auto**) | -1 dB | minimum ping strength for decoding (MSHV uses +1 dB). Lower = more weak pings, but also more false lines. **Auto** (below -2 dB, since 1.19.0): stays at -1 dB with steady noise and goes up by itself, period by period, when the noise goes up and down and would fill the window with false lines |
 | **Partial** | on | short pings too (up to 120 ms) show the piece of message they carry |
 | **2nd decoder (N)** | on | second FSK441 decoder (see below) |
 | **Sked** and minutes (5-240) | 60 min | during the sked the TX period (1st/2nd) stays the one chosen; when the minutes are over TX is disabled by itself |
@@ -4445,7 +4463,10 @@ On by default since 1.18.0 (switched on once for those who update; if you turn i
 
 - It works after MSHV on the same audio, looks for pings on the 4 tones only and discards wideband clicks.
 - Lines that only it finds come out with **(N)** in the annotation column; lines MSHV already gave are not repeated.
-- (N) lines are shown and go to the log, but they **do not advance the auto-sequence** and do not count as the DX heard.
+- (N) lines are shown and go to the log. **They advance the auto-sequence only when they are whole**: the full message, from
+  the DX of the QSO to you, with both callsigns right (for example `IC8TEM K1ABC 26 26`). A line that is cut, has a wrong
+  callsign, has two different reports or comes too late is only shown. `RRR` and `73` alone carry no callsigns: from the (N)
+  decoder they are not enough.
 - CPU: about 20 ms per 30 s period on a recent PC, sometimes more on an old one.
 - In the verbose log: «FSK441-N periodo …: righe MSHV x, righe N y (nuove z, doppioni w)».
 - Ideas taken from wstools (G4KLX), FSK441-PLUS and M1GEO.

@@ -232,6 +232,7 @@
 #include "NbmSideService.hpp"   // IC8TEM-Claude (28/12, voce 807)
 #include "NbmDxSummit.hpp"   // IC8TEM-Claude (4/12, JTDX-2): spot su dxsummit.fi
 #include "NbmPingDisplay.hpp"
+#include "NbmMsOther.hpp"   // voce 903
 #include "NbmMshvEngine.hpp"
 #include "NbmFsk441NRunner.hpp"   // IC8TEM-Claude (11/12, voce 210): secondo motore FSK441 «N»
 #include "nbm_ms_txgen.hpp"
@@ -8394,7 +8395,7 @@ void MainWindow::nbmEnsurePingDisplay ()
       // IC8TEM-Claude (10/12, voce 110): FSK441, soglia dei ping e testo parziale dei ping corti (comandi nella riga del
       // modo del display MS, visibili solo in FSK441/FSK315)
       {
-        int const sdb = nbm::fsk441rx::clampThreshold (m_settings->value ("NBM/Fsk441SogliaDb", nbm::fsk441rx::kThresholdDefault).toInt ());
+        int const sdb = nbm::fsk441rx::savedThreshold (m_settings->value ("NBM/Fsk441SogliaDb", nbm::fsk441rx::kThresholdDefault).toInt ());
         bool const partial = m_settings->value ("NBM/Fsk441Parziali", true).toBool ();
         m_nbmMshv->setFskRx (sdb, partial);
         m_nbmPing->setFskRx (sdb, partial);
@@ -8421,8 +8422,8 @@ void MainWindow::nbmEnsurePingDisplay ()
       // altro modo mettendo una lettera nelle parentesi»): secondo motore FSK441 «N» (NbmFsk441N: idee di wstools G4KLX,
       // FSK441-PLUS/sdroxide, M1GEO). Stesso audio del periodo passato a MSHV; parte a fine passata di MSHV, in un thread
       // a parte. Le righe che MSHV ha gia' dato non si ripetono; quelle nuove escono con «(N)» nella colonna delle
-      // annotazioni (come «(L)»), nel display MS e nel registro verboso («FSK441-N»). Come le righe tardive non guidano
-      // auto-sequenza, rapporto dai ping e PSK Reporter. Acceso di serie dalla voce 898 (NBM/Fsk441MotoreN), pulsante «N» nella riga FSK441
+      // annotazioni (come «(L)»), nel display MS e nel registro verboso («FSK441-N»). Non vanno a PSK Reporter e
+      // guidano auto-sequenza e rapporto dai ping solo se intere e coi due nominativi giusti (voce 899). Acceso di serie dalla voce 898 (NBM/Fsk441MotoreN), pulsante «N» nella riga FSK441
       {
         auto * fskN = new nbm::Fsk441NRunner {m_nbmMshv};
         bool const on = m_settings->value ("NBM/Fsk441MotoreN", true).toBool ();
@@ -8485,7 +8486,20 @@ void MainWindow::nbmEnsurePingDisplay ()
             m_nbmSecondChannelLine = true;   // come la fase tardiva: niente auto-sequenza, PSK Reporter, rapporto dai ping
             filtered = ignored = false;      // stato per riga del display (vedi nbmLateIngest)
             m_muted = false;
+            // IC8TEM-Claude (30/12, voce 899): la riga (N) intera, per me e dal DX del QSO, guida la sequenza come quella di
+            // MSHV (stessi passi, col suo ping per il rapporto). Le altre si vedono soltanto. Si giudica il testo mostrato
+            auto const now = QDateTime::currentDateTimeUtc ().time ();
+            m_nbmFskNGuide = !m_diskData && nbm::fsk441::freshPeriod (hms, QTime {0, 0}.secsTo (now), m_TRperiod)
+              && nbm::fsk441::wholeForMe (msg.left (37), m_config.my_callsign (), ui->dxCallEntry->text (),
+                                          nbm::fsk441::exchangeFor (nbm::fsk441::cachedMacros (m_settings), "FSK441"));
+            if (m_nbmFskNGuide)
+              {
+                m_nbmFskLastMs = ms;
+                m_nbmFskLastDb = db;
+                LOG_INFO ("FSK441-N " << utc << ": riga intera dal DX del QSO, guida la sequenza: " << msg);
+              }
             nbmFastDecodeLine (line, 0);
+            m_nbmFskNGuide = false;
             m_nbmSecondChannelLine = false;
             m_nbmFastModeLabel.clear ();
           });
@@ -8539,9 +8553,10 @@ void MainWindow::nbmEnsurePingDisplay ()
               else
                 m_nbmMshv->setFskQso ({}, {});
               // IC8TEM-Claude (11/12, voce 210): il motore N tiene l'audio dei soli periodi che MSHV decodifica davvero
+              auto const audio = nbmMsAudio (p);   // voce 907
               if (auto * fskN = m_nbmMshv->findChild<nbm::Fsk441NRunner *> ())
-                if (fskN->enabled () && m_nbmPing->msMode () == "FSK441" && m_mode == "MSK144") fskN->periodStart (p.utc, p.samples, m_nbmMshv->runningUtc ());
-              m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
+                if (fskN->enabled () && m_nbmPing->msMode () == "FSK441" && m_mode == "MSK144") fskN->periodStart (p.utc, audio, m_nbmMshv->runningUtc ());
+              m_nbmMshv->decodePeriod (audio.constData (), audio.size (), p.utc);
             }
         });
       connect (m_nbmMshv, &nbm::MshvEngine::decoded, this,
@@ -8571,7 +8586,8 @@ void MainWindow::nbmEnsurePingDisplay ()
           d.df = df;
           d.message = msg;
           d.picked = picked;
-          if (m_nbmPing) m_nbmPing->addDecode (d);
+          bool const reread = m_nbmPing && m_nbmPing->takeLost (utc, t, msg);   // voce 908: ping di un periodo gia' uscito
+          if (m_nbmPing && !reread) m_nbmPing->addDecode (d);
           // riga in Band activity nel formato dei modi veloci (come mskrtd: i6.6,i4,f5.1,i5,a4,a37)
           if (m_mode == "MSK144" && !msg.trimmed ().isEmpty ())
             {
@@ -8597,7 +8613,8 @@ void MainWindow::nbmEnsurePingDisplay ()
                 nbm::decodePingMark () = tr ("%1 ms %2").arg (ms).arg (nbm::fsk441rx::longPing (ms) ? tr ("long") : tr ("short"));
               else if (ms > 0 && tag == QLatin1String ("p"))
                 nbm::decodePingMark () = tr ("%1 ms %2").arg (ms).arg (tr ("short"));
-              nbmFastDecodeLine (line, 'M');   // provenienza MSHV (doppia passata MSK144)
+              if (reread) nbmRereadLine (line);   // voce 908
+              else nbmFastDecodeLine (line, 'M');   // provenienza MSHV (doppia passata MSK144)
               nbm::decodePingMark ().clear ();
               m_nbmFastModeLabel.clear ();
               m_nbmFskLastNoSpot = false;
@@ -8637,10 +8654,55 @@ void MainWindow::nbmEnsurePingDisplay ()
           if (path.isEmpty ()) LOG_INFO ("Display MS: niente da salvare (display vuoto)");
           else LOG_INFO ("Display MS: periodo salvato " << (ok ? "in " : "NON riuscito in ") << QDir::toNativeSeparators (path).toStdString ());
         });
+      // IC8TEM-Claude (30/12, voce 903): ping forte non letto riprovato negli altri modi MS, spento di serie
+      connect (m_nbmPing.data (), &nbm::PingDisplay::unreadPings, this,
+               [this] (QVector<nbm::PingSeg> const& segs, QVector<short> const& samples, QString const& utc, double trPeriod) {
+          if (m_mode != "MSK144" || !m_settings->value ("NBM/MsOtherModes", false).toBool ()) return;
+          auto const strong = nbm::msother::strong (segs);
+          if (strong.isEmpty ()) return;
+          if (!m_nbmMsOther)
+            {
+              m_nbmMsOther = new nbm::MsOtherModes {this};
+              m_nbmMsOther->busy = [this] {return m_nbmMshv && m_nbmMshv->busy ();};
+              connect (m_nbmMsOther, &nbm::MsOtherModes::found, this,
+                       [this] (QString const& mode, QString const& at, double t, int ms, int db, int df, QString const& text) {
+                  Q_UNUSED (ms)
+                  if (m_mode != "MSK144") return;
+                  m_nbmFastModeLabel = mode;
+                  nbmRereadLine (QString::asprintf ("%06d%4d%5.1f%5d &  ", at.left (6).toInt (), qBound (-99, db, 999), t, df)
+                                 + text.left (37).leftJustified (37));
+                  m_nbmFastModeLabel.clear ();
+                  showStatusMessage (tr ("Strong ping of %1 read in %2: %3").arg (at, mode, text));
+                });
+            }
+          for (auto const& s : strong) m_nbmMsOther->add (samples, utc, s, trPeriod, m_nbmPing->msMode ());
+        });
       connect (m_nbmPing.data (), &nbm::PingDisplay::liveChanged, this, [] (bool on) {
           LOG_INFO ("Display MS: decodifica in tempo reale dei ping " << (on ? "accesa" : "spenta"));
         });
     }
+}
+
+// IC8TEM-Claude (30/12, voce 907): in FSK441, con «ZAP e NB2 anche in FSK441» acceso, una copia pulita del periodo intero (lo
+// ZAP impara le portanti dai primi secondi, quindi mai solo il tratto del clic). Se no gli stessi campioni, senza copie
+QVector<short> MainWindow::nbmMsAudio (nbm::PingPeriod const& p) const
+{
+  if (!m_nbmPing || m_nbmPing->msMode () != "FSK441" || p.samples.isEmpty ()
+      || !m_settings->value ("NBM/MsCleanFsk441", false).toBool ()) return p.samples;
+  bool const zap = m_settings->value ("NBM/MsZap", false).toBool (), nb = m_settings->value ("NBM/MsNb", false).toBool ();
+  if (!zap && !nb) return p.samples;
+  QVector<short> clean (p.samples.size ());
+  nbm_mscleaner_process_once (p.samples.constData (), clean.data (), clean.size (), zap, nb);
+  return clean;
+}
+
+// IC8TEM-Claude (30/12, voce 908): riga uscita rileggendo un ping di un periodo passato. Si mostra come quelle del motore N
+// (niente auto-sequenza, PSK Reporter, rapporto dai ping): il QSO puo' essere andato avanti da un pezzo
+void MainWindow::nbmRereadLine (QString const& line)
+{
+  m_nbmSecondChannelLine = true;
+  nbmFastDecodeLine (line.trimmed (), 0);
+  m_nbmSecondChannelLine = false;
 }
 
 void MainWindow::nbmPingPick (double t0, double t1, bool wide)
@@ -8660,7 +8722,8 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
     {
       auto const& per = m_nbmPing->pickSource ();
       LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": clic " << (wide ? "destro " : "sinistro ") << t0 << "-" << t1 << " s");
-      m_nbmMshv->decodePick (per.samples.constData (), per.samples.size (), t0, t1, wide, per.utc);
+      auto const audio = nbmMsAudio (per);   // voce 907
+      m_nbmMshv->decodePick (audio.constData (), audio.size (), t0, t1, wide, per.utc);
       return;
     }
   if (!m_nbmPing || (m_mode != "MSK144" && !qEnvironmentVariableIsSet ("NBM_PING_DEMO"))) {refused (); return;}
@@ -8774,7 +8837,17 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
             {
               auto const l = QString::fromLatin1 (lines.mid (i * 80, 80));
               LOG_INFO ("Display MS, decodifica " << (live ? "automatica del ping appena finito: " : "dal clic: ") << l.trimmed ());
-              if (lines.at (i * 80 + 79) == 'm') {self->nbmMobileLine (l, !live); continue;}   // voce 828: riga della fase mobile
+              if (self->m_nbmPing->takeLost (utc, l.mid (10, 5).toDouble (), l.mid (24, 37)))   // voce 908
+                {
+                  self->nbmRereadLine (l.left (62));
+                  continue;
+                }
+              char const how = lines.at (i * 80 + 79);
+              if (how == 'm' || how == 'a')   // voce 828: riga della fase mobile; voce 900: «a», coi due nominativi noti
+                {
+                  self->nbmMobileLine (l.left (79), !live, how == 'a');
+                  continue;
+                }
               self->m_nbmPing->addDecodeLine (l, !live);
               // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi col metodo wsjt-x li voglio vedere subito», «verificare pure sul
               // periodo precedente se ci siano delle decodifiche da assegnarti»): ogni decodifica del display (automatica del

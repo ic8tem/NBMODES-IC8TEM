@@ -403,7 +403,7 @@ void MainWindow::nbmMenuTree ()
   auto * decMs = newSub (ui->menuDecode, "nbmMenuMs", tr ("Meteor scatter"));
   place (decMs, {act ("nbmActMskDouble"), act ("nbmActFsk441N"), act ("nbmActSwl")});
   auto * decClean = newSub (ui->menuDecode, "nbmMenuClean", tr ("Signal cleaning"));
-  place (decClean, {act ("nbmActNb2"), act ("nbmActMsNb"), act ("nbmActMsZap"), m_nbmAgcc, act ("nbmActFskNoClicks")});
+  place (decClean, {act ("nbmActNb2"), act ("nbmActMsNb"), act ("nbmActMsZap"), act ("nbmActMsCleanFsk"), m_nbmAgcc, act ("nbmActFskNoClicks")});
   auto * decRows = newSub (ui->menuDecode, "nbmMenuRows", tr ("Lines to show"));
   place (decRows, {act ("nbmActFiltersOn"), act ("nbmActFilters"), act ("nbmActHighlight"), SEP,
                    act ("nbmActBypass"), act ("nbmActCqOnly"), SEP,

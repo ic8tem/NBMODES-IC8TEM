@@ -322,6 +322,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmPingDisplay.cpp
   widgets/NbmResources.cpp
   widgets/NbmMshvEngine.cpp
+  widgets/NbmMsOther.cpp   # voce 903
   widgets/NbmWideWatch.cpp
   widgets/NbmWideTabs.cpp   # voce 829: linguette dell'ascolto a banda larga
   widgets/NbmWideFeeds.cpp
@@ -737,7 +738,9 @@ set (wsjt_FSRCS
   lib/ft8/h1.f90
   lib/hash.f90
   lib/hint65.f90
+  lib/nbm_mskap.f90
   lib/nbm_mskmobile.f90
+  lib/nbm_mskunder.f90
   lib/hspec.f90
   lib/nbm_mskavg.f90
   lib/nbm_mskpick.f90

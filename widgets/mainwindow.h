@@ -205,10 +205,12 @@ namespace nbm {namespace station {struct Context;}}   // IC8TEM-Claude (10/12, v
 namespace nbm {namespace txlock {class Shared;}}      // IC8TEM-Claude (10/12, voce 212)
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
 namespace nbm {class SatStrip;}    // IC8TEM-Claude (22/12, voce 659)
+namespace nbm {class MsOtherModes;}   // voce 903
 namespace nbm {namespace ft4alert {class Watch;}}   // voce 748
 namespace nbm {struct Rs44;}       // IC8TEM-Claude (22/12, voce 660)
 namespace nbm {class MissedCqWindow;}   // IC8TEM-Claude (10/12, voce 183)
 namespace nbm {namespace dxped {enum class Choice;}}   // IC8TEM-Claude (16/12, voce 402)
+namespace nbm {struct PingPeriod;}   // voce 907
 namespace nbm {namespace tx1 {struct Facts;}}   // IC8TEM-Claude (22/12, voce 658)
 namespace Ui {
 class MainWindow;
@@ -279,7 +281,8 @@ class Cloudlog;
 #include "NbmCrossband.hpp"   // IC8TEM-Claude (5/12, B2)
 #include "NbmSatBand.hpp"     // IC8TEM-Claude (22/12, voce 659)
 #include "NbmCqReturn.hpp"   // IC8TEM-Claude (11/12, voce 350): pulsante «Rientro CQ»
-#include "widgets/NbmFsk441Rx.hpp"   // IC8TEM-Claude (10/12, voce 110)
+#include "widgets/NbmFsk441Rx.hpp"
+#include "widgets/NbmMskSlow.hpp"   // voce 904   // IC8TEM-Claude (10/12, voce 110)
 #include "widgets/NbmClockFix.hpp"   // IC8TEM-Claude (9/12, voce 2)
 #include "Audio/NbmTciAgc.hpp"   // IC8TEM-Claude (9/12, voce 91)
 #include "widgets/NbmJtdxSeq.hpp"   // IC8TEM-Claude (11/12, voci 250-251, da JTDX rc9)
@@ -1680,6 +1683,8 @@ private:
   QAction * m_nbmMsNbAct {nullptr};
   QAction * m_nbmFskNAct {nullptr};
   QAction * m_nbmNoClicksAct {nullptr};
+  QAction * m_nbmCleanFskAct {nullptr};   // voce 907
+  QVector<short> nbmMsAudio (nbm::PingPeriod const& p) const;   // voce 907: l'audio del periodo per i decoder di MSHV e N
   QAction * m_nbmOnlyNewAct {nullptr};
   QAction * m_nbmApfAct {nullptr};
   QAction * m_nbmApVhfAct {nullptr};   // voce 567: filtro a priori anche dai 50 MHz in su
@@ -2545,6 +2550,8 @@ private:
   bool m_nbmAllcall7Warned {false};   // voce 543: avviso ALLCALL7.TXT del decoder detto una volta sola
   // IC8TEM-Claude (8/12, voce 23): riconoscitore MS a priori (widgets/mainwindow_mspriori.cpp)
   nbm::MsVerdict nbmMsPrioriJudge (DecodedText const& dt, QString const& mode, char source);
+  bool nbmMsNothingRecognised (QString const& text) const;   // voce 905
+  bool m_nbmFskNGuide {false};   // voce 899: riga (N) intera per me dal DX del QSO, guida la sequenza come quelle di MSHV
   std::shared_ptr<nbm::MsPrioriCore> m_nbmMsPriori;
   QDateTime m_nbmMsPrioriCall3Time;
   int m_nbmMsPrioriSaved {0};
@@ -2584,10 +2591,11 @@ private:
   QPointer<nbm::PingDisplay> m_nbmPing;   // G3
   nbm::MshvEngine * m_nbmMshv {nullptr};   // D5: modi MS di MSHV
   nbm::fsk441rx::PeriodPolicy m_nbmFskTr;   // IC8TEM-Claude (10/12, voce 110): periodo T/R FSK441 (15/30 s)
-  void nbmMobileLine (QString const& line, bool picked);   // voce 828: riga della fase mobile di MSK144, si mostra dopo un'attesa
-  void nbmFastDecodeLine (QString message, char source = 0, bool mobile = false);   // source 'W'/'M' = doppia passata MSK144
+  void nbmMobileLine (QString const& line, bool picked, bool ap = false);   // voce 828: riga della fase mobile di MSK144, si mostra dopo un'attesa; ap: voce 900, sigla a2
+  void nbmFastDecodeLine (QString message, char source = 0, bool mobile = false, bool ap = false);   // source 'W'/'M' = doppia passata MSK144
   bool m_nbmMsk144Dual {false};   // doppia passata MSK144 (WSJT-X + MSHV): sperimentale, spenta di default
   // IC8TEM-Claude (6/12, voce 9c): decoder MSK144 scelti (NBM/Msk144Decoders: auto, both, wsjtx, mshv) e misura
+  nbm::MskSlow m_nbmMskTolAdvice;   // voce 904: avviso «MSK144 lento, stringi F Tol»
   bool m_nbmMsk144MshvOnly {false};  // solo MSHV: il decoder in tempo reale di WSJT-X non gira
   int m_nbmMskChoice {0};            // nbm::MskDecoders
   bool m_nbmMskSlow {false};         // PC lento (resta tale per la sessione: niente avanti e indietro)
@@ -2918,6 +2926,8 @@ private:
   QString m_nbmKstQrvKey;                           // QRV gia' proposto per questa frequenza e periodo
   bool m_nbmFskLastNoSpot {false};                  // riga parziale/mediata/sommata: niente spot
   void nbmPingPick (double t0, double t1, bool wide);
+  void nbmRereadLine (QString const& line);   // voce 908
+  nbm::MsOtherModes * m_nbmMsOther {nullptr};   // voce 903
   void nbmLoadFilter ();
   void nbmFilterDialog ();
   bool nbmFilterAccepts (DecodedText const&);

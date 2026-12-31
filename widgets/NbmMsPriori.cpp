@@ -228,6 +228,35 @@ namespace nbm
     return words.match (t).hasMatch () || reports.match (t).hasMatch () || grid.match (t).hasMatch ();
   }
 
+  bool msFskMode (QString const& mode)
+  {
+    auto const m = mode.toUpper ();
+    return m == "FSK441" || m == "FSK315";
+  }
+
+  bool msNothingRecognised (QString const& text, QStringList const& calls)
+  {
+    // piu' stretta di msKnownWord: li' ogni numero da 2 a 4 cifre e' un rapporto, ma nel testo di rumore «42» o «918»
+    // escono per caso. Qui solo i rapporti IARU (26..59) e gli RSQ dei contest (559)
+    static QRegularExpression const words {"^(?:CQ|QRZ|TNX|QSL|TEST|RRRR?|RR73|73|R?[2-5][6-9]|R?[1-5][1-9][1-9]|[A-R]{2}[0-9]{2}(?:[A-X]{2})?)$"};
+    QStringList bases;
+    for (auto const& c : calls)
+      {
+        auto const b = msBaseCall (c);
+        if (b.size () >= 3) bases << b;
+      }
+    QString t = text.toUpper ();
+    for (auto& ch : t)
+      if (!((ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9') || ch == '/')) ch = ' ';
+    for (auto const& w : t.simplified ().split (' ', Qt::SkipEmptyParts))
+      {
+        if (words.match (w).hasMatch () || msLooksLikeCall (w)) return false;
+        if (w.size () >= 3)
+          for (auto const& b : bases) if (b.contains (w) || w.contains (b)) return false;
+      }
+    return true;
+  }
+
   // ---------------------------------------------------------------- CALL3
 
   MsCall3Index MsCall3Index::fromCodes (std::vector<quint64>&& codes)
@@ -604,6 +633,13 @@ namespace nbm
     v.doubtful = v.p < kThreshold;
 
     QStringList reason;
+    // voce 905: in FSK441 una riga senza niente di riconoscibile e' sempre grigia, anche se i pesi appresi in questa stazione
+    // dicono «vera» (la costante puo' salire fino a +2). Un pezzo completato da una fonte («?IC8TEM») e' riconoscibile
+    if (msFskMode (in.mode) && v.tier == MsTier::None && msNothingRecognised (in.message, qso_ + QStringList {myCall_}))
+      {
+        v.doubtful = true;
+        reason << QStringLiteral ("niente di riconoscibile");
+      }
     reason << QStringLiteral ("p=%1").arg (v.p, 0, 'f', 2) << QStringLiteral ("fonte=%1").arg (msTierName (v.tier));
     if (!v.unknownCalls.isEmpty ()) reason << QStringLiteral ("sconosciuti=") + v.unknownCalls.join (',');
     for (auto const& g : v.guesses)

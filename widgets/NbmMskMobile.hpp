@@ -6,6 +6,7 @@
 // Prova: test_nbm_msk_mobile_rows.
 #pragma once
 #include <cmath>
+#include <QString>
 
 namespace nbm
 {
@@ -14,6 +15,13 @@ namespace nbm
     constexpr int kHoldMs = 1500;     // due blocchi di mskrtd sovrapposti (0,6 s) e la lettura del ping appena finito
     constexpr double kSameS = 0.6;    // stesso ping in Attivita' di banda (voce 7/12)
     constexpr double kListS = 0.3;    // stesso ping nell'elenco del display MS
+
+    // IC8TEM-Claude (30/12, voce 900): sigla «a2» come negli altri modi, dopo i 37 caratteri del messaggio
+    inline QString withApTag (QString const& line)
+    {
+      int const at = line.indexOf (QLatin1String (" &  "));
+      return at < 0 ? line : line.trimmed ().leftJustified (at + 4 + 37) + QStringLiteral (" a2");
+    }
 
     // Attivita' di banda: chi ha gia' mostrato questo ping ('W', 'M', 'B'; 0 = nessuno). Riga: utc, T, msg, src, mobile
     template<class Rows, class S>

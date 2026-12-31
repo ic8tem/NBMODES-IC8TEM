@@ -2865,8 +2865,8 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Secondo decoder FSK441 (N), acceso di serie. Lavora dopo MSHV sullo stesso audio e cerca i ping solo sui 4 toni, col rumore del secondo più silenzioso del periodo; gli impulsi a larga banda si scartano. CPU: circa 20 ms per periodo da 30 s su un PC recente, qualche volta di più su uno vecchio. Le righe trovate solo da lui sono segnate (N): si mostrano e vanno nel registro, ma non fanno avanzare l&apos;auto-sequenza e non contano come DX sentito.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Secondo decoder FSK441 (N), acceso di serie. Lavora dopo MSHV sullo stesso audio e cerca i ping solo sui 4 toni, col rumore del secondo più silenzioso del periodo; gli impulsi a larga banda si scartano. CPU: circa 20 ms per periodo da 30 s su un PC recente, qualche volta di più su uno vecchio. Le righe trovate solo da lui sono segnate (N): si mostrano e vanno nel registro. Fanno avanzare l&apos;auto-sequenza solo se la riga è un messaggio intero del DX per te, coi due nominativi giusti.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
@@ -7542,6 +7542,30 @@ Errore (%2):%3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteor scatter: prova i ping forti non letti negli altri modi</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>Di serie spento. Un ping forte che nessun decoder ha letto si riprova negli altri modi meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M). Escono solo le righe con due nominativi, o CQ e uno; non muovono mai la sequenza</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>Ping forte delle %1 letto in %2: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 pesa troppo per questo PC (%1 ms su %2): F Tol è a %3 Hz, prova %4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP e NB2 anche in FSK441</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>Di serie spento. Acceso, ZAP e NB2 (se sono accesi) puliscono anche l&apos;audio dei decoder FSK441, a fine periodo e al clic.</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Frequenza dello sked in MHz, il Doppler lo aggiunge NBMODES (per esempio 144.125):</translation>
@@ -35281,6 +35305,23 @@ Diviso: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (ca
 <context>
     <name>nbm::PingDisplay</name>
     <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>Gli ultimi %1 ping che nessun decoder ha letto, col loro audio: scegline uno per rileggerlo col modo e le impostazioni di adesso. La risposta esce in Attività di banda e qui; non muove mai la sequenza.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>Non letti: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>niente di letto</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <comment>FSK441 threshold following the noise</comment>
+        <translation>Auto</translation>
+    </message>
+    <message>
         <source>Sked</source>
         <translation>Sked</translation>
     </message>
@@ -35317,8 +35358,8 @@ Diviso: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (ca
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="618"/>
-        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines</source>
-        <translation>FSK441: forza minima del ping sopra il rumore per decodificarlo («S dB» di MSHV: MSHV usa +1 dB, NBMODES -1 dB). Abbassala (fino a -2 dB) per i ping deboli: si decodificano più ping, e anche più righe false (grigie con ? o ⚠, non comandano l&apos;auto-sequenza). Alzala se il rumore dà troppe righe</translation>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: forza minima del ping sopra il rumore per decodificarlo («S dB» di MSHV: MSHV usa +1 dB, NBMODES -1 dB). Abbassala (fino a -2 dB) per i ping deboli: si decodificano più ping, e anche più righe false (grigie con ? o ⚠, non comandano l&apos;auto-sequenza). Alzala se il rumore dà troppe righe. Auto (sotto -2 dB): -1 dB col rumore fermo, sale da sola nei periodi in cui il rumore va su e giù</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="623"/>
@@ -35343,8 +35384,8 @@ Diviso: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (ca
         <translation>2° decoder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Secondo decoder FSK441 (N), acceso di serie. Lavora dopo MSHV sullo stesso audio e cerca i ping solo sui 4 toni, col rumore del secondo più silenzioso del periodo; gli impulsi a larga banda si scartano. CPU: circa 20 ms per periodo da 30 s su un PC recente, qualche volta di più su uno vecchio. Le righe trovate solo da lui sono segnate (N): si mostrano e vanno nel registro, ma non fanno avanzare l&apos;auto-sequenza e non contano come DX sentito.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Secondo decoder FSK441 (N), acceso di serie. Lavora dopo MSHV sullo stesso audio e cerca i ping solo sui 4 toni, col rumore del secondo più silenzioso del periodo; gli impulsi a larga banda si scartano. CPU: circa 20 ms per periodo da 30 s su un PC recente, qualche volta di più su uno vecchio. Le righe trovate solo da lui sono segnate (N): si mostrano e vanno nel registro. Fanno avanzare l&apos;auto-sequenza solo se la riga è un messaggio intero del DX per te, coi due nominativi giusti.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -41835,6 +41876,14 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
 </context>
 <context>
     <name>NbmMenuTips</name>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>Riprova un ping forte non letto negli altri modi meteor scatter.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>Usa ZAP e NB2 anche prima di decodificare FSK441.</translation>
+    </message>
     <message>
         <location filename="../widgets/NbmMenuTipTexts.cpp" line="1"/>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>

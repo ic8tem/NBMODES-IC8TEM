@@ -7,6 +7,7 @@
 ! cercate e sincronizzate da msk144spd e mskrtd (nessuna seconda ricerca), messe da parte in nbm_msk_frames.
 ! Non cambia nulla di quello che usa il decoder di oggi: anche le tabelle dei nominativi si leggono soltanto.
 module nbm_mskmobile
+  use nbm_mskap, only: nbm_msk_ap,nbm_msk_ap_min,nbm_msk_ap_gap,nbm_msk_ap_match,nhyp,hmsg   ! voce 900
   implicit none
   integer, parameter :: MNSPM=864, MCAP=34          ! 5 candidati x 6 somme (msk144spd) + 4 somme lunghe (mskrtd)
   integer, parameter :: NQ=32                       ! valori di fase
@@ -29,12 +30,15 @@ module nbm_mskmobile
   integer :: nbm_msk_mobile_own=20
 ! tempo speso dall'ultima chiamata (ms), per le misure
   real :: nbm_msk_mobile_spent=0.
-! 1 = l'ultima riga di mskrtd viene dalla fase mobile. Vale solo con il lock di nbm_mskrtd_lock.c tenuto
+! 1 = l'ultima riga di mskrtd viene dalla fase mobile, 2 = dai due nominativi noti (voce 900). Vale solo con il lock di nbm_mskrtd_lock.c tenuto
   integer :: nbm_msk_mobile_line=0
 ! lo stesso per l'ultima chiamata del tempo reale (hspec): la legge il thread dell'interfaccia
   integer :: nbm_msk_live_mobile=0
 ! spostamento della fase da un bit al successivo (rad)
   real :: nbm_msk_mobile_sig=0.05
+! voce 900: la trama piu' somigliante del blocco. Solo con il lock di nbm_mskrtd_lock.c tenuto
+  real :: apbest=-1.,apgap=0.
+  integer :: apk=0,apf=0,apcur=0
 
 contains
 
@@ -52,8 +56,27 @@ contains
     f%t(f%n)=t
   end subroutine nbm_msk_keep
 
-! Prova le trame messe da parte, dalla meglio sincronizzata, per al massimo nbm_msk_mobile_own ms
+! Voce 900: se nessuna trama si legge da sola, la piu' somigliante a uno dei messaggi possibili fra i due nominativi noti (nok=2)
   subroutine nbm_msk_mobile_decode(f,msg,fest,t,nok)
+    type(nbm_msk_frames), intent(in) :: f
+    character*37, intent(out) :: msg
+    real, intent(out) :: fest,t
+    integer, intent(out) :: nok
+    apbest=-1.
+    apgap=0.
+    apk=0
+    apf=0
+    call nbm_msk_mobile_try(f,msg,fest,t,nok)
+    if(nok.eq.1 .or. nbm_msk_ap.eq.0 .or. nhyp.lt.1 .or. apk.lt.1) return
+    if(apbest.lt.nbm_msk_ap_min .or. apgap.lt.nbm_msk_ap_gap) return
+    nok=2
+    msg=hmsg(apk)
+    fest=f%fest(apf)
+    t=f%t(apf)
+  end subroutine nbm_msk_mobile_decode
+
+! Prova le trame messe da parte, dalla meglio sincronizzata, per al massimo nbm_msk_mobile_own ms
+  subroutine nbm_msk_mobile_try(f,msg,fest,t,nok)
     type(nbm_msk_frames), intent(in) :: f
     character*37, intent(out) :: msg
     real, intent(out) :: fest,t
@@ -89,6 +112,7 @@ contains
              ic0=f%npk(ipk,k)
              if(is.eq.2) ic0=max(1,ic0-1)
              if(is.eq.3) ic0=min(MNSPM,ic0+1)
+             apcur=k
              call mobile_frame(f%c(1,k),ic0,pp,cs,sn,msg,nok)
              if(nok.eq.1) then
                 fest=f%fest(k)
@@ -98,7 +122,7 @@ contains
           enddo
        enddo
     enddo
-  end subroutine nbm_msk_mobile_decode
+  end subroutine nbm_msk_mobile_try
 
   subroutine mobile_frame(c,ic0,pp,cs,sn,msg,nok)
     complex, intent(in) :: c(MNSPM)
@@ -110,7 +134,7 @@ contains
     integer :: npil(144),i,j,k,k0,nbad,nhard,niter
     integer*1 :: dec(77),ap(128),cw(128)
     real :: soft(144),llr(128),ep(NQ,144),em(NQ,144),pred(NQ,144),be(NQ),v(NQ),u(NQ),x(NQ/2)
-    real :: sc,p,fl
+    real :: sc,p,fl,r,gap
     integer, parameter :: s8(8)=(/-1,1,1,1,-1,-1,1,-1/)
 
     nok=0
@@ -170,6 +194,15 @@ contains
     enddo
     llr(1:48)=soft(9:56)
     llr(49:128)=soft(65:144)
+    if(nbm_msk_ap.ne.0 .and. nhyp.gt.0) then         ! voce 900
+       call nbm_msk_ap_match(llr,r,gap,k)
+       if(r.gt.apbest) then
+          apbest=r
+          apgap=gap
+          apk=k
+          apf=apcur
+       endif
+    endif
     ap=0
     call bpdecode128_90(llr,ap,10,dec,cw,nhard,niter)
     if(nhard.lt.0 .or. nhard.ge.18) return

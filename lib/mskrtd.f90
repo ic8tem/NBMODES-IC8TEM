@@ -8,6 +8,8 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
   use packjt77
   use nbm_mskavg, only: nbm_msk_single, nbm_msk_pick_call   ! NBMODES voce 9e, voce 96
   use nbm_mskmobile   ! NBMODES voce 828
+  use nbm_mskap, only: nbm_msk_ap_list   ! NBMODES voce 900
+  use nbm_mskunder   ! NBMODES voce 902
 
   parameter (NZ=7168)                !Block size
   parameter (NSPM=864)               !Number of samples per message frame
@@ -57,6 +59,15 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
   real tshown,pnoise0
   integer nfok
   integer*8 nt0,nt1,nrate
+! NBMODES voce 902: il segnale sotto quello letto
+  type(nbm_msk_frames) frames2
+  complex cres(8*NSPM)
+  character*37 umsg,ushown
+  real utshown,usoft(144),upow
+  complex uct(NSPM)
+  logical uok
+  data ushown/' '/,utshown/-99.0/
+  save frames2,cres,ushown,utshown
  
   data first/.true./
   data iavpatterns/ &
@@ -72,6 +83,7 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
 
   call system_clock(nt0)
   nbm_msk_mobile_line=0
+  nbm_msk_under_line=char(0)   ! voce 902
   frames%n=0
   if(first) then
      shown=' '
@@ -125,6 +137,7 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
     nsnrlastswl=-99
     nutc00=nutc0
     if(.not.k_pick) shown=' '   ! voce 828
+    if(.not.k_pick) ushown=' '  ! voce 902
   endif
   
   tframe=float(NSPM)/12000.0 
@@ -228,14 +241,15 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
   call system_clock(nt1,nrate)
   if(nbm_msk_mobile.ne.0 .and. ndepth.ne.1 .and. .not.btrain .and. frames%n.gt.0 .and.                &
        (k_pick .or. (nt1-nt0)*1000.lt.int(nbm_msk_mobile_ms,8)*nrate)) then
+     if(nbm_msk_ap.ne.0) call nbm_msk_ap_list(mycall,hiscall)
      call nbm_msk_mobile_decode(frames,fmsg,fest,tdec,nfok)
 ! stesso messaggio gia' mostrato nei due blocchi prima (che si sovrappongono a questo): niente seconda riga
-     if(nfok.eq.1 .and. .not.k_pick .and. fmsg.eq.shown .and. abs(tsec-tshown).lt.0.7) nfok=0
-     if(nfok.eq.1) then
+     if(nfok.ge.1 .and. .not.k_pick .and. fmsg.eq.shown .and. abs(tsec-tshown).lt.0.7) nfok=0
+     if(nfok.ge.1) then
         nsnr=0
         if(pnoise0.gt.0.0 .and. pmax.gt.pnoise0) nsnr=nint(max(-8.0,min(24.0,10.0*log10(pmax/pnoise0-1.0))))
         write(line,1021) nutc0,nsnr,tsec+tdec,nint(fest),' &  ',fmsg,char(0)
-        nbm_msk_mobile_line=1
+        nbm_msk_mobile_line=nfok   ! 2 = letta coi due nominativi noti (voce 900)
         if(.not.k_pick) then
            shown=fmsg
            tshown=tsec
@@ -305,6 +319,58 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
       write(line,1021) nutc0,nsnr,tdec,nint(fest),decsym,msgreceived,char(0)
     endif
   endif
+
+! IC8TEM-Claude (30/12, voce 902): la riga di oggi e' scritta. Si toglie dal blocco il segnale letto e si cerca nel resto, con
+! lo stesso decoder dei ping, le stesse medie dentro il blocco e la fase mobile. Una riga in piu' va in nbm_msk_under_line
+  if(nbm_msk_under.ne.0 .and. ndecodesuccess.eq.1 .and. .not.bshdecode .and. ndepth.ne.1 .and. .not.btrain) then
+     call system_clock(nt1,nrate)
+     if(k_pick .or. (nt1-nt0)*1000.lt.int(nbm_msk_mobile_ms,8)*nrate) then
+        cres=cdat(1:8*NSPM)
+        call nbm_msk_remove(cres,8*NSPM,msgreceived,fest,uok)
+        nfok=0
+        umsg=' '
+        frames2%n=0
+        if(uok) call msk144spd(cres,8*NSPM,ntol,nfok,umsg,fc,ufest,utdec,navg,uct,usoft,frames2)
+        if(uok .and. nfok.eq.0) then
+           do iavg=1,npat_under(ndepth,nbm_msk_single)
+              iavmask=iavpatterns(1:8,iavg)
+              deltaf=10.0/real(sum(iavmask))
+              npeaks=2
+              call msk144sync(cres,8,ntol,deltaf,iavmask,npeaks,fc,ufest,npkloc,nsyncsuccess,xmax,c)
+              if(nsyncsuccess.eq.0) cycle
+              utdec=xmc(iavg)*tframe
+              call nbm_msk_keep(frames2,c,npkloc,xmax,ufest,utdec)
+              do ipk=1,npeaks
+                 do is=1,3
+                    ic0=npkloc(ipk)
+                    if(is.eq.2) ic0=max(1,ic0-1)
+                    if(is.eq.3) ic0=min(NSPM,ic0+1)
+                    uct=cshift(c,ic0-1)
+                    if(nfok.eq.0) call msk144decodeframe(uct,usoft,umsg,nfok)
+                 enddo
+              enddo
+              if(nfok.ne.0) exit
+           enddo
+        endif
+        if(uok .and. nfok.eq.0 .and. nbm_msk_mobile.ne.0 .and. frames2%n.gt.0)                          &
+             call nbm_msk_mobile_decode(frames2,umsg,ufest,utdec,nfok)
+        if(nfok.eq.1 .and. umsg.ne.msgreceived .and. umsg.ne.' ' .and.                                   &
+             .not.(.not.k_pick .and. umsg.eq.ushown .and. abs(tsec-utshown).lt.0.7)) then
+           upow=0.
+           do i=1,8
+              ib=(i-1)*NSPM+1
+              upow=max(upow,real(dot_product(cres(ib:ib+NSPM-1),cres(ib:ib+NSPM-1)))*rms**2)
+           enddo
+           nsnr=0
+           if(pnoise.gt.0.0 .and. upow.gt.pnoise) nsnr=nint(max(-8.0,min(24.0,10.0*log10(upow/pnoise-1.0))))
+           write(nbm_msk_under_line,1021) nutc0,nsnr,tsec+utdec,nint(ufest),' &  ',umsg,char(0)
+           if(.not.k_pick) then
+              ushown=umsg
+              utshown=tsec
+           endif
+        endif
+     endif
+  endif
 999 tsec0=tsec
   if(k_pick) then
      tsec0=k_tsec0
@@ -317,6 +383,15 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
   endif
 
   return
+
+contains
+! voce 902: le stesse medie lunghe di oggi secondo la profondita'
+  integer function npat_under(nd,nsingle)
+    integer nd,nsingle
+    npat_under=NPATTERNS
+    if(nd.eq.2) npat_under=2
+    if(nsingle.ne.0) npat_under=0
+  end function npat_under
 end subroutine mskrtd
 
 subroutine update_recent_shmsgs(message,msgs,nsize)

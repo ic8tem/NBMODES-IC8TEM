@@ -159,13 +159,38 @@ private Q_SLOTS:
   {
     MsPrioriCore c;
     setup (c);
-    auto const v = c.judge (line ("FSK441", "E5T QK 9Z", 1), 0);
+    auto const v = c.judge (line ("FSK441", "EQT QK 9Z", 1), 0);
     QVERIFY2 (v.doubtful, qPrintable (v.reason));
     QCOMPARE (v.mark (), QStringLiteral ("?"));
     // solo rapporti: plausibile
     QVERIFY (!c.judge (line ("FSK441", "26 26 26", 1), 0).doubtful);
     // nominativo vero completo e rapporto
     QVERIFY (!c.judge (line ("FSK441", "IC8TEM IK2XYZ 26", 1), 0).doubtful);
+  }
+
+  // voce 905: righe FSK441 senza niente di riconoscibile, sempre grigie anche coi pesi appresi al massimo
+  void fsk441NothingRecognised ()
+  {
+    QStringList const calls {"IC8TEM", "IK2XYZ/P"};
+    for (auto s : {"EQT QK 9Z", "QX 42 ?L", "* !9 ,", "918 K$ ZZ", "W1 QPL"})
+      QVERIFY2 (msNothingRecognised (s, calls), s);
+    for (auto s : {"QK DL5ABC", "Z R26 Q", "26", "RRR", "K 73", "CQ Q", "?JN70 Q", "Q 8TEM Z", "ZIK2XYZK", "559 Q", "K1ABC/P"})
+      QVERIFY2 (!msNothingRecognised (s, calls), s);
+    QVERIFY (msNothingRecognised ("Q 8TEM Z"));   // senza QSO il pezzo non dice niente
+    QVERIFY (msFskMode ("FSK441") && msFskMode ("fsk315") && !msFskMode ("JT6M") && !msFskMode ("MSK144"));
+
+    MsPrioriCore c;
+    setup (c);
+    // la stazione ha imparato che le righe a testo sono quasi sempre vere: la costante sale
+    MsPrioriGate::Vec const x {{1, 0, 0, 0, 0, 0, 0, 0}};
+    for (int i = 0; i < 5000; ++i) c.gate ().learn (MsFamily::Text, x, true);
+    QVERIFY (c.gate ().probability (MsFamily::Text, x) > MsPrioriCore::kThreshold);
+    auto const v = c.judge (line ("FSK441", "EQT QK 9Z", 25), 0);
+    QVERIFY2 (v.doubtful, qPrintable (v.reason));
+    QCOMPARE (v.mark (), QStringLiteral ("?"));
+    QVERIFY (!c.judge (line ("FSK441", "QK DL5ABC", 25), 0).doubtful);
+    QVERIFY (!c.judge (line ("FSK441", "Q 8TEM Z", 25), 0).doubtful);   // pezzo del mio nominativo
+    QVERIFY (!c.judge (line ("JT6M", "EQT QK 9Z", 25), 0).doubtful);   // gli altri modi restano ai pesi
   }
 
   void learning ()

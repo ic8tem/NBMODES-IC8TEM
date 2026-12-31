@@ -1202,6 +1202,12 @@ add_test (NAME test_nbm_ap_filter COMMAND test_nbm_ap_filter)
 set_tests_properties (test_nbm_ap_filter PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (8/12, voce 23): riconoscitore MS a priori: candidati, pezzi di testo, righe dubbie, gate appreso
+# IC8TEM-Claude (30/12, voce 904): avviso «MSK144 lento, stringi F Tol»
+add_executable (test_nbm_msk_slow test_nbm_msk_slow.cpp)
+target_include_directories (test_nbm_msk_slow PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_msk_slow Qt5::Test)
+add_test (NAME test_nbm_msk_slow COMMAND test_nbm_msk_slow)
+set_tests_properties (test_nbm_msk_slow PROPERTIES TIMEOUT 30)
 add_executable (test_nbm_ms_priori test_nbm_ms_priori.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmMsPriori.cpp)
 target_include_directories (test_nbm_ms_priori PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_ms_priori Qt5::Test)
@@ -2068,7 +2074,7 @@ set_tests_properties (test_nbm_tx_lock PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (11/12, voce 210): motore FSK441 «N» (idee di wstools G4KLX, sdroxide/FSK441-PLUS, M1GEO), confrontato
 # col decoder FSK441 di MSHV sugli stessi periodi sintetici
-add_executable (test_nbm_fsk441n test_nbm_fsk441n.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmFsk441N.cpp)
+add_executable (test_nbm_fsk441n test_nbm_fsk441n.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmFsk441N.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_mscleaner.cpp)
 target_include_directories (test_nbm_fsk441n PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/mshv)
 target_link_libraries (test_nbm_fsk441n mshvms Qt5::Test)
 set_target_properties (test_nbm_fsk441n PROPERTIES CXX_EXTENSIONS ON)
@@ -2594,6 +2600,19 @@ if (WIN32)
 endif ()
 add_test (NAME test_nbm_mshv_threads COMMAND test_nbm_mshv_threads)
 set_tests_properties (test_nbm_mshv_threads PROPERTIES TIMEOUT 1200)
+# IC8TEM-Claude (30/12, voce 903): ping forte non letto riprovato negli altri modi MS (motore di MSHV vero)
+add_executable (test_nbm_ms_other test_nbm_ms_other.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmMsOther.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmMsPriori.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmMshvEngine.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmFsk441N.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmApFilter.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPskConfirm.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmApPskQuery.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPskHeard.cpp)
+target_include_directories (test_nbm_ms_other PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets ${CMAKE_SOURCE_DIR}/mshv)
+target_link_libraries (test_nbm_ms_other wsjt_qt wsjt_cxx mshvms Qt5::Test Qt5::Network Boost::log_setup)
+set_target_properties (test_nbm_ms_other PROPERTIES CXX_EXTENSIONS ON)
+if (WIN32)
+  set_property (TARGET test_nbm_ms_other APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--stack,16777216")
+endif ()
+add_test (NAME test_nbm_ms_other COMMAND test_nbm_ms_other)
+set_tests_properties (test_nbm_ms_other PROPERTIES TIMEOUT 300)
 # IC8TEM-Claude (28/12, voce 809): LDPC di MSHV a bit impacchettati, stesse uscite del codice di prima fino all'ultimo bit
 add_executable (test_nbm_mshv_ldpc test_nbm_mshv_ldpc.cpp)
 target_include_directories (test_nbm_mshv_ldpc PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/mshv)

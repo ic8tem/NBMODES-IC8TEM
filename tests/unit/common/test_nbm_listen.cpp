@@ -40,6 +40,14 @@ private slots:
     for (auto const& mode : {"MSK144", "FSK441", "JT9", "WSPR"}) QVERIFY2 (!applies (ApFilter, mode), mode);
     QCOMPARE (blockNb2 ("MSK144"), Nb2Pings);
     QCOMPARE (blockNb2 ("FT8"), Nb2);
+    // voce 907: «ZAP e NB2 anche in FSK441», spento di serie
+    QVERIFY (!cleanFsk441 () && applies (CleanFsk441, "FSK441") && !applies (CleanFsk441, "MSK144"));
+    QCOMPARE (blockNb2 ("FSK441"), Nb2);
+    cleanFsk441 () = true;
+    QVERIFY (applies (Zap, "FSK441") && applies (Nb2Pings, "FSK441") && !applies (Zap, "JT6M"));
+    QCOMPARE (blockNb2 ("FSK441"), Nb2Pings);
+    cleanFsk441 () = false;
+    QVERIFY (!applies (Zap, "FSK441"));
   }
 
   // voce 460 (verifica 451 R3-9, IC8TEM: «Filtrare davvero»): nella vista SWL la casella e' nascosta ma CQ/73 filtra

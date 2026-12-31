@@ -6,6 +6,7 @@ subroutine nbm_msk144_pick(id2,npts,t0,t1,nutc0,ntol,nrxfreq,ndepth,pcoeffs,    
      mycall,hiscall,datadir,lines,nlines)
   use nbm_mskavg, only: nbm_msk_pick_call
   use nbm_mskmobile, only: nbm_msk_mobile_line   ! voce 828
+  use nbm_mskunder, only: nbm_msk_under_line     ! voce 902
   integer*2 id2(npts)
   integer npts,nutc0,ntol,nrxfreq,ndepth,nlines
   real t0,t1
@@ -21,6 +22,7 @@ subroutine nbm_msk144_pick(id2,npts,t0,t1,nutc0,ntol,nrxfreq,ndepth,pcoeffs,    
 ! Portano una «m» nella colonna 80, dopo la fine del testo (char(0)): il display MS le riconosce
   character*80 more(20)
   integer nmore,mob
+  character*80 line1
 
   nlines=0
   nmore=0
@@ -45,12 +47,18 @@ subroutine nbm_msk144_pick(id2,npts,t0,t1,nutc0,ntol,nrxfreq,ndepth,pcoeffs,    
           bshmsg,btrain,pcoeffs,bswl,datadir,line0)
      nbm_msk_pick_call=0
      mob=nbm_msk_mobile_line
+     line1=nbm_msk_under_line   ! voce 902: in coda, come le righe della fase mobile
      call nbm_mskrtd_unlock()
+     if(line1(1:1).ne.char(0) .and. nmore.lt.20) then
+        nmore=nmore+1
+        more(nmore)=line1
+     endif
      if(line0(1:1).eq.char(0)) cycle
      if(mob.ne.0) then
         if(nmore.lt.20) then
            nmore=nmore+1
            more(nmore)=line0
+           more(nmore)(80:80)=merge('a','m',mob.eq.2)   ! voce 900: «a» = letta coi due nominativi noti
         endif
         cycle
      endif
@@ -70,6 +78,6 @@ subroutine nbm_msk144_pick(id2,npts,t0,t1,nutc0,ntol,nrxfreq,ndepth,pcoeffs,    
      if(dupe .or. nlines.ge.20) cycle
      nlines=nlines+1
      lines(nlines)=more(k)
-     lines(nlines)(80:80)='m'
+     if(lines(nlines)(80:80).ne.'a') lines(nlines)(80:80)='m'
   enddo
 end subroutine nbm_msk144_pick

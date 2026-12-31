@@ -29,6 +29,12 @@ namespace
   QString learnedPath (QDir const& dir) {return dir.absoluteFilePath (QStringLiteral ("MS-priori-appreso.txt"));}
 }
 
+// voce 905: testo FSK441 senza niente di riconoscibile (riga sommata ★)
+bool MainWindow::nbmMsNothingRecognised (QString const& text) const
+{
+  return nbm::msNothingRecognised (text, {m_config.my_callsign (), ui->dxCallEntry->text ().trimmed ()});
+}
+
 nbm::MsVerdict MainWindow::nbmMsPrioriJudge (DecodedText const& dt, QString const& mode, char source)
 {
   if (nbm::msFamilyOf (mode) == nbm::MsFamily::None) return {};
