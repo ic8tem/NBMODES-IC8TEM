@@ -132,9 +132,10 @@ bool MainWindow::nbmDecoderReplacementFailed (DecoderBackend::Failure const& fai
       LOG_WARN ("DECODER: non riparte neanche al tentativo " << m_nbmDecStartRetries
                 << " (tipo " << int (failure.kind) << ", codice " << failure.code << ")");
       m_nbmDecExitPending = false;
-      // con il file bloccato dal sistema lo spiega il popup del file mancante, che ha gia' «Riprova»
-      if (nbmDecoderFileMissing (failure)) return true;
-      nbmDecoderStaysDown (failure);
+      // con il file bloccato dal sistema lo spiega il popup del file mancante, che ha gia' «Riprova»: basta lui, ma la TX resta
+      // ferma lo stesso, e il riquadro rosso con «Riprova» anche a popup chiuso (revisione)
+      bool const popup = nbmDecoderFileMissing (failure);
+      nbmDecoderStaysDown (failure, !popup);
       return true;
     }
   LOG_WARN ("DECODER: il decoder nuovo non e' partito (tipo " << int (failure.kind) << ", codice " << failure.code
@@ -151,7 +152,7 @@ bool MainWindow::nbmDecoderReplacementFailed (DecoderBackend::Failure const& fai
 // riprove, NBMODES si chiudeva e con lui il log aperto e il collegamento con la radio. Ora si ferma solo la TX (senza decoder si
 // chiamerebbe alla cieca) e niente la riaccende finche' il decoder non torna. «Riprova» sta nel messaggio, che non blocca la
 // finestra, e nel riquadro rosso, che per questo avviso non si chiude: se no non ci sarebbe piu' modo di riprovare
-void MainWindow::nbmDecoderStaysDown (DecoderBackend::Failure const& failure)
+void MainWindow::nbmDecoderStaysDown (DecoderBackend::Failure const& failure, bool withBox)
 {
   using Kind = DecoderBackend::Failure::Kind;
   QString reason = Kind::StopFailed == failure.kind ? tr ("The decoder subprocess could not be stopped.")
@@ -168,6 +169,7 @@ void MainWindow::nbmDecoderStaysDown (DecoderBackend::Failure const& failure)
   nbmShowAlert (QStringLiteral ("decoder"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Decoder Error"),
                 tr ("The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working."),
                 nbm::alerts::kFrontMs);
+  if (!withBox) return;
   // fuori dal segnale del processo, che puo' arrivare dentro restart ()
   QTimer::singleShot (0, this, [this, detail] {
       if (!m_closing && nbmDecoderRetryOffered ()) nbmDecoderDownBox (detail);

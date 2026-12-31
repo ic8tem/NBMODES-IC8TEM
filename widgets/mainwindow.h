@@ -4095,7 +4095,7 @@ private:
   void nbmDecoderExitWav ();
   bool nbmDecoderReplacementFailed (DecoderBackend::Failure const& failure);
   // IC8TEM-Claude (1/1/2027, voce 929): finite le riprove NBMODES resta aperto, senza decoder e con la TX ferma
-  void nbmDecoderStaysDown (DecoderBackend::Failure const& failure);
+  void nbmDecoderStaysDown (DecoderBackend::Failure const& failure, bool withBox);
   void nbmDecoderDownBox (QString const& detail);
   void nbmDecoderRetry ();
   bool nbmDecoderRetryOffered () const {return m_nbmDecoderDown && !m_nbmDecExitPending;}

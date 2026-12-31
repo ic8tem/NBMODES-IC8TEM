@@ -314,7 +314,7 @@ private Q_SLOTS:
   {
     auto const v496 = source ("widgets/mainwindow_v496.cpp");
     auto const failed = body (v496, "bool MainWindow::nbmDecoderReplacementFailed");
-    for (auto part : {"Kind::StopFailed == failure.kind", "Kind::StateUnavailable == failure.kind", "nbmDecoderStaysDown (failure);"})
+    for (auto part : {"Kind::StopFailed == failure.kind", "Kind::StateUnavailable == failure.kind", "nbmDecoderStaysDown (failure, !popup);"})
       QVERIFY2 (failed.contains (part), part);
     auto const down = body (v496, "void MainWindow::nbmDecoderStaysDown");
     QVERIFY (down.contains ("nbmMessageStopTx (") && down.contains ("m_nbmDecoderDown = true;"));
