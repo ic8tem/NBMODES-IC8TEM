@@ -552,7 +552,7 @@ namespace
   // colore delle pillole del tema, acceso nel colore d'accento: i due stati restano ben distinti.
   QString nbmHuntButtonCssBase (bool on, QString const& theme)
   {
-    if (!nbm::isDarkTheme (theme))
+    if (!nbm::isDarkTheme (theme) && !nbm::isHighContrastTheme (theme))
       return on
         ? QStringLiteral ("QPushButton#nbmHuntButton {background: #1F6FD1; color: #fff; border: 1px solid #1F6FD1; border-radius: 6px; padding: 6px 14px; font-weight: 600;}")
         : QStringLiteral ("QPushButton#nbmHuntButton {background: #fff; color: #2554A0; border: 1px solid #D5DCEA; border-radius: 6px; padding: 6px 14px; font-weight: 600;}");
@@ -582,7 +582,7 @@ namespace
   // IC8TEM-Claude (5/12, tema scuro): riquadro di stato della Caccia, azzurro chiaro sui temi chiari
   QString nbmHuntStatusCss (QString const& theme)
   {
-    if (!nbm::isDarkTheme (theme))
+    if (!nbm::isDarkTheme (theme) && !nbm::isHighContrastTheme (theme))
       return QStringLiteral ("QLabel {background: #EBF5FF; border: 1px solid #cfe3fb; border-radius: 6px; padding: 6px 10px; color: #1B2430;}");
     return QStringLiteral ("QLabel {background: %1; border: 1px solid %2; border-radius: 6px; padding: 6px 10px; color: %3;}")
       .arg (nbm::themeColor (theme, "accentsoft"), nbm::themeColor (theme, "pillborder"), nbm::themeColor (theme, "fore"));
@@ -593,9 +593,9 @@ namespace
   // diventano il colore d'accento del tema e un rosso chiaro (oltre 5:1). Temi chiari invariati.
   QString nbmHuntStatusText (QString text, QString const& theme)
   {
-    if (!nbm::isDarkTheme (theme)) return text;
+    if (!nbm::isDarkTheme (theme) && !nbm::isHighContrastTheme (theme)) return text;
     text.replace (QStringLiteral ("#1F6FD1"), nbm::themeColor (theme, "accent"), Qt::CaseInsensitive);
-    text.replace (QStringLiteral ("#c0392b"), QStringLiteral ("#FF7A6E"), Qt::CaseInsensitive);
+    text.replace (QStringLiteral ("#c0392b"), nbm::isDarkTheme (theme) ? QStringLiteral ("#FF7A6E") : QStringLiteral ("#A00000"), Qt::CaseInsensitive);
     return text;
   }
 }
@@ -16005,7 +16005,7 @@ void MainWindow::nbmApplyDefaults ()
       LOG_INFO ("Impostazioni di serie: copia dell'ini in " << QFileInfo {copy}.fileName ().toStdString ());
   }
   auto const theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
-  bool const liveDark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+  bool const liveDark = nbm::isDarkTheme (theme);
   using Items = DecodeHighlightingModel::HighlightItems;
   Items sets[2];
   sets[liveDark] = m_config.decode_highlighting ().items ();
@@ -16113,7 +16113,7 @@ void MainWindow::nbmApplyDecodeColors (QString const& theme)
   // dall'utente in Impostazioni › Colori restano finche' non si passa da tema chiaro a scuro
   if (nbm::themeStyleSheet (theme).isEmpty ()) return;   // "WSJT-X classico": colori di WSJT-X
   nbm::notifyColors::leaveClassicWorkedGreen (*m_settings);   // voce 850
-  bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+  bool const dark = nbm::isDarkTheme (theme);
   // v5 (1/12, IC8TEM: «colori solo per le cose da lavorare, altrimenti e' un arlecchino»): colori solo sulle
   // righe lavorabili (CQ, 73, chi mi chiama), «nuovo nominativo» spento, gia' lavorato senza sfondo (solo barrato)
   QString const want = dark ? QStringLiteral ("scuro-v6") : QStringLiteral ("chiaro-v6");
@@ -16170,7 +16170,8 @@ void MainWindow::nbmApplyWorkedStyle ()
 {
   auto& st = nbm::workedStyle ();
   auto const theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
-  bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+  bool const dark = nbm::isDarkTheme (theme);
+  st.contrast = nbm::isHighContrastTheme (theme);   // voce 864
   st.everyLine = m_settings->value ("NBM/ColorEveryLine", true).toBool ();
   st.background = m_settings->value ("NBM/WorkedBackground", false).toBool ();
   st.strike = m_settings->value ("NBM/WorkedStrike", true).toBool ();

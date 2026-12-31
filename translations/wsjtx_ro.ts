@@ -3933,6 +3933,30 @@ Eroare: %2 - %3</translation>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Încredere: sigură. Citită în întregime de decodorul principal, fără ajutor.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Încredere: bună. Citită în întregime, dar numai de faza târzie (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Încredere: bună. Citită cu ajutorul a ceea ce se știa deja (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Încredere: bună. Citită de faza târzie (L) cu ajutorul a ceea ce se știa deja (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Încredere: la limită (?). Poate fi greșită: verificați înainte de a răspunde.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Încredere: la limită (⚠). Poate fi greșită: verificați înainte de a răspunde.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>Ș&amp;terge</translation>
@@ -24093,6 +24117,14 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <location filename="../widgets/NbmTheme.cpp" line="240"/>
         <source>Meteor trail</source>
         <translation>Urmă de meteor</translation>
+    </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Contrast ridicat, negru</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Contrast ridicat, alb</translation>
     </message>
 </context>
 <context>

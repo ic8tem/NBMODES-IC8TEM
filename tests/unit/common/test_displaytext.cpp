@@ -40,6 +40,7 @@
 #include "widgets/JttyMessages.hpp"
 #include "widgets/NbmNotifyPage.hpp"
 #include "widgets/displaytext.h"
+#include "widgets/NbmContrast.hpp"
 
 namespace
 {
@@ -651,6 +652,62 @@ private slots:
 
   // IC8TEM-Claude (31/12, voce 924, IZ8EDJ, FT8 in 15 m, 14:03:30-14:04:00 UTC: «EA5CMP TT1GD RR73» barrata, «EA5CMP TT1GD -03»
   // no): chi e' a log e' barrato in ogni messaggio, dal log importato e appena registrato, con «ogni riga» acceso e spento
+  // IC8TEM-Claude (31/12, voce 864): coi temi ad alto contrasto ogni carattere scritto si legge (almeno 4,5:1 sul suo fondo),
+  // sul pannello nero e su quello bianco, con i colori di serie dei due temi e con «Show DX»
+  void highContrastRowsReadable_data ()
+  {
+    QTest::addColumn<bool> ("dark");
+    QTest::addColumn<bool> ("darkColours");
+    for (bool dark : {true, false})
+      for (bool colours : {true, false})
+        QTest::newRow (qPrintable (QStringLiteral ("pannello %1, colori %2").arg (dark ? "nero" : "bianco", colours ? "scuri" : "chiari"))) << dark << colours;
+  }
+
+  void highContrastRowsReadable ()
+  {
+    QFETCH (bool, dark);
+    QFETCH (bool, darkColours);
+    createConfigurationAllHighlights ();
+    configuration_->apply_nbm_decode_colors (darkColours);
+    struct Cleanup {~Cleanup () {nbm::workedStyle () = nbm::WorkedStyle {};}} cleanup;
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.contrast = true;
+    style.showDx = true;
+    DisplayText display;
+    auto pal = display.palette ();
+    pal.setColor (QPalette::Base, dark ? Qt::black : Qt::white);
+    pal.setColor (QPalette::Text, dark ? Qt::white : Qt::black);
+    display.setPalette (pal);
+    display.set_configuration (configuration_.get ());
+    int second {0};
+    for (char const * text : {"CQ TA2ABC KN40", "K1ABC TA2ABC KN40", "K1ABC TA2ABC -12", "K1ABC TA2ABC RR73", "K1ABC TA2ABC 73", "W1AAA TA2ABC -12",
+                              "CQ DX VK2XYZ QF56", "TA2ABC W1AAA -12"})
+      {
+        auto const line = QStringLiteral ("%1 -10  0.3  815 ~  %2").arg (60000 + second++).arg (text);
+        QVERIFY (display.displayDecodedText (DecodedText {line}, "W1AAA", "FT8", true, logbook, "20m"));
+      }
+    display.displayTransmittedText ("K1ABC W1AAA FN42", "FT8", 1500, false, 15., false);
+    int seen {0};
+    for (auto block = display.document ()->begin (); block.isValid (); block = block.next ())
+      for (auto it = block.begin (); !it.atEnd (); ++it)
+        {
+          auto const part = it.fragment ();
+          if (part.text ().trimmed ().isEmpty ()) continue;
+          auto const f = part.charFormat ();
+          QColor const back = f.background ().style () != Qt::NoBrush ? f.background ().color ()
+            : block.blockFormat ().background ().style () != Qt::NoBrush ? block.blockFormat ().background ().color () : pal.base ().color ();
+          QColor const fore = f.foreground ().style () != Qt::NoBrush ? f.foreground ().color () : pal.text ().color ();
+          double const r = nbm::contrastRatio (fore, back);
+          QVERIFY2 (r >= 4.5, qPrintable (QStringLiteral ("«%1» %2 su %3: %4").arg (part.text (), fore.name (), back.name ()).arg (r)));
+          ++seen;
+        }
+    QVERIFY (seen >= 9);
+  }
+
   void workedStruckOnEveryMessage_data ()
   {
     QTest::addColumn<QString> ("mode");

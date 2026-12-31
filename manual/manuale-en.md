@@ -311,7 +311,9 @@ The NBMODES settings that lived in menus, in small windows, in the Extras tab or
 - **Radio › PTT Method**: TX lock between instances.
 - **Radio › CAT Control**: **AGC off via CAT in MS modes**.
 - **General › Behavior**, with the new box **End of the QSO (FT8, FT4, FT2)**.
-- **General › Display**: theme.
+- **General › Display**: theme. If your eyesight is poor, or the sun is on the screen, use **High contrast, black**
+  (active controls in yellow) or **High contrast, white** (dark blue): disabled controls have a dashed border and the
+  text of the decodes is always readable, also with your own colours. Both are also in *View › Appearance › Theme*.
 - **Frequencies › TX limits per band**.
 - **Reporting**: extra UDP destinations and the servers for other programs.
 - **Advanced**: upload to QRZ and Club Log, clock, late-phase engines.

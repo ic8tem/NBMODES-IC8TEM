@@ -3933,6 +3933,30 @@ Chyba: %2 - %3</translation>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Spolehlivost: jistá. Celá přečtená hlavním dekodérem, bez pomoci.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Spolehlivost: dobrá. Celá přečtená, ale jen pozdní fází (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Spolehlivost: dobrá. Přečtená s pomocí toho, co už bylo známo (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Spolehlivost: dobrá. Přečtená pozdní fází (L) s pomocí toho, co už bylo známo (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Spolehlivost: na hranici (?). Může být chybná: před odpovědí ji ověřte.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Spolehlivost: na hranici (⚠). Může být chybná: před odpovědí ji ověřte.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>&amp;Vymazat</translation>
@@ -24093,6 +24117,14 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <location filename="../widgets/NbmTheme.cpp" line="240"/>
         <source>Meteor trail</source>
         <translation>Meteorická stopa</translation>
+    </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Vysoký kontrast, černý</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Vysoký kontrast, bílý</translation>
     </message>
 </context>
 <context>

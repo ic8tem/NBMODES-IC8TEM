@@ -3932,6 +3932,30 @@ Error: %2 - %3</source>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>מהימנות: ודאית. נקראה במלואה על ידי המפענח הראשי, ללא עזרה.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>מהימנות: טובה. נקראה במלואה, אך רק בשלב המאוחר (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>מהימנות: טובה. נקראה בעזרת מה שכבר היה ידוע (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>מהימנות: טובה. נקראה בשלב המאוחר (L) בעזרת מה שכבר היה ידוע (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>מהימנות: על הגבול (?). ייתכן שהיא שגויה: בדקו לפני שעונים.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>מהימנות: על הגבול (⚠). ייתכן שהיא שגויה: בדקו לפני שעונים.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>&amp;נקה</translation>
@@ -24090,6 +24114,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <location filename="../widgets/NbmTheme.cpp" line="240"/>
         <source>Meteor trail</source>
         <translation>שובל מטאור</translation>
+    </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>ניגודיות גבוהה, שחור</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>ניגודיות גבוהה, לבן</translation>
     </message>
 </context>
 <context>

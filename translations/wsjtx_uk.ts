@@ -3927,6 +3927,30 @@ Error: %2 - %3</source>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Надійність: певна. Повністю прочитано основним декодером, без підказок.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Надійність: добра. Прочитано повністю, але лише пізньою фазою (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Надійність: добра. Прочитано за допомогою вже відомих даних (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Надійність: добра. Прочитано пізньою фазою (L) за допомогою вже відомих даних (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Надійність: на межі (?). Можлива помилка: перевірте перед відповіддю.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Надійність: на межі (⚠). Можлива помилка: перевірте перед відповіддю.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>&amp;Очистити</translation>
@@ -24165,6 +24189,14 @@ Until the file is back, decoding does not start.</source>
         <location filename="../widgets/NbmTheme.cpp" line="240"/>
         <source>Meteor trail</source>
         <translation>Метеорний слід</translation>
+    </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Висока контрастність, чорна</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Висока контрастність, біла</translation>
     </message>
 </context>
 <context>

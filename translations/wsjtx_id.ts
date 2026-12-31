@@ -3931,6 +3931,30 @@ Kesalahan: %2 - %3</translation>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Keyakinan: pasti. Dibaca utuh oleh dekoder utama, tanpa bantuan.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Keyakinan: baik. Dibaca utuh, tetapi hanya oleh fase akhir (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Keyakinan: baik. Dibaca dengan bantuan hal yang sudah diketahui (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Keyakinan: baik. Dibaca oleh fase akhir (L) dengan bantuan hal yang sudah diketahui (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Keyakinan: di batas (?). Bisa salah: periksa sebelum menjawab.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Keyakinan: di batas (⚠). Bisa salah: periksa sebelum menjawab.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>&amp;Hapus</translation>
@@ -24087,6 +24111,14 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <location filename="../widgets/NbmTheme.cpp" line="240"/>
         <source>Meteor trail</source>
         <translation>Jejak meteor</translation>
+    </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Kontras tinggi, hitam</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Kontras tinggi, putih</translation>
     </message>
 </context>
 <context>

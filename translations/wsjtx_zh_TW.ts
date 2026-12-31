@@ -3925,6 +3925,30 @@ Error: %2 - %3</source>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>可信度：確定。主解碼器完整讀出，未借助已知資訊。</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>可信度：良好。完整讀出，但僅由後期階段 (L) 讀出。</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>可信度：良好。借助已知資訊讀出 (a1, a2…)。</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>可信度：良好。由後期階段 (L) 借助已知資訊讀出 (a1, a2…)。</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>可信度：臨界 (?)。可能有誤：回覆前請核對。</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>可信度：臨界 (⚠)。可能有誤：回覆前請核對。</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>清除(&amp;E)</translation>
@@ -24849,6 +24873,14 @@ Until the file is back, decoding does not start.</source>
         <location filename="../widgets/NbmTheme.cpp" line="240"/>
         <source>Meteor trail</source>
         <translation>流星餘跡</translation>
+    </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>高對比，黑色</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>高對比，白色</translation>
     </message>
 </context>
 <context>

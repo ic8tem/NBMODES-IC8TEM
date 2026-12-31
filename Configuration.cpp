@@ -4500,7 +4500,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   // i colori per gruppo di bande (C5) sono tolti. La vecchia scheda resta per il registro e LoTW.
   {
     auto const theme = settings_->value ("NBM/Theme").toString ();
-    bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+    bool const dark = nbm::isDarkTheme (theme);
     // 1/12: utenti LoTW per data (come MSHV-IC8TEM): chi ha l'ultimo caricamento prima della data non conta
     if (auto * lay = ui_->LotW_days_since_upload_spin_box->parentWidget () ? ui_->LotW_Layout_2 : nullptr)
       {

@@ -2,6 +2,7 @@
 #include "NbmHashGuess.hpp"   // voce 799
 #include "NbmRowConfidence.hpp"   // voce 920
 #include "displaytext.h"
+#include "NbmContrast.hpp"
 #include "NbmSmallMore.hpp"
 #include "NbmJtdxLine.hpp"
 #include "NbmJtdxHighlight.hpp"
@@ -1493,6 +1494,10 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
       format.setFontItalic (true);
       format.setFontCapitalization (QFont::AllUppercase);
     }
+  // IC8TEM-Claude (31/12, voce 864): coi temi ad alto contrasto i colori delle righe restano quelli dell'operatore, ma il testo che
+  // non arriva a 4,5 sul suo fondo diventa nero o bianco (grigio degli altri messaggi, rosso scuro sul nero...)
+  bool const contrast = nbm::workedStyle ().contrast;
+  if (contrast && fg.isValid ()) fg = nbm::readableText (fg, bg.isValid () ? bg : palette ().base ().color ());
   if (fg.isValid ())
     {
       format.setForeground (fg);
@@ -1609,7 +1614,8 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
         }
       // IC8TEM-Claude (23/12, voce 722): dopo il segno non c'e' lo sfondo della riga, ma il testo aveva ancora il colore scelto
       // per quello sfondo. Col tema Notte, nelle righe rosse «mi chiama», il paese era nero su blu scuro
-      if (nbmRowUpToMarker && fg.isValid () && qAbs (luma (fg) - luma (palette ().base ().color ())) < 0.25)
+      if (nbmRowUpToMarker && fg.isValid () && (qAbs (luma (fg) - luma (palette ().base ().color ())) < 0.25
+                                               || (contrast && nbm::contrastRatio (fg, palette ().base ().color ()) < 4.5)))
         {
           int const from = m_nbmMarkerAt + (m_nbmMarkerBg.isValid () ? 1 : 0);
           if (from < block.length () - 1)
@@ -1630,7 +1636,8 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
           dc.setPosition (block.position () + m_nbmMarkerAt + 1);
           dc.setPosition (block.position () + m_nbmShowDxEnd, QTextCursor::KeepAnchor);
           QTextCharFormat df;
-          df.setForeground (nbm::workedStyle ().myCallColor);
+          auto const& mine = nbm::workedStyle ().myCallColor;
+          df.setForeground (contrast ? nbm::readableText (mine, bg.isValid () && !nbmRowUpToMarker ? bg : palette ().base ().color ()) : mine);
           dc.mergeCharFormat (df);
         }
       if (nbmRowUpToMarker && m_nbmMarkerAt < block.length ())

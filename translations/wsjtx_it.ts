@@ -25960,6 +25960,14 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <source>Meteor trail</source>
         <translation>Scia meteorica</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Alto contrasto nero</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Alto contrasto bianco</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>

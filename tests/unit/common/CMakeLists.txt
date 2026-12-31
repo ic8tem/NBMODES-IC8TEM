@@ -1685,6 +1685,13 @@ target_link_libraries (test_nbm_choice_pill wsjt_qt Qt5::Widgets Qt5::Test)
 set_target_properties (test_nbm_choice_pill PROPERTIES AUTOMOC ON)
 add_test (NAME test_nbm_choice_pill COMMAND test_nbm_choice_pill)
 set_tests_properties (test_nbm_choice_pill PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 60)
+# IC8TEM-Claude (31/12, voce 864): temi ad alto contrasto
+add_executable (test_nbm_high_contrast test_nbm_high_contrast.cpp)
+target_include_directories (test_nbm_high_contrast PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_high_contrast wsjt_qt Qt5::Widgets Qt5::Test)
+set_target_properties (test_nbm_high_contrast PROPERTIES AUTOMOC ON)
+add_test (NAME test_nbm_high_contrast COMMAND test_nbm_high_contrast)
+set_tests_properties (test_nbm_high_contrast PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 60)
 # IC8TEM-Claude (22/12, voce 658, CE3SX): Tx1 saltato resta saltato (regola unica) e si vede in ogni tema
 add_executable (test_nbm_tx1_choice test_nbm_tx1_choice.cpp)
 target_include_directories (test_nbm_tx1_choice PRIVATE ${CMAKE_SOURCE_DIR})

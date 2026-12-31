@@ -41,6 +41,7 @@ namespace nbm
     QStringList huntQueue;
     // IC8TEM-Claude (4/12, C13): voci della scheda Notifications di JTDX (scheda Notifiche)
     QColor otherStd {0x80, 0x80, 0x80}; // JTDX colorStandardCall: altri messaggi standard e righe del mio DX con altri (C2)
+    bool contrast {false};              // voce 864: tema ad alto contrasto, il testo di ogni riga si legge sempre
     bool inverse {false};               // JTDX txtColor: scambia testo e sfondo delle righe ricevute
     bool markMyCall {false};            // JTDX redMarker: segno rosso a fine riga se c'e' il mio nominativo
     bool markPartner {false};           // JTDX blueMarker: segno blu se chi mi chiama e' il DX del QSO in corso

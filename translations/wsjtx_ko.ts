@@ -3931,6 +3931,30 @@ Error: %2 - %3</source>
 <context>
     <name>DisplayText</name>
     <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>신뢰도: 확실. 주 디코더가 도움 없이 전체를 읽었습니다.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>신뢰도: 좋음. 전체를 읽었지만 후반 단계(L)에서만 읽었습니다.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>신뢰도: 좋음. 이미 알고 있던 정보의 도움으로 읽었습니다 (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>신뢰도: 좋음. 후반 단계(L)에서 이미 알고 있던 정보의 도움으로 읽었습니다 (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>신뢰도: 한계 (?). 틀릴 수 있습니다. 응답하기 전에 확인하세요.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>신뢰도: 한계 (⚠). 틀릴 수 있습니다. 응답하기 전에 확인하세요.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation>지우기(&amp;E)</translation>
@@ -24087,6 +24111,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <location filename="../widgets/NbmTheme.cpp" line="240"/>
         <source>Meteor trail</source>
         <translation>메테오 트레일</translation>
+    </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>고대비, 검정</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>고대비, 흰색</translation>
     </message>
 </context>
 <context>
