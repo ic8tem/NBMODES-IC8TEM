@@ -10923,7 +10923,14 @@ void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolera
 // se la frequenza e' vera, adesso e nel periodo decodificato (widgets/NbmSpotGate.hpp)
 bool MainWindow::nbmSpotAllowed (DecodeOperatingContext const& context) const
 {
-  return m_config.spot_to_psk_reporter () && nbmLineDialTrue (context);
+  return m_config.spot_to_psk_reporter () && nbmLineDialTrue (context) && !nbmHeardByKiwi ();
+}
+
+// voce 872: le righe della ricezione principale vengono da un KiwiSDR
+bool MainWindow::nbmHeardByKiwi () const
+{
+  return nbm::spotgate::heardElsewhere (m_nbmSdrBackend, nbmSdrHears (), m_nbmKiwiEnd < 0 ? -1 : nbm::power::uptimeMs () - m_nbmKiwiEnd,
+                                        qint64 (1000 * m_TRperiod));
 }
 
 bool MainWindow::nbmLineDialTrue (DecodeOperatingContext const& context) const
@@ -11038,7 +11045,7 @@ void MainWindow::pskPost (DecodedText const& decodedtext,
 void MainWindow::nbmLiveCqPost (DecodedText const& decodedtext, DecodeOperatingContext const& context)
 {
   if (!m_config.livecq_upload () || context.diskData || !nbm::livecq::modeWanted (context.mode, context.periodFrequency)
-      || !nbmLineDialTrue (context)) return;
+      || !nbmLineDialTrue (context) || nbmHeardByKiwi ()) return;   // voce 872
   auto const query = nbm::livecq::spot (decodedtext, {context.mode, context.submode, context.trPeriod, context.periodFrequency,
                                                       context.myCall, m_config.my_grid ()}, QDateTime::currentDateTimeUtc ());
   if (query.isEmpty ()) return;

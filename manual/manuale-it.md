@@ -5883,6 +5883,9 @@ usa la correzione ppm. Nessuna delle tre è ancora stata provata con un server v
    il KiwiSDR.
 6. **Monitor** acceso e **Abilita TX** spento: le decodifiche arrivano alla fine del periodo.
 
+Quando riceve il KiwiSDR le decodifiche **non vanno a PSK Reporter né a LiveCQ** (dalla 1.19.0): le ha sentite la sua antenna, non la tua.
+Vale anche per la banda larga e per l'ultimo periodo dopo averlo spento.
+
 I ricevitori usati restano nella tendina **Ricevitori usati e preferiti**: ★ tiene un ricevitore in cima, ✕ lo toglie. La password di un
 ricevitore resta scritta in chiaro nelle impostazioni, come l'indirizzo. Quando hai finito togli la spunta del punto 2: molti ricevitori
 hanno pochi posti e un limite di minuti al giorno. Senti con l'antenna di un altro: se non vuoi che le stazioni risultino ricevute dal

@@ -5183,6 +5183,9 @@ IC8TEM how it goes.
    only the KiwiSDR.
 6. **Monitor** on and **Enable Tx** off: the decodes arrive at the end of the period.
 
+While the KiwiSDR is receiving the decodes **do not go to PSK Reporter or LiveCQ** (since 1.19.0): its antenna heard them, not yours.
+This also holds for the wide band and for the last period after switching it off.
+
 The receivers you have used stay in the **Receivers used and favorites** list: ★ keeps a receiver at the top, ✕ removes it. The password of a
 receiver is stored in clear in the settings, like the address. When you have finished, remove the tick of step 2: many receivers have few
 places and a limit of minutes per day. You are listening with someone else's antenna: if you do not want the stations to appear as received

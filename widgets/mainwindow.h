@@ -2459,6 +2459,9 @@ private:
   void nbmModeBandRowsSetup ();
   bool nbmSmallMore () const;             // voce 740: schermo piccolo e «Piu' decodifiche sullo schermo piccolo» acceso
   void nbmSmallMoreSetup ();
+  void nbmQ65Averages (int even, int odd);   // voce 866 (mainwindow_v862.cpp)
+  bool nbmHeardByKiwi () const;   // voce 872
+  qint64 m_nbmKiwiEnd {-1};       // quando la ricezione principale ha lasciato il KiwiSDR (uptimeMs)
   void nbmSmallMoreApply ();              // dopo un cambio della voce di menu
   int nbmCompactRightWidth (int total);   // voce 740: larghezza di serie della colonna destra della compatta (0 = il minimo)
   bool nbmMaCardWanted () const;          // voce 740: la scheda Multi Answer si vuole vedere in questa vista

@@ -16,7 +16,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[FATTA il 31/12 per la 1.19, da guardare a video] 868**, segnalazione di un problema: «Crea pacchetto per l'assistenza» c'è già; manca la foto della finestra e una voce facile da trovare.
 - **[DA FARE] 869**, riascolto e nuova decodifica degli ultimi 10 minuti, spento di serie, solo ricezione.
 - **[FATTA il 31/12 per la 1.19, da guardare a video] 871**, righe nascoste dai filtri: JTAlert e GridTracker le ricevono lo stesso (prima controllare che cosa succede oggi).
-- **[DA FARE] 872**, ricezione da KiwiSDR: niente spot a PSK Reporter.
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 872**, ricezione da KiwiSDR: niente spot a PSK Reporter.
 - **[DA FARE] 873**, «IZ0DZX JN61FW»: il paese viene dal nominativo (seguito della 844).
 - **[DA FARE] 874**, riquadro rosso: gli avvisi a turno, «1 di 2», nessuno va perso (comprende la 594).
 - **[DA FARE] 875**, cambio del profilo leggero: chat KST e DM4X si ricollegano da sole col nominativo nuovo, senza mandare messaggi.

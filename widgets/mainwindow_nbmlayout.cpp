@@ -21363,6 +21363,8 @@ void MainWindow::nbmApplySdrConfig (bool restart, bool operatorRetry)
     && (!nbmRs44Dial (nbmRxNow) || nbmSdrMainRx ());   // voce 660: su RS-44 l'operatore puo' volere la radio
   m_nbmSdrMain = nbmSdrMainRx ();
   m_nbmSdrMainLo = nbmSdrLoHz (nbmRxNow);
+  // voce 872: ha ricevuto lui fino ad adesso. Se resta il KiwiSDR, nbmHeardByKiwi lo sa gia'
+  if (nbm::spotgate::isKiwi (m_nbmSdrBackend) && m_nbmSdrMain == 1) m_nbmKiwiEnd = nbm::power::uptimeMs ();
   c["enabled"] = m_settings->value ("NBM/Sdr/Enabled", false).toBool () && sdrHere;
   c["backend"] = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
   c["device"] = m_settings->value ("NBM/Sdr/Device").toString ();
@@ -22459,7 +22461,9 @@ void MainWindow::nbmWideWatch ()
           // voce 579: la frequenza e' dell'SDR, non del CAT; voce 596: tranne con l'I/Q diretto dell'IC-7610
           if (!m_nbmWide || !m_nbmWide->pskReporting () || !m_config.psk_reporter_open () || !nbmWideDialTrue ()
               || qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;
+          // voce 872: niente spot con le orecchie di un KiwiSDR
           // decodifiche incerte (a priori, '?') come isLowConfidence: non si segnalano
+              || nbm::spotgate::isKiwi (m_nbmSdrBackend)
           static QRegularExpression const unsure {"\\?|\\sa[0-9]+$"};
           if (unsure.match (message).hasMatch ()) return;
           QString call, grid;
