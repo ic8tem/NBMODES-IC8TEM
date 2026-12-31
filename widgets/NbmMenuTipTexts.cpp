@@ -226,6 +226,7 @@ namespace nbm
         {"nbmActNb2", QT_TRANSLATE_NOOP ("NbmMenuTips", "Removes impulse noise, decoding both with and without it."), nullptr, false, false},
         {"nbmActMsNb", QT_TRANSLATE_NOOP ("NbmMenuTips", "Removes impulse noise without cutting meteor pings."), nullptr, false, false},
         {"nbmActMsZap", QT_TRANSLATE_NOOP ("NbmMenuTips", "Removes steady carriers before decoding MSK144."), nullptr, false, false},
+        {"nbmActMsCleanFsk", QT_TRANSLATE_NOOP ("NbmMenuTips", "Uses ZAP and NB2 also before decoding FSK441."), nullptr, false, false},
         {"nbmActAgcc", QT_TRANSLATE_NOOP ("NbmMenuTips", "Compensates the gain changes caused by the radio's AGC."), nullptr, false, false},
         {"nbmActFskNoClicks", QT_TRANSLATE_NOOP ("NbmMenuTips", "Removes clicks before decoding FSK441."), nullptr, false, false},
         {"nbmMenuRows", QT_TRANSLATE_NOOP ("NbmMenuTips", "Filters on the decoded lines: they hide, they do not change decoding."), nullptr, false, false},

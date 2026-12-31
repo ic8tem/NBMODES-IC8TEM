@@ -209,6 +209,7 @@ namespace nbm {namespace ft4alert {class Watch;}}   // voce 748
 namespace nbm {struct Rs44;}       // IC8TEM-Claude (22/12, voce 660)
 namespace nbm {class MissedCqWindow;}   // IC8TEM-Claude (10/12, voce 183)
 namespace nbm {namespace dxped {enum class Choice;}}   // IC8TEM-Claude (16/12, voce 402)
+namespace nbm {struct PingPeriod;}   // voce 907
 namespace nbm {namespace tx1 {struct Facts;}}   // IC8TEM-Claude (22/12, voce 658)
 namespace Ui {
 class MainWindow;
@@ -1680,6 +1681,8 @@ private:
   QAction * m_nbmMsNbAct {nullptr};
   QAction * m_nbmFskNAct {nullptr};
   QAction * m_nbmNoClicksAct {nullptr};
+  QAction * m_nbmCleanFskAct {nullptr};   // voce 907
+  QVector<short> nbmMsAudio (nbm::PingPeriod const& p) const;   // voce 907: l'audio del periodo per i decoder di MSHV e N
   QAction * m_nbmOnlyNewAct {nullptr};
   QAction * m_nbmApfAct {nullptr};
   QAction * m_nbmApVhfAct {nullptr};   // voce 567: filtro a priori anche dai 50 MHz in su

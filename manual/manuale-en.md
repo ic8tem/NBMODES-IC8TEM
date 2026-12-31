@@ -4323,6 +4323,8 @@ In the MS display there are two boxes, off by default, that work before the MSK1
 
 Turn them on if you see steady vertical lines on the waterfall (ZAP) or crackles from motors and thermostats (NB2).
 
+Since 1.19.0 **ZAP and NB2 also in FSK441** (receive options, *Signal cleaning*; off by default) uses the same two filters also before the FSK441 decoders, at the end of the period and when you click a ping. It does nothing by itself: at least one of the two must be on.
+
 **Where they come from.** ZAP follows the ZAP of the old **WSJT** by **Joe Taylor, K1JT**, and the WSJT Development Group (idea only); NB2 follows the NB2 noise blanker of WDSP by **Warren Pratt, NR0V**. The code is written for NBMODES. See «Code provenance: who did what».
 
 ### Line for empty periods

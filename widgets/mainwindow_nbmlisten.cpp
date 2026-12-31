@@ -144,6 +144,14 @@ void MainWindow::nbmListenSetup ()
                        tr ("Only short impulses (up to about 8 ms) far above the noise are blanked; "
                            "a longer rise like a ping is left untouched (MSK144)."),
                        [cleaning] (bool on) {cleaning ("NBM/MsNb", on);});
+  // IC8TEM-Claude (30/12, voce 907): spento di serie; da solo non fa niente, accende i due filtri qui sopra anche in FSK441
+  m_nbmCleanFskAct = make ("nbmActMsCleanFsk", tr ("ZAP and NB2 also in FSK441"),
+                           tr ("Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 "
+                               "decoders at the end of the period and on a click."), [this] (bool on) {
+      m_settings->setValue ("NBM/MsCleanFsk441", on);
+      LOG_INFO ("Ascolto: ZAP e NB2 anche in FSK441 " << (on ? "accesi" : "spenti"));
+      nbmListenRefresh ();
+    });
   m_nbmFskNAct = make ("nbmActFsk441N", tr ("FSK441: 2nd decoder (N)"),
                        tr ("Second FSK441 decoder (N), on by default"), [this] (bool on) {
       m_settings->setValue ("NBM/Fsk441MotoreN", on);
@@ -276,6 +284,7 @@ void MainWindow::nbmListenSetup ()
   hub->bind (Zap, m_nbmZapAct, false);
   hub->bind (Agcc, m_nbmAgcc, false);
   hub->bind (NoClicks, m_nbmNoClicksAct, true);
+  hub->bind (CleanFsk441, m_nbmCleanFskAct, false);
   hub->bindChoice (Fst4Blanker, [this] {return ui->sbNB->value () != 0;});
   hub->bind (Filters, box ("nbmFiltersOnBox"), false);
   hub->bind (OnlyNew, m_nbmOnlyNewAct, false);
@@ -333,6 +342,8 @@ void MainWindow::nbmListenRefresh ()
   tick (m_nbmMsNbAct, "NBM/MsNb", false);
   tick (m_nbmFskNAct, "NBM/Fsk441MotoreN", true);
   tick (m_nbmNoClicksAct, "NBM/Fsk441ScartoImpulsi", true);
+  tick (m_nbmCleanFskAct, "NBM/MsCleanFsk441", false);
+  nbm::listen::cleanFsk441 () = m_settings->value ("NBM/MsCleanFsk441", false).toBool ();   // voce 907
   if (m_nbmOnlyNewAct) m_nbmOnlyNewAct->setChecked (m_nbmFilter.onlyNew);
   if (m_nbmApfAct && m_nbmApf) m_nbmApfAct->setChecked (m_nbmApf->enabled ());
   if (m_nbmApVhfAct && m_nbmApf) m_nbmApVhfAct->setChecked (m_nbmApf->vhf ());   // voce 567
@@ -476,6 +487,7 @@ void MainWindow::nbmListenOpenPanel ()
       row (Group::Cleaning, Agcc, tr ("AGCc, AGC compensation (FT8)"), {}, true);
       row (Group::Cleaning, Nb2Pings, tr ("NB2 that spares the pings (MSK144)"), {}, true);
       row (Group::Cleaning, Zap, tr ("ZAP carriers (MSK144)"), {}, true);
+      row (Group::Cleaning, CleanFsk441, tr ("ZAP and NB2 also in FSK441"), {}, true);
       row (Group::Cleaning, NoClicks, tr ("No clicks (FSK441)"), {}, true);
       {
         auto& r = row (Group::Cleaning, Fst4Blanker, tr ("Noise blanker"), note (Fst4Blanker), false,

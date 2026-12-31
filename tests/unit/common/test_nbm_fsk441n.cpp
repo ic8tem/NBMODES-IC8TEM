@@ -20,6 +20,7 @@
 #include "HvDecoderMs/decoderms.h"
 #undef I
 #include "widgets/NbmFsk441Rx.hpp"
+#include "lib/nbm_mscleaner.hpp"
 
 using namespace nbm::fsk441n;
 
@@ -284,6 +285,33 @@ private Q_SLOTS:
       }
     qInfo ("due stazioni, ping debole nella parte quieta: MSHV %d/6, N %d/6, solo N %d", s.mshvFound, s.nFound, nOnly);
     QVERIFY (s.nFound >= 5);
+  }
+
+  // voce 907: ZAP e NB2 anche in FSK441. Con una portante forte o con impulsi le righe vere aumentano; senza disturbi non
+  // se ne perdono (i 4 toni non devono passare per portanti)
+  void cleaningHelpsAndDoesNoHarm ()
+  {
+    struct Case {char const * name; double carrier; double snr; bool imp;};
+    for (Case const c : {Case {"pulito", 0, 0, false}, Case {"portante", 1530, 6, false}, Case {"impulsi", 0, 0, true}})
+      {
+        Score a, b;
+        for (int k = 0; k < 8; ++k)
+          {
+            std::vector<Ping> ps;
+            for (int i = 0; i < 3; ++i) ps.push_back ({6.0 + 7 * i + 0.3 * k, k % 4 == 3 ? 1.2 : 0.25, 3, kText, 40.0 * (k - 4)});
+            std::vector<Imp> im;
+            if (c.imp) for (int i = 0; i < 60; ++i) im.push_back ({1.0 + 0.47 * i, 0.003, 25});
+            auto const x = period (ps, im, 9070 + unsigned (k), 30, c.carrier, c.snr);
+            auto y = x;
+            nbm_mscleaner_process_once (x.data (), y.data (), int (x.size ()), 1, 1);
+            score (a, x, {kText});
+            score (b, y, {kText});
+          }
+        qInfo ("%s: vere %d -> %d, false %d -> %d", c.name, a.mshvTrue + a.nNewTrue, b.mshvTrue + b.nNewTrue,
+               a.mshvFalse + a.nNewFalse, b.mshvFalse + b.nNewFalse);
+        if (c.carrier > 0 || c.imp) QVERIFY (b.mshvTrue + b.nNewTrue > a.mshvTrue + a.nNewTrue);
+        else QVERIFY (b.mshvTrue + b.nNewTrue >= a.mshvTrue + a.nNewTrue - 1);
+      }
   }
 
   // R26/R27/RRR/73 a tono singolo (controllo prima della ricerca completa)

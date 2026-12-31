@@ -7,6 +7,9 @@
 #define main banco_fsk_main
 #include "banco_fsk.cpp"
 #undef main
+#undef near
+#undef far
+#include "../../widgets/NbmFsk441N.cpp"   // voce 907: «oggi» comprende il secondo decoder (N), acceso di serie dalla voce 898
 #include <windows.h>
 static double cicli () {ULONG64 c = 0; QueryThreadCycleTime (GetCurrentThread (), &c); return double (c);}   // non conta l'attesa
 
@@ -109,6 +112,7 @@ int main (int argc, char ** argv)
   auto * d = new DecoderMs {""};
   d->setMode (2); d->SetDfSdb (-1, 400);
   DecoderMs::nbm_fsk_partial = true; DecoderMs::nbm_fsk_min_width_ms = 20; DecoderMs::nbm_fsk_partial_max_s = 0.12; DecoderMs::nbm_fsk_accum = true;
+  std::setvbuf (stdout, nullptr, _IONBF, 0);
   auto const arg = [&] (int i, double v) {return argc > i ? atof (argv[i]) : v;};
   double const ms = arg (1, 100), db = arg (2, 3); int const np = int (arg (3, 6)), per = int (arg (4, 10)), seme = int (arg (5, 1)), modo = int (arg (6, 0));
   double const spread = arg (7, 0), sn = 300, A = sn * std::sqrt (2 * 2500.0 / 5512.5) * std::pow (10, db / 20);
@@ -130,7 +134,9 @@ int main (int argc, char ** argv)
       std::vector<int> raw (N);
       for (int i = 0; i < N; ++i) raw[i] = int (std::max (-32000.0, std::min (32000.0, y[i] + sn * G (r))));
       if (modo == 1) std::reverse (raw.begin (), raw.end ());
+      double const o0 = ora ();
       auto const rg = mshvPeriodo (d, raw);
+      double const o1 = ora ();
       std::vector<std::string> shown; std::string tutte;
       std::vector<bool> letto (veri.size ());
       for (auto const & x : rg)
@@ -140,7 +146,20 @@ int main (int argc, char ** argv)
           for (size_t i = 0; i < veri.size (); ++i) if (modo != 1 && completo (x.tipo == "a" ? x.msg + " " + x.msg : x.msg, acc::detail::tokens (veri[i]))) {letto[i] = true; ok = true;}
           if (ok) ++giuste; else {++sbagliate; stelleSb += x.tipo == "a";}
         }
+      {
+        std::vector<float> a (raw.begin (), raw.end ());
+        std::vector<nbm::fsk441n::MainLine> mm;
+        for (auto const & x : rg) if (x.tipo != "a") mm.push_back ({x.t, 100, nbm::fsk441n::kUnknownDf, x.msg});
+        for (auto const & l : nbm::fsk441n::decode11025 (a.data (), int (a.size ())))
+          {
+            if (nbm::fsk441n::duplicateOf (l, mm)) continue;
+            ++righe; tutte += l.text + "|"; bool ok = false;
+            for (size_t i = 0; i < veri.size (); ++i) if (modo != 1 && completo (l.text, acc::detail::tokens (veri[i]))) {letto[i] = true; ok = true;}
+            if (ok) ++giuste; else ++sbagliate;
+          }
+      }
       conMess += std::count (letto.begin (), letto.end (), true);
+      double const o2 = ora ();
       auto F = d->nbm_fsk_frags_;
       std::vector<Ping> Q; for (auto const & f : F) Q.push_back (rileggi (d, f.t, f.ms));
       double const t0 = cicli ();
@@ -154,7 +173,8 @@ int main (int argc, char ** argv)
           if (i == cand.end () || i->second.second.distacco < e.distacco) cand[t] = {tipo, e};
         };
       for (auto const & q : Q) if (!q.E.empty ()) for (int k = 2; k < 4; ++k) {std::string t; if (piega (q, k, t) > 4) metti1 ('R', t, {&q});}
-      for (int k = 2; k < 4; ++k)
+      static bool const soloR = std::getenv ("SOLO_R");   // voce 907: solo dentro lo stesso ping, mai fra ping diversi
+      for (int k = soloR ? 4 : 2; k < 4; ++k)
         {
           auto V = F;
           for (size_t v = 0; v < V.size (); ++v)
@@ -179,6 +199,7 @@ int main (int argc, char ** argv)
             }
         }
       c1 += cicli () - t0;
+      std::fprintf (stderr, "periodo %d: MSHV %.1f s, N %.1f s, somme %.1f s\n", p, o1 - o0, o2 - o1, ora () - o2);
       for (auto const & c : cand)
         {
           int v = -1; for (size_t i = 0; i < veri.size (); ++i) if (modo != 1 && modo != 3 && c.first == veri[i]) v = int (i);

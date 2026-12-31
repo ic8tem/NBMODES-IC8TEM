@@ -7543,6 +7543,14 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP e NB2 anche in FSK441</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>Di serie spento. Acceso, ZAP e NB2 (se sono accesi) puliscono anche l&apos;audio dei decoder FSK441, a fine periodo e al clic.</translation>
+    </message>
+    <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Frequenza dello sked in MHz, il Doppler lo aggiunge NBMODES (per esempio 144.125):</translation>
     </message>
@@ -41835,6 +41843,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
 </context>
 <context>
     <name>NbmMenuTips</name>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>Usa ZAP e NB2 anche prima di decodificare FSK441.</translation>
+    </message>
     <message>
         <location filename="../widgets/NbmMenuTipTexts.cpp" line="1"/>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>

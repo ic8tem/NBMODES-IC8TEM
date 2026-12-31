@@ -4772,6 +4772,9 @@ Due scelte, spente di serie, lavorano prima del decoder MSK144. Sono i pulsanti 
 
 Accendile se vedi righe verticali fisse sulla cascata (ZAP) o scariche dei motori e dei termostati (NB2).
 
+Dalla 1.19.0 **ZAP e NB2 anche in FSK441** (blocco di ascolto, *Pulizia del segnale*; di serie spento) usa gli stessi due filtri anche
+prima dei decoder FSK441, a fine periodo e quando clicchi un ping. Da solo non fa niente: serve almeno uno dei due acceso.
+
 **Da dove vengono.** Lo ZAP segue lo ZAP del vecchio **WSJT** di **Joe Taylor, K1JT**, e del WSJT Development Group (solo idea); l'NB2 segue il noise blanker NB2 di WDSP di **Warren Pratt, NR0V**. Il codice è scritto per NBMODES. Vedi «Provenienza del codice: chi ha fatto cosa».
 
 ### Riga per i periodi vuoti

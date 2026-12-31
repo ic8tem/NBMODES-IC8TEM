@@ -8552,9 +8552,10 @@ void MainWindow::nbmEnsurePingDisplay ()
               else
                 m_nbmMshv->setFskQso ({}, {});
               // IC8TEM-Claude (11/12, voce 210): il motore N tiene l'audio dei soli periodi che MSHV decodifica davvero
+              auto const audio = nbmMsAudio (p);   // voce 907
               if (auto * fskN = m_nbmMshv->findChild<nbm::Fsk441NRunner *> ())
-                if (fskN->enabled () && m_nbmPing->msMode () == "FSK441" && m_mode == "MSK144") fskN->periodStart (p.utc, p.samples, m_nbmMshv->runningUtc ());
-              m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
+                if (fskN->enabled () && m_nbmPing->msMode () == "FSK441" && m_mode == "MSK144") fskN->periodStart (p.utc, audio, m_nbmMshv->runningUtc ());
+              m_nbmMshv->decodePeriod (audio.constData (), audio.size (), p.utc);
             }
         });
       connect (m_nbmMshv, &nbm::MshvEngine::decoded, this,
@@ -8656,6 +8657,19 @@ void MainWindow::nbmEnsurePingDisplay ()
     }
 }
 
+// IC8TEM-Claude (30/12, voce 907): in FSK441, con «ZAP e NB2 anche in FSK441» acceso, una copia pulita del periodo intero (lo
+// ZAP impara le portanti dai primi secondi, quindi mai solo il tratto del clic). Se no gli stessi campioni, senza copie
+QVector<short> MainWindow::nbmMsAudio (nbm::PingPeriod const& p) const
+{
+  if (!m_nbmPing || m_nbmPing->msMode () != "FSK441" || p.samples.isEmpty ()
+      || !m_settings->value ("NBM/MsCleanFsk441", false).toBool ()) return p.samples;
+  bool const zap = m_settings->value ("NBM/MsZap", false).toBool (), nb = m_settings->value ("NBM/MsNb", false).toBool ();
+  if (!zap && !nb) return p.samples;
+  QVector<short> clean (p.samples.size ());
+  nbm_mscleaner_process_once (p.samples.constData (), clean.data (), clean.size (), zap, nb);
+  return clean;
+}
+
 void MainWindow::nbmPingPick (double t0, double t1, bool wide)
 {
   // IC8TEM-Claude (11/12, voce 11, revisione): zona della N1 che non si decodifica davvero (periodo escluso, TX, pochi
@@ -8673,7 +8687,8 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
     {
       auto const& per = m_nbmPing->pickSource ();
       LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": clic " << (wide ? "destro " : "sinistro ") << t0 << "-" << t1 << " s");
-      m_nbmMshv->decodePick (per.samples.constData (), per.samples.size (), t0, t1, wide, per.utc);
+      auto const audio = nbmMsAudio (per);   // voce 907
+      m_nbmMshv->decodePick (audio.constData (), audio.size (), t0, t1, wide, per.utc);
       return;
     }
   if (!m_nbmPing || (m_mode != "MSK144" && !qEnvironmentVariableIsSet ("NBM_PING_DEMO"))) {refused (); return;}
