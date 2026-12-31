@@ -22460,6 +22460,10 @@ Rufzeichen, SNR in dB, Entfernung oder Land, Azimut, vor wie vielen Minuten. ⧉
         <translation>Weitere aktive Warnungen: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 von %2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Sendung nicht gestartet</translation>
     </message>

@@ -22967,6 +22967,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>其他活动警告：%1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>未开始发射</translation>
     </message>

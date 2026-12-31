@@ -5,6 +5,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "NbmCheckReport.hpp"
+#include "NbmPowerEvents.hpp"
 #include "NbmWaitPounce.hpp"
 #include "Logger.hpp"
 #include "AutoRespondPeriod.hpp"
@@ -12,6 +13,7 @@
 #include "qt_helpers.hpp"
 
 #include <QAction>
+#include <QLabel>
 #include <QScopedValueRollback>
 
 #include <functional>
@@ -20,22 +22,46 @@
 extern bool filtered;
 extern bool ignored;
 
-// chiamo CQ, mi rispondono e la scelta e' «CQ: nessuno»: si dice perche' il programma non parte. Al massimo ogni 10 minuti
+// chiamo CQ, mi rispondono e la scelta e' «CQ: nessuno»: si dice perche' il programma non parte
+bool MainWindow::nbmCqNoneWaits () const
+{
+  return m_auto && m_ntx == 6 && CALLING == m_QSOProgress && !m_nbmMaOn
+    && SpecOp::FOX != m_specOp && SpecOp::HOUND != m_specOp && AutoRespondPolicy::None == autoRespondPolicy ()
+    && nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ()
+    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ());
+}
+
+// IC8TEM-Claude (31/12, voce 921, IZ0BTV: «chiamo CQ JA, mi rispondono ma lui continua a chiamare»; 30/12, 21:59 UTC, JG1INC):
+// l'avviso durava 10 secondi e tornava al massimo ogni 10 minuti. Ora sta nel riquadro degli avvisi finche' qualcuno chiama
 void MainWindow::nbmCqNoneNote (DecodedText const& decode, bool diskData)
 {
-  if (diskData || !m_auto || m_ntx != 6 || CALLING != m_QSOProgress || filtered || ignored || m_nbmMaOn
-      || SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp || AutoRespondPolicy::None != autoRespondPolicy ()
-      || !nbm::shown (ui->cbAutoSeq) || !ui->cbAutoSeq->isEnabled () || !ui->cbAutoSeq->isChecked ()
-      || !nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())
-      || !isDirectAutoRespondCandidate (decode, m_config.my_callsign ())) return;
+  if (diskData || filtered || ignored || !nbmCqNoneWaits () || !isDirectAutoRespondCandidate (decode, m_config.my_callsign ())) return;
   QString call, grid;
   decode.deCallAndGrid (call, grid);
   LOG_INFO ("CQ: " << call.toStdString () << " mi chiama, ma la scelta e' «CQ: nessuno»: risponde l'operatore");
-  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
-  if (m_nbmCqNoneNoteMs && now - m_nbmCqNoneNoteMs < 600000) return;
-  m_nbmCqNoneNoteMs = now;
-  nbmRefuse (tr ("%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself")
-             .arg (call, ui->respondComboBox->itemText (ui->respondComboBox->findData (static_cast<int> (AutoRespondPolicy::First)))), 10000);
+  m_nbmCqCallers.heard (call, nbm::power::uptimeMs ());
+  nbmCqNoneTick ();
+}
+
+// a ogni chiamata e ogni 500 ms: sparisce quando rispondo, cambio la scelta, fermo la TX o non chiama piu' nessuno
+void MainWindow::nbmCqNoneTick ()
+{
+  if (m_nbmCqCallers.empty () && m_nbmCqNoneText.isEmpty ()) return;
+  if (!nbmCqNoneWaits ()) m_nbmCqCallers.clear ();
+  m_nbmCqCallers.expire (nbm::power::uptimeMs (), nbm::cqnone::windowMs (m_TRperiod));
+  auto const who = m_nbmCqCallers.text ();
+  if (who == m_nbmCqNoneText) return;
+  bool const fewer = !m_nbmCqNoneText.isEmpty () && who.size () <= m_nbmCqNoneText.size ();
+  m_nbmCqNoneText = who;
+  if (who.isEmpty ())
+    {
+      nbmClearAlert (QStringLiteral ("cqnone"));
+      return;
+    }
+  auto const item = [this] (AutoRespondPolicy p) {return ui->respondComboBox->itemText (ui->respondComboBox->findData (static_cast<int> (p)));};
+  nbmShowAlert (QStringLiteral ("cqnone"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, item (AutoRespondPolicy::None),
+                tr ("%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself").arg (who, item (AutoRespondPolicy::First)),
+                fewer ? 0 : nbm::alerts::kFrontMs);
 }
 
 // NBM_Q65_CHECK=<file> (ctest test_wsjtx_q65_qso): QSO in Q65 con righe come le scrive il decoder, senza mai trasmettere
@@ -91,20 +117,35 @@ void MainWindow::nbmQ65Check (QString const& file)
          << Step {listening, [=] {cq ();}}   // a modo e periodo gia' cambiati: il cambio spegne la TX
          << Step {listening, [=] {
         check (QStringLiteral ("Q65, si chiama CQ"), m_mode == "Q65" && m_TRperiod == 15 && m_auto && m_ntx == 6 && selectedTxMessage ().startsWith ("CQ "));
-        m_nbmCqNoneNoteMs = 0;
+        nbmDropAlerts (false);
         calls (QStringLiteral ("IC8TEM DK5EW JN48"));
         check (QStringLiteral ("«CQ: nessuno»: non risponde da solo"), m_auto && m_ntx == 6 && m_hisCall.isEmpty ());
-        check (QStringLiteral ("«CQ: nessuno»: e lo dice"), m_nbmCqNoneNoteMs > 0);
+        auto const * banner = findChild<QLabel *> (QStringLiteral ("nbmErrorBanner"));
+        check (QStringLiteral ("«CQ: nessuno»: e lo dice nel riquadro"), banner && !banner->isHidden () && banner->text ().contains (QStringLiteral ("DK5EW")));
+        nbmCqNoneTick ();
+        check (QStringLiteral ("«CQ: nessuno»: e resta"), !banner->isHidden () && !m_nbmCqCallers.empty ());
+        // voce 874: un altro avviso insieme: si contano
+        nbmShowAlert (QStringLiteral ("prova-due"), nbm::alerts::Rank::Sdr, nbm::alerts::Kind::State, QStringLiteral ("Prova"), QStringLiteral ("due"));
+        check (QStringLiteral ("due avvisi: «2» nel riquadro"), banner->text ().contains (tr ("%1 of %2").arg (1).arg (2)));
+        nbmClearAlert (QStringLiteral ("prova-due"));
+        auto_tx_mode (false);
+        nbmCqNoneTick ();
+        check (QStringLiteral ("TX fermata: l'avviso sparisce"), m_nbmCqCallers.empty () && banner->isHidden ());
+        cq ();
+        calls (QStringLiteral ("IC8TEM DK5EW JN48"));
+        check (QStringLiteral ("di nuovo CQ e di nuovo chiama: torna"), !banner->isHidden ());
         policy (AutoRespondPolicy::First);
+        nbmCqNoneTick ();
+        check (QStringLiteral ("scelta cambiata: l'avviso sparisce"), banner->isHidden ());
+        nbmDropAlerts (true);
         cq ();
       }}
          << Step {listening, [=] {
-        m_nbmCqNoneNoteMs = 0;
         calls (QStringLiteral ("IK0NHT DK5EW JN48"));
         check (QStringLiteral ("«CQ: primo»: chi chiama un altro non conta"), m_ntx == 6 && m_hisCall.isEmpty ());
         calls (QStringLiteral ("IC8TEM DK5EW JN48"));
         check (QStringLiteral ("«CQ: primo»: risponde da solo"), m_auto && m_hisCall == "DK5EW" && m_hisGrid == "JN48" && m_ntx == 2
-               && selectedTxMessage ().startsWith ("DK5EW IC8TEM ") && !m_nbmCqNoneNoteMs);
+               && selectedTxMessage ().startsWith ("DK5EW IC8TEM ") && m_nbmCqCallers.empty ());
         auto_sequence (line (QStringLiteral ("IC8TEM DK5EW R-12")), 25, 50);
         check (QStringLiteral ("al suo R+rapporto"), m_auto && m_ntx == 4);
       }};

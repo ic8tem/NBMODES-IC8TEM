@@ -22018,6 +22018,10 @@ Indicatif, SNR en dB, distance ou pays, azimut, minutes écoulées. ⧉ ouvre la
         <translation>Autres alertes actives : %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 sur %2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Émission non lancée</translation>
     </message>

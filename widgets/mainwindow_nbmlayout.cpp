@@ -8252,6 +8252,7 @@ void MainWindow::nbmReconnectTick ()
 {
   qint64 const now = nbm::power::uptimeMs ();
   bool const txNow = m_transmitting || g_iptt == 1 || m_tune || ptt0Timer.isActive ();   // voce 593: fino al PTT abbassato
+  nbmCqNoneTick ();      // voce 921
   nbmRefreshAlerts ();   // voce 594: scaduto il tempo di quello davanti, o il minuto di uno chiuso a mano
   nbmTxCardWatchTick (now);   // voce 699
 
@@ -8900,12 +8901,13 @@ void MainWindow::nbmShowError (QString const& title, QString const& text)
 }
 
 // IC8TEM-Claude (22/12, voce 594): il riquadro rosso e' uno solo e gli avvisi si coprivano a vicenda senza tornare. Ora
-// stanno in un elenco con la loro precedenza (nbm::alerts::List) e il riquadro mostra il primo: una riga di avviso, mai
+// stanno in un elenco con la loro precedenza (nbm::alerts::List) e il riquadro li mostra a turno (voce 874): una riga, mai
 // due, quindi non toglie altezza in piu' a nessuna vista. Gli altri si leggono nel suggerimento del riquadro
 void MainWindow::nbmShowAlert (QString const& key, nbm::alerts::Rank rank, nbm::alerts::Kind kind, QString const& title,
                                QString const& text, qint64 frontMs, bool catLinks)
 {
-  LOG_ERROR ("Errore mostrato nella finestra principale: " << title.toStdString () << ": " << text.toStdString ());
+  if (key != QLatin1String ("cqnone"))   // voce 921: e' una chiamata, non un errore
+    LOG_ERROR ("Errore mostrato nella finestra principale: " << title.toStdString () << ": " << text.toStdString ());
   if (!m_nbmMock || !m_nbmMock->errorBanner) return;
   if (m_nbmMock->alertsHeld && !key.startsWith (QLatin1String ("prova-"))) return;
   nbm::alerts::Alert a;
@@ -8984,7 +8986,10 @@ void MainWindow::nbmRefreshAlerts ()
   if (!banner) return;
   auto& mk = *m_nbmMock;
   qint64 const now = nbm::power::uptimeMs ();
-  auto const * a = mk.alerts.show (now);
+  auto * const label = dynamic_cast<nbm::BannerLabel *> (banner);
+  auto const * a = mk.alerts.show (now, !banner->isHidden () && banner->underMouse ());
+  int const active = mk.alerts.count (now);
+  if (label) label->setKeepTallest (active > 1);   // voce 874
   if (!a)
     {
       if (mk.alertsHtml.isEmpty ()) return;
@@ -9019,7 +9024,8 @@ void MainWindow::nbmRefreshAlerts ()
   auto const link = [] (char const * to, QString const& label) {
     return QStringLiteral (" &nbsp;&nbsp;<a href=\"%1\">").arg (QLatin1String (to)) + label.toHtmlEscaped () + QStringLiteral ("</a>");
   };
-  QString html = a->time + QStringLiteral (" <b>") + a->title.toHtmlEscaped () + QStringLiteral ("</b> · ")
+  QString html = a->time + (active > 1 ? QStringLiteral (" · ") + tr ("%1 of %2").arg (mk.alerts.position (now)).arg (active) + QStringLiteral (" ·") : QString {})
+    + QStringLiteral (" <b>") + a->title.toHtmlEscaped () + QStringLiteral ("</b> · ")
     + t.toHtmlEscaped ().replace ('\n', "<br>");
   if (a->catLinks)
     html += link ("catdetails", tr ("Details")) + link ("settings", tr ("Settings")) + link ("catsearch", tr ("Find CAT settings..."));

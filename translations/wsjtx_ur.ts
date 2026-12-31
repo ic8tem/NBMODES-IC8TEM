@@ -18917,6 +18917,10 @@ This cannot be undone.</source>
         <translation>دیگر فعال انتباہات: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%2 میں سے %1</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
         <source>Transmission not started</source>
         <translation>ٹرانسمیشن شروع نہیں ہوئی</translation>

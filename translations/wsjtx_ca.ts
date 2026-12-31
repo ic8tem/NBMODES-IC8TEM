@@ -22402,6 +22402,10 @@ Indicatiu, SNR en dB, distància o país, azimut, minuts enrere. ⧉ obre la lli
         <translation>Altres avisos actius: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 de %2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Transmissió no iniciada</translation>
     </message>

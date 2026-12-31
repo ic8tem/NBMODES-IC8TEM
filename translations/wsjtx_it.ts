@@ -7668,6 +7668,10 @@ Errore (%2):%3</translation>
         <translation>Altri avvisi attivi: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 di %2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
         <source>Transmission not started</source>
         <translation>Trasmissione non partita</translation>

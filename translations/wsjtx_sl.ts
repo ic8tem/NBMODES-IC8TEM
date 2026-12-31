@@ -7255,6 +7255,10 @@ Napaka: %2 - %3</translation>
         <translation>Druga aktivna opozorila: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 od %2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
         <source>Transmission not started</source>
         <translation>Oddaja se ni začela</translation>

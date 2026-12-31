@@ -23196,6 +23196,10 @@ Indicativo, SNR en dB, distancia o país, azimut, minutos atrás. ⧉ abre la li
         <translation>Otros avisos activos: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 de %2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Transmisión no iniciada</translation>
     </message>

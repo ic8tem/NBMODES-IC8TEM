@@ -615,8 +615,8 @@ Descrizione completa nel capitolo **Decodifica**.
   secondi) compare il riquadro rosso «Audio di ricezione muto» e la spia dell'audio scrive «muto: radio spenta,
   ingresso sbagliato o silenziato?». Al primo suono il riquadro va via da solo. La TX non si ferma. Vale per scheda
   audio, TCI e SDR.
-- **Un avviso alla volta** (voce 594): se non vanno più cose insieme, il riquadro rosso mostra la più importante;
-  risolta quella torna la successiva, se vale ancora. Un avviso chiuso a mano non torna prima di un minuto.
+- **Un avviso alla volta** (voci 594 e 874): se non vanno più cose insieme, il riquadro rosso parte dalla più importante e
+  dalla 1.19.0 le mostra a turno, 8 secondi ciascuna, con «1 di 2» accanto all'ora. Col mouse sopra il turno si ferma. Un avviso chiuso a mano non torna prima di un minuto.
 - **Niente segnalazioni sbagliate** (voce 579, IK0NHT): finché la radio non ha dato la sua frequenza non parte niente
   verso PSK Reporter e WSPRnet, e nessuno stato della radio verso Wavelog. Nel registro di IK0NHT erano partite 169
   segnalazioni con la radio mai collegata. La stessa regola vale nella copia in solo ascolto e con il TCI caduto; per
@@ -4073,7 +4073,7 @@ Esempio: sei **IK0NHT** (JN61) e in 20 m FT8 senti `CQ K1ABC FN42`.
 
 ## Chi risponde al CQ: automatico o a mano
 
-**Auto Seq** manda avanti un QSO già cominciato; chi risponde al tuo CQ lo decide la tendina **«CQ:»**, in ogni modo, anche in Q65. Con **«CQ: nessuno»** (di serie) lo scegli tu con un doppio clic. Con **«CQ: il primo»**, o una delle altre scelte, NBMODES risponde da solo. Dalla 1.14.0, se qualcuno ti chiama mentre fai CQ con «CQ: nessuno», la riga di stato te lo dice.
+**Auto Seq** manda avanti un QSO già cominciato; chi risponde al tuo CQ lo decide la tendina **«CQ:»**, in ogni modo, anche in Q65. Con **«CQ: nessuno»** (di serie) lo scegli tu con un doppio clic. Con **«CQ: il primo»**, o una delle altre scelte, NBMODES risponde da solo. Se qualcuno ti chiama mentre fai CQ con «CQ: nessuno», dalla 1.19.0 il riquadro rosso te lo dice e resta finché ti chiama: sparisce quando rispondi, cambi la scelta, fermi la TX o non chiama più nessuno. NBMODES non risponde da solo.
 
 ## Q65: a QSO finito le caselle si vuotano da sole
 

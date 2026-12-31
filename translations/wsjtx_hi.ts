@@ -18917,6 +18917,10 @@ This cannot be undone.</source>
         <translation>अन्य सक्रिय अलर्ट: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%2 में से %1</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
         <source>Transmission not started</source>
         <translation>प्रसारण शुरू नहीं हुआ</translation>

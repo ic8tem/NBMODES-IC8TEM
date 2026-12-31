@@ -22219,6 +22219,10 @@ Hívójel, SNR dB-ben, távolság vagy ország, azimut, hány perce. A ⧉ megny
         <translation>További aktív figyelmeztetések: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Az adás nem indult el</translation>
     </message>

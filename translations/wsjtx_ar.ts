@@ -18925,6 +18925,10 @@ This cannot be undone.</source>
         <translation>تنبيهات نشطة أخرى: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 من %2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
         <source>Transmission not started</source>
         <translation>لم يبدأ الإرسال</translation>

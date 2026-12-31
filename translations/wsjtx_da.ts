@@ -23188,6 +23188,10 @@ Callsign, SNR i dB, afstand eller land, azimut, minutter siden. ⧉ åbner den f
         <translation>Andre aktive advarsler: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 af %2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Sending ikke startet</translation>
     </message>

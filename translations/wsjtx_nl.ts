@@ -18917,6 +18917,10 @@ Dit kan niet ongedaan worden gemaakt.</translation>
         <translation>Andere actieve meldingen: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 van %2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
         <source>Transmission not started</source>
         <translation>Uitzending niet gestart</translation>

@@ -22028,6 +22028,10 @@ Znak postaje, SNR u dB, udaljenost ili država, azimut, prije koliko minuta. ⧉
         <translation>Ostala aktivna upozorenja: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 od %2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Odašiljanje nije pokrenuto</translation>
     </message>

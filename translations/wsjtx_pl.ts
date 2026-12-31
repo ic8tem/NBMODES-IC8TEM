@@ -22556,6 +22556,10 @@ Znak, SNR w dB, odległość lub kraj, azymut, ile minut temu. ⧉ otwiera pełn
         <translation>Inne aktywne ostrzeżenia: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 z %2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Nadawanie nie rozpoczęte</translation>
     </message>

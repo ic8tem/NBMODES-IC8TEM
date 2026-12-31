@@ -21900,6 +21900,10 @@ Zvana signāls, SNR dB, attālums vai valsts, azimuts, minūtes atpakaļ. ⧉ at
         <translation>Citi aktīvi brīdinājumi: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 no %2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Raidīšana nesākās</translation>
     </message>

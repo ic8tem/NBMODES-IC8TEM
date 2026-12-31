@@ -22025,6 +22025,10 @@ kutsung, SNR dB-des, kaugus või riik, asimuut, mitu minutit tagasi. ⧉ avab t�
         <translation>Muud aktiivsed hoiatused: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Saatmine ei alanud</translation>
     </message>

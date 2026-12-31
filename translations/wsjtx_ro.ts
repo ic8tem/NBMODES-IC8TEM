@@ -18919,6 +18919,10 @@ Acțiunea nu poate fi anulată.</translation>
         <translation>Alte alerte active: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 din %2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
         <source>Transmission not started</source>
         <translation>Transmisia nu a pornit</translation>

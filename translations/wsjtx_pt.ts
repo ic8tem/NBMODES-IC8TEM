@@ -22021,6 +22021,10 @@ Indicativo, SNR em dB, distância ou país, azimute, minutos atrás. ⧉ abre a 
         <translation>Outros avisos ativos: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 de %2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Transmissão não iniciada</translation>
     </message>

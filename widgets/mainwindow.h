@@ -157,6 +157,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmRxHop.hpp"
 #include "widgets/NbmReconnect.hpp"
 #include "widgets/NbmAudioStall.hpp"   // IC8TEM-Claude (18/12, voce 495): audio fermo
+#include "widgets/NbmCqNone.hpp"       // voce 921
 #include "widgets/NbmAlerts.hpp"       // IC8TEM-Claude (22/12, voce 594): avvisi del riquadro rosso
 #include "widgets/NbmResume.hpp"       // IC8TEM-Claude (18/12, voce 495): ripresa dopo standby
 #include "widgets/NbmPowerEvents.hpp"  // voce 495: nbm::power::uptimeMs, tempo che l'ora di Windows (voce 476) non sposta
@@ -2697,8 +2698,11 @@ private:
   void nbmSpotCheck (QString const& file);        // voce 765, prova senza schermo (ctest test_wsjtx_spot_mode)
   // voce 768 (DK5EW, widgets/mainwindow_v768.cpp): chiamo CQ, mi rispondono e la scelta e' «CQ: nessuno»
   void nbmCqNoneNote (DecodedText const& decode, bool diskData);
+  bool nbmCqNoneWaits () const;                   // voce 921: chiamo CQ e risponde solo l'operatore
+  void nbmCqNoneTick ();                          // voce 921: chi non chiama piu' esce, e l'avviso con lui
   void nbmQ65Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_q65_qso)
-  qint64 m_nbmCqNoneNoteMs {0};
+  nbm::cqnone::Callers m_nbmCqCallers;            // voce 921
+  QString m_nbmCqNoneText;
   // voce 769 (DK5EW, widgets/mainwindow_v769.cpp): QSO finito in Q65, caselle e Tx1-Tx5 si vuotano da soli
   QAction * nbmClearAfterQsoAction ();
   void nbmQsoDoneFinalSent (QStringList const& words);

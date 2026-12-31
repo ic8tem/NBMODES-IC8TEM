@@ -10,6 +10,8 @@
 // larghezza, testo, carattere o stile; il valore e' lo stesso di prima (stessa heightForWidth, stessi dati).
 #pragma once
 
+#include <algorithm>
+
 #include <QEvent>
 #include <QLabel>
 #include <QPaintEvent>
@@ -34,12 +36,23 @@ namespace nbm
     int naturalHeightFor (int w) const
     {
       int const minH = minimumHeight ();
-      if (minH <= 0) return heightForWidth (w);
+      if (minH <= 0) return tallest (w, heightForWidth (w));
       auto * self = const_cast<BannerLabel *> (this);
       self->setMinimumHeight (0);
       int const h = heightForWidth (w);
       self->setMinimumHeight (minH);
-      return h;
+      return tallest (w, h);
+    }
+
+    // IC8TEM-Claude (31/12, voce 874): con piu' avvisi a turno il riquadro resta alto quanto il piu' lungo gia' visto, se no
+    // la finestra e i pannelli delle decodifiche salterebbero a ogni cambio. Tornato uno solo, di nuovo l'altezza vera
+    void setKeepTallest (bool on)
+    {
+      if (on == keep_) return;
+      keep_ = on;
+      keepW_ = -1;
+      cacheW_ = -1;
+      update ();
     }
 
     // naturalHeightFor (w), ricalcolata solo se larghezza, testo, carattere o stile sono cambiati
@@ -72,6 +85,15 @@ namespace nbm
       QLabel::changeEvent (e);
     }
   private:
+    int tallest (int w, int h) const
+    {
+      if (!keep_) return h;
+      if (w != keepW_) {keepW_ = w; keepH_ = 0;}
+      return keepH_ = std::max (keepH_, h);
+    }
+    bool keep_ {false};
+    mutable int keepW_ {-1};
+    mutable int keepH_ {0};
     mutable int cacheW_ {-1};
     mutable int cacheH_ {0};
     mutable QString cacheText_;

@@ -22240,6 +22240,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>Другие активные предупреждения: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 из %2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Передача не начата</translation>
     </message>
