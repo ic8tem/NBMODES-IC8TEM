@@ -13,6 +13,8 @@
 #include "decoderms.h"
 #include "../../lib/nbm_impulse_reject.hpp"   // IC8TEM-Claude (11/12, voce 210): scarto degli impulsi FSK441
 #include "../mshv_thread_helper.h"   // IC8TEM-Claude (20/12, voce 545): pila dei thread di decodifica (Mac di DV6YDG)
+#include <errno.h>
+#include <algorithm>
 #include <stdlib.h>//IC8TEM: explicit for clang/libc++ (OpenBSD, Windows ARM64)
 
 
@@ -185,10 +187,11 @@ DecoderMs::DecoderMs(QString p)//QObject *parent
     dpclast_msk144_2[0]=1.0;//to reset in begining, for any case HV 1.32
 
     // IC8TEM-Claude T1 (4/12): prima qui si azzerava s_corrd (8,39 MB) e si riempiva s_corrs (4,19 MB) per ogni
-    // DecoderMs, anche in FT8/FSK441/JTMS/ISCAT/JT6M che non li usano mai. Ora le tabelle si creano in setMode(0/12)
-    // (nbmEnsureMskTables + analytic_msk144_2_init_s_corrs_full dopo DEC_SAMPLE_RATE). Idem per gli array JT65.
-    h_msk144_2 = s_corrs = s_corrd = nullptr;
-    nbm_msk_s_corrs_ok_ = false;
+    // DecoderMs, anche in FT8/FSK441/JTMS/ISCAT/JT6M che non li usano mai. Ora le tabelle si creano quando servono
+    // (nbmMskTables, voce 925). Idem per gli array JT65.
+    h_msk144_2 = nullptr;
+    s_corrs = s_corrd = nullptr;
+    nbm_h_cap_ = nbm_corrd_cap_ = nbm_corrd_nfft_ = 0;
     s1save_jt65_ = nullptr;
     s3save_jt65_ = nullptr;
     cw_jt65 = nullptr;
@@ -283,7 +286,7 @@ DecoderMs::~DecoderMs()
         else
             freed << QString("NON i sotto-decoder (%1 MB): thread ancora occupato dopo 5 s").arg(sub/1048576.0,0,'f',1);
         if (h_msk144_2 || s_corrs || s_corrd)
-            freed << QString("tabelle MSK144 (%1 MB)").arg(3.0*sizeof(double complex)*524500/1048576.0,0,'f',1);
+            freed << QString("tabelle MSK144 (%1 MB)").arg((sizeof(double)*nbm_h_cap_+sizeof(double complex)*(nbm_corrd_cap_+(s_corrs?524500:0)))/1048576.0,0,'f',1);
         if (s1save_jt65_ || s3save_jt65_ || cw_jt65)
             freed << QString("array JT65 (%1 MB)").arg((64.0*sizeof(*s1save_jt65_)+64.0*sizeof(*s3save_jt65_)
                                                         +721000.0*sizeof(double complex))/1048576.0,0,'f',1);
@@ -295,6 +298,7 @@ DecoderMs::~DecoderMs()
     free(s1save_jt65_);
     free(s3save_jt65_);
     free(cw_jt65);
+    free(static_dat0);   // voce 925
     if (!nbm_can_free_sub) return;
     // IC8TEM-Claude (11/12, voce 180 = T1 #9): sotto-decoder e generatori (vedi sopra)
     for (DecoderFt8 * p : {DecFt8_0, DecFt8_1, DecFt8_2, DecFt8_3, DecFt8_4, DecFt8_5}) delete p;
@@ -305,26 +309,18 @@ DecoderMs::~DecoderMs()
     delete TGen65;
     delete TGenMsk;
 }
-// IC8TEM-Claude T1 (4/12): tabelle MSK144 create solo quando serve (prima: 12,6 MB scritti nel costruttore di
-// ogni DecoderMs, 25,2 MB prenotati). Chiamata da setMode(0/12) PRIMA di cambiare s_mode, cosi' il thread di
-// decodifica non puo' entrare nel ramo MSK senza tabelle. Non si liberano al cambio modo: un thread MSK ancora
-// in corsa potrebbe leggerle (stesso criterio dei sotto-decoder).
-void DecoderMs::nbmEnsureMskTables()
+// IC8TEM-Claude (31/12, voce 925): posto per count campioni (memoria a zero dal sistema, come il vecchio vettore fisso), a thread
+// fermo. Chi cresce tiene i campioni di prima: il contenuto oltre il periodo resta quello che era
+bool DecoderMs::nbmEnsureStaticDat(int count)
 {
-    if (h_msk144_2 && s_corrs && s_corrd) return;
-    if (!h_msk144_2) h_msk144_2 = (double complex*)malloc(sizeof(double complex)*524500);
-    if (!s_corrs) s_corrs = (double complex*)malloc(sizeof(double complex)*524500);
-    if (!s_corrd)
-    {
-        s_corrd = (double complex*)malloc(sizeof(double complex)*524500);
-        if (s_corrd) pomAll.zero_double_comp_beg_end(s_corrd,0,524300);//come il vecchio costruttore
-    }
-    nfft0_msk144_2 = 0;   // h_msk144_2 nuova: va ricalcolata al primo analytic_msk144_2 (era gia' 0)
-    // IC8TEM-Claude (4/12, T1 misura): solo alla creazione (il ritorno sopra evita le ripetizioni)
-    if (nbm_log)
-        nbm_log(QString("T1 MSHV: create tabelle MSK144 (%1 MB prenotati, %2)")
-                .arg(3.0*sizeof(double complex)*524500/1048576.0,0,'f',1)
-                .arg(h_msk144_2 && s_corrs && s_corrd ? "ok" : "ALLOCAZIONE FALLITA"));
+    if (count <= nbm_dat0_cap_) return true;
+    double * const p = (double*)calloc(count,sizeof(double));
+    if (!p) return false;
+    for (int i = 0; i < nbm_dat0_cap_; ++i) p[i] = static_dat0[i];
+    free(static_dat0);
+    static_dat0 = p;
+    nbm_dat0_cap_ = count;
+    return true;
 }
 // IC8TEM-Claude T1 (4/12): array della media/sottrazione JT65 (49,2 MB prenotati) solo per s_mode 7/8/9.
 // calloc = memoria a zero come i vecchi membri (pagine nuove del sistema), senza toccarla subito.
@@ -819,10 +815,8 @@ void DecoderMs::setMode(int ident)
     }
     nbm_next_mode_ = -1;
     nbmEnsureSubDecoders (ident);   // NBMODES-IC8TEM (T1)
-    // IC8TEM-Claude T1 (4/12): tabelle MSK144 e array JT65 solo per i modi che li leggono, prima di cambiare s_mode
-    if (ident == 0 || ident == 12) nbmEnsureMskTables();
+    // IC8TEM-Claude T1 (4/12): array JT65 solo per i modi che li leggono, prima di cambiare s_mode
     if (ident == 7 || ident == 8 || ident == 9) nbmEnsureJt65Arrays();
-    bool const nbm_msk_new = (ident == 0 || ident == 12) && !nbm_msk_s_corrs_ok_;
     static int prev_mod = 2;
     s_mode = ident;
     if (s_mode == 14 || s_mode == 15 || s_mode == 16 || s_mode == 17) allq65 = true;
@@ -830,16 +824,6 @@ void DecoderMs::setMode(int ident)
     
     if (s_mode>0 && s_mode<7) DEC_SAMPLE_RATE = DEC_SAMPLE_RATE_11025;//2.65  
     else DEC_SAMPLE_RATE = DEC_SAMPLE_RATE_12000;
-
-    // IC8TEM-Claude T1 (4/12): s_corrs si riempie qui, dopo DEC_SAMPLE_RATE (12000 in MSK144/MSKMS); il vecchio
-    // costruttore lo faceva prima che DEC_SAMPLE_RATE avesse un valore. s_corrs si legge solo con SetMsk144RxEqual
-    // (mai chiamata in NBMODES), quindi le decodifiche non cambiano. Le tabelle restano fino al distruttore e la
-    // frequenza MSK e' sempre 12000, percio' al ritorno in MSK144 i valori sono gia' quelli giusti.
-    if (nbm_msk_new && s_corrs)
-    {
-        analytic_msk144_2_init_s_corrs_full();
-        nbm_msk_s_corrs_ok_ = true;
-    }
 
     is_new_rpt_msk = false;//reset s_list_rpt_msk QStringList
     f2a.DestroyPlansAll(true);//2.09  true inidiatly
@@ -2885,13 +2869,13 @@ void DecoderMs::SETftBuff()
     if (is_stat_ftb[0])
     {
         fromBufFt = true; //qDebug()<<"strt 5";
-        SetDecode(stat_1ftb,c_stat_ftb[0],s_timeftb[0],0,s_mousebftb[0],false,true,s_fopenftb[0]);
+        SetDecode(stat_1ftb.data(),c_stat_ftb[0],s_timeftb[0],0,s_mousebftb[0],false,true,s_fopenftb[0]);
         is_stat_ftb[0] = false;
     }
     else if (is_stat_ftb[1])
     {
         fromBufFt = true; //qDebug()<<"strt 6";
-        SetDecode(stat_2ftb,c_stat_ftb[1],s_timeftb[1],0,s_mousebftb[1],false,true,s_fopenftb[1]);
+        SetDecode(stat_2ftb.data(),c_stat_ftb[1],s_timeftb[1],0,s_mousebftb[1],false,true,s_fopenftb[1]);
         is_stat_ftb[1] = false;
     }
     if (!is_stat_ftb[0] && !is_stat_ftb[1])
@@ -2921,7 +2905,7 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
                 s_mousebftb[0] = mousebutton;
                 s_fopenftb[0] = ffopen;
                 s_timeftb[0] = time;
-                for (int i = 0; i<count_q; ++i) stat_1ftb[i]=raw[i];
+                stat_1ftb.assign(raw,raw+count_q);//voce 925
                 //qDebug()<<"1 SAVE----"<<(mousebutton-3);
             }
             else if (!is_stat_ftb[1] && mousebutton==6)
@@ -2931,7 +2915,7 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
                 s_mousebftb[1] = mousebutton;
                 s_fopenftb[1] = ffopen;
                 s_timeftb[1] = time;
-                for (int i = 0; i<count_q; ++i) stat_2ftb[i]=raw[i];
+                stat_2ftb.assign(raw,raw+count_q);//voce 925
                 if (!is_thrTime) CreateStartTimerthr();
                 //qDebug()<<"2 SAVE----"<<(mousebutton-3);
             }
@@ -3004,6 +2988,18 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
     //////////// END Minimum Count For Decode from mode in 1.46 realy this is from second display data ////////
     nbm_period_lost_ = false; // voce 713
     thred_busy = true;//critical -> hv need to be after all return
+    // IC8TEM-Claude (31/12, voce 925): memoria del periodo secondo il modo; se manca si perde il periodo, come per il thread
+    int const nbm_sec = allq65 ? 120 : (s_mode >= 7 && s_mode <= 10) ? 60 : s_mode == 11 ? 16 : s_mode == 13 ? 8 : s_mode == 18 ? 4 : 30;
+    int nbm_need = int((nbm_sec+1)*DEC_SAMPLE_RATE);
+    // l'FFT di ISCAT (ana932) legge direttamente da qui, fino alla potenza di due sopra il periodo: 524288 campioni per 30 s
+    if (s_mode == 4 || s_mode == 5) for (int n = 1; ; n *= 2) if (n > s_static_dat_count) { nbm_need = std::max(nbm_need,n); break; }
+    std::unique_ptr<int[]> const raw_in_s_(new (std::nothrow) int[s_static_dat_count]);
+    int * const raw_in_s = raw_in_s_.get();
+    if (!raw_in_s || !nbmEnsureStaticDat(nbm_need))
+    {
+        nbmPeriodSkipped(ENOMEM);
+        return;
+    }
 
     //kkk = false;
     //2.39 mousebutton Left=1, Right=3 fullfile=0 rtd=2 ft8=4,5,6

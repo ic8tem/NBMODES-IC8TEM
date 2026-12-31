@@ -36,7 +36,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 **Decoder FT8** (IC8TEM: «fammi 16 domande per ottimizzazione e miglioramento decoder ft8»). Priorità: «Più segnali deboli», fino al 25% di CPU in più sui PC veloci, niente in più sui PC vecchi. Ogni voce entra solo con righe vere in più e nessuna falsa in più, misurate.
 
 - **[1.19, FATTA il 30/12, non provata in aria] 888**, metrica di Bessel in aggiunta alla fase tardiva, automatica sui PC veloci (dalla 762).
-- **[DA FARE, 1.19, decisa il 31/12] 925**, motori MSHV: ognuno impegna circa 390 MB e ne usa circa 70. Ridurre la memoria impegnata, conta sui PC da 4 GB («Sì, nella 1.19»). MSHV non si spegne mai e le decodifiche restano identiche.
+- **[1.19, FATTA il 31/12, non provata in aria né su un PC da 4 GB] 925**, motori MSHV: memoria impegnata molto più bassa («Sì, nella 1.19»). MSHV non si spegne mai e le decodifiche sono identiche. Un motore nuovo impegna 1-3 MB invece di 21-45 (FT8 10 invece di 42); il programma intero 71-78 MB in meno. La cifra di 390 MB scritta prima era sbagliata: contava anche i sotto-decoder che NBMODES non crea. Misure in `docs/STUDIO-886-887-OTTIMIZZAZIONI.md`.
 - **[DA FARE, 1.19, decisa il 31/12: «Sì, solo PC veloci»] 889**, fase tardiva anche sull'audio ripulito: altre misure, poi decide IC8TEM (dalla 762).
 - **[1.19, FATTA il 31/12 col tempo di oggi; il tempo in più non si fa: IC8TEM ha scelto la 889] 890**, segnali sovrapposti: sottrazione più precisa, studio e misure.
 - **[DA FARE] 763**, passaggio coerente: si comincia dal QO-100.

@@ -186,7 +186,7 @@ void DecoderMs::analytic_msk144(double *d,int d_count_begin,int npts,int nfft,do
 */
 void DecoderMs::analytic_msk144_2_init_s_corrs_full()
 {
-    // IC8TEM-Claude T1 (4/12): chiamata ora da setMode(0/12) dopo DEC_SAMPLE_RATE, non piu' dal costruttore
+    // IC8TEM-Claude (31/12, voce 925): chiamata da nbmMskTables, solo con l'equalizzazione accesa
     if (!s_corrs) return;
     int nfft = 524290;  //524288
     int nh=nfft/2;
@@ -225,25 +225,28 @@ bool DecoderMs::any_not_and_save_in_a(double *a,double *b,int c)
     }
     return res;
 }
-void DecoderMs::analytic_msk144_2(double *d,int d_count_begin,int npts,int nfft,double complex *c,
-                                  double *dpc,bool bseq,bool bdeq,bool fclean,bool frtd)
+// IC8TEM-Claude (31/12, voce 925): tabelle di analytic_msk144_2 per questa FFT. Le usa solo il thread di decodifica
+bool DecoderMs::nbmMskTables(int nfft,double *dpc,bool bseq,bool bdeq)
 {
-    //parameter (NFFTMAX=1024*1024)
-    double fac=(double)2.0/(double)nfft;
-    int nh=nfft/2;
-    double df=(double)DEC_SAMPLE_RATE/(double)nfft;
-
-    // IC8TEM-Claude T1 (4/12): le tabelle ora sono allocate in setMode(0/12); se l'allocazione fosse fallita
-    // (PC con poca memoria) si restituisce un segnale nullo invece di scrivere su un puntatore nullo.
-    if (!h_msk144_2 || !s_corrs || !s_corrd)
+    int const nh=nfft/2;
+    double const df=(double)DEC_SAMPLE_RATE/(double)nfft;
+    if (bseq && !s_corrs)
     {
-        for (int j = 0; j<nfft; j++) c[j]=0.0+0.0*I;
-        return;
+        s_corrs = (double complex*)malloc(sizeof(double complex)*524500);
+        if (!s_corrs) return false;
+        analytic_msk144_2_init_s_corrs_full();
     }
-
+    if (bdeq && nh+1 > nbm_corrd_cap_)
+    {
+        free(s_corrd);
+        s_corrd = (double complex*)malloc(sizeof(double complex)*(nh+1));
+        nbm_corrd_cap_ = s_corrd ? nh+1 : 0;
+        nbm_corrd_nfft_ = 0;
+        if (!s_corrd) return false;
+    }
     // if new nfft ?, for now no.  if differenf nfft need to be first and in to this->if (nfft!=nfft0_msk144_2) HV
     // if spc and sac static no need to calculate and any_not() agen HV
-    if (nfft!=nfft0_msk144_2 || any_not_and_save_in_a(dpclast_msk144_2,dpc,3))
+    if (bdeq && (any_not_and_save_in_a(dpclast_msk144_2,dpc,3) || nfft!=nbm_corrd_nfft_))
     {
         for (int i = 0; i<nh+1; i++)
         {//do i=1,nh+1
@@ -253,13 +256,20 @@ void DecoderMs::analytic_msk144_2(double *d,int d_count_begin,int npts,int nfft,
             double pd=fp*fp*(dpc[0]+fp*(dpc[1]+fp*dpc[2]));
             s_corrd[i]=cos(pd)+sin(pd)*I;
         }
-        //qDebug()<<"s_corrd="<<s_corrd[0]<<s_corrd[1]<<s_corrd[2];
+        nbm_corrd_nfft_=nfft;
     }
 
     //c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
     if (nfft!=nfft0_msk144_2) //|| any_not(alast_msk144,a,5)
     {
-        //qDebug()<<"nfft="<<nfft<<"nh+1="<<nh+1;
+        if (nh+1 > nbm_h_cap_)
+        {
+            free(h_msk144_2);
+            h_msk144_2 = (double*)malloc(sizeof(double)*(nh+1));
+            nbm_h_cap_ = h_msk144_2 ? nh+1 : 0;
+            nfft0_msk144_2 = 0;
+            if (!h_msk144_2) return false;
+        }
         double t=1.0/2000.0;
         double beta=0.1;//0.6=jtmsk 0.1=msk144
         for (int i = 0; i<nh+1; i++)
@@ -268,18 +278,29 @@ void DecoderMs::analytic_msk144_2(double *d,int d_count_begin,int npts,int nfft,
             double f=ff-1500.0;
 
             h_msk144_2[i]=1.0; // new 1.0
-//            h_msk144_2[i]=0.01; //from old HV max_res->0.01;
-
-//            if (fabs(f)<=(1.0-beta)/(2.0*t)) h_msk144_2[i]=1.0; // from old HV max_res->1.0;
             if (fabs(f)>(1.0-beta)/(2.0*t) && fabs(f)<=(1.0+beta)/(2.0*t))
             {
                 h_msk144_2[i]=h_msk144_2[i]*0.5*(1.0+cos((pi*t/beta )*(fabs(f)-(1.0-beta)/(2.0*t))));   // new
-//                h_msk144_2[i]=0.5*(1.0+cos((pi*t/beta )*(fabs(f)-(1.0-beta)/(2.0*t)))); // from old HV
             }
             else if ( fabs(f) > (1.0+beta)/(2.0*t) )
                 h_msk144_2[i]=0.0;
         }
         nfft0_msk144_2=nfft;
+    }
+    return true;
+}
+void DecoderMs::analytic_msk144_2(double *d,int d_count_begin,int npts,int nfft,double complex *c,
+                                  double *dpc,bool bseq,bool bdeq,bool fclean,bool frtd)
+{
+    //parameter (NFFTMAX=1024*1024)
+    double fac=(double)2.0/(double)nfft;
+    int nh=nfft/2;
+
+    // IC8TEM-Claude (voce 925): se la memoria delle tabelle manca (PC con poca memoria) si restituisce un segnale nullo
+    if (!nbmMskTables(nfft,dpc,bseq,bdeq))
+    {
+        for (int j = 0; j<nfft; j++) c[j]=0.0+0.0*I;
+        return;
     }
 
     for (int i = 0; i<npts; i++)
