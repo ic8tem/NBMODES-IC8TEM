@@ -4399,6 +4399,7 @@ Under the panels (window of its own) a line says for example: «Session: 12 peri
 | **Rx** | right column | green line of the Rx audio frequency (centre of the F Tol window) |
 | **Speed** (1-9) | row below | how often the display is redrawn; 1 = the slowest, less CPU |
 | **Start** and **Width** | row below | lowest audio frequency and width shown |
+| **Unread: N** | row below | the last 20 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The line appears in **Band Activity** and next to the ping in the menu; it never moves the sequence |
 | **Save 1** / **Save 2** | row below | saves the current or the previous period as WAV in the Save folder |
 | **White line level** and **0 dB** | row below | raises or lowers only the drawing of the white curve; the button brings it back to zero |
 | **ZAP carriers**, **NB2 (spares the pings)** | row below | as above |

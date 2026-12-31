@@ -54,7 +54,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[FATTA il 30/12 per la 1.19, da guardare a video] 905**, FSK441: righe senza niente di riconoscibile in grigio, mai tolte (Attività di banda, anche righe ★).
 - **[FATTA il 30/12 per la 1.19, da guardare a video] 906**, soglia «Auto» secondo il rumore, spenta di serie.
 - **[FATTA il 30/12 per la 1.19, da guardare a video] 907**, FSK441: ZAP e NB2 anche in FSK441, spenti di serie. La somma delle ripetizioni dentro lo stesso ping è stata misurata e **non entra**: banco `tools/ms_bessel/banco_fsk_filtro.cpp`, ping finti da 200, 300 e 500 ms fra -1 e 2 dB, 15 scene da 40 periodi: 0 messaggi giusti in più oltre ai 457 letti oggi, e una sola riga proposta, sbagliata.
-- **[DA FARE] 908**, elenco degli ultimi 20 ping non letti, da rileggere con un clic. Registrazioni: MSK144 in 2 metri.
+- **[FATTA il 30/12 per la 1.19, da guardare a video] 908**, elenco degli ultimi 20 ping non letti, da rileggere con un clic. Registrazioni: MSK144 in 2 metri.
 - Risposto no: somma fra ping diversi (resta il divieto), messaggi Sh accesi da soli.
 
 **Correzione d'errore (LDPC)** (IC8TEM: «fammi 4 domande su ldpc per migliorare decode»). Si comincia dall'FT8; entro il 25% di CPU in più, solo PC veloci; le righe di oggi restano tutte. Niente codice di Decodium (757).

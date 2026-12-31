@@ -28,6 +28,7 @@
 #include "lib/nbm_pingcolumn.hpp"   // voce 160: PingColumn
 
 class QLabel;
+class QMenu;
 class QTimer;
 class QListWidget;
 class QListWidgetItem;
@@ -107,6 +108,23 @@ namespace nbm
     void releasePeriods ();
     // IC8TEM-Claude (11/12, voce 210): il periodo e' ancora nel display (corrente o precedente)
     bool holdsPeriod (QString const& utc) const {return current_.utc == utc || previous_.utc == utc;}
+    // IC8TEM-Claude (30/12, voce 908, IC8TEM): gli ultimi 20 ping non letti, col loro audio, da rileggere con un clic (menu
+    // «Non letti»). Solo il display principale. L'audio e' quello del periodo, condiviso fra i ping dello stesso periodo
+    struct LostPing
+    {
+      PingSeg seg;
+      QString utc, mode;
+      double trPeriod {30.0};
+      QVector<short> samples;
+      bool tried {false};     // riletto dall'operatore
+      QString read;           // cosa e' uscito
+    };
+    static int constexpr kLostMax {20};
+    QList<LostPing> const& lostPings () const {return lost_;}   // il piu' recente per primo
+    void rereadLost (int index);
+    // riga di un periodo gia' uscito dal display, uscita da una rilettura: va accanto al suo ping e non nell'elenco del
+    // periodo in corso. false = non e' di una rilettura
+    bool takeLost (QString const& utc, double t, QString const& message);
     QString msMode () const {return msMode_;}   // MSK144 o un modo di MSHV
     // IC8TEM-Claude (11/12, voce 160): il decoder MSK144 di WSJT-X (mskrtd) gira anche nel modo MS scelto? MSK144 e
     // MSKMS si'; JT6M mai; FSK441/FSK315, JTMS e ISCAT solo con la casella «Anche MSK144» (salvata per modo, di serie no)
@@ -258,6 +276,12 @@ namespace nbm
     bool manualPick_ {false};
     void runLive ();
     PingPeriod const * autoPeriod_ {nullptr};
+    // ---- voce 908
+    QList<LostPing> lost_;
+    QPushButton * lostHead_ {nullptr};   // nella finestra a parte
+    QPushButton * lostRow_ {nullptr};    // nella riga sotto il display, dentro la finestra principale
+    void refreshLost ();
+    void fillLostMenu (QMenu * menu);
     // ---- voce 67 (disposizione MSHV)
     bool embedded_ {false};
     int embeddedPanelH_ {112};

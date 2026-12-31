@@ -243,6 +243,77 @@ private Q_SLOTS:
   }
 
   // voce 160: un periodo azzerato non tiene le zone della rete N1 del periodo prima (ne' le toglie al periodo copiato)
+  // voce 908: ping non letti degli ultimi periodi, al massimo 20, con l'audio del loro periodo; la riga che esce da una
+  // rilettura va accanto al ping e non nel periodo in corso
+  void unread_pings_are_kept_and_reread ()
+  {
+    nbm::PingDisplay d;
+    double const T = 15;
+    int const per = int (T * 12000), periods = 8;
+    auto const x = audio (T * periods, 908);
+    auto feed = [&] (int p) {
+        for (int k = 3584; k <= per; k += 3584) d.feed (x.data () + p * per, k, QString::asprintf ("1200%02d", p), T);
+      };
+    feed (0);
+    feed (1);
+    QVERIFY (d.lostPings ().isEmpty ());         // il periodo 0 e' ancora nel display
+    for (int p = 2; p < periods; ++p) feed (p);
+    QVERIFY (!d.lostPings ().isEmpty ());
+    QVERIFY (d.lostPings ().size () <= nbm::PingDisplay::kLostMax);
+    for (auto const& l : d.lostPings ()) QVERIFY (!d.holdsPeriod (l.utc));
+    QVERIFY (d.lostPings ().first ().utc >= d.lostPings ().last ().utc);
+    int const n = d.lostPings ().size () - 1;
+    auto const l = d.lostPings ().at (n);
+    int const at = l.utc.right (2).toInt ();
+    QVERIFY (!d.takeLost (l.utc, l.seg.t0, "CQ IK3BNO JN55"));      // nessuno l'ha chiesto
+    int calls = 0;
+    connect (&d, &nbm::PingDisplay::pick, this, [&] (double t0, double t1, bool wide) {
+        ++calls;
+        QVERIFY (d.manualPicking ());
+        QVERIFY (!wide);
+        QVERIFY (t0 <= l.seg.t0 && t1 >= l.seg.t1);
+        QCOMPARE (d.pickSource ().utc, l.utc);
+        QVERIFY (std::equal (d.pickSource ().samples.cbegin (), d.pickSource ().samples.cend (), x.begin () + at * per));
+      });
+    d.rereadLost (n);
+    QCOMPARE (calls, 1);
+    int const rows = d.shown ().decodes.size ();
+    QVERIFY (d.takeLost (l.utc, l.seg.t0, "CQ IK3BNO JN55"));
+    QVERIFY (d.takeLost (l.utc, l.seg.t0, "CQ IK3BNO JN55"));
+    QCOMPARE (d.lostPings ().at (n).read, QString {"CQ IK3BNO JN55"});
+    QCOMPARE (d.shown ().decodes.size (), rows);
+    QVERIFY (!d.takeLost (d.shown ().utc, 1.0, "CQ IK3BNO JN55"));  // periodo in corso: riga normale
+    d.rereadLost (99);
+    QCOMPARE (calls, 1);
+  }
+
+  // voce 908: un ping letto non finisce fra i non letti, ne' quelli di un periodo escluso dalla ricezione
+  void read_pings_are_not_unread ()
+  {
+    double const T = 15;
+    int const per = int (T * 12000);
+    auto const x = audio (T * 4, 909);
+    for (bool excluded : {false, true})
+      {
+        nbm::PingDisplay d;
+        if (excluded) d.rxExcluded = [] (QString const&) {return true;};
+        for (int p = 0; p < 4; ++p)
+          {
+            for (int k = 3584; k <= per; k += 3584) d.feed (x.data () + p * per, k, QString::asprintf ("1300%02d", p), T);
+            if (!excluded)
+              for (double t = 0; t < T; t += 0.4)
+                {
+                  nbm::PingDecode r;
+                  r.utc = d.shown ().utc;
+                  r.t = t;
+                  r.message = QString {"RIGA %1"}.arg (t);
+                  d.addDecode (r);
+                }
+          }
+        QVERIFY (d.lostPings ().isEmpty ());
+      }
+  }
+
   void clear_drops_auto_zones ()
   {
     nbm::PingPeriod p;

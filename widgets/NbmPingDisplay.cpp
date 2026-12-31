@@ -615,6 +615,26 @@ namespace nbm
     auto_->setToolTip (tr ("N1: at the end of each period a small neural network finds meteor and aircraft pings "
                            "(not sparks or carriers) and decodes those areas by itself, as with a left click."));
     head->addWidget (auto_);
+    // voce 908: ping non letti; lo stesso pulsante c'e' nella riga sotto il display (disposizione MSHV)
+    auto lostButton = [this] {
+        auto * b = new QPushButton {this};
+        auto * menu = new QMenu {b};
+        menu->setToolTipsVisible (true);
+        connect (menu, &QMenu::aboutToShow, this, [this, menu] {fillLostMenu (menu);});
+        b->setMenu (menu);
+        b->setToolTip (tr ("The last %1 pings that no decoder has read, with their audio: choose one to read it again with the "
+                           "mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.").arg (kLostMax));
+        return b;
+      };
+    if (channel_ == Channel::First)
+      {
+        lostHead_ = lostButton ();
+        lostHead_->setObjectName ("nbmPingLost");
+        head->addWidget (lostHead_);
+        lostRow_ = lostButton ();
+        lostRow_->setObjectName ("nbmPingLostRow");
+        refreshLost ();
+      }
     connect (auto_, &QCheckBox::toggled, this, [this] (bool on) {
         if (decodeAll_ && decodeAll_->isChecked () != on) {QSignalBlocker b {decodeAll_}; decodeAll_->setChecked (on);}
         Q_EMIT autoChanged (on);
@@ -930,6 +950,7 @@ namespace nbm
       connect (save2_, &QPushButton::clicked, this, [this] {savePeriod (previous_, save2_);});
       h->addWidget (save1_);
       h->addWidget (save2_);
+      if (lostRow_) h->addWidget (lostRow_);   // voce 908
       h->addSpacing (8);
       h->addStretch (1);   // il livello della riga bianca, ZAP e NB2 entrano prima di qui (setEmbedded)
       controls_->hide ();
@@ -1976,6 +1997,23 @@ namespace nbm
     QVector<double> times;
     for (auto const& d : p.decodes) times << d.t;
     session_.addPeriod (p.segs, times);
+    // voce 908: i ping rimasti senza riga; un periodo escluso dalla ricezione non conta
+    if (channel_ == Channel::First && !(rxExcluded && rxExcluded (p.utc)))
+      {
+        for (auto const& s : p.segs)
+          if (!pingDecoded (s, times))
+            {
+              LostPing l;
+              l.seg = s;
+              l.utc = p.utc;
+              l.mode = msMode_;
+              l.trPeriod = p.trPeriod;
+              l.samples = p.samples;
+              lost_.prepend (l);
+            }
+        while (lost_.size () > kLostMax) lost_.removeLast ();
+        refreshLost ();
+      }
     // IC8TEM-Claude (11/12, voce 11): esito delle zone che la N1 ha fatto provare (il periodo esce del tutto: le
     // righe della doppia passata e dei clic sono gia' arrivate)
     if (!p.autoZones.isEmpty ())
@@ -1991,6 +2029,72 @@ namespace nbm
           }
         nbm::n1Learn (nbm::n1Calib (), zones, QList<double> (times.cbegin (), times.cend ()));
       }
+  }
+
+  // ---- voce 908
+  void PingDisplay::refreshLost ()
+  {
+    for (auto * b : {lostHead_, lostRow_})
+      if (b)
+        {
+          b->setText (tr ("Unread: %1").arg (lost_.size ()));
+          b->setEnabled (!lost_.isEmpty ());
+        }
+  }
+
+  void PingDisplay::fillLostMenu (QMenu * menu)
+  {
+    menu->clear ();
+    for (int i = 0; i < lost_.size (); ++i)
+      {
+        auto const& l = lost_.at (i);
+        QString text = QStringLiteral ("%1 · %2 s · %3 dB · %4 ms · %5 Hz · %6").arg (l.utc).arg (l.seg.t0, 0, 'f', 1)
+          .arg (QString::asprintf ("%+.0f", l.seg.peakDb)).arg (int ((l.seg.t1 - l.seg.t0) * 1000 + 0.5)).arg (int (l.seg.freqHz + 0.5)).arg (l.mode);
+        if (!l.read.isEmpty ()) text += QStringLiteral (" → ") + l.read;
+        else if (l.tried) text += QStringLiteral (" → ") + tr ("nothing read");
+        auto * a = menu->addAction (text.replace (QLatin1Char ('&'), QStringLiteral ("&&")));
+        connect (a, &QAction::triggered, this, [this, utc = l.utc, t0 = l.seg.t0] {
+            // l'elenco puo' essersi spostato mentre il menu era aperto
+            for (int k = 0; k < lost_.size (); ++k)
+              if (lost_.at (k).utc == utc && lost_.at (k).seg.t0 == t0) {rereadLost (k); return;}
+          });
+      }
+  }
+
+  void PingDisplay::rereadLost (int index)
+  {
+    if (index < 0 || index >= lost_.size ()) return;
+    auto & l = lost_[index];
+    l.tried = true;
+    PingPeriod p;
+    p.samples = l.samples;
+    p.utc = l.utc;
+    p.trPeriod = l.trPeriod;
+    double const t0 = std::max (0.0, l.seg.t0 - 0.1), t1 = std::min (l.trPeriod, l.seg.t1 + 0.1);
+    autoPeriod_ = &p;       // chi riceve pick copia l'audio prima di tornare
+    manualPick_ = true;     // clic dell'operatore
+    Q_EMIT pick (t0, t1, false);
+    manualPick_ = false;
+    autoPeriod_ = nullptr;
+  }
+
+  bool PingDisplay::takeLost (QString const& utc, double t, QString const& message)
+  {
+    if (holdsPeriod (utc)) return false;
+    int at = -1;
+    double best = 1e9;
+    for (int i = 0; i < lost_.size (); ++i)
+      {
+        auto const& l = lost_.at (i);
+        if (l.utc != utc || !l.tried) continue;
+        double const off = t < l.seg.t0 ? l.seg.t0 - t : t > l.seg.t1 ? t - l.seg.t1 : 0.0;
+        if (off < best) {best = off; at = i;}
+      }
+    if (at < 0) return false;
+    auto const text = message.trimmed ();
+    auto & read = lost_[at].read;
+    if (!text.isEmpty () && !read.split (QStringLiteral (" | ")).contains (text)) read += (read.isEmpty () ? QString {} : QStringLiteral (" | ")) + text;
+    return true;
   }
 
   void PingDisplay::listPick (QListWidgetItem * it, bool wide, bool force)

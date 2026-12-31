@@ -4879,6 +4879,7 @@ stazione sente bene.
 | **Rx** | colonna a destra | riga verde della frequenza audio Rx (centro della finestra F Tol) |
 | **Velocità** (1-9) | riga sotto | ogni quanto si ridisegna il display; 1 = il più lento, meno CPU |
 | **Inizio** e **Banda** | riga sotto | frequenza audio più bassa e larghezza mostrata |
+| **Non letti: N** | riga sotto | gli ultimi 20 ping che nessun decoder ha letto, col loro audio: scegline uno per rileggerlo col modo e le impostazioni di adesso. La riga esce in **Attività di banda** e accanto al ping nel menu; non muove mai la sequenza |
 | **Salva 1** / **Salva 2** | riga sotto | salva il periodo corrente o il precedente come WAV nella cartella Save |
 | **Livello della riga bianca** e **0 dB** | riga sotto | alza o abbassa solo il disegno della curva bianca; il pulsante la riporta a zero |
 | **ZAP portanti**, **NB2 (risparmia i ping)** | riga sotto | come sopra |

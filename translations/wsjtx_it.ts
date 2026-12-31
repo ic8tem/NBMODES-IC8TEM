@@ -35289,6 +35289,18 @@ Diviso: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (ca
 <context>
     <name>nbm::PingDisplay</name>
     <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>Gli ultimi %1 ping che nessun decoder ha letto, col loro audio: scegline uno per rileggerlo col modo e le impostazioni di adesso. La risposta esce in Attività di banda e qui; non muove mai la sequenza.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>Non letti: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>niente di letto</translation>
+    </message>
+    <message>
         <source>Auto</source>
         <comment>FSK441 threshold following the noise</comment>
         <translation>Auto</translation>

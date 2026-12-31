@@ -8585,7 +8585,8 @@ void MainWindow::nbmEnsurePingDisplay ()
           d.df = df;
           d.message = msg;
           d.picked = picked;
-          if (m_nbmPing) m_nbmPing->addDecode (d);
+          bool const reread = m_nbmPing && m_nbmPing->takeLost (utc, t, msg);   // voce 908: ping di un periodo gia' uscito
+          if (m_nbmPing && !reread) m_nbmPing->addDecode (d);
           // riga in Band activity nel formato dei modi veloci (come mskrtd: i6.6,i4,f5.1,i5,a4,a37)
           if (m_mode == "MSK144" && !msg.trimmed ().isEmpty ())
             {
@@ -8611,7 +8612,8 @@ void MainWindow::nbmEnsurePingDisplay ()
                 nbm::decodePingMark () = tr ("%1 ms %2").arg (ms).arg (nbm::fsk441rx::longPing (ms) ? tr ("long") : tr ("short"));
               else if (ms > 0 && tag == QLatin1String ("p"))
                 nbm::decodePingMark () = tr ("%1 ms %2").arg (ms).arg (tr ("short"));
-              nbmFastDecodeLine (line, 'M');   // provenienza MSHV (doppia passata MSK144)
+              if (reread) nbmRereadLine (line);   // voce 908
+              else nbmFastDecodeLine (line, 'M');   // provenienza MSHV (doppia passata MSK144)
               nbm::decodePingMark ().clear ();
               m_nbmFastModeLabel.clear ();
               m_nbmFskLastNoSpot = false;
@@ -8668,6 +8670,15 @@ QVector<short> MainWindow::nbmMsAudio (nbm::PingPeriod const& p) const
   QVector<short> clean (p.samples.size ());
   nbm_mscleaner_process_once (p.samples.constData (), clean.data (), clean.size (), zap, nb);
   return clean;
+}
+
+// IC8TEM-Claude (30/12, voce 908): riga uscita rileggendo un ping di un periodo passato. Si mostra come quelle del motore N
+// (niente auto-sequenza, PSK Reporter, rapporto dai ping): il QSO puo' essere andato avanti da un pezzo
+void MainWindow::nbmRereadLine (QString const& line)
+{
+  m_nbmSecondChannelLine = true;
+  nbmFastDecodeLine (line.trimmed (), 0);
+  m_nbmSecondChannelLine = false;
 }
 
 void MainWindow::nbmPingPick (double t0, double t1, bool wide)
@@ -8802,6 +8813,11 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
             {
               auto const l = QString::fromLatin1 (lines.mid (i * 80, 80));
               LOG_INFO ("Display MS, decodifica " << (live ? "automatica del ping appena finito: " : "dal clic: ") << l.trimmed ());
+              if (self->m_nbmPing->takeLost (utc, l.mid (10, 5).toDouble (), l.mid (24, 37)))   // voce 908
+                {
+                  self->nbmRereadLine (l.left (62));
+                  continue;
+                }
               if (lines.at (i * 80 + 79) == 'm') {self->nbmMobileLine (l, !live); continue;}   // voce 828: riga della fase mobile
               self->m_nbmPing->addDecodeLine (l, !live);
               // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi col metodo wsjt-x li voglio vedere subito», «verificare pure sul

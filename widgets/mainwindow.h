@@ -2923,6 +2923,7 @@ private:
   QString m_nbmKstQrvKey;                           // QRV gia' proposto per questa frequenza e periodo
   bool m_nbmFskLastNoSpot {false};                  // riga parziale/mediata/sommata: niente spot
   void nbmPingPick (double t0, double t1, bool wide);
+  void nbmRereadLine (QString const& line);   // voce 908
   void nbmLoadFilter ();
   void nbmFilterDialog ();
   bool nbmFilterAccepts (DecodedText const&);
