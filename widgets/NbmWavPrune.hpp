@@ -6,6 +6,7 @@
 #include <memory>
 
 #include <QDateTime>
+#include <QDir>
 #include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
@@ -37,6 +38,18 @@ namespace nbm
       bool stopped {false};  // fermata prima della fine: il resto alla prossima volta
       QString dir;
       int days {0};
+      // voce 932: tetto allo spazio dei WAV salvati
+      qint64 capTotal {0};      // quanto occupavano, dopo la pulizia dei giorni
+      bool capOver {false};     // oltre il tetto
+      int capRemoved {0};
+      qint64 capFreed {0};
+    };
+
+    struct Cap
+    {
+      qint64 bytes {0};         // 0 = nessun limite
+      bool mayDelete {false};   // falso = si misura soltanto: l'operatore non e' ancora stato avvisato
+      QString inUse;            // nome del WAV in scrittura
     };
 
     using StopFlag = std::shared_ptr<std::atomic<bool>>;
@@ -78,6 +91,39 @@ namespace nbm
       return r;
     }
 
+    // voce 932: solo WAV col nome del programma, nella cartella dei salvati e non nelle sottocartelle; quelli di sola lettura
+    // non si contano e non si toccano. Stesso thread e stesse pause della pulizia dei giorni
+    inline void capSaved (Pruned& r, QString const& dir, Cap const& cap, QDateTime const& now, StopFlag const& stop = {},
+                          int group = 10, unsigned long pauseMs = 20)
+    {
+      if (cap.bytes <= 0 || dir.isEmpty () || !now.isValid ()) return;
+      auto const stopping = [&stop] {return stop && stop->load ();};
+      QVector<SavedWav> files;
+      QDirIterator it {dir, {QStringLiteral ("*.wav")}, QDir::Files | QDir::Writable | QDir::NoSymLinks};
+      while (it.hasNext ())
+        {
+          if (stopping ()) {r.stopped = true; return;}
+          it.next ();
+          auto const name = it.fileName ();
+          if (!isProgramSavedName (name) && !isPingSliceName (name)) continue;
+          auto const fi = it.fileInfo ();
+          files << SavedWav {name, fi.lastModified (), fi.size ()};
+          r.capTotal += fi.size ();
+        }
+      r.capOver = r.capTotal > cap.bytes;
+      if (!r.capOver || !cap.mayDelete) return;
+      QDir const folder {dir};
+      int n = 0;
+      for (int i : overSpace (files, cap.bytes, now, cap.inUse))
+        {
+          if (stopping ()) {r.stopped = true; return;}
+          auto const path = folder.absoluteFilePath (files[i].name);
+          if (QFileInfo {path}.lastModified () != files[i].modified) continue;   // riscritto nel frattempo: non si tocca
+          if (QFile::remove (path)) {++r.capRemoved; r.capFreed += files[i].size;}
+          if (group > 0 && 0 == ++n % group) QThread::msleep (pauseMs);
+        }
+    }
+
     // una pulizia alla volta, in un thread suo (non il pool comune, che serve anche alla decodifica veloce e alla fase
     // tardiva). La prossima fermata vale solo per la pulizia avviata per ultima
     class Pruner
@@ -88,13 +134,15 @@ namespace nbm
       Pruner (Pruner const&) = delete;
       Pruner& operator = (Pruner const&) = delete;
 
-      QFuture<Pruned> start (QString const& dir, int days, QDateTime const& now, int group = 10)
+      QFuture<Pruned> start (QString const& dir, int days, QDateTime const& now, int group = 10, Cap const& cap = {})
       {
         stop ();
         auto const flag = std::make_shared<std::atomic<bool>> (false);
         stop_ = flag;
-        return QtConcurrent::run (&pool_, [dir, days, now, flag, group] {
-            return pruneSaved (dir, days, now, flag, group);
+        return QtConcurrent::run (&pool_, [dir, days, now, flag, group, cap] {
+            auto r = pruneSaved (dir, days, now, flag, group);
+            if (!r.stopped) capSaved (r, dir, cap, now, flag, group);   // prima i giorni, poi lo spazio
+            return r;
           });
       }
 

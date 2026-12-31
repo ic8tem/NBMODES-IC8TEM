@@ -23055,6 +23055,26 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <source>Close the programs you do not need.</source>
         <translation>Zavřete programy, které nepotřebujete.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Maximální místo pro uložené soubory WAV</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Bez omezení</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Uložené soubory WAV</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Uložené soubory WAV zabírají %1 GB. Od %2 bude NBMODES mazat nejstarší, aby se vešel do %3 GB. Chcete-li ponechat všechny: ☰ › Soubor › Uložit › Maximální místo pro uložené soubory WAV › Bez omezení.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35853,8 +35873,8 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
         <translation>Při spuštění smaže VŠECHNY soubory starší než 30 dní ve složce pro ukládání, nejen nahrávky.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Po kolika dnech se uložené soubory WAV mažou. Navždy je ponechá, není-li zaškrtnuta položka 30 dní.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Po kolika dnech se mažou uložené soubory WAV. Při volbě natrvalo je maže jen maximální místo a položka 30 dnů.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37456,6 +37476,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Zapíše stát USA do QSO, která ho nemají, podle lokátoru a CALL3. Nejprve se zeptá.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Když uložené soubory WAV zaberou více místa, smažou se nejstarší. Soubory s vlastními názvy se nikdy nemažou.</translation>
     </message>
 </context>
 <context>

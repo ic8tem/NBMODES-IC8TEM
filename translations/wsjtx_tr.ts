@@ -23175,6 +23175,26 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>Close the programs you do not need.</source>
         <translation>Gerekmeyen programları kapatın.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Kaydedilen WAV dosyaları için en fazla alan</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Sınırsız</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Kaydedilen WAV dosyaları</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Kaydedilen WAV dosyaları %1 GB yer kaplıyor. %2 tarihinden itibaren NBMODES, %3 GB içinde kalmak için en eskileri silecek. Hepsini tutmak için: ☰ › Dosya › Kaydet › Kaydedilen WAV dosyaları için en fazla alan › Sınırsız.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39210,8 +39230,8 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>Açılışta kayıt klasöründeki 30 günden eski TÜM dosyaları siler, yalnızca kayıtları değil.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Kaydedilen WAV dosyalarının kaç gün sonra silineceği. Süresiz onları tutar, 30 gün seçeneği işaretli değilse.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Kaydedilen WAV dosyalarının kaç gün sonra silineceği. «Sonsuza dek» seçiliyken onları yalnızca en fazla alan ve 30 gün seçeneği siler.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -40896,6 +40916,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Eyaleti olmayan QSO&apos;lara lokatör ve CALL3&apos;ten ABD eyaletini yazar. Önce sorar.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Kaydedilen WAV dosyaları bundan fazla yer kaplayınca en eskileri silinir. Kendi adlarınızı verdiğiniz dosyalara asla dokunulmaz.</translation>
     </message>
 </context>
 <context>

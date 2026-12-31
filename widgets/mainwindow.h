@@ -2511,10 +2511,12 @@ private:
   void nbmSaveFamilyWindows (QString const& family);
   void nbmRestoreFamilyWindows (QString const& family);
   void nbmPruneSavedWav ();
+  void nbmWavCapNotice (qint64 totalBytes);          // voce 932
   // IC8TEM-Claude (22/12, voce 566, punto 2): la pulizia gira in un thread suo, una alla volta e mai insieme a quella del
   // disco quasi pieno (voce 494)
   nbm::savedfiles::Pruner m_nbmWavPruner;
   QFutureWatcher<nbm::savedfiles::Pruned> * m_nbmWavPruneWatch {nullptr};
+  QDate m_nbmWavCapSaid;                             // voce 932: avviso del tetto gia' dato oggi
   bool m_nbmWavPruneAgain {false};                   // scelta nuova nel menu durante una pulizia: si rifa' con quella
   QFutureWatcherBase * m_nbmLowDiskWatch {nullptr};
   bool configureModeSetup (QString const& mode);

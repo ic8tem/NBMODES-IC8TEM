@@ -24217,6 +24217,26 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Close the programs you do not need.</source>
         <translation>不要なプログラムを閉じてください。</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>保存した WAV ファイルの最大容量</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>制限なし</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>保存した WAV ファイル</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>保存した WAV ファイルが %1 GB を使っています。%2 から、%3 GB 以内に収めるため NBMODES が古いものから削除します。すべて残すには: ☰ › ファイル › 保存 › 保存した WAV ファイルの最大容量 › 制限なし。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40376,8 +40396,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>起動時に保存フォルダ内の30日より古いファイルをすべて削除します(録音だけではありません)。</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>保存した WAV ファイルを何日後に削除するか。「永久」は保存し続けます(30日の項目がチェックされていない場合)。</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>保存した WAV ファイルを何日後に削除するか。「無期限」の場合は、最大容量と30日の項目だけが削除します。</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -42062,6 +42082,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>州のない QSO に、ロケーターと CALL3 から米国の州を書き込みます。先に確認します。</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>保存した WAV ファイルがこの容量を超えると、古いものから削除されます。自分で名前を付けたファイルには決して触れません。</translation>
     </message>
 </context>
 <context>

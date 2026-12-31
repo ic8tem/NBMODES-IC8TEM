@@ -23052,6 +23052,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Close the programs you do not need.</source>
         <translation>जिन प्रोग्रामों की ज़रूरत नहीं है उन्हें बंद करें।</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>सहेजी गई WAV फ़ाइलों के लिए अधिकतम जगह</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>कोई सीमा नहीं</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>सहेजी गई WAV फ़ाइलें</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>सहेजी गई WAV फ़ाइलें %1 GB जगह ले रही हैं। %2 से NBMODES %3 GB के भीतर रहने के लिए सबसे पुरानी फ़ाइलें हटाएगा। सभी को रखने के लिए: ☰ › फ़ाइल › सहेजें › सहेजी गई WAV फ़ाइलों के लिए अधिकतम जगह › कोई सीमा नहीं।</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35847,8 +35867,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>शुरू होने पर सहेज फ़ोल्डर की 30 दिन से पुरानी सभी फ़ाइलें मिटाता है, केवल रिकॉर्डिंग नहीं।</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>कितने दिन बाद सहेजी WAV फ़ाइलें मिटें। «हमेशा» उन्हें रखता है, जब तक 30 दिन वाला आइटम चिह्नित न हो।</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>सहेजी गई WAV फ़ाइलें कितने दिनों बाद हटाई जाती हैं। «हमेशा» चुनने पर उन्हें केवल अधिकतम जगह और 30 दिन वाला विकल्प हटाते हैं।</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37450,6 +37470,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>लोकेटर और CALL3 से, जिन QSO में अमेरिकी राज्य नहीं है उनमें उसे लिखता है। पहले पूछता है।</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>जब सहेजी गई WAV फ़ाइलें इससे ज़्यादा जगह लेती हैं, तो सबसे पुरानी हटा दी जाती हैं। आपके अपने नाम वाली फ़ाइलें कभी नहीं छुई जातीं।</translation>
     </message>
 </context>
 <context>

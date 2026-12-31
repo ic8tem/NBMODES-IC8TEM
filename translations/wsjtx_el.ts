@@ -23052,6 +23052,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Close the programs you do not need.</source>
         <translation>Κλείστε τα προγράμματα που δεν χρειάζεστε.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Μέγιστος χώρος για τα αποθηκευμένα αρχεία WAV</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Χωρίς όριο</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Αποθηκευμένα αρχεία WAV</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Τα αποθηκευμένα αρχεία WAV καταλαμβάνουν %1 GB. Από τις %2 το NBMODES θα διαγράφει τα παλαιότερα για να μένει εντός %3 GB. Για να τα κρατήσετε όλα: ☰ › Αρχείο › Αποθήκευση › Μέγιστος χώρος για τα αποθηκευμένα αρχεία WAV › Χωρίς όριο.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35847,8 +35867,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>Στην εκκίνηση διαγράφει ΟΛΑ τα αρχεία παλαιότερα των 30 ημερών στον φάκελο αποθήκευσης, όχι μόνο τις ηχογραφήσεις.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Μετά από πόσες ημέρες διαγράφονται τα αποθηκευμένα αρχεία WAV. Το Για πάντα τα κρατά, εκτός αν είναι τσεκαρισμένη η επιλογή των 30 ημερών.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Μετά από πόσες ημέρες διαγράφονται τα αποθηκευμένα αρχεία WAV. Με το «για πάντα» τα διαγράφουν μόνο ο μέγιστος χώρος και η επιλογή των 30 ημερών.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37450,6 +37470,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Γράφει την πολιτεία ΗΠΑ στα QSO που δεν την έχουν, από το locator και το CALL3. Ρωτά πρώτα.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Όταν τα αποθηκευμένα αρχεία WAV καταλαμβάνουν περισσότερο χώρο, διαγράφονται τα παλαιότερα. Αρχεία με δικά σας ονόματα δεν πειράζονται ποτέ.</translation>
     </message>
 </context>
 <context>

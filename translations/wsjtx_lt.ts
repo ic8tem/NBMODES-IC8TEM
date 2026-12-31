@@ -23055,6 +23055,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Close the programs you do not need.</source>
         <translation>Uždarykite nereikalingas programas.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Didžiausia vieta įrašytiems WAV failams</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Be apribojimo</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Įrašyti WAV failai</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Įrašyti WAV failai užima %1 GB. Nuo %2 NBMODES trins seniausius, kad neviršytų %3 GB. Norėdami palikti visus: ☰ › Failas › Saugoti › Didžiausia vieta įrašytiems WAV failams › Be apribojimo.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35853,8 +35873,8 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <translation>Paleidžiant ištrina VISUS įrašymo aplanko failus, senesnius nei 30 dienų, ne tik įrašus.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Po kiek dienų ištrinami įrašyti WAV failai. „Visada“ juos palieka, nebent pažymėtas 30 dienų punktas.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Po kiek dienų ištrinami įrašyti WAV failai. Pasirinkus «visam laikui» juos trina tik didžiausia vieta ir 30 dienų punktas.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37456,6 +37476,10 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Įrašo JAV valstiją į QSO, kurie jos neturi, pagal lokatorių ir CALL3. Pirma klausia.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Kai įrašyti WAV failai užima daugiau vietos, seniausi ištrinami. Failai jūsų pačių pavadinimais niekada neliečiami.</translation>
     </message>
 </context>
 <context>

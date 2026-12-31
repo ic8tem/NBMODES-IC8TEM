@@ -23049,6 +23049,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Close the programs you do not need.</source>
         <translation>필요 없는 프로그램을 닫으세요.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>저장된 WAV 파일의 최대 공간</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>제한 없음</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>저장된 WAV 파일</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>저장된 WAV 파일이 %1 GB를 차지합니다. %2부터 NBMODES가 %3 GB 이내로 유지하기 위해 가장 오래된 파일을 삭제합니다. 모두 보관하려면: ☰ › 파일 › 저장 › 저장된 WAV 파일의 최대 공간 › 제한 없음.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35841,8 +35861,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>시작 시 저장 폴더에서 30일 이상 된 모든 파일을 삭제합니다. 녹음만이 아닙니다.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>며칠 후 저장한 WAV 파일을 삭제할지. «영구»는 30일 항목을 체크하지 않는 한 보관합니다.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>저장된 WAV 파일을 며칠 후에 삭제할지 정합니다. «영구»를 선택하면 최대 공간과 30일 항목만 파일을 삭제합니다.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37444,6 +37464,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>주가 없는 QSO에 로케이터와 CALL3으로 미국 주를 기록합니다. 먼저 묻습니다.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>저장된 WAV 파일이 이보다 많은 공간을 차지하면 가장 오래된 것부터 삭제됩니다. 직접 이름을 붙인 파일은 절대 건드리지 않습니다.</translation>
     </message>
 </context>
 <context>

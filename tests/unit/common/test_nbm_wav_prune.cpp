@@ -52,6 +52,60 @@ class TestNbmWavPrune : public QObject
   Q_OBJECT
 
 private:
+  // voce 932: tetto allo spazio. File da 1000 byte, tetto in byte
+  Q_SLOT void capRemovesTheOldestOnly ()
+  {
+    QTemporaryDir tmp;
+    QDir const dir {tmp.path ()};
+    for (int i = 1; i <= 10; ++i) put (dir, name (i), i);            // name (10) = il piu' vecchio
+    put (dir, "registrazione.wav", 400, 50000);                      // dell'operatore: non si conta e non si tocca
+    put (dir, "241217_123000 IK0NHT.wav", 400, 50000);
+    put (dir, "241217_1230.c2", 400);
+    QVERIFY (dir.mkdir ("vecchi"));
+    put (QDir {dir.absoluteFilePath ("vecchi")}, name (50), 400, 50000);
+    Cap cap;
+    cap.bytes = 7000;
+    // non ancora avvisato: si misura soltanto
+    auto r = Pruner {}.start (tmp.path (), 0, now, 10, cap).result ();
+    QCOMPARE (r.capTotal, qint64 (10000));
+    QVERIFY (r.capOver);
+    QCOMPARE (r.capRemoved, 0);
+    QCOMPARE (dir.entryList (QDir::Files).size (), 13);
+    // il WAV in uso resta anche se e' il piu' vecchio
+    cap.mayDelete = true;
+    cap.inUse = name (10);
+    r = Pruner {}.start (tmp.path (), 0, now, 10, cap).result ();
+    QCOMPARE (r.capRemoved, 3);
+    QCOMPARE (r.capFreed, qint64 (3000));
+    for (int i = 1; i <= 10; ++i) QCOMPARE (dir.exists (name (i)), i <= 6 || i == 10);
+    for (auto const * n : {"registrazione.wav", "241217_123000 IK0NHT.wav", "241217_1230.c2"}) QVERIFY (dir.exists (n));
+    QVERIFY (QDir {dir.absoluteFilePath ("vecchi")}.exists (name (50)));
+    // entro il tetto: niente; senza limite: nemmeno la misura
+    r = Pruner {}.start (tmp.path (), 0, now, 10, cap).result ();
+    QVERIFY (!r.capOver && !r.capRemoved);
+    QCOMPARE (Pruner {}.start (tmp.path (), 0, now, 10, Cap {}).result ().capTotal, qint64 (0));
+    // prima i giorni, poi lo spazio: i vecchi li toglie la pulizia dei giorni e il tetto non serve piu'
+    cap.bytes = 5000;
+    cap.inUse.clear ();
+    r = Pruner {}.start (tmp.path (), 5, now, 10, cap).result ();
+    QCOMPARE (r.removed, 3);                                         // name (6), name (10) e il .c2
+    QVERIFY (!r.capOver && !r.capRemoved);
+  }
+
+  Q_SLOT void capStopsAtOnce ()
+  {
+    QTemporaryDir tmp;
+    QDir const dir {tmp.path ()};
+    for (int i = 1; i <= 5; ++i) put (dir, name (i), i);
+    Cap cap;
+    cap.bytes = 1000;
+    cap.mayDelete = true;
+    Pruned r;
+    capSaved (r, tmp.path (), cap, now, std::make_shared<std::atomic<bool>> (true));
+    QVERIFY (r.stopped);
+    QCOMPARE (dir.entryList (QDir::Files).size (), 5);
+  }
+
   Q_SLOT void sameFilesAsBefore ()
   {
     QTemporaryDir tmp;

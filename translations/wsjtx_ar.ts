@@ -23064,6 +23064,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Close the programs you do not need.</source>
         <translation>أغلق البرامج التي لا تحتاجها.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>أقصى مساحة لملفات WAV المحفوظة</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>بلا حد</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 غ.ب</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>ملفات WAV المحفوظة</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>تشغل ملفات WAV المحفوظة %1 غ.ب. ابتداءً من %2 سيحذف NBMODES أقدمها للبقاء ضمن %3 غ.ب. للإبقاء عليها كلها: ☰ › ملف › حفظ › أقصى مساحة لملفات WAV المحفوظة › بلا حد.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35871,8 +35891,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>عند التشغيل يحذف كل الملفات الأقدم من 30 يومًا في مجلد الحفظ، لا التسجيلات فقط.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>بعد كم يومًا تُحذف ملفات WAV المحفوظة. «للأبد» يبقيها ما لم يُؤشَّر خيار 30 يومًا.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>بعد كم يومًا تُحذف ملفات WAV المحفوظة. مع «للأبد» لا يحذفها إلا حد المساحة وخيار 30 يومًا.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37474,6 +37494,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>يكتب الولاية الأمريكية في الاتصالات التي لا تحتوي عليها، من محدد الموقع وCALL3. يسأل أولاً.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>عندما تشغل ملفات WAV المحفوظة مساحة أكبر من هذه، تُحذف أقدمها. لا تُمس أبدًا الملفات التي سميتها بنفسك.</translation>
     </message>
 </context>
 <context>

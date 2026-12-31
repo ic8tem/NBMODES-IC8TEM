@@ -6564,18 +6564,24 @@ to one source only.
 ## Saved files and folder cleaning
 
 NBMODES can save the audio of the periods (**☰ › File › Save**) and, so as not to fill the disk, delete the old files.
-The two cleanings are:
+The cleanings are:
 
 - **☰ › File › Save › Keep saved WAV files** › 1, 3, 7, 14, 30 days or Forever (**7 days** by default, chosen at the first
   start together with «Save all»);
+- **☰ › File › Save › Maximum space for saved WAV files** › No limit, 1, 2, 5, 10, 20, 50 or 100 GB (from 1.19.0, **5 GB** by
+  default): beyond that space the oldest ones are deleted, even if you chose «Forever»;
 - **☰ › File › Save › Remove saved files after 30 days** (off by default).
 
+**If you already have more than 5 GB**, the first time NBMODES deletes nothing: the red box **Saved WAV files** says how much
+they take and from which day it starts, three days later. To keep them all choose **No limit**. What you choose in the menu
+applies at once. The WAV files of the last hour and the read-only ones are not touched.
+
 **Since 1.11.0 they delete only the files that the program itself saved**, recognised by their name: `yymmdd_hhmmss.wav`,
-`yymmdd_hhmm.wav` and `yymmdd_hhmm.c2`, `yymmdd_hhmmss_S.wav` (dual listening) and, only for the first one, the pieces of
+`yymmdd_hhmm.wav` and `yymmdd_hhmm.c2`, `yymmdd_hhmmss_S.wav` (dual listening) and, for the days and for the maximum space, the pieces of
 the MSK144 pings (`yymmdd_hhmmss_ss.ss.wav`). Every other file in the folder stays where it is. Before, «Remove saved
 files after 30 days» deleted **all** the old files in the folder, even the ones you had put there.
 
-The check starts one minute after start-up and then every 6 hours; the detailed log says how many files it deleted and
+The check starts one minute after start-up and then every hour (every 6 hours before 1.19.0); the detailed log says how many files it deleted and
 how many it left.
 
 > **Tip:** do not keep your own recordings in the folder of the saved files. They are safe now, but a separate folder is

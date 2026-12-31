@@ -7332,18 +7332,24 @@ una fonte sola.
 ## File salvati e pulizia della cartella
 
 NBMODES può salvare l'audio dei periodi (**☰ › File › Salva**) e, per non riempire il disco, cancellare i file vecchi.
-Le due pulizie sono:
+Le pulizie sono:
 
 - **☰ › File › Salva › Conserva i WAV salvati** › 1, 3, 7, 14, 30 giorni o Per sempre (**7 giorni** di serie, scelti al
   primo avvio insieme a «Salva tutto l'audio»);
+- **☰ › File › Salva › Spazio massimo per i WAV salvati** › Nessun limite, 1, 2, 5, 10, 20, 50 o 100 GB (dalla 1.19.0,
+  **5 GB** di serie): oltre quello spazio si cancellano i più vecchi, anche se hai scelto «Per sempre»;
 - **☰ › File › Salva › Rimuovi i file salvati dopo 30 giorni** (spenta di serie).
 
+**Se hai già più di 5 GB**, la prima volta NBMODES non cancella niente: il riquadro rosso **WAV salvati** dice quanto occupano
+e da che giorno comincia, tre giorni dopo. Per tenerli tutti scegli **Nessun limite**. Quello che scegli nel menu vale subito.
+I WAV dell'ultima ora e quelli di sola lettura non si toccano.
+
 **Dalla 1.11.0 cancellano solo i file che il programma stesso ha salvato**, riconosciuti dal nome: `aammgg_hhmmss.wav`,
-`aammgg_hhmm.wav` e `aammgg_hhmm.c2`, `aammgg_hhmmss_S.wav` (doppio ascolto) e, solo per la prima, gli spezzoni dei ping
+`aammgg_hhmm.wav` e `aammgg_hhmm.c2`, `aammgg_hhmmss_S.wav` (doppio ascolto) e, per i giorni e per lo spazio massimo, gli spezzoni dei ping
 MSK144 (`aammgg_hhmmss_ss.ss.wav`). Ogni altro file della cartella resta dov'è. Prima «Rimuovi i file salvati dopo 30
 giorni» cancellava **tutti** i file vecchi della cartella, anche quelli messi lì da te.
 
-Il controllo parte un minuto dopo l'avvio e poi ogni 6 ore; il registro dettagliato dice quanti file ha cancellato e
+Il controllo parte un minuto dopo l'avvio e poi ogni ora (ogni 6 ore prima della 1.19.0); il registro dettagliato dice quanti file ha cancellato e
 quanti ne ha lasciati.
 
 > **Consiglio:** non tenere registrazioni tue nella cartella dei file salvati. Ora sono al sicuro, ma una cartella a

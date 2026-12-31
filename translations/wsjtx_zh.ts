@@ -24123,6 +24123,26 @@ Until the file is back, decoding does not start.</source>
         <source>Close the programs you do not need.</source>
         <translation>请关闭不需要的程序。</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>已保存 WAV 文件的最大空间</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>无限制</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>已保存的 WAV 文件</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>已保存的 WAV 文件占用 %1 GB。从 %2 起，NBMODES 将删除最旧的文件，以保持在 %3 GB 以内。要全部保留请选：☰ › 文件 › 保存 › 已保存 WAV 文件的最大空间 › 无限制。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40235,8 +40255,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>启动时删除保存文件夹中所有超过 30 天的文件，不仅仅是录音。</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>保存的 WAV 文件在多少天后删除。“永久”会保留它们，除非勾选了 30 天选项。</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>保存的 WAV 文件在多少天后删除。选择“永久”时，只有最大空间和 30 天选项会删除它们。</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -41921,6 +41941,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>根据网格定位和 CALL3，为没有州的 QSO 写入美国州。会先询问。</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>当已保存的 WAV 文件占用超过此空间时，将删除最旧的文件。您自己命名的文件绝不会被改动。</translation>
     </message>
 </context>
 <context>

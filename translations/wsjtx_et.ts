@@ -23181,6 +23181,26 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>Close the programs you do not need.</source>
         <translation>Sulgege programmid, mida te ei vaja.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Salvestatud WAV-failide suurim maht</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Piiranguta</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Salvestatud WAV-failid</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Salvestatud WAV-failid võtavad %1 GB. Alates %2 kustutab NBMODES vanimad, et püsida %3 GB piires. Kõigi alleshoidmiseks: ☰ › Fail › Salvesta › Salvestatud WAV-failide suurim maht › Piiranguta.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39245,8 +39265,8 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <translation>Käivitamisel kustutab salvestuskaustast KÕIK üle 30 päeva vanused failid, mitte ainult salvestised.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Mitme päeva pärast salvestatud WAV-failid kustutatakse. Igavesti hoiab neid, kui 30 päeva kirje pole märgitud.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Mitme päeva pärast salvestatud WAV-failid kustutatakse. Valikuga «igavesti» kustutavad neid ainult suurim maht ja 30 päeva valik.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -40931,6 +40951,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Kirjutab USA osariigi QSOdesse, millel seda pole, lokaatori ja CALL3 järgi. Enne küsib.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Kui salvestatud WAV-failid võtavad rohkem ruumi, kustutatakse vanimad. Teie enda nimedega faile ei puututa kunagi.</translation>
     </message>
 </context>
 <context>

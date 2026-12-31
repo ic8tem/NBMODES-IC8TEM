@@ -24344,6 +24344,26 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>Close the programs you do not need.</source>
         <translation>Luk de programmer, du ikke har brug for.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Maksimal plads til gemte WAV-filer</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Ingen grænse</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Gemte WAV-filer</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>De gemte WAV-filer fylder %1 GB. Fra %2 sletter NBMODES de ældste for at holde sig inden for %3 GB. Behold dem alle: ☰ › Fil › Gem › Maksimal plads til gemte WAV-filer › Ingen grænse.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40511,8 +40531,8 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
         <translation>Sletter ved start ALLE filer ældre end 30 dage i gemmemappen, ikke kun optagelser.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Efter hvor mange dage gemte WAV-filer slettes. For altid beholder dem, medmindre 30-dages-punktet er markeret.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Efter hvor mange dage gemte WAV-filer slettes. Med «for altid» sletter kun pladsgrænsen og punktet med 30 dage dem.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -42197,6 +42217,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Skriver den amerikanske stat i de QSO&apos;er, der mangler den, ud fra lokatoren og CALL3. Spørger først.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Når de gemte WAV-filer fylder mere end dette, slettes de ældste. Filer med dine egne navne røres aldrig.</translation>
     </message>
 </context>
 <context>

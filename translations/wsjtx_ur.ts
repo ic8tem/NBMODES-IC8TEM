@@ -23052,6 +23052,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Close the programs you do not need.</source>
         <translation>غیر ضروری پروگرام بند کریں۔</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>محفوظ WAV فائلوں کے لیے زیادہ سے زیادہ جگہ</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>کوئی حد نہیں</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>محفوظ WAV فائلیں</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>محفوظ WAV فائلیں %1 GB جگہ لے رہی ہیں۔ %2 سے NBMODES %3 GB کے اندر رہنے کے لیے سب سے پرانی فائلیں حذف کرے گا۔ سب رکھنے کے لیے: ☰ › فائل › محفوظ کریں › محفوظ WAV فائلوں کے لیے زیادہ سے زیادہ جگہ › کوئی حد نہیں۔</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35847,8 +35867,8 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
         <translation>شروعات پر محفوظ فولڈر کی 30 دن سے پرانی تمام فائلیں حذف کرتا ہے، صرف ریکارڈنگز نہیں۔</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>کتنے دن بعد محفوظ WAV فائلیں حذف ہوں۔ «ہمیشہ» رکھتا ہے، جب تک 30 دن والا اندراج ٹک نہ ہو۔</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>محفوظ WAV فائلیں کتنے دن بعد حذف ہوتی ہیں۔ «ہمیشہ» کی صورت میں انہیں صرف زیادہ سے زیادہ جگہ اور 30 دن والا انتخاب حذف کرتے ہیں۔</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37450,6 +37470,10 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>لوکیٹر اور CALL3 سے امریکی ریاست ان QSO میں لکھتا ہے جن میں یہ نہیں ہے۔ پہلے پوچھتا ہے۔</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>جب محفوظ WAV فائلیں اس سے زیادہ جگہ لیں تو سب سے پرانی حذف ہو جاتی ہیں۔ آپ کے اپنے ناموں والی فائلوں کو کبھی نہیں چھیڑا جاتا۔</translation>
     </message>
 </context>
 <context>

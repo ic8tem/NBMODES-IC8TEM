@@ -23712,6 +23712,26 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <source>Close the programs you do not need.</source>
         <translation>Zamknij niepotrzebne programy.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Maksymalne miejsce na zapisane pliki WAV</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Bez limitu</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Zapisane pliki WAV</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Zapisane pliki WAV zajmują %1 GB. Od %2 NBMODES będzie usuwać najstarsze, aby zmieścić się w %3 GB. Aby zachować wszystkie: ☰ › Plik › Zapis › Maksymalne miejsce na zapisane pliki WAV › Bez limitu.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39785,8 +39805,8 @@ Mój sufiks = %O   Jego sufiks = %H   Cyfra rozdzielająca + mój sufiks = %SO  
         <translation>Przy starcie usuwa WSZYSTKIE pliki starsze niż 30 dni w folderze zapisu, nie tylko nagrania.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Po ilu dniach zapisane pliki WAV są usuwane. Zawsze zachowuje je, chyba że zaznaczono pozycję 30 dni.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Po ilu dniach usuwane są zapisane pliki WAV. Przy opcji «na zawsze» usuwają je tylko maksymalne miejsce i pozycja 30 dni.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -41471,6 +41491,10 @@ Mój sufiks = %O   Jego sufiks = %H   Cyfra rozdzielająca + mój sufiks = %SO  
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Zapisuje stan USA w QSO, które go nie mają, na podstawie lokatora i CALL3. Najpierw pyta.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Gdy zapisane pliki WAV zajmą więcej miejsca, usuwane są najstarsze. Pliki o własnych nazwach nigdy nie są ruszane.</translation>
     </message>
 </context>
 <context>

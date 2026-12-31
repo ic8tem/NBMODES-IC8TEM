@@ -23167,6 +23167,26 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>Close the programs you do not need.</source>
         <translation>Stäng program som du inte behöver.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Största utrymme för sparade WAV-filer</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Ingen gräns</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Sparade WAV-filer</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>De sparade WAV-filerna tar %1 GB. Från %2 raderar NBMODES de äldsta för att hålla sig inom %3 GB. För att behålla alla: ☰ › Arkiv › Spara › Största utrymme för sparade WAV-filer › Ingen gräns.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39195,8 +39215,8 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <translation>Vid start raderas ALLA filer äldre än 30 dagar i sparmappen, inte bara inspelningar.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Efter hur många dagar sparade WAV-filer raderas. För alltid behåller dem, om inte posten 30 dagar är markerad.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Efter hur många dagar sparade WAV-filer raderas. Med «för alltid» raderas de bara av största utrymme och 30-dagarsvalet.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -40881,6 +40901,10 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Skriver den amerikanska delstaten i QSO:n som saknar den, från lokatorn och CALL3. Frågar först.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>När de sparade WAV-filerna tar mer plats än så här raderas de äldsta. Filer med egna namn rörs aldrig.</translation>
     </message>
 </context>
 <context>

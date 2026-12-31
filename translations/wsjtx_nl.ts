@@ -23052,6 +23052,26 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <source>Close the programs you do not need.</source>
         <translation>Sluit programma&apos;s die u niet nodig hebt.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Maximale ruimte voor opgeslagen WAV-bestanden</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Geen limiet</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Opgeslagen WAV-bestanden</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>De opgeslagen WAV-bestanden nemen %1 GB in. Vanaf %2 verwijdert NBMODES de oudste om binnen %3 GB te blijven. Om ze allemaal te bewaren: ☰ › Bestand › Opslaan › Maximale ruimte voor opgeslagen WAV-bestanden › Geen limiet.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35847,8 +35867,8 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <translation>Verwijdert bij het starten ALLE bestanden ouder dan 30 dagen in de opslagmap, niet alleen opnames.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Na hoeveel dagen opgeslagen WAV-bestanden worden verwijderd. Altijd bewaart ze, tenzij het item 30 dagen is aangevinkt.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Na hoeveel dagen opgeslagen WAV-bestanden worden verwijderd. Bij «voor altijd» verwijderen alleen de maximale ruimte en de optie van 30 dagen ze.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37450,6 +37470,10 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Schrijft de Amerikaanse staat in QSO&apos;s die er geen hebben, op basis van locator en CALL3. Vraagt eerst.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Als de opgeslagen WAV-bestanden meer ruimte innemen dan dit, worden de oudste verwijderd. Bestanden met uw eigen namen worden nooit aangeraakt.</translation>
     </message>
 </context>
 <context>

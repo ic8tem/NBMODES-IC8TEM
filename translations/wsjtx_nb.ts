@@ -23052,6 +23052,26 @@ Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner he
         <source>Close the programs you do not need.</source>
         <translation>Lukk programmer du ikke trenger.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Største plass for lagrede WAV-filer</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Ingen grense</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Lagrede WAV-filer</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>De lagrede WAV-filene tar %1 GB. Fra %2 sletter NBMODES de eldste for å holde seg innenfor %3 GB. For å beholde alle: ☰ › Fil › Lagre › Største plass for lagrede WAV-filer › Ingen grense.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35847,8 +35867,8 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <translation>Ved start slettes ALLE filer eldre enn 30 dager i lagringsmappen, ikke bare opptak.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Etter hvor mange dager lagrede WAV-filer slettes. For alltid beholder dem, med mindre 30-dagers-oppføringen er avkrysset.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Etter hvor mange dager lagrede WAV-filer slettes. Med «for alltid» er det bare største plass og 30-dagersvalget som sletter dem.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37450,6 +37470,10 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Skriver den amerikanske staten i QSO-er som mangler den, fra lokatoren og CALL3. Spør først.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Når de lagrede WAV-filene tar mer plass enn dette, slettes de eldste. Filer med dine egne navn røres aldri.</translation>
     </message>
 </context>
 <context>

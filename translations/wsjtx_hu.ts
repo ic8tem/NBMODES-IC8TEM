@@ -23375,6 +23375,26 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <source>Close the programs you do not need.</source>
         <translation>Zárja be a nem szükséges programokat.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>A mentett WAV fájlok legnagyobb helye</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Nincs korlát</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Mentett WAV fájlok</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>A mentett WAV fájlok %1 GB helyet foglalnak. Ettől a naptól: %2 az NBMODES törli a legrégebbieket, hogy %3 GB-on belül maradjon. Az összes megtartásához: ☰ › Fájl › Mentés › A mentett WAV fájlok legnagyobb helye › Nincs korlát.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39377,8 +39397,8 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <translation>Indításkor törli a mentési mappa MINDEN 30 napnál régebbi fájlját, nem csak a felvételeket.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Hány nap után törlődnek a mentett WAV fájlok. Az Örökké megtartja őket, hacsak a 30 napos elem nincs bejelölve.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Hány nap után törlődnek a mentett WAV fájlok. Az Örökké beállításnál csak a legnagyobb hely és a 30 napos elem törli őket.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -41063,6 +41083,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Beírja az USA-államot azokba a QSO-kba, amelyekben nincs, a lokátor és a CALL3 alapján. Előbb kérdez.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Ha a mentett WAV fájlok ennél több helyet foglalnak, a legrégebbiek törlődnek. A saját nevű fájlokhoz soha nem nyúl.</translation>
     </message>
 </context>
 <context>

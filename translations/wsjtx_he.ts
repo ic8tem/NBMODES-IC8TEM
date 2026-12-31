@@ -23052,6 +23052,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Close the programs you do not need.</source>
         <translation>סגור תוכנות שאינך צריך.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>שטח מרבי לקובצי WAV שמורים</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>ללא הגבלה</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>קובצי WAV שמורים</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>קובצי ה-WAV השמורים תופסים %1 GB. החל מ-%2 ימחק NBMODES את הישנים ביותר כדי להישאר בתוך %3 GB. כדי לשמור את כולם: ☰ › קובץ › שמירה › שטח מרבי לקובצי WAV שמורים › ללא הגבלה.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35847,8 +35867,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>בהפעלה מוחק את כל הקבצים הישנים מ-30 יום בתיקיית השמירה, לא רק הקלטות.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>אחרי כמה ימים קובצי WAV שמורים נמחקים. לתמיד שומר אותם, אלא אם פריט 30 הימים מסומן.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>אחרי כמה ימים נמחקים קובצי WAV שמורים. עם «לתמיד» מוחקים אותם רק השטח המרבי והאפשרות של 30 יום.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37450,6 +37470,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>כותב את המדינה בארה&quot;ב בקשרים שאין להם, לפי הלוקייטור ו-CALL3. שואל קודם.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>כאשר קובצי ה-WAV השמורים תופסים יותר מזה, הישנים ביותר נמחקים. קבצים בשמות שלך לעולם אינם נמחקים.</translation>
     </message>
 </context>
 <context>

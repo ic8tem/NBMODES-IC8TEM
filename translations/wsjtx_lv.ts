@@ -23056,6 +23056,26 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>Close the programs you do not need.</source>
         <translation>Aizveriet programmas, kuras nav vajadzīgas.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Maksimālā vieta saglabātajiem WAV failiem</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Bez ierobežojuma</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Saglabātie WAV faili</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Saglabātie WAV faili aizņem %1 GB. No %2 NBMODES dzēsīs vecākos, lai nepārsniegtu %3 GB. Lai paturētu visus: ☰ › Fails › Saglabāt › Maksimālā vieta saglabātajiem WAV failiem › Bez ierobežojuma.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -38937,8 +38957,8 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <translation>Startējot dzēš VISUS saglabāšanas mapes failus, kas vecāki par 30 dienām, ne tikai ierakstus.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Pēc cik dienām saglabātie WAV faili tiek dzēsti. Mūžīgi tos patur, ja vien nav atzīmēts 30 dienu vienums.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Pēc cik dienām tiek dzēsti saglabātie WAV faili. Ar «uz visiem laikiem» tos dzēš tikai maksimālā vieta un 30 dienu izvēle.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -40623,6 +40643,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Ieraksta ASV štatu QSO, kuriem tā nav, pēc lokatora un CALL3. Vispirms jautā.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Kad saglabātie WAV faili aizņem vairāk vietas, vecākie tiek dzēsti. Failus ar jūsu pašu nosaukumiem nekad neaiztiek.</translation>
     </message>
 </context>
 <context>

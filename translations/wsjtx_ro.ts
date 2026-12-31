@@ -23055,6 +23055,26 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>Close the programs you do not need.</source>
         <translation>Închideți programele de care nu aveți nevoie.</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Spațiu maxim pentru fișierele WAV salvate</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Fără limită</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Fișiere WAV salvate</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Fișierele WAV salvate ocupă %1 GB. Din %2 NBMODES le va șterge pe cele mai vechi pentru a rămâne în %3 GB. Pentru a le păstra pe toate: ☰ › Fișier › Salvare › Spațiu maxim pentru fișierele WAV salvate › Fără limită.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35853,8 +35873,8 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <translation>La pornire șterge TOATE fișierele mai vechi de 30 de zile din folderul de salvare, nu doar înregistrările.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>După câte zile se șterg fișierele WAV salvate. Mereu le păstrează, dacă nu e bifată intrarea de 30 de zile.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>După câte zile sunt șterse fișierele WAV salvate. Cu «pentru totdeauna» le șterg doar spațiul maxim și opțiunea de 30 de zile.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37456,6 +37476,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Scrie statul SUA în QSO-urile care nu îl au, din locator și CALL3. Întreabă mai întâi.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Când fișierele WAV salvate ocupă mai mult decât atât, cele mai vechi sunt șterse. Fișierele cu nume proprii nu sunt atinse niciodată.</translation>
     </message>
 </context>
 <context>

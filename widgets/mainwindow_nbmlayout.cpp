@@ -5855,8 +5855,29 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           });
       }
     ui->menuFile->insertMenu (ui->menuFile->actions ().value (2), sub);
+    // IC8TEM-Claude (1/1/2027, voce 932, IC8TEM: «tetto di 5 GB, regolabile»): spazio massimo dei WAV salvati
+    auto * space = new QMenu {tr ("Maximum space for saved WAV files"), this};
+    space->setObjectName (QStringLiteral ("nbmMenuWavCap"));
+    auto * spaceGroup = new QActionGroup {space};
+    int const curGB = m_settings->value ("NBM/WavCapGB", int (nbm::savedfiles::defaultCapGB)).toInt ();
+    for (int gb : {0, 1, 2, 5, 10, 20, 50, 100})
+      {
+        auto * a = space->addAction (gb ? tr ("%1 GB").arg (gb) : tr ("No limit"));
+        a->setCheckable (true);
+        a->setChecked (gb == curGB);
+        spaceGroup->addAction (a);
+        connect (a, &QAction::triggered, this, [this, gb] {
+            m_settings->setValue ("NBM/WavCapGB", gb);
+            // scelta dell'operatore: vale subito, senza i giorni di avviso (come i giorni qui sopra, voce 514)
+            m_settings->setValue ("NBM/WavCapFrom", QDate::currentDate ().toString (Qt::ISODate));
+            nbmClearAlert (QStringLiteral ("wav-cap"));
+            LOG_INFO ("WAV salvati: spazio massimo " << (gb ? QString::number (gb) + " GB" : QString {"senza limite"}));
+            nbmPruneSavedWav ();
+          });
+      }
+    ui->menuFile->insertMenu (ui->menuFile->actions ().value (3), space);
     auto * t = new QTimer {this};
-    t->setInterval (6 * 3600 * 1000);
+    t->setInterval (3600 * 1000);   // voce 932: ogni ora (prima 6), con Salva tutto sono 90 MB l'ora per canale
     connect (t, &QTimer::timeout, this, [this] {nbmPruneSavedWav ();});
     t->start ();
     QTimer::singleShot (60000, this, [this] {nbmPruneSavedWav ();});
@@ -20498,9 +20519,15 @@ void MainWindow::nbmPruneSavedWav ()
       m_nbmWavPruner.stop ();
       return;
     }
-  int const days = m_settings->value ("NBM/WavKeepDays", 0).toInt ();
-  if (days <= 0) return;
-  if (nbm::savedfiles::pruneWaits (*m_settings, QDate::currentDate ())) return;   // voce 514
+  auto const today = QDate::currentDate ();
+  int days = m_settings->value ("NBM/WavKeepDays", 0).toInt ();
+  if (days > 0 && nbm::savedfiles::pruneWaits (*m_settings, today)) days = 0;   // voce 514
+  // IC8TEM-Claude (1/1/2027, voce 932): il tetto toglie solo dal giorno detto nell'avviso; prima si misura soltanto
+  nbm::savedfiles::Cap cap;
+  cap.bytes = nbm::savedfiles::capBytes (*m_settings);
+  cap.mayDelete = nbm::savedfiles::capMayDelete (QDate::fromString (m_settings->value ("NBM/WavCapFrom").toString (), Qt::ISODate), today);
+  if (!m_fnameWE.isEmpty ()) cap.inUse = QFileInfo {m_fnameWE}.fileName () + QStringLiteral (".wav");
+  if (days <= 0 && cap.bytes <= 0) return;
   if (m_nbmLowDiskWatch && m_nbmLowDiskWatch->isRunning ())   // mai insieme alla pulizia del disco quasi pieno
     {
       QTimer::singleShot (5000, this, [this] {nbmPruneSavedWav ();});
@@ -20518,6 +20545,10 @@ void MainWindow::nbmPruneSavedWav ()
             LOG_INFO ("WAV salvati: tolti " << r.removed << " file piu' vecchi di " << r.days << " giorni (" << r.bytes / 1048576 << " MB) da "
                       << r.dir << ", lasciati " << r.kept << " *.wav/*.c2 vecchi non salvati dal programma"
                       << (r.stopped ? "; fermata prima della fine" : ""));
+          if (r.capRemoved)
+            LOG_INFO ("WAV salvati: oltre lo spazio massimo (" << r.capTotal / 1048576 << " MB), tolti i " << r.capRemoved
+                      << " piu' vecchi (" << r.capFreed / 1048576 << " MB) da " << r.dir);
+          if (r.capOver && !m_nbmWavPruneAgain) nbmWavCapNotice (r.capTotal);
           if (m_nbmWavPruneAgain)
             {
               m_nbmWavPruneAgain = false;
@@ -20525,7 +20556,26 @@ void MainWindow::nbmPruneSavedWav ()
             }
         });
     }
-  m_nbmWavPruneWatch->setFuture (m_nbmWavPruner.start (m_config.save_directory ().absolutePath (), days, QDateTime::currentDateTime ()));
+  m_nbmWavPruneWatch->setFuture (m_nbmWavPruner.start (m_config.save_directory ().absolutePath (), days, QDateTime::currentDateTime (), 10, cap));
+}
+
+// IC8TEM-Claude (1/1/2027, voce 932, «chi aggiorna e ha gia' piu' di 5 GB va avvisato prima della prima cancellazione»):
+// il giorno promesso si scrive insieme all'avviso, che torna una volta al giorno finche' non arriva
+void MainWindow::nbmWavCapNotice (qint64 totalBytes)
+{
+  auto const today = QDate::currentDate ();
+  qint64 const cap = nbm::savedfiles::capBytes (*m_settings);
+  auto const saved = QDate::fromString (m_settings->value ("NBM/WavCapFrom").toString (), Qt::ISODate);
+  if (cap <= 0 || nbm::savedfiles::capMayDelete (saved, today) || m_nbmWavCapSaid == today) return;
+  auto const from = nbm::savedfiles::capStart (saved, today);
+  if (from != saved) m_settings->setValue ("NBM/WavCapFrom", from.toString (Qt::ISODate));
+  m_nbmWavCapSaid = today;
+  auto const gb = [] (qint64 b, int decimals) {return QLocale {}.toString (b / (1024. * 1024. * 1024.), 'f', decimals);};
+  LOG_WARN ("WAV salvati: " << totalBytes / 1048576 << " MB, oltre lo spazio massimo di " << cap / 1048576
+            << " MB: avviso, si tolgono i piu' vecchi dal " << from.toString (Qt::ISODate));
+  nbmShowAlert (QStringLiteral ("wav-cap"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Saved WAV files"),
+                tr ("The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.")
+                  .arg (gb (totalBytes, 1), QLocale {}.toString (from, QLocale::ShortFormat), gb (cap, 0)));
 }
 
 // ---------------------------------------------------------------- T1: misura delle risorse

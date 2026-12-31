@@ -23049,6 +23049,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Close the programs you do not need.</source>
         <translation>ปิดโปรแกรมที่ไม่จำเป็น</translation>
     </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>พื้นที่สูงสุดสำหรับไฟล์ WAV ที่บันทึกไว้</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>ไม่จำกัด</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>ไฟล์ WAV ที่บันทึกไว้</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>ไฟล์ WAV ที่บันทึกไว้ใช้พื้นที่ %1 GB ตั้งแต่ %2 NBMODES จะลบไฟล์เก่าที่สุดเพื่อให้อยู่ภายใน %3 GB หากต้องการเก็บไว้ทั้งหมด: ☰ › ไฟล์ › บันทึก › พื้นที่สูงสุดสำหรับไฟล์ WAV ที่บันทึกไว้ › ไม่จำกัด</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35841,8 +35861,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>ตอนเริ่มจะลบไฟล์ทั้งหมดที่เก่ากว่า 30 วันในโฟลเดอร์บันทึก ไม่เฉพาะการบันทึกเสียง</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>ลบไฟล์ WAV ที่บันทึกหลังกี่วัน ตลอดไป = เก็บไว้ เว้นแต่ติ๊กข้อ 30 วัน</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>ลบไฟล์ WAV ที่บันทึกไว้หลังจากกี่วัน หากเลือก «ตลอดไป» จะมีเพียงพื้นที่สูงสุดและตัวเลือก 30 วันที่ลบไฟล์</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37444,6 +37464,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>เขียนรัฐของสหรัฐฯ ใน QSO ที่ยังไม่มี จากโลเคเตอร์และ CALL3 โดยถามก่อน</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>เมื่อไฟล์ WAV ที่บันทึกไว้ใช้พื้นที่มากกว่านี้ ไฟล์เก่าที่สุดจะถูกลบ ไฟล์ที่คุณตั้งชื่อเองจะไม่ถูกแตะต้อง</translation>
     </message>
 </context>
 <context>
