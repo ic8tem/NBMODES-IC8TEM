@@ -985,7 +985,7 @@ namespace nbm
         fskEngineN_ = new QCheckBox {tr ("2nd decoder (N)"), fskBox_};
         fskEngineN_->setObjectName ("nbmFskEngineN");
         fskEngineN_->setChecked (false);
-        fskEngineN_->setToolTip (tr ("Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard."));
+        fskEngineN_->setToolTip (tr ("Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right."));
         fh->addWidget (fskEngineN_);
         connect (fskEngineN_, &QCheckBox::toggled, this, [this] (bool on) {Q_EMIT fskEngineNChanged (on);});
         // IC8TEM-Claude (11/12, voce 178, proposta 8, IC8TEM: «Sked: 1st/2nd fissati per tutto lo sked; fine sked a tempo»)

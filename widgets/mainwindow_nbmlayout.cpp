@@ -8421,8 +8421,8 @@ void MainWindow::nbmEnsurePingDisplay ()
       // altro modo mettendo una lettera nelle parentesi»): secondo motore FSK441 «N» (NbmFsk441N: idee di wstools G4KLX,
       // FSK441-PLUS/sdroxide, M1GEO). Stesso audio del periodo passato a MSHV; parte a fine passata di MSHV, in un thread
       // a parte. Le righe che MSHV ha gia' dato non si ripetono; quelle nuove escono con «(N)» nella colonna delle
-      // annotazioni (come «(L)»), nel display MS e nel registro verboso («FSK441-N»). Come le righe tardive non guidano
-      // auto-sequenza, rapporto dai ping e PSK Reporter. Acceso di serie dalla voce 898 (NBM/Fsk441MotoreN), pulsante «N» nella riga FSK441
+      // annotazioni (come «(L)»), nel display MS e nel registro verboso («FSK441-N»). Non vanno a PSK Reporter e
+      // guidano auto-sequenza e rapporto dai ping solo se intere e coi due nominativi giusti (voce 899). Acceso di serie dalla voce 898 (NBM/Fsk441MotoreN), pulsante «N» nella riga FSK441
       {
         auto * fskN = new nbm::Fsk441NRunner {m_nbmMshv};
         bool const on = m_settings->value ("NBM/Fsk441MotoreN", true).toBool ();
@@ -8485,7 +8485,20 @@ void MainWindow::nbmEnsurePingDisplay ()
             m_nbmSecondChannelLine = true;   // come la fase tardiva: niente auto-sequenza, PSK Reporter, rapporto dai ping
             filtered = ignored = false;      // stato per riga del display (vedi nbmLateIngest)
             m_muted = false;
+            // IC8TEM-Claude (30/12, voce 899): la riga (N) intera, per me e dal DX del QSO, guida la sequenza come quella di
+            // MSHV (stessi passi, col suo ping per il rapporto). Le altre si vedono soltanto. Si giudica il testo mostrato
+            auto const now = QDateTime::currentDateTimeUtc ().time ();
+            m_nbmFskNGuide = !m_diskData && nbm::fsk441::freshPeriod (hms, QTime {0, 0}.secsTo (now), m_TRperiod)
+              && nbm::fsk441::wholeForMe (msg.left (37), m_config.my_callsign (), ui->dxCallEntry->text (),
+                                          nbm::fsk441::exchangeFor (nbm::fsk441::cachedMacros (m_settings), "FSK441"));
+            if (m_nbmFskNGuide)
+              {
+                m_nbmFskLastMs = ms;
+                m_nbmFskLastDb = db;
+                LOG_INFO ("FSK441-N " << utc << ": riga intera dal DX del QSO, guida la sequenza: " << msg);
+              }
             nbmFastDecodeLine (line, 0);
+            m_nbmFskNGuide = false;
             m_nbmSecondChannelLine = false;
             m_nbmFastModeLabel.clear ();
           });

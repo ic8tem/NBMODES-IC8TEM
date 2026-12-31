@@ -99,6 +99,18 @@ namespace nbm
     // Una riga per me da un altro nominativo durante un QSO non cambia niente (why lo dice).
     Step next (int curNtx, QString const& text, QString const& myCall, QString const& hisCall, int exchange = 0);
 
+    // IC8TEM-Claude (30/12, voce 899, IC8TEM: una riga (N) guida la sequenza solo se e' intera e coi due nominativi giusti):
+    // la riga e' un solo messaggio per me dal DX, letto per intero e senza niente d'altro. Il ping lo ripete, quindi:
+    //  - almeno una copia intera di «mio suo», «mio suo 26» (o R26, RRR, 73), «mio suo 26 26»;
+    //  - il resto e' lo stesso messaggio che gira; solo la prima e l'ultima parola possono essere tagliate o sporche, mai
+    //    un altro rapporto o un altro nominativo;
+    //  - senza rapporto deve ricominciare («mio suo mio»), se no non si sa se il rapporto e' stato tagliato
+    // «RRR» e «73» da soli non hanno i nominativi: non sono righe intere
+    bool wholeForMe (QString const& text, QString const& myCall, QString const& hisCall, int exchange = 0);
+    // la riga del periodo hhmmss arriva ancora in tempo: il periodo dopo (la mia TX) non e' finito. PC lento: il motore N
+    // puo' finire molto dopo, e una riga vecchia non deve cambiare il messaggio
+    bool freshPeriod (int hhmmss, int nowSecondOfDay, double trPeriod);
+
     // doppio clic su una riga: chi chiamare e con quale messaggio
     //  «IC8TEM K1ABC [26|R26]» -> come la risposta a un CQ; «CQ K1ABC», «CQ 370 K1ABC», «K1ABC G4XYZ 27» -> G4XYZ (chi trasmette), Tx1
     Step pick (QString const& text, QString const& myCall, int exchange = 0);

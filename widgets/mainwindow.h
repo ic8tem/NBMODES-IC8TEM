@@ -2546,6 +2546,7 @@ private:
   // IC8TEM-Claude (8/12, voce 23): riconoscitore MS a priori (widgets/mainwindow_mspriori.cpp)
   nbm::MsVerdict nbmMsPrioriJudge (DecodedText const& dt, QString const& mode, char source);
   bool nbmMsNothingRecognised (QString const& text) const;   // voce 905
+  bool m_nbmFskNGuide {false};   // voce 899: riga (N) intera per me dal DX del QSO, guida la sequenza come quelle di MSHV
   std::shared_ptr<nbm::MsPrioriCore> m_nbmMsPriori;
   QDateTime m_nbmMsPrioriCall3Time;
   int m_nbmMsPrioriSaved {0};

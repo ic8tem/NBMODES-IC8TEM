@@ -5258,7 +5258,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
   m_bDecoded=true;
   // IC8TEM-Claude (6/12, voce 9b): ping del corrispondente (lui trasmette: secondo campo, o CQ/QRZ col suo
   // nominativo); serve alla rinuncia del QSO random nei modi MS
-  if (nbmIsMsMode () && !m_nbmSecondChannelLine && !nbmStar)   // voce 150: non la riga sommata
+  if (nbmIsMsMode () && (!m_nbmSecondChannelLine || m_nbmFskNGuide) && !nbmStar)   // voce 150: non la riga sommata; 899: (N) intera si'
     {
       auto const w = decodedtext.message ().simplified ().split (' ');
       auto const dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
@@ -5327,7 +5327,8 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
   if (fsk441)
     {
       // IC8TEM-Claude (8/12, voce 10): auto-sequenza IARU di FSK441 come MSHV; il secondo canale SDR non la guida
-      if (!m_nbmSecondChannelLine) nbmFsk441Decode (message);
+      // voce 899: la riga (N) intera, coi due nominativi giusti, la guida (m_nbmFskNGuide)
+      if (!m_nbmSecondChannelLine || (m_nbmFskNGuide && !nbmShowOnly && !nbmMsDoubt)) nbmFsk441Decode (message);
       // IC8TEM-Claude (11/12, voce 178, proposta 14): spot a PSK Reporter col modo vero (FSK441/JT6M); solo le righe di
       // MSHV (non quelle MSK144 di WSJT-X), non dubbie, non del secondo canale SDR (come pskPost qui sotto)
       if (nbmMsText && !m_nbmSecondChannelLine && !nbmMsDoubt) nbmFsk441Spot (decodedtext);

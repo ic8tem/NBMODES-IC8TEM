@@ -4447,7 +4447,10 @@ On by default since 1.18.0 (switched on once for those who update; if you turn i
 
 - It works after MSHV on the same audio, looks for pings on the 4 tones only and discards wideband clicks.
 - Lines that only it finds come out with **(N)** in the annotation column; lines MSHV already gave are not repeated.
-- (N) lines are shown and go to the log, but they **do not advance the auto-sequence** and do not count as the DX heard.
+- (N) lines are shown and go to the log. **They advance the auto-sequence only when they are whole**: the full message, from
+  the DX of the QSO to you, with both callsigns right (for example `IC8TEM K1ABC 26 26`). A line that is cut, has a wrong
+  callsign, has two different reports or comes too late is only shown. `RRR` and `73` alone carry no callsigns: from the (N)
+  decoder they are not enough.
 - CPU: about 20 ms per 30 s period on a recent PC, sometimes more on an old one.
 - In the verbose log: «FSK441-N periodo …: righe MSHV x, righe N y (nuove z, doppioni w)».
 - Ideas taken from wstools (G4KLX), FSK441-PLUS and M1GEO.

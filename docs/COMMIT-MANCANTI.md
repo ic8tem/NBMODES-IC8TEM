@@ -46,7 +46,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 
 **Meteor scatter** (IC8TEM: «fammi 16 domande per migliore decodifica msk144 e fsk441»). Priorità: «Più ping deboli». Le prove entrano solo con righe vere in più e nessuna falsa in più.
 
-- **[1.18] 898**, FSK441: secondo decoder (N) acceso di serie («Sì, subito»). **[DA FARE] 899**, una riga (N) intera, coi due nominativi giusti, guida la sequenza.
+- **[1.18] 898**, FSK441: secondo decoder (N) acceso di serie («Sì, subito»). **[FATTA il 30/12 per la 1.19, da provare in aria] 899**, una riga (N) intera, coi due nominativi giusti, guida la sequenza.
 - **[DA FARE] 900**, MSK144: aiuto coi due nominativi noti (AP), prova con misure, righe con la sigla.
 - **[DA FARE] 901**, MSK144: fase mobile anche nel decoder MSHV, dopo i riscontri in aria della 828.
 - **[DA FARE] 902**, MSK144: segnale forte tolto per cercare quello sotto, prova con misure.

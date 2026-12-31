@@ -4940,7 +4940,10 @@ Acceso di serie dalla 1.18.0 (chi aggiorna lo trova acceso una volta; se lo speg
 - Lavora dopo MSHV sullo stesso audio, cerca i ping solo sui 4 toni e scarta gli impulsi a larga banda.
 - Le righe che trova solo lui escono con **(N)** nella colonna delle annotazioni; quelle già date da MSHV non si
   ripetono.
-- Le righe (N) si vedono e vanno nel registro, ma **non fanno avanzare l'auto-sequenza** e non contano come DX sentito.
+- Le righe (N) si vedono e vanno nel registro. **Fanno avanzare l'auto-sequenza solo se sono intere**: tutto il
+  messaggio, dal DX del QSO per te, coi due nominativi giusti (per esempio `IC8TEM K1ABC 26 26`). Una riga tagliata, con un
+  nominativo sbagliato, con due rapporti diversi o arrivata troppo tardi si vede soltanto. `RRR` e `73` da soli non hanno i
+  nominativi: dal decoder (N) non bastano.
 - CPU: circa 20 ms per periodo da 30 s su un PC recente, qualche volta di più su uno vecchio.
 - Nel registro verboso: «FSK441-N periodo …: righe MSHV x, righe N y (nuove z, doppioni w)».
 - Idee prese da wstools (G4KLX), FSK441-PLUS e M1GEO.
