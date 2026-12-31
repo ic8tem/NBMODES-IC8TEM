@@ -4920,7 +4920,7 @@ stazione sente bene.
 
 | Comando | Di serie | Cosa fa |
 |---|---|---|
-| **Soglia** (da -2 a +6 dB) | -1 dB | forza minima del ping per decodificarlo (MSHV usa +1 dB). Più bassa = più ping deboli, ma anche più righe false |
+| **Soglia** (da -2 a +6 dB, o **Auto**) | -1 dB | forza minima del ping per decodificarlo (MSHV usa +1 dB). Più bassa = più ping deboli, ma anche più righe false. **Auto** (sotto -2 dB, dalla 1.19.0): resta a -1 dB col rumore fermo e sale da sola, periodo per periodo, quando il rumore va su e giù e riempirebbe la finestra di righe false |
 | **Parziali** | acceso | anche i ping corti (fino a 120 ms) mostrano il pezzo di messaggio che portano |
 | **2° decoder (N)** | acceso | secondo decoder FSK441 (vedi sotto) |
 | **Sked** e minuti (5-240) | 60 min | durante lo sked il periodo di TX (1st/2nd) resta quello scelto; finiti i minuti la TX si disabilita da sola |

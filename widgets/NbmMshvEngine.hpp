@@ -6,6 +6,7 @@
 #define NBM_MSHV_ENGINE_HPP
 
 #include <QObject>
+#include "NbmFsk441Rx.hpp"   // voce 906
 #include <QString>
 #include <QStringList>
 #include <QVector>
@@ -131,6 +132,7 @@ namespace nbm
     ApRepeatGate apGate_;
     // comuni a tutti i motori (radio e secondo canale SDR): i parziali sono statici di DecoderMs
     static int fskThresholdDb_;
+    int fskAutoDb_ {fsk441rx::kThresholdDefault};   // voce 906: soglia «Auto» dell'ultimo periodo di questo motore
     static bool fskPartial_;
     static bool fskAccum_;
     static int sLimitJtms_, sLimitIscat_, sLimitJt6m_;   // voce 220

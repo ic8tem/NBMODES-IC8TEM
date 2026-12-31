@@ -4431,7 +4431,7 @@ Under the panels (window of its own) a line says for example: «Session: 12 peri
 
 | Control | Default | What it does |
 |---|---|---|
-| **Threshold** (from -2 to +6 dB) | -1 dB | minimum ping strength for decoding (MSHV uses +1 dB). Lower = more weak pings, but also more false lines |
+| **Threshold** (from -2 to +6 dB, or **Auto**) | -1 dB | minimum ping strength for decoding (MSHV uses +1 dB). Lower = more weak pings, but also more false lines. **Auto** (below -2 dB, since 1.19.0): stays at -1 dB with steady noise and goes up by itself, period by period, when the noise goes up and down and would fill the window with false lines |
 | **Partial** | on | short pings too (up to 120 ms) show the piece of message they carry |
 | **2nd decoder (N)** | on | second FSK441 decoder (see below) |
 | **Sked** and minutes (5-240) | 60 min | during the sked the TX period (1st/2nd) stays the one chosen; when the minutes are over TX is disabled by itself |

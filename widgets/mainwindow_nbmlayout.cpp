@@ -8394,7 +8394,7 @@ void MainWindow::nbmEnsurePingDisplay ()
       // IC8TEM-Claude (10/12, voce 110): FSK441, soglia dei ping e testo parziale dei ping corti (comandi nella riga del
       // modo del display MS, visibili solo in FSK441/FSK315)
       {
-        int const sdb = nbm::fsk441rx::clampThreshold (m_settings->value ("NBM/Fsk441SogliaDb", nbm::fsk441rx::kThresholdDefault).toInt ());
+        int const sdb = nbm::fsk441rx::savedThreshold (m_settings->value ("NBM/Fsk441SogliaDb", nbm::fsk441rx::kThresholdDefault).toInt ());
         bool const partial = m_settings->value ("NBM/Fsk441Parziali", true).toBool ();
         m_nbmMshv->setFskRx (sdb, partial);
         m_nbmPing->setFskRx (sdb, partial);

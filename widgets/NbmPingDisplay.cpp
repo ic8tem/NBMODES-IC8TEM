@@ -956,12 +956,14 @@ namespace nbm
         l->setObjectName ("nbmMuted");
         fskThreshold_ = new QSpinBox {fskBox_};
         fskThreshold_->setObjectName ("nbmFskThreshold");
-        fskThreshold_->setRange (-2, 6);
-        fskThreshold_->setValue (-1);
+        fskThreshold_->setRange (nbm::fsk441rx::kThresholdAuto, nbm::fsk441rx::kThresholdMax);
+        fskThreshold_->setSpecialValueText (tr ("Auto", "FSK441 threshold following the noise"));   // voce 906: sotto -2 dB
+        fskThreshold_->setValue (nbm::fsk441rx::kThresholdDefault);
         fskThreshold_->setSuffix (QStringLiteral (" dB"));
         auto const tip = tr ("FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). "
                              "Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines "
-                             "(shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines");
+                             "(shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. "
+                             "Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down");
         fskThreshold_->setToolTip (tip);
         l->setToolTip (tip);
         fskPartial_ = new BoldToggle {tr ("Partial"), fskBox_};
