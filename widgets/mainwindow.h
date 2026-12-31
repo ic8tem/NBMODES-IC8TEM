@@ -4,6 +4,7 @@
 
 #include <vector>
 #include "widgets/NbmHunt.hpp"
+#include "widgets/NbmRecentCq.hpp"   // voce 915
 #include "widgets/NbmWideUse.hpp"   // voce 829
 #include "widgets/NbmLiveTropo.hpp"
 #include <QMainWindow>
@@ -1693,6 +1694,8 @@ private:
   int m_nbmDecodeNfb {4000};
   QList<QPair<QString, qint64>> m_nbmLateFreq;   // IC8TEM-Claude (6/12, revisione): frequenza dei periodi tardivi (utc, Hz), in ordine di arrivo
   bool m_nbmLatePending {false};
+  nbm::RecentCq m_nbmRecentCq;   // voce 915
+  bool nbmLateRecentCq (bool wanted, QDir const& dir);
   bool m_nbmLateLine {false};
   // IC8TEM-Claude (6/12, voce 9a): ping MSK144 decodificati (periodo hhmmss, secondi dall'inizio) per i WAV corti
   QList<QPair<QString, double>> m_nbmPingTimes;

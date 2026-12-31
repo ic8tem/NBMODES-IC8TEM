@@ -223,8 +223,10 @@ void MainWindow::nbmLateMaybeStart ()
     env.insert ("NBM_HASHCALLS",
                 QDir::toNativeSeparators (m_config.writeable_data_dir ().absoluteFilePath ("nbm_hashcalls.txt")));
     // voce 888: passaggio in piu' sull'audio ripulito, solo se il PC ha margine
-    env.insert ("NBM_FT8_PHASE", QString::number (nbm::late::phaseSeconds (ft4, QThread::idealThreadCount (), finalMs,
-                                                                           m_nbmLateProc->property ("ms").toLongLong ())));
+    auto const phase = nbm::late::phaseSeconds (ft4, QThread::idealThreadCount (), finalMs, m_nbmLateProc->property ("ms").toLongLong ());
+    env.insert ("NBM_FT8_PHASE", QString::number (phase));
+    // voce 915: chi chiamava CQ negli ultimi minuti. Il file sta nella cartella di lavoro del decoder
+    env.insert ("NBM_FT8_RECENT", nbmLateRecentCq (phase > 0., tmp) ? QStringLiteral ("cq-recenti.txt") : QString {});
     m_nbmLateProc->setProcessEnvironment (env);
   }
   // voce 484 (revisione): banda della decodifica finale appena conclusa, per la protezione dei lotti in nbmLateIngest
@@ -249,6 +251,19 @@ void MainWindow::nbmLateMaybeStart ()
   sources << QStringLiteral ("beta8");
   LOG_INFO (m_nbmLatePeriodLine.begin (m_nbmLateUtc, QStringLiteral ("finale in %1 ms, %2 righe note")
                                        .arg (finalMs).arg (m_nbmLateSeen.size ()), sources).toStdString ());
+}
+
+// voce 915: scrive l'elenco dei CQ recenti per il decoder tardivo; falso se non serve. «AP storico» spento = niente aiuti dai
+// nominativi gia' sentiti, come negli altri motori
+bool MainWindow::nbmLateRecentCq (bool wanted, QDir const& dir)
+{
+  auto const path = dir.filePath ("cq-recenti.txt");
+  QFile::remove (path);
+  if (!wanted || !m_hint) return false;
+  auto const text = m_nbmRecentCq.list (m_nbmLateUtc);
+  if (text.isEmpty ()) return false;
+  QFile f {path};
+  return f.open (QIODevice::WriteOnly) && f.write (text) == text.size ();
 }
 
 // IC8TEM-Claude (30/12, voce 834, IC8TEM: «ottimizzazione cpu gpu ram»): il decoder di MSHV della fase tardiva occupa circa
@@ -400,8 +415,7 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
       bool const limit = nbm::late::atLimit (l);
       if (limit)
         {
-          auto text = m.captured (5).trimmed ();
-          text.chop (1);
+          auto const text = m.captured (5).section ('?', 0, 0);   // anche «? a7» (voce 915)
           QString const bad = !nbm::late::atLimitShape (text) ? QStringLiteral ("forma")
             : nbmGridDoubtHolds (DecodedText {l}) ? QStringLiteral ("locatore fuori dal paese") : QString {};
           if (!bad.isEmpty ())
@@ -454,12 +468,14 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
             if (m_nbmLateFreq[k].second > 0) apCtx.periodFrequency = Radio::Frequency (m_nbmLateFreq[k].second);
             break;
           }
-      if (!echo && nbmApFilterHold (DecoderAnnotations::late_marked (l), DecodedText {l}, apCtx, true))
+      // voce 915: la «? a7» e' gia' solo da guardare, non aspetta conferme
+      if (!echo && !limit && nbmApFilterHold (DecoderAnnotations::late_marked (l), DecodedText {l}, apCtx, true))
         {
           m_nbmLateSeen.remove (msg);
           if (!m_nbmApf->lastHoldDuplicate ()) write_all ("Rx", DecoderAnnotations::late_marked (l));
           continue;
         }
+      if (!limit && !echo) m_nbmRecentCq.note (l, qint64 (apCtx.periodFrequency), true);   // voce 915
       ++added;
       ++m_nbmLateAdded;
       // #9: validazione su richiesta (solo conferma, mai auto-sequenza): accoda il mittente della riga tardiva.

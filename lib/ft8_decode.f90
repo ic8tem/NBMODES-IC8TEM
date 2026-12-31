@@ -3,6 +3,7 @@ module ft8_decode
   use nbm_srcstat, only: nbm_src_note   ! IC8TEM-Claude (6/12): benchmark dei decoder (passate 1-3)
   use nbm_plaus, only: nbm_plaus_ok     ! IC8TEM-Claude (16/12): righe false di b8 in aggiunta
   use nbm_ft8_phase_pass, only: fp_pass,fp_line,FP_MAXNEW   ! voce 888
+  use nbm_ft8_recent_cq, only: rq_from_env,rq_pass,rq_near,rq_entry,rq_line,RQ_MAX   ! voce 915
   use nbm_blank, only: nbm_blank_real   ! voce 370: impulsi azzerati o riparati, comune a FT8, FT4 e Q65
   use decoder_engine_types, only: ft8_signal_evidence
 
@@ -181,6 +182,9 @@ contains
     type(pack77_state), pointer :: codec
     type(fp_line), allocatable :: fpl(:)   ! voce 888
     integer :: nfpl
+    type(rq_entry), allocatable :: rqe(:)   ! voce 915
+    type(rq_line), allocatable :: rql(:)
+    integer :: nrqe,nrql
     real, allocatable :: dd_p2(:)          ! IC8TEM-Claude (9/12, voce 1): residuo all'inizio della passata 2
     call this%initialize()
     associate(dd=>this%dd,dd1=>this%dd1,nutc0=>this%nutc0, &
@@ -489,8 +493,20 @@ contains
       call timer('ft8phase',0)
       call fp_pass(dd,nfa,nfb,nfqso,allmessages,ndecodes,codec,fpl,nfpl,nbm_phase_seconds())
       call timer('ft8phase',1)
+      ! voce 915: chi chiamava CQ da poco; dopo la fase seguita, sull'audio piu' pulito. Non va mai nella memoria della a7
+      allocate(rqe(RQ_MAX),rql(RQ_MAX))
+      call rq_from_env(rqe,nrqe)
+      call rq_pass(dd,rqe,nrqe,[allmessages(1:ndecodes),pack(fpl(1:nfpl)%msg,.not.fpl(1:nfpl)%limite)],     &
+           ndecodes+count(.not.fpl(1:nfpl)%limite),sbase,codec,rql,nrql)
+      do i=1,nrql
+         if(.not.associated(this%callback)) exit
+         xdt=rql(i)%dt-0.5
+         if(emedelay.ne.0) xdt=xdt+2.0
+         call this%callback(10.0,nint(rql(i)%snr),xdt,rql(i)%freq,rql(i)%msg,7,merge(-99.0,1.0,rql(i)%limite),rql(i)%evidence)
+      enddo
       do i=1,nfpl
          if(.not.associated(this%callback)) exit
+         if(fpl(i)%limite .and. rq_near(rql,nrql,fpl(i)%freq,fpl(i)%dt)) cycle   ! voce 915
          xdt=fpl(i)%dt-0.5
          if(emedelay.ne.0) xdt=xdt+2.0
          ! voce 910: -99 = riga al limite, «?» nella riga (decoder_callbacks.f90); non entra nella memoria della a7

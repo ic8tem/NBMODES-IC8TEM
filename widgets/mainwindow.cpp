@@ -10256,6 +10256,8 @@ void MainWindow::readFromStdout()                             //readFromStdout
     bool const lateNoteAfterAp = !lateNote.isEmpty () && m_nbmApf && !decodeContext.diskData
       && !nbm::apTagOf (lateNote).isEmpty ();
     if (!lateNote.isEmpty () && !lateNoteAfterAp) nbmLateNoteDecode (lateNote);
+    if (!lateNote.isEmpty () && !decodeContext.diskData)   // voce 915
+      m_nbmRecentCq.note (QString::fromUtf8 (raw_line), qint64 (decodeContext.periodFrequency));
 #if defined (WSJT_ENABLE_LIVE_AUDIO_TEST)
     Q_EMIT decoderOutputLine (raw_line);
 #endif
