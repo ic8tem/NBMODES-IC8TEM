@@ -8254,7 +8254,8 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     dec_data.params.ncandthin=m_ncandthin;
     // IC8TEM-Claude (7/12, JTDX «DT center»): nella riduzione dei candidati pesa la distanza dal DT medio delle
     // decodifiche (in JTDX lo si scrive a mano; qui segue da solo il DT medio dei periodi FT8), non piu' da DT 0
-    dec_data.params.ndtcenter=qBound (-200, qRound (100. * m_nbmDtCenter), 250);
+    // IC8TEM-Claude (31/12, voce 892): con un file WAV il DT medio dell'ascolto e il cambio di banda di adesso non c'entrano
+    dec_data.params.ndtcenter=m_diskData ? 0 : qBound (-200, qRound (100. * m_nbmDtCenter), 250);
     // IC8TEM-Claude (7/12, voce 54, JTDX «SWL cycles»): con la TX spenta (solo ascolto) valgono i cicli scelti per
     // l'ascolto, se impostati; il regolatore del carico del PC li limita come gli altri
     int const swlCycles = m_settings->value ("NBM/Ft8SwlCycles", 0).toInt ();
@@ -8295,7 +8296,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     dec_data.params.nlasttx=m_nlasttx;
     //ft8md dec_data.params.lforcesync=ui->syncButton->isChecked() && m_mode=="FT8";
     dec_data.params.ndecoderstart=m_ft8DecoderStart;
-    dec_data.params.nsecbandchanged=m_nsecBandChanged; m_nsecBandChanged=0;
+    dec_data.params.nsecbandchanged=m_diskData ? 0 : m_nsecBandChanged; m_nsecBandChanged=0;   // voce 892
     dec_data.params.ndelay=m_delay;
     dec_data.params.nfqso=m_wideGraph->rxFreq();
     dec_data.params.ndepth=m_ndepth;
@@ -22843,7 +22844,6 @@ bool MainWindow::nbmUsesFt8Mtd () const
 
 void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, double trPeriod)
 {
-  if (mode == QLatin1String ("FT4") && m_mode == mode && nbmSensAutoObserve (elapsedMs, trPeriod)) return;   // voce 746
   // IC8TEM-Claude (25/12, voce 791, IC8TEM: «Avviso e basta»): con «FTOL multiplo» sui PC lenti la decodifica puo' finire a
   // TX gia' iniziata. Si dice una volta e decide l'operatore: niente riduzioni, niente decodifiche perse
   if ("Q65" == mode && m_mode == mode && nbmQ65MultiFtol ()
@@ -22857,10 +22857,6 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
     }
   if (!m_nbmAdaptLoad || !m_nbmAdaptLoad->isChecked ()) return;
   if (mode != m_mode || !nbm::adapt_mode (mode)) return;   // voce 191: anche Q65
-  // IC8TEM-Claude (12/12, revisione IU1DOF): decodifica partita prima dell'azzeramento all'accensione del motore
-  // sensibile: girava col livello vecchio e senza motore, non dice niente sul livello 0
-  if (m_nbmLoadResetAtMs && QDateTime::currentMSecsSinceEpoch () - elapsedMs < m_nbmLoadResetAtMs) return;
-  m_nbmLoadResetAtMs = 0;
   // IC8TEM-Claude (22/12, voce 564): le finestre strette del Q65 hanno il loro tempo massimo e si fermano da sole: si
   // giudica solo il resto, se no il regolatore toglierebbe profondita' alla decodifica normale per colpa loro
   if ("Q65" == mode) elapsedMs = qMax<qint64> (0, elapsedMs - m_nbmQ65WindowsMs);
@@ -22941,9 +22937,6 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
   else if (level > before) msg = tr ("PC at its limit (decode %1 s of %2 s available): decoder reduced to %3")
                                    .arg (secs, QLocale {}.toString (budget / 1000., 'f', 1), what);
   else msg = tr ("Headroom available (decode %1 s): decoder raised to %2").arg (secs, what);
-  // IC8TEM-Claude (12/12, registro di IU1DOF: il menu restava spuntato e il motore non girava mai): dal livello 1 in su
-  // l'adattamento sospende il motore sensibile (nbmSensOn); lo si dice nello stesso messaggio
-  if (before == 0 && level > 0 && nbmSensWanted ()) msg += tr (" · sensitive engine paused");
   // IC8TEM-Claude (11/12, voce 191): in Q65 il regolatore toglie solo profondita'; se il PC resta al limite conviene
   // che l'operatore guardi F Tol e Max Drift, che costano di piu' e che il regolatore non tocca mai
   if (q65 && level > before)

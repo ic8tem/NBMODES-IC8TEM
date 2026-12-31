@@ -240,6 +240,11 @@ module decoder_engine
   ! la fase tardiva la legge dal percorso nella variabile d'ambiente NBM_HASHCALLS, senza scriverla.
   logical, save :: nbm_hash_loaded=.false.
   character(len=13), allocatable, save :: nbm_hash_saved(:)
+  ! IC8TEM-Claude (31/12, voce 892): memoria dei nominativi dell'ascolto in aria, messa da parte mentre si leggono file WAV
+  type(pack77_state), allocatable, save :: nbm_air_knowledge
+  logical, save :: nbm_air_hash_loaded=.false.
+  integer(c_int64_t), save :: nbm_disk_input=0
+  integer, save :: nbm_disk_mode=0,nbm_disk_utc=-1,nbm_disk_date=-1
 
   interface
      integer(c_int) function wspr_create(state) bind(C,name='wspr_decoder_create')
@@ -401,6 +406,7 @@ contains
     character(len=600) :: path
     integer :: u,ios,i,st
     if(.not.persist_hash) return
+    if(allocated(nbm_air_knowledge)) return      ! voce 892: i nominativi di un file WAV non vanno nella tabella su disco
     if(.not.allocated(state%calls22)) return
     if(allocated(nbm_hash_saved)) then
        if(size(nbm_hash_saved)==size(state%calls22)) then
@@ -426,6 +432,57 @@ contains
     if(st/=0) return
     nbm_hash_saved=state%calls22
   end subroutine nbm_hash_end
+
+  ! IC8TEM-Claude (31/12, voce 892, IC8TEM: «risultato sempre uguale coi file WAV; in aria resta com'è»). FT8 e FT4 ricordano
+  ! i periodi e i nominativi sentiti prima (AP storico, DT medio, hash): lo stesso file, aperto due volte o dopo un ascolto
+  ! diverso, dava righe diverse. Un file che non segue quello di prima (entro 60 s) parte da memoria vuota; una serie di file
+  ! di fila tiene la memoria, come in aria. I nominativi dell'ascolto si mettono da parte e tornano alla prima decodifica in
+  ! aria; storia dei periodi e DT medio invece ripartono da zero e si rifanno in pochi periodi (prima restavano quelli del file).
+  ! Solo nel decoder del programma (persist_hash): la fase tardiva legge anch'essa un file, ma dal vivo.
+  subroutine nbm_disk_begin(request,utc,again)
+    use decoder_callbacks, only: nbm_period_utc
+    type(attempt_request), intent(in) :: request
+    integer, intent(in) :: utc
+    logical, intent(in) :: again
+    integer :: gap
+    logical :: follows
+    if(.not.persist_hash) return
+    if(request%source==1.and.(request%mode==engine_mode_ft8.or.request%mode==engine_mode_ft4)) then
+       follows=.false.
+       if(allocated(nbm_air_knowledge)) then
+          if(again.or.(request%input_id==nbm_disk_input.and.request%mode==nbm_disk_mode)) return
+          gap=modulo(seconds_of_day(utc)-seconds_of_day(nbm_disk_utc),86400)
+          follows=request%mode==nbm_disk_mode.and.gap>=1.and.gap<=60.and.                              &
+               (request%ft8%date==nbm_disk_date.or.seconds_of_day(utc)<seconds_of_day(nbm_disk_utc))
+       else
+          if(again) return
+          allocate(nbm_air_knowledge)
+          nbm_air_knowledge=session%knowledge
+          nbm_air_hash_loaded=nbm_hash_loaded
+       endif
+       nbm_disk_input=request%input_id
+       nbm_disk_mode=request%mode
+       nbm_disk_utc=utc
+       nbm_disk_date=request%ft8%date
+       if(follows) return
+       call reset_pack77_state(session%knowledge)
+       nbm_hash_loaded=.true.                     ! la tabella su disco cresce ogni giorno: qui non si carica
+    else if(allocated(nbm_air_knowledge)) then
+       session%knowledge=nbm_air_knowledge
+       deallocate(nbm_air_knowledge)
+       nbm_hash_loaded=nbm_air_hash_loaded
+    else
+       return
+    endif
+    call reset_ft8_kernel(session%kernel)
+    call session%ft4%reset()
+    nbm_period_utc=-1                             ! righe gia' note del periodo: con lo stesso orario NB2 non le ridava
+  contains
+    pure integer function seconds_of_day(hms)
+      integer, intent(in) :: hms
+      seconds_of_day=3600*(hms/10000)+60*mod(hms/100,100)+mod(hms,100)
+    end function seconds_of_day
+  end subroutine nbm_disk_begin
 
   logical function valid_handle(handle)
     type(c_ptr), value :: handle
@@ -626,6 +683,7 @@ contains
   end subroutine open_legacy_output
 
   subroutine run_ft4_attempt(options,phase,callback_context,progress)
+    use nbm_srcstat, only: nbm_sens_later
     type(ft4_options), intent(in) :: options
     integer, intent(in) :: phase,progress
     type(decoder_callback_context), intent(in) :: callback_context
@@ -646,6 +704,8 @@ contains
     if(any(session%audio(:72576)/=0)) then
        session%ft4%nknown=0
        session%ft4%only_new=.false.
+       nbm_sens_later=.false.                       ! voce 918
+       if(nbm_blank_enabled()) nbm_sens_later=nbm_blank_copy(session%audio,72576,72576,nb_audio,nb_blk)
        call timer('decft4  ',0)
        call session%ft4%decode(ft4_decoded,session%audio(:72576),options%qso_progress, &
             options%receive_frequency_hz,options%search_low_hz,options%search_high_hz, &
@@ -654,8 +714,8 @@ contains
        ! IC8TEM-Claude (12/12, voce 370, IC8TEM: «prova la proposta 1 su FT4 e Q65»): NB2 «con e senza» come in FT8.
        ! Se nell'audio ci sono impulsi (blocchi da 1,3 ms oltre 5 volte la mediana) un secondo passaggio sulla copia
        ! con gli impulsi azzerati aggiunge solo i messaggi che il primo non aveva. Senza impulsi: nessun passaggio.
-       if(nbm_blank_enabled()) then
-          if(nbm_blank_copy(session%audio,72576,72576,nb_audio,nb_blk)) then
+       if(nbm_sens_later) then
+             nbm_sens_later=.false.
              session%ft4%only_new=.true.
              call timer('ft4nb2  ',0)
              call session%ft4%decode(ft4_decoded,nb_audio(:72576),options%qso_progress, &
@@ -663,7 +723,6 @@ contains
                   options%depth,options%cq_only/=0,options%contest,mycall,hiscall,session%knowledge)
              call timer('ft4nb2  ',1)
              session%ft4%only_new=.false.
-          endif
        endif
     endif
     call set_decode_completion(session%completion,0,session%ft4%decoded,0)
@@ -1638,6 +1697,7 @@ contains
     if(c_associated(session%wspr)) call wspr_reset(session%wspr)
     session%wspr_prepared=.false.
     call reset_pack77_state(session%knowledge)
+    if(allocated(nbm_air_knowledge)) deallocate(nbm_air_knowledge)   ! voce 892
     nbm_hash_loaded=.false.   ! IC8TEM-Claude (12/12): dopo il reset la tabella si ricarica dal disco
     session%input_id=0
     session%input_mode=0
@@ -1660,6 +1720,7 @@ contains
     call session%fst4%destroy()
     if(c_associated(session%wspr)) call wspr_destroy(session%wspr)
     deallocate(session)
+    if(allocated(nbm_air_knowledge)) deallocate(nbm_air_knowledge)   ! voce 892
     nbm_hash_loaded=.false.   ! IC8TEM-Claude (12/12): una sessione nuova ricarica la tabella dal disco
     host_handle=c_null_ptr
     status=ok
@@ -2019,6 +2080,7 @@ contains
        endif
     endif
     if(present(legacy_params)) call params_to_request(legacy_params,request)
+    call nbm_disk_begin(request,context%utc,context%again)
     if(request%mode==engine_mode_jt4) then
        if(request%jt4%deep_search/=0) call load_jt4_calls(session%jt4)
     else if(request%mode==engine_mode_jt65) then
@@ -2111,19 +2173,5 @@ subroutine run_decoder_engine(id2,params,nfsample,completion,progress_generation
   integer(c_int), intent(in) :: nfsample,progress_generation,attempt_no,valid_samples
   integer(c_int64_t), intent(in) :: input_id,analysis_id
   type(decode_completion_result), intent(out) :: completion
-  integer :: nbm_lu,nbm_ios,nbm_sv
-  logical :: nbm_ex
-  ! IC8TEM-Claude (12/12, voce 391): motore sensibile acceso o spento, scritto dalla GUI prima di ogni
-  ! decodifica (MainWindow::nbmWriteDriftConfig). Senza il file resta il valore di partenza (NBM_SENS, di serie 0).
-  inquire(file=trim(temp_dir)//'/nbm_sens.cfg',exist=nbm_ex)
-  if(nbm_ex) then
-     open(newunit=nbm_lu,file=trim(temp_dir)//'/nbm_sens.cfg',status='old',action='read',iostat=nbm_ios)
-     if(nbm_ios.eq.0) then
-        read(nbm_lu,*,iostat=nbm_ios) nbm_sv
-        if(nbm_ios.ne.0) nbm_sv=0
-        close(nbm_lu)
-        call nbm_sens_set(nbm_sv)
-     endif
-  endif
   call engine_host_decode(id2,params,nfsample,completion,progress_generation,input_id,analysis_id,attempt_no,valid_samples)
 end subroutine

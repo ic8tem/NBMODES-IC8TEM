@@ -14,7 +14,7 @@
 module nbm_srcstat
   implicit none
   private
-  public :: nbm_src_note_total, nbm_src_note, nbm_src_write, nbm_last_sens
+  public :: nbm_src_note_total, nbm_src_note, nbm_src_write, nbm_last_sens, nbm_sens_later
   public :: NBM_SRC_B8P1, NBM_SRC_B8P2, NBM_SRC_B8P3, NBM_SRC_LDPC, NBM_SRC_SD, NBM_SRC_S
 
   integer, parameter :: NBM_SRC_B8P1=1, NBM_SRC_B8P2=2, NBM_SRC_B8P3=3, NBM_SRC_LDPC=4, &
@@ -28,6 +28,9 @@ module nbm_srcstat
   ! (solo FT4, ft4_decode): la riga esce con «?» (decoder_callbacks.f90). Un valore per thread.
   logical, save :: nbm_last_sens=.false.
 !$omp threadprivate(nbm_last_sens)
+  ! IC8TEM-Claude (31/12, voce 918): vero mentre FT4 legge l'audio con gli impulsi e poi leggera' quello ripulito (NB2): il motore
+  ! sensibile aspetta il secondo, se no una sua riga col «?» coprirebbe la stessa letta bene dopo
+  logical, save :: nbm_sens_later=.false.
 
 contains
 

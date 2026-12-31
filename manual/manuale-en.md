@@ -170,7 +170,7 @@ If your PC is like the one in the example (Windows 7, 4 GB, 2 cores):
 1. On the first start (and every time the computer or the monitor changes) a window appears where NBMODES says what it found (processor, memory, video card, monitor) and how it adjusted itself: for example how many threads the multithreaded FT8 decoder uses so as not to use too much memory. You can see it again whenever you want with **Help › Adapt to this computer...**. Your choices in the Settings always come first.
 2. Leave **Decode › PC power › Adapt the decoder to the PC's power** on (on by default): it measures how long each decode takes and, if the PC does not finish in time, it lowers sensitivity, cycles or depth by itself; it raises them again when there is time to spare.
 3. Leave **View › Text with FreeType (less CPU, after restart)** ticked (Windows only, on by default since 1.10.0): it draws the characters with much less CPU.
-4. Do not switch the **Sensitive engine (experimental)** on yourself: in FT4 it costs about 45% more CPU. By itself it comes on only if the PC is fast.
+4. The FT4 **Sensitive engine** is no longer a choice: since 1.19 it is always on and costs very little.
 5. Look at **Help › Resources (RAM and CPU)…** now and then: it shows how much memory and processor NBMODES uses.
 6. Close other heavy programs (a browser with many tabs) while you are on the air.
 
@@ -461,7 +461,7 @@ See «Normal view arrangement and small screens» and «Mode and band pills» in
 - **Multi Answer in Q65 Pile-up** (item 677): after the 73 of the DX it goes on at once, a period without decodes counts as a try and the RRR no longer repeats without limit.
 - **Q65 averages and filters** (item 686): a station excluded by the filters gets no automatic answer even when the average finds it.
 
-See «FT8 and FT4 in three steps» and «Sensitive engine (experimental)» in the **Decoding** chapter, «Filters» in the **Colors, notifications and filters** chapter, the **EME** chapter and «HF wideband listening» in the **SDR and wideband listening** chapter.
+See «FT8 and FT4 in three steps» and «Sensitive engine (FT4)» in the **Decoding** chapter, «Filters» in the **Colors, notifications and filters** chapter, the **EME** chapter and «HF wideband listening» in the **SDR and wideband listening** chapter.
 
 ## Radio and audio
 
@@ -884,15 +884,7 @@ Full description in the **The main window** chapter.
 
 ### New: the Sensitive engine
 
-A third decoding engine, **off by default**, for those who want to try for the last weak lines. In FT8 (only with the multithreaded decoder) it tries again the signals that the other decoders did not decode; in FT4 it makes one more pass. Its lines come out with a grey **«?»**: check them before answering.
-
-1. In the listening block (see "The listening block") press **More…**.
-2. In the **Decoding** column:
-3. Tick **Sensitive engine (experimental)**.
-
-In the tests it found 3 more lines in 50 periods in FT8 (CPU about +4%), and about 5 more lines in a thousand in FT4 (CPU about +45%). If the PC cannot keep up, the engine pauses by itself and the bar says «· sensitive engine paused». With the engine off FT8 and FT4 give the same lines as before.
-
-> The same choice is in **☰ › Decode › Sensitive engine (experimental)**.
+In FT4 it tries again the most promising signals that the other decoders did not read. Its lines come out with a grey **«?»**: check them before answering. In 1.10.0 you switched it on yourself; since 1.19 it is **always on**, with no switch. See «Sensitive engine (FT4)».
 
 ### Noise blanker against impulse noise
 
@@ -2700,7 +2692,7 @@ With the Yaesu FTX-1 you can follow two bands at once (MAIN and SUB receivers) w
 
 Only the instance on the radio's operating band transmits; the other one listens. Do not turn on **Enable TX** in both. For more safety turn on **Lock TX between instances** in both, with the same group.
 
-> **Old PCs:** two instances of NBMODES need twice the RAM and CPU. On a PC with 4 GB and 2 cores use the compact view, leave the Sensitive engine off and check in *Help › Resources (RAM and CPU)…* how much RAM and CPU NBMODES and its decoders use.
+> **Old PCs:** two instances of NBMODES need twice the RAM and CPU. On a PC with 4 GB and 2 cores use the compact view and check in *Help › Resources (RAM and CPU)…* how much RAM and CPU NBMODES and its decoders use.
 
 ## Audio
 
@@ -2999,10 +2991,10 @@ Where: in the normal and classic views in the **Receive options** card; in the c
 | FSK441: 2nd decoder (N) | Second FSK441 decoder (N), optional |
 | Only new DXCC or grids on the band | Only new; only new (band) |
 
-The panel (**Receive options**) has three columns: **Decoding** (depth, sensitive engine, **JTDX rc9 front end (experimental)**, **WSJT-X b8 in addition (experimental)**, late phase, AP history, a-priori filter, false decodes, drift recovery, adaptation to the PC, candidate reduction, 2nd FSK441 decoder, MSK144 decoder, SWL, SDR dual listening, radio RX filter), **Signal cleaning** (NB2 with and without, AGCc, NB2 that spares the pings, ZAP carriers, No impulses, FST4 noise blanker) and **Lines to show** (filters, only new, Bypass, CQ/73, worked before, LoTW, band groups, FT8 duplicates). The same entries are in **☰ › Decode**, in the submenus **Signal cleaning**, **Lines to show** and **Meteor scatter**.
+The panel (**Receive options**) has three columns: **Decoding** (depth, **JTDX rc9 front end (experimental)**, **WSJT-X b8 in addition (experimental)**, late phase, AP history, a-priori filter, false decodes, drift recovery, adaptation to the PC, candidate reduction, 2nd FSK441 decoder, MSK144 decoder, SWL, SDR dual listening, radio RX filter), **Signal cleaning** (NB2 with and without, AGCc, NB2 that spares the pings, ZAP carriers, No impulses, FST4 noise blanker) and **Lines to show** (filters, only new, Bypass, CQ/73, worked before, LoTW, band groups, FT8 duplicates). The same entries are in **☰ › Decode**, in the submenus **Signal cleaning**, **Lines to show** and **Meteor scatter**.
 
 
-> **Old PC (Windows 7, 4 GB, 2 cores)**: keep on only the rows with one or two bars. Switch on the rows with three or four bars (sensitive engine, double noise blanker, drift recovery, dual listening) only when you really need them: impulse noise, VHF with drift, signals at the limit.
+> **Old PC (Windows 7, 4 GB, 2 cores)**: keep on only the rows with one or two bars. Switch on the rows with three or four bars (double noise blanker, drift recovery, dual listening) only when you really need them: impulse noise, VHF with drift, signals at the limit.
 
 ## FT8 and FT4 in three steps
 
@@ -3120,7 +3112,7 @@ In the log the **NBM decode load level** lines tell the step (0 = your settings)
 ### Tips for old PCs
 
 - Keep **Adapt the decoder to the PC's power** on and candidate thinning on **Automatic**.
-- Keep the sensitive engine, the double noise blanker and drift recovery off when you do not need them.
+- Keep the double noise blanker and drift recovery off when you do not need them.
 - In **Settings › Extras** the box **Higher priority for NBMODES and its decoders** (off by default) puts NBMODES and the decoder above normal and the late phase below normal: an antivirus scan no longer makes the decodes arrive late. On a PC with 2 cores or fewer only NBMODES is raised, so the CAT programs are not left without CPU.
 - With a TCI radio (SunSDR, ExpertSDR…) **Decode › FT8/FT4: decode only inside the radio RX filter** (off by default) looks for signals only where the radio filter lets something through: less CPU. Careful: with a narrow filter the stations outside it are not decoded. Without a filter reported by the radio it decodes as before.
 - **View › Text with FreeType (less CPU, after restart)** (on by default, Windows only) also makes drawing the window lighter.
@@ -3130,40 +3122,24 @@ In the log the **NBM decode load level** lines tell the step (0 = your settings)
 - Switching off the adaptation «because it removes lines»: without adaptation, on a slow PC the decode arrives late and you lose more QSOs than the lines you gain.
 - Fixing 25% on a fast PC: you lose a few lines for no reason. On a fast PC leave **Automatic**.
 
-## Sensitive engine (experimental)
+## Sensitive engine (FT4)
 
 ### What it is for
 
-It is a third decoding engine, in addition to the usual two. It retries only the signals the others could not decode, with more sensitive parameters. No line you get today is lost: with the engine off FT8 and FT4 give exactly the same lines as before.
+It tries again the FT4 signals the other decoders could not read, with a deeper error correction. No line you had before is lost.
 
 ### Where it is
 
-Listening block › **More…** › **Sensitive engine (experimental)**, or **☰ › Decode › Sensitive engine (experimental)**.
-
-Since 1.14 it is **automatic** by default, and the measured time decides, not the name of the processor. It comes on after 8 FT4 decodes in a row finished within 0.7 seconds. It goes off as soon as one arrives late (over 2 seconds), or after two in a row over 1.5 seconds; it then takes twice as many to come back, so it does not flicker. It needs the **Deep** depth.
-
-If you set or clear the tick yourself, your choice holds. To go back to automatic: **☰ › Decode › PC power › FT4 sensitive engine: automatic**.
+Since 1.19 there is nothing to switch on: it runs by itself when the depth is **Deep**, on old PCs too. The items **Sensitive engine (experimental)** and **FT4 sensitive engine: automatic** are gone, and a choice made earlier no longer counts.
 
 ### How it works
 
-- **FT8**: since 1.14 it does nothing (it used Decodium's superldpc, which has been removed).
-- **FT4**: it makes one extra round, with the third OSD pass also far from your RX frequency (near the RX frequency that pass is already there).
+- At the end of the normal decoding it takes the **4 strongest signals left unread** and retries only those. Before, it searched the whole band again and cost much more.
+- Near the RX frequency that deep correction is already part of the normal decoding.
 - Its lines come out with **«?»** and in grey: they are less certain decodes, to be checked before answering.
+- In FT8 it does nothing: there you have the late phase and the phase-tracking pass.
 
-In tests: FT4 a few more lines per thousand, but CPU about +45%.
-
-### When it pauses by itself
-
-The sensitive engine runs only if the PC can cope. When **Adapt the decoder to the PC's power** has to lighten the decoder (step 1 or higher), the engine pauses:
-
-- in the status bar the regulator message ends with « · sensitive engine paused»;
-- in the log: «Motore sensibile sospeso: PC al limite» (sensitive engine paused: PC at its limit), and then «Motore sensibile ripreso» (sensitive engine resumed) when the regulator goes back to step 0.
-
-The tick in the drop-down stays: the engine starts again by itself. When you switch it on, the regulator starts again from zero, so the engine gets a chance to try at once. If you switch off the adaptation to the PC, the engine never pauses: on a slow PC this is not recommended.
-
-**Example.** IZ7NLJ works FT8 on 6 m with signals at the limit during a weak opening. He switches on the sensitive engine; now and then a grey line with «?» appears. Before answering he checks whether the same station shows up again in the following periods.
-
-> **Old PC**: in FT8 the cost is small, in FT4 it is not (+45% CPU). On a 2-core PC in FT4 leave it off.
+**Example.** IZ7NLJ works FT4 on 6 m during a weak opening. Now and then a grey line with «?» appears. Before answering, IZ7NLJ checks whether the same station shows up again in the following periods.
 
 ## Two experimental options: JTDX rc9 front end and WSJT-X b8 in addition
 
@@ -6881,7 +6857,7 @@ On old PCs (Windows 7, 4 GB of RAM, 2 cores) the typical symptoms are: decodes t
 **What you can do:**
 
 1. Leave **Decode › PC power › FT8 candidate thinning (CL) › Automatic (only when the PC is at its limit)**. On a very slow PC you can fix it at 40 % (in the tests: 13 % less time for 0.2 % fewer lines).
-2. Do not turn on the **Sensitive engine (experimental)** («More…» panel of the listening block): by itself it comes on only on fast PCs, and in FT4 it costs about 45 % more CPU. If you turn it on and the PC cannot cope, it pauses by itself: in the log the line «Motore sensibile sospeso» («sensitive engine paused») appears (in the JTDX view the status bar also says so with « · sensitive engine paused»).
+2. The FT4 **Sensitive engine** needs no switching on or off: since 1.19 it retries only the 4 best signals left unread and costs very little.
 3. Leave **View › Text with FreeType (less CPU, after restart)** on (Windows only, on by default): it draws the characters with much less CPU.
 4. Close the windows you do not use (cluster, chat, maps, wide listening) and the other heavy programs, such as a browser with many tabs.
 5. With a TCI radio try **Settings › Radio › «Audio at 12 kHz»**: the SDR sends a quarter of the data.
@@ -6911,8 +6887,10 @@ Check these causes, from the most frequent:
 
 - **AP lines that appear later.** It is the a-priori filter: AP decodes weaker than the threshold (by default −22 dB) stay in ALL.TXT until a confirmation (PSK Reporter or the same message repeated) shows them with **[PSK]** or **[BIS]**. To see the new ones at once, switch on **Bypass**: they come out in grey with **[BYP]**. Those already held can be shown from the A-priori benchmark window. Lines for you from the station of the QSO in progress always come out at once. Threshold and statistics are in **Tools › Tests and comparisons › A-priori benchmark**.
 - **Lines with «(L)».** They come from the late phase, which reads the audio again during the next period. You can click them like the others.
-- **Lines with «?» in grey.** In FT8/FT4 they come from the Sensitive engine, if you turned it on: they are signals that the other decoders did not read. An RR73, RRR or 73 with only «?» ends the QSO only if it comes from the station you are working and is addressed to you. If you double-click a line with «?», NBMODES treats it as a sure line; the automatic choices ignore it. In meteor scatter modes such as FSK441 uncertain lines come out grey with «?» or «⚠» and do not drive the auto-sequence. Check them before answering.
+- **Lines with «?» in grey.** In FT8/FT4 they come from the Sensitive engine (FT4) and from the late phase: they are signals that the other decoders did not read. An RR73, RRR or 73 with only «?» ends the QSO only if it comes from the station you are working and is addressed to you. If you double-click a line with «?», NBMODES treats it as a sure line; the automatic choices ignore it. In meteor scatter modes such as FSK441 uncertain lines come out grey with «?» or «⚠» and do not drive the auto-sequence. Check them before answering.
 - **Lines with «(L)» and «?» (since 1.19.0).** The late phase has read a callsign that is not in the lists and that you have not heard in the last hour. Such a line used to be thrown away; now it is shown in grey if the message is of the everyday kind, the country exists and the locator lies in that country. It may be a new station or a false decode: wait to see it again before calling. It starts no automatic reply and is not sent to PSK Reporter.
+- **How sure a line is (since 1.19.0).** Rest the mouse on an FT8 or FT4 line: the tooltip says **sure** (read in full by the main decoder), **good** (read by the late phase, «(L)», or with the help of what was already known, «a1», «a2»…) or **at the limit** («?» or «⚠»: check before answering).
+- **FT8 dB (since 1.19.0).** The multithreaded decoder shows the same dB as WSJT-X, within about 1 dB up to +15 and 2 dB above. Before, strong signals came out much too low (a +20 read around zero) and weak ones too high: the reports you send change accordingly.
 - **Lines with «⚠».** With the mouse over them, the tooltip explains: in FT8/FT4 the false decode check judges the line probably false; in the text meteor scatter modes a line with fewer than two callsigns is often noise. The line is only marked, never removed.
 
 ## Window that does not fit the screen
@@ -7081,7 +7059,7 @@ Some lines in **Band Activity** carry a mark that tells which part found them:
 |---|---|
 | **"d"** at the end (AP annotation column) | drift recovery, FT8 only, method of MadModem (IZ6NNH); the tooltip of **Decode › Drift recovery (from 144 MHz)** ends with "Method of MadModem by IZ6NNH" |
 | **"(L)"** in the AP annotation column | FT8/FT4 late phase (two sources: beta8 and MSHV) |
-| **"?"** in grey | Sensitive engine (experimental), FT4 only: one more OSD pass |
+| **"?"** in grey | Sensitive engine, FT4 only: the best unread signals retried with OSD |
 | **★** | FSK441: sum of weak pings, idea from FSK441-PLUS (GW4WND) |
 | **(W)**, **(M)**, **(WM)** | MSK144 (the mark is always there, whatever the choice in **Decode › MSK144 decoders**): line found by the WSJT-X decoder, by the MSHV decoder or by both |
 
@@ -7237,9 +7215,8 @@ Two studies, both on the bench, without secretly changing anything on air:
    synthetic and real WAV files. Result: by default **nothing changes**. From this came the **Sensitive engine
    (experimental)**, in the **"More…"** panel of the listening block. It retries only what
    the other decoders did not find: in FT4 with one more OSD pass (up to 1.13.0 also in FT8, with superldpc). Its lines
-   come out with "?". By default NBMODES decides from the
-   measured time: on when FT4 decodes finish quickly, off when one arrives late. Your own choice always holds; to go back:
-   ☰ › Decode › PC power › **FT4 sensitive engine: automatic**. The engine code is IC8TEM's.
+   come out with "?". Since 1.19 it retries only the 4 best unread
+   signals and is always on, with no switch. The engine code is IC8TEM's.
    **Not taken:** OSD on MSK144 (it gave false lines on real pings), more BP
    iterations (no gain), different LLR scaling (more true lines, but also new false lines).
 

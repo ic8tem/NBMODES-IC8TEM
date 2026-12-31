@@ -3,6 +3,7 @@ module ft8_decode
   use nbm_srcstat, only: nbm_src_note   ! IC8TEM-Claude (6/12): benchmark dei decoder (passate 1-3)
   use nbm_plaus, only: nbm_plaus_ok     ! IC8TEM-Claude (16/12): righe false di b8 in aggiunta
   use nbm_ft8_phase_pass, only: fp_pass,fp_line,FP_MAXNEW   ! voce 888
+  use nbm_ft8_clean, only: clean_signals   ! voce 890
   use nbm_ft8_dxlist, only: dx_pass,dx_result               ! voce 914
   use nbm_ft8_recent_cq, only: rq_from_env,rq_pass,rq_near,rq_entry,rq_line,RQ_MAX   ! voce 915
   use nbm_blank, only: nbm_blank_real   ! voce 370: impulsi azzerati o riparati, comune a FT8, FT4 e Q65
@@ -187,7 +188,13 @@ contains
     type(rq_entry), allocatable :: rqe(:)   ! voce 915
     type(rq_line), allocatable :: rql(:)
     integer :: nrqe,nrql
+    integer, parameter :: NCLEAN=120       ! voce 890
+    character(len=37), allocatable :: shown(:),sure(:),apmsg(:)   ! gia' a video: al limite, sicure, a7 e a8
+    logical :: lclean
+    integer(kind=8) :: kck0,kck1,krate
+    real :: tleft
     real, allocatable :: dd_p2(:)          ! IC8TEM-Claude (9/12, voce 1): residuo all'inizio della passata 2
+    allocate(apmsg(0))
     call this%initialize()
     associate(dd=>this%dd,dd1=>this%dd1,nutc0=>this%nutc0, &
          ndec_early=>this%ndec_early,itone_save=>this%itone_save, &
@@ -456,6 +463,7 @@ contains
                      if(.not.nbm_plaus_ok(msg37)) cycle   ! IC8TEM-Claude (16/12): come sopra
                   endif
                   call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
+                  apmsg=[character(len=37) :: apmsg,msg37]   ! voce 890
                   call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
                else if(.not.this%extra_mode) then
                   call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
@@ -483,6 +491,7 @@ contains
             if(plog.lt.-147.0) qual=0.16
             call this%callback(sync,nsnr,xdt,fbest,msg37,iaptype,qual,evidence)
             call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in the a7 table
+            apmsg=[character(len=37) :: apmsg,msg37]   ! voce 890
             la8=.false.                          ! voce 914: il DX e' gia' letto
          endif
       endif
@@ -493,6 +502,7 @@ contains
    if(nzhsym.eq.50 .and. .not.nagain .and. .not.this%extra_mode .and. ndepth.ge.3 .and.                 &
         ncontest.ne.6 .and. ncontest.ne.7 .and. nbm_phase_seconds().gt.0.) then
       allocate(fpl(FP_MAXNEW))
+      call system_clock(kck0,krate)          ! voce 890
       call timer('ft8phase',0)
       call fp_pass(dd,nfa,nfb,nfqso,allmessages,ndecodes,codec,fpl,nfpl,nbm_phase_seconds(),apsym2(1:27))
       call timer('ft8phase',1)
@@ -531,6 +541,78 @@ contains
       enddo
       if(ndx.gt.0 .and. associated(this%callback)) call this%callback(10.0,nint(dxr%snr),dxr%dt-0.5+       &
            merge(2.0,0.0,emedelay.ne.0),dxr%freq,dxr%msg,20,merge(1.0,-99.0,ndx.eq.2),dxr%evidence)
+      ! IC8TEM-Claude (31/12, voce 890, IC8TEM: «segnali sovrapposti: sottrazione più precisa»): l'audio originale si ripulisce da
+      ! capo da tutti i segnali letti, stimati di nuovo uno senza gli altri (nbm_ft8_clean), e li' si rifanno un giro normale e la
+      ! fase seguita. Escono solo righe nuove: quelle di sopra sono gia' uscite. Il tempo e' quello che resta dei secondi concessi
+      ! alla voce 888; oltre NCLEAN segnali (0,6 MB l'uno) non si fa.
+      call system_clock(kck1)
+      if(nbm_phase_seconds()-real(kck1-kck0)/real(krate).gt.0.5 .and. ndecodes+nfpl.le.NCLEAN .and. associated(this%callback)) then
+         call timer('ft8clean',0)
+         do i=1,nfpl                          ! anche le righe della fase seguita si tolgono, e non escono due volte
+            if(fpl(i)%limite) cycle
+            if(any(allmessages(1:ndecodes).eq.fpl(i)%msg)) cycle
+            ndecodes=ndecodes+1
+            allmessages(ndecodes)=fpl(i)%msg
+            f1_save(ndecodes)=fpl(i)%freq
+            xdt_save(ndecodes)=fpl(i)%dt
+            itone_save(1:NN,ndecodes)=fpl(i)%itone
+         enddo
+         dd=iwave
+         call clean_signals(dd,ndecodes,itone_save,f1_save,xdt_save,2,kck0+int(0.9*nbm_phase_seconds()*real(krate),8),lclean)
+         call timer('ft8clean',1)
+         ! gia' a video, ma non tolte dall'audio: DX (914), CQ recenti (915), a7 e a8. Una riga al limite letta bene qui esce sicura
+         sure=[character(len=37) :: pack([dxr%msg],[ndx.eq.2]),pack(rql(1:nrql)%msg,.not.rql(1:nrql)%limite),apmsg]
+         shown=[character(len=37) :: pack(fpl(1:nfpl)%msg,fpl(1:nfpl)%limite),pack([dxr%msg],[ndx.gt.0]),rql(1:nrql)%msg,apmsg]
+         call timer('ft8extra',0)
+         newdat=.true.
+         maxc=MAXCAND
+         call sync8(dd,NPTS,ifa,ifb,1.3,nfqso,maxc,candidate,ncand,sbase)
+         do icand=1,merge(ncand,0,lclean)     ! tempo finito a meta' pulizia: l'audio non serve
+            call system_clock(kck1)
+            if(real(kck1-kck0)/real(krate).gt.nbm_phase_seconds()) exit
+            sync=candidate(3,icand)
+            f1=candidate(1,icand)
+            xdt=candidate(2,icand)
+            xbase=10.0**(0.1*(sbase(nint(f1/3.125))-40.0))
+            msg37='                                     '
+            call ft8b(dd,newdat,nQSOProgress,nfqso,nftx,ndepth,nzhsym,lft8apon,  &
+                 lapcqonly,napwid,.true.,nagain,ncontest,2,iaptype,mycall12,   &
+                 hiscall12,f1,xdt,xbase,apsym2,aph10,nharderrors,dmin,          &
+                 nbadcrc,iappass,msg37,xsnr,itone,codec,evidence)
+            if(nbadcrc.ne.0 .or. ndecodes.ge.MAX_EARLY) cycle
+            if(any(allmessages(1:ndecodes).eq.msg37)) cycle
+            ndecodes=ndecodes+1
+            allmessages(ndecodes)=msg37
+            f1_save(ndecodes)=f1
+            xdt_save(ndecodes)=xdt
+            itone_save(1:NN,ndecodes)=itone
+            if(any(sure.eq.msg37)) cycle
+            xdt=xdt-0.5
+            if(emedelay.ne.0) xdt=xdt+2.0
+            call this%callback(sync,nint(xsnr),xdt,f1,msg37,iaptype,1.0-(nharderrors+dmin)/60.0,evidence)
+            call ft8_a7_save(jseq,xdt,f1,msg37)
+         enddo
+         call timer('ft8extra',1)
+         call system_clock(kck1)
+         tleft=nbm_phase_seconds()-real(kck1-kck0)/real(krate)
+         if(lclean .and. tleft.gt.0.05) then
+            call timer('ft8phas2',0)
+            call fp_pass(dd,nfa,nfb,nfqso,allmessages,ndecodes,codec,fpl,nfpl,tleft,apsym2(1:27))
+            call timer('ft8phas2',1)
+            do i=1,nfpl
+               if(any(sure.eq.fpl(i)%msg)) cycle
+               if(fpl(i)%limite) then            ! dubbia: mai due volte, ne' sopra un segnale gia' letto dalle voci 914 e 915
+                  if(any(shown.eq.fpl(i)%msg) .or. rq_near(rql,nrql,fpl(i)%freq,fpl(i)%dt)) cycle
+                  if(ndx.gt.0 .and. abs(dxr%freq-fpl(i)%freq).lt.4. .and. abs(dxr%dt-fpl(i)%dt).lt.0.2) cycle
+               endif
+               xdt=fpl(i)%dt-0.5
+               if(emedelay.ne.0) xdt=xdt+2.0
+               call this%callback(fpl(i)%sync,nint(fpl(i)%snr),xdt,fpl(i)%freq,fpl(i)%msg,0,              &
+                    merge(-99.0,1.0,fpl(i)%limite),fpl(i)%evidence)
+               if(.not.fpl(i)%limite) call ft8_a7_save(jseq,xdt,fpl(i)%freq,fpl(i)%msg)
+            enddo
+         endif
+      endif
    endif
 
    end associate

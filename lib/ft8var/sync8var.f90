@@ -1,19 +1,19 @@
 subroutine sync8var(residual,nfa,nfb,syncmin,nfqso,candidate,ncand,jzb,jzt,ipass, &
-     lqsothread,ncandthin,ndtcenter,progress_generation)
+     lqsothread,lqso,ncandthin,ndtcenter,progress_generation)
 
   use iso_fortran_env, only: int64
 !$ use omp_lib, only: omp_get_thread_num
   use ft8_mtd_residual, only: mtd_coarse_snapshot,mtd_coarse_team_size
   use ft8_coarse_cache, only: coarse_cache_lookup,coarse_cache_store
   use ft8_coarse_sync, only: cooperative_first_pass
-  use ft8_mod1, only : windowx,facx,icos7,lagcc,lagccbail,nfawide,nfbwide
+  use ft8_mod1, only : rx_zone_hz,rx_near_hz,windowx,facx,icos7,lagcc,lagccbail,nfawide,nfbwide
   use decode_completion_module, only : write_decode_progress
   real, target, intent(in) :: residual(180000)
   include 'ft8_params.f90'
   complex cx(0:NH1)
   real, allocatable, save :: s(:,:)
   !$omp threadprivate(s)
-  real x(NFFT1),sync2d(NH1,jzb:jzt),red(NH1),candidate0(5,450),candidate(4,460),tall(30),freq,rcandthin,dtcenter
+  real x(NFFT1),sync2d(NH1,jzb:jzt),red(NH1),candidate0(5,450),candidate(4,510),tall(30),freq,rcandthin,dtcenter
   real candidate_sync(450),baseline_sum
   real signal_a(NH1),signal_b(NH1),signal_c(NH1),signal_cq(NH1)
   real baseline_a(NH1),baseline_b(NH1),baseline_c(NH1),baseline_cq(NH1)
@@ -27,6 +27,7 @@ subroutine sync8var(residual,nfa,nfb,syncmin,nfqso,candidate,ncand,jzb,jzt,ipass
   integer, intent(in) :: nfa,nfb,nfqso,jzb,jzt,ipass,ncandthin,ndtcenter,progress_generation
   logical(1) syncq(NH1,jzb:jzt),redcq(NH1),lcq,lcq2,lpass1,lpass2
   logical(1), intent(in) :: lqsothread
+  logical, intent(in) :: lqso              ! voce 893: c'e' un DX nella casella
   equivalence (x,cx)
 
 ! Compute symbol spectra, stepping by NSTEP steps.  
@@ -365,6 +366,28 @@ subroutine sync8var(residual,nfa,nfb,syncmin,nfqso,candidate,ncand,jzb,jzt,ipass
     k=k+1; ncandfqso=ncandfqso+1
   endif
 
+! IC8TEM-Claude (31/12, voce 893): in QSO vanno in testa anche i segnali fra 3 e 10 Hz dalla RX (il DX di solito non e' al
+! centro esatto), preceduti dai vicini piu' forti di loro: letti prima di togliere il vicino uscivano con dB sbagliati e «?».
+! Restano pure al loro posto: se qui non si leggono si riprovano la', quando i segnali forti sono gia' tolti
+  if(lqsothread .and. lqso) then
+    ilast=ncand+1                          ! il piu' debole della zona
+    do i=1,ncand
+      j=indx(i)
+      if(abs(candidate0(1,j)-nfqso).le.3.0 .or. abs(candidate0(1,j)-nfqso).gt.rx_zone_hz) cycle
+      if(candidate0(3,j).lt.syncmin) cycle
+      ilast=i
+      exit
+    enddo
+    do i=ncand,ilast,-1
+      j=indx(i)
+      if(k.gt.510) exit
+      if(abs(candidate0(1,j)-nfqso).le.3.0 .or. abs(candidate0(1,j)-nfqso).gt.rx_near_hz) cycle
+      if(candidate0(3,j).lt.syncmin) cycle
+      candidate(1:4,k)=candidate0(1:4,j)
+      k=k+1; ncandfqso=ncandfqso+1
+    enddo
+  endif
+
   do i=ncand,1,-1
     j=indx(i)
     if(abs(candidate0(1,j)-nfqso).gt.3.0) then; syncmin1=syncmin; else; syncmin1=1.1; endif
@@ -372,7 +395,7 @@ subroutine sync8var(residual,nfa,nfb,syncmin,nfqso,candidate,ncand,jzb,jzt,ipass
       candidate(1,k)=candidate0(1,j); candidate(2,k)=candidate0(2,j)
       candidate(3,k)=candidate0(3,j); candidate(4,k)=candidate0(4,j)
       k=k+1
-      if(k.gt.460) exit 
+      if(k.gt.510) exit 
     endif
   enddo
   ncand=k-1

@@ -412,10 +412,10 @@ void MainWindow::nbmMenuTree ()
                    act ("nbmActOnlyNew"), act ("nbmActHideB4"), act ("nbmActOnlyLotw"), act ("nbmActLotwOptions"), act ("nbmActWorkedByGroup"),
                    ui->actionHide_FT8_dupe_messages, act ("nbmActHidePartialTx")});   // voce 465: TX interrotte (JTDX)
   auto * decPc = newSub (ui->menuDecode, "nbmMenuPcPower", tr ("PC power"));
-  place (decPc, {act ("nbmActFt8Light"), m_nbmAdaptLoad, act ("nbmActSensitiveAuto"), sub ("nbmMenuThinning")});   // voce 742: leggero o pieno
+  place (decPc, {act ("nbmActFt8Light"), m_nbmAdaptLoad, sub ("nbmMenuThinning")});   // voce 742: leggero o pieno
   place (ui->menuDecode, {ui->menuMode->menuAction (), SEP,
                           ui->actionQuickDecode, ui->actionMediumDecode, ui->actionDeepestDecode, SEP,
-                          act ("nbmActSensitive"), act ("nbmActRc9"), act ("nbmActB8Extra"), m_nbmLateAct, ui->actionReduce_false_decodes, act ("nbmActDriftRecovery"),
+                          act ("nbmActRc9"), act ("nbmActB8Extra"), m_nbmLateAct, ui->actionReduce_false_decodes, act ("nbmActDriftRecovery"),
                           sub ("nbmMenuDriftMax"), act ("nbmActDualSdr"), act ("nbmActRigRxBw"), SEP,
                           ui->menuParameters->menuAction (), decAp->menuAction (), decMs->menuAction (), decPc->menuAction (), SEP,
                           decClean->menuAction (), decRows->menuAction (), SEP,

@@ -934,13 +934,6 @@ target_link_libraries (test_nbm_decode_load Qt5::Test)
 add_test (NAME test_nbm_decode_load COMMAND test_nbm_decode_load)
 set_tests_properties (test_nbm_decode_load PROPERTIES TIMEOUT 30)
 
-# IC8TEM-Claude (24/12, voce 746): motore sensibile FT4 acceso da solo sui PC veloci
-add_executable (test_nbm_sens_auto test_nbm_sens_auto.cpp)
-target_include_directories (test_nbm_sens_auto PRIVATE ${CMAKE_SOURCE_DIR})
-target_link_libraries (test_nbm_sens_auto Qt5::Test)
-add_test (NAME test_nbm_sens_auto COMMAND test_nbm_sens_auto)
-set_tests_properties (test_nbm_sens_auto PROPERTIES TIMEOUT 30)
-
 # IC8TEM-Claude (5/12, B2/V9): coppie RX/TX crossband (QO-100, RS-44, 160 m Asia) e campi ADIF per LoTW
 add_executable (test_nbm_crossband test_nbm_crossband.cpp ${CMAKE_SOURCE_DIR}/logbook/AdifQso.cpp)
 target_include_directories (test_nbm_crossband PRIVATE ${CMAKE_SOURCE_DIR})
@@ -1015,6 +1008,20 @@ target_include_directories (test_nbm_late_batch PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_late_batch Qt5::Test)
 add_test (NAME test_nbm_late_batch COMMAND test_nbm_late_batch)
 set_tests_properties (test_nbm_late_batch PROPERTIES TIMEOUT 60)
+
+# IC8TEM-Claude (31/12, voce 894): filtro a somme mobili della sottrazione FT8 e FT4 di MSHV
+add_executable (test_nbm_sliding_lowpass test_nbm_sliding_lowpass.cpp)
+target_include_directories (test_nbm_sliding_lowpass PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_sliding_lowpass Qt5::Test)
+add_test (NAME test_nbm_sliding_lowpass COMMAND test_nbm_sliding_lowpass)
+set_tests_properties (test_nbm_sliding_lowpass PROPERTIES TIMEOUT 60)
+
+# IC8TEM-Claude (31/12, voce 920): sicurezza della riga nel fumetto
+add_executable (test_nbm_row_confidence test_nbm_row_confidence.cpp)
+target_include_directories (test_nbm_row_confidence PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_row_confidence Qt5::Test)
+add_test (NAME test_nbm_row_confidence COMMAND test_nbm_row_confidence)
+set_tests_properties (test_nbm_row_confidence PROPERTIES TIMEOUT 60)
 
 # NBMODES-IC8TEM (voce 915, 31/12): elenco di chi ha chiamato CQ da poco
 add_executable (test_nbm_recent_cq test_nbm_recent_cq.cpp)
@@ -2946,6 +2953,12 @@ add_dependencies (test_nbm_iq_source soapy8_finta)
 target_compile_definitions (test_nbm_iq_source PRIVATE FAKE_SOAPY_DIR="${CMAKE_CURRENT_BINARY_DIR}/sdr_finte/soapy8")
 include (NbmSdrHpsdr.cmake)
 
+# IC8TEM-Claude (31/12, voce 896): conto delle righe del confronto notturno (serve node; senza, la prova non c'e')
+find_program (NBM_NODE_EXECUTABLE node HINTS "C:/Program Files/nodejs")   # nel guscio di MSYS2 il PATH di Windows non c'e'
+if (NBM_NODE_EXECUTABLE)
+  add_test (NAME test_nbm_confronto_notturno COMMAND ${NBM_NODE_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/confronto-notturno/prova.js)
+  set_tests_properties (test_nbm_confronto_notturno PROPERTIES TIMEOUT 60)
+endif ()
 # IC8TEM-Claude (31/12, voce 882): configurazioni di WSJT-X importate come profili completi
 add_executable (test_nbm_wsjtx_profiles test_nbm_wsjtx_profiles.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
 target_include_directories (test_nbm_wsjtx_profiles PRIVATE ${CMAKE_SOURCE_DIR})

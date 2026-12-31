@@ -36,15 +36,15 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 **Decoder FT8** (IC8TEM: «fammi 16 domande per ottimizzazione e miglioramento decoder ft8»). Priorità: «Più segnali deboli», fino al 25% di CPU in più sui PC veloci, niente in più sui PC vecchi. Ogni voce entra solo con righe vere in più e nessuna falsa in più, misurate.
 
 - **[1.19, FATTA il 30/12, non provata in aria] 888**, metrica di Bessel in aggiunta alla fase tardiva, automatica sui PC veloci (dalla 762).
-- **[DA FARE] 889**, fase tardiva anche sull'audio ripulito: altre misure, poi decide IC8TEM (dalla 762).
-- **[DA FARE] 890**, segnali sovrapposti: sottrazione più precisa, studio e misure.
+- **[MISURATA il 31/12, decide IC8TEM] 889**, fase tardiva anche sull'audio ripulito: altre misure, poi decide IC8TEM (dalla 762).
+- **[1.19, FATTA il 31/12 col tempo di oggi; il tempo in più lo decide IC8TEM] 890**, segnali sovrapposti: sottrazione più precisa, studio e misure.
 - **[DA FARE] 763**, passaggio coerente: si comincia dal QO-100.
 - **[1.19, FATTA il 31/12, non provata in aria] 891**, nominativo mai sentito trovato dalla fase tardiva: riga con «?», se il formato e il paese sono veri, mai nelle risposte automatiche.
-- **[DA FARE] 892**, risultato sempre uguale coi file WAV; in aria resta com'è (la 690).
-- **[DA FARE] 893**, durante un QSO si legge prima la zona attorno alla frequenza RX, stesse righe in tutto.
-- **[DA FARE] 894**, PC a 2 core: MSHV della fase tardiva salta dove il segnale è già stato letto, senza spegnersi mai e senza perdere righe.
-- **[DA FARE] 895**, dB uguali a WSJT-X.
-- **[DA FARE] 896**, confronto di notte fra una versione e la precedente sulle stesse registrazioni. **897**, registrazioni da raccogliere: 6 metri in sporadico e QO-100.
+- **[1.19, FATTA il 31/12, non provata in aria] 892**, risultato sempre uguale coi file WAV; in aria resta com'è (la 690).
+- **[1.19, FATTA il 31/12, non provata in aria] 893**, durante un QSO si legge prima la zona attorno alla frequenza RX, stesse righe in tutto.
+- **[1.19, FATTA il 31/12, non provata in aria; fatta in altro modo] 894**, PC a 2 core: MSHV della fase tardiva salta dove il segnale è già stato letto, senza spegnersi mai e senza perdere righe.
+- **[1.19, FATTA il 31/12, non provata in aria] 895**, dB uguali a WSJT-X.
+- **[1.19, FATTA il 31/12] 896**, confronto di notte fra una versione e la precedente sulle stesse registrazioni. **897**, registrazioni da raccogliere: 6 metri in sporadico e QO-100.
 - Risposto no: media FT8 su più periodi, recupero del drift più esteso, righe (L) spostate nel loro periodo.
 
 **Meteor scatter** (IC8TEM: «fammi 16 domande per migliore decodifica msk144 e fsk441»). Priorità: «Più ping deboli». Le prove entrano solo con righe vere in più e nessuna falsa in più.
@@ -71,9 +71,9 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[1.19, FATTA in FT8] 915**, nominativi letti senza dubbi negli ultimi minuti sulla stessa banda: aiuto quando richiamano CQ. Sigla «a7 (L)», al limite grigia con «?».
 - **[1.19, FATTA in FT8] 916**, messaggi al limite: più controlli insieme (distanza dal segnale, formato, paese e locatore coerenti). Righe false in più accettate: nessuna.
 - **[1.19, FATTA in FT8] 917**, passo profondo nella fase tardiva, righe con (L): prima chi chiama me e la zona della frequenza RX, poi i più forti. PC a 2 core: resta solo vicino alla frequenza RX.
-- **[DA FARE] 918**, FT4: motore sensibile più leggero, solo sui segnali più promettenti, sempre automatico.
+- **[1.19, FATTA il 31/12, non provata in aria] 918**, FT4: motore sensibile più leggero, solo sui segnali più promettenti, sempre automatico. Con la 861 aggiunge solo 2 righe su 1130 periodi: IC8TEM decide se tenerlo.
 - **[1.19, FATTA il 31/12, non provata in aria] 919**, le migliorie che funzionano in FT8 e FT4 provate anche in MSK144: entra il passo profondo di correzione in coda alla fase mobile, col controllo dei falsi. La fase seguita c'era già (828), la metrica di Bessel no (823).
-- **[DA FARE] 920**, sicurezza della riga («sicura», «buona», «al limite») nel fumetto della riga.
+- **[1.19, FATTA il 31/12, da guardare a video] 920**, sicurezza della riga («sicura», «buona», «al limite») nel fumetto della riga.
 - Conti più veloci nella correzione: solo se le righe restano identiche.
 
 ## Dopo la 1.17.0

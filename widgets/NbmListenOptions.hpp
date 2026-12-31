@@ -19,7 +19,7 @@ namespace nbm
     enum Id
       {
         // decodifica
-        Depth, Sensitive, Rc9Jtdx, B8Extra, LatePhase, ApHistory, ApFilter, ReduceFalse, Drift, DriftMax, AdaptLoad, CandThin,
+        Depth, Rc9Jtdx, B8Extra, LatePhase, ApHistory, ApFilter, ReduceFalse, Drift, DriftMax, AdaptLoad, CandThin,
         Fsk441SecondDecoder, MskDecoders, Swl, DualSdr, RigRxFilter,
         // pulizia del segnale
         Nb2, Nb2Pings, Zap, Agcc, NoClicks, Fst4Blanker,
@@ -44,7 +44,7 @@ namespace nbm
       switch (id)
         {
         case Depth: return depth;
-        case Sensitive: case LatePhase: case RigRxFilter: return ft;
+        case LatePhase: case RigRxFilter: return ft;
         case ApFilter: return {"FT8", "FT4", "Q65", "JT65", "FST4"};   // voce 646: dove il decoder segna a1...a9 e q1...q5
         case Rc9Jtdx: case B8Extra:   // voce 439: solo FT8 multithread
         case ApFt8: case HideApInfo:

@@ -33,6 +33,8 @@ module ft8_mod1
        apsymdxns732(77),apsymmynsrrr(77),idtonedxcns73(58),               &
        idtonefox73(58),idtonespec(58),nintcount
   integer, parameter :: mrr73(19)=2*PACK77_TYPE1_RR73_TAIL-1
+  real, parameter :: rx_zone_hz=10.0          ! voce 893: zona attorno alla RX letta per prima in QSO
+  real, parameter :: rx_near_hz=60.0          ! e i segnali piu' forti che le stanno addosso (un FT8 e' largo 50 Hz)
   integer*1 gen(91,174)
   logical one(0:511,0:8),first_osd
   logical, private :: lqsomsgdcd=.false.

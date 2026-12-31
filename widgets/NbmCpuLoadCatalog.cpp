@@ -53,9 +53,6 @@ namespace nbm
          nullptr},
 
         // --- decoder ---
-        {"sens", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Sensitive engine (experimental)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding"),
-         QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FT4; it pauses by itself when the PC is at its limit"),
-         5, 0, false, true, true, {}, 0, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FT4: about 45% more.")},
         {"rc9", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "JTDX rc9 front end (experimental)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every FT8 multithread decode; it pauses by itself when the PC is at its limit"),
          2, 1, false, false, false, {}, 0, nullptr},

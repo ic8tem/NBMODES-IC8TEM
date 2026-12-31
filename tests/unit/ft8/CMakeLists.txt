@@ -240,6 +240,41 @@ target_compile_options (test_nbm_ft8_recent_cq PRIVATE
 add_test (NAME test_nbm_ft8_recent_cq COMMAND test_nbm_ft8_recent_cq)
 set_tests_properties (test_nbm_ft8_recent_cq PROPERTIES TIMEOUT 120)
 
+# IC8TEM-Claude (31/12, voce 893): in QSO la zona RX si legge per prima, il resto della lista non cambia
+add_executable (test_ft8_rx_zone_first
+  test_ft8_rx_zone_first.f90)
+target_include_directories (test_ft8_rx_zone_first PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_ft8_rx_zone_first)
+add_test (NAME test_ft8_rx_zone_first COMMAND test_ft8_rx_zone_first)
+set_tests_properties (test_ft8_rx_zone_first PROPERTIES TIMEOUT 120)
+
+# IC8TEM-Claude (31/12, voce 895): dB del multithread come in WSJT-X
+add_executable (test_nbm_ft8_snr
+  test_nbm_ft8_snr.f90)
+target_include_directories (test_nbm_ft8_snr PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft8_snr)
+add_test (NAME test_nbm_ft8_snr COMMAND test_nbm_ft8_snr)
+set_tests_properties (test_nbm_ft8_snr PROPERTIES TIMEOUT 60)
+
+# IC8TEM-Claude (31/12, voce 890): segnali sovrapposti tolti insieme dall'audio originale
+add_executable (test_nbm_ft8_clean
+  test_nbm_ft8_clean.f90)
+target_include_directories (test_nbm_ft8_clean PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft8_clean)
+target_compile_options (test_nbm_ft8_clean PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft8_clean COMMAND test_nbm_ft8_clean)
+set_tests_properties (test_nbm_ft8_clean PROPERTIES TIMEOUT 60)
+
+# IC8TEM-Claude (31/12, voce 918): elenco dei segnali FT4 non letti che il motore sensibile riprova
+add_executable (test_nbm_ft4_sens
+  test_nbm_ft4_sens.f90)
+target_include_directories (test_nbm_ft4_sens PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft4_sens)
+target_compile_options (test_nbm_ft4_sens PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft4_sens COMMAND test_nbm_ft4_sens)
+set_tests_properties (test_nbm_ft4_sens PROPERTIES TIMEOUT 60)
 # NBMODES-IC8TEM (voci 861 e 911, 31/12): FT4, passaggio a fase seguita per i segnali deboli
 add_executable (test_nbm_ft4_phase
   test_nbm_ft4_phase.f90)
