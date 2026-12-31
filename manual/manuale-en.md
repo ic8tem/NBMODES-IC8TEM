@@ -1344,6 +1344,9 @@ file. Up to 3.x the log is in MySQL: use **From CQRLOG…** with CQRLOG open or,
 > be wrong: remove those QSOs from the log before importing them again, otherwise you will find them twice. From Log4OM the frequency was wrong (14074 MHz instead
 > of 14.074): importing again makes no duplicates, but the QSOs already in the log keep the old frequency.
 
+QSOs without a band take it from the frequency (since 1.19.0). If the frequency is missing too the QSO is skipped, and the final
+message says how many there are.
+
 Below there is **Use the ADIF of another program without copying it…**: NBMODES reads the log of WSJT-X, JTDX, MSHV or
 of your station and counts it for «worked before», without bringing it into its own log. It is a choice: if you do not need
 it, leave it alone. See **Log and LoTW** in the settings chapter.

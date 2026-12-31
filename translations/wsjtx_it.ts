@@ -43772,6 +43772,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
         <source>Settings of the past days…</source>
         <translation>Impostazioni dei giorni scorsi…</translation>
     </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>saltati, senza banda e senza frequenza: %1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::CpuLoadPage</name>

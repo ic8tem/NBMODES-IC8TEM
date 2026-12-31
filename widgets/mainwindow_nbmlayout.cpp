@@ -16743,7 +16743,9 @@ void MainWindow::nbmImportQsosFrom (int kind, QString const& path, std::function
                                        tr ("From %1\n\nQSOs read: %2\nimported into the NBMODES log: %3\nskipped (no callsign or date): %4\n\nThe source was opened read-only.")
                                        .arg (r.source).arg (r.read).arg (r.written).arg (r.skipped)
                                        // IC8TEM-Claude (7/12): i QSO gia' presenti non si riscrivono (somma senza doppioni)
-                                       + QStringLiteral ("\n") + tr ("already in the NBMODES log, not written again: %1").arg (r.duplicates));
+                                       + QStringLiteral ("\n") + tr ("already in the NBMODES log, not written again: %1").arg (r.duplicates)
+                                       // IC8TEM-Claude (31/12, voce 881)
+                                       + (r.noBand ? QStringLiteral ("\n") + tr ("skipped, without band and frequency: %1").arg (r.noBand) : QString {}));
     });
   auto const stop = m_nbmImportStop;
   // revisione: non il pool comune (2 thread su un PC a 2 core, usato anche dalla decodifica veloce e dalla fase tardiva):

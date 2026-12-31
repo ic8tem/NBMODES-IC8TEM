@@ -24,7 +24,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[DA FARE] 877**, Fox: la risposta debole di chi è già in QSO passa subito (la 701).
 - **[DA FARE] 878**, importazione dei colori da JTDX: il verde di serie si corregge nei temi scuri. **879**, «Colori di serie» uguali alla prima installazione.
 - **[DA FARE] 880**, vista JTDX stretta: resta il livello audio.
-- **[DA FARE] 881**, importazione da Log4OM senza banda: si ricava dalla frequenza; senza frequenza il QSO si salta e si conta.
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 881**, importazione da Log4OM senza banda: si ricava dalla frequenza; senza frequenza il QSO si salta e si conta.
 - **[DA FARE] 882**, configurazioni di WSJT-X importate come profili completi, scelte da un elenco.
 - **[DA FARE] 883**, linguetta della banda larga cambiata in TX: avviso, e cambio da solo a fine trasmissione.
 - **[DA FARE] 884**, slot ridotti con un RR73 ancora da mandare: prima l'RR73, poi scendono (il caso XFAIL di `test_nbm_multianswer_sim`).

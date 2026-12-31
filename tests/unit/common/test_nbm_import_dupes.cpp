@@ -17,7 +17,9 @@ private Q_SLOTS:
     QCOMPARE (nbm::qsoKey ("<call:5>i0abc <qso_date:8>20261202 <time_on:4>1805 <band:2>2M <mode:4>MFSK <submode:3>FT4"),
               QStringLiteral ("I0ABC|2m|FT4|20261202|1805"));
     QCOMPARE (nbm::qsoKey ("<CALL:5>I0ABC <QSO_DATE:8>20261202 <TIME_ON:4>1805 <FREQ:10>144.174000 <MODE:3>FT8"),
-              QStringLiteral ("I0ABC|144.2|FT8|20261202|1805"));
+              QStringLiteral ("I0ABC|2m|FT8|20261202|1805"));   // voce 881: senza banda, quella della frequenza
+    QCOMPARE (nbm::qsoKey ("<CALL:5>I0ABC <QSO_DATE:8>20261202 <TIME_ON:4>1805 <FREQ:9>15.500000 <MODE:3>FT8"),
+              QStringLiteral ("I0ABC|15.5|FT8|20261202|1805"));   // fuori da ogni banda: la frequenza a 100 kHz
     QVERIFY (nbm::qsoKey ("<CALL:5>I0ABC <MODE:3>FT8").isEmpty ());
   }
   void sumsWithoutDuplicates ()
