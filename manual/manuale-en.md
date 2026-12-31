@@ -3620,7 +3620,7 @@ JTAlert, GridTracker and the other programs connected via UDP receive the NBMODE
 - **Do not send low-confidence (?) decodes over UDP**: lines with «?» are shown in NBMODES but are not sent via UDP;
 - **Send over UDP only CQ and messages to me**: only CQs (and QRZ) and the messages with your callsign are sent; the other decodes stay in NBMODES.
 
-The lines that a **Hide** choice or a **keyword** removes from Band Activity are not sent via UDP, not even those for you.
+The lines that a **Hide** choice or a **keyword** removes from Band Activity are sent via UDP all the same (since 1.19.0): the filters only change what you see in NBMODES. The lines removed by **Reduce false decodes** are not sent.
 
 ### Common mistakes
 

@@ -4949,7 +4949,11 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile, b
 
   auto filterResult = MessageFilterLogic::evaluateMSK144(decodedtext, ctx, &m_logBook);
   if (filterResult.filtered) filtered = true;
-  if (filterResult.shouldReturn) return;
+  if (filterResult.shouldReturn)
+    {
+      postDecode (true, decodedtext.string ());   // voce 871
+      return;
+    }
 
   // IC8TEM-Claude (10/12, voce 145, IC8TEM: «l'esclusione dei filtri, ad esempio DL, OK, HB9 ecc., credo che non funzioni
   // in MSK: da me le stazioni passano comunque»): le righe MSK144 arrivano in Attivita' di banda da qui, non da
@@ -10383,6 +10387,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
       applyExperimentalFT8Filter(decodedtext, filtered);
 
       processFoxSignals(decodedtext);
+      bool nbmDoubtful {filtered};   // voce 871
       if (!nbmEcho) nbmHoundAutoObserve (decodedtext0, decodeContext.diskData);   // voce 7: Hound automatico
       if (!decodeContext.diskData && !deferCQSelection && !nbmShowOnly
           && !(m_mode == "FT8" && m_specOp == SpecOp::FOX)
@@ -10420,6 +10425,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
           processSFoxVerification(decodedtext0, filtered);
 
         QString text = decodedtext.string().replace("<", "").replace(">", "");
+          nbmDoubtful = filtered;
 
 
         if (!nbmShowOnly) nbmCallArmCollect (decodedtext);    // voce 90: aggancio del nominativo, PRIMA dei filtri
@@ -10433,7 +10439,13 @@ void MainWindow::readFromStdout()                             //readFromStdout
         if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodHeard (line_read, decodeContext.trPeriod);
         bool const goOn = nbmEcho || applyFiltering(decodedtext, hiddenByFilters, &classification);
         filtered = !nbmEcho && (filtered || hiddenByFilters);
-        if (!goOn) return;
+        if (!goOn)
+          {
+            postDecode (true, decodedtext.string (), nbmDoubtful);   // voce 871
+            // la stessa riga ritrovata alla passata dopo non parte due volte (come sotto per quelle solo nascoste)
+            if (m_mode=="FT8" && ((m_multithreadFT8 && m_ft8DecoderStart<2) or m_operatingFrequency.rx ()>45000000)) earlyDecodes.append (line_read);
+            return;
+          }
         if (!nbmEcho) nbmSnrTrendNote (decodedtext);   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (solo con MA o Caccia accese)
         if (!filtered && !nbmShowOnly) nbmHuntCollect (decodedtext);   // Caccia W&P+: i CQ del periodo
         if (!filtered && !nbmEcho) nbmMissedCqNote (decodedtext);   // voce 183, solo a finestra aperta (controllo dentro)
@@ -10718,7 +10730,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         nbmWantedToRight (c, decodedtext0, decodedtext, &classification);
       }
 
-      postDecode (true, decodedtext.string ());
+      postDecode (true, decodedtext.string (), nbmDoubtful);
 
       if (m_mode == "FT8" && SpecOp::HOUND == m_specOp && !nbmShowOnly && !nbmHoundLine (decodedtext, decodedtext0, false)) return;
 
@@ -18256,11 +18268,13 @@ void MainWindow::replayDecodes ()
   m_messageClient->end_replay ();
 }
 
-void MainWindow::postDecode (bool is_new, QString const& message)
+// IC8TEM-Claude (31/12, voce 871, IC8TEM: «righe nascoste dai filtri: JTAlert e GridTracker le ricevono lo stesso»): i filtri
+// tolgono solo la vista. doubtful: tolta da «Riduci decodifiche false» o dalla verifica SuperFox, che non sono filtri
+// dell'operatore: quella non parte
+void MainWindow::postDecode (bool is_new, QString const& message, bool doubtful)
 {
   if (no_decodes_to_UDP) return;  // Don't send decoded messages to messageClient after a band change
-  // voce 682: nel rinvio (is_new falso) «filtered» e' quello dell'ultima riga arrivata: se era nascosta non partiva niente
-  if (is_new && filtered) return; // Don't send filtered messages to messageClient
+  if (doubtful) return;
   if (message.contains("$VERIFY$")) return;   // Don't send SuperFox OTP messages to messageClient
   // IC8TEM-Claude (4/12, da JTDX): filtri sulle decodifiche mandate agli altri programmi
   if (m_config.udp_no_low_confidence () || m_config.udp_cq_and_me_only ())

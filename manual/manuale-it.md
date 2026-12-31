@@ -4045,7 +4045,7 @@ JTAlert, GridTracker e gli altri programmi collegati via UDP ricevono le decodif
 - **Non mandare via UDP le decodifiche incerte (?)**: le righe con «?» si vedono in NBMODES ma non partono via UDP;
 - **Manda via UDP solo i CQ e i messaggi per me**: partono solo CQ (e QRZ) e i messaggi col tuo nominativo; le altre decodifiche restano in NBMODES.
 
-Le righe che una scelta **Nascondi** o una **parola chiave** toglie da Attività di banda non partono via UDP, nemmeno quelle per te.
+Le righe che una scelta **Nascondi** o una **parola chiave** toglie da Attività di banda partono lo stesso via UDP (dalla 1.19.0): i filtri cambiano solo quello che vedi in NBMODES. Non partono quelle tolte da **Riduci decodifiche false**.
 
 ### Errori comuni
 
