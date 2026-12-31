@@ -104,7 +104,7 @@ La tabella sopra è senza quel passaggio. Rimisurato il 31/12 col passaggio acce
 
 Il motore sensibile aggiunge ormai 2 righe in tutto (1160 contro 1158), solo in banda affollata, tutte e due vere e col «?». Sui segnali
 singoli non aggiunge niente: li legge già il passaggio nuovo. Righe false: nessuna. Righe perse: nessuna. CPU: differenza sotto l'1%.
-Non provato su registrazioni FT4 vere. **Decide IC8TEM** se tenerlo; per ora resta.
+Non provato su registrazioni FT4 vere. Deciso da IC8TEM il 31/12: «Sì, tienilo». Resta sempre acceso.
 
 Il passaggio nuovo gira prima del motore sensibile. Al contrario le sue righe sicure sarebbero uscite col «?», e una riga dubbia avrebbe
 coperto la stessa letta bene.

@@ -71,7 +71,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[1.19, FATTA in FT8] 915**, nominativi letti senza dubbi negli ultimi minuti sulla stessa banda: aiuto quando richiamano CQ. Sigla «a7 (L)», al limite grigia con «?».
 - **[1.19, FATTA in FT8] 916**, messaggi al limite: più controlli insieme (distanza dal segnale, formato, paese e locatore coerenti). Righe false in più accettate: nessuna.
 - **[1.19, FATTA in FT8] 917**, passo profondo nella fase tardiva, righe con (L): prima chi chiama me e la zona della frequenza RX, poi i più forti. PC a 2 core: resta solo vicino alla frequenza RX.
-- **[1.19, FATTA il 31/12, non provata in aria] 918**, FT4: motore sensibile più leggero, solo sui segnali più promettenti, sempre automatico. Con la 861 aggiunge solo 2 righe su 1130 periodi: IC8TEM decide se tenerlo.
+- **[1.19, FATTA il 31/12, non provata in aria] 918**, FT4: motore sensibile più leggero, solo sui segnali più promettenti, sempre automatico. Con la 861 aggiunge solo 2 righe su 1130 periodi; IC8TEM il 31/12: «Sì, tienilo».
 - **[1.19, FATTA il 31/12, non provata in aria] 919**, le migliorie che funzionano in FT8 e FT4 provate anche in MSK144: entra il passo profondo di correzione in coda alla fase mobile, col controllo dei falsi. La fase seguita c'era già (828), la metrica di Bessel no (823).
 - **[1.19, FATTA il 31/12, da guardare a video] 920**, sicurezza della riga («sicura», «buona», «al limite») nel fumetto della riga.
 - Conti più veloci nella correzione: solo se le righe restano identiche.
