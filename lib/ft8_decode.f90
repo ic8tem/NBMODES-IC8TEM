@@ -4,6 +4,7 @@ module ft8_decode
   use nbm_plaus, only: nbm_plaus_ok     ! IC8TEM-Claude (16/12): righe false di b8 in aggiunta
   use nbm_ft8_phase_pass, only: fp_pass,fp_line,FP_MAXNEW   ! voce 888
   use nbm_ft8_dxlist, only: dx_pass,dx_result               ! voce 914
+  use nbm_ft8_recent_cq, only: rq_from_env,rq_pass,rq_near,rq_entry,rq_line,RQ_MAX   ! voce 915
   use nbm_blank, only: nbm_blank_real   ! voce 370: impulsi azzerati o riparati, comune a FT8, FT4 e Q65
   use decoder_engine_types, only: ft8_signal_evidence
 
@@ -183,6 +184,9 @@ contains
     type(fp_line), allocatable :: fpl(:)   ! voce 888
     integer :: nfpl,ndx                    ! ndx, dxr: voce 914
     type(dx_result) :: dxr
+    type(rq_entry), allocatable :: rqe(:)   ! voce 915
+    type(rq_line), allocatable :: rql(:)
+    integer :: nrqe,nrql
     real, allocatable :: dd_p2(:)          ! IC8TEM-Claude (9/12, voce 1): residuo all'inizio della passata 2
     call this%initialize()
     associate(dd=>this%dd,dd1=>this%dd1,nutc0=>this%nutc0, &
@@ -497,9 +501,27 @@ contains
       if(lft8apon .and. la8) call dx_pass(dd,nfqso,mycall12,hiscall12,                                  &
            [allmessages(1:ndecodes),pack(fpl(1:nfpl)%msg,.not.fpl(1:nfpl)%limite)],                    &
            [f1_save(1:ndecodes),pack(fpl(1:nfpl)%freq,.not.fpl(1:nfpl)%limite)],codec,dxr,ndx)
+      ! voce 915: chi chiamava CQ da poco; dopo la fase seguita, sull'audio piu' pulito. Non va mai nella memoria della a7
+      allocate(rqe(RQ_MAX),rql(RQ_MAX))
+      call rq_from_env(rqe,nrqe)
+      call rq_pass(dd,rqe,nrqe,[allmessages(1:ndecodes),pack(fpl(1:nfpl)%msg,.not.fpl(1:nfpl)%limite),      &
+           pack([dxr%msg],[ndx.eq.2])],ndecodes+count(.not.fpl(1:nfpl)%limite)+merge(1,0,ndx.eq.2),    &
+           sbase,codec,rql,nrql)
+      ! unione di 914 e 915 (31/12): il DX letto dalla 914 non si cerca piu' come CQ; una sua riga al limite dove si legge un CQ
+      ! recente non esce, altrimenti lo stesso segnale darebbe due messaggi diversi
+      if(ndx.eq.1) then
+         if(rq_near(rql,nrql,dxr%freq,dxr%dt)) ndx=0
+      endif
+      do i=1,nrql
+         if(.not.associated(this%callback)) exit
+         xdt=rql(i)%dt-0.5
+         if(emedelay.ne.0) xdt=xdt+2.0
+         call this%callback(10.0,nint(rql(i)%snr),xdt,rql(i)%freq,rql(i)%msg,7,merge(-99.0,1.0,rql(i)%limite),rql(i)%evidence)
+      enddo
       do i=1,nfpl
          if(.not.associated(this%callback)) exit
          if(ndx.gt.0 .and. fpl(i)%limite .and. fpl(i)%msg.eq.dxr%msg) cycle
+         if(fpl(i)%limite .and. rq_near(rql,nrql,fpl(i)%freq,fpl(i)%dt)) cycle   ! voce 915
          xdt=fpl(i)%dt-0.5
          if(emedelay.ne.0) xdt=xdt+2.0
          ! voce 910: -99 = riga al limite, «?» nella riga (decoder_callbacks.f90); non entra nella memoria della a7

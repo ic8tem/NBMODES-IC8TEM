@@ -276,6 +276,8 @@ un solo thread (`:135-143`). Due fonti:
   Subito dopo, con un DX nella casella, il **confronto con le sue risposte possibili** (`lib/ft8/nbm_ft8_dxlist.f90`, voce 914),
   sigla `a0`, senza bisogno del locatore: sicura = può mandare avanti il QSO, `? a0` = solo da guardare.
   Misure: `docs/STUDIO-914-RISPOSTE-DX-FT8.md`.
+  Dopo, sullo stesso audio, il **confronto coi CQ recenti** (`lib/ft8/nbm_ft8_recent_cq.f90`, voce 915), sigla «a7»:
+  `docs/STUDIO-915-CQ-RECENTI.md`.
 
 Le righe nuove portano «(L)» (`Decoder/DecoderAnnotations.hpp:32`). Doppioni: confronto sulle prime 3 parole
 (`mainwindow_late.cpp:52-61`), memoria di 2 minuti (`:467-494`). Anti-falsi: ogni nominativo deve essere in

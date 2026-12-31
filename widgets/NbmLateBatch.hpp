@@ -56,10 +56,11 @@ inline bool notACallsign (QStringList const& w, int i)
 
 // IC8TEM-Claude (31/12, voci 910 e 916, IC8TEM: «messaggi al limite … riga grigia con «?», mai nelle risposte automatiche ne' a
 // PSK Reporter»; «righe false in piu' accettate: nessuna»): riga al limite del passaggio a fase seguita (voce 888): «?» nella
-// colonna 37 del messaggio e nessuna sigla a priori (quelle «a1 ?» ci sono da sempre e restano come sono)
+// colonna 37 del messaggio e nessuna sigla a priori (quelle «a1 ?» ci sono da sempre e restano come sono), oppure «? a7» del
+// confronto coi CQ recenti (voce 915): nella fase tardiva la a7 della beta8 non c'e', e MSHV non scrive «?»
 inline bool atLimit (QString const& line)
 {
-  static QRegularExpression const re {R"(^\d{6}\s+-?\d+\s+-?[\d.]+\s+\d+\s+[~+]\s+(\S.*\S)\s+\?\s*(?:a0\s*)?(\(L\))?\s*$)"};   // a0: voce 914
+  static QRegularExpression const re {R"(^\d{6}\s+-?\d+\s+-?[\d.]+\s+\d+\s+[~+]\s+(\S.*\S)\s+\?\s*(?:a[07]\s*)?(\(L\))?\s*$)"};   // a0: voce 914; a7: voce 915
   return re.match (line.trimmed ()).hasMatch ();
 }
 

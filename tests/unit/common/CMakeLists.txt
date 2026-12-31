@@ -1016,6 +1016,13 @@ target_link_libraries (test_nbm_late_batch Qt5::Test)
 add_test (NAME test_nbm_late_batch COMMAND test_nbm_late_batch)
 set_tests_properties (test_nbm_late_batch PROPERTIES TIMEOUT 60)
 
+# NBMODES-IC8TEM (voce 915, 31/12): elenco di chi ha chiamato CQ da poco
+add_executable (test_nbm_recent_cq test_nbm_recent_cq.cpp)
+target_include_directories (test_nbm_recent_cq PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_recent_cq Qt5::Test)
+add_test (NAME test_nbm_recent_cq COMMAND test_nbm_recent_cq)
+set_tests_properties (test_nbm_recent_cq PROPERTIES TIMEOUT 60)
+
 # IC8TEM-Claude (10/12, voci 181, 183, 184, 185): idee dal firmware sBITX di VU3EXH, funzioni pure scritte da zero
 # (TX nel buco libero, CQ persi, protezione SWR con valori finti, maschera delle portanti con il suo costo per riga)
 add_executable (test_nbm_sbitx_ideas test_nbm_sbitx_ideas.cpp)

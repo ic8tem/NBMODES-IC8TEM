@@ -708,6 +708,7 @@ set (wsjt_FSRCS
   lib/ft8/nbm_ft8_phase.f90
   lib/ft8/nbm_ft8_phase_pass.f90
   lib/ft8/nbm_ft8_dxlist.f90
+  lib/ft8/nbm_ft8_recent_cq.f90
   lib/ft8/ft8code.f90
   lib/ft8/ft8_downsample.f90
   lib/ft8/ft8sim.f90
