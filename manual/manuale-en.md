@@ -3438,7 +3438,7 @@ The line colors are here (the old WSJT-X Colors tab is now called **Log and LoTW
 1. Open **File › Settings...** (F2 key) and the **Notifications** tab.
 2. In **Colour set to edit:** choose **light theme** or **dark theme**. NBMODES uses by itself the set of the theme in use; the other one stays ready for when you change theme.
 3. Click a button of the table (**Transmitted message**, **CQ/73 in message**, **My Call in message**, **Other standard message**, the novelty rows, **Worked before**) and choose the color. Next to it you see the preview on a «K1ABC» line.
-4. **Default colours** brings the chosen set back to the default colors (**Cancel** discards everything).
+4. **Default colours** brings the chosen set back to the colours of a first installation (**Cancel** discards everything).
 5. Press **OK**.
 
 Since 1.11.0 the lines addressed to you are always red with black text, whatever the «My Call in message» color.

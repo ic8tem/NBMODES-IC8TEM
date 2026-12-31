@@ -3864,7 +3864,7 @@ Qui stanno i colori delle righe (la vecchia scheda Colori di WSJT-X oggi si chia
 1. Apri **File › Impostazioni...** (tasto F2) e la scheda **Notifiche**.
 2. In **Serie di colori da modificare:** scegli **tema chiaro** o **tema scuro**. NBMODES usa da solo la serie del tema in uso; l'altra resta pronta per quando cambi tema.
 3. Clicca un pulsante della tabella (**Messaggio trasmesso**, **CQ/73 nel messaggio**, **Mio nominativo nel messaggio**, **Altro messaggio standard**, le righe delle novità, **Già lavorato**) e scegli il colore. Accanto vedi l'anteprima su una riga «K1ABC».
-4. **Colori predefiniti** riporta la serie scelta ai colori di serie (**Annulla** scarta tutto).
+4. **Colori predefiniti** riporta la serie scelta ai colori della prima installazione (**Annulla** scarta tutto).
 5. Premi **OK**.
 
 Dalla 1.11.0 le righe indirizzate a te sono sempre rosse con testo nero, qualunque sia il colore «Mio nominativo nel messaggio».

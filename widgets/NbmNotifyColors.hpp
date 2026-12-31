@@ -9,10 +9,12 @@
 
 #include <QBrush>
 #include <QColor>
+#include <QMetaEnum>
 #include <QSettings>
 #include <QString>
 
 #include "models/DecodeHighlightingModel.hpp"
+#include "NbmDefaults.hpp"
 #include "NbmWorkedGreen.hpp"
 
 namespace nbm
@@ -59,8 +61,35 @@ namespace nbm
       return items;
     }
 
-    inline QColor defaultWorked (bool dark) {return dark ? QColor {0x26, 0x26, 0x26} : QColor {0xe8, 0xe8, 0xe8};}
+    // IC8TEM-Claude (31/12, voce 879, IC8TEM: «Colori di serie» uguali alla prima installazione): i colori che trova chi installa
+    // NBMODES per la prima volta: quelli di NBMODES, con sopra il file delle impostazioni di serie (defaultsText, vedi
+    // NbmDefaults.hpp), come fanno all'avvio nbmApplyDecodeColors e nbmApplyDefaults. Accensioni e ordine non cambiano.
+    // worked e otherStd si toccano solo se nel file ci sono
+    inline Items firstInstall (Items const& base, bool dark, QString const& defaultsText, QColor * worked, QColor * otherStd)
+    {
+      auto items = withPreset (withColors (base, DecodeHighlightingModel::default_items ()), DecodeHighlightingModel::nbm_color_preset (dark));
+      auto const me = QMetaEnum::fromType<DecodeHighlightingModel::Highlight> ();
+      for (auto const& e : defaults::parse (defaultsText).entries)
+        {
+          auto const parts = e.key.split (QLatin1Char ('.'));
+          QColor const c {e.value};
+          if (parts.size () < 3 || parts[0] != QLatin1String ("colore") || (parts[1] == QLatin1String ("scuro")) != dark || !c.isValid ()) continue;
+          if (parts.size () == 3)
+            {
+              if (parts[2] == QLatin1String ("Lavorato")) *worked = c;
+              else if (parts[2] == QLatin1String ("AltriStandard")) *otherStd = c;
+              continue;
+            }
+          bool ok = false;
+          int const type = me.keyToValue (parts[2].toLatin1 ().constData (), &ok);
+          if (ok)
+            for (auto& i : items)
+              if (int (i.type_) == type) (parts[3] == QLatin1String ("testo") ? i.foreground_ : i.background_) = QBrush {c};
+        }
+      return dark ? items : noWhiteText (items);
+    }
 
+    inline QColor defaultWorked (bool dark) {return dark ? QColor {0x26, 0x26, 0x26} : QColor {0xe8, 0xe8, 0xe8};}
     // chi aggiorna, una volta sola per profilo completo: dove c'e' ancora il verde vecchio di serie va il nuovo; un colore scelto
     // dall'operatore, la serie chiara e «WSJT-X classico» non si toccano. Torna quante chiavi ha cambiato.
     // Il colore in uso e' della serie scura se lo dice NBM/DecodeColors. Il classico tiene i colori del tema di prima: li' il

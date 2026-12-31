@@ -22,7 +22,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[DA FARE] 875**, cambio del profilo leggero: chat KST e DM4X si ricollegano da sole col nominativo nuovo, senza mandare messaggi.
 - **[DA FARE] 876**, Test CAT e poi Annulla: la radio di prima si ricollega da sola (la 592). Il Monitor che si riaccende al ritorno della radio resta «come oggi»: quel punto della 591 è chiuso.
 - **[DA FARE] 877**, Fox: la risposta debole di chi è già in QSO passa subito (la 701).
-- **[FATTA il 31/12 per la 1.19, da guardare a video] 878**, importazione dei colori da JTDX: il verde di serie si corregge nei temi scuri. **[DA FARE] 879**, «Colori di serie» uguali alla prima installazione.
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 878**, importazione dei colori da JTDX: il verde di serie si corregge nei temi scuri. **[FATTA il 31/12 per la 1.19, da guardare a video] 879**, «Colori di serie» uguali alla prima installazione.
 - **[DA FARE] 880**, vista JTDX stretta: resta il livello audio.
 - **[FATTA il 31/12 per la 1.19, da guardare a video] 881**, importazione da Log4OM senza banda: si ricava dalla frequenza; senza frequenza il QSO si salta e si conta.
 - **[FATTA il 31/12 per la 1.19, da guardare a video] 882**, configurazioni di WSJT-X importate come profili completi, scelte da un elenco.
