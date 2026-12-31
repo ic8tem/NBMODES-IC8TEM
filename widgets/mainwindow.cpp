@@ -456,6 +456,8 @@ extern "C" {
   void nbm_msk_set_mobile_ (int * on, int * totalMs, int * ownMs);   // voce 828: la fase mobile e' spenta di serie (jt9), la accende la finestra
   int nbm_msk_last_mobile_ ();   // lib/nbm_mskmobile.f90, voce 828: 1 se la riga di hspec viene dalla fase mobile, 2 = coi due nominativi noti
   void nbm_msk_set_ap_ (int * on);   // lib/nbm_mskap.f90, voce 900
+  void nbm_msk_set_under_ (int * on);   // lib/nbm_mskunder.f90, voce 902
+  void nbm_msk_take_under_ (char line[], fortran_charlen_t);
 
   void hspec_(short int d2[], int* k, int* nutc0, int* ntrperiod, int* nrxfreq, int* ntol,
               bool* bmsk144, bool* btrain, double const pcoeffs[], int* ingain,
@@ -4579,7 +4581,7 @@ void MainWindow::fastSink(qint64 frames)
     }
   // IC8TEM-Claude (9/12, voce 97): periodo escluso dalla ricezione (RX solo 1o/2o, TX spento): mskrtd non gira
   if (bmskRt && !nbmRxPeriodOk (nutc0, false, "tempo reale (mskrtd)")) bmskRt = false;
-  static bool const mobileOn = [] {int on = 1, keep = 0; nbm_msk_set_mobile_ (&on, &keep, &keep); nbm_msk_set_ap_ (&on); return true;} ();   // voci 828 e 900
+  static bool const mobileOn = [] {int on = 1, keep = 0; nbm_msk_set_mobile_ (&on, &keep, &keep); nbm_msk_set_ap_ (&on); nbm_msk_set_under_ (&on); return true;} ();   // voci 828, 900 e 902
   Q_UNUSED (mobileOn)
   QElapsedTimer mskTook;   // voce 904
   mskTook.start ();
@@ -4618,6 +4620,14 @@ void MainWindow::fastSink(qint64 frames)
 
   if (bmsk144 && line[0] != 0 && nbm_msk_last_mobile_ ()) nbmMobileLine (QString::fromLatin1 (line), false, nbm_msk_last_mobile_ () == 2);   // voci 828 e 900
   else if(bmsk144 and (line[0]!=0)) nbmFastDecodeLine (QString::fromLatin1 (line), 'W');   // provenienza WSJT-X (doppia passata)
+
+  // IC8TEM-Claude (30/12, voce 902): riga trovata sotto un segnale forte appena letto: in aggiunta, come quelle della fase mobile
+  if (bmsk144)
+    {
+      char under[81] {};
+      nbm_msk_take_under_ (under, (fortran_charlen_t) 80);
+      if (under[0]) nbmMobileLine (QString::fromLatin1 (under, 62), false);
+    }
 
   float fracTR=float(k)/(12000.0*m_TRperiod);
   decodeNow=false;

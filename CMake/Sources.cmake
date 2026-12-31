@@ -739,6 +739,7 @@ set (wsjt_FSRCS
   lib/hint65.f90
   lib/nbm_mskap.f90
   lib/nbm_mskmobile.f90
+  lib/nbm_mskunder.f90
   lib/hspec.f90
   lib/nbm_mskavg.f90
   lib/nbm_mskpick.f90

@@ -4742,6 +4742,10 @@ la chiamata, i rapporti, RRR, RR73 e 73. Se un tratto di ping non si legge, lo c
 uno somiglia molto e stacca bene gli altri. La riga porta la sigla **a2**, come negli altri modi. Non vale per i nominativi
 composti.
 
+**Segnale sotto un altro** (dalla 1.19): quando due stazioni arrivano nello stesso ping, il decoder legge la più forte.
+NBMODES ora la toglie dall'audio e cerca quella rimasta sotto. È sempre attivo e solo in aggiunta: la riga di prima resta
+uguale, quella in più esce un secondo e mezzo dopo.
+
 > **PC vecchi**: se le decodifiche arrivano tardi, prova **Solo MSHV** o **Solo WSJT-X**: un decoder solo lavora meno.
 
 ### Ricevere in un solo periodo

@@ -4301,6 +4301,10 @@ you: the call, the reports, RRR, RR73 and 73. If a stretch of ping cannot be rea
 only if one is very similar and clearly ahead of the others. The line carries the **a2** tag, as in the other modes. It does not
 work with compound callsigns.
 
+**Signal under another one** (since 1.19): when two stations arrive in the same ping, the decoder reads the stronger one.
+NBMODES now removes it from the audio and looks for the one left underneath. It is always on and only adds: the line you had
+before stays the same, and the extra one appears a second and a half later.
+
 > **Old PCs**: if the decodes arrive late, try **MSHV only** or **WSJT-X only**: one decoder alone does less work.
 
 ### Receiving in one period only
