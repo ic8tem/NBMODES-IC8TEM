@@ -1082,6 +1082,58 @@ private slots:
     for (int i = 0; i < 3; ++i) QCOMPARE (dotX (i), dots[i]);
   }
 
+  // voce 862: una riga si' e una no su un altro fondo; le righe gia' scritte non lo cambiano quando ne arrivano altre, e i
+  // colori delle righe restano sopra
+  void alternateRowsAreOptional_data ()
+  {
+    QTest::addColumn<bool> ("top");
+    QTest::addColumn<bool> ("dark");
+    QTest::newRow ("nuove in fondo") << false << false;
+    QTest::newRow ("periodo in alto") << true << false;
+    QTest::newRow ("tema scuro") << false << true;
+  }
+  void alternateRowsAreOptional ()
+  {
+    QFETCH (bool, top);
+    QFETCH (bool, dark);
+    createConfiguration (top);
+    DisplayText display;
+    display.resize (500, 400);
+    QPalette pal = display.palette ();
+    pal.setColor (QPalette::Base, dark ? QColor {0x10, 0x18, 0x28} : QColor {Qt::white});
+    pal.setColor (QPalette::Text, dark ? QColor {0xe0, 0xe0, 0xe0} : QColor {Qt::black});
+    display.setPalette (pal);
+    display.set_configuration (configuration_.get (), true);
+    display.setContentFont (QFont {"Courier New", 12});
+    display.show ();
+    auto const add = [&] (QString const& t, QColor bg = {}) {display.insertText (t, bg);};
+    for (int i = 0; i < 5; ++i) add (QString {"riga %1"}.arg (i));
+    add ("verde", QColor {0, 200, 0});
+    add ("dopo");
+    QApplication::processEvents ();
+    QColor const base = pal.color (QPalette::Base), stripe = DisplayText::nbmStripeColor (base, pal.color (QPalette::Text));
+    QVERIFY (stripe != base);
+    // colore a destra del testo, nella riga che contiene t
+    auto const colourOf = [&] (QString const& t) {
+        auto const c = display.document ()->find (t);
+        auto const img = display.viewport ()->grab ().toImage ();
+        return img.pixelColor (int (300 * img.devicePixelRatio ()), int (display.cursorRect (c).center ().y () * img.devicePixelRatio ()));
+      };
+    for (int i = 0; i < 5; ++i) QCOMPARE (colourOf (QString {"riga %1"}.arg (i)), base);   // spente di serie
+    display.setNbmStripes (true);
+    QList<QColor> seen;
+    for (int i = 0; i < 5; ++i) seen << colourOf (QString {"riga %1"}.arg (i));
+    for (int i = 0; i < 5; ++i) QCOMPARE (seen[i], (seen[0] == stripe) == (i % 2 == 0) ? stripe : base);
+    QCOMPARE (colourOf ("verde").green (), 200);
+    QVERIFY (colourOf ("verde").red () == 0);
+    add ("ultima");
+    QApplication::processEvents ();
+    for (int i = 0; i < 5; ++i) QCOMPARE (colourOf (QString {"riga %1"}.arg (i)), seen[i]);
+    display.setNbmStripes (false);
+    QCOMPARE (colourOf ("riga 1"), base);
+    QCOMPARE (colourOf ("riga 2"), base);
+  }
+
   // voce 849 (IZ7NLJ, riga delle 145600 del 30/12): i due righi di un SMSG hanno un solo spazio dopo il «~», come le altre
   // righe, e si rileggono nelle colonne di WSJT-X (doppio clic)
   void compoundRowsHaveOneSpaceAfterTheMode ()

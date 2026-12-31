@@ -2157,6 +2157,9 @@ The height of the spectrum in the MSHV view is always set by the program. To go 
 on every screen, with the same font. It is off by default, because the lines touch each other more; it applies at once, to the
 lines already written too.
 
+**Alternate rows (since 1.19.0).** **☰ › View › Alternate row shading in Band Activity** puts one line in two on a slightly different
+background. The colours of the decodes stay on top. It is off by default, applies at once and in every view.
+
 **List of frequencies.** In **Settings › General**, Display box, **Font of the frequency list** changes the font of the list that opens
 from the band box (the ↺ button goes back to the program's font) and **Alignment of the frequency list** puts the rows on the right
 (default), on the left or in the centre. It applies right after OK.

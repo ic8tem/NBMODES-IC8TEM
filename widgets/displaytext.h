@@ -144,6 +144,11 @@ public:
   // nbmSmallHashRows rifa' le righe gia' scritte
   static void setNbmSmallHash (bool on) {s_nbmSmallHash = on;}
   void nbmSmallHashRows ();
+  // IC8TEM-Claude (31/12, voce 862, IC8TEM: «righe alterne in Attività di banda, scelta spenta di serie»): una riga si' e una no
+  // su un fondo appena diverso. Solo disegno (paintEvent), niente nel documento: i colori delle righe restano sopra
+  void setNbmStripes (bool on) {if (on != m_nbmStripes) {m_nbmStripes = on; viewport ()->update ();}}
+  static QColor nbmStripeColor (QColor const& base, QColor const& text);
+  bool nbmStriped (QTextBlock const& block) const;
   // IC8TEM-Claude (22/12, voce 650, Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB; IC8TEM: «le decodifiche a video restano»):
   // il cambio di profilo completo ricrea la finestra; il documento delle righe (testo, colori, segni) passa intero a quella nuova.
   // nbmTakeLines: al massimo maxLines righe, le piu' nuove; nullptr = pannello vuoto; il documento diventa di chi chiama.
@@ -226,6 +231,7 @@ private:
   bool m_nbmElide {false};
   bool viewportEvent (QEvent *) override;   // voce 109: fumetto con la riga intera sopra una riga tagliata
   void paintEvent (QPaintEvent *) override;   // NBMODES: linea spessa, rombo, tratteggio delle doppie righe
+  bool m_nbmStripes {false};   // voce 862
 
   bool decodesFromTop () const;
   bool stickyScrollEnabled () const;

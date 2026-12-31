@@ -63,3 +63,17 @@ void MainWindow::nbmSmallMoreSetup ()
   ui->menuView->addAction (hash);
   QTimer::singleShot (0, this, [this] {nbmLegendPlace ();});   // a finestra costruita
 }
+  // IC8TEM-Claude (31/12, voce 862, IC8TEM: «righe alterne in Attività di banda, scelta spenta di serie»)
+  bool const stripes = m_settings->value (QStringLiteral ("NBM/Layout/BandStripes"), false).toBool ();
+  ui->decodedTextBrowser->setNbmStripes (stripes);
+  auto * alt = new QAction {tr ("Alternate row shading in Band Activity"), this};
+  alt->setObjectName (QStringLiteral ("nbmActBandStripes"));
+  alt->setCheckable (true);
+  alt->setChecked (stripes);
+  connect (alt, &QAction::toggled, this, [this] (bool on) {
+      m_settings->setValue (QStringLiteral ("NBM/Layout/BandStripes"), on);
+      LOG_INFO ("Righe alterne in Attivita' di banda: " << (on ? "accese" : "spente"));
+      ui->decodedTextBrowser->setNbmStripes (on);
+    });
+  ui->menuView->addAction (alt);
+

@@ -43738,6 +43738,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Scrive lo stato USA nei QSO che non ce l&apos;hanno, dal locatore e da CALL3. Prima chiede.</translation>
     </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>Una riga sì e una no su uno sfondo un po&apos; diverso, per seguire con l&apos;occhio le righe lunghe. I colori delle decodifiche restano sopra.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -43811,6 +43815,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
     <message>
         <source>skipped, without band and frequency: %1</source>
         <translation>saltati, senza banda e senza frequenza: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Righe alterne in Attività di banda</translation>
     </message>
 </context>
 <context>

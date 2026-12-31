@@ -3254,9 +3254,37 @@ void DisplayText::AudioAlerts()
   }
 }
 
+// voce 862: il fondo della riga alterna, un velo del colore del testo (7 parti su 100, 10 sui temi scuri)
+QColor DisplayText::nbmStripeColor (QColor const& base, QColor const& text)
+{
+  double const k = base.lightnessF () < 0.5 ? 0.10 : 0.07;
+  auto const mix = [k] (double b, double t) {return b + (t - b) * k;};
+  return QColor {QColor::fromRgbF (mix (base.redF (), text.redF ()), mix (base.greenF (), text.greenF ()), mix (base.blueF (), text.blueF ())).rgb ()};
+}
+
+// si conta dall'alto: le righe nuove vanno sempre in fondo, anche con «periodo in alto», e le vecchie si tolgono 200 alla volta
+// (voce 550). Cosi' quelle gia' scritte non cambiano fondo
+bool DisplayText::nbmStriped (QTextBlock const& block) const
+{
+  return m_nbmStripes && block.blockNumber () % 2 == 1;
+}
+
 // NBMODES: segni disegnati sopra il testo (Qt non ha sottolineature di spessore a scelta)
 void DisplayText::paintEvent (QPaintEvent * e)
 {
+  auto const stripe = m_nbmStripes ? nbmStripeColor (palette ().base ().color (), palette ().text ().color ()) : QColor {};
+  if (m_nbmStripes)   // voce 862: prima del testo e dei colori delle righe
+    {
+      QPainter p {viewport ()};
+      int const dy = verticalScrollBar ()->value ();
+      for (auto b = cursorForPosition (QPoint {0, 0}).block (); b.isValid (); b = b.next ())
+        {
+          auto const r = document ()->documentLayout ()->blockBoundingRect (b).translated (0, -dy);
+          if (r.top () > e->rect ().bottom ()) break;
+          if (r.bottom () >= e->rect ().top () && nbmStriped (b))
+            p.fillRect (QRectF {0., r.top (), qreal (viewport ()->width ()), r.height ()}, stripe);
+        }
+    }
   QTextEdit::paintEvent (e);
   QPainter p {viewport ()};
   auto * layout = document ()->documentLayout ();
@@ -3285,9 +3313,10 @@ void DisplayText::paintEvent (QPaintEvent * e)
           auto const line = b.layout ()->lineAt (0);
           qreal const lineTop = b.layout ()->position ().y () - dy + line.y ();
           qreal const base = lineTop + line.ascent ();
-          auto const backOf = [&b, this] (QTextCharFormat const& cf) {
+          auto const backOf = [&b, &stripe, this] (QTextCharFormat const& cf) {
               if (cf.background ().style () != Qt::NoBrush) return cf.background ();
               if (b.blockFormat ().background ().style () != Qt::NoBrush) return b.blockFormat ().background ();
+              if (nbmStriped (b)) return QBrush {stripe};   // voce 862
               return palette ().base ();
             };
           auto const formatAt = [&b] (int i) {
