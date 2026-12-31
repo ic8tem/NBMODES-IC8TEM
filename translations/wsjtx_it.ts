@@ -34681,6 +34681,52 @@ Gli stati già nel log non cambiano. Resta una copia del log.</translation>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Lasciati vuoti: %1 (quadrato a cavallo di più stati), %2 (senza locatore).</translation>
     </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>Stati USA per banda…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>Stati USA per banda</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>Lavorati: %1 su 50 · confermati: %2 su 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tutte</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <comment>state confirmed</comment>
+        <translation>C</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <comment>state worked</comment>
+        <translation>L</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>Confermato (LoTW o cartolina)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>Lavorato, non ancora confermato</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>Lavorati / confermati</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>L = lavorato, C = confermato da LoTW o cartolina. DC conta come Maryland, come nel diploma WAS dell&apos;ARRL.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>QSO con stazioni USA senza uno stato sicuro: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>

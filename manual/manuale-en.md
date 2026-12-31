@@ -6013,6 +6013,9 @@ log (without duplicates)…**, **Add from QLog / Log4OM / CQRLOG / KLog…**, th
 **Export all in ADIF…**, **Export in Cabrillo…**, **Export in EDI (VHF/UHF contests)…**), **Extract for one station
 (OQRS)…**, **Send selected QSOs to**, **Find and delete duplicate QSOs…**, **Fill in the missing US states…**, **Log statistics by band and mode**.
 
+**US states by band… (since 1.19.0).** The table of the 50 states, one column per band: **W** = worked, **C** = confirmed (LoTW or card).
+At the top how many of the 50 you have, at the bottom how many QSOs have no sure state: for those there is the command below.
+
 **Fill in the missing US states… (since 1.18.0, item 858).** Writes the STATE field in the QSOs with US stations that have none.
 The state comes from the locator of the QSO; if the square spans several states (EN91: Ohio or Pennsylvania), the CALL3 locator
 decides, only when it is in the same square. If that is not enough the field stays empty. You first see how many QSOs change and

@@ -6731,6 +6731,9 @@ Il **☰ Menu** contiene: **Crea log nuovo (con copia del vecchio)**, **Crea cop
 stazione (OQRS)…**, **Invia i QSO selezionati a**, **Trova ed elimina QSO doppi…**, **Completa gli stati USA mancanti…**, **Statistica del log per banda e
 modo**.
 
+**Stati USA per banda… (dalla 1.19.0).** La tabella dei 50 stati, una colonna per banda: **L** = lavorato, **C** = confermato (LoTW o
+cartolina). In alto quanti ne hai su 50, in fondo quanti QSO sono senza uno stato sicuro: per quelli c'è la voce qui sotto.
+
 **Completa gli stati USA mancanti… (dalla 1.18.0, voce 858).** Scrive il campo STATE nei QSO con stazioni USA che non ce l'hanno.
 Lo stato viene dal locatore del QSO; se il quadrato è a cavallo di più stati (EN91: Ohio o Pennsylvania) vale il locatore di
 CALL3, solo se è nello stesso quadrato. Se non basta il campo resta vuoto. Prima vedi quanti QSO cambiano e i primi esempi, poi
