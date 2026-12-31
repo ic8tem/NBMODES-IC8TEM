@@ -5255,6 +5255,10 @@ l'allargamento dell'eco (colonna Width), l'SNR si legge troppo alto, anche più 
 
 Gli spot arrivano dal DX cluster: collegalo prima (vedi «DX cluster» più avanti), altrimenti la tabella resta vuota.
 
+**Avvisi di fine finestra (dalla 1.19.0).** In Q65 EME, col nominativo e il locatore del DX nelle caselle, un avviso dice quando
+mancano **10, 3 e 1 minuto** alla fine della finestra comune della Luna. Il nuovo prende il posto di quello prima; finita la finestra, o
+cambiato il DX, sparisce da solo. Niente suoni.
+
 ## Chat EME
 
 **Accessori › EME › Apri la chat EME (emechat.com)** apre nel browser Edge la pagina di emechat.com della banda su cui

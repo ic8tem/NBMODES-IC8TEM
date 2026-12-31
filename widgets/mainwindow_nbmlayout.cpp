@@ -24626,11 +24626,11 @@ void MainWindow::nbmEmeChat ()
 }
 
 // az/el Luna dal mio QTH, elevazione Luna del DX e Dgrd, via il motore astronomico (astrosub)
-bool MainWindow::nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd)
+bool MainWindow::nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd, int ahead)
 {
   auto const myGrid = m_config.my_grid ();
   if (myGrid.size () < 4 || hisgrid.size () < 4) return false;
-  auto const t = QDateTime::currentDateTimeUtc ();
+  auto const t = QDateTime::currentDateTimeUtc ().addSecs (ahead);   // voce 865: anche fra qualche minuto
   int const nyear = t.date ().year (), month = t.date ().month (), nday = t.date ().day ();
   double const uth = t.time ().hour () + t.time ().minute () / 60.0 + t.time ().second () / 3600.0;
   double azsun, elsun, azmoon, elmoon, azmoondx, elmoondx, ramoon, decmoon, dgrd_, poloffset, xnr, techo, width1, width2;

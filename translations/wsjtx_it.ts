@@ -43841,6 +43841,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
         <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
         <translation>Periodi Q65 sommati finora per la media, pari e dispari. «Clear Avg» riparte da zero.</translation>
     </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>La finestra della Luna con %1 finisce fra %2 min.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::CpuLoadPage</name>

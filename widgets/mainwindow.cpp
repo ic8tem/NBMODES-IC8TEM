@@ -3152,6 +3152,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   nbmV496Setup ();   // IC8TEM-Claude (18/12, voce 496): collegamenti all'avvio (widgets/mainwindow_v496.cpp)
   nbmCpuLoadSetup ();   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): linguetta «CPU LOAD», dopo che tutte le voci dei menu esistono
   nbmV526Setup ();   // IC8TEM-Claude (20/12, voce 526): dopo CPU LOAD (ne riaggancia alcune righe alle caselle nuove)
+  nbmMoonEndSetup ();   // voce 865
 
 // this must be the last statement of constructor
   runtime_initialize.finish ();

@@ -4704,6 +4704,10 @@ echo (Width column), the SNR reads too high, even more than before.
 
 The spots come from the DX cluster: connect it first (see «DX cluster» further on), otherwise the table stays empty.
 
+**Warnings at the end of the window (since 1.19.0).** In Q65 EME, with the callsign and locator of the DX in their boxes, a notice says
+when **10, 3 and 1 minute** are left before the end of the common Moon window. The new one replaces the previous one; when the window
+is over, or the DX changes, it goes away by itself. No sounds.
+
 ## EME chat
 
 **Accessories › EME › Open EME chat (emechat.com)** opens in the Edge browser the emechat.com page for the band you are on (for example 144, 432 or 1296 MHz). emechat.com gathers the text EME chats. If Edge is missing, the default browser opens.

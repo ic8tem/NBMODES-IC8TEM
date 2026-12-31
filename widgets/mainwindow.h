@@ -158,6 +158,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmReconnect.hpp"
 #include "widgets/NbmAudioStall.hpp"   // IC8TEM-Claude (18/12, voce 495): audio fermo
 #include "widgets/NbmAlerts.hpp"       // IC8TEM-Claude (22/12, voce 594): avvisi del riquadro rosso
+#include "widgets/NbmMoonEnd.hpp"      // IC8TEM-Claude (31/12, voce 865)
 #include "widgets/NbmResume.hpp"       // IC8TEM-Claude (18/12, voce 495): ripresa dopo standby
 #include "widgets/NbmPowerEvents.hpp"  // voce 495: nbm::power::uptimeMs, tempo che l'ora di Windows (voce 476) non sposta
 #include "widgets/NbmUdpPorts.hpp"     // IC8TEM-Claude (18/12, voce 495): porte UDP di piu' NBMODES
@@ -2360,7 +2361,12 @@ private:
   void nbmEmeChat ();
   void nbmRepairEdge ();   // ripara Edge/WebView2 da dentro il programma (Windows), per la chat EME
   void nbmEmeTemps ();
-  bool nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd);
+  bool nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd, int ahead = 0);
+  // voce 865 (mainwindow_v862.cpp): Q65 in EME, avvisi 10, 3 e 1 minuto prima che la Luna tramonti per me o per il DX
+  void nbmMoonEndSetup ();
+  void nbmMoonEndCheck ();
+  void nbmMoonEndStep (QString const& dx, int left);   // left: secondi alla fine, -1 = niente da dire
+  nbm::moonend::Warner m_nbmMoonEnd;
   void nbmClusterRefresh ();
   void nbmClusterSpotDialog (QString const& decodedLine, bool dxSummit = false);   // IC8TEM-Claude (4/12, JTDX-2): dxSummit = spot su dxsummit.fi
   // IC8TEM-Claude (4/12, T2): la finestra di conferma dello spot, con i dati gia' pronti (anche dall'ascolto a banda larga)
