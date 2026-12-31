@@ -1639,6 +1639,16 @@ if (WSJT_ENABLE_TESTS)
   if (WIN32)
     set_property (TEST test_wsjtx_comandi_viste APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
   endif ()
+  # IC8TEM-Claude (31/12, voci 862-872): carattere, righe alterne, UDP, Kiwi, Q65 e Luna, nelle cinque viste
+  add_test (NAME test_wsjtx_finestre_viste COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-FINESTRE)
+  set_tests_properties (test_wsjtx_finestre_viste PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V862_CHECK=${CMAKE_BINARY_DIR}/finestre-viste.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_finestre_viste"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 180)
+  if (WIN32)
+    set_property (TEST test_wsjtx_finestre_viste APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
   # IC8TEM-Claude (29/12, voce 827): il rimando alle opzioni LoTW accanto ai Filtri, in ogni vista a 1024x768, in italiano e tedesco
   foreach (_nbm_lang IN ITEMS it de)
     add_test (NAME test_wsjtx_lotw_rimandi_${_nbm_lang}

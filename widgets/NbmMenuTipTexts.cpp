@@ -136,6 +136,8 @@ namespace nbm
         {"nbmActSmallMore", QT_TRANSLATE_NOOP ("NbmMenuTips", "Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before."), nullptr, false, false},   // voce 740
         {"nbmActTightLines", QT_TRANSLATE_NOOP ("NbmMenuTips", "Less space between one decode and the next: more lines in every view."), nullptr, false, false},   // voce 740
         {"nbmActSmallHash", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the callsigns between < > one point smaller in the decoded lines: long lines take less room and the country is easier to read."), nullptr, false, false},   // voce 853
+        {"nbmActBandStripes", QT_TRANSLATE_NOOP ("NbmMenuTips", "One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top."), nullptr, false, false},   // voce 862
+        {"nbmActDecodeSize", QT_TRANSLATE_NOOP ("NbmMenuTips", "Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings."), nullptr, false, false},   // voce 863
         {"nbmActTxCallsMe", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows under the TX box the stations that are calling you."), nullptr, false, false},
         {"nbmMenuAppearance", QT_TRANSLATE_NOOP ("NbmMenuTips", "Themes, colours and waterfall drawing. Decoding does not change."), nullptr, false, false},
         {"nbmMenuTheme", QT_TRANSLATE_NOOP ("NbmMenuTips", "Colours of the whole program. Changes at once, without restart."), nullptr, true, false},

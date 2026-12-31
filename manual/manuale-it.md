@@ -1732,6 +1732,9 @@ file. Fino alla 3.x il log sta in MySQL: usa **Da CQRLOG…** con CQRLOG aperto 
 > sbagliati: togli quei QSO dal log prima di reimportarli, altrimenti li trovi doppi. Da Log4OM la frequenza era sbagliata (14074 MHz invece di 14.074):
 > reimportando non nascono doppioni, ma i QSO già nel log tengono la frequenza di prima.
 
+I QSO senza banda la prendono dalla frequenza (dalla 1.19.0). Se manca anche la frequenza il QSO si salta, e il messaggio finale
+dice quanti sono.
+
 Sotto c'è **Usa l'ADIF di un altro programma senza copiarlo…**: NBMODES legge il log di WSJT-X, JTDX, MSHV o di
 stazione e lo conta per il «già lavorato», senza portarlo nel proprio log. È una scelta: se non ti serve, non toccarlo. Vedi
 **Registro e LoTW** nel capitolo delle impostazioni.
@@ -1754,10 +1757,17 @@ locatore, audio, radio (CAT) e UDP.
 
 I file degli altri programmi vengono prima copiati e poi letti dalla copia: non si cancella e non si sposta nulla.
 
+**Più configurazioni di WSJT-X (dalla 1.19.0).** Se in WSJT-X hai più configurazioni, premi **Configurazioni come profili…**: un
+elenco le mostra con nominativo, radio e ingresso audio. Quelle che spunti diventano **profili completi** di NBMODES, ognuno con la
+sua radio, audio, nominativo, UDP, modo e frequenza; colori, filtri e il resto si copiano dal profilo in uso, che non cambia. La
+prima volta che ne usi uno controlla radio e PTT nelle Impostazioni.
+
 **Cosa si prende da JTDX (dalla 1.11.0).** Oltre a nominativo, locatore (anche a 8 caratteri), audio, radio e UDP:
 
 - **tutte e due le serie di colori** di JTDX, quella chiara e quella scura, che vanno nelle serie «tema chiaro» e «tema
   scuro» di **Impostazioni › Notifiche**, con la casella **RR73/73**;
+  se in JTDX il «già lavorato» era ancora il verde di serie, nella serie scura si schiarisce, perché sul nero non si leggeva
+  (dalla 1.19.0). Un colore scelto da te resta com'è;
 - i filtri «nascondi messaggi» **liberi**, **contest** e **telemetria** e «nascondi il mio continente» (che accende i
   Filtri solo se non ne avevi già preparati altri);
 - le liste **Wanted** di JTDX (nominativi, prefissi con `*`, locatori), che si aggiungono ai **Ricercati** al riavvio
@@ -2174,8 +2184,8 @@ UDP: in quel caso il motivo si legge nella barra di stato.
 - **«È cambiato il nominativo ma non la radio»:** hai scelto un nome del primo gruppo. Quelli che cambiano la radio stanno
   sotto «Radio, audio e impostazioni».
 - **«Vorrei usare le due radio insieme»:** i profili si usano uno per volta. Servono due istanze (`--rig-name`).
-- **«L'importazione da WSJT-X ha portato una configurazione sola»:** prende quella che in WSJT-X è in uso. Per un'altra:
-  sceglila in WSJT-X e chiudilo, poi in NBMODES crea un profilo completo, passaci e ripeti l'importazione.
+- **«L'importazione da WSJT-X ha portato una configurazione sola»:** **Importa le voci scelte** prende
+  quella in uso in WSJT-X. Per le altre premi **Configurazioni come profili…** nella stessa finestra (dalla 1.19.0).
 - **«Dopo il cambio le decodifiche di prima non c'erano più»:** la radio di prima non rispondeva. Dopo 10 secondi NBMODES
   riparte da solo, già col profilo scelto, e l'elenco ricomincia da vuoto. Succede anche passando a un profilo in **Hound**
   con SuperFox, che svuota sempre i due pannelli.
@@ -2356,6 +2366,8 @@ Al posto della riga **☰ Menu** e delle pillole c'è **una sola riga** (la «fa
 - la tendina dei **sottoprofili** (con poco spazio cede il posto; dalla 1.11.0 il pulsante col nome del profilo sta
   anche nella fascia in basso);
 - in fondo a destra lo stato del CAT (nella vista MSHV anche il livello audio in dB, che lì sostituisce la barretta).
+- con la vista JTDX stretta o allargata a mano, dove il misuratore non ci sta, una barretta verticale sottile accanto al cursore
+  Pwr (dalla 1.19.0): fermandoci il mouse si leggono i dB.
 
 L'Attività di banda prende tutta l'altezza a sinistra. A destra restano Frequenza RX, la scheda dei comandi e, in FT8 e
 FT4, la scheda **Multi Answer** con il suo interruttore (acceso/spento anche da ☰), gli slot e la coda.
@@ -2559,6 +2571,13 @@ schermo piccolo**: vale subito.
 **Righe più fitte.** **☰ › Vista › Righe più fitte** toglie spazio fra una decodifica e l'altra: circa il 20% di righe in più,
 in tutte le viste e su ogni schermo, con lo stesso carattere. È spenta di serie, perché le righe si toccano di più; vale
 subito, anche per le righe già scritte.
+
+**Righe alterne (dalla 1.19.0).** **☰ › Vista › Righe alterne in Attività di banda** mette una riga sì e una no su uno sfondo un po'
+diverso. I colori delle decodifiche restano sopra. È spenta di serie, vale subito e in tutte le viste.
+
+**Carattere più grande o più piccolo al volo (dalla 1.19.0).** Tieni premuto **Ctrl** e gira la **rotella** sopra le decodifiche: cambiano
+tutti e due i pannelli, da 6 a 40 punti, e la scelta resta al riavvio. **Ctrl+0** (o **☰ › Vista › Carattere delle decodifiche come nelle
+Impostazioni**) torna al carattere delle Impostazioni.
 
 **Elenco delle frequenze.** In **Impostazioni › Generale**, riquadro Display, **Carattere dell'elenco delle frequenze** cambia il
 carattere dell'elenco che si apre dalla casella della banda (il pulsante ↺ torna a quello del programma) e **Allineamento
@@ -3612,6 +3631,9 @@ Una decodifica a priori (AP) usa quello che il decoder si aspetta di ricevere (i
 
 In **Q65** e **JT65**, con **Decodifica dopo il ritardo EME** accesa, accanto alle righe col ritardo della Luna (DT di circa 2,5 s) c'è scritto **EME**. Con un DT diverso non c'è nessun avviso: in tropo il DT vicino a zero è giusto.
 
+**Quanti periodi sono sommati (dalla 1.19.0).** In Q65 il menu, accanto ad **Abilita Media**, dice quanti periodi sono già sommati, pari e
+dispari separati («pari 3 · dispari 0»). Lo stesso conto è nella barra di stato. **Clear Avg** riparte da zero.
+
 Le voci di base sono in **Decodifica › AP e media di più periodi**: **Abilita AP**, **Abilita AP per Nominativo DX**, **Nascondi informazioni AP**. In **Impostazioni › Notifiche › Segni** la casella **Nascondi la sigla di aiuto** toglie la sigla a1…a9 dalla riga (il «?» resta). **Abilita AP** vale per tutti e due i decoder FT8, anche per il multithread (dalla 1.12.0; prima il multithread faceva le AP sempre) ed è accesa di serie: anche chi aggiorna alla 1.12.0 la trova accesa una volta, poi resta come la lasci. Se la spegni i decoder principali non fanno righe a1…a9; le righe della fase tardiva («a7 (L)») possono uscire lo stesso. In Fox e in Hound la casella non si vede e le AP restano sempre accese.
 
 **AP storico** (stesso menu, accesa di serie) vale per l'FT8: il decoder riprova i messaggi sentiti nel periodo pari o dispari di prima, vicino alla stessa frequenza e allo stesso DT. Se la spegni salta questo passaggio e perdi qualche riga debole. Fino alla 1.12.0 la casella non aveva effetto e il passaggio si faceva sempre: per questo chi aggiorna alla 1.13 la trova accesa una volta, anche se l'aveva spenta, poi resta come la lasci. Spegnerla di solito non alleggerisce il PC. Gli aiuti sul DX del QSO in corso restano sotto **Abilita AP**, e le righe della fase tardiva («a7 (L)») non dipendono da questa casella.
@@ -3846,7 +3868,7 @@ Qui stanno i colori delle righe (la vecchia scheda Colori di WSJT-X oggi si chia
 1. Apri **File › Impostazioni...** (tasto F2) e la scheda **Notifiche**.
 2. In **Serie di colori da modificare:** scegli **tema chiaro** o **tema scuro**. NBMODES usa da solo la serie del tema in uso; l'altra resta pronta per quando cambi tema.
 3. Clicca un pulsante della tabella (**Messaggio trasmesso**, **CQ/73 nel messaggio**, **Mio nominativo nel messaggio**, **Altro messaggio standard**, le righe delle novità, **Già lavorato**) e scegli il colore. Accanto vedi l'anteprima su una riga «K1ABC».
-4. **Colori predefiniti** riporta la serie scelta ai colori di serie (**Annulla** scarta tutto).
+4. **Colori predefiniti** riporta la serie scelta ai colori della prima installazione (**Annulla** scarta tutto).
 5. Premi **OK**.
 
 Dalla 1.11.0 le righe indirizzate a te sono sempre rosse con testo nero, qualunque sia il colore «Mio nominativo nel messaggio».
@@ -4015,7 +4037,7 @@ JTAlert, GridTracker e gli altri programmi collegati via UDP ricevono le decodif
 - **Non mandare via UDP le decodifiche incerte (?)**: le righe con «?» si vedono in NBMODES ma non partono via UDP;
 - **Manda via UDP solo i CQ e i messaggi per me**: partono solo CQ (e QRZ) e i messaggi col tuo nominativo; le altre decodifiche restano in NBMODES.
 
-Le righe che una scelta **Nascondi** o una **parola chiave** toglie da Attività di banda non partono via UDP, nemmeno quelle per te.
+Le righe che una scelta **Nascondi** o una **parola chiave** toglie da Attività di banda partono lo stesso via UDP (dalla 1.19.0): i filtri cambiano solo quello che vedi in NBMODES. Non partono quelle tolte da **Riduci decodifiche false**.
 
 ### Errori comuni
 
@@ -5227,6 +5249,10 @@ l'allargamento dell'eco (colonna Width), l'SNR si legge troppo alto, anche più 
 
 Gli spot arrivano dal DX cluster: collegalo prima (vedi «DX cluster» più avanti), altrimenti la tabella resta vuota.
 
+**Avvisi di fine finestra (dalla 1.19.0).** In Q65 EME, col nominativo e il locatore del DX nelle caselle, un avviso dice quando
+mancano **10, 3 e 1 minuto** alla fine della finestra comune della Luna. Il nuovo prende il posto di quello prima; finita la finestra, o
+cambiato il DX, sparisce da solo. Niente suoni.
+
 ## Chat EME
 
 **Accessori › EME › Apri la chat EME (emechat.com)** apre nel browser Edge la pagina di emechat.com della banda su cui
@@ -5850,6 +5876,9 @@ usa la correzione ppm. Nessuna delle tre è ancora stata provata con un server v
 5. L'**Offset del transverter** deve essere 0. Premi **OK**. Se hai la radio, alla domanda sul doppio ascolto **Una fonte sola** decodifica solo
    il KiwiSDR.
 6. **Monitor** acceso e **Abilita TX** spento: le decodifiche arrivano alla fine del periodo.
+
+Quando riceve il KiwiSDR le decodifiche **non vanno a PSK Reporter né a LiveCQ** (dalla 1.19.0): le ha sentite la sua antenna, non la tua.
+Vale anche per la banda larga e per l'ultimo periodo dopo averlo spento.
 
 I ricevitori usati restano nella tendina **Ricevitori usati e preferiti**: ★ tiene un ricevitore in cima, ✕ lo toglie. La password di un
 ricevitore resta scritta in chiaro nelle impostazioni, come l'indirizzo. Quando hai finito togli la spunta del punto 2: molti ricevitori
@@ -6699,6 +6728,9 @@ Il **☰ Menu** contiene: **Crea log nuovo (con copia del vecchio)**, **Crea cop
 stazione (OQRS)…**, **Invia i QSO selezionati a**, **Trova ed elimina QSO doppi…**, **Completa gli stati USA mancanti…**, **Statistica del log per banda e
 modo**.
 
+**Stati USA per banda… (dalla 1.19.0).** La tabella dei 50 stati, una colonna per banda: **L** = lavorato, **C** = confermato (LoTW o
+cartolina). In alto quanti ne hai su 50, in fondo quanti QSO sono senza uno stato sicuro: per quelli c'è la voce qui sotto.
+
 **Completa gli stati USA mancanti… (dalla 1.18.0, voce 858).** Scrive il campo STATE nei QSO con stazioni USA che non ce l'hanno.
 Lo stato viene dal locatore del QSO; se il quadrato è a cavallo di più stati (EN91: Ohio o Pennsylvania) vale il locatore di
 CALL3, solo se è nello stesso quadrato. Se non basta il campo resta vuoto. Prima vedi quanti QSO cambiano e i primi esempi, poi
@@ -7105,6 +7137,9 @@ che punto si è chiuso il programma. È l'unico file che non si può filtrare: N
 cartella utente, e può contenere pezzi di quello che c'era in memoria, password comprese. Se non vuoi mandarla, togli la
 spunta a **Includi la copia della memoria del crash (può contenere password)**, sotto l'elenco. Nel pacchetto che NBMODES
 prepara da solo quando non risponde non c'è mai.
+
+Dalla 1.19.0 la voce è anche **in fondo al menu ☰**, in ogni vista, e nel pacchetto c'è la **foto della finestra** di NBMODES, com'era
+prima di aprire questa. Se non la vuoi mandare togli la spunta a **Includi la foto della finestra**.
 
 1. La finestra **«Pacchetto per l'assistenza»** elenca cosa entrerà nello zip.
 2. Con **Cambia cartella…** scegli dove salvarlo.

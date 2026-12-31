@@ -33,6 +33,7 @@
 #include <QSettings>
 #include <QStandardPaths>
 #include <QStorageInfo>
+#include <QTreeWidget>
 #include <QTableWidget>
 #include <QVBoxLayout>
 
@@ -46,6 +47,8 @@
 #include "NbmMshvImport.hpp"
 #include "NbmMshvFullImport.hpp"
 #include "NbmImportSpectrumStart.hpp"
+#include "NbmWsjtxProfiles.hpp"
+#include "MultiSettings.hpp"
 
 #ifdef Q_OS_WIN
 #ifndef NOMINMAX
@@ -696,7 +699,9 @@ namespace
         it.label = nbm::SettingsImportDialog::tr ("Other configurations");
         it.newText = QString::number (scan.otherConfigurations);
         it.importable = false;
-        it.note = warn (nbm::SettingsImportDialog::tr ("not read: only the configuration in use is imported"));
+        it.note = src.program == QLatin1String ("WSJT-X")   // voce 882
+          ? nbm::SettingsImportDialog::tr ("press «Configurations as profiles…» to choose them")
+          : warn (nbm::SettingsImportDialog::tr ("not read: only the configuration in use is imported"));
         L.items << it;
       }
     // IC8TEM-Claude (7/12, IC8TEM: «devi studiare pure come si importano i colori della linguetta notifications»):
@@ -1214,6 +1219,117 @@ namespace
     }
     return L;
   }
+
+  // copia di sicurezza dell'ini di NBMODES prima di qualunque cambiamento
+  bool keepOwnCopy (QWidget * parent, QSettings * settings, QString const& backupDir)
+  {
+    settings->sync ();
+    auto const own = settings->fileName ();
+    auto const ownCopy = QDir {backupDir}.absoluteFilePath (QFileInfo {own}.fileName () + ".bak");
+    if (QDir {}.mkpath (backupDir) && (QFile::exists (ownCopy) || QFile::copy (own, ownCopy))) return true;
+    QMessageBox::warning (parent, nbm::SettingsImportDialog::tr ("Import settings from WSJT-X / JTDX / MSHV"),
+                          nbm::SettingsImportDialog::tr ("Could not save a copy of the NBMODES settings to %1: nothing has been imported.")
+                          .arg (QDir::toNativeSeparators (backupDir)));
+    LOG_INFO ("Importazione impostazioni: copia di " << own << " non riuscita, nulla importato");
+    return false;
+  }
+
+  // IC8TEM-Claude (31/12, voce 882): elenco delle configurazioni di WSJT-X, un profilo completo per ognuna di quelle scelte.
+  // Non si cambia profilo: quello in uso resta com'e'
+  void configurationsAsProfiles (QWidget * parent, QString const& iniCopy, QString const& backupDir, Configuration & config,
+                                 QSettings * settings, MultiSettings & profiles, std::function<void ()> const& saveNow)
+  {
+    using nbm::SettingsImportDialog;
+    using nbm::fullprof::shown;
+    auto const title = SettingsImportDialog::tr ("WSJT-X configurations as full profiles");
+    QString error;
+    auto const entries = nbm::wsjtxProfiles::read (iniCopy, &error);
+    if (entries.isEmpty ())
+      {
+        QMessageBox::warning (parent, title, SettingsImportDialog::tr ("Could not read %1").arg (QDir::toNativeSeparators (iniCopy)) + QStringLiteral ("\n") + error);
+        return;
+      }
+    QDialog d {parent};
+    d.setObjectName ("nbmWsjtxProfilesDialog");
+    d.setWindowTitle (title);
+    auto * v = new QVBoxLayout {&d};
+    auto * text = new QLabel {SettingsImportDialog::tr ("Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, "
+                                                        "UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change."), &d};
+    text->setWordWrap (true);
+    v->addWidget (text);
+    auto * list = new QTreeWidget {&d};
+    list->setObjectName ("nbmWsjtxProfilesList");
+    list->setRootIsDecorated (false);
+    list->setHeaderLabels ({SettingsImportDialog::tr ("Configuration"), SettingsImportDialog::tr ("Callsign"), SettingsImportDialog::tr ("Radio"),
+                            SettingsImportDialog::tr ("Sound card input"), SettingsImportDialog::tr ("Note")});
+    QStringList rigs;
+    for (int i = 0; i < entries.size (); ++i)
+      {
+        auto const& e = entries[i];
+        auto const value = [&e] (char const * k) {return e.values.value (QStringLiteral ("Configuration/") + QLatin1String (k)).toString ().trimmed ();};
+        auto const wanted = value ("Rig");
+        auto const rig = wanted.isEmpty () ? QString {} : config.nbm_rig_lookup (wanted);
+        rigs << rig;
+        auto * item = new QTreeWidgetItem {list};
+        item->setFlags (Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable);
+        item->setCheckState (0, Qt::Unchecked);
+        item->setText (0, shown (e.name));
+        item->setText (1, value ("MyCall"));
+        item->setText (2, wanted);
+        item->setText (3, value ("SoundInName"));
+        QStringList notes;
+        if (e.inUse) notes << SettingsImportDialog::tr ("in use in WSJT-X");
+        if (!wanted.isEmpty () && rig.isEmpty ()) notes << warn (SettingsImportDialog::tr ("this model is not in the NBMODES radio list: choose it by hand in Settings › Radio"));
+        item->setText (4, notes.join (QStringLiteral (" · ")));
+        item->setToolTip (4, item->text (4));
+      }
+    for (int c = 0; c < 4; ++c) {list->resizeColumnToContents (c); list->setColumnWidth (c, qMin (list->columnWidth (c), 220));}
+    v->addWidget (list, 1);
+    auto * box = new QDialogButtonBox {&d};
+    auto * go = box->addButton (SettingsImportDialog::tr ("Create the profiles"), QDialogButtonBox::AcceptRole);
+    go->setObjectName ("nbmWsjtxProfilesCreate");
+    go->setEnabled (false);
+    box->addButton (QDialogButtonBox::Cancel);
+    v->addWidget (box);
+    QObject::connect (list, &QTreeWidget::itemChanged, &d, [list, go] {
+        bool any {false};
+        for (int i = 0; i < list->topLevelItemCount (); ++i) any |= list->topLevelItem (i)->checkState (0) == Qt::Checked;
+        go->setEnabled (any);
+      });
+    QObject::connect (box, &QDialogButtonBox::accepted, &d, &QDialog::accept);
+    QObject::connect (box, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+    auto * screen = parent ? parent->screen () : QGuiApplication::primaryScreen ();
+    auto const avail = screen ? screen->availableGeometry () : QRect {0, 0, 800, 600};
+    d.resize (qMin (720, avail.width () * 9 / 10), qMin (360, avail.height () * 9 / 10));
+    if (d.exec () != QDialog::Accepted) return;
+
+    if (saveNow) saveNow ();   // la copia parte da com'e' il programma adesso, non dall'ultima chiusura
+    if (!keepOwnCopy (parent, settings, backupDir)) return;
+    QStringList done, failed;
+    for (int i = 0; i < entries.size (); ++i)
+      {
+        if (list->topLevelItem (i)->checkState (0) != Qt::Checked) continue;
+        auto const& e = entries[i];
+        auto values = nbm::wsjtxProfiles::overrides (e.values, rigs[i]);
+        QString const dataMode {"Configuration/DataMode"};   // qui e non nell'intestazione: e' un tipo di Configuration
+        Configuration::DataMode mode;
+        if (!rigs[i].isEmpty () && nbm::wsjtxProfiles::enumValue (e.values.value (dataMode), &mode)) values[dataMode] = QVariant::fromValue (mode);
+        auto const name = nbm::wsjtxProfiles::freeName (e.name, [&profiles] (QString const& n) {return profiles.name_problem (n).isEmpty ();});
+        auto const line = shown (name) == shown (e.name) ? shown (name) : QString {"%1 → %2"}.arg (shown (e.name), shown (name));
+        if (profiles.copy_configuration (name, values)) done << line; else failed << line;
+      }
+    LOG_INFO ("Importazione da WSJT-X: configurazioni diventate profili completi: " << (done.isEmpty () ? QString {"-"} : done.join ("; "))
+              << (failed.isEmpty () ? QString {} : "; non riuscite: " + failed.join ("; ")));
+    QString message;
+    if (!done.isEmpty ())
+      message = SettingsImportDialog::tr ("New profiles: %1.\n\nChoose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT "
+                                          "in Settings before transmitting.").arg (done.join (QStringLiteral ("; ")));
+    if (!failed.isEmpty ())
+      message += (message.isEmpty () ? QString {} : QStringLiteral ("\n\n"))
+        + SettingsImportDialog::tr ("Could not be saved, nothing changed for: %1").arg (failed.join (QStringLiteral ("; ")));
+    message += "\n\n" + SettingsImportDialog::tr ("Copies: %1").arg (QDir::toNativeSeparators (backupDir));
+    QMessageBox::information (parent, title, message);
+  }
 }
 
 namespace nbm
@@ -1244,7 +1360,8 @@ namespace nbm
     return out.join (", ");
   }
 
-  bool SettingsImportDialog::run (QWidget * parent, Configuration & config, QSettings * settings, bool firstRun)
+  bool SettingsImportDialog::run (QWidget * parent, Configuration & config, QSettings * settings, bool firstRun,
+                                  MultiSettings * profiles, std::function<void ()> const& saveNow)
   {
     if (!settings) return false;
     auto sources = findSources ();
@@ -1292,6 +1409,10 @@ namespace nbm
     v->addWidget (bottom);
     auto * buttons = new QDialogButtonBox {&dlg};
     auto * bImport = buttons->addButton (tr ("Import selected"), QDialogButtonBox::AcceptRole);
+    auto * bProfiles = buttons->addButton (tr ("Configurations as profiles…"), QDialogButtonBox::ActionRole);   // voce 882
+    bProfiles->setObjectName ("nbmImportConfigurations");
+    bProfiles->setAutoDefault (false);
+    bProfiles->hide ();
     buttons->addButton (QDialogButtonBox::Cancel);
     QObject::connect (buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
     QObject::connect (buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
@@ -1337,6 +1458,7 @@ namespace nbm
       };
     auto load = [&] (int index) {
         current = Loaded {};
+        bProfiles->hide ();
         if (index < 0 || index >= sources.size ())
           {
             info->setText (sources.isEmpty () ? tr ("No WSJT-X, JTDX or MSHV settings found on this computer: choose a file or a folder.") : QString {});
@@ -1356,8 +1478,12 @@ namespace nbm
                            .arg (current.label, QDir::toNativeSeparators (current.file), current.program));
             LOG_INFO ("Importazione impostazioni: letto " << current.file << " (sola lettura, copia in " << current.copy << ")");
           }
+        bProfiles->setVisible (profiles && current.error.isEmpty () && src.program == QLatin1String ("WSJT-X"));
         fill ();
       };
+    QObject::connect (bProfiles, &QPushButton::clicked, &dlg, [&] {
+        configurationsAsProfiles (&dlg, current.copy, backupDir, config, settings, *profiles, saveNow);
+      });
     auto addSource = [&] (SettingsImportSource const& s) {
         sources << s;
         combo->addItem (QString {"%1 — %2"}.arg (s.label, QDir::toNativeSeparators (s.path)));
@@ -1420,16 +1546,7 @@ namespace nbm
       }
 
     // copia di sicurezza dell'ini di NBMODES prima di qualunque cambiamento
-    settings->sync ();
-    auto const own = settings->fileName ();
-    auto const ownCopy = QDir {backupDir}.absoluteFilePath (QFileInfo {own}.fileName () + ".bak");
-    if (!QDir {}.mkpath (backupDir) || (!QFile::exists (ownCopy) && !QFile::copy (own, ownCopy)))
-      {
-        QMessageBox::warning (parent, dlg.windowTitle (), tr ("Could not save a copy of the NBMODES settings to %1: nothing has been imported.")
-                              .arg (QDir::toNativeSeparators (backupDir)));
-        LOG_INFO ("Importazione impostazioni: copia di " << own << " non riuscita, nulla importato");
-        return false;
-      }
+    if (!keepOwnCopy (parent, settings, backupDir)) return false;
 
     // IC8TEM-Claude (4/12, import impostazioni): i valori ancora in attesa da un'importazione
     // precedente (primo avvio, pulsante premuto due volte) restano: quelli nuovi si aggiungono sopra

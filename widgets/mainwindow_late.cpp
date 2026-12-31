@@ -469,6 +469,9 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
             // IC8TEM-Claude (23/12, voce 723): i filtri tolgono solo la vista, in ALL.TXT la riga ci va, con «(L)», come quelle del
             // decoder normale. Una volta sola: e' gia' in m_nbmLateSeen, e le altre fonti la saltano
             write_all ("Rx", DecoderAnnotations::late_marked (l));
+            // voce 871: anche a JTAlert e GridTracker, ma non quelle col segno a priori («a2»), che nessuno ha confermato
+            static QRegularExpression const apriori {QStringLiteral ("\\sa[0-9]+\\s*$")};
+            postDecode (true, DecoderAnnotations::late_marked (l), limit || apriori.match (l).hasMatch ());
             continue;
           }
         if (view == nbm::LineView::RxFrequencyOnly)

@@ -18,6 +18,7 @@ namespace nbm
     int read {0};        // QSO letti dalla sorgente
     int written {0};     // QSO scritti nel log di NBMODES
     int skipped {0};     // senza nominativo o data
+    int noBand {0};      // IC8TEM-Claude (31/12, voce 881): Log4OM, senza banda e senza frequenza: non scritti
     int duplicates {0};  // IC8TEM-Claude (7/12): gia' nel log (o ripetuti nella sorgente), non riscritti
     QString error;       // vuoto se tutto bene
     bool stopped {false};  // IC8TEM-Claude (22/12, voce 517): interrotta alla chiusura, log non toccato

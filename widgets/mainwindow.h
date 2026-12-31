@@ -161,6 +161,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmAudioStall.hpp"   // IC8TEM-Claude (18/12, voce 495): audio fermo
 #include "widgets/NbmCqNone.hpp"       // voce 921
 #include "widgets/NbmAlerts.hpp"       // IC8TEM-Claude (22/12, voce 594): avvisi del riquadro rosso
+#include "widgets/NbmMoonEnd.hpp"      // IC8TEM-Claude (31/12, voce 865)
 #include "widgets/NbmResume.hpp"       // IC8TEM-Claude (18/12, voce 495): ripresa dopo standby
 #include "widgets/NbmPowerEvents.hpp"  // voce 495: nbm::power::uptimeMs, tempo che l'ora di Windows (voce 476) non sposta
 #include "widgets/NbmUdpPorts.hpp"     // IC8TEM-Claude (18/12, voce 495): porte UDP di piu' NBMODES
@@ -2220,6 +2221,7 @@ private:
   void nbmShowFreqRefused (QString const& reason);   // la radio ha rifiutato la frequenza
   // il motivo non c'e' piu': si vede l'avviso dopo, se ce n'e' uno. retry: l'operatore riprova, l'esito si dice subito
   void nbmClearAlert (QString const& key, bool retry = false);
+  bool nbmHasAlert (QString const& key) const;
   void nbmCloseShownAlert ();                // «chiudi» dell'operatore
   void nbmDropAlerts (bool hold = false);    // solo per le prove: riquadro vuoto; hold: gli avvisi veri restano fuori
   void nbmRefreshAlerts ();
@@ -2367,7 +2369,12 @@ private:
   void nbmEmeChat ();
   void nbmRepairEdge ();   // ripara Edge/WebView2 da dentro il programma (Windows), per la chat EME
   void nbmEmeTemps ();
-  bool nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd);
+  bool nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd, int ahead = 0);
+  // voce 865 (mainwindow_v862.cpp): Q65 in EME, avvisi 10, 3 e 1 minuto prima che la Luna tramonti per me o per il DX
+  void nbmMoonEndSetup ();
+  void nbmMoonEndCheck ();
+  void nbmMoonEndStep (QString const& dx, int left);   // left: secondi alla fine, -1 = niente da dire
+  nbm::moonend::Warner m_nbmMoonEnd;
   void nbmClusterRefresh ();
   void nbmClusterSpotDialog (QString const& decodedLine, bool dxSummit = false);   // IC8TEM-Claude (4/12, JTDX-2): dxSummit = spot su dxsummit.fi
   // IC8TEM-Claude (4/12, T2): la finestra di conferma dello spot, con i dati gia' pronti (anche dall'ascolto a banda larga)
@@ -2458,7 +2465,14 @@ private:
   bool nbmJtdxViewOn () const;   // voce 478: vista JTDX (ha la sua barra di stato)
   void nbmModeBandRowsSetup ();
   bool nbmSmallMore () const;             // voce 740: schermo piccolo e «Piu' decodifiche sullo schermo piccolo» acceso
+  void nbmQ65Averages (int even, int odd);   // voce 866 (mainwindow_v862.cpp)
+  bool nbmHeardByKiwi () const;   // voce 872
+  qint64 m_nbmKiwiEnd {-1};       // quando la ricezione principale ha lasciato il KiwiSDR (uptimeMs)
   void nbmSmallMoreSetup ();
+  void nbmZoomDecodes (int step);         // voce 863: Ctrl e rotella (+1, -1), Ctrl+0 (0)
+  void nbmDecodeFontOnly (QFont const&);
+  int m_nbmDecodeZoom {0};                // punti in piu' del carattere delle Impostazioni
+  QTimer * m_nbmZoomTimer {nullptr};
   void nbmSmallMoreApply ();              // dopo un cambio della voce di menu
   int nbmCompactRightWidth (int total);   // voce 740: larghezza di serie della colonna destra della compatta (0 = il minimo)
   bool nbmMaCardWanted () const;          // voce 740: la scheda Multi Answer si vuole vedere in questa vista
@@ -2784,6 +2798,7 @@ private:
   void nbmV741HuntMenu (QWidget * w);
   void nbmV741ModeMenu (QComboBox * modes);
   void nbmV741WatchdogMenu ();
+  void nbmV862Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_finestre_viste)
   void nbmV827Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_lotw_rimandi_*)
   void nbmV741Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_comandi_viste)
   // IC8TEM-Claude (29/12, voce 815): i comandi di una o due viste sole, in tutte (widgets/mainwindow_v815.cpp)
@@ -3877,7 +3892,7 @@ private:
   void replyToCQ (QTime, qint32 snr, float delta_time, quint32 delta_frequency, QString const& mode, QString const& message_text, bool low_confidence, quint8 modifiers);
   void locationChange(QString const& location);
   void replayDecodes ();
-  void postDecode (bool is_new, QString const& message);
+  void postDecode (bool is_new, QString const& message, bool doubtful = false);
   void postWSPRDecode (bool is_new, QStringList message_parts);
   void enable_DXCC_entity (bool on);
   void switch_mode (Mode);

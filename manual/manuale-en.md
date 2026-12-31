@@ -1335,6 +1335,9 @@ file. Up to 3.x the log is in MySQL: use **From CQRLOG…** with CQRLOG open or,
 > be wrong: remove those QSOs from the log before importing them again, otherwise you will find them twice. From Log4OM the frequency was wrong (14074 MHz instead
 > of 14.074): importing again makes no duplicates, but the QSOs already in the log keep the old frequency.
 
+QSOs without a band take it from the frequency (since 1.19.0). If the frequency is missing too the QSO is skipped, and the final
+message says how many there are.
+
 Below there is **Use the ADIF of another program without copying it…**: NBMODES reads the log of WSJT-X, JTDX, MSHV or
 of your station and counts it for «worked before», without bringing it into its own log. It is a choice: if you do not need
 it, leave it alone. See **Log and LoTW** in the settings chapter.
@@ -1357,10 +1360,17 @@ and UDP.
 
 The other programs' files are first copied and then read from the copy: nothing is deleted or moved.
 
+**Several WSJT-X configurations (since 1.19.0).** If you have more than one configuration in WSJT-X, press **Configurations as
+profiles…**: a list shows them with callsign, radio and sound card input. The ones you tick become **full profiles** of NBMODES, each
+with its own radio, audio, callsign, UDP, mode and frequency; colours, filters and the rest are copied from the profile in use, which
+does not change. The first time you use one, check the radio and the PTT in the Settings.
+
 **What is taken from JTDX (since 1.11.0).** Besides callsign, locator (also with 8 characters), audio, radio and UDP:
 
 - **both colour sets** of JTDX, the light one and the dark one, which go into the «light theme» and «dark theme» sets of
   **Settings › Notifications**, with the **RR73/73** box;
+  if in JTDX «worked before» was still the default green, the dark set gets a lighter one, because it could not be read on
+  black (since 1.19.0). A colour you chose yourself stays as it is;
 - the «hide messages» filters **free text**, **contest** and **telemetry** and «hide my continent» (which turns the
   Filters on only if you had not already prepared others);
 - the JTDX **Wanted** lists (callsigns, prefixes with `*`, locators), which are added to **Wanted** at the next start
@@ -1780,8 +1790,8 @@ UDP: in that case the reason is shown in the status bar.
   «Radio, audio and settings».
 - **«I would like to use the two radios at the same time»:** profiles are used one at a time. You need two instances
   (`--rig-name`).
-- **«The import from WSJT-X brought only one configuration»:** it takes the one in use in WSJT-X. For another one: choose it
-  in WSJT-X and close it, then in NBMODES create a full profile, switch to it and repeat the import.
+- **«The import from WSJT-X brought only one configuration»:** **Import selected** takes the one
+  in use in WSJT-X. For the others press **Configurations as profiles…** in the same window (since 1.19.0).
 - **«After the switch the earlier decodes were gone»:** the previous radio was not answering. After 10 seconds NBMODES
   restarts by itself, already with the chosen profile, and the list starts empty. It also happens when you switch to a
   profile in **Hound** with SuperFox, which always empties the two panes.
@@ -1959,6 +1969,8 @@ Instead of the **☰ Menu** row and the pills there is **a single row** (the «s
 - the **sub-profiles** drop-down (with little room it gives way; since 1.11.0 the button with the profile name is also
   in the bottom strip);
 - at the far right the CAT status (in the MSHV view also the audio level in dB, which there replaces the small bar).
+- in a narrow JTDX view, or one enlarged by hand, where the meter does not fit, a thin vertical bar beside the Pwr slider
+  (since 1.19.0): hold the mouse on it to read the dB.
 
 Band activity takes the full height on the left. On the right there remain RX Frequency, the command card and, in FT8
 and FT4, the **Multi Answer** card with its switch (on/off also from ☰), the slots and the queue.
@@ -2135,6 +2147,13 @@ The height of the spectrum in the MSHV view is always set by the program. To go 
 **Closer lines.** **☰ › View › Closer lines** removes space between one decode and the next: about 20% more lines, in every view and
 on every screen, with the same font. It is off by default, because the lines touch each other more; it applies at once, to the
 lines already written too.
+
+**Alternate rows (since 1.19.0).** **☰ › View › Alternate row shading in Band Activity** puts one line in two on a slightly different
+background. The colours of the decodes stay on top. It is off by default, applies at once and in every view.
+
+**Larger or smaller text on the fly (since 1.19.0).** Hold **Ctrl** and turn the **wheel** over the decodes: both panels change, from 6
+to 40 points, and the choice is kept at the next start. **Ctrl+0** (or **☰ › View › Text size of the decodes as in Settings**) goes back to
+the font of the Settings.
 
 **List of frequencies.** In **Settings › General**, Display box, **Font of the frequency list** changes the font of the list that opens
 from the band box (the ↺ button goes back to the program's font) and **Alignment of the frequency list** puts the rows on the right
@@ -3192,6 +3211,9 @@ An a-priori (AP) decode uses what the decoder expects to receive (your callsign,
 
 In **Q65** and **JT65**, with **Decode after EME delay** on, lines with the delay of the Moon (DT about 2.5 s) are marked **EME**. With any other DT there is no warning: on tropo a DT close to zero is right.
 
+**How many periods are summed (since 1.19.0).** In Q65 the menu, beside **Enable averaging**, shows how many periods are already summed,
+even and odd apart («even 3 · odd 0»). The same count is in the status bar. **Clear Avg** starts again from zero.
+
 The basic items are in **Decode › AP and averaging of several periods**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays). **Enable AP** applies to both FT8 decoders, the multithread one included (from 1.12.0; before, the multithread decoder always used AP), and it is on by default: if you upgrade to 1.12.0 you find it on once, then it stays as you leave it. If you turn it off the main decoders make no a1…a9 lines; lines of the late phase («a7 (L)») can still appear. In Fox and Hound the box is hidden and AP always stays on.
 
 **AP history** (same menu, on by default) is for FT8: the decoder tries again the messages heard in the previous even or odd period, close to the same frequency and the same DT. If you turn it off it skips this step and you lose some weak lines. Up to 1.12.0 the box had no effect and the step was always done: so whoever updates to 1.13 finds it on once, even if it had been turned off, then it stays as you leave it. Turning it off usually does not lighten the load on the PC. The help for the DX of the QSO in progress stays under **Enable AP**, and the late phase lines («a7 (L)») do not depend on this box.
@@ -3423,7 +3445,7 @@ The line colors are here (the old WSJT-X Colors tab is now called **Log and LoTW
 1. Open **File › Settings...** (F2 key) and the **Notifications** tab.
 2. In **Colour set to edit:** choose **light theme** or **dark theme**. NBMODES uses by itself the set of the theme in use; the other one stays ready for when you change theme.
 3. Click a button of the table (**Transmitted message**, **CQ/73 in message**, **My Call in message**, **Other standard message**, the novelty rows, **Worked before**) and choose the color. Next to it you see the preview on a «K1ABC» line.
-4. **Default colours** brings the chosen set back to the default colors (**Cancel** discards everything).
+4. **Default colours** brings the chosen set back to the colours of a first installation (**Cancel** discards everything).
 5. Press **OK**.
 
 Since 1.11.0 the lines addressed to you are always red with black text, whatever the «My Call in message» color.
@@ -3593,7 +3615,7 @@ JTAlert, GridTracker and the other programs connected via UDP receive the NBMODE
 - **Do not send low-confidence (?) decodes over UDP**: lines with «?» are shown in NBMODES but are not sent via UDP;
 - **Send over UDP only CQ and messages to me**: only CQs (and QRZ) and the messages with your callsign are sent; the other decodes stay in NBMODES.
 
-The lines that a **Hide** choice or a **keyword** removes from Band Activity are not sent via UDP, not even those for you.
+The lines that a **Hide** choice or a **keyword** removes from Band Activity are sent via UDP all the same (since 1.19.0): the filters only change what you see in NBMODES. The lines removed by **Reduce false decodes** are not sent.
 
 ### Common mistakes
 
@@ -4678,6 +4700,10 @@ echo (Width column), the SNR reads too high, even more than before.
 
 The spots come from the DX cluster: connect it first (see «DX cluster» further on), otherwise the table stays empty.
 
+**Warnings at the end of the window (since 1.19.0).** In Q65 EME, with the callsign and locator of the DX in their boxes, a notice says
+when **10, 3 and 1 minute** are left before the end of the common Moon window. The new one replaces the previous one; when the window
+is over, or the DX changes, it goes away by itself. No sounds.
+
 ## EME chat
 
 **Accessories › EME › Open EME chat (emechat.com)** opens in the Edge browser the emechat.com page for the band you are on (for example 144, 432 or 1296 MHz). emechat.com gathers the text EME chats. If Edge is missing, the default browser opens.
@@ -5152,6 +5178,9 @@ IC8TEM how it goes.
 5. The **Transverter offset** must be 0. Press **OK**. If you have the radio, when asked about dual listening **One source only** decodes
    only the KiwiSDR.
 6. **Monitor** on and **Enable Tx** off: the decodes arrive at the end of the period.
+
+While the KiwiSDR is receiving the decodes **do not go to PSK Reporter or LiveCQ** (since 1.19.0): its antenna heard them, not yours.
+This also holds for the wide band and for the last period after switching it off.
 
 The receivers you have used stay in the **Receivers used and favorites** list: ★ keeps a receiver at the top, ✕ removes it. The password of a
 receiver is stored in clear in the settings, like the address. When you have finished, remove the tick of step 2: many receivers have few
@@ -5983,6 +6012,9 @@ log (without duplicates)…**, **Add from QLog / Log4OM / CQRLOG / KLog…**, th
 **Export all in ADIF…**, **Export in Cabrillo…**, **Export in EDI (VHF/UHF contests)…**), **Extract for one station
 (OQRS)…**, **Send selected QSOs to**, **Find and delete duplicate QSOs…**, **Fill in the missing US states…**, **Log statistics by band and mode**.
 
+**US states by band… (since 1.19.0).** The table of the 50 states, one column per band: **W** = worked, **C** = confirmed (LoTW or card).
+At the top how many of the 50 you have, at the bottom how many QSOs have no sure state: for those there is the command below.
+
 **Fill in the missing US states… (since 1.18.0, item 858).** Writes the STATE field in the QSOs with US stations that have none.
 The state comes from the locator of the QSO; if the square spans several states (EN91: Ohio or Pennsylvania), the CALL3 locator
 decides, only when it is in the same square. If that is not enough the field stays empty. You first see how many QSOs change and
@@ -6382,6 +6414,9 @@ is the only file that cannot be filtered: NBMODES only covers the name of your u
 of what was in memory, passwords included. If you do not want to send it, clear **Include the memory snapshot of the crash
 (it may contain passwords)**, under the list. It is never in the package that NBMODES prepares by itself when it does not
 respond.
+
+Since 1.19.0 the command is also **at the bottom of the ☰ menu**, in every view, and the package holds a **picture of the NBMODES window**,
+as it was before opening this one. If you do not want to send it, clear **Include the picture of the window**.
 
 1. The **«Support package»** window lists what will go into the zip.
 2. With **Change folder…** choose where to save it.

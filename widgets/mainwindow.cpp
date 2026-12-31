@@ -1607,6 +1607,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
       set_application_font (font);
     });
   connect (&m_config, &Configuration::decoded_text_font_changed, [this] (QFont const&) {
+      m_nbmDecodeZoom = 0;   // voce 863: vale il carattere appena scelto
+      m_settings->setValue (QStringLiteral ("NBM/Layout/DecodeZoom"), 0);
       setDecodedTextFont (jttyDisplayFont ());
     });
 
@@ -2828,6 +2830,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
           if (g.isEmpty () && m_nbmG7) g = m_nbmG7->known (call);
           return g;
         };
+      callPrefixLookup () = [this] (QString const& call) {return m_logBook.countries ()->lookup (call).dxcc.primary_prefix;};   // voce 873
       // voce 841: il locatore a 6 caratteri di CALL3 decide lo stato USA nei quadrati a cavallo di piu' stati
       nbm::call3LocatorLookup () = [this] (QString const& call) {return m_nbmG7 ? m_nbmG7->known (call) : QString {};};
       connect (m_nbmG7, &nbm::G7Locator::indexBuilding, this, [] (bool busy) {if (!busy) ++nbm::call3LocatorRevision ();});
@@ -3149,6 +3152,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   }
   nbmV496Setup ();   // IC8TEM-Claude (18/12, voce 496): collegamenti all'avvio (widgets/mainwindow_v496.cpp)
   nbmCpuLoadSetup ();   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): linguetta «CPU LOAD», dopo che tutte le voci dei menu esistono
+  nbmMoonEndSetup ();   // voce 865
   nbmV526Setup ();   // IC8TEM-Claude (20/12, voce 526): dopo CPU LOAD (ne riaggancia alcune righe alle caselle nuove)
 
 // this must be the last statement of constructor
@@ -3914,20 +3918,13 @@ void MainWindow::updateFrequencyToleranceRowAlignment()
 
 void MainWindow::setDecodedTextFont (QFont const& font)
 {
-  ui->decodedTextBrowser->setContentFont (font);
-  ui->decodedTextBrowser2->setContentFont (font);
-  ui->Tx_Message->setFont (font);
-  ui->houndQueueTextBrowser->setContentFont(font);
+  nbmDecodeFontOnly (font);   // voce 863: pannelli, titoli e casella del messaggio
   ui->houndQueueTextBrowser->displayHoundToBeCalled(" ");
   ui->houndQueueTextBrowser->clear();
 
-  ui->foxTxListTextBrowser->setContentFont(font);
   ui->foxTxListTextBrowser->displayHoundToBeCalled(" ");
   ui->foxTxListTextBrowser->clear();
 
-  auto style_sheet = "QLabel {" + font_as_stylesheet (font) + '}';
-  ui->lh_decodes_headings_label->setStyleSheet (ui->lh_decodes_headings_label->styleSheet () + style_sheet);
-  ui->rh_decodes_headings_label->setStyleSheet (ui->rh_decodes_headings_label->styleSheet () + style_sheet);
   if (m_msgAvgWidget) {
     m_msgAvgWidget->changeFont (font);
   }
@@ -4898,7 +4895,11 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile, b
 
   auto filterResult = MessageFilterLogic::evaluateMSK144(decodedtext, ctx, &m_logBook);
   if (filterResult.filtered) filtered = true;
-  if (filterResult.shouldReturn) return;
+  if (filterResult.shouldReturn)
+    {
+      postDecode (true, decodedtext.string ());   // voce 871
+      return;
+    }
 
   // IC8TEM-Claude (10/12, voce 145, IC8TEM: «l'esclusione dei filtri, ad esempio DL, OK, HB9 ecc., credo che non funzioni
   // in MSK: da me le stazioni passano comunque»): le righe MSK144 arrivano in Attivita' di banda da qui, non da
@@ -7228,6 +7229,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
       m_nbmG7->flushAtClose (update);
     }
   nbm::call3LocatorLookup () = {};
+  callPrefixLookup () = {};
   nbm::knownGridLookup () = {};   // la finestra si chiude: niente piu' ricerche dei locatori
   if(m_astroWidget) m_astroWidget.reset ();
   if(m_QSYMessageCreatorWidget) {
@@ -9424,7 +9426,8 @@ void MainWindow::abortJt9Transaction ()
   m_loopall = false;
   m_bNoMoreFiles = false;
   ui->DecodeButton->setChecked (false);
-  ndecodes_label.setText ("Q65" == m_mode ? "0  0" : "0");
+  if ("Q65" == m_mode) nbmQ65Averages (0, 0);   // voce 866
+  else ndecodes_label.setText ("0");
   if (DecodeOwner::Jt9 == m_decodeOwner)
     {
       endDecode (DecodeOwner::Jt9, DecodeEndState::Aborted);
@@ -10086,7 +10089,7 @@ bool MainWindow::handleDecoderOutput (DecoderBackend::Output const& output,
       if(context.mode=="Q65") {
         auto const n0 = output.counts.average / 1000;
         auto const n1 = output.counts.average % 1000;
-        ndecodes_label.setText(QString {"%1  %2"}.arg (n0).arg (n1));
+        nbmQ65Averages (n0, n1);   // voce 866
       } else if(m_nDecodes==0 && !(context.multithreadFt8 && context.diskData)) {
         ndecodes_label.setText("0");
       }
@@ -10275,6 +10278,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
       // accendono `filtered` anche con Bypass: valgono per Attivita' di banda, non per Frequenza RX
       bool hiddenByFilters {false};
       applyExperimentalFT8Filter(decodedtext, filtered);
+      bool nbmDoubtful {filtered};   // voce 871
 
       processFoxSignals(decodedtext);
       if (!nbmEcho) nbmHoundAutoObserve (decodedtext0, decodeContext.diskData);   // voce 7: Hound automatico
@@ -10312,6 +10316,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
           }
 
           processSFoxVerification(decodedtext0, filtered);
+          nbmDoubtful = filtered;
 
         QString text = decodedtext.string().replace("<", "").replace(">", "");
 
@@ -10327,7 +10332,13 @@ void MainWindow::readFromStdout()                             //readFromStdout
         if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodHeard (line_read, decodeContext.trPeriod);
         bool const goOn = nbmEcho || applyFiltering(decodedtext, hiddenByFilters, &classification);
         filtered = !nbmEcho && (filtered || hiddenByFilters);
-        if (!goOn) return;
+        if (!goOn)
+          {
+            postDecode (true, decodedtext.string (), nbmDoubtful);   // voce 871
+            // la stessa riga ritrovata alla passata dopo non parte due volte (come sotto per quelle solo nascoste)
+            if (m_mode=="FT8" && ((m_multithreadFT8 && m_ft8DecoderStart<2) or m_operatingFrequency.rx ()>45000000)) earlyDecodes.append (line_read);
+            return;
+          }
         if (!nbmEcho) nbmSnrTrendNote (decodedtext);   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (solo con MA o Caccia accese)
         if (!filtered && !nbmShowOnly) nbmHuntCollect (decodedtext);   // Caccia W&P+: i CQ del periodo
         if (!filtered && !nbmEcho) nbmMissedCqNote (decodedtext);   // voce 183, solo a finestra aperta (controllo dentro)
@@ -10584,7 +10595,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         nbmWantedToRight (c, decodedtext0, decodedtext, &classification);
       }
 
-      postDecode (true, decodedtext.string ());
+      postDecode (true, decodedtext.string (), nbmDoubtful);
 
       if (m_mode == "FT8" && SpecOp::HOUND == m_specOp && !nbmShowOnly && !nbmHoundLine (decodedtext, decodedtext0, false)) return;
 
@@ -10777,7 +10788,14 @@ void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolera
 // se la frequenza e' vera, adesso e nel periodo decodificato (widgets/NbmSpotGate.hpp)
 bool MainWindow::nbmSpotAllowed (DecodeOperatingContext const& context) const
 {
-  return m_config.spot_to_psk_reporter () && nbmLineDialTrue (context);
+  return m_config.spot_to_psk_reporter () && nbmLineDialTrue (context) && !nbmHeardByKiwi ();
+}
+
+// voce 872: le righe della ricezione principale vengono da un KiwiSDR
+bool MainWindow::nbmHeardByKiwi () const
+{
+  return nbm::spotgate::heardElsewhere (m_nbmSdrBackend, nbmSdrHears (), m_nbmKiwiEnd < 0 ? -1 : nbm::power::uptimeMs () - m_nbmKiwiEnd,
+                                        qint64 (1000 * m_TRperiod));
 }
 
 bool MainWindow::nbmLineDialTrue (DecodeOperatingContext const& context) const
@@ -10892,7 +10910,7 @@ void MainWindow::pskPost (DecodedText const& decodedtext,
 void MainWindow::nbmLiveCqPost (DecodedText const& decodedtext, DecodeOperatingContext const& context)
 {
   if (!m_config.livecq_upload () || context.diskData || !nbm::livecq::modeWanted (context.mode, context.periodFrequency)
-      || !nbmLineDialTrue (context)) return;
+      || !nbmLineDialTrue (context) || nbmHeardByKiwi ()) return;   // voce 872
   auto const query = nbm::livecq::spot (decodedtext, {context.mode, context.submode, context.trPeriod, context.periodFrequency,
                                                       context.myCall, m_config.my_grid ()}, QDateTime::currentDateTimeUtc ());
   if (query.isEmpty ()) return;
@@ -15775,6 +15793,7 @@ void MainWindow::switch_mode (Mode mode)
     m_q65PileupCopiedCallers.clear();
   }
   updateJttyReceivePolicy(m_mode == "JTTY");
+  if (m_mode != "Q65") nbmQ65Averages (-1, -1);   // voce 866: il conto non resta scritto negli altri modi
   if (m_mode != "Q65" && m_specOp==SpecOp::Q65_PILEUP) {
       m_config.setSpecial_None();
       m_specOp=m_config.special_op_id();
@@ -18132,11 +18151,13 @@ void MainWindow::replayDecodes ()
   m_messageClient->end_replay ();
 }
 
-void MainWindow::postDecode (bool is_new, QString const& message)
+// IC8TEM-Claude (31/12, voce 871, IC8TEM: «righe nascoste dai filtri: JTAlert e GridTracker le ricevono lo stesso»): i filtri
+// tolgono solo la vista. doubtful: tolta da «Riduci decodifiche false» o dalla verifica SuperFox, che non sono filtri
+// dell'operatore: quella non parte
+void MainWindow::postDecode (bool is_new, QString const& message, bool doubtful)
 {
   if (no_decodes_to_UDP) return;  // Don't send decoded messages to messageClient after a band change
-  // voce 682: nel rinvio (is_new falso) «filtered» e' quello dell'ultima riga arrivata: se era nascosta non partiva niente
-  if (is_new && filtered) return; // Don't send filtered messages to messageClient
+  if (doubtful) return;
   if (message.contains("$VERIFY$")) return;   // Don't send SuperFox OTP messages to messageClient
   // IC8TEM-Claude (4/12, da JTDX): filtri sulle decodifiche mandate agli altri programmi
   if (m_config.udp_no_low_confidence () || m_config.udp_cq_and_me_only ())

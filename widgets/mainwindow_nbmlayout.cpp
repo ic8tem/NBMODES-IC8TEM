@@ -94,6 +94,7 @@
 #include "logbook/NbmNotify.hpp"
 #include "NbmFsk441Seq.hpp"                        // IC8TEM-Claude (8/12, voce 10): auto-sequenza FSK441
 #include <QPainter>
+#include <QBuffer>
 #include <QToolTip>
 #include <QScopedValueRollback>
 #include <QResizeEvent>      // IC8TEM-Claude (4/12, layout banda a tutta altezza)
@@ -507,11 +508,19 @@ namespace
   class WsprLevelBar final : public QWidget
   {
   public:
-    WsprLevelBar (float const * db, QWidget * parent) : QWidget {parent}, db_ {db}
+    // IC8TEM-Claude (31/12, voce 880): in piedi (dal basso in alto) accanto a Vol TX, nella vista JTDX stretta
+    WsprLevelBar (float const * db, QWidget * parent, bool upright = false) : QWidget {parent}, db_ {db}, upright_ {upright}
     {
-      setFixedSize (72, 12);
+      if (upright) {setFixedWidth (8); setMinimumHeight (30); setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Expanding);}
+      else setFixedSize (72, 12);
     }
   protected:
+    bool event (QEvent * e) override
+    {
+      if (upright_ && e->type () == QEvent::ToolTip)   // i dB di adesso, senza riscriverli dodici volte al secondo
+        setToolTip (QCoreApplication::translate ("MainWindow", "Audio level") + QStringLiteral (": %1 dB").arg (int (*db_ + 0.5f)));
+      return QWidget::event (e);
+    }
     void paintEvent (QPaintEvent *) override
     {
       QPainter p {this};
@@ -520,6 +529,13 @@ namespace
       auto const track = property ("nbmTrack").value<QColor> ();
       p.fillRect (rect (), track.isValid () ? track : QColor {0xe0, 0xe0, 0xe0});
       float const v = std::max (0.f, std::min (90.f, *db_));
+      if (upright_)
+        {
+          int const h = int (height () * v / 90.f), top = int (height () * 0.72);
+          p.fillRect (0, height () - std::min (h, top), width (), std::min (h, top), QColor {0x1e, 0xc0, 0x1e});
+          if (h > top) p.fillRect (0, height () - h, width (), h - top, QColor {0xe0, 0x20, 0x20});
+          return;
+        }
       int const w = int (width () * v / 90.f);
       int const green = int (width () * 0.72);
       p.fillRect (0, 0, std::min (w, green), height (), QColor {0x1e, 0xc0, 0x1e});
@@ -527,6 +543,7 @@ namespace
     }
   private:
     float const * db_;
+    bool upright_;
   };
 
   // IC8TEM-Claude (5/12, tema scuro): pulsante «Caccia W&P+». Sui temi chiari e su WSJT-X classico gli
@@ -684,6 +701,7 @@ struct MainWindow::NbmMockup
   QPointer<QCheckBox> hopActive;
   QPointer<QLabel> hopNow;
   QPointer<QWidget> wsprLevel;
+  QPointer<QWidget> jtdxLevel;   // voce 880: il livello sottile accanto a Vol TX, quando lo strumento non ci sta
   QPointer<QLabel> wsprLevelLabel;
   QList<qint64> wsprTxSlots;   // inizio (ms UTC) delle mie trasmissioni WSPR
   bool wspr {false};
@@ -5560,6 +5578,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         in.homeDir = QDir::homePath ();
         in.instance = QCoreApplication::applicationName ();
         in.testMode = QStandardPaths::isTestModeEnabled ();
+        // IC8TEM-Claude (31/12, voce 868, IC8TEM: «manca la foto della finestra e una voce facile da trovare»)
+        if (QBuffer png {&in.photo}; !png.open (QIODevice::WriteOnly) || !grab ().save (&png, "PNG")) in.photo.clear ();
         LOG_INFO ("Pacchetto per l'assistenza: finestra aperta");
         boost::log::core::get ()->flush ();   // voce 885: il registro si scrive a gruppi
         nbm::support::showAndCreate (this, in, qEnvironmentVariable ("NBM_SUPPORT_BUNDLE_DIR"));
@@ -6131,7 +6151,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * act = new QAction {tr ("Import settings from WSJT-X / JTDX / MSHV…"), this};
     act->setObjectName (QStringLiteral ("nbmActImportSettings"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (act, &QAction::triggered, this, [this] {
-        if (nbm::SettingsImportDialog::run (this, m_config, m_settings)) ui->actionSettings->trigger ();
+        bool const open = nbm::SettingsImportDialog::run (this, m_config, m_settings, false, m_multi_settings, [this] {writeSettings ();});
+        nbmProfRebuild ();   // voce 882: ci possono essere profili completi nuovi
+        if (open) ui->actionSettings->trigger ();
       });
     ui->menuFile->insertAction (ui->menuFile->actions ().value (0), act);
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_PREFILL_DEMO"))
@@ -7804,15 +7826,16 @@ void MainWindow::nbmRefreshMockup ()
             nbmHuntUpdate ();   // IC8TEM-Claude (5/12, tema scuro): rifa' anche i colori delle parole evidenziate
           }
       }
-    if (mk.wsprLevel)
-      {
-        QColor const track = nbm::isDarkTheme (theme) ? QColor {nbm::themeColor (theme, "pill")} : QColor {};
-        if (mk.wsprLevel->property ("nbmTrack").value<QColor> () != track)
-          {
-            mk.wsprLevel->setProperty ("nbmTrack", track);
-            mk.wsprLevel->update ();
-          }
-      }
+    for (QWidget * lv : {mk.wsprLevel.data (), mk.jtdxLevel.data ()})
+      if (lv)
+        {
+          QColor const track = nbm::isDarkTheme (theme) ? QColor {nbm::themeColor (theme, "pill")} : QColor {};
+          if (lv->property ("nbmTrack").value<QColor> () != track)
+            {
+              lv->setProperty ("nbmTrack", track);
+              lv->update ();
+            }
+        }
   }
 
   // profili: le configurazioni del menu Configurazioni
@@ -8934,6 +8957,8 @@ void MainWindow::nbmShowFreqRefused (QString const& reason)
   nbmShowAlert (QStringLiteral ("catfreq"), tci ? nbm::alerts::Rank::Info : nbm::alerts::Rank::Cat, nbm::alerts::Kind::Once,
                 tr ("Rig Control Error"), reason, tci ? nbm::alerts::kFrontMs : 0);
 }
+
+bool MainWindow::nbmHasAlert (QString const& key) const {return m_nbmMock && m_nbmMock->alerts.has (key);}
 
 void MainWindow::nbmClearAlert (QString const& key, bool retry)
 {
@@ -10522,7 +10547,20 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
             ui->outAttenuation->setOrientation (Qt::Vertical);
             ui->outAttenuation->setMinimumSize (0, 60);
             ui->outAttenuation->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Expanding);
-            vl->addWidget (ui->outAttenuation, 1, Qt::AlignHCenter);
+            // IC8TEM-Claude (31/12, voce 880, IC8TEM: «vista JTDX stretta: resta il livello audio»): quando lo strumento
+            // lascia il posto, accanto al cursore compare un livello sottile. Sta nello spazio vuoto della colonna, larga quanto
+            // la scritta «Vol TX»: la barra di mezzo va a destra come prima
+            auto * row = new QHBoxLayout;
+            row->setContentsMargins (0, 0, 0, 0);
+            row->setSpacing (3);
+            row->addStretch (1);
+            row->addWidget (ui->outAttenuation, 0);
+            mk.jtdxLevel = new WsprLevelBar {&mk.lastDb, volW, true};
+            mk.jtdxLevel->setObjectName ("nbmJtdxLevel");
+            mk.jtdxLevel->hide ();
+            row->addWidget (mk.jtdxLevel, 0);
+            row->addStretch (1);
+            vl->addLayout (row, 1);
           }
         // IC8TEM-Claude (13/12, IC8TEM: «vista jtdx», schermata con «/ol TX»): la colonna restava piu' stretta della scritta
         // (la misura si sa dopo lo stile): mai meno dell'etichetta intera
@@ -10776,6 +10814,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                   if (c->text () != text) c->setText (text);
                 }
               ui->signal_meter_widget->setVisible (!narrow && pulled < 2 && !nbmIsMsMode ());   // nei modi MS c'e' la barretta (nbmRefreshMockup)
+              if (auto * lv = m_nbmMock->jtdxLevel.data ()) lv->setVisible ((narrow || pulled > 1) && !nbmIsMsMode ());   // voce 880
               // IC8TEM-Claude (30/12): il minimo si rifa' ogni volta. Preso una volta sola all'ingresso, contava ancora la testata della
               // vista di prima, con «Bypass»: venendo dalla normale restava 368 px invece di 295, e in MSK144 a 1024 px «Nominativo DX»
               // era tagliato; partendo gia' in JTDX no
@@ -15699,6 +15738,8 @@ void MainWindow::nbmBuildMainMenu ()
             manual->setText (tr ("NBMODES manual…") + (f1 ? QStringLiteral ("\tF1") : QString {}));
           });
     }
+  // voce 868: anche il pacchetto per l'assistenza in fondo a ☰, accanto al manuale; in Aiuto resta la stessa voce
+  if (auto * bundle = findChild<QAction *> (QStringLiteral ("nbmActSupportBundle"))) root->addAction (bundle);
   connect (automation, &QMenu::aboutToShow, this, fill);
   fill ();
   if (m_nbmMock && m_nbmMock->compactMenuBtn) m_nbmMock->compactMenuBtn->setMenu (root);
@@ -16277,6 +16318,7 @@ void MainWindow::nbmLevel (float db, float peakDb)
     }
   if (m_nbmMock) m_nbmMock->lastDb = db;
   if (m_nbmMock && m_nbmMock->wsprLevel && m_nbmMock->wsprLevel->isVisible ()) m_nbmMock->wsprLevel->update ();
+  if (m_nbmMock && m_nbmMock->jtdxLevel && m_nbmMock->jtdxLevel->isVisible ()) m_nbmMock->jtdxLevel->update ();   // voce 880
   if (!m_nbmMock || !m_nbmMock->msBar || !m_nbmMock->msBar->isVisible ()) return;
   // 0 dB della barra MS = 30 dB della scala di WSJT-X (rumore di fondo consigliato)
   m_nbmMock->msBar->set (db - 30.f, peakDb - 30.f);
@@ -16747,7 +16789,9 @@ void MainWindow::nbmImportQsosFrom (int kind, QString const& path, std::function
                                        tr ("From %1\n\nQSOs read: %2\nimported into the NBMODES log: %3\nskipped (no callsign or date): %4\n\nThe source was opened read-only.")
                                        .arg (r.source).arg (r.read).arg (r.written).arg (r.skipped)
                                        // IC8TEM-Claude (7/12): i QSO gia' presenti non si riscrivono (somma senza doppioni)
-                                       + QStringLiteral ("\n") + tr ("already in the NBMODES log, not written again: %1").arg (r.duplicates));
+                                       + QStringLiteral ("\n") + tr ("already in the NBMODES log, not written again: %1").arg (r.duplicates)
+                                       // IC8TEM-Claude (31/12, voce 881)
+                                       + (r.noBand ? QStringLiteral ("\n") + tr ("skipped, without band and frequency: %1").arg (r.noBand) : QString {}));
     });
   auto const stop = m_nbmImportStop;
   // revisione: non il pool comune (2 thread su un PC a 2 core, usato anche dalla decodifica veloce e dalla fase tardiva):
@@ -17102,7 +17146,9 @@ void MainWindow::nbmFirstRun ()
       auto * bImportSettings = new QPushButton {tr ("Import settings from WSJT-X / JTDX / MSHV"), &dlg};
       l->addWidget (bImportSettings, 0, Qt::AlignLeft);
       connect (bImportSettings, &QPushButton::clicked, &dlg, [this, &dlg, &bSettings] {
-          if (nbm::SettingsImportDialog::run (&dlg, m_config, m_settings, true) && bSettings)
+          bool const chosen = nbm::SettingsImportDialog::run (&dlg, m_config, m_settings, true, m_multi_settings, [this] {writeSettings ();});
+          nbmProfRebuild ();   // voce 882
+          if (chosen && bSettings)
             {
               bSettings->setDefault (true);
               bSettings->setFocus ();
@@ -21092,6 +21138,8 @@ void MainWindow::nbmApplySdrConfig (bool restart, bool operatorRetry)
   auto const nbmRxNow = qint64 (m_operatingFrequency.rx ());
   bool const sdrHere = nbm::satband::sdrReaches (double (nbmRxNow), nbmSdrLoHz (nbmRxNow))
     && (!nbmRs44Dial (nbmRxNow) || nbmSdrMainRx ());   // voce 660: su RS-44 l'operatore puo' volere la radio
+  // voce 872: ha ricevuto lui fino ad adesso. Se resta il KiwiSDR, nbmHeardByKiwi lo sa gia'
+  if (nbm::spotgate::isKiwi (m_nbmSdrBackend) && m_nbmSdrMain == 1) m_nbmKiwiEnd = nbm::power::uptimeMs ();
   m_nbmSdrMain = nbmSdrMainRx ();
   m_nbmSdrMainLo = nbmSdrLoHz (nbmRxNow);
   c["enabled"] = m_settings->value ("NBM/Sdr/Enabled", false).toBool () && sdrHere;
@@ -22188,7 +22236,9 @@ void MainWindow::nbmWideWatch ()
       connect (m_nbmWide.data (), &nbm::WideWatch::spotted, this,
                [this] (QString utc, double rf, int db, QString message, QString mode) {
           // voce 579: la frequenza e' dell'SDR, non del CAT; voce 596: tranne con l'I/Q diretto dell'IC-7610
+          // voce 872: niente spot con le orecchie di un KiwiSDR
           if (!m_nbmWide || !m_nbmWide->pskReporting () || !m_config.psk_reporter_open () || !nbmWideDialTrue ()
+              || nbm::spotgate::isKiwi (m_nbmSdrBackend)
               || qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;
           // decodifiche incerte (a priori, '?') come isLowConfidence: non si segnalano
           static QRegularExpression const unsure {"\\?|\\sa[0-9]+$"};
@@ -22909,7 +22959,7 @@ void MainWindow::nbmHuntCollect (DecodedText const& d)
   // 1/12: chi mi chiama (risposta al mio CQ: locatore o rapporto, non la chiusura di un QSO)
   auto const w = msg.split (' ', Qt::SkipEmptyParts);
   if ((m_nbmHunt.answerCallers || m_nbmHunt.answerAllCallers) && w.size () >= 2 && w[0] == m_config.my_callsign ()
-      && !isLocatorWord (w[1])   // voce 844: «IC8TEM JN61» non dice chi chiama
+      && !isLocatorWord (w[1]) && !(w.size () == 2 && isLocatorOf (w[0], w[1]))   // voci 844 e 873: «IC8TEM JN61» non dice chi chiama
       && !(w.size () >= 3 && (w[2] == QLatin1String ("73") || w[2] == QLatin1String ("RR73") || w[2] == QLatin1String ("RRR"))))
     {
       // 1/12 (registro del mattino: JH5HDA chiamava insieme a US1VAA e dopo il QSO era dimenticato):
@@ -24382,11 +24432,11 @@ void MainWindow::nbmEmeChat ()
 }
 
 // az/el Luna dal mio QTH, elevazione Luna del DX e Dgrd, via il motore astronomico (astrosub)
-bool MainWindow::nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd)
+bool MainWindow::nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd, int ahead)
 {
   auto const myGrid = m_config.my_grid ();
   if (myGrid.size () < 4 || hisgrid.size () < 4) return false;
-  auto const t = QDateTime::currentDateTimeUtc ();
+  auto const t = QDateTime::currentDateTimeUtc ().addSecs (ahead);   // voce 865: anche fra qualche minuto
   int const nyear = t.date ().year (), month = t.date ().month (), nday = t.date ().day ();
   double const uth = t.time ().hour () + t.time ().minute () / 60.0 + t.time ().second () / 3600.0;
   double azsun, elsun, azmoon, elmoon, azmoondx, elmoondx, ramoon, decmoon, dgrd_, poloffset, xnr, techo, width1, width2;

@@ -172,6 +172,14 @@ void MainWindow::nbmPercentCheck (QString const& file)
       // voce 852: chi tiene larga la colonna a destra del divisore
       if (view == QLatin1String ("Jtdx"))
         {
+          // voce 880: il livello audio c'e' sempre, uno solo: lo strumento, il livello sottile o la barretta dei modi MS
+          if (mode != QLatin1String ("MSK144"))
+            {
+              auto * thin = findChild<QWidget *> (QStringLiteral ("nbmJtdxLevel"));
+              bool const full = whole (ui->signal_meter_widget), small = whole (thin);
+              if (full == small) bad (at + (full ? QStringLiteral (": due livelli audio") : QStringLiteral (": manca il livello audio")));
+              if (small && thin->height () < 30) bad (at + QStringLiteral (": livello audio alto %1 px").arg (thin->height ()));
+            }
           QString s = QStringLiteral ("MISURE %1: banda %2, destra %3, minimo destra %4;").arg (at).arg (panes.value (0)).arg (panes.value (1))
                         .arg (ui->decodes_splitter->widget (1)->minimumSizeHint ().width ());
           if (auto * l = ui->decodes_splitter->widget (1)->layout ())

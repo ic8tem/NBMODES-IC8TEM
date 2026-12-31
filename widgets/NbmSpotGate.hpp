@@ -6,6 +6,7 @@
 #ifndef NBM_SPOT_GATE_HPP
 #define NBM_SPOT_GATE_HPP
 
+#include <QString>
 #include <QtGlobal>
 
 #include "Radio.hpp"
@@ -41,6 +42,16 @@ namespace nbm
     inline bool wideDialTrue (bool centreFromCat, bool dialTrue, bool longEnough)
     {
       return !centreFromCat || (dialTrue && longEnough);
+    }
+
+    // IC8TEM-Claude (31/12, voce 872, IC8TEM: «ricezione da KiwiSDR: niente spot a PSK Reporter»): l'ha sentita l'antenna del
+    // KiwiSDR, spesso in un altro continente, e lo spot la metterebbe nel mio quadrato. hears: la riceve lui adesso; sinceMs: da
+    // quanto non la riceve piu' (-1 = mai): la decodifica del suo ultimo periodo puo' arrivare a radio gia' tornata
+    inline bool isKiwi (QString const& backend) {return backend.startsWith (QLatin1String ("kiwisdr"));}
+
+    inline bool heardElsewhere (QString const& backend, bool hears, qint64 sinceMs, qint64 periodMs)
+    {
+      return (hears && isKiwi (backend)) || (sinceMs >= 0 && sinceMs < 2 * periodMs);
     }
 
     // La frequenza del periodo decodificato era vera? La radio puo' rispondere a meta' periodo, e NBMODES puo' riportarla

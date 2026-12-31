@@ -47,6 +47,7 @@ namespace nbm
       qint64 limit {0};    // se il file e' piu' grande, si prende solo la parte finale
       bool ini {false};    // da filtrare come .ini
       bool dump {false};   // minidump: binario, non passa dal filtro del testo (voce 518)
+      bool photo {false};  // foto della finestra (voce 868): dalla memoria, non dal disco
     };
 
     struct Inputs
@@ -60,6 +61,8 @@ namespace nbm
       // voce 518 (revisione): il minidump non si puo' filtrare: solo dove prima si mostra l'elenco (showAndCreate), mai nel
       // pacchetto che il cane da guardia prepara da solo o in quello senza finestre
       bool memoryDump {false};
+      // IC8TEM-Claude (31/12, voce 868): la finestra com'era quando l'operatore ha scelto la voce (PNG). Vuota = senza foto
+      QByteArray photo;
     };
 
     // limiti di peso (non compressi): file attuale 32 MB, ogni giorno a riposo 16 MB, al massimo 2 giorni

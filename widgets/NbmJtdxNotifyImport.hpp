@@ -28,6 +28,8 @@
 #include <QVariant>
 #include <QVariantMap>
 
+#include "NbmWorkedGreen.hpp"
+
 namespace nbm
 {
   namespace jtdxNotify
@@ -102,8 +104,11 @@ namespace nbm
           QVariant v = raw.value (k);
           // la 2.2.160 scrive sia «ccolorCQ» (refuso vecchio) sia «colorCQ»: vale colorCQ, se manca il refuso
           if (!v.isValid () && key == QLatin1String ("colorCQ") && !set) v = raw.value (QStringLiteral ("ccolorCQ"));
-          QColor const c = toColor (v);
+          QColor c = toColor (v);
           if (!c.isValid ()) return;
+          // IC8TEM-Claude (31/12, voce 878): il verde «gia' lavorato» di serie di JTDX, sul tema scuro, copre il testo dei CQ: arriva
+          // gia' corretto come quello di NBMODES (voce 850). Un colore scelto in JTDX resta
+          if (set && key == QLatin1String ("colorWorkedCall") && c == notifyColors::oldDarkWorkedGreen ()) c = notifyColors::darkWorkedGreen ();
           out[(set ? QStringLiteral ("dark/") : QStringLiteral ("light/")) + to] = c;
           if (set == dark) out[to] = c;
           ++*n;

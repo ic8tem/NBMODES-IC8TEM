@@ -1124,6 +1124,89 @@ private slots:
     for (int i = 0; i < 3; ++i) QCOMPARE (dotX (i), dots[i]);
   }
 
+  // voce 862: una riga si' e una no su un altro fondo; le righe gia' scritte non lo cambiano quando ne arrivano altre, e i
+  // colori delle righe restano sopra
+  void alternateRowsAreOptional_data ()
+  {
+    QTest::addColumn<bool> ("top");
+    QTest::addColumn<bool> ("dark");
+    QTest::newRow ("nuove in fondo") << false << false;
+    QTest::newRow ("periodo in alto") << true << false;
+    QTest::newRow ("tema scuro") << false << true;
+  }
+  void alternateRowsAreOptional ()
+  {
+    QFETCH (bool, top);
+    QFETCH (bool, dark);
+    createConfiguration (top);
+    DisplayText display;
+    display.resize (500, 400);
+    QPalette pal = display.palette ();
+    pal.setColor (QPalette::Base, dark ? QColor {0x10, 0x18, 0x28} : QColor {Qt::white});
+    pal.setColor (QPalette::Text, dark ? QColor {0xe0, 0xe0, 0xe0} : QColor {Qt::black});
+    display.setPalette (pal);
+    display.set_configuration (configuration_.get (), true);
+    display.setContentFont (QFont {"Courier New", 12});
+    display.show ();
+    auto const add = [&] (QString const& t, QColor bg = {}) {display.insertText (t, bg);};
+    for (int i = 0; i < 5; ++i) add (QString {"riga %1"}.arg (i));
+    add ("verde", QColor {0, 200, 0});
+    add ("dopo");
+    QApplication::processEvents ();
+    QColor const base = pal.color (QPalette::Base), stripe = DisplayText::nbmStripeColor (base, pal.color (QPalette::Text));
+    QVERIFY (stripe != base);
+    // colore a destra del testo, nella riga che contiene t
+    auto const colourOf = [&] (QString const& t) {
+        auto const c = display.document ()->find (t);
+        auto const img = display.viewport ()->grab ().toImage ();
+        return img.pixelColor (int (300 * img.devicePixelRatio ()), int (display.cursorRect (c).center ().y () * img.devicePixelRatio ()));
+      };
+    for (int i = 0; i < 5; ++i) QCOMPARE (colourOf (QString {"riga %1"}.arg (i)), base);   // spente di serie
+    display.setNbmStripes (true);
+    QList<QColor> seen;
+    for (int i = 0; i < 5; ++i) seen << colourOf (QString {"riga %1"}.arg (i));
+    for (int i = 0; i < 5; ++i) QCOMPARE (seen[i], (seen[0] == stripe) == (i % 2 == 0) ? stripe : base);
+    QCOMPARE (colourOf ("verde").green (), 200);
+    QVERIFY (colourOf ("verde").red () == 0);
+    add ("ultima");
+    QApplication::processEvents ();
+    for (int i = 0; i < 5; ++i) QCOMPARE (colourOf (QString {"riga %1"}.arg (i)), seen[i]);
+    display.setNbmStripes (false);
+    QCOMPARE (colourOf ("riga 1"), base);
+    QCOMPARE (colourOf ("riga 2"), base);
+  }
+
+  // voce 863: Ctrl e rotella chiedono un carattere piu' grande o piu' piccolo; senza Ctrl la rotella scorre
+  void controlWheelAsksForAnotherSize ()
+  {
+    createConfiguration (false);
+    DisplayText display;
+    display.resize (400, 200);
+    display.set_configuration (configuration_.get (), true);
+    display.setContentFont (QFont {"Courier New", 12});
+    display.show ();
+    populateForScrolling (display);
+    QSignalSpy zoom {&display, &DisplayText::nbmZoom};
+    auto const wheel = [&] (int dy, Qt::KeyboardModifiers m) {
+        QPointF const at {20, 20};
+        QWheelEvent e {at, display.viewport ()->mapToGlobal (at.toPoint ()), {}, {0, dy}, Qt::NoButton, m, Qt::NoScrollPhase, false};
+        QApplication::sendEvent (display.viewport (), &e);
+      };
+    int const before = display.verticalScrollBar ()->value ();
+    QFont const own = display.font ();
+    wheel (120, Qt::ControlModifier);
+    QCOMPARE (zoom.count (), 1);
+    QCOMPARE (zoom.takeFirst ().at (0).toInt (), 1);
+    for (int i = 0; i < 3; ++i) wheel (-40, Qt::ControlModifier);   // touchpad: tre terzi di scatto
+    QCOMPARE (zoom.count (), 1);
+    QCOMPARE (zoom.takeFirst ().at (0).toInt (), -1);
+    QCOMPARE (display.verticalScrollBar ()->value (), before);
+    QCOMPARE (display.font (), own);
+    wheel (120, Qt::NoModifier);
+    QCOMPARE (zoom.count (), 0);
+    QVERIFY (display.verticalScrollBar ()->value () < before);
+  }
+
   // voce 849 (IZ7NLJ, riga delle 145600 del 30/12): i due righi di un SMSG hanno un solo spazio dopo il «~», come le altre
   // righe, e si rileggono nelle colonne di WSJT-X (doppio clic)
   void compoundRowsHaveOneSpaceAfterTheMode ()
