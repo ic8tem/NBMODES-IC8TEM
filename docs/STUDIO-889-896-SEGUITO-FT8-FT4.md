@@ -173,44 +173,42 @@ ritarda la decodifica finale (voce 439). Va spostata nel processo tardivo, passa
 
 **Dove può essere sbagliato:** una sola banda, una sola mattina; nel totale di oggi manca MSHV, che forse ne legge già qualcuna; «credibile» non vuol dire vera.
 
-### Come è entrata (31/12, IC8TEM: «Sì, mettila»)
+### Come è entrata (31/12, IC8TEM: «Sì, mettila», «Sì, solo PC veloci»)
 
 Il multithread, finita la decodifica finale, lascia in `nbm_ft8_clean.raw` (cartella temporanea) quello che resta dell'audio e l'elenco delle righe di questo
-periodo e di 30 s prima. Il processo tardivo, finito il lavoro di sempre, lo rilegge e dà solo righe nuove. Solo dal vivo, FT8 multithread, da 4 thread in
-su, con lo stesso margine di tempo della 888. Non in Fox, Hound e SuperFox. Un file di un altro periodo non si usa.
+periodo e di 30 s prima. Il processo tardivo, finito il lavoro di sempre, ci cerca **solo il seguito dei QSO sentiti 30 s prima** (a7) e dà solo righe nuove.
+Solo dal vivo, FT8 multithread, da 4 thread in su, col margine di tempo della 888, con **AP storico** acceso e se 30 s prima la radio era sulla stessa
+frequenza. Non in Fox, Hound e SuperFox. Di solito dura 0,2 s, al massimo 1.
 
-**Il guadagno è minore della prima misura.** Quella girava dentro il decoder principale, che ricorda i periodi prima: 55 delle 90 righe in più erano «a7», il
-seguito dei QSO già sentiti. Il processo tardivo nasce nuovo a ogni periodo: senza memoria dava 10 righe credibili invece di 86. Per questo il file porta anche
-le righe di 30 s prima. La a7 di WSJT-X però accetta il messaggio migliore anche se spiega male l'audio: con la storia di un'altra ora ne inventava 17 su 120
+**Perché non rilegge tutto.** La prima versione lo faceva: insieme alle voci 888 e 890 portava la CPU della fase tardiva a +33%, oltre il limite del 25%.
+Confronto fianco a fianco, 40 periodi:
+
+| | CPU, rispetto a senza 888 | Credibili in più | Dubbie in più |
+|---|---|---|---|
+| Solo 888 e 890 | +14,4% | | |
+| Con la 889, tutto riletto | +33,0% | 21 | 5 |
+| **Con la 889, solo il seguito dei QSO** | **+18,8%** | **16** | **1** |
+
+**La a7 è più severa.** Quella di WSJT-X accetta il messaggio migliore anche se spiega male l'audio: con la storia di un'altra ora ne inventava 17 su 120
 periodi. Qui passa solo con al massimo 48 bit sbagliati su 174 e almeno 5 toni di sincronismo su 21, oppure 58 e 8.
 
-Come in aria, un periodo alla volta, senza MSHV. La soglia è stata scelta sui primi due gruppi; gli altri due non li aveva mai visti:
+**Misura finale**, 160 periodi veri di 20 m, un processo per periodo come in aria:
 
-| | 20m-4 | 20m-2 | 20m-3 (nuovo) | 20m-1 (nuovo) | Totale |
-|---|---|---|---|---|---|
-| Periodi | 40 | 40 | 40 | 40 | 160 |
-| Righe credibili in più | 27 | 15 | 16 | 9 | **67** |
-| Righe dubbie in più | 2 | 2 | 2 | 0 | **6** |
-| Righe di oggi perse | 0 | 0 | 0 | 0 | **0** |
-| CPU a periodo, prima e dopo (s) | 5,38 e 6,13 | 5,21 e 5,90 | 4,93 e 5,59 | 4,91 e 5,54 | **+13%** |
+| | |
+|---|---|
+| CPU in tutto (888 + 890 + 889) | **+18,2%** (solo 888 e 890: +14,3%) |
+| Righe credibili in più | **50**, quasi tutte «a7» della 889; 11 le legge già MSHV, ne restano **39** |
+| Righe dubbie in più | 1, dell'oscillazione della 888 |
+| Righe false in più | 0 su 40 periodi all'incontrario, 0 su altri 40 col mio nominativo, 0 su 60 di rumore |
+| Storia di un'altra ora (220 periodi) | 1 riga falsa (`BD4XGP IK4LZH R-35`) e una vera |
+| Righe perse | 0 |
 
-**Con MSHV acceso** (stessi 160 periodi, col suo banco): 13 delle 67 righe credibili le legge già MSHV, ne restano **54** nuove, più le 6 dubbie.
+Sulle righe perse: la 888 si ferma dopo 1 s di orologio, ogni volta in un punto diverso, e fra due giri uguali qualche riga cambia (qui 7 da una parte e 5
+dall'altra, nessuna della lettura di base). Tolto quel limite, su 40 periodi le righe sono identiche, più le a7.
 
-| | 20m-4 | 20m-2 | 20m-3 | 20m-1 | Totale |
-|---|---|---|---|---|---|
-| Credibili in più | 27 | 15 | 16 | 9 | 67 |
-| Di queste, già di MSHV | 3 | 2 | 3 | 5 | 13 |
-| **Nuove anche con MSHV** | **24** | **13** | **13** | **4** | **54** |
+MSHV è stato fatto girare due volte, con le ore spostate, perché le ore finte del suo banco ogni tanto gli fanno saltare la a7.
 
-Le ore finte del banco di MSHV ogni tanto gli fanno saltare la a7: per questo MSHV è stato fatto girare due volte con i salti in punti diversi, contando
-tutte le righe dei due giri.
+**Dove può essere sbagliato:** sempre 20 m e una sola mattina; altre build giravano sullo stesso PC, ma le varianti erano affiancate; «credibile» non vuol dire
+vera; non provata in aria.
 
-False: 40 periodi all'incontrario e 60 di rumore, nessuna in più. Con la storia di un'altra ora (200 periodi: veri, all'incontrario e rumore) esce una riga falsa
-(`BD4XGP IK4LZH R-35`) e una vera. All'incontrario col mio nominativo: le stesse 3 righe false di oggi.
-
-La parte a7 lavora solo con **AP storico** acceso e se 30 s prima la radio era sulla stessa frequenza. La passata in più dura di solito 0,6 s e si ferma
-comunque dopo 2 s: senza limite, su un PC al limite il regolatore avrebbe messo in pausa tutta la fase tardiva.
-
-**Dove può essere sbagliato:** sempre 20 m e una sola mattina; «credibile» non vuol dire vera; non provata in aria.
-
-Rifare le misure: `tools/banco888/giro.ps1 -Modo princ -Insieme 1 -Pulito <cartella>`, poi `-Modo tardiva -Pulito <cartella> -Env "NBM_FT8_PHASE=1;NBM_FT8_CLEAN_A7=1"`.
+Rifare le misure: `tools/banco888/giro.ps1 -Modo princ -Insieme 1 -Pulito <cartella>`, poi `-Modo tardiva -Pulito <cartella> -Env "NBM_FT8_PHASE=1"`.

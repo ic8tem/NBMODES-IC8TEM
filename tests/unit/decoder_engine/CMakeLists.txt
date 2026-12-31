@@ -350,4 +350,4 @@ endif ()
 file (MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/late-clean)
 add_test (NAME test_nbm_late_clean COMMAND test_nbm_late_clean)
 set_tests_properties (test_nbm_late_clean PROPERTIES
-  WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/late-clean TIMEOUT 120 ENVIRONMENT "NBM_FT8_CLEAN=nbm_ft8_clean.raw;NBM_FT8_CLEAN_A7=1")
+  WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/late-clean TIMEOUT 120 ENVIRONMENT "NBM_FT8_CLEAN=nbm_ft8_clean.raw")

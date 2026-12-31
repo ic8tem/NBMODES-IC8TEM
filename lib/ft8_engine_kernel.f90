@@ -753,12 +753,11 @@ contains
     call late_clean_write(path,params%nutc,dd8(1:180000),nbm_period_msgs(1:n),nbm_period_freqs(1:n),nbm_period_dts(1:n))
   end subroutine save_clean_audio
 
-  ! La beta8 tardiva sull'audio ripulito (NBM_FT8_CLEAN = file), dopo la lettura normale: solo righe nuove, col filtro di
-  ! paese e locatore di nbm_plaus. NBM_FT8_CLEAN_A7=1: anche il seguito dei QSO di 30 s prima (a7). Senza a8: la frequenza
-  ! del DX l'ha gia' provata la lettura normale
+  ! La beta8 tardiva sull'audio ripulito (NBM_FT8_CLEAN = file), dopo la lettura normale: solo il seguito dei QSO sentiti 30 s
+  ! prima (a7), solo righe nuove, col filtro di paese e locatore di nbm_plaus. Rileggere tutti i segnali dava un quarto di righe
+  ! in piu', quasi tutte le dubbie, e con le voci 888 e 890 portava la CPU a +33% (limite di IC8TEM: 25%); cosi' e' +19%
   subroutine run_late_clean()
     character(len=512) :: path
-    character(len=4) :: ev
     character(len=37), allocatable :: known(:)
     integer(2), allocatable :: iw(:)
     type(late_rows), allocatable :: now,prev
@@ -768,8 +767,8 @@ contains
     if(st.ne.0 .or. len_trim(path).eq.0) return
     allocate(iw(180000),now,prev)
     if(.not.late_clean_read(path,params%nutc,iw,now,prev)) return
-    call get_environment_variable('NBM_FT8_CLEAN_A7',ev,status=st)
-    state%my_ft8%extra_a7=st.eq.0 .and. ev.eq.'1' .and. prev%nutc.ge.0
+    if(prev%nutc.lt.0 .or. prev%n.eq.0) return
+    state%my_ft8%extra_a7=.true.
     n=0
     if(nbm_period_utc.eq.params%nutc) n=nbm_period_n
     known=[character(len=37) :: now%msg(1:now%n),nbm_period_msgs(1:n)]
@@ -779,11 +778,11 @@ contains
          [now%dt(1:now%n),nbm_period_dts(1:n)],size(known))
     state%my_ft8%nknown_extra=size(known)
     call move_alloc(known,state%my_ft8%known_extra)
-    ! di solito 0,6 s; oltre i 2 si ferma, se no su un PC al limite il regolatore metterebbe in pausa tutta la fase tardiva
-    state%my_ft8%extra_deadline=nbm_period_age()+2.d0
+    ! di solito 0,2 s; oltre 1 si ferma, se no su un PC al limite il regolatore metterebbe in pausa tutta la fase tardiva
+    state%my_ft8%extra_deadline=nbm_period_age()+1.d0
     state%my_ft8%extra_stopped=.false.
     state%my_ft8%extra_mode=.true.
-    state%my_ft8%extra_strict=.true.
+    state%my_ft8%extra_only_a7=.true.
     state%my_ft8%ndec_early=0
     state%my_ft8%audio_ready=.false.
     lnew=.true.
@@ -798,8 +797,7 @@ contains
     state%my_ft8%extra_stopped=.false.
     state%my_ft8%nknown_extra=0
     state%my_ft8%extra_mode=.false.
-    state%my_ft8%extra_strict=.false.
-    state%my_ft8%extra_a7=.true.
+    state%my_ft8%extra_only_a7=.false.
     state%my_ft8%audio_ready=.false.
   end subroutine run_late_clean
 

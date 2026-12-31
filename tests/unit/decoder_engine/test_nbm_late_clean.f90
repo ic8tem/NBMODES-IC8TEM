@@ -10,6 +10,7 @@ program test_nbm_late_clean
   use ft8_codec_context, only: genft8_for_state
   use packjt77, only: pack77_state,initialize_pack77_state
   use prog_args, only: data_dir,temp_dir,share_dir
+  use ft8_a7, only: a7_solid,a7_nsync
   use nbm_ft8_late_clean, only: late_clean_write,late_clean_read,late_rows
   implicit none
   integer, parameter :: NMAX=180000,NW=79*1920
@@ -48,7 +49,15 @@ program test_nbm_late_clean
   call togli(FILE)
   call leggi(uno,120000,.false.,solo)
   call vero(r.eq.solo,'stesse righe')
-  ! un segnale che sta solo nell'audio ripulito esce, quello gia' letto no
+  ! con la storia di un'altra stazione il segnale forte non esce: si cerca solo il seguito dei QSO, non si rilegge tutto
+  call late_clean_write(FILE,115930,real(uno),['CQ DL1ABC JO62                       '],[2300.],[0.])
+  call late_clean_write(FILE,120000,real(due),nessuna,zero,zero)
+  call leggi(uno,120000,.false.,r); call vero(r.eq.solo,'solo a7')
+  a7_nsync=5; call vero(a7_solid(48) .and. .not.a7_solid(49),'a7 solida, 5 toni')
+  a7_nsync=8; call vero(a7_solid(58) .and. .not.a7_solid(59),'a7 solida, 8 toni')
+  a7_nsync=4; call vero(.not.a7_solid(10),'a7 senza sincronismo')
+  ! il CQ sentito 30 s prima che sta solo nell'audio ripulito esce (a7), quello gia' letto no
+  call late_clean_write(FILE,115930,real(uno),['CQ W9XYZ EN37                        '],[1700.],[0.])
   call late_clean_write(FILE,120000,real(due),nessuna,zero,zero)
   call leggi(uno,120000,.false.,r)
   call vero(index(r,trim(solo)).eq.1 .and. index(r,'CQ W9XYZ EN37').gt.0,'riga nuova in coda')
