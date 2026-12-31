@@ -3705,7 +3705,7 @@ In JT65 con le funzioni VHF una riga con solo «#» o «##» e nessun testo non 
 Il filtro trattiene le decodifiche AP più deboli finché non sono confermate. Si regola nella finestra **Strumenti › Prove e confronti › Benchmark a priori**:
 
 - **Trattieni le AP deboli non confermate**: acceso di serie. La conferma è PSKReporter negli ultimi 5 minuti, o lo stesso messaggio in un periodo successivo;
-- **Trattieni solo le AP più deboli di** [−22 dB di serie]: quelle più forti si mostrano subito; 30 dB = trattienile tutte;
+- **Trattieni solo le AP più deboli di** [−22 dB di serie]: quelle più forti si mostrano subito; dalla 1.19.0, col valore di serie, le righe FT8 del decoder multithread si mostrano tutte subito, perché i loro dB sono diventati quelli di WSJT-X, più bassi sui segnali deboli (con un altro valore vale quello che scegli); 30 dB = trattienile tutte;
 - **Anche dai 50 MHz in su (6 m, 4 m, 2 m e oltre)**: spenta di serie, quindi da 50 MHz in su le AP si mostrano subito come senza filtro.
 
 Le prime due scelte sono anche nel pannello **Altro…** del blocco di ascolto: la riga **Trattieni le AP deboli non confermate** e la soglia accanto, da −30 a +30 dB. Nei modi senza AP, e dai 50 MHz in su se la terza scelta è spenta, la riga è grigia perché lì il filtro non fa niente: il fumetto dice il motivo.

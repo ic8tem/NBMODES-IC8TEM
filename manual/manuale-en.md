@@ -3284,7 +3284,7 @@ In JT65 with the VHF features on, a line with only «#» or «##» and no text i
 The filter holds back the weakest AP decodes until they are confirmed. It is set in the window **Tools › Tests and comparisons › A-priori benchmark**:
 
 - **Hold weak unconfirmed AP decodes**: on by default. The confirmation is PSKReporter in the last 5 minutes, or the same message in a later period;
-- **Hold only AP decodes weaker than** [−22 dB by default]: stronger ones are shown at once; 30 dB = hold them all;
+- **Hold only AP decodes weaker than** [−22 dB by default]: stronger ones are shown at once; from 1.19.0, with the default value, all FT8 lines of the multithreaded decoder are shown at once, because their dB are now those of WSJT-X, lower on weak signals (with another value, your choice applies); 30 dB = hold them all;
 - **Also from 50 MHz up (6 m, 4 m, 2 m and above)**: off by default, so from 50 MHz up AP decodes are shown at once as without the filter.
 
 The first two choices are also in the **More…** panel of the listening block: the row **Hold weak unconfirmed AP decodes** and the threshold next to it, from −30 to +30 dB. In the modes without AP, and from 50 MHz up if the third choice is off, the row is grey because the filter does nothing there: the tooltip says why.

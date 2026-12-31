@@ -64,6 +64,18 @@ come in WSJT-X. Dentro il decoder il vecchio valore resta dov'era usato: le scel
 Righe: 2056 e 1941, le stesse di prima. CPU +1% e −5%, dentro il rumore della misura. **Effetto da sapere:** i rapporti mandati ai corrispondenti
 forti saranno più alti di prima. Test: `test_nbm_ft8_snr`.
 
+**Seguito (31/12, tre difetti trovati da una revisione):**
+
+1. Il calcolo del rumore prendeva memoria nuova a ogni passata: `four2a` tiene un piano per indirizzo e a 2100 ferma il decoder. Ora l'indirizzo è fisso;
+   200 chiamate di fila, nessun piano in più.
+2. Fuori dalla banda misurata tornavano i dB di prima, senza il minimo. Ora si usa il rumore del punto valido più vicino, minimo −25.
+3. Il filtro a priori (soglia di serie −22) tratteneva più righe, perché i dB dei segnali deboli sono scesi. Su 160 periodi, 303 righe a priori del
+   multithread sotto la soglia: **31 prima, 99 dopo la 895, 0 ora**. Fra i dB vecchi e nuovi non c'è una corrispondenza fissa: con una soglia di −24 sarebbero
+   67. L'unica che garantisce «mai più di prima» è −25, il minimo mostrato. Vale solo per le righe FT8 del multithread e solo con la soglia di serie.
+   **Effetto da sapere:** di serie quelle righe non aspettano più conferma, quindi anche le 31 di prima si vedono subito: 29 credibili e 2
+   dubbie (`CQ R1BGR KO59`, `EA8DLW G7LFC IO92`). Per trattenere proprio quelle 31 servirebbero al filtro i dB di prima: il decoder li ha, ma al
+   programma arriva solo la riga di testo e andrebbe cambiato il suo formato. **Da decidere.** Test: `test_nbm_ap_filter`.
+
 ## Voce 920: sicurezza della riga nel fumetto
 
 | Fumetto | Quando |

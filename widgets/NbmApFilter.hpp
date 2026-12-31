@@ -105,7 +105,20 @@ namespace nbm
     int snr {0};
     int periodS {15};
     qint64 dialHz {0};      // IC8TEM-Claude (6/12): frequenza del periodo della riga (filtro dai 50 MHz in su)
+    bool mtdFt8 {false};    // voce 895, seguito: dB del multithread FT8, dal 31/12 quelli di WSJT-X
   };
+
+  constexpr int kApHoldDefaultDb = -22;
+  constexpr int kApHoldMtdFt8Db = -25;   // il minimo che il multithread mostra (lib/ft8var/nbm_ft8_snr.f90)
+
+  // IC8TEM-Claude (31/12, voce 895 seguito, regola di IC8TEM «solo aggiunte, mai righe perse»): coi dB di WSJT-X i segnali
+  // deboli del multithread segnano fino a 6 dB in meno e la soglia di serie ne tratteneva 11 su 36 invece di 3. Fra i dB di
+  // prima e quelli nuovi non c'e' una corrispondenza fissa: solo col minimo non se ne trattiene mai piu' di prima. Una soglia
+  // scelta a mano resta quella
+  inline int apHoldThreshold (int chosen, ApDecode const& d)
+  {
+    return chosen == kApHoldDefaultDb && d.mtdFt8 ? kApHoldMtdFt8Db : chosen;
+  }
 
   struct ApContext
   {

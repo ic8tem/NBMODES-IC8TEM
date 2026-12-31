@@ -16,9 +16,10 @@ contains
     integer, intent(in) :: nfa,nfb
     integer, parameter :: NFFT1=3840,NH1=NFFT1/2
     real, allocatable, save :: window(:)
-    real, allocatable :: x(:),savg(:)
+    real, allocatable, save :: x(:)     ! sempre lo stesso indirizzo: four2a tiene un piano per indirizzo e a 2100 si ferma
+    real, allocatable :: savg(:)
     complex, allocatable :: cx(:)
-    integer :: ia,j
+    integer :: ia,j,n1,n2
 
 ! Lo stesso conto di get_spectrum_baseline, senza la sua matrice da 700 kB: qui la pila e' quella di un thread del decoder
     if(.not.allocated(window)) then
@@ -27,7 +28,8 @@ contains
        call nuttal_window(window,NFFT1)
        window=window/sum(window)*1920*2/300.0
     endif
-    allocate(x(NFFT1+2),savg(NH1),cx(0:NH1))
+    if(.not.allocated(x)) allocate(x(NFFT1+2))
+    allocate(savg(NH1),cx(0:NH1))
     savg=0.
     do j=1,93
        ia=(j-1)*NH1+1
@@ -42,9 +44,15 @@ contains
        return
     endif
     call baseline(savg,max(nfa,100),min(nfb,4910),sbase)
+! voce 895, seguito: fuori dalla banda (sotto 100 Hz, oltre 4910) il fondo e' 0 e li' tornavano i dB di prima: il piu' vicino
+    n1=findloc(sbase.ne.0.,.true.,1)
+    if(n1.eq.0) return
+    n2=findloc(sbase.ne.0.,.true.,1,back=.true.)
+    sbase(1:n1)=sbase(n1)
+    sbase(n2:)=sbase(n2)
   end subroutine nbm_snr_baseline
 
-! dB di WSJT-X; cd0: segnale portato a 0 Hz, 200 campioni al secondo, che comincia al campione ibest. dbold se non si puo'
+! dB di WSJT-X; cd0: segnale portato a 0 Hz, 200 campioni al secondo, che comincia al campione ibest. dbold se non si puo', col minimo di qui
   real function nbm_snr_wsjtx(cd0,ibest,itone,f1,dbold) result(db)
     complex, intent(in) :: cd0(-800:4000)
     integer, intent(in) :: ibest,itone(79)
@@ -64,7 +72,7 @@ contains
        pronto=.true.
     endif
 !$omp end critical(nbm_ft8_snr_init)
-    db=dbold
+    db=max(dbold,-25.)
     i=min(max(nint(f1/3.125),1),1920)
     if(sbase(i).eq.0. .or. any(itone.lt.0) .or. any(itone.gt.7)) return
     xsig=0.

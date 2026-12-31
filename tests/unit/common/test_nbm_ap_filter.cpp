@@ -1031,6 +1031,26 @@ private slots:
       QVERIFY2 (apWorthALine (o), qPrintable (apOutcomeName (o)));
   }
 
+  // voce 895, seguito: coi dB di WSJT-X la soglia di serie non deve trattenere piu' righe del multithread FT8 di prima
+  void defaultThresholdHoldsNoMoreMultithreadLines ()
+  {
+    auto const held = [] (int chosen, int snr, bool mtd) {
+        ApFilterCore core;
+        ApContext ctx;
+        auto d = ft8 (QStringLiteral ("120000"), 1200, QStringLiteral ("CQ K1ABC FN42"), QStringLiteral ("a1"));
+        d.snr = snr;
+        d.mtdFt8 = mtd;
+        ctx.holdBelowSnr = apHoldThreshold (chosen, d);
+        return core.onDecode (d, ctx, 1000).action == ApResult::Action::Hold;
+      };
+    QVERIFY (!held (-22, -23, true));
+    QVERIFY (!held (-22, -25, true));    // il minimo mostrato
+    QVERIFY (held (-22, -23, false));    // FT4, tardive, MSHV: come prima
+    QVERIFY (!held (-22, -22, false));
+    QVERIFY (held (-20, -21, true));     // soglia scelta a mano
+    QVERIFY (held (-24, -25, true));
+  }
+
   void sharedCacheIsOne ()
   {
     pskConfirmCache ().clear ();
