@@ -325,6 +325,48 @@ private Q_SLOTS:
       }
   }
 
+  // IC8TEM-Claude (31/12, voce 887): il locatore sta in 4 byte. Primo e ultimo valore di ogni coppia, 4 e 6 caratteri,
+  // fissati e no, letti dal file e corretti sul posto
+  void packedGrids ()
+  {
+    QStringList const grids {"AA00", "AA00AA", "RR99", "RR99XX", "AR09AX", "RA90XA", "JN61", "JN61AA", "JN71XX"};
+    QTemporaryDir dir;
+    auto const path = dir.filePath ("CALL3.TXT");
+    QFile f {path};
+    QVERIFY (f.open (QIODevice::WriteOnly));
+    f.write ("// [LIVETROPOVHF-MANUALI]\n");
+    for (int i = 0; i < grids.size (); ++i) f.write (QString {"F%1XX,%2,,,\n"}.arg (i).arg (grids[i]).toLatin1 ());
+    f.write ("// [LIVETROPOVHF-FONTI]\n");
+    for (int i = 0; i < grids.size (); ++i) f.write (QString {"L%1XX,%2,,,\n"}.arg (i).arg (grids[i]).toLatin1 ());
+    f.close ();
+    auto const idx = Call3Index::load (path);
+    QCOMPARE (idx->size (), 2 * grids.size ());
+    auto const check = [&] (QString const& call, QString const& grid, bool fixed) {
+        QString g;
+        bool pinned = !fixed;
+        return idx->lookup (call, &g, &pinned) == grid.size () && g == grid && pinned == fixed;
+      };
+    std::vector<std::pair<QString, QString>> changes;
+    for (int i = 0; i < grids.size (); ++i)
+      {
+        QVERIFY2 (check (QString {"F%1XX"}.arg (i), grids[i], true), qPrintable (grids[i]));
+        QVERIFY2 (check (QString {"L%1XX"}.arg (i), grids[i], false), qPrintable (grids[i]));
+        auto const& next = grids[(i + 1) % grids.size ()];
+        changes.emplace_back (QString {"F%1XX"}.arg (i), next);
+        changes.emplace_back (QString {"L%1XX"}.arg (i), next);
+        changes.emplace_back (QString {"N%1XX"}.arg (i), next);
+      }
+    idx->patch (changes, {});
+    QCOMPARE (idx->size (), 3 * grids.size ());
+    for (int i = 0; i < grids.size (); ++i)
+      {
+        auto const& next = grids[(i + 1) % grids.size ()];
+        QVERIFY2 (check (QString {"F%1XX"}.arg (i), grids[i], true), qPrintable (grids[i]));   // fissata: resta
+        QVERIFY2 (check (QString {"L%1XX"}.arg (i), next, false), qPrintable (next));
+        QVERIFY2 (check (QString {"N%1XX"}.arg (i), next, false), qPrintable (next));
+      }
+  }
+
   // IC8TEM-Claude (18/12, voce 486, IC8TEM: «Ogni ora e alla chiusura»): CALL3.TXT si riscrive al piu' una volta l'ora
   void saveEveryHour ()
   {

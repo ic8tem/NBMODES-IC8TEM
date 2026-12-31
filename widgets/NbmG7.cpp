@@ -113,7 +113,7 @@ namespace
     for (char const * p = b; p < e; ++p) {h ^= quint64 (static_cast<unsigned char> (ascii_upper (*p))); h *= 1099511628211ULL;}
     return h;
   }
-  constexpr size_t kPatchRoom = 8192;   // voce 834: 128 kB
+  constexpr size_t kPatchRoom = 8192;   // voce 834: 96 kB
   quint64 pack_grid6 (char const * g) {quint64 k = 0; std::memcpy (&k, g, 6); return k;}
 
   QString pick_value (QJsonValue const& v)
@@ -722,6 +722,23 @@ namespace nbm
     return true;
   }
 
+  Call3Index::Entry::Entry (quint64 k, char const * g, int n, bool pinned)
+    : key {k}
+  {
+    quint32 v = quint32 (((g[0] - 'A') * 18 + g[1] - 'A') * 100 + (g[2] - '0') * 10 + g[3] - '0') * 576u;
+    if (n == 6) v += quint32 ((g[4] - 'A') * 24 + g[5] - 'A');
+    info = v << 2 | (pinned ? 2u : 0u) | (n == 6 ? 1u : 0u);
+  }
+
+  QString Call3Index::Entry::grid () const
+  {
+    quint32 const v = info >> 2;
+    quint32 const field = v / 57600, square = v / 576 % 100, sub = v % 576;
+    char const g[6] {char ('A' + field / 18), char ('A' + field % 18), char ('0' + square / 10), char ('0' + square % 10)
+                     , char ('A' + sub / 24), char ('A' + sub % 24)};
+    return QString::fromLatin1 (g, len ());
+  }
+
   quint64 Call3Index::hash (QString const& call)
   {
     // FNV-1a a 64 bit sul nominativo in maiuscolo
@@ -814,9 +831,7 @@ namespace nbm
     QString call, grid;
     auto add = [&] (quint64 key, char const * g, int n) {
       if (n == 6) ++counts[pack_grid6 (g)];
-      Entry e {key, {}, quint8 (n), quint8 (pinned)};
-      std::memcpy (e.grid, g, size_t (std::min (6, n)));
-      idx->entries_.push_back (e);
+      idx->entries_.emplace_back (key, g, n, pinned);
     };
     // IC8TEM-Claude (17/12, voce 486): nominativo di una riga senza locatore valido, regola di nbm::late::callOfLine
     // (riga non vuota e non commento, parte prima della prima virgola), almeno 3 caratteri
@@ -903,7 +918,7 @@ namespace nbm
     idx->entries_.erase (std::unique (idx->entries_.begin (), idx->entries_.end (),
                                       [] (Entry const& a, Entry const& b) {return a.key == b.key;}),
                          idx->entries_.end ());
-    // voce 834: margine per le voci nuove di ogni ora (patch): senza, ogni volta si copiavano 20 MB nel thread della finestra
+    // voce 834: margine per le voci nuove di ogni ora (patch): senza, ogni volta si copiava tutto l'indice nel thread della finestra
     {
       std::vector<Entry> fit;
       fit.reserve (idx->entries_.size () + kPatchRoom);
@@ -940,9 +955,9 @@ namespace nbm
     auto it = std::lower_bound (entries_.begin (), entries_.end (), k,
                                 [] (Entry const& e, quint64 key) {return e.key < key;});
     if (it == entries_.end () || it->key != k) return 0;
-    if (grid) *grid = QString::fromLatin1 (it->grid, it->len);
-    if (pinned) *pinned = it->pinned;
-    return it->len;
+    if (grid) *grid = it->grid ();
+    if (pinned) *pinned = it->pinned ();
+    return it->len ();
   }
 
   // IC8TEM-Claude T1 (4/12): stesso risultato di load sul file appena scritto, senza rileggerlo. Le voci a mano,
@@ -954,10 +969,9 @@ namespace nbm
     std::vector<Entry> fresh;
     for (auto const& c : changes)
       {
-        Entry e {hash (c.first), {}, quint8 (c.second.size ()), 0};
-        std::memcpy (e.grid, c.second.toLatin1 ().constData (), std::min<int> (6, c.second.size ()));
+        Entry const e {hash (c.first), c.second.toLatin1 ().constData (), c.second.size (), false};
         auto it = std::lower_bound (entries_.begin (), entries_.end (), e, byKey);
-        if (it != entries_.end () && it->key == e.key) {if (!it->pinned) *it = e;}
+        if (it != entries_.end () && it->key == e.key) {if (!it->pinned ()) *it = e;}
         else fresh.push_back (e);
       }
     if (!fresh.empty ())
