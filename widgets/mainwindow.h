@@ -2335,7 +2335,6 @@ private:
                       bool dialKnown = true);   // voce 579: false = kHz dalla dial ricordata, la radio non risponde
   int m_nbmWidePsk {0};   // IC8TEM-Claude (4/12, T2): spot a PSK Reporter dalla banda larga dall'ultima riga di log
   void nbmApplyClusterSettings ();
-  void nbmImportMshv ();   // G4 popup 6
   void nbmResourcesWindow ();   // T1: Aiuto › Risorse
   nbm::CpuLoadPage::Usage nbmCpuLoadUsage (bool restart);   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): stessa misura, per la linguetta «CPU LOAD»
   void nbmCpuLoadSetup ();   // voce 531: aggancio delle righe di «CPU LOAD» alle azioni dei menu (widgets/mainwindow_cpuload.cpp)
