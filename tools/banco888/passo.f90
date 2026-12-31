@@ -1,5 +1,5 @@
 ! Voci 888, 909, 911, 763: il solo passaggio a fase seguita sull'audio rimasto dopo la beta8, salvato una volta (banco).
-!   passo <elenco di file .res> ; variabili: FP_SYNC FP_NSYNC FP_ROUNDS FP_OSD FP_MARG FP_MAXC
+!   passo <elenco di file .res> ; variabili: FP_SYNC FP_NSYNC FP_ROUNDS FP_OSD FP_MARG FP_MAXC FP_UNSAT
 ! .res: residuo (180000 real), numero di righe, righe (37 caratteri). Una riga JSON per file, come giro.ps1.
 program passo
   use nbm_ft8_phase_pass
@@ -19,7 +19,7 @@ program passo
   codec => get_ft8_codec_state()
   call ev('FP_SYNC',fp_syncmin); call ev('FP_MARG',fp_minmargin)
   call ei('FP_NSYNC',fp_minnsync); call ei('FP_ROUNDS',fp_rounds); call ei('FP_OSD',fp_osd); call ei('FP_MAXC',fp_maxcand)
-  call ei('FP_KEFF',fp_keff); call ei('FP_DEEP',fp_ndeep)
+  call ei('FP_KEFF',fp_keff); call ei('FP_DEEP',fp_ndeep); call ei('FP_UNSAT',fp_maxunsat)
   call get_command_argument(1,elenco)
   open(10,file=trim(elenco),status='old')
   do

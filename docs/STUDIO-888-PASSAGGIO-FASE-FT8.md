@@ -137,3 +137,25 @@ Col decoder finale e il limite di 1 secondo, 270 periodi contro la beta8 di oggi
 
 CPU: il passaggio da solo passa da circa 0,75 a 1,1 s a periodo senza limite, quindi a banda piena arriva spesso al limite.
 Il giro finale non è confrontabile coi tempi di ieri, perché il PC era più scarico. Non provato in aria.
+
+## Voce 912: smettere prima quando è inutile
+
+31 dicembre, per la 1.19. Test: `test_nbm_ft8_phase`.
+
+Dopo ogni giro si contano i controlli di parità ancora sbagliati, su 83. Se sono più di 37 il candidato si lascia.
+Col rumore ne restano sbagliati circa la metà.
+
+| Limite | Righe diverse, 270 periodi | Tempo del passaggio a periodo |
+|---|---|---|
+| Nessuno | - | 0,99 s |
+| 39 | 0 | 0,92 s |
+| **37** | **0** | **0,76 s** |
+| 35 | 2 | 0,67 s |
+| 33 | 3 | 0,69 s, misura fatta in un altro giro |
+
+Col decoder finale e il limite di 1 secondo, rispetto alla 913: 0 righe perse e 2 confermate in più, perché il tempo ora
+basta. Totale nei 200 periodi di 20 m: 75 confermate, 34 probabili, 0 senza riscontro. Righe di oggi perse: 0.
+False: 0 su 40 periodi al contrario (decoder finale) e, col limite 33, 0 su 200 di solo rumore.
+
+«Ripetere con pesi diversi»: lo fa il secondo tentativo della voce 913. Provati e scartati: fino a 6 giri e ritorno
+dimezzato, nessuna riga in più.

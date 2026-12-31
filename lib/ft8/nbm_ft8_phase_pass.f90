@@ -16,7 +16,8 @@ module nbm_ft8_phase_pass
   ! regole, cambiate solo dal banco
   real, public :: fp_syncmin=1.3,fp_minmargin=5.,fp_back=0.7
   integer, public :: fp_minnsync=6,fp_rounds=3,fp_osd=2,fp_maxcand=1000,fp_keff=77,fp_ndeep=2
-  integer, public :: fp_ncand=0,fp_ntry=0
+  integer, public :: fp_maxunsat=37         ! voce 912: controlli di parita' ancora sbagliati (su 83) oltre cui si lascia perdere
+  integer, public :: fp_ncand=0,fp_ntry=0,fp_nstop=0
   public :: fp_pass
 contains
 
@@ -40,7 +41,7 @@ contains
     maxc=1000
     call sync8(dd,180000,nfa,nfb,fp_syncmin,nfqso,maxc,cand,ncand,sbase)
     newdat=.true.
-    fp_ncand=ncand; fp_ntry=0
+    fp_ncand=ncand; fp_ntry=0; fp_nstop=0
 ! voce 913: primo giro coi pezzi disturbati che contano meno; poi, se resta tempo, quelli disturbati non letti si riprovano
 ! coi pesi normali
     rifare=.false.
@@ -166,6 +167,11 @@ contains
        endif
        if(ir.lt.fp_rounds) then
           call extrinsic(llr+pr,q)
+! voce 912 (31/12, IC8TEM: «si ferma prima se è inutile»): troppi controlli ancora sbagliati, non si leggera' piu'
+          if(unsat(llr+pr+q/fp_back).gt.fp_maxunsat) then
+             fp_nstop=fp_nstop+1
+             exit
+          endif
           pr=q
        endif
     enddo
@@ -189,6 +195,18 @@ contains
     r%evidence%method=0
     ok=.true.
   end subroutine fp_try
+
+! controlli di parita' non soddisfatti, 0..83
+  integer function unsat(z)
+    real, intent(in) :: z(174)
+    integer, parameter :: N=174,M=83
+    integer :: Mn(3,N),Nm(7,M),nrw(M),ncw,j
+    include 'ldpc_174_91_c_parity.f90'
+    unsat=0
+    do j=1,M
+       if(mod(count(z(Nm(1:nrw(j),j)).gt.0.),2).ne.0) unsat=unsat+1
+    enddo
+  end function unsat
 
 ! qualche giro della correzione: pr = quello che i controlli di parita' aggiungono al valore ricevuto
   subroutine extrinsic(llr,pr)

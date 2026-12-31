@@ -1,6 +1,7 @@
 ! NBMODES-IC8TEM (30/12, voci 888, 909, 911): passaggio a fase seguita su segnali fatti qui, con rumore a seme fisso.
 ! - segnali deboli a -21 dB: deve leggerne quasi tutti, a frequenza, ritardo e messaggio giusti;
 ! - voce 913, dieci scariche brevi sopra un segnale a -16 dB: ne legge 7 su 10 (3 senza la correzione), niente righe false;
+! - voce 912, l'arresto anticipato scatta sul rumore e non cambia le righe;
 ! - solo rumore: nessuna riga; - un messaggio gia' noto non si ripete; - senza tempo non fa niente.
 program test_nbm_ft8_phase
   use nbm_ft8_phase_pass
@@ -11,13 +12,16 @@ program test_nbm_ft8_phase
   type(pack77_state), pointer :: codec
   type(fp_line) :: lines(FP_MAXNEW)
   character(len=37) :: known(1),msgs(4),sent
-  real, allocatable :: dd(:),wave(:)
+  real, allocatable :: dd(:),wave(:),dd2(:)
+  type(fp_line) :: tutte(FP_MAXNEW)
+  integer :: ntutte,limite
   complex :: xjunk
   integer :: itone(79),i3,n3,i,j,nl,ok,fals
   integer*1 :: bits(77)
   integer, allocatable :: seed(:)
   real :: f,amp
-  allocate(dd(NMAX),wave(NW))
+  allocate(dd(NMAX),wave(NW),dd2(NMAX))
+  limite=fp_maxunsat
   codec => get_ft8_codec_state()
   call random_seed(size=i); allocate(seed(i)); seed=888; call random_seed(put=seed)
   msgs=[character(len=37) :: 'CQ IC8TEM JN70','K1ABC W9XYZ EN37','DL1ABC IK0NHT -15','F5NZ LA8ENA RR73']
@@ -31,7 +35,14 @@ program test_nbm_ft8_phase
      call gen_ft8wave(itone,79,1920,2.0,12000.0,f,xjunk,wave,0,NW)
      amp=100.*sqrt(2.*2500./6000.*10.**(-2.1))
      dd(6001:6000+NW)=dd(6001:6000+NW)+amp*wave
+     dd2=dd
      call fp_pass(dd,200,4000,1500,known,0,codec,lines,nl,0.)
+     if(i.le.4) then
+        fp_maxunsat=99
+        call fp_pass(dd2,200,4000,1500,known,0,codec,tutte,ntutte,0.)
+        fp_maxunsat=limite
+        if(nl.ne.ntutte .or. any(lines(1:nl)%msg.ne.tutte(1:nl)%msg)) error stop 'arresto anticipato: righe diverse'
+     endif
      do j=1,nl
         if(lines(j)%msg.eq.sent .and. abs(lines(j)%freq-f).lt.2. .and. abs(lines(j)%dt-0.5).lt.0.05) then
            ok=ok+1
@@ -46,6 +57,7 @@ program test_nbm_ft8_phase
      call noise()
      call fp_pass(dd,200,4000,1500,known,0,codec,lines,nl,0.)
      if(nl.ne.0) error stop 'riga inventata dal rumore'
+     if(3*fp_nstop.lt.fp_ntry) error stop 'arresto anticipato che non scatta'
   enddo
   call noise()
   dd(6001:6000+NW)=dd(6001:6000+NW)+4.*amp*wave
