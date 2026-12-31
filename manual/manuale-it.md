@@ -1778,6 +1778,8 @@ prima volta che ne usi uno controlla radio e PTT nelle Impostazioni.
 
 - **tutte e due le serie di colori** di JTDX, quella chiara e quella scura, che vanno nelle serie «tema chiaro» e «tema
   scuro» di **Impostazioni › Notifiche**, con la casella **RR73/73**;
+  se in JTDX il «già lavorato» era ancora il verde di serie, nella serie scura si schiarisce, perché sul nero non si leggeva
+  (dalla 1.19.0). Un colore scelto da te resta com'è;
 - i filtri «nascondi messaggi» **liberi**, **contest** e **telemetria** e «nascondi il mio continente» (che accende i
   Filtri solo se non ne avevi già preparati altri);
 - le liste **Wanted** di JTDX (nominativi, prefissi con `*`, locatori), che si aggiungono ai **Ricercati** al riavvio

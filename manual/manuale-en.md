@@ -1378,6 +1378,8 @@ does not change. The first time you use one, check the radio and the PTT in the 
 
 - **both colour sets** of JTDX, the light one and the dark one, which go into the «light theme» and «dark theme» sets of
   **Settings › Notifications**, with the **RR73/73** box;
+  if in JTDX «worked before» was still the default green, the dark set gets a lighter one, because it could not be read on
+  black (since 1.19.0). A colour you chose yourself stays as it is;
 - the «hide messages» filters **free text**, **contest** and **telemetry** and «hide my continent» (which turns the
   Filters on only if you had not already prepared others);
 - the JTDX **Wanted** lists (callsigns, prefixes with `*`, locators), which are added to **Wanted** at the next start
