@@ -8,7 +8,7 @@ module ft8_mtd_residual
 
   integer, parameter, public :: mtd_residual_samples=180000
   integer, parameter, public :: mtd_spectrum_bins=96001
-  integer, parameter, public :: mtd_max_subtractions_per_worker=460
+  integer, parameter, public :: mtd_max_subtractions_per_worker=510
   integer, parameter, public :: mtd_subtraction_passes=5
   integer, parameter, public :: mtd_commit_current=1
   integer, parameter, public :: mtd_commit_independent=2

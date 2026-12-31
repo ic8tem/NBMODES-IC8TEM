@@ -239,3 +239,11 @@ target_compile_options (test_nbm_ft8_recent_cq PRIVATE
   $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
 add_test (NAME test_nbm_ft8_recent_cq COMMAND test_nbm_ft8_recent_cq)
 set_tests_properties (test_nbm_ft8_recent_cq PROPERTIES TIMEOUT 120)
+
+# IC8TEM-Claude (31/12, voce 893): in QSO la zona RX si legge per prima, il resto della lista non cambia
+add_executable (test_ft8_rx_zone_first
+  test_ft8_rx_zone_first.f90)
+target_include_directories (test_ft8_rx_zone_first PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_ft8_rx_zone_first)
+add_test (NAME test_ft8_rx_zone_first COMMAND test_ft8_rx_zone_first)
+set_tests_properties (test_ft8_rx_zone_first PROPERTIES TIMEOUT 120)

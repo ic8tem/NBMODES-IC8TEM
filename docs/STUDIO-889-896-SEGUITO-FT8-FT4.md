@@ -1,0 +1,21 @@
+# Voci 889-896, 918 e 920: seguito di FT8 e FT4
+
+31 dicembre 2026, per la 1.19. Misure sul PC di sviluppo (8 thread), decoder principale con 2 thread salvo dove è scritto.
+Registrazioni: 20 m veri (gruppi `20m-2` e `20m-4`), non pubblicate; FT4 simulato con risposta nota. Niente è stato provato in aria né
+guardato a video.
+
+«Credibile»: la stessa stazione si sente entro 10 Hz e 10 minuti in un altro periodo. Le altre sono «dubbie»: né vere né false.
+
+## Voce 893: in QSO prima la zona RX
+
+Con un DX nella casella il decoder multithread mette in testa alla lista i segnali entro 10 Hz dalla frequenza RX, preceduti dai vicini
+più forti entro 60 Hz (se restano nell'audio la riga del DX può uscire peggiore). Poi il giro è quello di sempre. La riga letta in
+anticipo esce subito. Banco: `tools/banco893/tempi.js`, periodi veri, RX a 6 Hz dal DX.
+
+| Gruppo | Riga del DX, mediana prima | dopo | 90% prima | dopo |
+|---|---|---|---|---|
+| 20m-4 | 34 ms | 31 ms | 354 ms | 324 ms |
+| 20m-2 | 93 ms | 34 ms | 282 ms | 315 ms |
+
+«Prima» è su 14 periodi per gruppo, «dopo» su 30. Sui 28 in comune: 0 righe perse, 0 nuove. Il guadagno è di decine di millisecondi: la
+riga del DX era già fra le prime. Test: `test_ft8_rx_zone_first`.

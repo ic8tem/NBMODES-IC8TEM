@@ -98,10 +98,10 @@ contains
     use ft8_mtd_residual, only : mtd_publish_worker,mtd_transform_phase,mtd_merge_pass,mtd_set_range
     use decode_completion_module, only : write_decode_progress
 
-    use ft8_mod1, only : ndecodes,allmessages,allsnrs,allfreq,odd,even,nmsg, &
+    use ft8_mod1, only : rx_zone_hz,rx_near_hz,ndecodes,allmessages,allsnrs,allfreq,odd,even,nmsg, &
          ft8_store_decoded_message_locked,    &
          ft8_store_call_dt_locked,ft8_publish_call_dt, &
-         avexdt,mycall,hiscall,nft8cycles,ncandallthr,nincallthr,evencq,        &
+         avexdt,mycall,hiscall,nfawide,nfbwide,nft8cycles,ncandallthr,nincallthr,evencq,        &
          oddcq,numcqsig,numdeccq,evenmyc,oddmyc,nummycsig,numdecmyc,lapmyc,     &
          evenqso,oddqso,ft8_qso_hints_suppressed,hisgrid4
 
@@ -121,7 +121,7 @@ contains
     class(ft8_decodervar), intent(inout) :: this
     real, intent(inout) :: residual(180000)
     complex, intent(inout) :: spectrum(0:96000)
-    real candidate(4,460)
+    real candidate(4,510)
     real qual !ft8md
     integer, intent(in) :: nQSOProgress,nfqso,nft8rxfsens,nftx,nfa,nfb,         &
          ncandthin,ndtcenter,nsec,napwid,nthr,numthreads,progress_generation
@@ -166,6 +166,9 @@ contains
     codec => this%knowledge
     if(.not.associated(codec)) codec => get_ft8_codec_state()
     allocate(tmpcqsig(numcqsig))
+    integer nrxread                       ! voce 893: segnali della zona RX letti in anticipo in questa passata
+    real rxread(2,60)
+    logical lrxfirst
     oddtmp%lstate=.false.
     eventmp%lstate=.false.
     nmsgloc=0
@@ -242,7 +245,8 @@ contains
 
        call write_decode_progress(progress_generation)
        call sync8var(residual,nfa,nfb,syncmin,nfqso,candidate,ncand,jzb,jzt,    &
-            ipass,lqsothread,ncandthin,ndtcenter,progress_generation)
+            ipass,lqsothread,.not.logical(lnohiscall),ncandthin,ndtcenter,progress_generation)
+       nrxread=0
        call write_decode_progress(progress_generation)
 ! Voce 690: i candidati vanno dal piu' forte al piu' debole. Le tappe fanno vedere ai segnali deboli vicini al bordo
 ! le sottrazioni dei segnali forti del thread accanto, come prima ma sempre allo stesso punto (senza, 064930 perdeva
@@ -270,6 +274,13 @@ contains
           lspecial=.false.
           lFreeText=.false.
           i3bit=0
+! IC8TEM-Claude (31/12, voce 893): in QSO la zona RX (fino a 10 Hz, coi vicini forti) si legge per prima; chi e' gia' letto non si
+! riprova al suo posto normale. Entro 3 Hz i doppioni c'erano gia' e restano com'erano
+          if(nrxread.gt.0) then
+             if(any(rxread(1,1:nrxread).eq.f1 .and. rxread(2,1:nrxread).eq.xdt)) cycle
+          endif
+          freqcand=f1
+          dtcand=xdt
           lft8s=.false.
           lft8sd=.false.
           lhashmsg=.false.
@@ -300,7 +311,12 @@ contains
 
 ! IC8TEM-Claude (23/12, voce 690): vicino al bordo della fetta la stessa riga puo' trovarla anche il thread accanto, e
 ! vinceva chi arrivava prima. Queste righe aspettano la fine della tappa (flush_border_decodes).
-             if(near_border(f1)) then
+! Voce 893: la riga della zona RX letta all'inizio esce subito anche vicino al bordo. Il risultato non dipende dai tempi: la
+! copia del thread accanto aspetta la fine della tappa, e li' e' un doppione.
+             lrxfirst=ipass.eq.1 .and. istage.eq.1 .and. lqsothread .and. .not.lnohiscall .and.  &
+                  abs(freqcand-nfqso).le.rx_zone_hz
+             if(lqsothread .and. .not.lnohiscall .and. len_trim(msg37).gt.0) call note_rx_read()
+             if(near_border(f1) .and. .not.lrxfirst) then
                 call queue_border_decode()
              else
                 call accept_decode()
@@ -412,6 +428,14 @@ contains
          if(nsnr.gt.recovered(k)%snr) then
             recovered(k)%snr=nsnr
             recovered(k)%dt=xdt
+! Voce 893
+    subroutine note_rx_read()
+      if(abs(freqcand-nfqso).le.3.0 .or. abs(freqcand-nfqso).gt.rx_near_hz) return
+      if(nrxread.ge.size(rxread,2)) return
+      nrxread=nrxread+1
+      rxread(:,nrxread)=[freqcand,dtcand]
+    end subroutine note_rx_read
+
             recovered(k)%freq=f1
             recovered(k)%qual=qual
             recovered(k)%aptype=iaptype2
