@@ -2830,6 +2830,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
           if (g.isEmpty () && m_nbmG7) g = m_nbmG7->known (call);
           return g;
         };
+      callPrefixLookup () = [this] (QString const& call) {return m_logBook.countries ()->lookup (call).dxcc.primary_prefix;};   // voce 873
       // voce 841: il locatore a 6 caratteri di CALL3 decide lo stato USA nei quadrati a cavallo di piu' stati
       nbm::call3LocatorLookup () = [this] (QString const& call) {return m_nbmG7 ? m_nbmG7->known (call) : QString {};};
       connect (m_nbmG7, &nbm::G7Locator::indexBuilding, this, [] (bool busy) {if (!busy) ++nbm::call3LocatorRevision ();});
@@ -7332,6 +7333,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
       m_nbmG7->flushAtClose (update);
     }
   nbm::call3LocatorLookup () = {};
+  callPrefixLookup () = {};
   nbm::knownGridLookup () = {};   // la finestra si chiude: niente piu' ricerche dei locatori
   if(m_astroWidget) m_astroWidget.reset ();
   if(m_QSYMessageCreatorWidget) {

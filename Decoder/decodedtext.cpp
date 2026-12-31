@@ -6,6 +6,7 @@
 #include <QDebug>
 #include <algorithm>
 #include "qt_helpers.hpp"
+#include "widgets/NbmGridCountry.hpp"
 
 extern "C" {
   bool stdmsg_(char const * msg, fortran_charlen_t);
@@ -72,10 +73,11 @@ namespace
 
   LocatorSecond locatorSecond (QRegularExpressionMatch const& match, QString const& message)
   {
-    if (!isLocatorWord (match.captured ("word2"))) return {};
     auto const& word = match.captured ("word1");
     auto const rest = message.mid (match.capturedEnd ("word2"));
     bool const alone = std::none_of (rest.begin (), rest.end (), [] (QChar c) {return c.isLetterOrNumber ();});   // il «?» in fondo si'
+    // voce 873: i 6 caratteri solo quando il messaggio e' tutto li': «IZ0DZX JN61FW -10» e' una chiamata a un nominativo
+    if (!isLocatorWord (match.captured ("word2")) && !(alone && isLocatorOf (word, match.captured ("word2")))) return {};
     bool const known = alone && match.captured ("dual").isEmpty () && match.captured ("word2") != QLatin1String ("RR73")
       && looksLikeCall (word);
     return {true, known ? word : QString {}};
@@ -86,6 +88,21 @@ bool isLocatorWord (QString const& word)
 {
   static QRegularExpression const re {"^[A-R]{2}[0-9]{2}$"};
   return re.match (word).hasMatch ();
+}
+
+std::function<QString (QString const&)>& callPrefixLookup ()
+{
+  static std::function<QString (QString const&)> lookup;
+  return lookup;
+}
+
+bool isLocatorOf (QString const& call, QString const& word)
+{
+  if (isLocatorWord (word)) return true;
+  static QRegularExpression const six {"^[A-R]{2}[0-9]{2}[A-X]{2}$"};
+  if (!six.match (word).hasMatch () || !looksLikeCall (call) || !callPrefixLookup ()) return false;
+  auto const prefix = callPrefixLookup () (call);
+  return nbm::gridcountry::known (prefix) && nbm::gridcountry::plausible (prefix, word);
 }
 
 bool isCallLocatorText (QString const& message)
@@ -318,7 +335,7 @@ void DecodedText::deCallAndGrid(/*out*/QString& call, QString& grid) const
   if (second.found)
     {
       call = second.call;
-      grid = call.isEmpty () ? QString {} : match.captured ("word2");
+      grid = call.isEmpty () ? QString {} : match.captured ("word2").left (4);   // voce 873: quadrato, come nelle altre righe
     }
 }
 

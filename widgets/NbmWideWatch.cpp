@@ -418,7 +418,7 @@ namespace nbm
     auto const c = w.value (ci);
     // voce 844: «IZ0DZX JN61» (testo libero): la stazione e' IZ0DZX, non JN61. Il locatore resta vuoto: da un testo libero
     // non deve partire uno spot a PSK Reporter
-    if (isLocatorWord (c))
+    if (isLocatorWord (c) || (ci == 1 && w.size () == 2 && isLocatorOf (w[0], c)))   // voce 873: anche JN61FW
       {
         call = parseDecodedMessage (message.simplified ()).sender;
         return;

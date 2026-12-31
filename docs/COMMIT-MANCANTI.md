@@ -17,7 +17,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[DA FARE] 869**, riascolto e nuova decodifica degli ultimi 10 minuti, spento di serie, solo ricezione.
 - **[FATTA il 31/12 per la 1.19, da guardare a video] 871**, righe nascoste dai filtri: JTAlert e GridTracker le ricevono lo stesso (prima controllare che cosa succede oggi).
 - **[FATTA il 31/12 per la 1.19, da guardare a video] 872**, ricezione da KiwiSDR: niente spot a PSK Reporter.
-- **[DA FARE] 873**, «IZ0DZX JN61FW»: il paese viene dal nominativo (seguito della 844).
+- **[FATTA il 31/12 per la 1.19, da guardare a video] 873**, «IZ0DZX JN61FW»: il paese viene dal nominativo (seguito della 844).
 - **[DA FARE] 874**, riquadro rosso: gli avvisi a turno, «1 di 2», nessuno va perso (comprende la 594).
 - **[DA FARE] 875**, cambio del profilo leggero: chat KST e DM4X si ricollegano da sole col nominativo nuovo, senza mandare messaggi.
 - **[DA FARE] 876**, Test CAT e poi Annulla: la radio di prima si ricollega da sola (la 592). Il Monitor che si riaccende al ritorno della radio resta «come oggi»: quel punto della 591 è chiuso.

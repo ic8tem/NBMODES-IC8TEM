@@ -23182,7 +23182,7 @@ void MainWindow::nbmHuntCollect (DecodedText const& d)
   // 1/12: chi mi chiama (risposta al mio CQ: locatore o rapporto, non la chiusura di un QSO)
   auto const w = msg.split (' ', Qt::SkipEmptyParts);
   if ((m_nbmHunt.answerCallers || m_nbmHunt.answerAllCallers) && w.size () >= 2 && w[0] == m_config.my_callsign ()
-      && !isLocatorWord (w[1])   // voce 844: «IC8TEM JN61» non dice chi chiama
+      && !isLocatorWord (w[1]) && !(w.size () == 2 && isLocatorOf (w[0], w[1]))   // voci 844 e 873: «IC8TEM JN61» non dice chi chiama
       && !(w.size () >= 3 && (w[2] == QLatin1String ("73") || w[2] == QLatin1String ("RR73") || w[2] == QLatin1String ("RRR"))))
     {
       // 1/12 (registro del mattino: JH5HDA chiamava insieme a US1VAA e dopo il QSO era dimenticato):
