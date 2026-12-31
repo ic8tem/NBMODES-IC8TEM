@@ -17026,7 +17026,7 @@ void MainWindow::nbmFt8LightSetup (bool firstRunNow, bool testModeWithoutGui)
 
 bool MainWindow::nbmFt8LightOffered () const
 {
-  return QLatin1String ("FT8") == m_mode && nbm::ft8light::Kind::Light != nbm::ft8light::kindOf (nbmFt8LightNow ());
+  return QLatin1String ("FT8") == m_mode && nbm::ft8light::lightWouldHelp (nbmFt8LightNow ());
 }
 
 void MainWindow::nbmFt8LightWindow ()
