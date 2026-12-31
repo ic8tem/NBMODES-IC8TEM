@@ -42,7 +42,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[1.19, FATTA il 31/12, non provata in aria] 893**, durante un QSO si legge prima la zona attorno alla frequenza RX, stesse righe in tutto.
 - **[1.19, FATTA il 31/12, non provata in aria; fatta in altro modo] 894**, PC a 2 core: MSHV della fase tardiva salta dove il segnale è già stato letto, senza spegnersi mai e senza perdere righe.
 - **[1.19, FATTA il 31/12, non provata in aria] 895**, dB uguali a WSJT-X.
-- **[DA FARE] 896**, confronto di notte fra una versione e la precedente sulle stesse registrazioni. **897**, registrazioni da raccogliere: 6 metri in sporadico e QO-100.
+- **[1.19, FATTA il 31/12] 896**, confronto di notte fra una versione e la precedente sulle stesse registrazioni. **897**, registrazioni da raccogliere: 6 metri in sporadico e QO-100.
 - Risposto no: media FT8 su più periodi, recupero del drift più esteso, righe (L) spostate nel loro periodo.
 
 **Meteor scatter** (IC8TEM: «fammi 16 domande per migliore decodifica msk144 e fsk441»). Priorità: «Più ping deboli». Le prove entrano solo con righe vere in più e nessuna falsa in più.

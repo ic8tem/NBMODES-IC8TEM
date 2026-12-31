@@ -1002,6 +1002,13 @@ target_link_libraries (test_nbm_late_calldb Qt5::Test)
 add_test (NAME test_nbm_late_calldb COMMAND test_nbm_late_calldb)
 set_tests_properties (test_nbm_late_calldb PROPERTIES TIMEOUT 60)
 
+# IC8TEM-Claude (17/12, voce 484): lotti tardivi che non vengono dall'audio del periodo (WAV di un'altra istanza)
+add_executable (test_nbm_late_batch test_nbm_late_batch.cpp)
+target_include_directories (test_nbm_late_batch PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_late_batch Qt5::Test)
+add_test (NAME test_nbm_late_batch COMMAND test_nbm_late_batch)
+set_tests_properties (test_nbm_late_batch PROPERTIES TIMEOUT 60)
+
 # IC8TEM-Claude (31/12, voce 894): filtro a somme mobili della sottrazione FT8 e FT4 di MSHV
 add_executable (test_nbm_sliding_lowpass test_nbm_sliding_lowpass.cpp)
 target_include_directories (test_nbm_sliding_lowpass PRIVATE ${CMAKE_SOURCE_DIR})
@@ -2931,3 +2938,10 @@ include (NbmSdrNative.cmake)
 add_dependencies (test_nbm_iq_source soapy8_finta)
 target_compile_definitions (test_nbm_iq_source PRIVATE FAKE_SOAPY_DIR="${CMAKE_CURRENT_BINARY_DIR}/sdr_finte/soapy8")
 include (NbmSdrHpsdr.cmake)
+
+# IC8TEM-Claude (31/12, voce 896): conto delle righe del confronto notturno (serve node; senza, la prova non c'e')
+find_program (NBM_NODE_EXECUTABLE node HINTS "C:/Program Files/nodejs")   # nel guscio di MSYS2 il PATH di Windows non c'e'
+if (NBM_NODE_EXECUTABLE)
+  add_test (NAME test_nbm_confronto_notturno COMMAND ${NBM_NODE_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/confronto-notturno/prova.js)
+  set_tests_properties (test_nbm_confronto_notturno PROPERTIES TIMEOUT 60)
+endif ()

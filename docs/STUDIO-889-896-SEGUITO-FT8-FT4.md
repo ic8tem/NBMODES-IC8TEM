@@ -116,3 +116,21 @@ Falsi, con 2 s: 40 periodi all'incontrario e 60 di solo rumore, nessuna riga fal
 
 **Da decidere.** Con 1 s, in banda affollata, il tempo se lo prende tutto la 888. Per avere le righe in più serve portare a 2 il numero in `phaseSeconds`
 (`widgets/NbmLateBatch.hpp`), oltre il limite del 25%. La voce 889 rende di più e costa meno: conviene decidere prima quella.
+
+## Voce 896: confronto di notte fra due versioni
+
+    node tools/confronto-notturno/confronto.js -prima vecchio/nbmodes-decoder.exe -dopo nuovo/nbmodes-decoder.exe -uscita cartella
+
+Lavora dalle 0 alle 8 (`-ore`), a priorità bassa, un blocco di 20 periodi alla volta; fuori orario aspetta. Scrive `confronto.md` dopo ogni blocco.
+Esce con 1 se si è persa una riga credibile. Le registrazioni si leggono soltanto. Va lanciato a mano.
+
+Giro breve del 31/12, 20 periodi per riga, prima di queste voci e dopo:
+
+| Gruppo | Righe prima | dopo | Perse | CPU |
+|---|---|---|---|---|
+| 20m-4, principale | 1047 | 1047 | 0 | −3% |
+| 20m-4, tardiva | 950 | 950 | 0 | −1% |
+| ft4-banda, principale | 401 | 403 | 0 | 0 |
+| ft4-banda, tardiva | 401 | 403 | 0 | 0 |
+
+Test: `test_nbm_confronto_notturno` (serve node; dove manca non si registra).
