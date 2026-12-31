@@ -12,6 +12,7 @@
  */
 
 #include "decoderms.h"
+#include "nbm_sliding_lowpass.h"   // voce 894
 #include <stdlib.h>//IC8TEM: explicit for clang/libc++ (OpenBSD, Windows ARM64)
 #include "../HvMsPlayer/libsound/genpom.h"
 #include "ft_all_ap_def.h"
@@ -508,7 +509,6 @@ void DecoderFt8::subtractft8(double *dd,int *itone,double f0,double dt,bool lref
 {
     const int NFRAME=1920*79;//new=151680
     const int NMAX=180000;//15*DEC_SAMPLE_RATE;//=180000
-    const int NFFT=180000;//NMAX; need to be number if no crash  180000
     const int NFILT=4000;//3700;//old NFILT=1400; 4000
     //int offset_w = NFILT/2+25;
     //int nstart=dt*DEC_SAMPLE_RATE+1.0;//0 +1.0  -1920
@@ -552,29 +552,19 @@ void DecoderFt8::subtractft8(double *dd,int *itone,double f0,double dt,bool lref
                 cfilt[i]=dd[id]*conj(cref[i]);//camp[i];//cfilt(1:nframe)=camp(1:nframe)
             }
         }
-        //2.39
-        for (int i = NFRAME; i < 180010; ++i) cfilt[i]=0.0;//cfilt(nframe+1:)=0.0
-        f2a.four2a_c2c(cfilt,NFFT,-1,1,decid);
-        for (int i = 0; i < NFFT; ++i) cfilt[i]*=cw_subsft8[i];
-        f2a.four2a_c2c(cfilt,NFFT,1,1,decid);
-        for (int i = 0; i < NFILT/4; ++i) cfilt[i]*=endcorrectionft8[i];//hv NFILT/2+1
-        int revv = NFRAME-1;
-        for (int i = 0; i < NFILT/4; ++i)//hv NFILT/2+1  //NFRAME=151680 NFILT=4000;
+        // IC8TEM-Claude (31/12, voce 894): il filtro a somme mobili al posto delle due trasformate da 180000 punti
+        static nbm::SlidingLowpass const lowpass {NFILT};
+        lowpass.run(NFRAME,
+                    [cfilt] (int k,double& x,double& y) {x=creal(cfilt[k]); y=cimag(cfilt[k]);},
+                    [&] (int i,double x,double y)
         {
-            cfilt[revv]*=endcorrectionft8[i];
-            revv--;
-        }
-
-        for (int i = 0; i < NFRAME; ++i)//if(j.ge.1 .and. j.le.NMAX) dd(j)=dd(j)-2*REAL(cfilt(i)*cref(i))
-        {//do i=1,nframe
             int j=nstart+i-1;//0 -1
-            if (j>=0 && j<NMAX)
-            {
-                double complex cfr = cfilt[i]*cref[i];
-                //dd[j]-=1.96*creal(cfr);//2.41=1.96 2.39=1.97  2.35=1.94   2.26 1.93 no->2.0  //2.07 1.92<-tested    1.5,1.6  ,1.7ok,
-                dd[j]-=K_SUB*creal(cfr);
-            }
-        }
+            if (j<0 || j>=NMAX) return;
+            double g=K_SUB;
+            if (i<NFILT/4) g*=endcorrectionft8[i];//hv NFILT/2+1
+            if (NFRAME-1-i<NFILT/4) g*=endcorrectionft8[NFRAME-1-i];
+            dd[j]-=g*(x*creal(cref[i])-y*cimag(cref[i]));//dd(j)=dd(j)-2*REAL(cfilt(i)*cref(i))
+        });
     }
 }
 bool DecoderFt8::ft8_downs_sync_bmet(double *dd,bool ap7,bool &newdat,double &f1,double &xdt,int &nbadcrc,

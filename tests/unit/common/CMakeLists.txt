@@ -1009,12 +1009,12 @@ target_link_libraries (test_nbm_late_calldb Qt5::Test)
 add_test (NAME test_nbm_late_calldb COMMAND test_nbm_late_calldb)
 set_tests_properties (test_nbm_late_calldb PROPERTIES TIMEOUT 60)
 
-# IC8TEM-Claude (17/12, voce 484): lotti tardivi che non vengono dall'audio del periodo (WAV di un'altra istanza)
-add_executable (test_nbm_late_batch test_nbm_late_batch.cpp)
-target_include_directories (test_nbm_late_batch PRIVATE ${CMAKE_SOURCE_DIR})
-target_link_libraries (test_nbm_late_batch Qt5::Test)
-add_test (NAME test_nbm_late_batch COMMAND test_nbm_late_batch)
-set_tests_properties (test_nbm_late_batch PROPERTIES TIMEOUT 60)
+# IC8TEM-Claude (31/12, voce 894): filtro a somme mobili della sottrazione FT8 e FT4 di MSHV
+add_executable (test_nbm_sliding_lowpass test_nbm_sliding_lowpass.cpp)
+target_include_directories (test_nbm_sliding_lowpass PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_sliding_lowpass Qt5::Test)
+add_test (NAME test_nbm_sliding_lowpass COMMAND test_nbm_sliding_lowpass)
+set_tests_properties (test_nbm_sliding_lowpass PROPERTIES TIMEOUT 60)
 
 # NBMODES-IC8TEM (voce 915, 31/12): elenco di chi ha chiamato CQ da poco
 add_executable (test_nbm_recent_cq test_nbm_recent_cq.cpp)

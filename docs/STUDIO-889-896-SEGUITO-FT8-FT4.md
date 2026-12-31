@@ -32,3 +32,21 @@ Limiti:
 - un nominativo composto noto solo dall'ascolto in aria resta `<...>`;
 - il risultato è uguale a parità di impostazioni e di numero di thread;
 - dopo aver aperto un file, in aria storia dei periodi e DT medio ripartono da zero.
+
+## Voce 894: MSHV più leggero
+
+**Saltare i segnali già letti: provato e scartato.** Togliendo prima i segnali letti dal decoder principale, su 80 periodi MSHV costa il
+12-17% di CPU in meno e trova più righe oltre al principale (da 60 a 85), ma ne perde 16 di oggi. La regola è «senza perdere righe».
+Resta una possibilità, se IC8TEM accetta lo scambio.
+
+**Quello che è entrato.** Per togliere un segnale letto MSHV lo filtrava con due trasformate da 180000 punti. La finestra è un cos²: la stessa
+somma si fa scorrere un campione alla volta (`nbm_sliding_lowpass.h`). Il conto è lo stesso, le righe pure.
+
+| | Periodi | Righe prima e dopo | Tempo prima | dopo |
+|---|---|---|---|---|
+| FT8, 20m-4 | 40 | 1482, identiche | 54,8 s | 42,9 s (−22%) |
+| FT8, 20m-2 | 40 | 1435, identiche | 53,6 s | 43,1 s (−20%) |
+| FT4 | 90 | 237, identiche | 14,7 s | 14,5 s (−1%) |
+
+Il tempo è quello di parete. La CPU totale del banco cala meno (−2,5% in FT8), perché comprende anche i thread che girano a vuoto in attesa.
+Non misurato su un PC a 2 core. Test: `test_nbm_sliding_lowpass` (confronto col conto diretto), `test_nbm_mshv_threads`.

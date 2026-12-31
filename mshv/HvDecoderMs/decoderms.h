@@ -563,8 +563,6 @@ private:
     double pulse_ft4_rx[1748];          //576*3=1728    !512*3=1536
     void gen_ft4cwaveRx(int *i4tone,double f_tx,double complex *cwave);
 
-    bool first_subsft4;
-    double complex cw_subsft4[72800];//72576   =62208
     void subtractft4(double *dd,int *itone,double f0,double dt);
 
     bool first_ft4bm;
