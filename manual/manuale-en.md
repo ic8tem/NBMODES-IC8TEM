@@ -4263,7 +4263,7 @@ MSK144 is the most used MS mode on 6 m and 2 m. Use it for skeds and random QSOs
 1. Choose **MSK144** from the mode pills or from **Decode › Mode ▸ MSK144**.
 2. The **MS display** opens by itself (instead of the WSJT-X Fast Graph). If you closed it: **View › Meteor scatter display**.
 3. The **T/R** box sets itself according to the band: **30 s on 2 m**, **15 s on 6 m and 4 m**, 30 s on the other bands. If you change it, NBMODES remembers your value for that band.
-4. **F Tol** always starts again from **500 Hz** (the maximum) every time you enter MSK144.
+4. **F Tol** always starts again from **500 Hz** (the maximum) every time you enter MSK144. If the PC cannot keep up, since 1.19.0 a notice suggests going down to 100 Hz: the decoder works much less, but misses the stations further off frequency. NBMODES never changes F Tol by itself.
 5. The **Sh** box (short messages) is off by default.
 6. Every time you move to an MS mode from a non-MS mode the warning **«Meteor scatter modes: AGC off»** appears (see below), until you tick «Don't show again» or choose to turn it off via CAT.
 

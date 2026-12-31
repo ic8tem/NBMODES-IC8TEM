@@ -4695,7 +4695,9 @@ in 2 m) e per la chat KST.
    scatter**.
 3. La casella **T/R** si mette da sola secondo la banda: **30 s in 2 m**, **15 s in 6 m e 4 m**, 30 s sulle altre. Se
    la cambi, NBMODES ricorda il tuo valore per quella banda.
-4. **F Tol** riparte sempre da **500 Hz** (il massimo) ogni volta che entri in MSK144.
+4. **F Tol** riparte sempre da **500 Hz** (il massimo) ogni volta che entri in MSK144. Se il PC non ce la fa, dalla 1.19.0
+   un avviso suggerisce di scendere a 100 Hz: il decoder lavora molto meno, ma perde le stazioni più lontane in frequenza.
+   NBMODES non cambia mai F Tol da solo.
 5. La casella **Sh** (messaggi corti) è spenta di serie.
 6. Ogni volta che passi a un modo MS da un modo non MS compare l'avviso **«Modi meteor scatter: AGC spento»** (vedi
    sotto), finché non spunti «Non mostrare più» o scegli lo spegnimento via CAT.

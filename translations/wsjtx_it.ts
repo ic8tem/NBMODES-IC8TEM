@@ -7543,6 +7543,10 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 pesa troppo per questo PC (%1 ms su %2): F Tol è a %3 Hz, prova %4 Hz</translation>
+    </message>
+    <message>
         <source>ZAP and NB2 also in FSK441</source>
         <translation>ZAP e NB2 anche in FSK441</translation>
     </message>

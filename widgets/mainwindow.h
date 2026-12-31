@@ -280,7 +280,8 @@ class Cloudlog;
 #include "NbmCrossband.hpp"   // IC8TEM-Claude (5/12, B2)
 #include "NbmSatBand.hpp"     // IC8TEM-Claude (22/12, voce 659)
 #include "NbmCqReturn.hpp"   // IC8TEM-Claude (11/12, voce 350): pulsante «Rientro CQ»
-#include "widgets/NbmFsk441Rx.hpp"   // IC8TEM-Claude (10/12, voce 110)
+#include "widgets/NbmFsk441Rx.hpp"
+#include "widgets/NbmMskSlow.hpp"   // voce 904   // IC8TEM-Claude (10/12, voce 110)
 #include "widgets/NbmClockFix.hpp"   // IC8TEM-Claude (9/12, voce 2)
 #include "Audio/NbmTciAgc.hpp"   // IC8TEM-Claude (9/12, voce 91)
 #include "widgets/NbmJtdxSeq.hpp"   // IC8TEM-Claude (11/12, voci 250-251, da JTDX rc9)
@@ -2593,6 +2594,7 @@ private:
   void nbmFastDecodeLine (QString message, char source = 0, bool mobile = false);   // source 'W'/'M' = doppia passata MSK144
   bool m_nbmMsk144Dual {false};   // doppia passata MSK144 (WSJT-X + MSHV): sperimentale, spenta di default
   // IC8TEM-Claude (6/12, voce 9c): decoder MSK144 scelti (NBM/Msk144Decoders: auto, both, wsjtx, mshv) e misura
+  nbm::MskSlow m_nbmMskTolAdvice;   // voce 904: avviso «MSK144 lento, stringi F Tol»
   bool m_nbmMsk144MshvOnly {false};  // solo MSHV: il decoder in tempo reale di WSJT-X non gira
   int m_nbmMskChoice {0};            // nbm::MskDecoders
   bool m_nbmMskSlow {false};         // PC lento (resta tale per la sessione: niente avanti e indietro)

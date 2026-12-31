@@ -4580,11 +4580,20 @@ void MainWindow::fastSink(qint64 frames)
   if (bmskRt && !nbmRxPeriodOk (nutc0, false, "tempo reale (mskrtd)")) bmskRt = false;
   static bool const mobileOn = [] {int on = 1, keep = 0; nbm_msk_set_mobile_ (&on, &keep, &keep); return true;} ();   // voce 828
   Q_UNUSED (mobileOn)
+  QElapsedTimer mskTook;   // voce 904
+  mskTook.start ();
   hspec_(hspecAudio,&k,&nutc0,&nTRpDepth,&RxFreq,&ftol,&bmskRt,
       &m_bTrain,m_phaseEqCoefficients.constData(),&m_inGain,&dec_data.params.mycall[0],
       &dec_data.params.hiscall[0],&bshmsg,&bswl,
       data_dir.constData (),fast_green,fast_s,&fast_jh,&pxmax,&rmsNoGain,&line[0],(FCL)12,
       (FCL)12,(FCL)data_dir.size (),(FCL)80);
+  // IC8TEM-Claude (30/12, voce 904): PC lento in MSK144, solo un avviso; F Tol lo cambia l'operatore
+  if (bmskRt && !m_diskData && m_nbmMskTolAdvice.observe (mskTook.nsecsElapsed () / 1e6, ftol))
+    {
+      LOG_INFO ("MSK144: decoder in tempo reale lento, " << m_nbmMskTolAdvice.meanMs () << " ms per blocco di " << nbm::MskSlow::kBlockMs << " con F Tol " << ftol);
+      showStatusWarning (tr ("MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz")
+                         .arg (m_nbmMskTolAdvice.meanMs ()).arg (nbm::MskSlow::kBlockMs).arg (ftol).arg (nbm::MskSlow::kAdviceHz));
+    }
   float px = fast_green[fast_jh];
   QString t;
   t = t.asprintf(" Rx noise: %5.1f ",px);

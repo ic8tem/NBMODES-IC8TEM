@@ -50,7 +50,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[DA FARE] 900**, MSK144: aiuto coi due nominativi noti (AP), prova con misure, righe con la sigla.
 - **[DA FARE] 901**, MSK144: fase mobile anche nel decoder MSHV, dopo i riscontri in aria della 828.
 - **[DA FARE] 902**, MSK144: segnale forte tolto per cercare quello sotto, prova con misure.
-- **[DA FARE] 903**, ping forte non letto riprovato negli altri modi MS, spento di serie. **904**, MSK144 sui PC lenti: solo un avviso che suggerisce di stringere F Tol.
+- **[DA FARE] 903**, ping forte non letto riprovato negli altri modi MS, spento di serie. **[904 FATTA il 30/12 per la 1.19, da guardare a video]**, MSK144 sui PC lenti: solo un avviso che suggerisce di stringere F Tol.
 - **[FATTA il 30/12 per la 1.19, da guardare a video] 905**, FSK441: righe senza niente di riconoscibile in grigio, mai tolte (Attività di banda, anche righe ★).
 - **[FATTA il 30/12 per la 1.19, da guardare a video] 906**, soglia «Auto» secondo il rumore, spenta di serie.
 - **[FATTA il 30/12 per la 1.19, da guardare a video] 907**, FSK441: ZAP e NB2 anche in FSK441, spenti di serie. La somma delle ripetizioni dentro lo stesso ping è stata misurata e **non entra**: banco `tools/ms_bessel/banco_fsk_filtro.cpp`, ping finti da 200, 300 e 500 ms fra -1 e 2 dB, 15 scene da 40 periodi: 0 messaggi giusti in più oltre ai 457 letti oggi, e una sola riga proposta, sbagliata.
