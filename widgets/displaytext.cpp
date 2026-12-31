@@ -2805,6 +2805,23 @@ namespace
       }
     return timestamp;
   }
+
+  // IC8TEM-Claude (31/12, voce 887 B2): risalire il periodo coi movimenti del cursore costava piu' della ricerca. Le righe non vanno
+  // a capo, quindi inizio della riga = inizio del blocco: con un orario di sole cifre basta guardare il testo dei blocchi
+  bool climb_period (QTextCursor& cursor, QString const& timestamp)
+  {
+    for (auto const c : timestamp) if (c < QLatin1Char {'0'} || c > QLatin1Char {'9'}) return false;
+    auto block = cursor.block ();
+    for (auto prior = block.previous (); prior.isValid (); prior = prior.previous ())
+      {
+        auto const text = prior.text ();
+        auto const next = text.size () > timestamp.size () ? text[timestamp.size ()] : QChar {QLatin1Char {' '}};
+        if (!text.startsWith (timestamp) || next.isLetterOrNumber () || next == QLatin1Char {'_'}) break;
+        block = prior;
+      }
+    cursor.setPosition (block.position ());
+    return true;
+  }
 }
 
 void DisplayText::highlight_callsign (QString const& callsign, QColor const& bg,
@@ -2837,10 +2854,11 @@ void DisplayText::highlight_callsign (QString const& callsign, QColor const& bg,
       QTextCursor period_start {cursor};
       QTextCursor prior {cursor};
       auto period_timestamp = get_timestamp (period_start);
-      while (period_timestamp.size () && period_timestamp == get_timestamp (prior))
-        {
-          period_start = prior;
-        }
+      if (period_timestamp.size () && !climb_period (period_start, period_timestamp))
+        while (period_timestamp == get_timestamp (prior))
+          {
+            period_start = prior;
+          }
       cursor = period_start;
       while (!cursor.isNull ())
         {
