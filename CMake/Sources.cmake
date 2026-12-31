@@ -581,6 +581,7 @@ set (wsjt_FSRCS
   lib/ft8var/ft8_decode_ranges.f90
   lib/ft8var/ft8_coarse_cache.f90
   lib/ft8var/ft8_coarse_sync.f90
+  lib/ft8var/nbm_ft8_snr.f90
   lib/ft8var/ft8_mtd_residual.f90
   lib/ft8var/ft8var_rc9.f90
   lib/ft8var/ft8_decodevar.f90

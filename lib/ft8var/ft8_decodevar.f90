@@ -19,6 +19,7 @@ module ft8_decodevar
      integer :: aptype=0,i3=0,nspecial=1
      logical :: free_text=.false.,from_sd=.false.,from_s=.false.,hidden=.false.,hash=.false.
      type(ft8_signal_evidence) :: evidence
+     integer :: snrw=0                    ! voce 895: dB da mostrare
   end type border_decode
   integer, parameter, private :: max_border=60
 ! IC8TEM-Claude (23/12, voce 690, IC8TEM: "ok prepara"): fino a 4 thread bastano 3 tappe (nessuna riga persa su 40
@@ -62,10 +63,11 @@ module ft8_decodevar
          lcqcand,ncqsignal,nmycsignal,npass,i3bit,lft8s,lmycallstd,lhiscallstd, &
          levenint,loddint,lft8sd,i3,n3,nft8rxfsens,ncount,msgsrcvd,lrepliedother, &
          lhashmsg,lqsothread,lft8lowth,lhighsens,tmpcqsig,tmpmycsig,tmpqsosig, &
-         lnohiscall,lnomycall,lnohisgrid,qual,iaptype2,progress_generation,knowledge,evidence)
+         lnohiscall,lnomycall,lnohisgrid,qual,iaptype2,progress_generation,knowledge,evidence,xsnrw)
       import pack77_state,ft8_signal_evidence,tmpcqdec_struct,tmpmyc_struct, &
            tmpcqsig_struct,tmpmycsig_struct,tmpqsosig_struct
       real :: residual(180000),f1,xdt,xsnr,qual
+      real, optional, intent(out) :: xsnrw
       complex :: spectrum(0:96000)
       integer :: nQSOProgress,nfqso,nftx,napwid,iaptype,nbadcrc,nthr,ipass
       integer :: ncqsignal,nmycsignal,npass,i3bit,i3,n3,nft8rxfsens,ncount
@@ -94,6 +96,7 @@ contains
        progress_generation,residual,spectrum)
 
     use omp_lib
+    use nbm_ft8_snr, only : nbm_snr_baseline
     use ft8_codec_context, only: get_ft8_codec_state
     use ft8_mtd_residual, only : mtd_publish_worker,mtd_transform_phase,mtd_merge_pass,mtd_set_range
     use decode_completion_module, only : write_decode_progress
@@ -134,6 +137,8 @@ contains
          lnomycall,lnohisgrid
     character msg37*37,msg37_2*37,msg26*37 !ft8md msg26 was *26
     character*37 msgsrcvd(130)
+    real xsnrw
+    integer nsnrw                         ! voce 895: dB da mostrare, col conto di WSJT-X
     integer nsnr,nmsgcopy,iteam,nteam,istage,nstage
     type(pack77_state), pointer :: codec
     type(ft8_signal_evidence) :: evidence
@@ -161,14 +166,14 @@ contains
     type(tmpqsosig_struct) tmpqsosig(1)
     type(border_decode) recovered(max_recovered)
     integer nrecovered
+    integer nrxread                       ! voce 893: segnali della zona RX letti in anticipo in questa passata
+    real rxread(2,60)
+    logical lrxfirst
 
     nrecovered=0
     codec => this%knowledge
     if(.not.associated(codec)) codec => get_ft8_codec_state()
     allocate(tmpcqsig(numcqsig))
-    integer nrxread                       ! voce 893: segnali della zona RX letti in anticipo in questa passata
-    real rxread(2,60)
-    logical lrxfirst
     oddtmp%lstate=.false.
     eventmp%lstate=.false.
     nmsgloc=0
@@ -233,6 +238,9 @@ contains
 ! arriva prima.
        if(ipass.gt.1) call merge_workers(ipass.eq.4 .or. ipass.eq.7)
        call mtd_publish_worker(nthr,newdat1)
+!$omp single
+       call nbm_snr_baseline(residual,nfawide,nfbwide)   ! voce 895
+!$omp end single
        lsubtract=.true.
        if(ipass.eq.1 .or. ipass.eq.4 .or. ipass.eq.7) then
           if(lft8lowth) syncmin=1.225
@@ -266,6 +274,13 @@ contains
           sync=candidate(3,icand)
           f1=candidate(1,icand)
           xdt=candidate(2,icand)
+! IC8TEM-Claude (31/12, voce 893): in QSO la zona RX (fino a 10 Hz, coi vicini forti) si legge per prima; chi e' gia' letto non si
+! riprova al suo posto normale. Entro 3 Hz i doppioni c'erano gia' e restano com'erano
+          if(nrxread.gt.0) then
+             if(any(rxread(1,1:nrxread).eq.f1 .and. rxread(2,1:nrxread).eq.xdt)) cycle
+          endif
+          freqcand=f1
+          dtcand=xdt
           lcqcand=.false.
           if(candidate(4,icand).gt.1.0) lcqcand=.true.
           lhighsens=.false.
@@ -274,13 +289,6 @@ contains
           lspecial=.false.
           lFreeText=.false.
           i3bit=0
-! IC8TEM-Claude (31/12, voce 893): in QSO la zona RX (fino a 10 Hz, coi vicini forti) si legge per prima; chi e' gia' letto non si
-! riprova al suo posto normale. Entro 3 Hz i doppioni c'erano gia' e restano com'erano
-          if(nrxread.gt.0) then
-             if(any(rxread(1,1:nrxread).eq.f1 .and. rxread(2,1:nrxread).eq.xdt)) cycle
-          endif
-          freqcand=f1
-          dtcand=xdt
           lft8s=.false.
           lft8sd=.false.
           lhashmsg=.false.
@@ -298,8 +306,9 @@ contains
                nft8rxfsens,ncount,msgsrcvd,lrepliedother,lhashmsg,lqsothread,   &
                lft8lowth,lhighsens,tmpcqsig,tmpmycsig,tmpqsosig,                &
                lnohiscall,lnomycall,lnohisgrid,qual,iaptype2,                   &
-               progress_generation,codec,evidence)
+               progress_generation,codec,evidence,xsnrw)
           nsnr=nint(xsnr)
+          nsnrw=nint(xsnrw)
           xdt=xdt-0.5
           if(nbadcrc.eq.0) then
              lhidemsg=.false.
@@ -419,15 +428,6 @@ contains
 
   contains
 
-! Voce 814: la stessa riga torna a ogni passata; se ne tiene una, la piu' forte.
-    subroutine keep_recovered()
-      integer :: k
-
-      do k=1,nrecovered
-         if(recovered(k)%msg.ne.msg37) cycle
-         if(nsnr.gt.recovered(k)%snr) then
-            recovered(k)%snr=nsnr
-            recovered(k)%dt=xdt
 ! Voce 893
     subroutine note_rx_read()
       if(abs(freqcand-nfqso).le.3.0 .or. abs(freqcand-nfqso).gt.rx_near_hz) return
@@ -436,6 +436,16 @@ contains
       rxread(:,nrxread)=[freqcand,dtcand]
     end subroutine note_rx_read
 
+! Voce 814: la stessa riga torna a ogni passata; se ne tiene una, la piu' forte.
+    subroutine keep_recovered()
+      integer :: k
+
+      do k=1,nrecovered
+         if(recovered(k)%msg.ne.msg37) cycle
+         if(nsnr.gt.recovered(k)%snr) then
+            recovered(k)%snr=nsnr
+            recovered(k)%snrw=nsnrw
+            recovered(k)%dt=xdt
             recovered(k)%freq=f1
             recovered(k)%qual=qual
             recovered(k)%aptype=iaptype2
@@ -444,7 +454,8 @@ contains
       enddo
       if(nrecovered.ge.max_recovered) return
       nrecovered=nrecovered+1
-      recovered(nrecovered)=border_decode(msg=msg37,snr=nsnr,dt=xdt,freq=f1,qual=qual,aptype=iaptype2)
+      recovered(nrecovered)=border_decode(msg=msg37,snr=nsnr,dt=xdt,freq=f1,qual=qual, &
+           aptype=iaptype2,snrw=nsnrw)
     end subroutine keep_recovered
 
     subroutine emit_recovered()
@@ -468,7 +479,7 @@ contains
             nft8recovered=nft8recovered+1
             nbm_last_sens=.false.
             lsaved_a8=ltry_a8
-            call this%callback(recovered(k)%snr,recovered(k)%dt,recovered(k)%freq,recovered(k)%msg, &
+            call this%callback(recovered(k)%snrw,recovered(k)%dt,recovered(k)%freq,recovered(k)%msg, &
                  recovered(k)%aptype,recovered(k)%qual,recovered(k)%evidence)
             ltry_a8=lsaved_a8
             call nbm_src_note(NBM_SRC_LDPC)
@@ -492,7 +503,7 @@ contains
       nborder(nthr)=nborder(nthr)+1
       border(nborder(nthr),nthr)=border_decode(msg37,nsnr,xdt,f1,qual,iaptype2,i3,nspecial, &
            lFreeText,logical(lft8sd),logical(lft8s),logical(lhidemsg),          &
-           logical(lhashmsg),evidence)
+           logical(lhashmsg),evidence,nsnrw)
     end subroutine queue_border_decode
 
     subroutine merge_workers(transform)
@@ -520,6 +531,7 @@ contains
             if(border_decode_beaten(iborder)) cycle
             msg37=border(iborder,nthr)%msg
             nsnr=border(iborder,nthr)%snr
+            nsnrw=border(iborder,nthr)%snrw
             xdt=border(iborder,nthr)%dt
             f1=border(iborder,nthr)%freq
             qual=border(iborder,nthr)%qual
@@ -596,7 +608,7 @@ contains
                       msg26=msg37(1:37) !ft8md was 1:26
                       if(associated(this%callback)) then
                          nbm_last_sens=.false.   ! voce 391: il motore sensibile c'e' solo in FT4 (voce 757)
-                         call this%callback(nsnr,xdt,f1,msg26,iaptype2,qual,evidence)
+                         call this%callback(nsnrw,xdt,f1,msg26,iaptype2,qual,evidence)
                          ! IC8TEM-Claude (6/12, benchmark dei decoder): da quale decoder viene la riga
                          if(lft8sd) then
                             call nbm_src_note(NBM_SRC_SD)

@@ -50,3 +50,16 @@ somma si fa scorrere un campione alla volta (`nbm_sliding_lowpass.h`). Il conto 
 
 Il tempo è quello di parete. La CPU totale del banco cala meno (−2,5% in FT8), perché comprende anche i thread che girano a vuoto in attesa.
 Non misurato su un PC a 2 core. Test: `test_nbm_sliding_lowpass` (confronto col conto diretto), `test_nbm_mshv_threads`.
+
+## Voce 895: dB uguali a WSJT-X
+
+Il multithread (da JTDX) aveva un suo conto. Ora il numero mostrato è `10·log10(segnale/rumore/3e6 − 1) − 27`, minimo −25, col rumore stimato
+come in WSJT-X. Dentro il decoder il vecchio valore resta dov'era usato: le scelte non cambiano. Differenza media rispetto a WSJT-X, 80 periodi:
+
+| dB di WSJT-X | −25 | −20 | −15 | −10 | −5 | 0 | +5 | +10 | +15 | +20 | +25 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| prima | +6,2 | +3,7 | +1,5 | −0,7 | −3,1 | −6,4 | −9,1 | −13,5 | −17,8 | −19,8 | −22,7 |
+| dopo | 0,0 | −0,4 | −0,5 | −0,6 | −0,5 | −0,8 | −0,9 | −0,9 | −1,1 | −1,7 | −2,0 |
+
+Righe: 2056 e 1941, le stesse di prima. CPU +1% e −5%, dentro il rumore della misura. **Effetto da sapere:** i rapporti mandati ai corrispondenti
+forti saranno più alti di prima. Test: `test_nbm_ft8_snr`.
