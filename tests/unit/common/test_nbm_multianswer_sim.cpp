@@ -1491,6 +1491,20 @@ private slots:
     QVERIFY (!source ("mainwindow_txswitch.cpp").contains ("nbmMa = m_nbmMaOn"));
   }
 
+  // IC8TEM-Claude (1/1, voce 933, IC8TEM: «Multi Answer sempre spenta all'avvio»): l'acceso/spento non si salva e non si rimette;
+  // la chiave delle versioni di prima si toglie. Col Fox la MA torna solo nella stessa sessione
+  void alwaysOffAtStart ()
+  {
+    for (auto const * name : {"mainwindow_multianswer.cpp", "mainwindow_nbmlayout.cpp", "mainwindow_dxped.cpp", "mainwindow_v499.cpp"})
+      {
+        QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/") + QLatin1String {name}};
+        QVERIFY2 (f.open (QIODevice::ReadOnly | QIODevice::Text), name);
+        auto const text = QString::fromUtf8 (f.readAll ());
+        QVERIFY2 (!text.contains ("setValue (\"NBM/MultiAnswer/On\"") && !text.contains ("value (\"NBM/MultiAnswer/On\""), name);
+        if (qstrcmp (name, "mainwindow_nbmlayout.cpp") == 0) QVERIFY (text.contains ("m_settings->remove (\"NBM/MultiAnswer/On\");"));
+      }
+  }
+
   // IC8TEM-Claude (23/12, voce 677): Q65 Pile-up in EME, periodi da 60 s. L'RRR parte a 0 e il QSO si chiude li'; gli ascolti
   // si decodificano verso la fine dei periodi 1, 3, 5, 7
   void q65EmeRrrHasALimit ()

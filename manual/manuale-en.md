@@ -3875,7 +3875,7 @@ Use it when you call CQ. To call stations yourself (W&P) use **Hunt W&P+** inste
 
 ## Where to find it
 
-- **☰ › Automation › Multi Answer**: switches it on and off. The choice is kept from one start to the next.
+- **☰ › Automation › Multi Answer**: switches it on and off. From 1.19.0 NBMODES **always starts with Multi Answer off**, also after an update or a change of configuration: you switch it on. Its options are still saved, and changing the view leaves it as it is.
 - **☰ › Automation › Multi Answer options…**: the options.
 - The same items are also in **☰ › Accessories › FT8/FT4**. In the compact view there is also a **Multi Answer** tab with its own switch.
 - **With Fox or SuperFox the Multi Answer switches off by itself** (since 1.11.0) and cannot be switched on again: the message says «Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8.». Going back to normal FT8 or to Hound it comes back on, with Enable Tx off.

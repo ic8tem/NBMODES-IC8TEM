@@ -6272,7 +6272,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           m_nbmLatePending = true;
           nbmLateMaybeStart ();
         });
-    if (m_settings->value ("NBM/MultiAnswer/On", false).toBool ()) m_nbmMaAct->setChecked (true);
+    // IC8TEM-Claude (1/1, voce 933, IC8TEM: «Multi Answer sempre spenta all'avvio»): ogni finestra principale nuova parte con la
+    // MA spenta: avvio, riavvio dopo un aggiornamento, cambio di configurazione o di profilo completo. Il cambio di vista non
+    // rifa' la finestra e non la tocca. La chiave delle versioni di prima si toglie; le opzioni (NBM/MultiAnswer/...) restano
+    m_settings->remove ("NBM/MultiAnswer/On");
     // solo per le schermate di prova: NBM_MA_DEMO=<png> riempie slot e coda e salva il waterfall
     if (qEnvironmentVariableIsSet ("NBM_MA_DEMO"))
       QTimer::singleShot (2500, this, [this] {

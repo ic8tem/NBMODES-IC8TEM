@@ -84,12 +84,11 @@ bool MainWindow::nbmMaFoxBlocks () const
 
 void MainWindow::nbmMaSet (bool on)
 {
-  // voce 445: col Fox la Multi Answer non si accende; si ricorda che l'operatore la vuole (anche al riavvio) e torna
+  // voce 445: col Fox la Multi Answer non si accende; si ricorda che l'operatore la vuole (voce 933: non al riavvio) e torna
   // accesa da sola quando si torna all'FT8 normale (nbmDxpedSync)
   if (on && nbmMaFoxBlocks ())
     {
       m_nbmMaOffByFox = true;
-      m_settings->setValue ("NBM/MultiAnswer/On", true);
       if (m_nbmMaAct && m_nbmMaAct->isChecked ()) {QSignalBlocker b {m_nbmMaAct}; m_nbmMaAct->setChecked (false);}
       LOG_INFO ("MULTI ANSWER non acceso: Fox/SuperFox attivo, torna con l'FT8 normale");
       showStatusRefusal (tr ("Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8."));
@@ -124,7 +123,6 @@ void MainWindow::nbmMaSet (bool on)
   m_nbmMaOn = on;
   if (on) QTimer::singleShot (0, this, [this] {nbmOutOfBandCheck ();});   // voce 511: radio gia' fuori da tutte le bande
   if (on && m_nbmHuntOn) nbmHuntSet (false, tr ("Multi Answer on"));   // #4 (IC8TEM 3/12): Caccia W&P+ e Multi Answer non attivi insieme
-  m_settings->setValue ("NBM/MultiAnswer/On", on);
   if (m_nbmMaAct && m_nbmMaAct->isChecked () != on) {QSignalBlocker b {m_nbmMaAct}; m_nbmMaAct->setChecked (on);}
   m_nbmMaQueue.clear ();
   m_nbmMaTarget.clear ();

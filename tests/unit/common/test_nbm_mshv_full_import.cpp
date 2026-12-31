@@ -163,7 +163,8 @@ private slots:
     for (auto const& c : r.changes) QCOMPARE (int (c.group), int (mshvFull::Uncertain));
     QCOMPARE (target (r, "NBM/MsNb").toBool (), true);
     QCOMPARE (target (r, "NBM/MsZap").toBool (), false);
-    QCOMPARE (target (r, "NBM/MultiAnswer/On").toBool (), true);
+    QVERIFY (!target (r, "NBM/MultiAnswer/On").isValid ());   // voce 933: parte sempre spenta
+    QVERIFY (r.unavailable.contains ("multi_answer_mod"));
     QVERIFY (!r.unavailable.contains ("defaut_zap"));
   }
 

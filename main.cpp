@@ -1741,10 +1741,10 @@ int main(int argc, char *argv[])
 #ifdef NBM_COLLAUDO_ARIA
           // voce 135: collaudo in aria RX/TX: Multi Answer spento (un QSO alla volta), letture di potenza/ROS/ALC
           // accese (le valuta il collaudo)
-          st->setValue ("NBM/MultiAnswer/On", false);
+          // (voce 933: la Multi Answer parte sempre spenta)
           st->setValue ("Configuration/PWRandSWR", true);
 #else
-          st->setValue ("NBM/MultiAnswer/On", true);
+          // voce 933: la Multi Answer parte sempre spenta, la accende chi collauda
           st->setValue ("NBM/MultiAnswer/MaxSlots", 2);
           st->setValue ("NBM/MultiAnswer/Smsg", true);
 #endif

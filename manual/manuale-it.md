@@ -4297,7 +4297,7 @@ Usala quando fai CQ. Per chiamare tu le stazioni (W&P) usa invece la **Caccia W&
 
 ## Dove si trova
 
-- **☰ › Automatismi › Multi Answer**: accende e spegne. La scelta resta fra un avvio e l'altro.
+- **☰ › Automatismi › Multi Answer**: accende e spegne. Dalla 1.19.0 NBMODES parte **sempre con la Multi Answer spenta**, anche dopo un aggiornamento o un cambio di configurazione: la accendi tu. Le sue opzioni restano salvate, e cambiando vista resta com'è.
 - **☰ › Automatismi › Opzioni Multi Answer…**: le opzioni.
 - Le stesse voci sono anche in **☰ › Accessori › FT8/FT4**. Nella vista compatta c'è anche una scheda **Multi Answer** con il suo interruttore.
 - **Col Fox o col SuperFox la Multi Answer si spegne da sola** (dalla 1.11.0) e non si può riaccendere: il messaggio dice «La Multi Answer non funziona col Fox o col SuperFox: si riaccende con l'FT8 normale.». Tornando all'FT8 normale o in Hound si riaccende, con Abilita TX spento.
