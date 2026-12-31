@@ -27,8 +27,8 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[DA FARE] 882**, configurazioni di WSJT-X importate come profili completi, scelte da un elenco.
 - **[DA FARE] 883**, linguetta della banda larga cambiata in TX: avviso, e cambio da solo a fine trasmissione.
 - **[DA FARE] 884**, slot ridotti con un RR73 ancora da mandare: prima l'RR73, poi scendono (il caso XFAIL di `test_nbm_multianswer_sim`).
-- **[DA FARE] 885**, registro dettagliato scritto a gruppi ogni 2 secondi, errori e avvisi subito (la E1).
-- **[STUDIO] 886**, meno righe di codice; **887**, CPU, GPU e RAM («prepara le ottimizzazioni di righe di codice, oltre alle ottimizzazioni di cpu gpu ram»): prima lo studio `docs/STUDIO-886-887-OTTIMIZZAZIONI.md`, poi un pezzo per volta, con prove e misure prima e dopo.
+- **[FATTA il 31/12, ramo claude/v886-ottimizza-1424fd, da unire] 885**, registro dettagliato scritto a gruppi ogni 2 secondi, errori e avvisi subito (la E1).
+- **[FATTE il 31/12, stesso ramo, da unire; A13 aspetta IC8TEM] 886**, meno righe di codice; **887**, CPU, GPU e RAM («prepara le ottimizzazioni di righe di codice, oltre alle ottimizzazioni di cpu gpu ram»): prima lo studio `docs/STUDIO-886-887-OTTIMIZZAZIONI.md`, poi un pezzo per volta, con prove e misure prima e dopo.
 
 **Decoder FT8** (IC8TEM: «fammi 16 domande per ottimizzazione e miglioramento decoder ft8»). Priorità: «Più segnali deboli», fino al 25% di CPU in più sui PC veloci, niente in più sui PC vecchi. Ogni voce entra solo con righe vere in più e nessuna falsa in più, misurate.
 
