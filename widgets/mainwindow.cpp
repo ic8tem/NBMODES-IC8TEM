@@ -3152,8 +3152,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
   }
   nbmV496Setup ();   // IC8TEM-Claude (18/12, voce 496): collegamenti all'avvio (widgets/mainwindow_v496.cpp)
   nbmCpuLoadSetup ();   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): linguetta «CPU LOAD», dopo che tutte le voci dei menu esistono
-  nbmV526Setup ();   // IC8TEM-Claude (20/12, voce 526): dopo CPU LOAD (ne riaggancia alcune righe alle caselle nuove)
   nbmMoonEndSetup ();   // voce 865
+  nbmV526Setup ();   // IC8TEM-Claude (20/12, voce 526): dopo CPU LOAD (ne riaggancia alcune righe alle caselle nuove)
 
 // this must be the last statement of constructor
   runtime_initialize.finish ();
@@ -10387,9 +10387,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
       // accendono `filtered` anche con Bypass: valgono per Attivita' di banda, non per Frequenza RX
       bool hiddenByFilters {false};
       applyExperimentalFT8Filter(decodedtext, filtered);
+      bool nbmDoubtful {filtered};   // voce 871
 
       processFoxSignals(decodedtext);
-      bool nbmDoubtful {filtered};   // voce 871
       if (!nbmEcho) nbmHoundAutoObserve (decodedtext0, decodeContext.diskData);   // voce 7: Hound automatico
       if (!decodeContext.diskData && !deferCQSelection && !nbmShowOnly
           && !(m_mode == "FT8" && m_specOp == SpecOp::FOX)
@@ -10425,9 +10425,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
           }
 
           processSFoxVerification(decodedtext0, filtered);
+          nbmDoubtful = filtered;
 
         QString text = decodedtext.string().replace("<", "").replace(">", "");
-          nbmDoubtful = filtered;
 
 
         if (!nbmShowOnly) nbmCallArmCollect (decodedtext);    // voce 90: aggancio del nominativo, PRIMA dei filtri
@@ -15919,6 +15919,7 @@ void MainWindow::switch_mode (Mode mode)
     m_q65PileupCopiedCallers.clear();
   }
   updateJttyReceivePolicy(m_mode == "JTTY");
+  if (m_mode != "Q65") nbmQ65Averages (-1, -1);   // voce 866: il conto non resta scritto negli altri modi
   if (m_mode != "Q65" && m_specOp==SpecOp::Q65_PILEUP) {
       m_config.setSpecial_None();
       m_specOp=m_config.special_op_id();
@@ -15941,7 +15942,6 @@ void MainWindow::switch_mode (Mode mode)
     ui->RxFreqSpinBox->setSingleStep(1);
   }
   bool b=m_mode=="FreqCal";
-  if (m_mode != "Q65") nbmQ65Averages (-1, -1);   // voce 866: il conto non resta scritto negli altri modi
   ui->tabWidget->setVisible(!b);
   if(b) {
     ui->DX_controls_widget->setVisible(false);
