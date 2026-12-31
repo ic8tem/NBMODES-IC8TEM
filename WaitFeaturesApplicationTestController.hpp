@@ -26,6 +26,7 @@ private:
   bool correctionScenarios ();
   bool legacyMessageScenarios ();
   bool msk144Scenarios ();
+  bool decodePaneScenarios ();
   bool tuneShutdownScenarios ();
   bool waitUntil (std::function<bool()> const&, QString const& failure);
   bool setOption (QString const& name, bool enabled,
