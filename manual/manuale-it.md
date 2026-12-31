@@ -3639,6 +3639,9 @@ Una decodifica a priori (AP) usa quello che il decoder si aspetta di ricevere (i
 
 In **Q65** e **JT65**, con **Decodifica dopo il ritardo EME** accesa, accanto alle righe col ritardo della Luna (DT di circa 2,5 s) c'è scritto **EME**. Con un DT diverso non c'è nessun avviso: in tropo il DT vicino a zero è giusto.
 
+**Quanti periodi sono sommati (dalla 1.19.0).** In Q65 il menu, accanto ad **Abilita Media**, dice quanti periodi sono già sommati, pari e
+dispari separati («pari 3 · dispari 0»). Lo stesso conto è nella barra di stato. **Clear Avg** riparte da zero.
+
 Le voci di base sono in **Decodifica › AP e media di più periodi**: **Abilita AP**, **Abilita AP per Nominativo DX**, **Nascondi informazioni AP**. In **Impostazioni › Notifiche › Segni** la casella **Nascondi la sigla di aiuto** toglie la sigla a1…a9 dalla riga (il «?» resta). **Abilita AP** vale per tutti e due i decoder FT8, anche per il multithread (dalla 1.12.0; prima il multithread faceva le AP sempre) ed è accesa di serie: anche chi aggiorna alla 1.12.0 la trova accesa una volta, poi resta come la lasci. Se la spegni i decoder principali non fanno righe a1…a9; le righe della fase tardiva («a7 (L)») possono uscire lo stesso. In Fox e in Hound la casella non si vede e le AP restano sempre accese.
 
 **AP storico** (stesso menu, accesa di serie) vale per l'FT8: il decoder riprova i messaggi sentiti nel periodo pari o dispari di prima, vicino alla stessa frequenza e allo stesso DT. Se la spegni salta questo passaggio e perdi qualche riga debole. Fino alla 1.12.0 la casella non aveva effetto e il passaggio si faceva sempre: per questo chi aggiorna alla 1.13 la trova accesa una volta, anche se l'aveva spenta, poi resta come la lasci. Spegnerla di solito non alleggerisce il PC. Gli aiuti sul DX del QSO in corso restano sotto **Abilita AP**, e le righe della fase tardiva («a7 (L)») non dipendono da questa casella.

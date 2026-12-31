@@ -9528,7 +9528,8 @@ void MainWindow::abortJt9Transaction ()
   m_loopall = false;
   m_bNoMoreFiles = false;
   ui->DecodeButton->setChecked (false);
-  ndecodes_label.setText ("Q65" == m_mode ? "0  0" : "0");
+  if ("Q65" == m_mode) nbmQ65Averages (0, 0);   // voce 866
+  else ndecodes_label.setText ("0");
   if (DecodeOwner::Jt9 == m_decodeOwner)
     {
       endDecode (DecodeOwner::Jt9, DecodeEndState::Aborted);
@@ -10190,7 +10191,7 @@ bool MainWindow::handleDecoderOutput (DecoderBackend::Output const& output,
       if(context.mode=="Q65") {
         auto const n0 = output.counts.average / 1000;
         auto const n1 = output.counts.average % 1000;
-        ndecodes_label.setText(QString {"%1  %2"}.arg (n0).arg (n1));
+        nbmQ65Averages (n0, n1);   // voce 866
       } else if(m_nDecodes==0 && !(context.multithreadFt8 && context.diskData)) {
         ndecodes_label.setText("0");
       }
@@ -15918,6 +15919,7 @@ void MainWindow::switch_mode (Mode mode)
     ui->RxFreqSpinBox->setSingleStep(1);
   }
   bool b=m_mode=="FreqCal";
+  if (m_mode != "Q65") nbmQ65Averages (-1, -1);   // voce 866: il conto non resta scritto negli altri modi
   ui->tabWidget->setVisible(!b);
   if(b) {
     ui->DX_controls_widget->setVisible(false);

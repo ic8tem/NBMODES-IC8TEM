@@ -2459,6 +2459,7 @@ private:
   void nbmLegendPlace ();                 // legenda in basso e scarto NTP (in basso o nella barra blu)
   void nbmApplyMenuRow ();                 // voce 568
   QPointer<QAction> m_nbmMenuRowAct;       // Vista › Voci del menu in orizzontale
+  void nbmQ65Averages (int even, int odd);   // voce 866 (mainwindow_v862.cpp)
   // operatorRetry (voce 830): l'operatore ha confermato la sorgente, si riprova anche un KiwiSDR che ha rifiutato
   void nbmApplySdrConfig (bool restart, bool operatorRetry = false);
   // voce 392, revisione della sera punto 9: stato di TX alla sorgente SDR appena cambia (-1 = mai mandato)

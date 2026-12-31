@@ -424,6 +424,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v655.cpp   # voci 655-658 (CE3SX): Pulisci DX, Tx1 saltato
   widgets/mainwindow_v748.cpp   # voce 748: DX in FT4 mentre si e' in FT8
   widgets/mainwindow_v740.cpp   # voce 740: piu' decodifiche sugli schermi piccoli
+  widgets/mainwindow_v862.cpp   # IC8TEM-Claude (31/12, 1.19): Q65, periodi sommati e fine della Luna
   widgets/mainwindow_v765.cpp   # voce 765: spot FT4 preso in FT8 (o il contrario)
   widgets/mainwindow_v768.cpp   # voce 768: Q65, chi mi chiama con «CQ: nessuno»; prova dei QSO in Q65
   widgets/mainwindow_v843.cpp   # voce 843: Multi Answer, la TX restava spenta dopo un QSO

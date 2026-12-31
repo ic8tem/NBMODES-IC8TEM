@@ -11,7 +11,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[DA FARE] 860**, FT4: slot simultanei della Multi Answer, coi limiti dell'FT8, spenti di serie. **861**, FT4: più segnali deboli, misurando righe false e CPU. Risposto no: ripetizioni separate dall'FT8, avviso «DX attivo anche in FT8».
 - **[FATTA il 31/12 per la 1.19, da guardare a video] 862**, righe alterne in Attività di banda, scelta spenta di serie. **[FATTA il 31/12 per la 1.19, da guardare a video] 863**, Ctrl e rotella cambiano la grandezza del carattere delle decodifiche, Ctrl+0 torna a quella delle Impostazioni.
 - **[BOZZETTO] 864**, tema ad alto contrasto: «un nuovo bozzetto lo potrei prendere in considerazione». Nella 1.19 si curano «tutte» le viste.
-- **[DA FARE] 865**, Q65 EME, fine della finestra comune della Luna: «avvisi 10min 3min 1min». **866**, contatore dei periodi sommati accanto ad «Abilita Media», pari e dispari separati. Risposto no: riga fissa coi dati della Luna. Priorità del Q65: EME.
+- **[DA FARE] 865**, Q65 EME, fine della finestra comune della Luna: «avvisi 10min 3min 1min». **[FATTA il 31/12 per la 1.19, da guardare a video] 866**, contatore dei periodi sommati accanto ad «Abilita Media», pari e dispari separati. Risposto no: riga fissa coi dati della Luna. Priorità del Q65: EME.
 - **[DA FARE] 867**, tabella dei 50 stati USA per banda dal log («Solo stati USA»). Risposto no: log in comune fra due PC.
 - **[DA FARE] 868**, segnalazione di un problema: «Crea pacchetto per l'assistenza» c'è già; manca la foto della finestra e una voce facile da trovare.
 - **[DA FARE] 869**, riascolto e nuova decodifica degli ultimi 10 minuti, spento di serie, solo ricezione.

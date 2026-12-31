@@ -43832,6 +43832,15 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
         <source>Text size of the decodes as in Settings</source>
         <translation>Carattere delle decodifiche come nelle Impostazioni</translation>
     </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <comment>summed Q65 periods</comment>
+        <translation>pari %1 · dispari %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>Periodi Q65 sommati finora per la media, pari e dispari. «Clear Avg» riparte da zero.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::CpuLoadPage</name>
