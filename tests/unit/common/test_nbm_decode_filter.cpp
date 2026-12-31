@@ -653,9 +653,9 @@ private Q_SLOTS:
                                    "bool const writtenLeft = keptLeft && !hiddenByWindow && !nbmCqOnlyHides (decodedtext1); "
                                    "if (!decodeContext.diskData && writtenLeft) "
                                    "ui->decodedTextBrowser->nbmPeriodLine (line_read, decodeContext.trPeriod);");
-    int const blank = main.indexOf ("if ((m_config.insert_blank () or m_config.alert_Enabled()) && (line_read.left(ntime) != m_tBlankLine)");
+    int const blank = main.indexOf ("if (m_config.insert_blank () && (line_read.left(ntime) != m_tBlankLine)");
     QVERIFY (heard > 0 && heard < filters && filters < line && line < blank);
-    QVERIFY (main.indexOf ("if (SpecOp::FOX != m_specOp && writtenLeft && m_config.insert_blank ()) {", blank) > 0);
+    QVERIFY (main.indexOf ("if (SpecOp::FOX != m_specOp && writtenLeft) {", blank) > 0);
     QVERIFY (main.contains ("bDisplayPoints, classification, hiddenByWindow);"));
     QVERIFY (main.contains ("if (hiddenByFilters) return; bool displayed;"));
     int const fastHeard = main.indexOf ("if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodHeard (text, m_TRperiod);");
@@ -666,9 +666,9 @@ private Q_SLOTS:
                                    "if (!m_diskData && writtenLeft) ui->decodedTextBrowser->nbmPeriodLine (text, m_TRperiod);");
     // anche una riga tardiva o a priori confermata puo' essere la prima che si vede del suo periodo
     QVERIFY (source ("widgets/mainwindow_apfilter.cpp").contains ("ui->decodedTextBrowser->nbmPeriodLine (e.d.line, m_TRperiod);"));
-    int const fastBlank = main.indexOf ("if (!m_nbmLateLine && (m_config.insert_blank() or m_config.alert_Enabled()) && !BlankLineInserted");
+    int const fastBlank = main.indexOf ("if (!m_nbmLateLine && m_config.insert_blank() && !BlankLineInserted");
     QVERIFY (fastHeard > 0 && fastHeard < fastFilters && fastFilters < fast && fast < fastBlank);
-    QVERIFY (main.indexOf ("if (m_config.insert_blank () && writtenLeft) {", fastBlank) > 0);
+    QVERIFY (main.indexOf ("if (writtenLeft) {", fastBlank) > 0);
     for (int const from : {blank, fastBlank})
       QVERIFY (!main.mid (from, 400).contains ("ui->decodedTextBrowser->new_period ();"));
   }

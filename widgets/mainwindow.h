@@ -979,6 +979,7 @@ private:
                               bool haveFSpread, float fSpread, bool bDisplayPoints,
                               DecodeClassification const& classification,
                               bool hiddenByFilters);
+  void nbmPeriodSeparator (QDateTime const& start, QString const& band, QString const& mode, QString const& shortBand);
   QString calculateDistanceAndBearing(const DecodedText& dt, int * km = nullptr);   // km: 0 se la riga non ha un locatore
   void processSuperHoundVerification(const DecodedText& dt);
 

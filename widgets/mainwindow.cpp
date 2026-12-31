@@ -4996,38 +4996,12 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
 
       // insert blank line for MSK144
       int ntime=6;
-      if (!m_nbmLateLine && (m_config.insert_blank() or m_config.alert_Enabled()) && !BlankLineInserted && (text.left(ntime) != m_tBlankLine) && text.left(4).contains(four_digit_regexp) && !m_diskData) {
-        if (m_config.insert_blank () && writtenLeft) {
-          QString band;
-          if(((QDateTime::currentMSecsSinceEpoch() / 1000 - m_secBandChanged) > 4*int(m_TRperiod)/4) or m_displayBand) {
-            band = ' ' + m_config.bands ()->find (m_operatingFrequency.rx ());
-          }
+      if (!m_nbmLateLine && m_config.insert_blank() && !BlankLineInserted && (text.left(ntime) != m_tBlankLine) && text.left(4).contains(four_digit_regexp) && !m_diskData) {
+        if (writtenLeft) {
           // IC8TEM-Claude (9/12, voce 10): con il display MS in FSK441/JTMS/ISCAT/JT6M la radio resta in MSK144, ma
           // l'intestazione del periodo porta il modo che si sta ricevendo (come le righe di ALL.TXT)
           QString const sepMode = (m_mode == "MSK144" && m_nbmPing && m_nbmPing->msMode () != "MSK144") ? m_nbmPing->msMode () : m_mode;
-          if (m_config.insert_blank ()) {
-            if (ui->actionUse_Dark_Style->isChecked()) {
-              if (m_config.detailed_blank()) {
-                if (m_config.DXCC()) {
-                  ui->decodedTextBrowser->insertText(("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + sepMode + " ------"), "#a2a2a2", "#000000");
-                } else {
-                  ui->decodedTextBrowser->insertText(("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + sepMode), "#a2a2a2", "#000000");
-                }
-              } else {
-                ui->decodedTextBrowser->insertText(band.rightJustified(40, '-'), "#a2a2a2", "#000000");
-              }
-            } else {
-              if (m_config.detailed_blank()) {
-                if (m_config.DXCC()) {
-                  ui->decodedTextBrowser->insertLineSpacer ("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + sepMode + " ------");
-                } else {
-                  ui->decodedTextBrowser->insertLineSpacer ("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + sepMode);
-                }
-              } else {
-                ui->decodedTextBrowser->insertLineSpacer (band.rightJustified  (40, '-'));
-              }
-            }
-          }
+          nbmPeriodSeparator (m_dateTimeSeqStart, m_currentBandPeriod, sepMode, m_config.bands ()->find (m_operatingFrequency.rx ()));
           BlankLineInserted = true;
           m_tBlankLine = text.left(ntime);
         }
@@ -10336,39 +10310,13 @@ void MainWindow::readFromStdout()                             //readFromStdout
         // insert blank line, but only if not filtered and no decodes
         int ntime=6;
         if (decodeContext.trPeriod>=60) ntime=4;
-        if ((m_config.insert_blank () or m_config.alert_Enabled()) && (line_read.left(ntime) != m_tBlankLine) && message0.left(4).contains(four_digit_regexp) && !decodeContext.diskData) {
-          if (m_specOp == SpecOp::FOX and m_ActiveStationsWidget != NULL && m_config.insert_blank ()) { // clear the ActiveStations window
+        if (m_config.insert_blank () && (line_read.left(ntime) != m_tBlankLine) && message0.left(4).contains(four_digit_regexp) && !decodeContext.diskData) {
+          if (m_specOp == SpecOp::FOX and m_ActiveStationsWidget != NULL) { // clear the ActiveStations window
             m_ActiveStationsWidget->clearStations();
             m_ActiveStationsWidget->displayRecentStations(ActiveStations::DisplayMode::Fox, "");
           }
-          if (SpecOp::FOX != m_specOp && writtenLeft && m_config.insert_blank ()) {
-            QString band;
-            if(((QDateTime::currentMSecsSinceEpoch() / 1000 - m_secBandChanged) > 4*int(m_TRperiod)/4) or m_displayBand) {
-              band = ' ' + decodeContext.band;
-            }
-            if (m_config.insert_blank ()) {
-              if (ui->actionUse_Dark_Style->isChecked()) {
-                if (m_config.detailed_blank()) {
-                  if (m_config.DXCC()) {
-                    ui->decodedTextBrowser->insertText(("------ " + decodeContext.sequenceStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + decodeContext.band + " - " + decodeContext.mode + " ------"), "#a2a2a2", "#000000");
-                  } else {
-                    ui->decodedTextBrowser->insertText(("------ " + decodeContext.sequenceStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + decodeContext.band + " - " + decodeContext.mode), "#a2a2a2", "#000000");
-                  }
-                } else {
-                  ui->decodedTextBrowser->insertText(band.rightJustified(40, '-'), "#a2a2a2", "#000000");
-                }
-              } else {
-                if (m_config.detailed_blank()) {
-                  if (m_config.DXCC()) {
-                    ui->decodedTextBrowser->insertLineSpacer ("------ " + decodeContext.sequenceStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + decodeContext.band + " - " + decodeContext.mode + " ------");
-                  } else {
-                    ui->decodedTextBrowser->insertLineSpacer ("------ " + decodeContext.sequenceStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + decodeContext.band + " - " + decodeContext.mode);
-                  }
-                } else {
-                  ui->decodedTextBrowser->insertLineSpacer (band.rightJustified  (40, '-'));
-                }
-              }
-            }
+          if (SpecOp::FOX != m_specOp && writtenLeft) {
+            nbmPeriodSeparator (decodeContext.sequenceStart, decodeContext.band, decodeContext.mode, decodeContext.band);
             m_tBlankLine = line_read.left(ntime);
           }
         }
@@ -22511,6 +22459,24 @@ void MainWindow::processSuperHoundVerification(const DecodedText& decodedtext0)
 #endif
   }
   updateHoundVerificationStyle ();
+}
+
+// voce 886: il separatore del periodo in Attivita' di banda, uguale per le righe normali e per i modi veloci
+void MainWindow::nbmPeriodSeparator (QDateTime const& start, QString const& band, QString const& mode, QString const& shortBand)
+{
+  QString text;
+  if (m_config.detailed_blank ())
+    {
+      text = "------ " + start.toString ("yyyy-MM-dd - hh:mm:ss' UTC - '") + band + " - " + mode;
+      if (m_config.DXCC ()) text += " ------";
+    }
+  else
+    {
+      if (QDateTime::currentMSecsSinceEpoch () / 1000 - m_secBandChanged > 4 * int (m_TRperiod) / 4 || m_displayBand) text = ' ' + shortBand;
+      text = text.rightJustified (40, '-');
+    }
+  if (ui->actionUse_Dark_Style->isChecked ()) ui->decodedTextBrowser->insertText (text, "#a2a2a2", "#000000");
+  else ui->decodedTextBrowser->insertLineSpacer (text);
 }
 
 QString MainWindow::calculateDistanceAndBearing(const DecodedText& decodedtext, int * km)
