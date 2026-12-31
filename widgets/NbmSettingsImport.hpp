@@ -13,6 +13,8 @@
 #ifndef NBM_SETTINGS_IMPORT_HPP
 #define NBM_SETTINGS_IMPORT_HPP
 
+#include <functional>
+
 #include <QCoreApplication>
 #include <QList>
 #include <QString>
@@ -21,6 +23,7 @@
 #include <QRegularExpression>
 
 class Configuration;
+class MultiSettings;
 class QSettings;
 class QWidget;
 
@@ -71,7 +74,10 @@ namespace nbm
     // Dialogo completo: scelta del programma, anteprima, copie di sicurezza, prefill delle
     // Impostazioni. Ritorna true se ci sono valori da confermare nelle Impostazioni.
     // firstRun: il testo finale rimanda al pulsante "Open settings" del popup di benvenuto.
-    static bool run (QWidget * parent, Configuration & config, QSettings * settings, bool firstRun = false);
+    // profiles e saveNow (IC8TEM-Claude, 31/12, voce 882): con WSJT-X c'e' anche «Configurazioni come profili…», che fa un
+    // profilo completo per ogni configurazione scelta; saveNow salva il programma com'e' adesso, prima della copia
+    static bool run (QWidget * parent, Configuration & config, QSettings * settings, bool firstRun = false,
+                     MultiSettings * profiles = nullptr, std::function<void ()> const& saveNow = {});
   };
 }
 

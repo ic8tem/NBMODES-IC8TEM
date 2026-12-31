@@ -170,7 +170,7 @@ public:
   void select_configuration (QString const& target_name);
 
   // voce 650
-  bool copy_current (QString const& new_name);
+  bool copy_current (QString const& new_name, QVariantMap const& instead);
   bool rename (QString const& name, QString const& new_name);
   bool remove (QString const& name);
   void open (QString const& config_name);   // --config
@@ -342,9 +342,9 @@ QString MultiSettings::name_problem (QString const& typed, QString const& renami
   return nbm::fullprof::nameProblem (typed, taken, reserved);
 }
 
-bool MultiSettings::copy_configuration (QString const& new_name)
+bool MultiSettings::copy_configuration (QString const& new_name, QVariantMap const& instead)
 {
-  return name_problem (nbm::fullprof::shown (new_name)).isEmpty () && m_->copy_current (new_name);
+  return name_problem (nbm::fullprof::shown (new_name)).isEmpty () && m_->copy_current (new_name, instead);
 }
 
 bool MultiSettings::rename_configuration (QString const& name, QString const& new_name)
@@ -963,7 +963,7 @@ void MultiSettings::impl::delete_configuration (QMenu * menu)
 
 // ---- IC8TEM-Claude (22/12, voce 650): copia, rinomina ed elimina senza menu ne' finestre. Ognuna scrive il file una volta
 // sola, a lavoro finito: se il programma muore a meta' il profilo resta quello di prima ----
-bool MultiSettings::impl::copy_current (QString const& new_name)
+bool MultiSettings::impl::copy_current (QString const& new_name, QVariantMap const& instead)
 {
   if (!exit_flag_) return false;   // si sta gia' cambiando
   QSettings s {settings_.fileName (), QSettings::IniFormat};
@@ -971,6 +971,8 @@ bool MultiSettings::impl::copy_current (QString const& new_name)
   Dictionary all;
   for (auto const& key : s.allKeys ())
     if (!key.contains (multi_settings_root_group) && !key.startsWith (nbm::fullprof::kHeld)) all[key] = s.value (key);
+  for (auto i = instead.constBegin (); i != instead.constEnd (); ++i)   // voce 882
+    if (i.value ().isValid ()) all[i.key ()] = i.value (); else all.remove (i.key ());
   s.beginGroup (nbm::fullprof::groupOf (new_name));
   for (auto i = all.constBegin (); i != all.constEnd (); ++i) s.setValue (i.key (), i.value ());
   if (all.isEmpty ()) s.setValue (multi_settings_place_holder_key, QVariant {});

@@ -1769,6 +1769,11 @@ locatore, audio, radio (CAT) e UDP.
 
 I file degli altri programmi vengono prima copiati e poi letti dalla copia: non si cancella e non si sposta nulla.
 
+**Più configurazioni di WSJT-X (dalla 1.19.0).** Se in WSJT-X hai più configurazioni, premi **Configurazioni come profili…**: un
+elenco le mostra con nominativo, radio e ingresso audio. Quelle che spunti diventano **profili completi** di NBMODES, ognuno con la
+sua radio, audio, nominativo, UDP, modo e frequenza; colori, filtri e il resto si copiano dal profilo in uso, che non cambia. La
+prima volta che ne usi uno controlla radio e PTT nelle Impostazioni.
+
 **Cosa si prende da JTDX (dalla 1.11.0).** Oltre a nominativo, locatore (anche a 8 caratteri), audio, radio e UDP:
 
 - **tutte e due le serie di colori** di JTDX, quella chiara e quella scura, che vanno nelle serie «tema chiaro» e «tema
@@ -2189,8 +2194,8 @@ UDP: in quel caso il motivo si legge nella barra di stato.
 - **«È cambiato il nominativo ma non la radio»:** hai scelto un nome del primo gruppo. Quelli che cambiano la radio stanno
   sotto «Radio, audio e impostazioni».
 - **«Vorrei usare le due radio insieme»:** i profili si usano uno per volta. Servono due istanze (`--rig-name`).
-- **«L'importazione da WSJT-X ha portato una configurazione sola»:** prende quella che in WSJT-X è in uso. Per un'altra:
-  sceglila in WSJT-X e chiudilo, poi in NBMODES crea un profilo completo, passaci e ripeti l'importazione.
+- **«L'importazione da WSJT-X ha portato una configurazione sola»:** **Importa le voci scelte** prende
+  quella in uso in WSJT-X. Per le altre premi **Configurazioni come profili…** nella stessa finestra (dalla 1.19.0).
 - **«Dopo il cambio le decodifiche di prima non c'erano più»:** la radio di prima non rispondeva. Dopo 10 secondi NBMODES
   riparte da solo, già col profilo scelto, e l'elenco ricomincia da vuoto. Succede anche passando a un profilo in **Hound**
   con SuperFox, che svuota sempre i due pannelli.

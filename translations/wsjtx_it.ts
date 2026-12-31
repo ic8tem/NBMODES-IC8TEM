@@ -37429,6 +37429,42 @@ La radio si ricollega quando premi OK: controlla il PTT prima di trasmettere.</t
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (NBMODES fa partire MSK144 sempre da %2 Hz)</translation>
     </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>Configurazioni come profili…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>premi «Configurazioni come profili…» per sceglierle</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>Configurazioni di WSJT-X come profili completi</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>Spunta le configurazioni che vuoi: ognuna diventa un profilo completo di NBMODES, con la sua radio, audio, nominativo, UDP, modo e frequenza. Colori, filtri e tutto il resto si copiano dal profilo in uso, che non cambia.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>Configurazione</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>in uso in WSJT-X</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>Crea i profili</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>Profili nuovi: %1.
+
+Sceglili dal menu dei profili (☰ › Profili). La prima volta controlla radio e PTT nelle Impostazioni prima di trasmettere.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

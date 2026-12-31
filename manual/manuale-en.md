@@ -1369,6 +1369,11 @@ and UDP.
 
 The other programs' files are first copied and then read from the copy: nothing is deleted or moved.
 
+**Several WSJT-X configurations (since 1.19.0).** If you have more than one configuration in WSJT-X, press **Configurations as
+profiles…**: a list shows them with callsign, radio and sound card input. The ones you tick become **full profiles** of NBMODES, each
+with its own radio, audio, callsign, UDP, mode and frequency; colours, filters and the rest are copied from the profile in use, which
+does not change. The first time you use one, check the radio and the PTT in the Settings.
+
 **What is taken from JTDX (since 1.11.0).** Besides callsign, locator (also with 8 characters), audio, radio and UDP:
 
 - **both colour sets** of JTDX, the light one and the dark one, which go into the «light theme» and «dark theme» sets of
@@ -1792,8 +1797,8 @@ UDP: in that case the reason is shown in the status bar.
   «Radio, audio and settings».
 - **«I would like to use the two radios at the same time»:** profiles are used one at a time. You need two instances
   (`--rig-name`).
-- **«The import from WSJT-X brought only one configuration»:** it takes the one in use in WSJT-X. For another one: choose it
-  in WSJT-X and close it, then in NBMODES create a full profile, switch to it and repeat the import.
+- **«The import from WSJT-X brought only one configuration»:** **Import selected** takes the one
+  in use in WSJT-X. For the others press **Configurations as profiles…** in the same window (since 1.19.0).
 - **«After the switch the earlier decodes were gone»:** the previous radio was not answering. After 10 seconds NBMODES
   restarts by itself, already with the chosen profile, and the list starts empty. It also happens when you switch to a
   profile in **Hound** with SuperFox, which always empties the two panes.

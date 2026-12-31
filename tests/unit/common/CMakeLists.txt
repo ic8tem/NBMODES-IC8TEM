@@ -2931,3 +2931,10 @@ include (NbmSdrNative.cmake)
 add_dependencies (test_nbm_iq_source soapy8_finta)
 target_compile_definitions (test_nbm_iq_source PRIVATE FAKE_SOAPY_DIR="${CMAKE_CURRENT_BINARY_DIR}/sdr_finte/soapy8")
 include (NbmSdrHpsdr.cmake)
+# IC8TEM-Claude (31/12, voce 882): configurazioni di WSJT-X importate come profili completi
+add_executable (test_nbm_wsjtx_profiles test_nbm_wsjtx_profiles.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_wsjtx_profiles PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_wsjtx_profiles wsjt_qt wsjt_cxx wsjt_fort_common Boost::log_setup Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_wsjtx_profiles COMMAND test_nbm_wsjtx_profiles)
+set_tests_properties (test_nbm_wsjtx_profiles PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+

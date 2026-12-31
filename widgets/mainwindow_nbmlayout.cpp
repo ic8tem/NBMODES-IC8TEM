@@ -6130,7 +6130,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * act = new QAction {tr ("Import settings from WSJT-X / JTDX / MSHV…"), this};
     act->setObjectName (QStringLiteral ("nbmActImportSettings"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (act, &QAction::triggered, this, [this] {
-        if (nbm::SettingsImportDialog::run (this, m_config, m_settings)) ui->actionSettings->trigger ();
+        bool const open = nbm::SettingsImportDialog::run (this, m_config, m_settings, false, m_multi_settings, [this] {writeSettings ();});
+        nbmProfRebuild ();   // voce 882: ci possono essere profili completi nuovi
+        if (open) ui->actionSettings->trigger ();
       });
     ui->menuFile->insertAction (ui->menuFile->actions ().value (0), act);
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_MSHV_DEMO"))
@@ -17100,7 +17102,9 @@ void MainWindow::nbmFirstRun ()
       auto * bImportSettings = new QPushButton {tr ("Import settings from WSJT-X / JTDX / MSHV"), &dlg};
       l->addWidget (bImportSettings, 0, Qt::AlignLeft);
       connect (bImportSettings, &QPushButton::clicked, &dlg, [this, &dlg, &bSettings] {
-          if (nbm::SettingsImportDialog::run (&dlg, m_config, m_settings, true) && bSettings)
+          bool const chosen = nbm::SettingsImportDialog::run (&dlg, m_config, m_settings, true, m_multi_settings, [this] {writeSettings ();});
+          nbmProfRebuild ();   // voce 882
+          if (chosen && bSettings)
             {
               bSettings->setDefault (true);
               bSettings->setFocus ();
