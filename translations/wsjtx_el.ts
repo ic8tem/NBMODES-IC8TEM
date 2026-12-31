@@ -24704,6 +24704,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>in my list: %1</source>
         <translation>στη λίστα μου: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO σε εξέλιξη με %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Εκπομπή σε εξέλιξη.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Κλείσιμο στο τέλος του QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Διακοπή TX</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>Το NBMODES κλείνει στο τέλος του QSO με %1, το αργότερο στις %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Να μην κλείσει</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

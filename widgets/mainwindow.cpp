@@ -7094,8 +7094,29 @@ void MainWindow::closeEvent(QCloseEvent * e)
       // anche: vuoi l'estratto adif del log da inviare? così gli chiedi dove salvarlo e lo apri»)
       bool const act = m_nbmActActive || (m_nbmFt8Activity && m_nbmFt8Activity->isChecked ());
       bool wantExtract = false;
-      if (!nbm::confirmExit (this, act ? tr ("Do you want the ADIF extract of the log to send (FT8 Activity)?") : QString {},
-                             &wantExtract))
+      // voce 935: in TX o a meta' QSO si dice con chi, con Arresta TX e «Chiudi a fine QSO»
+      nbmExitAtEndDrop ("nuova domanda di uscita");
+      bool const canWait = !(m_multi_settings && m_multi_settings->restarting ());
+      nbm::ExitQuestion question;
+      if (act) question.extraQuestion = tr ("Do you want the ADIF extract of the log to send (FT8 Activity)?");
+      question.state = [this, canWait] {
+          nbm::ExitState s;
+          s.calls = nbmOpenQsoCalls ();
+          s.onAir = m_transmitting || m_tune || g_iptt == 1;
+          s.txOn = s.onAir || m_auto;
+          s.canWait = canWait;
+          return s;
+        };
+      question.haltTx = [this] {on_stopTxButton_clicked ();};
+      auto const answer = nbm::confirmExit (this, question, &wantExtract);
+      if (answer == nbm::ExitAnswer::AtQsoEnd)
+        {
+          m_nbmExitConfirmed = false;
+          nbmExitAtEndArm (wantExtract);
+          e->ignore ();
+          return;
+        }
+      if (answer == nbm::ExitAnswer::No)
         {
           // voce 569: «No» a un cambio di configurazione o a un «Azzera»: niente resta in sospeso; la chiusura vera di dopo
           // apre la sua traccia PERF shutdown
@@ -7117,6 +7138,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
           m_nbmExtractAtClose = wantExtract;
         }
     }
+  nbmExitAtEndDrop (nullptr);   // voce 935: si chiude adesso
   // IC8TEM-Claude (16/12, voce 413): lo stato della TX si prende prima di fermare Tune e taratura ALC: chi
   // chiude mentre trasmette o con la TX abilitata non spegne la radio
   // (revisione: anche nei 200 ms di coda del PTT e con l'accordatore della radio in corso)

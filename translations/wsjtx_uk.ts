@@ -24780,6 +24780,30 @@ Until the file is back, decoding does not start.</source>
         <source>in my list: %1</source>
         <translation>у моєму списку: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>Триває QSO з %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Триває передача.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Закрити після QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Припинити передачу</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES закриється після завершення QSO з %1, не пізніше %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Не закривати</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

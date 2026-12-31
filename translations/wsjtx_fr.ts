@@ -24828,6 +24828,30 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <source>in my list: %1</source>
         <translation>dans ma liste : %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO en cours avec %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Une émission est en cours.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Fermer à la fin du QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Arrêter Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES se ferme à la fin du QSO avec %1, au plus tard à %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Ne pas fermer</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

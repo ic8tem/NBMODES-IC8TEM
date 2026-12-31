@@ -24707,6 +24707,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>in my list: %1</source>
         <translation>mano sąraše: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>Vyksta QSO su %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Vyksta siuntimas.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Uždaryti pasibaigus QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Stabdyti Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES užsidarys pasibaigus QSO su %1, vėliausiai %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Neuždaryti</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

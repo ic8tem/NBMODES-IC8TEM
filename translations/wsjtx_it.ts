@@ -26561,6 +26561,30 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <source>in my list: %1</source>
         <translation>nel mio elenco: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO in corso con %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Trasmissione in corso.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Chiudi a fine QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Arresta Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES si chiude alla fine del QSO con %1, al più tardi alle %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Non chiudere</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

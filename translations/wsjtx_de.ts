@@ -25268,6 +25268,30 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>in my list: %1</source>
         <translation>in meiner Liste: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO mit %1 läuft.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Eine Aussendung läuft.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Am QSO-Ende schließen</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>TX stoppen</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES schließt am Ende des QSOs mit %1, spätestens um %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Nicht schließen</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

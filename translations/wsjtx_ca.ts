@@ -25214,6 +25214,30 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>in my list: %1</source>
         <translation>a la meva llista: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO en curs amb %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Hi ha una transmissió en curs.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Tanca en acabar el QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Atura TX</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES es tanca en acabar el QSO amb %1, com a molt tard a les %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>No tanquis</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

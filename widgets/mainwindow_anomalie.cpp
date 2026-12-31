@@ -6,6 +6,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "NbmPowerEvents.hpp"
+#include "NbmHostDialogs.hpp"   // voce 935
 #include "Audio/NbmIcomLan.hpp"
 #include "Audio/NbmIcomLanAudio.hpp"
 #include "Audio/NbmSdrInput.hpp"
@@ -80,6 +81,85 @@ QString MainWindow::nbmAudioStalled (qint64 silentMs)
 #else
 #define NBM_POWER_NOTICE "avviso di Windows"
 #endif
+
+// IC8TEM-Claude (1/1, voce 935): le stazioni con un QSO aperto adesso, anche negli slot della Multi Answer e del Fox. A TX del
+// tutto spenta nessuna: un QSO fermo non finisce da solo e il DX resta nella casella anche dopo (voce 803)
+QStringList MainWindow::nbmOpenQsoCalls () const
+{
+  QStringList calls;
+  auto const add = [&calls] (QString const& call) {
+      auto const c = call.trimmed ().toUpper ();
+      if (!c.isEmpty () && !calls.contains (c)) calls << c;
+    };
+  if (m_auto || m_transmitting)
+    {
+      // anche gia' registrato, finche' il mio ultimo messaggio e' in aria
+      if (nbmDxQsoOpen () || (m_transmitting && !m_tune && m_QSOProgress != CALLING)) add (m_hisCall);
+      if (nbmMaServing ())
+        {
+          add (m_nbmMaTarget);
+          for (auto const& sl : m_nbmMaSlots) add (sl.call);
+        }
+      if (SpecOp::FOX == m_specOp) for (auto const& call : m_foxQSOinProgress) add (call);
+    }
+  if (m_nbmTxSwitchPending.active ()) add (m_nbmTxSwitchPending.call);
+  return calls;
+}
+
+void MainWindow::nbmExitAtEndArm (bool extract)
+{
+  m_nbmExitAtEndCalls = nbmOpenQsoCalls ();   // vuota se e' finito mentre si rispondeva: si chiude fra pochi secondi
+  m_nbmExitAtEndExtract = extract;
+  m_nbmExitAtEnd.arm (nbm::power::uptimeMs (), m_TRperiod);
+  auto const latest = QDateTime::currentDateTimeUtc ().addMSecs (nbm::closing::ExitAtEnd::capMs (m_TRperiod));
+  LOG_INFO ("Chiusura a fine QSO chiesta: aspetto " << m_nbmExitAtEndCalls.join (", ").toStdString ()
+            << ", al massimo fino alle " << latest.toString ("HH:mm:ss").toStdString () << " UTC");
+  m_nbmExitAtEndWindow = nbm::exitPendingWindow (this, m_nbmExitAtEndCalls, latest.toString ("HH:mm") + QStringLiteral (" UTC"),
+                                                 [this] {nbmExitAtEndDrop ("annullata dall'operatore");});
+  auto * t = new QTimer {m_nbmExitAtEndWindow.data ()};   // finisce con la finestrella
+  connect (t, &QTimer::timeout, this, &MainWindow::nbmExitAtEndTick);
+  t->start (500);
+}
+
+// why nullo: si sta gia' chiudendo
+void MainWindow::nbmExitAtEndDrop (char const * why)
+{
+  if (!m_nbmExitAtEndWindow) return;
+  if (why) LOG_INFO ("Chiusura a fine QSO: non si chiude piu', " << why);
+  m_nbmExitAtEnd.cancel ();
+  auto * const w = m_nbmExitAtEndWindow.data ();
+  m_nbmExitAtEndWindow.clear ();
+  w->hide ();
+  w->deleteLater ();
+}
+
+void MainWindow::nbmExitAtEndTick ()
+{
+  if (!m_nbmExitAtEndWindow) return;
+  using nbm::closing::ExitAtEnd;
+  ExitAtEnd::Now now;
+  for (auto const& call : nbmOpenQsoCalls ()) now.qsoOpen = now.qsoOpen || m_nbmExitAtEndCalls.contains (call);
+  now.transmitting = m_transmitting || g_iptt == 1 || m_tx_when_ready || ptt0Timer.isActive ();
+  now.enableTx = m_auto || m_tune;
+  now.window = QApplication::activeModalWidget () || QApplication::activePopupWidget ();
+  switch (m_nbmExitAtEnd.step (now, nbm::power::uptimeMs ()))
+    {
+    case ExitAtEnd::Step::Wait: return;
+    case ExitAtEnd::Step::Stop:
+      LOG_INFO ("Chiusura a fine QSO: " << (now.qsoOpen ? "QSO non finito nel tempo massimo" : "QSO finito") << ", fermo la TX");
+      nbmCallArmHalt ();
+      requestTxStop (TxEvidence::TxStopReason::UserHalt);
+      return;
+    case ExitAtEnd::Step::Close: break;
+    }
+  LOG_INFO ("Chiusura a fine QSO: NBMODES si chiude");
+  // come un «Si'» dell'operatore alla domanda di uscita (voci 413 e 584)
+  m_nbmExitConfirmed = true;
+  m_nbmUserExit = true;
+  m_nbmExtractAtClose = m_nbmExitAtEndExtract;
+  nbmExitAtEndDrop (nullptr);
+  close ();
+}
 
 void MainWindow::nbmAnomalySetup ()
 {

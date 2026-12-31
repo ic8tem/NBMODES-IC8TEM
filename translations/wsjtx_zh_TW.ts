@@ -25465,6 +25465,30 @@ Until the file is back, decoding does not start.</source>
         <source>in my list: %1</source>
         <translation>在我的清單中:%1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>正在與 %1 進行 QSO。</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>正在發送。</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>QSO 結束後關閉</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>停止發送</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>與 %1 的 QSO 結束後 NBMODES 將關閉,最遲 %2。</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>不關閉</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

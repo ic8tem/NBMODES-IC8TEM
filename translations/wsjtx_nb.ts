@@ -24704,6 +24704,30 @@ Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner he
         <source>in my list: %1</source>
         <translation>på listen min: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO pågår med %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>En sending pågår.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Lukk når QSO er ferdig</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Stopp Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES lukkes når QSO med %1 er ferdig, senest kl. %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Ikke lukk</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

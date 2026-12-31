@@ -24704,6 +24704,30 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <source>in my list: %1</source>
         <translation>in mijn lijst: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO bezig met %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Er wordt uitgezonden.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Sluiten na het QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>TX stoppen</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES sluit na het QSO met %1, uiterlijk om %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Niet sluiten</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

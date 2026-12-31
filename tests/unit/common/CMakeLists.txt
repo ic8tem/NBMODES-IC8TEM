@@ -2806,6 +2806,12 @@ target_compile_definitions (test_nbm_close_order PRIVATE NBM_SOURCE_DIR="${CMAKE
 target_link_libraries (test_nbm_close_order Qt5::Core Qt5::Test Threads::Threads)
 add_test (NAME test_nbm_close_order COMMAND test_nbm_close_order)
 set_tests_properties (test_nbm_close_order PROPERTIES TIMEOUT 60)
+# IC8TEM-Claude (1/1, voce 935): domanda di uscita in TX o a meta' QSO, con le finestre vere
+add_executable (test_nbm_exit_dialog test_nbm_exit_dialog.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmHostDialogs.cpp)
+target_include_directories (test_nbm_exit_dialog PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_exit_dialog Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_exit_dialog COMMAND test_nbm_exit_dialog)
+set_tests_properties (test_nbm_exit_dialog PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 # IC8TEM-Claude (22/12, voci 693-695, IU1DOF): doppio clic con la Multi Answer accesa (NbmMaLogic.hpp)
 add_executable (test_nbm_ma_click test_nbm_ma_click.cpp ${CMAKE_SOURCE_DIR}/Radio.cpp)
 target_include_directories (test_nbm_ma_click PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})

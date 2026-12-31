@@ -24701,6 +24701,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>in my list: %1</source>
         <translation>อยู่ในรายการของฉัน: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>กำลัง QSO กับ %1</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>กำลังส่งอยู่</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>ปิดเมื่อจบ QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>หยุด TX</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES จะปิดเมื่อจบ QSO กับ %1 ไม่เกินเวลา %2</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>ไม่ปิด</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

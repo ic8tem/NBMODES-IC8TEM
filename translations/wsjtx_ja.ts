@@ -25881,6 +25881,30 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>in my list: %1</source>
         <translation>自分のリスト: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>%1 と交信中です。</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>送信中です。</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>QSO 終了時に閉じる</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>送信停止</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>%1 との QSO が終わると NBMODES を終了します(遅くとも %2)。</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>終了しない</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

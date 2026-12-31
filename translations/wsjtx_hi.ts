@@ -24704,6 +24704,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>in my list: %1</source>
         <translation>मेरी सूची में: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>%1 के साथ QSO जारी है।</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>प्रसारण जारी है।</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>QSO समाप्त होने पर बंद करें</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Tx रोकें</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>%1 के साथ QSO समाप्त होने पर NBMODES बंद होगा, अधिकतम %2 तक।</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>बंद न करें</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

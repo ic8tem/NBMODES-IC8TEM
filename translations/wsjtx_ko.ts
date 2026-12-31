@@ -24701,6 +24701,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>in my list: %1</source>
         <translation>내 목록에 있음: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>%1 국과 QSO 진행 중입니다.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>송신 중입니다.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>QSO가 끝나면 닫기</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>송신 중지</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>%1 국과의 QSO가 끝나면 NBMODES가 닫힙니다(늦어도 %2).</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>닫지 않기</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

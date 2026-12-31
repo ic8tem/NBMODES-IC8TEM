@@ -24837,6 +24837,30 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>in my list: %1</source>
         <translation>minu loendis: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO käib jaamaga %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Saade on pooleli.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Sulge QSO lõpus</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Peata Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES sulgub, kui QSO jaamaga %1 lõpeb, hiljemalt kell %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Ära sulge</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

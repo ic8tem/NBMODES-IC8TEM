@@ -25048,6 +25048,30 @@ Until the file is back, decoding does not start.</source>
         <source>in my list: %1</source>
         <translation>в моём списке: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>Идёт QSO с %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Идёт передача.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Закрыть по окончании QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Стоп TX</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES закроется по окончании QSO с %1, не позднее %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Не закрывать</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

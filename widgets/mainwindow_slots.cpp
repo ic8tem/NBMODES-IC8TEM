@@ -776,6 +776,8 @@ void MainWindow::on_stopTxButton_clicked()                    // Stop Tx
 
 void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
 {
+  // voce 935: Arresta TX annulla «Chiudi a fine QSO»: l'operatore e' alla radio e il QSO non finisce piu' da solo
+  if (reason == TxEvidence::TxStopReason::UserHalt && m_nbmExitAtEnd.waiting ()) nbmExitAtEndDrop ("Arresta TX");
   nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): dopo uno stop le ripetizioni ripartono da capo
   nbmQsoDoneStop ();      // voce 770
   nbmSpotCallCancel ();   // giro 31: uno stop ferma anche la chiamata che aspetta la radio

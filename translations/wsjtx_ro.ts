@@ -24707,6 +24707,30 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>in my list: %1</source>
         <translation>în lista mea: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO în curs cu %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>O transmisie este în curs.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Închide la sfârșitul QSO-ului</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Oprește Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES se închide la sfârșitul QSO-ului cu %1, cel târziu la %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Nu închide</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

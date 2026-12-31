@@ -2515,6 +2515,15 @@ poi torna la scritta di prima:
 - **Un clic sull'avviso** apre **Ultimi avvisi**: gli ultimi 20, con l'ora UTC. Lo stesso elenco è in **☰ › Aiuto › Ultimi avvisi**.
 - Nessun suono. I riquadri rossi in alto («Nessun audio in ricezione» e simili) non cambiano.
 
+## Chiudere NBMODES durante un QSO
+
+Dalla 1.19.0, se chiudi mentre trasmetti o a metà di un QSO, la domanda «Vuoi chiudere?» dice con chi sei in QSO e ha due pulsanti in più:
+
+- **Chiudi a fine QSO** (è anche il tasto **Invio**): la finestra sparisce e il QSO va avanti. NBMODES si chiude da solo quando il QSO è nel log e il tuo ultimo messaggio è partito, senza cominciarne un altro. Una finestrella ricorda che sta per chiudersi e a che ora al massimo: dopo 5 minuti (di più nei modi con periodi lunghi, mai oltre mezz'ora) ferma la TX e si chiude anche se il QSO non è finito. **Non chiudere** o **Arresta Tx** annullano.
+- **Arresta Tx**: ferma subito la trasmissione senza dover rispondere alla domanda.
+
+**Sì** chiude subito, come prima. Chi cambia configurazione non trova «Chiudi a fine QSO». Lo spegnimento di Windows e il riavvio per un aggiornamento non fanno domande.
+
 ## Disposizione della vista normale e schermi piccoli
 
 **Vista › Disposizione finestra** offre tre scelte per la vista normale:

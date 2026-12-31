@@ -25027,6 +25027,30 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <source>in my list: %1</source>
         <translation>a listámon: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>Folyamatban lévő QSO: %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Adás van folyamatban.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Bezárás a QSO végén</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>TX leállítása</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>Az NBMODES a QSO végén bezárul (%1), legkésőbb ekkor: %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Ne zárja be</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

@@ -24701,6 +24701,30 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>in my list: %1</source>
         <translation>ada di daftar saya: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO sedang berlangsung dengan %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Transmisi sedang berlangsung.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Tutup di akhir QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Hentikan Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES ditutup di akhir QSO dengan %1, paling lambat pukul %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Jangan tutup</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

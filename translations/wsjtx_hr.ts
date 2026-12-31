@@ -24839,6 +24839,30 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>in my list: %1</source>
         <translation>na mom popisu: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO u tijeku s %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Odašiljanje je u tijeku.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Zatvori na kraju QSO-a</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Zaustavi Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES se zatvara na kraju QSO-a s %1, najkasnije u %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Ne zatvaraj</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

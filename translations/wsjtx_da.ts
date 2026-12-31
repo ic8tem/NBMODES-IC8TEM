@@ -26004,6 +26004,30 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>in my list: %1</source>
         <translation>på min liste: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO i gang med %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>En udsendelse er i gang.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Luk når QSO er slut</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Afbryd Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES lukker, når QSO med %1 er slut, senest kl. %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Luk ikke</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

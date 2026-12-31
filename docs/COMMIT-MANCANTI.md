@@ -45,7 +45,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[DA FARE, 1.19, decisa l'1/1] 932**, registrazioni WAV: tetto di 5 GB, regolabile, via le più vecchie; restano i 7 giorni e la regola dei 500 MB.
 - **[FATTA l'1/1 per la 1.19, da guardare a video] 933**, Multi Answer sempre spenta all'avvio, anche dopo un aggiornamento o un cambio di configurazione o di profilo completo (il cambio di vista non la tocca); le opzioni restano salvate; l'importazione da MSHV non la accende più.
 - **[FATTA l'1/1 per la 1.19, solo Windows, da provare su un PC che va in standby] 934**, PC sveglio col Monitor acceso (e in TX); lo schermo può spegnersi. Si lascia 30 s dopo il Monitor spento e subito in chiusura; lo standby chiesto dall'operatore funziona sempre.
-- **[DA FARE, 1.19, decisa l'1/1] 935**, «Vuoi chiudere?» in TX o a metà QSO: dice «QSO in corso con…» e offre «Chiudi a fine QSO»; Arresta TX resta raggiungibile.
+- **[FATTA l'1/1 per la 1.19, da guardare a video e in aria] 935**, «Vuoi chiudere?» in TX o a metà QSO: dice «QSO in corso con…» e offre «Chiudi a fine QSO» (Invio) e «Arresta Tx». Si chiude a QSO registrato e ultimo messaggio partito, al massimo dopo 5 minuti (8 periodi nei modi lenti, mai oltre 30 minuti); «Non chiudere» e Arresta TX annullano. Windows che si spegne e aggiornamento: nessuna domanda, come prima.
 - **[DA FARE, 1.19, decisa l'1/1] 936**, comando UDP «Close» degli altri programmi: ignorato sempre.
 - **[DA FARE, 1.19, decisa l'1/1] 937**, Hound: i 5 minuti fissi della chiamata diventano un valore nelle Impostazioni, 5 di serie.
 - **[DA FARE, 1.19, decisa l'1/1] 938**, filtro a priori senza rete: le righe deboli dirette a me si vedono in grigio con «?», senza risposta automatica.

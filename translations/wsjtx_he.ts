@@ -24704,6 +24704,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>in my list: %1</source>
         <translation>ברשימה שלי: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO פעיל עם %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>שידור מתבצע כעת.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>סגור בסיום ה-QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>עצור Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>‏NBMODES ייסגר בסיום ה-QSO עם %1, לכל המאוחר בשעה %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>אל תסגור</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

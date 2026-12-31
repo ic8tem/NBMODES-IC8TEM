@@ -3323,6 +3323,14 @@ private:
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
   bool    m_nbmExitByProgram=false;  // voce 584: Close via UDP arrivato col popup di uscita aperto (l'operatore non ha risposto)
   bool    m_nbmExtractAtClose=false; // voce 584: estratto dell'FT8 Activity chiesto nel popup, salvato a TX ferma
+  nbm::closing::ExitAtEnd m_nbmExitAtEnd;   // voce 935: «Chiudi a fine QSO»
+  QStringList m_nbmExitAtEndCalls;
+  bool    m_nbmExitAtEndExtract=false;
+  QPointer<QDialog> m_nbmExitAtEndWindow;
+  QStringList nbmOpenQsoCalls () const;
+  void    nbmExitAtEndArm (bool extract);
+  void    nbmExitAtEndDrop (char const * why);
+  void    nbmExitAtEndTick ();
   bool    m_nbmUserExit=false;       // IC8TEM-Claude (16/12, voce 413): uscita confermata dall'utente nel popup (non crash, aggiornamento, cambio configurazione, UDP)
   bool    m_txFirst;
   bool    m_tx1_enabled_preference {true};   // scelta dell'operatore (falso = Tx1 saltato): cambia solo in nbmSetTx1Wanted

@@ -24282,6 +24282,30 @@ Ločilna števka + moja pripona = %SO   Ločilna števka + njegova pripona = %SH
         <source>in my list: %1</source>
         <translation>na mojem seznamu: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>Zveza v teku z %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Oddajanje je v teku.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Zapri ob koncu zveze</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Ustavi TX</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES se zapre ob koncu zveze z %1, najpozneje ob %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Ne zapri</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

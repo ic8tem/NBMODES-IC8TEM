@@ -24707,6 +24707,30 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <source>in my list: %1</source>
         <translation>v mém seznamu: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>Probíhá QSO s %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Probíhá vysílání.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Zavřít po skončení QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Zastavit Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES se zavře po skončení QSO s %1, nejpozději v %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Nezavírat</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

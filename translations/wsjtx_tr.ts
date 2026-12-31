@@ -24830,6 +24830,30 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>in my list: %1</source>
         <translation>listemde: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>%1 ile QSO sürüyor.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Gönderim sürüyor.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>QSO bitince kapat</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>TX&apos;i durdur</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES, %1 ile QSO bitince, en geç %2 itibarıyla kapanır.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Kapatma</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

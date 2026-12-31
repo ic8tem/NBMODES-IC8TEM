@@ -24822,6 +24822,30 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>in my list: %1</source>
         <translation>på min lista: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO pågår med %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>En sändning pågår.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Stäng när QSO är klart</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Stoppa Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES stängs när QSO med %1 är klart, senast kl. %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Stäng inte</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

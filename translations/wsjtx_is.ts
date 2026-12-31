@@ -24704,6 +24704,30 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <source>in my list: %1</source>
         <translation>á listanum mínum: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO í gangi við %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Sending er í gangi.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Loka í lok QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Stöðva TX</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES lokast í lok QSO við %1, í síðasta lagi kl. %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Ekki loka</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

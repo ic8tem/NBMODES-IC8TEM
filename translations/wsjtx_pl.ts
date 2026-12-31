@@ -25364,6 +25364,30 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <source>in my list: %1</source>
         <translation>na mojej liście: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>Trwa QSO z %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Trwa nadawanie.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Zamknij po zakończeniu QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Zatrzymaj TX</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES zamknie się po zakończeniu QSO z %1, najpóźniej o %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Nie zamykaj</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

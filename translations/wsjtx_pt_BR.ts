@@ -24839,6 +24839,30 @@ Até o arquivo voltar, a decodificação não começa.</translation>
         <source>in my list: %1</source>
         <translation>na minha lista: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO em curso com %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Há uma transmissão em curso.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Fechar no fim do QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Interromper Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>O NBMODES será fechado no fim do QSO com %1, no máximo às %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Não fechar</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
