@@ -2598,13 +2598,7 @@ private:
   // doppia passata: fusione a tolleranza. Le righe W/M del periodo si bufferizzano e si fondono per
   // (messaggio, |dT|<=0.6 s) in una riga per ping, marcata (W)/(M)/(WM). 'B' = entrambe.
   struct NbmDualPing {QString utc; int dB; double T; int col4; QString msg; char src; bool mobile {false};};
-  QList<NbmDualPing> m_nbmDualBuf;
-  QString m_nbmDualUtc;
   QList<NbmDualPing> m_nbmDualShown;   // IC8TEM-Claude (7/12): righe (W) gia' mostrate, per il segno (WM)
-  QTimer * m_nbmDualTimer {nullptr};
-  bool m_nbmDualFlushing {false};
-  void nbmDualAdd (QString const& utc, int dB, double T, int col4, QString const& msg, char src);
-  void nbmDualFlush ();
   QMenu * m_nbmFt8Menu {nullptr};   // menù «FT8/FT4»: assistenti operativi (FT8 Activity, Multi Answer, W&P)
   QPointer<QWidget> m_nbmPillStrip; // striscia verticale pillole bande/modi a destra (layout alternativo B)
   QAction * m_nbmLayoutSideAct {nullptr};   // Vista: scelta layout «bande e modi a destra» (alternativo a «in alto»)

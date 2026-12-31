@@ -4686,62 +4686,6 @@ void MainWindow::fastSink(qint64 frames)
     }
 }
 
-// NBMODES (D5): una riga di decodifica dei modi veloci in Band activity, con filtri, evidenziazioni,
-// auto-sequenza, ALL.TXT e PSKReporter. Estratto da fastSink per usarlo anche con i modi MS di MSHV.
-void MainWindow::nbmDualAdd (QString const& utc, int dB, double T, int col4, QString const& msg, char src)
-{
-  // nuovo periodo: svuota il buffer del precedente
-  if (utc != m_nbmDualUtc) {nbmDualFlush (); m_nbmDualUtc = utc;}
-  m_nbmDualBuf.append ({utc, dB, T, col4, msg.trimmed (), src});
-  if (!m_nbmDualTimer)
-    {
-      m_nbmDualTimer = new QTimer {this};
-      m_nbmDualTimer->setSingleShot (true);
-      connect (m_nbmDualTimer, &QTimer::timeout, this, [this] {nbmDualFlush ();});
-    }
-  m_nbmDualTimer->start (1500);   // flush se non arrivano altre righe del periodo
-}
-
-void MainWindow::nbmDualFlush ()
-{
-  if (m_nbmDualBuf.isEmpty ()) return;
-  auto buf = m_nbmDualBuf;          // copia: nbmFastDecodeLine rientra
-  m_nbmDualBuf.clear ();
-  QString const utc = m_nbmDualUtc;
-  // raggruppa per (messaggio, T entro 0.6 s); tiene il dB migliore e l'unione delle sorgenti
-  std::stable_sort (buf.begin (), buf.end (), [] (NbmDualPing const& a, NbmDualPing const& b) {
-      return a.msg != b.msg ? a.msg < b.msg : a.T < b.T;});
-  m_nbmDualFlushing = true;
-  int i = 0;
-  while (i < buf.size ())
-    {
-      int j = i, best = i; QString src {buf[i].src};
-      while (j + 1 < buf.size () && buf[j + 1].msg == buf[i].msg && std::abs (buf[j + 1].T - buf[i].T) <= 0.6)
-        {
-          ++j;
-          if (!src.contains (buf[j].src)) src.append (buf[j].src);
-          if (buf[j].dB > buf[best].dB) best = j;
-        }
-      char const mark = (src.contains ('W') && src.contains ('M')) ? 'B' : buf[best].src;
-      // IC8TEM-Claude (5/12, MS-dB): nella riga (WM) restano dB, T e DF di WSJT-X (il migliore delle righe W
-      // del ping): la scala di riferimento e' quella di WSJT-X, anche per PSK Reporter e i rapporti inviati.
-      // Le righe solo MSHV arrivano qui gia' riportate sulla scala WSJT-X (nbm::MshvEngine::msk144DbToWsjtx).
-      if (mark == 'B')
-        {
-          best = -1;
-          for (int q = i; q <= j; ++q)
-            if (buf[q].src == 'W' && (best < 0 || buf[q].dB > buf[best].dB)) best = q;
-        }
-      auto const& r = buf[best];
-      int const hms = utc.left (6).toInt ();
-      auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", hms, qBound (-99, r.dB, 999), r.T, r.col4)
-        + r.msg.left (37).leftJustified (37);
-      nbmFastDecodeLine (line, mark);
-      i = j + 1;
-    }
-  m_nbmDualFlushing = false;
-}
-
 // IC8TEM-Claude (29/12, voce 828): riga della fase mobile di MSK144 (lib/nbm_mskmobile.f90). Aspetta che il decoder di oggi, la
 // lettura del ping e MSHV abbiano avuto la loro occasione sullo stesso ping: se uno di loro l'ha letto non si mostra. Se intanto
 // l'operatore ha cambiato modo o banda si lascia perdere (registro e PSK Reporter avrebbero la banda sbagliata)
@@ -4764,6 +4708,8 @@ void MainWindow::nbmMobileLine (QString const& line, bool picked)
     });
 }
 
+// NBMODES (D5): una riga di decodifica dei modi veloci in Band activity, con filtri, evidenziazioni,
+// auto-sequenza, ALL.TXT e PSKReporter. Estratto da fastSink per usarlo anche con i modi MS di MSHV.
 void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
 {
   // IC8TEM-Claude (12/12, voce 396): filtered/ignored/m_muted sono globali e si azzerano solo per le righe del decoder e
@@ -4792,15 +4738,12 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
       int const hms = message.trimmed ().section (QLatin1Char (' '), 0, 0).toInt (&ok);
       if (ok) nbmMsNoDecodeNote (hms, false);
     }
-  // doppia passata MSK144: invece di mostrare subito, si bufferizza il periodo e si fondono le righe
-  // W/M a tolleranza (una riga per ping, marcatore (W)/(M)/(WM)). Il flush rientra qui con
-  // m_nbmDualFlushing=true per il display vero.
   // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi col metodo wsjt-x li voglio vedere subito»): prima, con la doppia
   // passata, la riga di WSJT-X aspettava la fine del periodo (o 1,5 s di silenzio) per fondersi con MSHV. Ora (W) si
   // mostra subito; lo stesso ping riletto (decoder in tempo reale o decodifica automatica del display MS: stesso
   // messaggio e periodo, T entro 0,6 s) non fa una seconda riga. MSHV, che arriva dopo, cambia solo il segno in (WM)
-  // senza ripassare da auto-sequenza, ALL.TXT e PSK Reporter; i ping solo MSHV passano ancora dal buffer (M).
-  if (m_mode == "MSK144" && source && !m_nbmDualFlushing)
+  // senza ripassare da auto-sequenza, ALL.TXT e PSK Reporter.
+  if (m_mode == "MSK144" && source)
     {
       auto const parts = message.trimmed ().split (QRegularExpression {"\\s+"});
       int const amp = parts.indexOf ("&");
