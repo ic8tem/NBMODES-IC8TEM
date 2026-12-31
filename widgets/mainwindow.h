@@ -1816,6 +1816,7 @@ private:
   nbm::late::PeriodLine m_nbmLatePeriodLine;   // voce 522: una riga del registro a periodo
   QHash<QString, qint64> m_nbmLateSeen;
   QHash<QString, qint64> m_nbmLateCalls;
+  QSet<QString> m_nbmLateDoubts;   // voce 891: «ora messaggio» delle righe con «?» gia' scritte
   nbm::late::CallDb m_nbmLateDb;   // IC8TEM-Claude (12/12, voce 390 A1): hash a 64 bit, non QSet<QString> (-120 MB)
   bool m_nbmLateDbLoaded {false};
   // IC8TEM-Claude (17/12, voce 487): il database si carica in sottofondo (prima fermava la finestra ~3 s all'avvio)
@@ -2542,6 +2543,7 @@ private:
   void nbmLateNoteDecode (QString const& message);
   static std::array<QRegularExpression, 4> const& nbmDxCallRegex (QString const& call);   // voce 397 C5
   bool nbmLatePlausible (QString const& message, QString * why);
+  bool nbmLateRealCountries (QString const& message) const;   // voce 891
   void nbmTakeReport (DecodedText const& line);   // voce 643, revisione
   int nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms);
   // IC8TEM-Claude (5/12, filtro a priori): decodifiche a priori confermate da PSKReporter o dalla ripetizione

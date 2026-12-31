@@ -219,3 +219,26 @@ dalle 10:27 alle 10:47; con 1 secondo misurata una versione precedente della 917
 
 La prima versione peggiorava (26 contro 30 a 0,3 s): il riconoscimento costava troppo. Ora usa uno spettro solo per
 tutti. Non provata in aria.
+
+## Voce 891: nominativi mai sentiti, con «?»
+
+31 dicembre, per la 1.19. Test: `neverHeardLines` in `test_nbm_late_batch`.
+
+Il filtro anti-falsi della fase tardiva butta una riga se anche un solo nominativo non è negli elenchi, né sentito
+nell'ultima ora. Vale per tutte le fonti: beta8, passaggio nuovo e MSHV. Ora la riga si vede in grigio con «?» se:
+
+- ha la forma di tutti i giorni (la stessa della voce 916);
+- tutti i nominativi sono di un paese che esiste e il locatore sta in quel paese;
+- non ha già una sigla (a1-a9, «d», «?»): due dubbi insieme non passano.
+
+Come le altre righe con «?» si vede e basta: niente QSO, risposte automatiche, Multi Answer o PSK Reporter.
+
+| Prova | Periodi | Righe buttate per il nominativo | Con la forma giusta | Confermate |
+|---|---|---|---|---|
+| 20 m, gruppi 2 e 4 (beta8 e passaggio) | 200 | 79 | 73 | 70 |
+| `ft8-vere` | 40 | 3 | 3 | senza confronto |
+| Solo rumore e al contrario | 240 | 0 righe sicure | - | - |
+| Registro di IC8TEM del 30/12, MSHV compreso | 225 | 23 | 18 | in 16 il nominativo torna più volte |
+
+Paese e locatore li controlla il programma, il banco no: la tabella si ferma alla forma. Restano fuori i nominativi
+speciali senza rapporto o locatore («CQ EG26XMAS»). Non guardata a video, né provata in aria.

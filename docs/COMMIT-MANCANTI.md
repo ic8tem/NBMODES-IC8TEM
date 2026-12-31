@@ -37,7 +37,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[DA FARE] 889**, fase tardiva anche sull'audio ripulito: altre misure, poi decide IC8TEM (dalla 762).
 - **[DA FARE] 890**, segnali sovrapposti: sottrazione più precisa, studio e misure.
 - **[DA FARE] 763**, passaggio coerente: si comincia dal QO-100.
-- **[DA FARE] 891**, nominativo mai sentito trovato dalla fase tardiva: riga con «?», se il formato e il paese sono veri, mai nelle risposte automatiche.
+- **[1.19, FATTA il 31/12, non provata in aria] 891**, nominativo mai sentito trovato dalla fase tardiva: riga con «?», se il formato e il paese sono veri, mai nelle risposte automatiche.
 - **[DA FARE] 892**, risultato sempre uguale coi file WAV; in aria resta com'è (la 690).
 - **[DA FARE] 893**, durante un QSO si legge prima la zona attorno alla frequenza RX, stesse righe in tutto.
 - **[DA FARE] 894**, PC a 2 core: MSHV della fase tardiva salta dove il segnale è già stato letto, senza spegnersi mai e senza perdere righe.

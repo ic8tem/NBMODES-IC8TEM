@@ -82,6 +82,19 @@ inline bool atLimitShape (QString const& message)
   return re.match (message.simplified ()).hasMatch ();
 }
 
+// IC8TEM-Claude (31/12, voce 891, IC8TEM: «nominativo mai sentito trovato dalla fase tardiva: riga con «?», se il formato e il
+// paese sono veri»): la stessa riga col segno «?» nella colonna 37 del messaggio, come quelle al limite; vuota se la riga ha
+// gia' una sigla (a1, d, ?) o non ha la forma di tutti i giorni
+inline QString asDoubtful (QString const& line)
+{
+  static QRegularExpression const re {R"(^\d{6}\s+-?\d+\s+-?[\d.]+\s+\d+\s+[~+]\s+(\S.*)$)"};
+  auto l = line.trimmed ();
+  auto const m = re.match (l);
+  int const col = 24 + 36;                 // DecodedText::isLowConfidence, ora con i secondi
+  if (!m.hasMatch () || l.size () > col || !atLimitShape (m.captured (1))) return {};
+  return l.leftJustified (col) + QLatin1Char ('?');
+}
+
 struct BatchCount
 {
   int lines {0};   // righe del periodo uscite dalla fonte tardiva

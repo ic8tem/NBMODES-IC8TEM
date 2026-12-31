@@ -329,6 +329,20 @@ private slots:
     QCOMPARE (c.lines, 1);
   }
 
+  // voce 891: nominativo mai sentito, la riga prende il «?» nella colonna giusta
+  void neverHeardLines ()
+  {
+    using namespace nbm::late;
+    auto const q = asDoubtful (QStringLiteral ("101215 -17  0.1 2518 ~  CQ M8RTU IO92"));
+    QCOMPARE (q.size (), 61);
+    QCOMPARE (q.at (60), QChar ('?'));
+    QVERIFY (atLimit (q));
+    QVERIFY (atLimit (asDoubtful (QStringLiteral ("084515 -12  0.2  758 ~  TC1PB M7LQL JO01                     "))));
+    for (auto const& l : {"084515 -12  0.2  758 ~  TC1PB M7LQL JO01                      a7", "084515 -12  0.2  758 ~  TC1PB M7LQL JO01                    ?",
+                          "102115 -12  0.2 2409 ~  21E20429912D8F0758", "101630  -2  0.2 1463 ~  JQ3FGO DE8PMR 24H PE", "101630  -2  0.2 1463 ~  CZ2CWE KE5JGL R JL97"})
+      QVERIFY2 (asDoubtful (QString::fromLatin1 (l)).isEmpty (), l);
+  }
+
   void beta8ArgsCarryRxFrequency ()
   {
     auto const a = nbm::late::beta8Args (false, "IC8TEM", "JN70ab", " K1ABC ", "FN42xx", 1234, "D", "T", "w.wav");

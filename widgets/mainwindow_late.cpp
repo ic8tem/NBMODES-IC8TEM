@@ -393,7 +393,7 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
   int lines = 0, added = 0, known = 0, rejected = 0, hidden = 0;
   for (auto const& raw : rawLines)
     {
-      auto const l = raw.trimmed ();
+      auto l = raw.trimmed ();
       auto const m = re.match (l);
       if (!m.hasMatch () || m.captured (1) != utc) continue;
       ++lines;
@@ -405,13 +405,25 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
       // decoder parte dal mio nominativo per una riga doppia (a priori c'e' solo in Hound, nella decodifica normale)
       if (nbm::dualLineForMe (m.captured (5), m_config.my_callsign ()).isEmpty () && !nbmLatePlausible (msg, &why))
         {
-          ++rejected;
-          ++m_nbmLateRejected;
-          LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): scartata dal filtro anti-falsi (" << why.toStdString () << "): " << l.toStdString ());
-          continue;
+          // voce 891: scartata solo perche' il nominativo e' mai sentito: si mostra in grigio con «?», se la forma e' quella di
+          // tutti i giorni e i paesi esistono (il locatore si guarda piu' sotto). Le righe al limite no: due dubbi insieme
+          auto const doubtful = why.startsWith (QLatin1String ("nominativo sconosciuto")) && nbmLateRealCountries (msg)
+            ? nbm::late::asDoubtful (l) : QString {};
+          if (!doubtful.isEmpty ())
+            {
+              LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): " << why.toStdString () << ", mostrata con «?»: " << l.toStdString ());
+              l = doubtful;
+            }
+          else
+            {
+              ++rejected;
+              ++m_nbmLateRejected;
+              LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): scartata dal filtro anti-falsi (" << why.toStdString () << "): " << l.toStdString ());
+              continue;
+            }
         }
-      // voci 910 e 916: la riga al limite passa solo con la forma di tutti i giorni e il locatore nel paese giusto (i
-      // nominativi li ha appena guardati nbmLatePlausible)
+      // voci 910, 916 e 891: la riga con «?» passa solo con la forma di tutti i giorni e il locatore nel paese giusto (i
+      // nominativi li ha appena guardati nbmLatePlausible, o i loro paesi nbmLateRealCountries)
       bool const limit = nbm::late::atLimit (l);
       if (limit && !nbm::late::dxCompared (l))   // voce 914: quelle «a0» vengono da un elenco chiuso
         {
@@ -422,12 +434,20 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
             {
               ++rejected;
               ++m_nbmLateRejected;
-              LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): riga al limite scartata (" << bad.toStdString () << "): " << l.toStdString ());
+              LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): riga dubbia scartata (" << bad.toStdString () << "): " << l.toStdString ());
               continue;
             }
         }
       // al limite: non diventa «gia' vista», cosi' la stessa riga letta bene da MSHV si vede lo stesso
       if (!limit) m_nbmLateSeen[msg] = QDateTime::currentMSecsSinceEpoch ();
+      else
+        {
+          // voce 891: la stessa riga dubbia trovata da beta8 e da MSHV si scrive una volta sola per periodo
+          auto const key = utc + QLatin1Char (' ') + msg;
+          if (m_nbmLateDoubts.contains (key)) {++known; continue;}
+          if (m_nbmLateDoubts.size () > 200) m_nbmLateDoubts.clear ();
+          m_nbmLateDoubts.insert (key);
+        }
       // gli stessi filtri delle righe normali (LoTW, gia' lavorati, continenti, Filtri, parole chiave)
       // IC8TEM-Claude (4/12, PE1GIX: «non mi ha mostrato pe1gix dove fosse, e comunque lo ha chiamato»):
       // una riga per me nascosta dai filtri non si butta (come nel percorso normale va nella finestra
@@ -650,6 +670,16 @@ void MainWindow::nbmLateCall3Fallback ()
       db->finish ();
       return db;
     });
+}
+
+// voce 891: ogni nominativo del messaggio (tre parole di lateNorm) e' di un paese che esiste
+bool MainWindow::nbmLateRealCountries (QString const& message) const
+{
+  auto const w = message.split (' ', Qt::SkipEmptyParts);
+  for (int i = 0; i < w.size (); ++i)
+    if (!nbm::late::notACallsign (w, i)
+        && (!Radio::is_callsign (w[i]) || m_logBook.countries ()->lookup (w[i]).dxcc.primary_prefix.isEmpty ())) return false;
+  return true;
 }
 
 bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
