@@ -73,3 +73,20 @@ forti saranno più alti di prima. Test: `test_nbm_ft8_snr`.
 | al limite | «?» o «⚠» |
 
 Solo FT8 e FT4. Regola in `widgets/NbmRowConfidence.hpp`, test `test_nbm_row_confidence`.
+
+## Voce 918: FT4, motore sensibile leggero e sempre acceso
+
+Il registro delle prove dice che i segnali recuperati sono sempre il primo o il secondo per sincronismo fra quelli non letti, su 8-25 candidati.
+Il motore quindi non cerca più su tutta la banda: riprova i 4 migliori. Inoltre passa per ultimo: prima arrivava avanti ai giri
+della voce 814, che quasi tutte quelle righe le leggono da soli, e gliele faceva uscire col «?». Con NB2 acceso il motore passa solo
+sull'audio ripulito dagli impulsi, e i nominativi delle sue righe non entrano nella memoria del decoder.
+
+| Prova FT4 | Periodi | Spento: vere (con «?») | Di prima, acceso | Nuovo |
+|---|---|---|---|---|
+| Banda affollata | 30 | 592 (3) | 593 (12) | 594 (5) |
+| Evanescenza, −16 dB | 100 | 42 (2) | 44 (4) | 44 (4) |
+| Rumore bianco, −17 dB | 100 | 85 (1) | 85 (1) | 85 (1) |
+| Solo rumore | 100 | 0 | non rifatta | 0 |
+
+Righe false: nessuna in tutte le prove. CPU: nessuna differenza misurabile dallo spento. Sono tutte registrazioni simulate. La profondità «Veloce» e «Media» non lo usano. `NBM_SENS=0` lo spegne solo per
+le misure. Test: `test_nbm_ft4_sens`.

@@ -2,7 +2,7 @@ module ft4_decode
    use packjt77, only: pack77_state,pack77_for_state,unpack77_for_state
    use decoder_engine_types, only: ft4_signal_evidence,engine_payload_decoded
    use ft4_codec, only: ft4_tones_from_77bits
-   use nbm_srcstat, only: nbm_last_sens   ! IC8TEM-Claude (12/12, voce 391): motore sensibile
+   use nbm_srcstat, only: nbm_last_sens,nbm_sens_later   ! IC8TEM-Claude (12/12, voce 391): motore sensibile
 
    type :: ft4_decoder
       procedure(ft4_decode_callback), pointer :: callback => null()
@@ -86,6 +86,11 @@ contains
       logical badsync
       logical, intent(in) :: lapcqonly
       integer, external :: nbm_sens   ! IC8TEM-Claude (12/12, voce 391)
+      ! voce 918: segnali dell'ultimo giro normale arrivati alla correzione e non letti (Hz, forza, sincronismo), dal migliore
+      integer, parameter :: NBMSENS=4
+      real :: nbmfail(3,NBMSENS)
+      integer :: nbmnf
+      type(pack77_state), allocatable :: nbmknow
       logical lnbmsens,lnbmskip
       logical lnbmlate                ! IC8TEM-Claude (29/12, voce 814)
       integer iseg1,iseg2,nnbmsub,inbm,nprima
@@ -228,12 +233,13 @@ contains
          doosd=.false.
       endif
 
-      ! IC8TEM-Claude (12/12, voce 391): motore sensibile (spento di serie), un giro in piu' DOPO i giri
-      ! normali (anche quando questi finiscono prima), sul segnale rimasto dopo le sottrazioni: cosi' non
+      ! IC8TEM-Claude (12/12, voce 391): motore sensibile (dalla voce 918 sempre acceso e per ultimo), un giro in piu' DOPO gli
+      ! altri (anche quando questi finiscono prima), sul segnale rimasto dopo le sottrazioni: cosi' non
       ! anticipa mai una riga che il decoder normale troverebbe. A motore spento il ciclo fa esattamente
       ! quello di prima (le uscite anticipate diventano giri saltati fino alla fine).
       lnbmskip=.false.
-      ! IC8TEM-Claude (29/12, voce 814): ultimi giri dopo tutti gli altri. Le righe di prima escono uguali e
+      nbmnf=0
+      ! IC8TEM-Claude (29/12, voce 814): altri giri dopo quelli normali. Le righe di prima escono uguali e
       ! nello stesso ordine, le nuove si aggiungono. Fanno due cose:
       ! - cerca anche i segnali in ritardo, con DT da +1,02 a +1,4 s (come fa WS 3.2.1);
       ! - se c'e' gia' qualche riga, riparte dall'audio originale e toglie i segnali letti col tempo preciso al
@@ -244,11 +250,12 @@ contains
       nnbmsub=0
       nprima=-1
       do isp = 1,nsp+4
-         lnbmsens=isp.eq.nsp+1
-         lnbmlate=isp.ge.nsp+2
-         if(isp.gt.nsp+2 .and. ndecodes.eq.nprima) exit
+         ! voce 918: il motore sensibile e' l'ultimo (era prima dei giri della 814, che leggono quasi tutto da soli e senza «?»)
+         lnbmsens=isp.eq.nsp+4
+         lnbmlate=isp.gt.nsp .and. .not.lnbmsens
+         if(lnbmlate .and. isp.gt.nsp+1 .and. ndecodes.eq.nprima) cycle
          nprima=ndecodes
-         if(lnbmsens .and. (nbm_sens().eq.0 .or. .not.doosd)) cycle
+         if(lnbmsens .and. (nbm_sens().eq.0 .or. .not.doosd .or. nbm_sens_later)) cycle
          if(lnbmskip .and. .not.lnbmsens .and. .not.lnbmlate) cycle
          iseg1=1
          iseg2=3
@@ -257,13 +264,14 @@ contains
             iseg2=4
             if(dosubtract .and. nnbmsub.gt.0) then
                iseg1=1
+               nbmnf=0                       ! voce 918
                dd=dd0
                do inbm=1,nnbmsub
                   call nbm_subtractft4_fine(dd,nbmtone(1,inbm),nbmf(inbm),nbmt(inbm))
                enddo
             endif
          endif
-         if(isp.eq.2 .and. .not.lnbmsens) then
+         if(isp.eq.2 .and. .not.lnbmsens .and. .not.lnbmlate) then   ! voce 918: con ndepth=1 il secondo giro e' gia' della 814
             if(ndecodes.eq.0) then
                lnbmskip=.true.
                cycle
@@ -277,12 +285,22 @@ contains
             endif
          endif
 
+         ! IC8TEM-Claude (31/12, voce 918, IC8TEM: «motore sensibile più leggero, solo sui segnali più promettenti»): il motore
+         ! sensibile rifaceva la ricerca su tutta la banda, circa il 20% di tempo in piu'. I segnali che recupera sono sempre fra
+         ! i primi due per sincronismo di quelli non letti: si riprovano solo i primi NBMSENS dell'ultimo giro, senza cercare di nuovo.
+         if(lnbmsens) then
+            ncand=min(nbmnf,NBMSENS)
+            candidate(:,1:ncand)=nbmfail(1:2,1:ncand)
+            iseg2=4
+         else
+         if(.not.lnbmlate) nbmnf=0
          candidate=0.0
          ncand=0
          call timer('getcand4',0)
          call getcandidates4(dd,fa,fb,syncmin,nfqso,MAXCAND,savg,candidate,   &
             ncand,sbase)
          call timer('getcand4',1)
+         endif
          dobigfft=.true.
          do icand=1,ncand
             f0=candidate(1,icand)
@@ -371,7 +389,10 @@ contains
                ns4=count(hbits(199:206).eq.(/1,0,1,1,0,0,0,1/))
                nsync_qual=ns1+ns2+ns3+ns4
                if(nsync_qual.lt. 20) cycle
-               if(lnbmlate .and. iseg.lt.4 .and. nsync_qual.lt.22) cycle   ! voce 814: contro le righe inventate
+               if(lnbmlate .and. iseg.lt.4 .and. nsync_qual.lt.22) then   ! voce 814: contro le righe inventate
+                  if(abs(nfqso-f1).gt.napwid) call note_failed(nbmfail,nbmnf,f0,snr+1.0,smax)   ! voce 918
+                  cycle
+               endif
 
                scalefac=2.83
                llra(  1: 58)=bitmetrics(  9: 66, 1)
@@ -508,7 +529,13 @@ contains
                   if( nharderror.ge.0 ) then
                      message77=mod(message77+rvec,2) ! remove rvec scrambling
                      write(c77,'(77i1)') message77(1:77)
-                     call unpack77_for_state(knowledge,c77,1,message,unpk77_success)
+                     if(lnbmsens) then            ! voce 918: una riga dubbia non insegna nominativi al decoder
+                        if(.not.allocated(nbmknow)) allocate(nbmknow)
+                        nbmknow=knowledge
+                        call unpack77_for_state(nbmknow,c77,1,message,unpk77_success)
+                     else
+                        call unpack77_for_state(knowledge,c77,1,message,unpk77_success)
+                     endif
                      if(.not.unpk77_success) exit
                      evidence=ft4_signal_evidence()
                      evidence%payload77=message77
@@ -550,13 +577,59 @@ contains
                      exit
                   endif
                enddo                      !Sequence estimation
-               if(nharderror.ge.0) exit
+               ! voce 918: vicino alla frequenza RX la terza passata OSD c'e' gia'; un segnale letto in un altro tratto esce dall'elenco
+               if(nharderror.ge.0) then
+                  if(.not.lnbmsens) call drop_read(nbmfail,nbmnf,f0)
+                  exit
+               endif
+               if(.not.lnbmsens .and. abs(nfqso-f1).gt.napwid) call note_failed(nbmfail,nbmnf,f0,snr+1.0,smax)
             enddo                         !3 DT segments
          enddo                            !Candidate list
       enddo                               !Subtraction loop
       end associate
       return
    end subroutine decode
+
+   ! IC8TEM-Claude (31/12, voce 918): tiene i migliori segnali non letti, uno per frequenza (Hz, forza, sincronismo)
+   subroutine note_failed(best,n,f0,strength,smax)
+      real, intent(inout) :: best(:,:)
+      integer, intent(inout) :: n
+      real, intent(in) :: f0,strength,smax
+      real, parameter :: SENSSYNC=2.0
+      integer :: k,l
+      if(smax.lt.SENSSYNC) return
+      do k=1,n
+         if(best(1,k).eq.f0) exit
+      enddo
+      if(k.le.n) then
+         if(best(3,k).ge.smax) return
+         call drop_read(best,n,f0)
+      endif
+      do k=1,n
+         if(smax.gt.best(3,k)) exit
+      enddo
+      if(k.gt.size(best,2)) return
+      do l=min(n,size(best,2)-1),k,-1
+         best(:,l+1)=best(:,l)
+      enddo
+      best(:,k)=[f0,strength,smax]
+      n=min(n+1,size(best,2))
+   end subroutine note_failed
+
+   subroutine drop_read(best,n,f0)
+      real, intent(inout) :: best(:,:)
+      integer, intent(inout) :: n
+      real, intent(in) :: f0
+      integer :: k,l
+      do k=1,n
+         if(best(1,k).eq.f0) exit
+      enddo
+      if(k.gt.n) return
+      do l=k,n-1
+         best(:,l)=best(:,l+1)
+      enddo
+      n=n-1
+   end subroutine drop_read
 
    ! IC8TEM-Claude (29/12, voce 814): come subtractft4, ma prima cerca l'inizio al campione (12 kHz), entro
    ! +/-14 campioni da dt: vince lo spostamento col segnale piu' forte, sommato a blocchi di due simboli.

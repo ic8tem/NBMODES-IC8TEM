@@ -171,7 +171,7 @@ Se il tuo PC è come quello dell'esempio (Windows 7, 4 GB, 2 core):
 1. Al primo avvio (e ogni volta che cambiano computer o monitor) compare la finestra in cui NBMODES dice cosa ha trovato (processore, memoria, scheda video, monitor) e come si è regolato: per esempio quanti thread usa il decoder FT8 multithread per non consumare troppa memoria. La rivedi quando vuoi con **Aiuto › Adattamento a questo computer...**. Le tue scelte nelle Impostazioni hanno sempre la precedenza.
 2. Lascia accesa **Decodifica › Potenza del PC › Adatta il decoder alla potenza del PC** (accesa di serie): misura quanto dura ogni decodifica e, se il PC non finisce in tempo, abbassa da sola sensibilità, cicli o profondità; li rialza quando c'è margine.
 3. Lascia la spunta su **Vista › Testo con FreeType (meno CPU, dal prossimo avvio)** (solo Windows, accesa di serie dalla 1.10.0): disegna i caratteri con molta meno CPU.
-4. Non accendere a mano il **Motore sensibile (sperimentale)**: in FT4 costa circa il 45% di CPU in più. Da solo si accende soltanto se il PC è veloce.
+4. Il **Motore sensibile** dell'FT4 non si sceglie più: dalla 1.19 è sempre acceso e pesa pochissimo.
 5. Guarda ogni tanto **Aiuto › Risorse (RAM e CPU)…**: mostra quanta memoria e quanto processore usa NBMODES.
 6. Chiudi gli altri programmi pesanti (browser con tante schede) mentre sei in aria.
 
@@ -571,7 +571,7 @@ Vedi «Filtri» nel capitolo **Colori, notifiche e filtri**.
 - **Motore sensibile** (voci 575 e 582): un 73, RR73 o RRR dubbio («?») di un'altra stazione non chiude più il tuo QSO;
   lo chiude solo se viene dal tuo DX ed è per te. Il doppio clic su una riga col «?» ora vale come su una riga sicura
   (prima non faceva niente, nemmeno su un CQ); le scelte automatiche continuano a scartarla. Vedi «Motore sensibile
-  (sperimentale)».
+  (FT4)».
 - **AP storico** (voce 577): la casella del menu Decodifica ora funziona. Fino alla 1.12.0 spegnerla non cambiava
   niente: per questo all'aggiornamento si riaccende una volta per tutti, poi resta come la lasci. Spenta fa perdere
   circa il 6% delle righe FT8 e non fa risparmiare CPU.
@@ -1291,14 +1291,7 @@ Descrizione completa nel capitolo **La finestra principale**.
 
 ### Nuovo: il Motore sensibile
 
-Un terzo motore di decodifica, **spento di serie**, per chi vuole tentare le ultime righe deboli. In FT8 (solo col decoder multithread) riprova i segnali che gli altri decoder non hanno decodificato; in FT4 fa un giro in più. Le sue righe escono con **«?»** in grigio: controllale prima di rispondere.
-
-1. Nel blocco di ascolto (vedi «Il blocco di ascolto») premi **Altro…**.
-2. Nella colonna **Decodifica** spunta **Motore sensibile (sperimentale)**.
-
-Si accende anche dal menu **☰ › Decodifica › Motore sensibile (sperimentale)**.
-
-Nelle prove ha trovato in FT8 3 righe in più su 50 periodi (CPU circa +4%), in FT4 circa 5 righe in più su mille (CPU circa +45%). Se il PC non ce la fa, il motore si sospende da solo e la barra dice «· motore sensibile sospeso». A motore spento FT8 e FT4 danno le stesse righe di prima.
+In FT4 riprova i segnali più promettenti che gli altri decoder non hanno letto. Le sue righe escono con **«?»** in grigio: controllale prima di rispondere. Nella 1.10.0 si accendeva a mano; dalla 1.19 è **sempre acceso**, senza interruttore. Vedi «Motore sensibile (FT4)».
 
 ### Noise blanker contro i disturbi a impulsi
 
@@ -3107,7 +3100,7 @@ Con lo Yaesu FTX-1 si possono seguire due bande insieme (ricevitore MAIN e SUB) 
 
 Trasmette solo l'istanza della banda operativa della radio; l'altra resta in ascolto. Non accendere **Abilita TX** in tutte e due. Per maggiore sicurezza accendi in tutte e due il **Blocco della TX fra istanze** con lo stesso gruppo.
 
-> **PC vecchi:** due istanze di NBMODES vogliono il doppio di RAM e di CPU. Su un PC con 4 GB e 2 core usa la vista compatta, lascia spento il Motore sensibile e controlla in *Aiuto › Risorse (RAM e CPU)…* quanta RAM e CPU usano NBMODES e i suoi decoder.
+> **PC vecchi:** due istanze di NBMODES vogliono il doppio di RAM e di CPU. Su un PC con 4 GB e 2 core usa la vista compatta e controlla in *Aiuto › Risorse (RAM e CPU)…* quanta RAM e CPU usano NBMODES e i suoi decoder.
 
 ## Audio
 
@@ -3406,9 +3399,9 @@ Dove sta: nella vista normale e classica nella scheda **Opzioni ascolto**; nella
 | FSK441: 2° decoder (N) | Secondo decoder FSK441 (N), opzionale |
 | Solo nuovi DXCC o quadrati sulla banda | Solo nuovi; solo nuovi (banda) |
 
-Il pannello (**Opzioni ascolto**) ha tre colonne: **Decodifica** (profondità, motore sensibile, **Parte JTDX rc9 (sperimentale)**, **WSJT-X b8 in aggiunta (sperimentale)**, fase tardiva, AP storico, filtro a priori, decodifiche false, recupero drift, adattamento al PC, riduzione dei candidati, 2° decoder FSK441, decoder MSK144, SWL, doppio ascolto SDR, filtro RX della radio), **Pulizia del segnale** (NB2 con e senza, AGCc, NB2 che risparmia i ping, ZAP portanti, No impulsi, noise blanker FST4) e **Righe da mostrare** (filtri, solo nuovi, Bypass, CQ/73, già lavorati, LoTW, gruppi di bande, doppioni FT8). Le stesse voci sono in **☰ › Decodifica**, nei sottomenu **Pulizia del segnale**, **Righe da mostrare** e **Meteor scatter**.
+Il pannello (**Opzioni ascolto**) ha tre colonne: **Decodifica** (profondità, **Parte JTDX rc9 (sperimentale)**, **WSJT-X b8 in aggiunta (sperimentale)**, fase tardiva, AP storico, filtro a priori, decodifiche false, recupero drift, adattamento al PC, riduzione dei candidati, 2° decoder FSK441, decoder MSK144, SWL, doppio ascolto SDR, filtro RX della radio), **Pulizia del segnale** (NB2 con e senza, AGCc, NB2 che risparmia i ping, ZAP portanti, No impulsi, noise blanker FST4) e **Righe da mostrare** (filtri, solo nuovi, Bypass, CQ/73, già lavorati, LoTW, gruppi di bande, doppioni FT8). Le stesse voci sono in **☰ › Decodifica**, nei sottomenu **Pulizia del segnale**, **Righe da mostrare** e **Meteor scatter**.
 
-> **PC vecchio (Windows 7, 4 GB, 2 core)**: motore sensibile, NB2, recupero drift e doppio ascolto pesano sulla CPU: accendili solo quando servono davvero (rumore impulsivo, VHF con drift, segnali al limite). Il decoder SD è sempre acceso.
+> **PC vecchio (Windows 7, 4 GB, 2 core)**: NB2, recupero drift e doppio ascolto pesano sulla CPU: accendili solo quando servono davvero (rumore impulsivo, VHF con drift, segnali al limite). Il decoder SD è sempre acceso.
 
 ## FT8 e FT4 in tre tempi
 
@@ -3527,7 +3520,7 @@ Nel registro le righe **NBM decode load level** dicono il gradino (0 = le tue im
 ### Consigli per PC vecchi
 
 - Lascia **Adatta il decoder alla potenza del PC** accesa e la riduzione dei candidati su **Automatica**.
-- Tieni spenti motore sensibile, noise blanker doppio e recupero drift quando non servono.
+- Tieni spenti noise blanker doppio e recupero drift quando non servono.
 - In **Impostazioni › Varie** la casella **Priorità più alta per NBMODES e i suoi decoder** (spenta di serie) mette NBMODES e il decoder sopra il normale e la fase tardiva sotto il normale: una scansione dell'antivirus non fa più arrivare tardi le decodifiche. Su un PC con 2 core o meno sale solo NBMODES, così i programmi CAT non restano senza CPU.
 - Con una radio TCI (SunSDR, ExpertSDR…) **Decodifica › FT8/FT4: decodifica solo dentro il filtro RX della radio** (spenta di serie) cerca i segnali solo dove il filtro della radio lascia passare qualcosa: meno CPU. Attenzione: con un filtro stretto le stazioni fuori non si decodificano. Senza un filtro comunicato dalla radio decodifica come prima.
 - **Vista › Testo con FreeType (meno CPU, dal prossimo avvio)** (accesa di serie, solo Windows) alleggerisce anche il disegno della finestra.
@@ -3537,40 +3530,24 @@ Nel registro le righe **NBM decode load level** dicono il gradino (0 = le tue im
 - Spegnere l'adattamento «perché toglie righe»: senza adattamento, su un PC lento la decodifica arriva tardi e si perdono più QSO di quante righe si guadagnino.
 - Fissare 25% su un PC veloce: perdi qualche riga senza motivo. Su un PC veloce lascia **Automatica**.
 
-## Motore sensibile (sperimentale)
+## Motore sensibile (FT4)
 
 ### A cosa serve
 
-È un terzo motore di decodifica, in aggiunta ai due di sempre. Riprova soltanto i segnali che gli altri non sono riusciti a decodificare, con parametri più sensibili. Nessuna riga di oggi si perde: a motore spento FT8 e FT4 danno esattamente le stesse righe di prima.
+Riprova i segnali FT4 che gli altri decoder non sono riusciti a leggere, con una correzione degli errori più profonda. Nessuna riga di prima si perde.
 
 ### Dove si trova
 
-Blocco di ascolto › **Altro…** › **Motore sensibile (sperimentale)**, oppure **☰ › Decodifica › Motore sensibile (sperimentale)**.
-
-Dalla 1.14 di serie è **automatico** e decide il tempo misurato, non il nome del processore. Si accende dopo 8 decodifiche FT4 di fila finite entro 0,7 secondi. Si spegne appena una arriva tardi (oltre 2 secondi), o dopo due di fila oltre 1,5 secondi; per riaccendersi ne servono allora il doppio, così non oscilla. Vuole la profondità **Profonda**.
-
-Se metti o togli tu la spunta, vale la tua scelta. Per tornare all'automatico: **☰ › Decodifica › Potenza del PC › Motore sensibile FT4: automatico**.
+Dalla 1.19 non c'è niente da accendere: gira da solo quando la profondità è **Profonda**, anche sui PC vecchi. Le voci **Motore sensibile (sperimentale)** e **Motore sensibile FT4: automatico** non ci sono più, e una scelta fatta prima non conta.
 
 ### Come funziona
 
-- **FT8**: dalla 1.14 non fa niente (usava superldpc di Decodium, che è stato tolto).
-- **FT4**: fa un giro in più, con la terza passata OSD anche lontano dalla tua frequenza RX (vicino alla frequenza RX quella passata c'è già).
+- Alla fine della decodifica normale prende i **4 segnali più forti rimasti senza lettura** e riprova solo quelli. Prima rifaceva la ricerca su tutta la banda e costava molto di più.
+- Vicino alla frequenza RX quella correzione profonda c'è già nella decodifica normale.
 - Le sue righe escono con **«?»** e in grigio: sono decodifiche meno sicure, da controllare prima di rispondere.
+- In FT8 non fa niente: lì ci sono la fase tardiva e il passaggio a fase seguita.
 
-Nelle prove: FT4 qualche riga in più ogni mille, ma CPU circa +45%.
-
-### Quando si sospende da solo
-
-Il motore sensibile gira solo se il PC ce la fa. Quando **Adatta il decoder alla potenza del PC** deve alleggerire il decoder (gradino 1 o più), il motore si sospende:
-
-- nella barra di stato il messaggio del regolatore finisce con « · motore sensibile sospeso»;
-- nel registro: «Motore sensibile sospeso: PC al limite», e poi «Motore sensibile ripreso» quando il regolatore torna al gradino 0.
-
-La spunta nella tendina resta: il motore riparte da solo. Quando lo accendi, il regolatore riparte da zero, così il motore ha subito la possibilità di provare. Se spegni l'adattamento al PC, il motore non si sospende mai: su un PC lento è sconsigliato.
-
-**Esempio.** IZ7NLJ lavora in FT8 sui 6 m con segnali al limite durante un'apertura debole. Accende il motore sensibile; ogni tanto compare una riga in grigio con «?». Prima di rispondere guarda se la stessa stazione ricompare nei periodi seguenti.
-
-> **PC vecchio**: in FT8 il costo è piccolo, in FT4 no (+45% di CPU). Su un PC a 2 core in FT4 lascialo spento.
+**Esempio.** IZ7NLJ lavora in FT4 sui 6 m durante un'apertura debole. Ogni tanto compare una riga in grigio con «?». Prima di rispondere guarda se la stessa stazione ricompare nei periodi seguenti.
 
 ## Due prove sperimentali: parte JTDX rc9 e WSJT-X b8 in aggiunta
 
@@ -7608,7 +7585,7 @@ Sui PC vecchi (Windows 7, 4 GB di RAM, 2 core) i sintomi tipici sono: decodifich
 **Cosa puoi fare tu:**
 
 1. Lascia **Decodifica › Potenza del PC › Riduzione dei candidati FT8 (CL) › Automatica (solo quando il PC è al limite)**. Su un PC molto lento puoi fissare 40 % (sulle prove: 13 % di tempo in meno per lo 0,2 % di righe in meno).
-2. Non accendere il **Motore sensibile (sperimentale)** (pannello «Altro…» del blocco di ascolto): da solo si accende soltanto sui PC veloci, e in FT4 costa circa il 45 % di CPU in più. Se lo accendi e il PC non ce la fa, si sospende da solo: nel registro compare la riga «Motore sensibile sospeso» (nella Vista JTDX anche la barra di stato lo dice con « · motore sensibile sospeso»).
+2. Il **Motore sensibile** dell'FT4 non va né acceso né spento: dalla 1.19 riprova solo i 4 segnali migliori rimasti senza lettura e pesa pochissimo.
 3. Lascia accesa **Vista › Testo con FreeType (meno CPU, dal prossimo avvio)** (solo Windows, accesa di serie): disegna i caratteri con molta meno CPU.
 4. Chiudi le finestre che non usi (cluster, chat, mappe, ascolto a banda larga) e gli altri programmi pesanti, come il browser con molte schede.
 5. Con una radio TCI prova **Impostazioni › Radio › «Audio a 12 kHz»**: l'SDR manda un quarto dei dati.
@@ -7617,8 +7594,6 @@ Sui PC vecchi (Windows 7, 4 GB di RAM, 2 core) i sintomi tipici sono: decodifich
 
 ## La TX non parte o si ferma da sola
 
-- **Quanto è sicura una riga (dalla 1.19.0).** Ferma il mouse su una riga FT8 o FT4: il fumetto dice **sicura** (letta per intero dal decoder principale), **buona** (letta dalla fase tardiva, «(L)», o con l'aiuto di quello che già si sapeva, «a1», «a2»…) o **al limite** («?» o «⚠»: controlla prima di rispondere).
-- **I dB dell'FT8 (dalla 1.19.0).** Il decoder multithread mostra gli stessi dB di WSJT-X, entro circa 1 dB fino a +15 e 2 dB sopra. Prima i segnali forti uscivano molto più bassi (un +20 si leggeva intorno allo zero) e i deboli più alti: i rapporti che mandi cambiano di conseguenza.
 Controlla queste cause, dalla più frequente:
 
 | Causa | Cosa si vede | Rimedio |
@@ -7640,8 +7615,10 @@ Controlla queste cause, dalla più frequente:
 
 - **Righe AP che compaiono dopo.** È il filtro a priori: le decodifiche AP più deboli della soglia (di serie −22 dB) restano in ALL.TXT finché una conferma (PSK Reporter o lo stesso messaggio ripetuto) non le fa vedere con **[PSK]** o **[BIS]**. Per vedere subito quelle nuove accendi **Bypass**: escono in grigio con **[BYP]**. Quelle già trattenute si mostrano dalla finestra Benchmark a priori. Le righe per te della stazione del QSO in corso escono sempre subito. Soglia e statistiche in **Strumenti › Prove e confronti › Benchmark a priori**.
 - **Righe con «(L)».** Vengono dalla fase tardiva, che rilegge l'audio durante il periodo dopo. Si cliccano come le altre.
-- **Righe con «?» in grigio.** In FT8/FT4 vengono dal Motore sensibile, se l'hai acceso: sono segnali che gli altri decoder non hanno letto. Un RR73, RRR o 73 col solo «?» chiude il QSO soltanto se è della stazione che stai lavorando e diretto a te. Se fai doppio clic tu su una riga con «?», NBMODES la tratta come una riga sicura; le scelte automatiche la ignorano. Nei modi meteor scatter come FSK441 le righe incerte escono grigie con «?» o «⚠» e non comandano l'auto-sequenza. Controllale prima di rispondere.
+- **Righe con «?» in grigio.** In FT8/FT4 vengono dal Motore sensibile (FT4) e dalla fase tardiva: sono segnali che gli altri decoder non hanno letto. Un RR73, RRR o 73 col solo «?» chiude il QSO soltanto se è della stazione che stai lavorando e diretto a te. Se fai doppio clic tu su una riga con «?», NBMODES la tratta come una riga sicura; le scelte automatiche la ignorano. Nei modi meteor scatter come FSK441 le righe incerte escono grigie con «?» o «⚠» e non comandano l'auto-sequenza. Controllale prima di rispondere.
 - **Righe con «(L)» e «?» (dalla 1.19.0).** La fase tardiva ha letto un nominativo che non è negli elenchi e che non hai sentito nell'ultima ora. Prima la riga si buttava; ora si vede in grigio se il messaggio è di quelli di tutti i giorni, il paese esiste e il locatore sta in quel paese. Può essere una stazione nuova o una decodifica falsa: aspetta di rivederla prima di chiamare. Non fa partire risposte automatiche e non va a PSK Reporter.
+- **Quanto è sicura una riga (dalla 1.19.0).** Ferma il mouse su una riga FT8 o FT4: il fumetto dice **sicura** (letta per intero dal decoder principale), **buona** (letta dalla fase tardiva, «(L)», o con l'aiuto di quello che già si sapeva, «a1», «a2»…) o **al limite** («?» o «⚠»: controlla prima di rispondere).
+- **I dB dell'FT8 (dalla 1.19.0).** Il decoder multithread mostra gli stessi dB di WSJT-X, entro circa 1 dB fino a +15 e 2 dB sopra. Prima i segnali forti uscivano molto più bassi (un +20 si leggeva intorno allo zero) e i deboli più alti: i rapporti che mandi cambiano di conseguenza.
 - **Righe con «⚠».** Col mouse sopra, il fumetto spiega: in FT8/FT4 il controllo delle decodifiche false giudica la riga probabilmente falsa; nei modi meteor scatter a testo una riga con meno di due nominativi spesso è rumore. La riga viene solo segnata, mai tolta.
 
 ## Finestra che non entra nello schermo
@@ -7812,7 +7789,7 @@ Alcune righe di **Attività di Banda** portano un segno che dice quale pezzo le 
 |---|---|
 | **«d»** in fondo (colonna delle annotazioni AP) | recupero del drift, solo FT8, metodo di MadModem (IZ6NNH); il fumetto di **Decodifica › Recupero drift (da 144 MHz)** finisce con «Metodo di MadModem di IZ6NNH» |
 | **«(L)»** nella colonna delle annotazioni AP | fase tardiva FT8/FT4 (due fonti: beta8 e MSHV) |
-| **«?»** in grigio | Motore sensibile (sperimentale), solo FT4: un giro in più dell'OSD |
+| **«?»** in grigio | Motore sensibile, solo FT4: i segnali migliori non letti riprovati con l'OSD |
 | **★** | FSK441: somma dei ping deboli, idea di FSK441-PLUS (GW4WND) |
 | **(W)**, **(M)**, **(WM)** | MSK144 (il segno c'è sempre, qualunque sia la scelta in **Decodifica › Decoder MSK144**): riga trovata dal decoder di WSJT-X, da quello di MSHV o da tutti e due |
 
@@ -7970,9 +7947,8 @@ Due studi, tutti e due su banco, senza cambiare niente in aria di nascosto:
    sintetici e veri. Risultato: di serie **niente cambia**. Da qui è nato il **Motore sensibile (sperimentale)**,
    nel pannello **«Altro…»** del blocco di ascolto. Riprova solo ciò che gli altri
    decoder non hanno trovato: in FT4 con un giro in più dell'OSD (fino alla 1.13.0 anche in FT8, con superldpc). Le sue righe
-   escono con «?». Di serie decide NBMODES dal
-   tempo misurato: si accende se le decodifiche FT4 finiscono presto e si spegne se una arriva tardi. La tua scelta a mano
-   vale sempre; per tornare indietro c'è ☰ › Decodifica › Potenza del PC › **Motore sensibile FT4: automatico**. Il codice del motore è di
+   escono con «?». Dalla 1.19 riprova solo i 4 segnali migliori non
+   letti ed è sempre acceso, senza interruttore. Il codice del motore è di
    IC8TEM. **Non preso:** l'OSD su MSK144 (dava righe false sui ping veri), più
    iterazioni BP (nessun guadagno), scale diverse degli LLR (più righe vere, ma anche righe false nuove).
 

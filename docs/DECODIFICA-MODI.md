@@ -422,7 +422,7 @@ Differenze da FT8: niente decodifiche anticipate; candidati dallo spettro; non c
 scarto i3/n3 di FT8, solo quello del messaggio tutto a zero (`ft4_decode.f90:472`).
 
 In NBMODES: fase tardiva come FT8; motore
-sensibile con un giro OSD in più fuori dalla finestra RX (`ft4_decode.f90:226-233, 455-466`).
+sensibile sempre acceso (voce 918): OSD profondo sui 4 segnali migliori non letti (`ft4_decode.f90`, `note_failed`).
 
 [misura] Banco del 9/12: pieno fino a −15 dB, 14 su 20 a −17 dB, 6 su 20 a −19 dB; 0,2-0,3 s per WAV
 (`docs/BENCHMARK-FINE-PROGETTO.md:26-41`). PC a 8 thread: 0,37 s di CPU, 24 MB (`docs/V89-RISORSE.md:54-59`). [doc]

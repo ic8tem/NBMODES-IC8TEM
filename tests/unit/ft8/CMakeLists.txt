@@ -255,3 +255,13 @@ target_include_directories (test_nbm_ft8_snr PRIVATE ${CMAKE_BINARY_DIR})
 wsjt_link_common_fortran (test_nbm_ft8_snr)
 add_test (NAME test_nbm_ft8_snr COMMAND test_nbm_ft8_snr)
 set_tests_properties (test_nbm_ft8_snr PROPERTIES TIMEOUT 60)
+
+# IC8TEM-Claude (31/12, voce 918): elenco dei segnali FT4 non letti che il motore sensibile riprova
+add_executable (test_nbm_ft4_sens
+  test_nbm_ft4_sens.f90)
+target_include_directories (test_nbm_ft4_sens PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft4_sens)
+target_compile_options (test_nbm_ft4_sens PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft4_sens COMMAND test_nbm_ft4_sens)
+set_tests_properties (test_nbm_ft4_sens PROPERTIES TIMEOUT 60)

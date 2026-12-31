@@ -683,6 +683,7 @@ contains
   end subroutine open_legacy_output
 
   subroutine run_ft4_attempt(options,phase,callback_context,progress)
+    use nbm_srcstat, only: nbm_sens_later
     type(ft4_options), intent(in) :: options
     integer, intent(in) :: phase,progress
     type(decoder_callback_context), intent(in) :: callback_context
@@ -703,6 +704,8 @@ contains
     if(any(session%audio(:72576)/=0)) then
        session%ft4%nknown=0
        session%ft4%only_new=.false.
+       nbm_sens_later=.false.                       ! voce 918
+       if(nbm_blank_enabled()) nbm_sens_later=nbm_blank_copy(session%audio,72576,72576,nb_audio,nb_blk)
        call timer('decft4  ',0)
        call session%ft4%decode(ft4_decoded,session%audio(:72576),options%qso_progress, &
             options%receive_frequency_hz,options%search_low_hz,options%search_high_hz, &
@@ -711,8 +714,8 @@ contains
        ! IC8TEM-Claude (12/12, voce 370, IC8TEM: «prova la proposta 1 su FT4 e Q65»): NB2 «con e senza» come in FT8.
        ! Se nell'audio ci sono impulsi (blocchi da 1,3 ms oltre 5 volte la mediana) un secondo passaggio sulla copia
        ! con gli impulsi azzerati aggiunge solo i messaggi che il primo non aveva. Senza impulsi: nessun passaggio.
-       if(nbm_blank_enabled()) then
-          if(nbm_blank_copy(session%audio,72576,72576,nb_audio,nb_blk)) then
+       if(nbm_sens_later) then
+             nbm_sens_later=.false.
              session%ft4%only_new=.true.
              call timer('ft4nb2  ',0)
              call session%ft4%decode(ft4_decoded,nb_audio(:72576),options%qso_progress, &
@@ -720,7 +723,6 @@ contains
                   options%depth,options%cq_only/=0,options%contest,mycall,hiscall,session%knowledge)
              call timer('ft4nb2  ',1)
              session%ft4%only_new=.false.
-          endif
        endif
     endif
     call set_decode_completion(session%completion,0,session%ft4%decoded,0)
@@ -1695,9 +1697,9 @@ contains
     if(c_associated(session%wspr)) call wspr_reset(session%wspr)
     session%wspr_prepared=.false.
     call reset_pack77_state(session%knowledge)
+    if(allocated(nbm_air_knowledge)) deallocate(nbm_air_knowledge)   ! voce 892
     nbm_hash_loaded=.false.   ! IC8TEM-Claude (12/12): dopo il reset la tabella si ricarica dal disco
     session%input_id=0
-    if(allocated(nbm_air_knowledge)) deallocate(nbm_air_knowledge)   ! voce 892
     session%input_mode=0
     session%input_sample_count=0
     session%input_sample_rate=0
@@ -1718,9 +1720,9 @@ contains
     call session%fst4%destroy()
     if(c_associated(session%wspr)) call wspr_destroy(session%wspr)
     deallocate(session)
+    if(allocated(nbm_air_knowledge)) deallocate(nbm_air_knowledge)   ! voce 892
     nbm_hash_loaded=.false.   ! IC8TEM-Claude (12/12): una sessione nuova ricarica la tabella dal disco
     host_handle=c_null_ptr
-    if(allocated(nbm_air_knowledge)) deallocate(nbm_air_knowledge)   ! voce 892
     status=ok
   end function
 
@@ -2078,9 +2080,9 @@ contains
        endif
     endif
     if(present(legacy_params)) call params_to_request(legacy_params,request)
+    call nbm_disk_begin(request,context%utc,context%again)
     if(request%mode==engine_mode_jt4) then
        if(request%jt4%deep_search/=0) call load_jt4_calls(session%jt4)
-    call nbm_disk_begin(request,context%utc,context%again)
     else if(request%mode==engine_mode_jt65) then
        if(context%clear_average) call session%jt65%clear_averages()
        if(request%jt65%deep_search/=0) then
@@ -2171,19 +2173,5 @@ subroutine run_decoder_engine(id2,params,nfsample,completion,progress_generation
   integer(c_int), intent(in) :: nfsample,progress_generation,attempt_no,valid_samples
   integer(c_int64_t), intent(in) :: input_id,analysis_id
   type(decode_completion_result), intent(out) :: completion
-  integer :: nbm_lu,nbm_ios,nbm_sv
-  logical :: nbm_ex
-  ! IC8TEM-Claude (12/12, voce 391): motore sensibile acceso o spento, scritto dalla GUI prima di ogni
-  ! decodifica (MainWindow::nbmWriteDriftConfig). Senza il file resta il valore di partenza (NBM_SENS, di serie 0).
-  inquire(file=trim(temp_dir)//'/nbm_sens.cfg',exist=nbm_ex)
-  if(nbm_ex) then
-     open(newunit=nbm_lu,file=trim(temp_dir)//'/nbm_sens.cfg',status='old',action='read',iostat=nbm_ios)
-     if(nbm_ios.eq.0) then
-        read(nbm_lu,*,iostat=nbm_ios) nbm_sv
-        if(nbm_ios.ne.0) nbm_sv=0
-        close(nbm_lu)
-        call nbm_sens_set(nbm_sv)
-     endif
-  endif
   call engine_host_decode(id2,params,nfsample,completion,progress_generation,input_id,analysis_id,attempt_no,valid_samples)
 end subroutine
