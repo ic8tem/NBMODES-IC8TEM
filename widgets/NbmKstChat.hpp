@@ -66,6 +66,10 @@ namespace nbm
     void setSettings (KstSettings const&);
     KstSettings const& settings () const {return settings_;}
     void connectToChat ();
+    // IC8TEM-Claude (31/12, voce 875, IC8TEM: «Ricollega da solo»): nominativo cambiato col profilo leggero. Collegati (o in
+    // attesa di riprovare) si esce e si rientra col nominativo nuovo; quello che era scritto e non ancora partito si butta,
+    // uscirebbe col nominativo sbagliato. A chat chiusa si cambiano solo i dati. Vero = si sta ricollegando
+    bool relogin (KstSettings const&);
     void disconnectFromChat ();
     bool isConnected () const;
     void sendChat (QString const& text);     // una riga di chat
@@ -92,6 +96,7 @@ namespace nbm
     bool loggedIn_ {false};
     bool joined_ {false};       // gruppo di chat selezionato
     bool wanted_ {false};
+    int session_ {0};            // voce 875: i comandi rimandati di un collegamento non valgono per quello dopo
     int failures_ {0};
     qint64 connectedMs_ {0};
     QStringList pending_;        // righe date prima del login

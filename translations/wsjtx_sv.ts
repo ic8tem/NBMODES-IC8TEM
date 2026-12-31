@@ -35796,6 +35796,10 @@ av Costantino IC8TEM</translation>
         <translation>VHF och högre, med transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Sänder: ändringen sker av sig själv när sändningen är slut</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Bara den öppna fliken lyssnar. Varje flik behåller sina egna kanaler och moder</translation>
     </message>

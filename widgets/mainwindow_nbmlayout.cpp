@@ -18894,6 +18894,11 @@ void MainWindow::nbmApplyClusterSettings ()
 //     la stazione che spotta dichiara di se': se ha 6 caratteri e CALL3.TXT dice altro, CALL3.TXT si corregge.
 // Login col mio nominativo e SSID -7 (LIVETROPOVHF usa lo stesso cluster col nominativo senza SSID: i due non si scalzano);
 // collegamento atteso 60 s e nuovi tentativi da 60 s in su.
+QString MainWindow::nbmDm4xLogin () const
+{
+  return m_settings->value ("NBM/Dm4x/Login", Radio::base_callsign (m_config.my_callsign ()) + QStringLiteral ("-7")).toString ();
+}
+
 void MainWindow::nbmDm4xApply (bool on)
 {
   if (!m_nbmDm4x) return;
@@ -18904,7 +18909,7 @@ void MainWindow::nbmDm4xApply (bool on)
   if (!on) {m_nbmDm4x->disconnectFromCluster (); return;}
   nbm::ClusterSettings cs;
   cs.server = m_settings->value ("NBM/Dm4x/Server", QStringLiteral ("dm4x.ddns.net:8500")).toString ();
-  cs.callsign = m_settings->value ("NBM/Dm4x/Login", Radio::base_callsign (m_config.my_callsign ()) + QStringLiteral ("-7")).toString ();
+  cs.callsign = nbmDm4xLogin ();
   cs.autoReconnect = true;
   cs.connectTimeoutS = 60;
   m_nbmDm4x->setSettings (cs);
@@ -24117,9 +24122,29 @@ void MainWindow::nbmSetupKst ()
   m_nbmChatMenu->addAction (set);
 }
 
+// IC8TEM-Claude (31/12, voce 875, IC8TEM: «Ricollega da solo»): dopo un cambio di nominativo dal profilo leggero la chat KST e
+// DM4X restavano dentro col nominativo di prima. Il cluster lo fa gia' (voce 792). Nessun messaggio parte da solo
+void MainWindow::nbmChatsFollowCall ()
+{
+  if (m_nbmKst && m_nbmKst->settings ().callsign != m_config.my_callsign ())
+    {
+      if (m_nbmKst->relogin (nbmKstSettingsNow ()) && m_nbmKstWin) m_nbmKstWin->setState (tr ("connecting…"));
+    }
+  if (m_nbmDm4x && m_nbmDm4x->property ("nbmWanted").toBool () && m_nbmDm4x->settings ().callsign != nbmDm4xLogin ())
+    {
+      LOG_INFO ("Rete: DM4X: nominativo cambiato, rientro come " << nbmDm4xLogin ().toStdString ());
+      nbmDm4xApply (false);
+      nbmDm4xApply (true);
+    }
+}
+
 void MainWindow::nbmKstApplySettings ()
 {
-  if (!m_nbmKst) return;
+  if (m_nbmKst) m_nbmKst->setSettings (nbmKstSettingsNow ());
+}
+
+nbm::KstSettings MainWindow::nbmKstSettingsNow ()
+{
   nbm::KstSettings s;
   s.server = m_settings->value ("NBM/KST/Server", "www.on4kst.info:23000").toString ();
   s.callsign = m_config.my_callsign ();
@@ -24129,7 +24154,7 @@ void MainWindow::nbmKstApplySettings ()
   s.qth = m_config.my_grid ();
   if (nbm::keychain::available ())
     s.password = nbm::keychain::load ("NBMODES-KST", s.callsign);
-  m_nbmKst->setSettings (s);
+  return s;
 }
 
 // costruisce le righe della tabella stazioni: distanza/azimuth dal mio QTH e indicatori

@@ -4297,6 +4297,7 @@ Ci sono due modi di lavorare:
 
 - **un solo slot (in fila)**: un QSO alla volta; finito uno, si risponde al primo della coda. Va in FT8, in FT4 e nel Q65 Pile-up;
 - **più slot simultanei** (solo **FT8**): fino a 5 QSO nello stesso periodo, ognuno sulla sua frequenza audio, come il Fox di WSJT-X. L'idea è uguale a quella di **Hristo, LZ2HV** in MSHV.
+  Se porti gli slot a uno con dei QSO aperti (dalla 1.19.0), chi ti ha già confermato riceve prima il suo RR73, uno per trasmissione; gli altri tornano in coda.
 
 Usala quando fai CQ. Per chiamare tu le stazioni (W&P) usa invece la **Caccia W&P+**: le due funzioni non stanno accese insieme.
 

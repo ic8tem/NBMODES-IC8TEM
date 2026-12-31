@@ -513,6 +513,43 @@ namespace nbm
         }));
     }
 
+    // IC8TEM-Claude (31/12, voce 884, IC8TEM: «prima l'RR73»): slot portati a uno (numero o sblocco) con QSO aperti negli slot.
+    // Prima si passava subito alla risposta in fila e chi aveva gia' mandato R+rapporto restava senza RR73 e fuori dal log.
+    // Vero = gli slot si svuotano ancora, un messaggio per volta: mai due segnali con un solo slot permesso. A frequenza
+    // cambiata no: l'RR73 andrebbe dove l'altro non ascolta
+    inline bool slotsDraining (int allowed, int slotsInUse, quint64 dial, quint64 slotsDial)
+    {
+      return allowed <= 1 && slotsInUse > 0 && dial != 0 && dial == slotsDial;
+    }
+
+    // voce 884: chi aspetta ancora il rapporto lascia lo slot e torna in coda col punto a cui era; restano gli RR73
+    template <class Slot, class Entry>
+    int drainReports (QList<Slot>& slotList, QList<Entry>& queue)
+    {
+      int moved = 0;
+      for (int i = 0; i < slotList.size ();)
+        {
+          auto const& sl = slotList[i];
+          if (sl.state != 0) {++i; continue;}
+          auto e = sl.entry;
+          e.sent = sl.sent;
+          e.rcvd = sl.rcvd;
+          e.rFirst = sl.rFirst;
+          e.tx1 = sl.tx1;
+          e.answered = sl.answered;
+          if (e.grid.isEmpty ()) e.grid = sl.grid;
+          auto const& name = sl.call;
+          if (!name.isEmpty () && std::none_of (queue.cbegin (), queue.cend (), [&name] (Entry const& q) {return q.call == name;}))
+            {
+              e.call = name;
+              queue << e;
+              ++moved;
+            }
+          slotList.removeAt (i);
+        }
+      return moved;
+    }
+
     // «rispondi subito» con gli slot: la stazione va in cima alla coda (e la pulizia dei 16 periodi non la tocca)
     template <class Entry>
     void promoteToTop (QList<Entry>& q, int row, qint64 nowMs)

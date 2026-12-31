@@ -35812,6 +35812,10 @@ Costantino IC8TEM tarafından</translation>
         <translation>VHF ve üstü, transverter ile</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Gönderim sürüyor: değişiklik gönderim bitince kendiliğinden başlar</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Yalnızca açık sekme dinler. Her biri kendi kanallarını ve modlarını saklar</translation>
     </message>

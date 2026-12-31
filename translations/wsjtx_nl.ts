@@ -35489,6 +35489,10 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <translation>VHF en hoger, met transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Bezig met zenden: de wijziging gaat vanzelf in als de uitzending eindigt</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Alleen het geopende tabblad luistert. Elk tabblad bewaart zijn eigen kanalen en modes</translation>
     </message>

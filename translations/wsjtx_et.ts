@@ -35846,6 +35846,10 @@ autor Costantino IC8TEM</translation>
         <translation>VHF ja kõrgemad, transverteriga</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Saatmine käib: muudatus rakendub ise, kui saatmine lõpeb</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Kuulab ainult avatud vahekaart. Igaüks hoiab oma kanaleid ja režiime</translation>
     </message>

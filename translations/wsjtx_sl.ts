@@ -35641,6 +35641,10 @@ Costantino IC8TEM</translation>
         <translation>VHF in višje, s transverterjem</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Oddajanje poteka: sprememba se izvede sama, ko se oddajanje konča</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Posluša samo odprti zavihek. Vsak ohrani svoje kanale in načine</translation>
     </message>

@@ -35719,6 +35719,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>УКХ і вище, з трансвертером</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Триває передача: зміна набуде чинності сама, коли передача закінчиться</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Слухає лише відкрита вкладка. Кожна зберігає свої канали та режими</translation>
     </message>

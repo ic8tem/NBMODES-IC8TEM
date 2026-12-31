@@ -35489,6 +35489,10 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <translation>VHF og ofar, með transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Sending í gangi: breytingin tekur gildi af sjálfu sér þegar sendingu lýkur</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Aðeins opni flipinn hlustar. Hver flipi heldur sínum rásum og mótunum</translation>
     </message>

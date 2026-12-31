@@ -35980,6 +35980,10 @@ Fájl › Beállítások › Frekvenciák lapról jön (kattintson ide a megnyit
         <translation>VHF és feljebb, transzverterrel</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Adás folyamatban: a váltás magától megtörténik, amikor az adás véget ér</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Csak a megnyitott lap figyel. Mindegyik megőrzi a saját csatornáit és üzemmódjait</translation>
     </message>

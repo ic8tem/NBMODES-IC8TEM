@@ -35489,6 +35489,10 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
         <translation>VHF اور اوپر، ٹرانسورٹر کے ساتھ</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>ترسیل جاری ہے: ترسیل ختم ہونے پر تبدیلی خود بخود شروع ہو جائے گی</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>صرف کھلا ٹیب سنتا ہے۔ ہر ایک اپنے چینل اور موڈ محفوظ رکھتا ہے</translation>
     </message>

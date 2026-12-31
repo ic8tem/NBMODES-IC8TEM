@@ -35489,6 +35489,10 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <translation>VHF og høyere, med transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Sender: endringen skjer av seg selv når sendingen er ferdig</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Bare den åpne fanen lytter. Hver fane beholder sine egne kanaler og moder</translation>
     </message>

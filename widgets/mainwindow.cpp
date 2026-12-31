@@ -5490,6 +5490,7 @@ void MainWindow::nbmProfApplyStation ()
   pskSetLocal (nominalRxBand ());
   if (m_nbmPsk) m_nbmPsk->setMyCall (m_config.my_callsign ());   // PSKReporter «chi mi sente»
   nbmApplyClusterSettings ();   // voce 792: il DX cluster rientra col nominativo del profilo, e gli spot escono con quello
+  nbmChatsFollowCall ();   // voce 875
   // i messaggi Tx col nominativo e il locatore nuovi, anche il CQ (Tx6) a DX vuoto (e quello di FSK441)
   m_lastCallsign.clear ();
   if (ui->dxCallEntry->text ().trimmed ().isEmpty ()) genCQMsg ();

@@ -36838,6 +36838,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>VHF 及以上，使用变频器</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>正在发射：发射结束后更改会自动生效</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>只有打开的标签页在接收。每个标签页保留自己的频道和模式</translation>
     </message>

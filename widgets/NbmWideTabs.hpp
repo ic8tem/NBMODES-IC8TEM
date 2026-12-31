@@ -26,6 +26,9 @@ namespace nbm
     void setLoHz (double hz);
     void setClash (QString const& text);     // vuoto: la linguetta ascolta
     QString clash () const;
+    // IC8TEM-Claude (31/12, voce 883, IC8TEM: «avviso e cambio a fine trasmissione»): linguetta o canali cambiati durante la TX.
+    // Il cambio aspetta la fine della trasmissione, e finche' aspetta la finestra lo dice
+    void setWaiting (bool on);
     double typedLoHz () const;               // come loHz, qualunque linguetta sia aperta
     void setMap65Status (bool asked, bool receiving, QString const& receiver, double centreHz);
     // attacco per la voce 820: la linguetta MSK144 compare solo quando il suo motore c'e'
@@ -41,6 +44,7 @@ namespace nbm
     QWidget * map65_;
     QLabel * map65Text_;
     QLabel * clash_;
+    QLabel * waiting_;
     QWidget * msk144_ {nullptr};
   };
 }

@@ -3873,6 +3873,7 @@ There are two ways of working:
 
 - **one slot (in line)**: one QSO at a time; when one is over, it answers the first in the queue. It works in FT8, in FT4 and in Q65 Pile-up;
 - **several simultaneous slots** (**FT8** only): up to 5 QSOs in the same period, each on its own audio frequency, like the WSJT-X Fox. The idea is the same as **Hristo, LZ2HV**'s in MSHV.
+  If you bring the slots down to one with QSOs still open (from 1.19.0), whoever has already confirmed gets the RR73 first, one per transmission; the others go back to the queue.
 
 Use it when you call CQ. To call stations yourself (W&P) use **Hunt W&P+** instead: the two functions cannot be on together.
 

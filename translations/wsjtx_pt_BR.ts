@@ -35864,6 +35864,10 @@ por Costantino IC8TEM</translation>
         <translation>VHF e acima, com transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Transmitindo: a mudança acontece sozinha quando a transmissão terminar</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Só a aba aberta escuta. Cada uma guarda seus próprios canais e modos</translation>
     </message>

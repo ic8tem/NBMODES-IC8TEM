@@ -35495,6 +35495,10 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <translation>VHF ir aukščiau, su transverteriu</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Siunčiama: pakeitimas įsigalios pats, kai siuntimas baigsis</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Klauso tik atidaryta kortelė. Kiekviena išlaiko savo kanalus ir režimus</translation>
     </message>

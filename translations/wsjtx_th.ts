@@ -35483,6 +35483,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>VHF ขึ้นไป พร้อม Transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>กำลังส่ง: การเปลี่ยนจะเริ่มเองเมื่อส่งเสร็จ</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>เฉพาะแท็บที่เปิดอยู่เท่านั้นที่รับฟัง แต่ละแท็บเก็บช่องและโหมดของตัวเอง</translation>
     </message>

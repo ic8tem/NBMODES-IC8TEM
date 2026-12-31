@@ -35483,6 +35483,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>VHF 이상, 트랜스버터 사용</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>송신 중: 송신이 끝나면 변경이 자동으로 적용됩니다</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>열린 탭만 수신합니다. 탭마다 고유한 채널과 모드를 유지합니다</translation>
     </message>

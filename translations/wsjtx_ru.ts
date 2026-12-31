@@ -36025,6 +36025,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>УКВ и выше, с трансвертером</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Идёт передача: изменение вступит в силу само, когда передача закончится</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Слушает только открытая вкладка. Каждая хранит свои каналы и режимы</translation>
     </message>

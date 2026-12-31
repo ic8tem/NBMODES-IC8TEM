@@ -35489,6 +35489,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>VHF και πάνω, με transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Εκπομπή σε εξέλιξη: η αλλαγή γίνεται μόνη της όταν τελειώσει η εκπομπή</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Ακούει μόνο η ανοιχτή καρτέλα. Κάθε μία κρατά τα δικά της κανάλια και modes</translation>
     </message>

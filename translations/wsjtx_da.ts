@@ -37113,6 +37113,10 @@ Fil › Indstillinger › Frekvenser (klik her for at åbne den).</translation>
         <translation>VHF og højere, med transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Sender: ændringen sker af sig selv, når udsendelsen slutter</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Kun den åbne fane lytter. Hver fane beholder sine egne kanaler og modes</translation>
     </message>

@@ -1439,7 +1439,21 @@ void MainWindow::nbmMaRefresh ()
 // Slot simultanei (M1/M2): come il Fox di WSJT-X, piu' QSO nello stesso periodo, ognuno sulla sua frequenza
 // audio (60 Hz l'uno dall'altro), in un'onda sola. Senza sblocco valgono i limiti di LZ2HV.
 
+// voce 884: con gli slot appena portati a uno e QSO ancora aperti negli slot vale ancora il passo a slot (2), finche' gli RR73
+// sono partiti; quanti segnali vanno in aria lo dice nbmMaSlotsAllowed
 int MainWindow::nbmMaSlotsEffective () const
+{
+  int const n = nbmMaSlotsAllowed ();
+  return nbmMaDraining (n) ? 2 : n;
+}
+
+bool MainWindow::nbmMaDraining (int allowed) const
+{
+  return m_nbmMaOn && m_mode == "FT8"
+    && nbm::ma::slotsDraining (allowed, m_nbmMaSlots.size (), m_operatingFrequency.rx (), m_nbmMaMultiDial);
+}
+
+int MainWindow::nbmMaSlotsAllowed () const
 {
   if (!m_nbmMaOn || m_mode != "FT8") return 1;
   if (m_nbmFt8Activity && m_nbmFt8Activity->isChecked ()) return 1;          // FT8 Activity: un solo slot
@@ -1494,7 +1508,9 @@ bool MainWindow::nbmMaMultiStep ()
       nbmMaRefresh ();
       return true;
     }
-  int const nmax = nbmMaSlotsEffective ();
+  int const nmax = nbmMaSlotsAllowed ();
+  bool const draining = nbmMaDraining (nmax);   // voce 884
+  if (!draining) m_nbmMaMultiDial = m_operatingFrequency.rx ();
   auto const my = m_config.my_callsign ();
   nbmTxSwitchMaNotSent ();   // voce 555
   // 1) avanzamento degli slot con quello che e' arrivato nel periodo
@@ -1527,6 +1543,13 @@ bool MainWindow::nbmMaMultiStep ()
           m_nbmMaSlots.removeAt (i);
           break;
         }
+    }
+  if (draining)   // voce 884
+    {
+      int const moved = nbm::ma::drainReports (m_nbmMaSlots, m_nbmMaQueue);
+      if (firstRun || moved)
+        LOG_INFO ("MULTI ANSWER slot portati a uno: " << moved << " al rapporto tornati in coda, " << m_nbmMaSlots.size ()
+                  << " da chiudere con l'RR73, poi si risponde in fila");
     }
   // voce 694: finite le ripetizioni a chi ha cliccato l'operatore, senza altri QSO in corso ne' altre stazioni cliccate, la TX
   // si ferma come a Multi Answer spenta; con «poi CQ» si va avanti con la coda e il CQ
@@ -1567,7 +1590,7 @@ bool MainWindow::nbmMaMultiStep ()
     }
   // revisione 4/12: chi ha gia' avuto l'RR73 e aspetta solo la chiusura (alla passata finale) non trasmette
   // piu' nulla: non occupa posto, cosi' il prossimo della coda parte gia' dalla prima passata
-  while (nbm::ma::busySlots (m_nbmMaSlots, m_nbmMaPeriod) < nmax && !m_nbmMaQueue.isEmpty ())
+  while (!draining && nbm::ma::busySlots (m_nbmMaSlots, m_nbmMaPeriod) < nmax && !m_nbmMaQueue.isEmpty ())
     {
       int const best = nbm::ma::pickNext (m_nbmMaQueue, answerable);   // voce 694: prima chi ha scelto l'operatore
       if (best < 0) break;   // in coda resta solo chi trasmette nel mio periodo

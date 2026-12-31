@@ -35873,6 +35873,10 @@ por Costantino IC8TEM</translation>
         <translation>VHF e acima, com transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Em emissão: a mudança faz-se sozinha quando a emissão terminar</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Só o separador aberto escuta. Cada um guarda os seus canais e modos</translation>
     </message>

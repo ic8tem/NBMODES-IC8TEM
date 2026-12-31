@@ -52,6 +52,7 @@ namespace
     QString since;
     bool answered {false};
     bool bye {false};
+    Entry entry;                       // voce 884
   };
 
   Entry entry (QString const& call, int score, qint64 ms, int first = -1)
@@ -83,6 +84,7 @@ namespace
     int tries {4};
     bool smsg {true};
     bool txFirst {false};
+    bool drain {false};                // voce 884: slot portati a uno
     QList<Entry> queue;
     QList<Slot> slots_;
     QHash<QString, qint64> logged;     // m_nbmMaLogged
@@ -105,8 +107,9 @@ namespace
             case nbm::ma::SlotStep::NoAnswer: noAnswer << sl.call; slots_.removeAt (i); break;
             }
         }
+      if (drain) nbm::ma::drainReports (slots_, queue);
       auto const answerable = [this] (Entry const& q) {return nbm::ma::answerable (q.first, txFirst);};
-      while (nbm::ma::busySlots (slots_, period) < nmax && !queue.isEmpty ())
+      while (!drain && nbm::ma::busySlots (slots_, period) < nmax && !queue.isEmpty ())
         {
           int const best = nbm::ma::pickBest (queue, answerable);
           if (best < 0) break;
@@ -1137,6 +1140,32 @@ private slots:
     QCOMPARE (nbm::ma::qsoMessages (one), 1);
     L onlyCq {{cq, 1560}};
     QCOMPARE (nbm::ma::qsoMessages (onlyCq), 0);   // non e' un CQ
+  }
+
+  // voce 884: slot portati a uno con due RR73 da mandare e uno ancora al rapporto
+  void slotsReducedSendRr73First ()
+  {
+    MapSim m;
+    m.nmax = 1;
+    Slot a; a.call = "JA1AAA"; a.sent = "-10"; a.answered = true;
+    Slot b; b.call = "K1BBB"; b.sent = "-12"; b.answered = true;
+    Slot c; c.call = "VK2CCC"; c.sent = "-07"; c.entry.call = "VK2CCC"; c.entry.line = "riga";
+    m.slots_ << a << b << c;
+    QVERIFY (nbm::ma::slotsDraining (1, 3, 14090000, 14090000));
+    QVERIFY (!nbm::ma::slotsDraining (2, 3, 14090000, 14090000));   // bastano gli slot: passo normale
+    QVERIFY (!nbm::ma::slotsDraining (1, 0, 14090000, 14090000));   // niente da chiudere: subito in fila
+    QVERIFY (!nbm::ma::slotsDraining (1, 3, 21090000, 14090000));   // altra banda: nessun RR73 li'
+    m.drain = true;
+    m.queue << entry ("OK1DDD", 10, kT0);
+    QCOMPARE (m.step ("120030", {{"JA1AAA", "R-11"}, {"K1BBB", "R-05"}}), (QStringList {"JA1AAA IC8TEM RR73"}));
+    QCOMPARE (m.logBook, (QStringList {"JA1AAA"}));      // l'altro si registra quando parte il suo
+    QCOMPARE (m.queue.size (), 2);                       // nessuno entra in uno slot, VK2CCC e' tornato in coda
+    QCOMPARE (m.queue.last ().call, QString {"VK2CCC"});
+    QCOMPARE (m.queue.last ().sent, QString {"-07"});    // col rapporto gia' mandato
+    QCOMPARE (m.step ("120100", {}), (QStringList {"K1BBB IC8TEM RR73"}));
+    QCOMPARE (m.logBook, (QStringList {"JA1AAA", "K1BBB"}));
+    QVERIFY (m.step ("120130", {}).isEmpty ());
+    QVERIFY (m.slots_.isEmpty ());                       // da qui si risponde in fila
   }
 
   void rr73BeyondSlotsLoggedWithoutTx ()

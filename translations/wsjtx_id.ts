@@ -35483,6 +35483,10 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <translation>VHF ke atas, dengan transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Sedang memancar: perubahan berjalan sendiri saat pancaran selesai</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Hanya tab yang terbuka yang mendengarkan. Masing-masing menyimpan kanal dan modenya sendiri</translation>
     </message>

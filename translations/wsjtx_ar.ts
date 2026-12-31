@@ -35513,6 +35513,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>VHF وما فوق، مع مبدّل</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>جارٍ الإرسال: يبدأ التغيير تلقائيًا عند انتهاء الإرسال</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>التبويب المفتوح فقط هو الذي يستمع. لكل تبويب قنواته وأنماطه الخاصة</translation>
     </message>

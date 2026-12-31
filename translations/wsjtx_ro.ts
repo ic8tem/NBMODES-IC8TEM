@@ -35495,6 +35495,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <translation>VHF și mai sus, cu transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Se emite: schimbarea pornește singură când se termină emisia</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Ascultă doar fila deschisă. Fiecare își păstrează canalele și modurile</translation>
     </message>

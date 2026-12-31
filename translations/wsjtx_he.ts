@@ -35489,6 +35489,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>VHF ומעלה, עם transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>בשידור: השינוי יתבצע מעצמו כשהשידור יסתיים</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>רק הלשונית הפתוחה מאזינה. כל אחת שומרת את הערוצים והאופנים שלה</translation>
     </message>

@@ -191,7 +191,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
-namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class WideFeeds; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
+namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class WideFeeds; class KstChat; class KstDialog; struct KstUser; struct KstSettings; struct KstStationRow;}
 namespace nbm {namespace livecq {class Sender; class Reader;}}   // voci 811 e 824
 class QLocalServer;
 namespace nbm {class LotwAuto; class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow; class Map65Window;}
@@ -1912,6 +1912,9 @@ private:
     NbmMaEntry entry;      // voce 695: com'era in coda, per rimettercelo se un clic gli toglie lo slot
   };
   QList<NbmMaSlot> m_nbmMaSlots;
+  int nbmMaSlotsAllowed () const;          // voce 884: segnali permessi adesso
+  bool nbmMaDraining (int allowed) const;  // voce 884: slot portati a uno, partono ancora gli RR73
+  quint64 m_nbmMaMultiDial {0};            // voce 884: frequenza della radio all'ultimo passo a piu' slot
   int nbmMaSlotLimit (NbmMaSlot const& sl) const;   // voce 694: chiamate al massimo, da mostrare
   bool m_nbmMaCqAfterQso {false};   // 4/12 collaudo passo 4: QSO seriale chiuso dalla MA, a coda vuota si torna in CQ con la TX
   quint64 m_nbmMaCqDial {0};         // frequenza della radio a quel QSO: cambiata la banda, niente CQ automatico
@@ -2289,6 +2292,8 @@ private:
   nbm::ClusterClient * m_nbmCluster {nullptr};   // G4 popup 5, 10, 11
   nbm::ClusterClient * m_nbmDm4x {nullptr};      // IC8TEM-Claude (8/12): cluster PSKReporter DM4X (sottolineature gialle, CALL3)
   void nbmDm4xApply (bool on);
+  QString nbmDm4xLogin () const;
+  void nbmChatsFollowCall ();   // voce 875: KST e DM4X rientrano col nominativo nuovo
   nbm::DxSummit * m_nbmDxSummit {nullptr};       // IC8TEM-Claude (4/12, JTDX-2): spot su DXSummit, creato al primo uso
 
   // 1.1.1 (bozzetto approvato 2/12 10:56): 5 nuove funzioni con interfaccia
@@ -2347,6 +2352,7 @@ private:
   void nbmKstWindow ();
   void nbmKstSettings ();
   void nbmKstApplySettings ();
+  nbm::KstSettings nbmKstSettingsNow ();
   QString nbmKstVhfRoom ();            // 4/12: stanza ON4KST scelta dall'operatore (50 MHz e su), numerazione vera
   QString nbmKstRoomForBand ();        // 4/12: stanza per la banda attuale (160/80 m -> Low Band), vuota = chat spenta
   QString m_nbmKstRoom;                // stanza della connessione in corso

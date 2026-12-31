@@ -115,7 +115,9 @@ void MainWindow::nbmWideSdrConfig (QVariantMap& c)
 // ricevitore non si apre e non si chiude durante la TX (voce 634): quello che si e' chiesto intanto si fa appena finisce
 void MainWindow::nbmWideTick ()
 {
-  if (!m_nbmWide || m_closing || !nbmIqOutMayChange ()) return;
+  if (!m_nbmWide || m_closing) return;
+  m_nbmWide->tabs ()->setWaiting (m_nbmWideApply && !nbmIqOutMayChange ());   // voce 883
+  if (!nbmIqOutMayChange ()) return;
   if (m_nbmSdrBackend == QLatin1String ("extio") && nbm::extioCenterIsRadio (m_nbmSdrStat.label)) m_nbmWideRadioDll = m_nbmSdrDevice;
   if (m_nbmWide->isVisible ())
     {

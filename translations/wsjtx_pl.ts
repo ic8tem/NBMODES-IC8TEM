@@ -36386,6 +36386,10 @@ Plik › Ustawienia › Częstotliwości (kliknij tutaj, aby otworzyć).</transl
         <translation>VHF i wyżej, z transwerterem</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Trwa nadawanie: zmiana nastąpi sama po zakończeniu nadawania</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Nasłuchuje tylko otwarta karta. Każda zachowuje własne kanały i emisje</translation>
     </message>

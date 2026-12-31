@@ -36263,6 +36263,10 @@ Fitxer › Configuració › Freqüències (fes clic aquí per obrir-la).</trans
         <translation>VHF i superiors, amb transvertidor</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>En transmissió: el canvi comença sol quan acaba la transmissió</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Només escolta la pestanya oberta. Cadascuna guarda els seus canals i modes</translation>
     </message>

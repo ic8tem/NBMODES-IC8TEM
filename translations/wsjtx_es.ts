@@ -37169,6 +37169,10 @@ Archivo › Ajustes › Frecuencias (haz clic aquí para abrirlo).</translation>
         <translation>VHF y superiores, con transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Transmitiendo: el cambio se hace solo cuando termina la transmisión</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Solo escucha la pestaña abierta. Cada una guarda sus canales y sus modos</translation>
     </message>

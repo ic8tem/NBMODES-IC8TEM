@@ -35840,6 +35840,10 @@ autor Costantino IC8TEM</translation>
         <translation>VHF i više, s transverterom</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Odašiljanje u tijeku: promjena kreće sama kad odašiljanje završi</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Sluša samo otvorena kartica. Svaka čuva svoje kanale i modove</translation>
     </message>

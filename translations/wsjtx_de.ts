@@ -36288,6 +36288,10 @@ Datei › Einstellungen › Frequenzen (hier klicken zum Öffnen).</translation>
         <translation>VHF und höher, mit Transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Sendung läuft: die Änderung erfolgt von selbst, wenn die Sendung endet</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Nur der offene Reiter empfängt. Jeder behält seine eigenen Kanäle und Betriebsarten</translation>
     </message>

@@ -35537,6 +35537,10 @@ no Costantino IC8TEM</translation>
         <translation>VHF un augstāk, ar transverteru</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Notiek raidīšana: izmaiņa sāksies pati, kad raidīšana beigsies</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Klausās tikai atvērtā cilne. Katra saglabā savus kanālus un režīmus</translation>
     </message>

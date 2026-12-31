@@ -113,9 +113,23 @@ namespace nbm
     openServer (settings_.server);
   }
 
+  bool KstChat::relogin (KstSettings const& s)
+  {
+    pending_.clear ();
+    bool const again = wanted_;
+    if (again) disconnectFromChat ();
+    setSettings (s);
+    if (!again) return false;
+    LOG_INFO ("Chat KST: nominativo cambiato, rientro come " << s.callsign);
+    connectToChat ();
+    return true;
+  }
+
   void KstChat::openServer (QString const& hostPort)
   {
+    ++session_;
     socket_->abort ();
+    retry_->stop ();   // voce 875: chiudere il collegamento di prima faceva partire un tentativo che 30 s dopo troncava questo
     buffer_.clear ();
     loggedIn_ = false;
     joined_ = false;
@@ -210,8 +224,8 @@ namespace nbm
         buffer_.clear ();
         Q_EMIT stateChanged (tr ("logging in as %1").arg (settings_.callsign));
         // selezione del gruppo e comandi di avvio poco dopo la password (prompt non garantiti)
-        QTimer::singleShot (2500, this, [this] {
-            if (!isConnected ()) return;
+        QTimer::singleShot (2500, this, [this, session = session_] {
+            if (!isConnected () || session != session_) return;
             if (!settings_.chatGroup.trimmed ().isEmpty ()) socket_->write (settings_.chatGroup.trimmed ().toLatin1 () + "\r\n");
             if (!settings_.name.trimmed ().isEmpty ()) socket_->write (QString {"/name %1\r\n"}.arg (settings_.name.trimmed ()).toUtf8 ());
             if (!settings_.qth.trimmed ().isEmpty ()) socket_->write (QString {"/qth %1\r\n"}.arg (settings_.qth.trimmed ()).toUtf8 ());

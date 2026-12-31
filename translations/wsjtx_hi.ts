@@ -35489,6 +35489,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>VHF और ऊपर, ट्रांसवर्टर के साथ</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>प्रसारण जारी है: प्रसारण समाप्त होने पर बदलाव अपने आप लागू होगा</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>केवल खुला टैब सुनता है। हर टैब अपने चैनल और मोड रखता है</translation>
     </message>

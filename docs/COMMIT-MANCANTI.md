@@ -19,15 +19,15 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[DA FARE] 872**, ricezione da KiwiSDR: niente spot a PSK Reporter.
 - **[DA FARE] 873**, «IZ0DZX JN61FW»: il paese viene dal nominativo (seguito della 844).
 - **[1.19, FATTA il 31/12] 874**, riquadro rosso: gli avvisi a turno, «1 di 2», nessuno va perso (comprende la 594).
-- **[DA FARE] 875**, cambio del profilo leggero: chat KST e DM4X si ricollegano da sole col nominativo nuovo, senza mandare messaggi.
-- **[DA FARE] 876**, Test CAT e poi Annulla: la radio di prima si ricollega da sola (la 592). Il Monitor che si riaccende al ritorno della radio resta «come oggi»: quel punto della 591 è chiuso.
-- **[DA FARE] 877**, Fox: la risposta debole di chi è già in QSO passa subito (la 701).
+- **[1.19, FATTA il 31/12, non provata in rete] 875**, cambio del profilo leggero: chat KST e DM4X si ricollegano da sole col nominativo nuovo, senza mandare messaggi.
+- **[GIÀ FATTA il 22/12 con la 592, `test_nbm_reconnect`] 876**, Test CAT e poi Annulla: la radio di prima si ricollega da sola (la 592). Il Monitor che si riaccende al ritorno della radio resta «come oggi»: quel punto della 591 è chiuso.
+- **[GIÀ FATTA il 23/12 con la 701] 877**, Fox: la risposta debole di chi è già in QSO passa subito (la 701).
 - **[DA FARE] 878**, importazione dei colori da JTDX: il verde di serie si corregge nei temi scuri. **879**, «Colori di serie» uguali alla prima installazione.
 - **[DA FARE] 880**, vista JTDX stretta: resta il livello audio.
 - **[DA FARE] 881**, importazione da Log4OM senza banda: si ricava dalla frequenza; senza frequenza il QSO si salta e si conta.
 - **[DA FARE] 882**, configurazioni di WSJT-X importate come profili completi, scelte da un elenco.
-- **[DA FARE] 883**, linguetta della banda larga cambiata in TX: avviso, e cambio da solo a fine trasmissione.
-- **[DA FARE] 884**, slot ridotti con un RR73 ancora da mandare: prima l'RR73, poi scendono (il caso XFAIL di `test_nbm_multianswer_sim`).
+- **[1.19, FATTA il 31/12, non provata con l'SDR vero] 883**, linguetta della banda larga cambiata in TX: avviso, e cambio da solo a fine trasmissione.
+- **[1.19, FATTA il 31/12, non provata in aria] 884**, slot ridotti con un RR73 ancora da mandare: prima l'RR73, poi scendono (il caso XFAIL di `test_nbm_multianswer_sim`).
 - **[DA FARE] 885**, registro dettagliato scritto a gruppi ogni 2 secondi, errori e avvisi subito (la E1).
 - **[STUDIO] 886**, meno righe di codice; **887**, CPU, GPU e RAM («prepara le ottimizzazioni di righe di codice, oltre alle ottimizzazioni di cpu gpu ram»): prima lo studio `docs/STUDIO-886-887-OTTIMIZZAZIONI.md`, poi un pezzo per volta, con prove e misure prima e dopo.
 
@@ -66,8 +66,6 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[1.19, FATTA] 912**, passo veloce (BP): continua solo se sta migliorando, si ferma prima se è inutile; se fallisce si ripete con pesi diversi prima del passo profondo.
 - **[1.19, FATTA] 913**, secondo tentativo che pesa meno i pezzi coperti da scariche o da altri segnali, e di più i momenti forti (QSB).
 - **[1.19, FATTA, da provare in aria] 914**, DX in QSO: confronto diretto col segnale delle risposte possibili (rapporto, RR73, 73), sigla AP e «?» se al limite. Può mandare avanti il QSO solo sopra una soglia severa, ricavata dalle misure.
-- **[DA FARE] 915**, nominativi letti senza dubbi negli ultimi minuti sulla stessa banda: aiuto quando richiamano CQ.
-- **[DA FARE] 914**, DX in QSO: confronto diretto col segnale delle risposte possibili (rapporto, RR73, 73), sigla AP e «?» se al limite. Può mandare avanti il QSO solo sopra una soglia severa, ricavata dalle misure.
 - **[1.19, FATTA in FT8] 915**, nominativi letti senza dubbi negli ultimi minuti sulla stessa banda: aiuto quando richiamano CQ. Sigla «a7 (L)», al limite grigia con «?».
 - **[1.19, FATTA in FT8] 916**, messaggi al limite: più controlli insieme (distanza dal segnale, formato, paese e locatore coerenti). Righe false in più accettate: nessuna.
 - **[1.19, FATTA in FT8] 917**, passo profondo nella fase tardiva, righe con (L): prima chi chiama me e la zona della frequenza RX, poi i più forti. PC a 2 core: resta solo vicino alla frequenza RX.

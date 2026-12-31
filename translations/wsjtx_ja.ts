@@ -36979,6 +36979,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>VHF 以上、トランスバーター使用</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>送信中: 送信が終わると変更は自動的に始まります</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>開いているタブだけが受信します。チャンネルとモードはタブごとに保存されます</translation>
     </message>

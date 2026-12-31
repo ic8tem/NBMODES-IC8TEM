@@ -35495,6 +35495,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
         <translation>VKV a výše, s transvertorem</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Probíhá vysílání: změna se provede sama po skončení vysílání</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Poslouchá jen otevřená karta. Každá má své vlastní kanály a módy</translation>
     </message>

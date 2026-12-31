@@ -36563,6 +36563,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>VHF 及以上，使用轉頻器</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>正在發射：發射結束後變更會自動生效</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>只有開啟的分頁在接收。每個分頁保留自己的頻道和模式</translation>
     </message>
