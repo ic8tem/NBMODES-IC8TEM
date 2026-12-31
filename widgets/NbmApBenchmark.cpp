@@ -381,7 +381,7 @@ namespace nbm
   {
     auto ctx = context ? context () : ApContext {};
     ctx.filterOn = apFilterActiveAt (dialHz);   // 6/12: dai 50 MHz in su spento di serie (NBM/ApFilter/Vhf)
-    ctx.holdBelowSnr = holdBelow_;
+    ctx.holdBelowSnr = apHoldThreshold (holdBelow_, d);
     qint64 const now = QDateTime::currentMSecsSinceEpoch ();
     dialHz_ = dialHz;
     mode_ = d.mode;

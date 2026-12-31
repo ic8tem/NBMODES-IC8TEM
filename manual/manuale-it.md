@@ -3422,7 +3422,7 @@ In FT8 un periodo dura 15 secondi. Se NBMODES aspettasse la fine del periodo per
 
 1. **Decodifiche anticipate** (FT8): verso **11,8** e **13,5** secondi dall'inizio del periodo il decoder guarda l'audio arrivato fin lì. I segnali forti compaiono subito in Attività di banda. Con il decoder FT8 multithread quali di queste decodifiche anticipate girano dipende dalla scelta in **Decodifica › Parametri › Avvio del decoder**.
 2. **Decodifica finale**: verso **14 secondi** (fra 13,8 e 14,4 s, secondo **Decodifica › Parametri › Avvio del decoder**) il decoder lavora su tutto il periodo. È questa la decodifica che guida l'auto-sequenza.
-3. **Fase tardiva**: durante il periodo successivo, mentre tu trasmetti o ascolti, lo stesso audio viene riletto da altri due decoder: **beta8** (il decoder di WSJT-X 3.3.0-beta8, a una passata) e **MSHV** (già dentro NBMODES). Le righe nuove trovate così arrivano qualche secondo dopo, con **(L)** nella colonna delle sigle AP (L = tardiva).
+3. **Fase tardiva**: durante il periodo successivo, mentre tu trasmetti o ascolti, lo stesso audio viene riletto da altri due decoder: **beta8** (il decoder di WSJT-X 3.3.0-beta8, a una passata) e **MSHV** (già dentro NBMODES). Le righe nuove trovate così arrivano qualche secondo dopo, con **(L)** nella colonna delle sigle AP (L = tardiva). Dalla 1.19.0, in FT8 multithread e con almeno 4 thread, beta8 cerca alla fine anche nell'audio ripulito, cioè senza i segnali già letti, il seguito dei QSO sentiti 30 secondi prima: escono come «a7 (L)». È automatico; serve **AP storico** acceso e la radio sulla stessa frequenza.
 
 In FT4 (periodo di 7,5 s) la catena è la stessa: decodifica normale e poi fase tardiva sullo stesso audio.
 
@@ -3615,7 +3615,7 @@ dispari separati («pari 3 · dispari 0»). Lo stesso conto è nella barra di st
 
 Le voci di base sono in **Decodifica › AP e media di più periodi**: **Abilita AP**, **Abilita AP per Nominativo DX**, **Nascondi informazioni AP**. In **Impostazioni › Notifiche › Segni** la casella **Nascondi la sigla di aiuto** toglie la sigla a1…a9 dalla riga (il «?» resta). **Abilita AP** vale per tutti e due i decoder FT8, anche per il multithread (dalla 1.12.0; prima il multithread faceva le AP sempre) ed è accesa di serie: anche chi aggiorna alla 1.12.0 la trova accesa una volta, poi resta come la lasci. Se la spegni i decoder principali non fanno righe a1…a9; le righe della fase tardiva («a7 (L)») possono uscire lo stesso. In Fox e in Hound la casella non si vede e le AP restano sempre accese.
 
-**AP storico** (stesso menu, accesa di serie) vale per l'FT8: il decoder riprova i messaggi sentiti nel periodo pari o dispari di prima, vicino alla stessa frequenza e allo stesso DT. Se la spegni salta questo passaggio e perdi qualche riga debole. Fino alla 1.12.0 la casella non aveva effetto e il passaggio si faceva sempre: per questo chi aggiorna alla 1.13 la trova accesa una volta, anche se l'aveva spenta, poi resta come la lasci. Spegnerla di solito non alleggerisce il PC. Gli aiuti sul DX del QSO in corso restano sotto **Abilita AP**, e le righe della fase tardiva («a7 (L)») non dipendono da questa casella.
+**AP storico** (stesso menu, accesa di serie) vale per l'FT8: il decoder riprova i messaggi sentiti nel periodo pari o dispari di prima, vicino alla stessa frequenza e allo stesso DT. Se la spegni salta questo passaggio e perdi qualche riga debole. Fino alla 1.12.0 la casella non aveva effetto e il passaggio si faceva sempre: per questo chi aggiorna alla 1.13 la trova accesa una volta, anche se l'aveva spenta, poi resta come la lasci. Spegnerla di solito non alleggerisce il PC. Gli aiuti sul DX del QSO in corso restano sotto **Abilita AP**, e le righe della fase tardiva («a7 (L)») di MSHV non dipendono da questa casella; quelle di beta8 sull'audio ripulito (dalla 1.19.0) sì.
 
 ### Come funziona, passo per passo
 
@@ -3705,7 +3705,7 @@ In JT65 con le funzioni VHF una riga con solo «#» o «##» e nessun testo non 
 Il filtro trattiene le decodifiche AP più deboli finché non sono confermate. Si regola nella finestra **Strumenti › Prove e confronti › Benchmark a priori**:
 
 - **Trattieni le AP deboli non confermate**: acceso di serie. La conferma è PSKReporter negli ultimi 5 minuti, o lo stesso messaggio in un periodo successivo;
-- **Trattieni solo le AP più deboli di** [−22 dB di serie]: quelle più forti si mostrano subito; 30 dB = trattienile tutte;
+- **Trattieni solo le AP più deboli di** [−22 dB di serie]: quelle più forti si mostrano subito; dalla 1.19.0, col valore di serie, le righe FT8 del decoder multithread si mostrano tutte subito, perché i loro dB sono diventati quelli di WSJT-X, più bassi sui segnali deboli (con un altro valore vale quello che scegli); 30 dB = trattienile tutte;
 - **Anche dai 50 MHz in su (6 m, 4 m, 2 m e oltre)**: spenta di serie, quindi da 50 MHz in su le AP si mostrano subito come senza filtro.
 
 Le prime due scelte sono anche nel pannello **Altro…** del blocco di ascolto: la riga **Trattieni le AP deboli non confermate** e la soglia accanto, da −30 a +30 dB. Nei modi senza AP, e dai 50 MHz in su se la terza scelta è spenta, la riga è grigia perché lì il filtro non fa niente: il fumetto dice il motivo.

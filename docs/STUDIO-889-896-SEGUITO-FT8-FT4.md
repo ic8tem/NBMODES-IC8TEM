@@ -64,6 +64,18 @@ come in WSJT-X. Dentro il decoder il vecchio valore resta dov'era usato: le scel
 Righe: 2056 e 1941, le stesse di prima. CPU +1% e −5%, dentro il rumore della misura. **Effetto da sapere:** i rapporti mandati ai corrispondenti
 forti saranno più alti di prima. Test: `test_nbm_ft8_snr`.
 
+**Seguito (31/12, tre difetti trovati da una revisione):**
+
+1. Il calcolo del rumore prendeva memoria nuova a ogni passata: `four2a` tiene un piano per indirizzo e a 2100 ferma il decoder. Ora l'indirizzo è fisso;
+   200 chiamate di fila, nessun piano in più.
+2. Fuori dalla banda misurata tornavano i dB di prima, senza il minimo. Ora si usa il rumore del punto valido più vicino, minimo −25.
+3. Il filtro a priori (soglia di serie −22) tratteneva più righe, perché i dB dei segnali deboli sono scesi. Su 160 periodi, 303 righe a priori del
+   multithread sotto la soglia: **31 prima, 99 dopo la 895, 0 ora**. Fra i dB vecchi e nuovi non c'è una corrispondenza fissa: con una soglia di −24 sarebbero
+   67. L'unica che garantisce «mai più di prima» è −25, il minimo mostrato. Vale solo per le righe FT8 del multithread e solo con la soglia di serie.
+   **Effetto da sapere:** di serie quelle righe non aspettano più conferma, quindi anche le 31 di prima si vedono subito: 29 credibili e 2
+   dubbie (`CQ R1BGR KO59`, `EA8DLW G7LFC IO92`). Per trattenere proprio quelle 31 servirebbero al filtro i dB di prima: il decoder li ha, ma al
+   programma arriva solo la riga di testo e andrebbe cambiato il suo formato. **Da decidere.** Test: `test_nbm_ap_filter`.
+
 ## Voce 920: sicurezza della riga nel fumetto
 
 | Fumetto | Quando |
@@ -153,7 +165,7 @@ Giro breve del 31/12, 20 periodi per riga, prima di queste voci e dopo:
 
 Test: `test_nbm_confronto_notturno` (serve node; dove manca non si registra).
 
-## Voce 889: fase tardiva anche sull'audio ripulito (solo misure)
+## Voce 889: fase tardiva anche sull'audio ripulito
 
 Oggi la beta8 della fase tardiva legge l'audio originale. Qui si misura che cosa darebbe leggere anche quello che resta dopo il decoder principale
 (`NBM_B8ADD=2`, `NBM_B8ADD_SRC=1`). Righe in più rispetto al solo decoder principale, credibili e dubbie, senza MSHV:
@@ -172,3 +184,43 @@ il 15% in più di quella.
 ritarda la decodifica finale (voce 439). Va spostata nel processo tardivo, passandogli l'audio ripulito.
 
 **Dove può essere sbagliato:** una sola banda, una sola mattina; nel totale di oggi manca MSHV, che forse ne legge già qualcuna; «credibile» non vuol dire vera.
+
+### Come è entrata (31/12, IC8TEM: «Sì, mettila», «Sì, solo PC veloci»)
+
+Il multithread, finita la decodifica finale, lascia in `nbm_ft8_clean.raw` (cartella temporanea) quello che resta dell'audio e l'elenco delle righe di questo
+periodo e di 30 s prima. Il processo tardivo, finito il lavoro di sempre, ci cerca **solo il seguito dei QSO sentiti 30 s prima** (a7) e dà solo righe nuove.
+Solo dal vivo, FT8 multithread, da 4 thread in su, col margine di tempo della 888, con **AP storico** acceso e se 30 s prima la radio era sulla stessa
+frequenza. Non in Fox, Hound e SuperFox. Di solito dura 0,2 s, al massimo 1.
+
+**Perché non rilegge tutto.** La prima versione lo faceva: insieme alle voci 888 e 890 portava la CPU della fase tardiva a +33%, oltre il limite del 25%.
+Confronto fianco a fianco, 40 periodi:
+
+| | CPU, rispetto a senza 888 | Credibili in più | Dubbie in più |
+|---|---|---|---|
+| Solo 888 e 890 | +14,4% | | |
+| Con la 889, tutto riletto | +33,0% | 21 | 5 |
+| **Con la 889, solo il seguito dei QSO** | **+18,8%** | **16** | **1** |
+
+**La a7 è più severa.** Quella di WSJT-X accetta il messaggio migliore anche se spiega male l'audio: con la storia di un'altra ora ne inventava 17 su 120
+periodi. Qui passa solo con al massimo 48 bit sbagliati su 174 e almeno 5 toni di sincronismo su 21, oppure 58 e 8.
+
+**Misura finale**, 160 periodi veri di 20 m, un processo per periodo come in aria:
+
+| | |
+|---|---|
+| CPU in tutto (888 + 890 + 889) | **+18,2%** (solo 888 e 890: +14,3%) |
+| Righe credibili in più | **50**, quasi tutte «a7» della 889; 11 le legge già MSHV, ne restano **39** |
+| Righe dubbie in più | 1, dell'oscillazione della 888 |
+| Righe false in più | 0 su 40 periodi all'incontrario, 0 su altri 40 col mio nominativo, 0 su 60 di rumore |
+| Storia di un'altra ora (220 periodi) | 1 riga falsa (`BD4XGP IK4LZH R-35`) e una vera |
+| Righe perse | 0 |
+
+Sulle righe perse: la 888 si ferma dopo 1 s di orologio, ogni volta in un punto diverso, e fra due giri uguali qualche riga cambia (qui 7 da una parte e 5
+dall'altra, nessuna della lettura di base). Tolto quel limite, su 40 periodi le righe sono identiche, più le a7.
+
+MSHV è stato fatto girare due volte, con le ore spostate, perché le ore finte del suo banco ogni tanto gli fanno saltare la a7.
+
+**Dove può essere sbagliato:** sempre 20 m e una sola mattina; altre build giravano sullo stesso PC, ma le varianti erano affiancate; «credibile» non vuol dire
+vera; non provata in aria.
+
+Rifare le misure: `tools/banco888/giro.ps1 -Modo princ -Insieme 1 -Pulito <cartella>`, poi `-Modo tardiva -Pulito <cartella> -Env "NBM_FT8_PHASE=1"`.

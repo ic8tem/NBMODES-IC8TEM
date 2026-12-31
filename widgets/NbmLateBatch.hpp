@@ -18,6 +18,9 @@
 #include <QRegularExpression>
 #include <QString>
 #include <QStringList>
+#include <QList>
+#include <QPair>
+#include <QTime>
 #include <functional>
 
 namespace nbm { namespace late {
@@ -112,6 +115,8 @@ inline BatchCount countBatch (QStringList const& rawLines, QString const& utc,
   BatchCount c;
   for (auto const& raw : rawLines)
     {
+      // voce 889: dopo questo segno ci sono solo righe nuove (audio ripulito): contarle farebbe scartare un lotto buono
+      if (raw.trimmed () == QLatin1String ("<AudioRipulito>")) break;
       auto const m = re.match (raw.trimmed ());
       if (!m.hasMatch () || m.captured (1) != utc || atLimit (raw)) continue;   // voce 910: quelle al limite non contano
       if (nfb > nfa)
@@ -221,6 +226,26 @@ inline double phaseSeconds (bool ft4, int threads, qint64 finalMs, qint64 lastBe
 {
   if (ft4 || threads < 4 || finalMs > 2500 || lastBeta8Ms <= 0 || lastBeta8Ms > 6000) return 0.;
   return 1.;
+}
+
+// IC8TEM-Claude (31/12, voce 889, IC8TEM: «Sì, mettila»): vero se il decoder principale deve lasciare l'audio ripulito alla
+// fase tardiva: solo dal vivo, in FT8 multithread (gli altri decoder non ce l'hanno) e coi PC da almeno 4 thread
+inline bool wantsCleanAudio (bool lateOn, bool ft8, bool multithread, bool fromDisk, int threads)
+{
+  return lateOn && ft8 && multithread && !fromDisk && threads >= 4;
+}
+
+// voce 889: vero se 30 s prima di utc (hhmmss, l'ultima voce di freqs) la radio era sulla stessa frequenza. Se quel periodo
+// manca (blocchi audio persi) non si sa, quindi no: le stazioni di un'altra banda non vanno cercate qui
+inline bool sameFrequency30sAgo (QList<QPair<QString, qint64>> const& freqs)
+{
+  if (freqs.isEmpty () || freqs.last ().second <= 0) return false;
+  auto const t = QTime::fromString (freqs.last ().first, "hhmmss");
+  if (!t.isValid ()) return false;
+  auto const before = t.addSecs (-30).toString ("hhmmss");   // a mezzanotte gira da solo
+  for (int k = freqs.size () - 2; k >= 0; --k)
+    if (freqs[k].first == before) return freqs[k].second == freqs.last ().second;
+  return false;
 }
 
 // IC8TEM-Claude (22/12, voce 522, dal registro di IW2DNI del 19/12): fino a quattro righe a periodo («avviata» e una per

@@ -14,6 +14,7 @@ module ft8_a7
   integer jseq                             !even=0, odd=1
   integer ndec(0:1,0:1)                    !ndec(j,k)
   data ndec/4*0/,jseq/0/
+  integer :: a7_nsync=0                    ! voce 889: toni di sincronismo giusti (su 21) dell'ultima ft8_a7d
 
 contains
 
@@ -225,6 +226,7 @@ subroutine ft8_a7d(dd0,newdat,call_1,call_2,grid4,xdt,f1,xbase,nharderrors,dmin,
   enddo
 ! hard sync sum - max is 21
   nsync=is1+is2+is3
+  a7_nsync=nsync
 !  if(nsync .le. 6) return ! bail out
 
   do nsym=1,3
@@ -490,5 +492,13 @@ subroutine getmsg(i,mycall,hiscall,hisgrid,msg)
 
   return
 end subroutine getmsg
+
+! IC8TEM-Claude (31/12, voce 889, IC8TEM: «righe false in più: nessuna»): la a7 confronta l'audio con 206 messaggi per ogni
+! stazione di 30 s prima e accetta il migliore anche se spiega male l'audio. Provata con la storia di un'altra ora ne inventava
+! 17 in 120 periodi, tutte con almeno 62 bit sbagliati su 174 e al massimo 7 toni di sincronismo; quelle vere ne hanno meno
+logical function a7_solid(nharderrors)
+  integer, intent(in) :: nharderrors
+  a7_solid=(nharderrors.le.48 .and. a7_nsync.ge.5) .or. (nharderrors.le.58 .and. a7_nsync.ge.8)
+end function a7_solid
 
 end module ft8_a7

@@ -227,6 +227,13 @@ void MainWindow::nbmLateMaybeStart ()
     env.insert ("NBM_FT8_PHASE", QString::number (phase));
     // voce 915: chi chiamava CQ negli ultimi minuti. Il file sta nella cartella di lavoro del decoder
     env.insert ("NBM_FT8_RECENT", nbmLateRecentCq (phase > 0., tmp) ? QStringLiteral ("cq-recenti.txt") : QString {});
+    // voce 889: l'audio ripulito che il decoder principale ha appena lasciato, con lo stesso margine della 888. L'ora del
+    // periodo la controlla il decoder; qui solo che il file sia di adesso. Ci si cerca il seguito dei QSO di 30 s prima (a7):
+    // con «AP storico» acceso e se la radio non ha cambiato frequenza da allora
+    QFileInfo const clean {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_ft8_clean.raw")};
+    bool const useClean = phase > 0. && m_hint && nbm::late::sameFrequency30sAgo (m_nbmLateFreq) && clean.exists ()
+                          && qAbs (clean.lastModified ().msecsTo (QDateTime::currentDateTime ())) < 15000;
+    env.insert ("NBM_FT8_CLEAN", useClean ? QDir::toNativeSeparators (clean.absoluteFilePath ()) : QString {});
     m_nbmLateProc->setProcessEnvironment (env);
   }
   // voce 484 (revisione): banda della decodifica finale appena conclusa, per la protezione dei lotti in nbmLateIngest

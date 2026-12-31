@@ -45,6 +45,7 @@ module ft8_decode
      character(len=37), allocatable :: known_extra(:)
      real*8 :: extra_deadline=0.d0
      logical :: extra_stopped=.false.
+     logical :: extra_only_a7=.false.    ! voce 889: niente candidati, solo la a7 e solo se spiega bene l'audio
      logical :: extra_mode=.false.       ! b8 in aggiunta: decodifica finale senza le anticipate di b8
      integer :: nall_extra=0             ! righe trovate da b8 nell'ultima decodifica (allmessages)
      ! IC8TEM-Claude (16/12, voce 439, revisione 2.1/2.6): periodo (hhmmss) delle righe nella tabella a7 corrente
@@ -318,7 +319,9 @@ contains
 ! passata 3 darebbe le stesse righe: si salta. Banco in docs/COMMIT-MANCANTI.md, voce 1.
     npass=3
     imetric=1
+    sync=0.                                ! con zero candidati la a7 lo passa lo stesso (voce 889)
     if(ndepth.eq.1) npass=2
+    if(this%extra_only_a7) npass=1
     do ipass=1,npass
       newdat=.true.
       syncmin=1.3
@@ -346,6 +349,7 @@ contains
       maxc=MAXCAND
       call sync8(dd,NPTS,ifa,ifb,syncmin,nfqso,maxc,candidate,ncand,sbase)
       call timer('sync8   ',1)
+      if(this%extra_only_a7) ncand=0         ! sync8 serve comunque: misura il rumore per i dB della a7
       do icand=1,ncand
         sync=candidate(3,icand)
         f1=candidate(1,icand)
@@ -445,6 +449,7 @@ contains
               index(grid4,'-').gt.0) grid4='    '         
          xdt=dt0(i,jseq,0)
          f1=f0(i,jseq,0)
+         if(this%extra_only_a7 .and. (f1.lt.ifa .or. f1.gt.ifb)) cycle   ! li' il fondo non e' misurato: dB gonfiati
          xbase=10.0**(0.1*(sbase(max(1,nint(f1/3.125)))-40.0))
          msg37='                                     '
          call timer('ft8_a7d ',0)
@@ -452,6 +457,7 @@ contains
               dmin,msg37,xsnr,codec,evidence)
          call timer('ft8_a7d ',1)
 
+         if(this%extra_only_a7 .and. .not.a7_solid(nharderrors)) cycle   ! voce 889
          if(nharderrors.ge.0) then
             if(associated(this%callback)) then
                nsnr=xsnr

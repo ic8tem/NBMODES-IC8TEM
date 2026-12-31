@@ -295,6 +295,45 @@ private slots:
     QCOMPARE (phaseSeconds (true, 8, 900, 4000), 0.);     // FT4
   }
 
+  // voce 889: l'audio ripulito serve solo dal vivo, in FT8 multithread e coi PC veloci
+  void cleanAudioOnlyWhereItHelps ()
+  {
+    using nbm::late::wantsCleanAudio;
+    QVERIFY (wantsCleanAudio (true, true, true, false, 4));
+    QVERIFY (!wantsCleanAudio (false, true, true, false, 8));   // fase tardiva spenta
+    QVERIFY (!wantsCleanAudio (true, false, true, false, 8));   // non FT8
+    QVERIFY (!wantsCleanAudio (true, true, false, false, 8));   // decoder senza audio ripulito
+    QVERIFY (!wantsCleanAudio (true, true, true, true, 8));     // file da disco
+    QVERIFY (!wantsCleanAudio (true, true, true, false, 2));    // PC a 2 core
+  }
+
+  // voce 889: le righe dell'audio ripulito sono tutte nuove e non contano nella protezione del 40%
+  void cleanAudioLinesDoNotCount ()
+  {
+    QStringList batch;
+    for (int i = 0; i < 8; ++i) batch << QString {"120015  -8  0.1  %1 ~  CQ K%2ABC FN42"}.arg (900 + i).arg (i);
+    auto const known = [] (QString const& m) {return m < QStringLiteral ("CQ K4");};
+    QStringList const extra {"120015 -20  0.1 1200 ~  CQ W1AAA FN42", "120015 -20  0.1 1300 ~  CQ W2AAA FN42", "120015 -20  0.1 1400 ~  CQ W3AAA FN42"};
+    QVERIFY (nbm::late::foreignBatch (nbm::late::countBatch (batch + extra, "120015", known)));   // senza segno: scartato
+    auto const c = nbm::late::countBatch (batch + QStringList {"<AudioRipulito>\r"} + extra, "120015", known);
+    QCOMPARE (c.lines, 8);
+    QCOMPARE (c.known, 4);
+    QVERIFY (!nbm::late::foreignBatch (c));
+  }
+
+  // voce 889: il seguito dei QSO di 30 s prima solo se la frequenza era la stessa proprio allora
+  void sameFrequencyOnlyIfKnown ()
+  {
+    using nbm::late::sameFrequency30sAgo;
+    using L = QList<QPair<QString, qint64>>;
+    QVERIFY (sameFrequency30sAgo (L {{"115945", 14074000}, {"120000", 14074000}, {"120015", 14074000}}));
+    QVERIFY (sameFrequency30sAgo (L {{"235945", 14074000}, {"000015", 14074000}}));    // mezzanotte
+    QVERIFY (!sameFrequency30sAgo (L {{"115945", 7074000}, {"120000", 14074000}, {"120015", 14074000}}));
+    QVERIFY (!sameFrequency30sAgo (L {{"115930", 14074000}, {"120000", 14074000}, {"120015", 14074000}}));   // 115945 manca
+    QVERIFY (!sameFrequency30sAgo (L {{"115945", 0}, {"120015", 0}}));
+    QVERIFY (!sameFrequency30sAgo (L {}));
+  }
+
   // voci 910 e 916: riga al limite, «?» senza sigla a priori; si mostra solo se ha la forma di tutti i giorni
   void atLimitLines ()
   {

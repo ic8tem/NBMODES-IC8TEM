@@ -95,6 +95,8 @@ bool MainWindow::nbmApFilterHold (QString const& line, DecodedText const& dt, De
   d.message = dt.message ();
   d.freq = dt.frequencyOffset ();
   d.snr = dt.snr ();
+  // a7 e a8 non sono del multithread: hanno un conto loro, che la 895 non ha cambiato
+  d.mtdFt8 = !late && ctx.mode == QLatin1String ("FT8") && ctx.multithreadFt8 && d.tag != QLatin1String ("a7") && d.tag != QLatin1String ("a8");
   d.periodS = qMax (1, int (ctx.trPeriod + 0.5));
   d.band = nbm::ApPskQuery::bandKey (ctx.periodFrequency, ctx.mode);
   return m_nbmApf->check (d, ctx.periodFrequency, late);

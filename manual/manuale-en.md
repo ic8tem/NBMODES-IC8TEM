@@ -3006,7 +3006,7 @@ In FT8 a period lasts 15 seconds. If NBMODES waited for the end of the period to
 
 1. **Early decodes** (FT8): at about **11.8** and **13.5** seconds from the start of the period the decoder looks at the audio received so far. Strong signals appear at once in Band Activity. With the multithreaded FT8 decoder, which of these early decodes run depends on the choice in **Decode › Parameters › Decoder start**.
 2. **Final decode**: at about **14 seconds** (between 13.8 and 14.4 s, according to **Decode › Parameters › Decoder start**) the decoder works on the whole period. This is the decode that drives the auto-sequence.
-3. **Late phase**: during the next period, while you transmit or listen, the same audio is read again by two other decoders: **beta8** (the WSJT-X 3.3.0-beta8 decoder, single pass) and **MSHV** (already inside NBMODES). The new lines found this way arrive a few seconds later, with **(L)** in the AP marks column (L = late).
+3. **Late phase**: during the next period, while you transmit or listen, the same audio is read again by two other decoders: **beta8** (the WSJT-X 3.3.0-beta8 decoder, single pass) and **MSHV** (already inside NBMODES). The new lines found this way arrive a few seconds later, with **(L)** in the AP marks column (L = late). From 1.19.0, in multithreaded FT8 and with at least 4 threads, beta8 also searches the cleaned audio at the end, that is without the signals already read, for the follow-up of the QSOs heard 30 seconds earlier: they come out as «a7 (L)». It is automatic; it needs **AP history** on and the radio on the same frequency.
 
 In FT4 (7.5 s period) the chain is the same: normal decode and then late phase on the same audio.
 
@@ -3194,7 +3194,7 @@ even and odd apart («even 3 · odd 0»). The same count is in the status bar. *
 
 The basic items are in **Decode › AP and averaging of several periods**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays). **Enable AP** applies to both FT8 decoders, the multithread one included (from 1.12.0; before, the multithread decoder always used AP), and it is on by default: if you upgrade to 1.12.0 you find it on once, then it stays as you leave it. If you turn it off the main decoders make no a1…a9 lines; lines of the late phase («a7 (L)») can still appear. In Fox and Hound the box is hidden and AP always stays on.
 
-**AP history** (same menu, on by default) is for FT8: the decoder tries again the messages heard in the previous even or odd period, close to the same frequency and the same DT. If you turn it off it skips this step and you lose some weak lines. Up to 1.12.0 the box had no effect and the step was always done: so whoever updates to 1.13 finds it on once, even if it had been turned off, then it stays as you leave it. Turning it off usually does not lighten the load on the PC. The help for the DX of the QSO in progress stays under **Enable AP**, and the late phase lines («a7 (L)») do not depend on this box.
+**AP history** (same menu, on by default) is for FT8: the decoder tries again the messages heard in the previous even or odd period, close to the same frequency and the same DT. If you turn it off it skips this step and you lose some weak lines. Up to 1.12.0 the box had no effect and the step was always done: so whoever updates to 1.13 finds it on once, even if it had been turned off, then it stays as you leave it. Turning it off usually does not lighten the load on the PC. The help for the DX of the QSO in progress stays under **Enable AP**, and the late phase lines («a7 (L)») from MSHV do not depend on this box; those of beta8 on the cleaned audio (from 1.19.0) do.
 
 ### How it works, step by step
 
@@ -3284,7 +3284,7 @@ In JT65 with the VHF features on, a line with only «#» or «##» and no text i
 The filter holds back the weakest AP decodes until they are confirmed. It is set in the window **Tools › Tests and comparisons › A-priori benchmark**:
 
 - **Hold weak unconfirmed AP decodes**: on by default. The confirmation is PSKReporter in the last 5 minutes, or the same message in a later period;
-- **Hold only AP decodes weaker than** [−22 dB by default]: stronger ones are shown at once; 30 dB = hold them all;
+- **Hold only AP decodes weaker than** [−22 dB by default]: stronger ones are shown at once; from 1.19.0, with the default value, all FT8 lines of the multithreaded decoder are shown at once, because their dB are now those of WSJT-X, lower on weak signals (with another value, your choice applies); 30 dB = hold them all;
 - **Also from 50 MHz up (6 m, 4 m, 2 m and above)**: off by default, so from 50 MHz up AP decodes are shown at once as without the filter.
 
 The first two choices are also in the **More…** panel of the listening block: the row **Hold weak unconfirmed AP decodes** and the threshold next to it, from −30 to +30 dB. In the modes without AP, and from 50 MHz up if the third choice is off, the row is grey because the filter does nothing there: the tooltip says why.

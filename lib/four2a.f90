@@ -3,6 +3,7 @@ module four2a_patience
   ! The calling thread's planning patience for four2a; below 0, /patience/'s.
   integer :: patience_override = -1
   !$omp threadprivate(patience_override)
+  integer :: four2a_plans = 0   ! piani tenuti da four2a, per le prove (voce 895, seguito)
 end module four2a_patience
 
 subroutine four2a(a,nfft,ndim,isign,iform)
@@ -29,7 +30,7 @@ subroutine four2a(a,nfft,ndim,isign,iform)
 ! actual computations.
 
   use fftw3
-  use four2a_patience, only: patience_override
+  use four2a_patience, only: patience_override,four2a_plans
   parameter (NPMAX=2100)                 !Max number of stored plans
   parameter (NSMALL=16385)               !Max half complex size of "small" FFTs
   complex a(nfft)                        !Array to be transformed
@@ -61,6 +62,7 @@ subroutine four2a(a,nfft,ndim,isign,iform)
 
   if (.not. found_plan) then
      nplan=nplan+1
+     four2a_plans=nplan
      i=nplan
 
      nn(i)=nfft
@@ -126,6 +128,7 @@ subroutine four2a(a,nfft,ndim,isign,iform)
      end if
   enddo
   nplan=0
+  four2a_plans=0
   !$omp end critical(four2a)
 
   return

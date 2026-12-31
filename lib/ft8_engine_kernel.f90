@@ -20,6 +20,7 @@ module ft8_engine_kernel
   use decode_completion_module, only: decode_completion_result,reset_decode_completion, &
        set_decode_completion,write_decode_progress
   use sfrx_engine, only: sfrx_decode
+  use nbm_ft8_late_clean, only: late_clean_write,late_clean_read,late_clean_file,late_rows   ! voce 889
   use nbm_sfprobe, only: nbm_sfprobe_run,nbm_sfprobe_flag   ! IC8TEM-Claude (10/12, voce 117)
   use nbm_blank, only: nbm_blank_opt   ! IC8TEM-Claude (12/12, voce 370): riparazione degli impulsi
   use nbm_srcstat, only: nbm_src_write, nbm_last_sens   ! IC8TEM-Claude (6/12): benchmark dei decoder; voce 391
@@ -652,6 +653,16 @@ contains
           .not.params%b_superfox .and. ncontest.ne.6 .and. ncontest.ne.7 .and.          &
           .not.logical(params%nagainfil)) call run_b8_extra()
 
+     ! IC8TEM-Claude (31/12, voce 889): l'audio ripulito per la fase tardiva, e la fase tardiva che lo legge
+     if(params%nmode.eq.8 .and. params%nzhsym.ge.48 .and. .not.params%b_superfox .and. ncontest.ne.6 .and.  &
+          ncontest.ne.7 .and. .not.logical(params%nagainfil) .and. .not.logical(params%nagain)) then
+        if(params%lmultift8) then
+           call save_clean_audio()
+        else
+           call run_late_clean()
+        endif
+     endif
+
      j=0
      if(ncontest.eq.6) then
         ! Fox mode: save decoded Hound calls for possible selection by FoxOp
@@ -730,6 +741,66 @@ contains
 
 
   contains
+  ! IC8TEM-Claude (31/12, voce 889, IC8TEM: «Sì, mettila»): il multithread lascia l'audio ripulito alla fase tardiva
+  subroutine save_clean_audio()
+    character(len=512) :: path
+    integer :: n
+    if(.not.state%mtd_residual_ready) return
+    path=late_clean_file(trim(temp_dir),params%nutc)
+    if(len_trim(path).eq.0) return
+    n=0
+    if(nbm_period_utc.eq.params%nutc) n=nbm_period_n
+    call late_clean_write(path,params%nutc,dd8(1:180000),nbm_period_msgs(1:n),nbm_period_freqs(1:n),nbm_period_dts(1:n))
+  end subroutine save_clean_audio
+
+  ! La beta8 tardiva sull'audio ripulito (NBM_FT8_CLEAN = file), dopo la lettura normale: solo il seguito dei QSO sentiti 30 s
+  ! prima (a7), solo righe nuove, col filtro di paese e locatore di nbm_plaus. Rileggere tutti i segnali dava un quarto di righe
+  ! in piu', quasi tutte le dubbie, e con le voci 888 e 890 portava la CPU a +33% (limite di IC8TEM: 25%); cosi' e' +19%
+  subroutine run_late_clean()
+    character(len=512) :: path
+    character(len=37), allocatable :: known(:)
+    integer(2), allocatable :: iw(:)
+    type(late_rows), allocatable :: now,prev
+    integer :: st,n
+    logical :: lnew,ltry                 ! il decoder le cambia
+    call get_environment_variable('NBM_FT8_CLEAN',path,status=st)
+    if(st.ne.0 .or. len_trim(path).eq.0) return
+    allocate(iw(180000),now,prev)
+    if(.not.late_clean_read(path,params%nutc,iw,now,prev)) return
+    if(prev%nutc.lt.0 .or. prev%n.eq.0) return
+    state%my_ft8%extra_a7=.true.
+    n=0
+    if(nbm_period_utc.eq.params%nutc) n=nbm_period_n
+    known=[character(len=37) :: now%msg(1:now%n),nbm_period_msgs(1:n)]
+    ! la tabella della a7 come nel decoder principale: prima il periodo di 30 s fa, poi questo (extra_begin controlla i 30 s)
+    call state%my_ft8%extra_begin(prev%nutc,prev%msg,prev%freq,prev%dt,prev%n)
+    call state%my_ft8%extra_begin(params%nutc,known,[now%freq(1:now%n),nbm_period_freqs(1:n)],              &
+         [now%dt(1:now%n),nbm_period_dts(1:n)],size(known))
+    state%my_ft8%nknown_extra=size(known)
+    call move_alloc(known,state%my_ft8%known_extra)
+    ! di solito 0,2 s; oltre 1 si ferma, se no su un PC al limite il regolatore metterebbe in pausa tutta la fase tardiva
+    state%my_ft8%extra_deadline=nbm_period_age()+1.d0
+    state%my_ft8%extra_stopped=.false.
+    state%my_ft8%extra_mode=.true.
+    state%my_ft8%extra_only_a7=.true.
+    state%my_ft8%ndec_early=0
+    state%my_ft8%audio_ready=.false.
+    lnew=.true.
+    ltry=.false.
+    write(*,'(a)') '<AudioRipulito>'   ! nbm::late::countBatch: da qui solo righe nuove
+    call timer('ft8clnl ',0)
+    call state%my_ft8%decode(ft8_decoded,iw,params%nQSOProgress,params%nfqso,params%nftx,lnew,params%nutc,   &
+         params%nfa,params%nfb,50,params%ndepth,0.0,ncontest,.false.,logical(params%lft8apon),ltry,          &
+         logical(params%lapcqonly),params%napwid,mycall,hiscall,hisgrid,params%ndiskdat)
+    call timer('ft8clnl ',1)
+    state%my_ft8%extra_deadline=0.d0
+    state%my_ft8%extra_stopped=.false.
+    state%my_ft8%nknown_extra=0
+    state%my_ft8%extra_mode=.false.
+    state%my_ft8%extra_only_a7=.false.
+    state%my_ft8%audio_ready=.false.
+  end subroutine run_late_clean
+
   subroutine run_b8_extra()
 ! IC8TEM-Claude (15/12, IC8TEM: «WSJT-X b8 in aggiunta», «mi serve autoadattivita'»): il decoder FT8 di
 ! WSJT-X 3.3.0-beta8 gira dopo il multithread e aggiunge solo le righe nuove. Due giri:
