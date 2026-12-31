@@ -398,7 +398,7 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
       // voci 910 e 916: la riga al limite passa solo con la forma di tutti i giorni e il locatore nel paese giusto (i
       // nominativi li ha appena guardati nbmLatePlausible)
       bool const limit = nbm::late::atLimit (l);
-      if (limit)
+      if (limit && !nbm::late::dxCompared (l))   // voce 914: quelle «a0» vengono da un elenco chiuso
         {
           auto text = m.captured (5).trimmed ();
           text.chop (1);

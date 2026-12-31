@@ -59,8 +59,16 @@ inline bool notACallsign (QStringList const& w, int i)
 // colonna 37 del messaggio e nessuna sigla a priori (quelle «a1 ?» ci sono da sempre e restano come sono)
 inline bool atLimit (QString const& line)
 {
-  static QRegularExpression const re {R"(^\d{6}\s+-?\d+\s+-?[\d.]+\s+\d+\s+[~+]\s+(\S.*\S)\s+\?\s*(\(L\))?\s*$)"};
+  static QRegularExpression const re {R"(^\d{6}\s+-?\d+\s+-?[\d.]+\s+\d+\s+[~+]\s+(\S.*\S)\s+\?\s*(?:a0\s*)?(\(L\))?\s*$)"};   // a0: voce 914
   return re.match (line.trimmed ()).hasMatch ();
+}
+
+// IC8TEM-Claude (31/12, voce 914): riga «a0» = il segnale sulla frequenza RX confrontato con le risposte possibili del DX
+// (lib/ft8/nbm_ft8_dxlist.f90). Il messaggio viene da un elenco chiuso, coi nominativi miei e del DX: la forma non serve
+inline bool dxCompared (QString const& line)
+{
+  static QRegularExpression const re {R"(\sa0\s*(\(L\))?\s*$)"};
+  return re.match (line).hasMatch ();
 }
 
 // il messaggio al limite si mostra solo se ha la forma di tutti i giorni: due nominativi senza barra (o CQ e uno) e locatore,

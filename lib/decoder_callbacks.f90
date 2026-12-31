@@ -677,7 +677,9 @@ contains
 
     annot='  '
     annotd=' '
-    if(nap.eq.10) then
+    if(nap.eq.20) then
+       annot='a0'                        ! voce 914: DX in QSO, confronto con le sue risposte possibili
+    else if(nap.eq.10) then
        annot=' d'                        ! NBMODES: recuperato col drift
     else if(nap.gt.10 .and. nap.lt.20) then
        ! IC8TEM-Claude (19/12, voce 541): drift trovato con un aiuto a priori, «aN d»: la sigla AP resta visibile
