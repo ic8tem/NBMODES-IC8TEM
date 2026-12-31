@@ -4,6 +4,7 @@
 
 Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la 1.19.0; per la 1.18.0 ci sono 841, 857, 858 e 870.
 
+- **[IN CORSO dal 31/12, sessione propria, 1.19] 924**, IZ8EDJ: chi è a log va barrato sempre, anche se la riga non è un CQ o un 73.
 - **[SCRITTA il 30/12, 1.18, da provare] 858**, stati USA mancanti nel log: comando nel menu della finestra Log, solo i QSO senza stato, dal quadrato e da CALL3, coi numeri prima, la conferma e la copia del log.
 - **[SCRITTA il 30/12, 1.18, da provare] 870**, WAV salvati conservati un giorno solo («inserisci anche il salvataggio solo 1 giorno dei wave»).
 - **[1.19, FATTA il 31/12, non provata in aria] 921**, avviso «ti chiama» con «CQ: nessuno» (IC8TEM, 30/12: «Sì, nella 1.19»; segnalazione di IZ0BTV: «chiamo CQ JA, mi rispondono ma lui continua a chiamare»). 1.17.0, FT8 in 30 m, 21:59:00 e 21:59:30 UTC: JG1INC chiama, la scelta è «CQ: nessuno» e il CQ riparte; il programma fa il suo dovere, ma l'avviso (`nbmCqNoneNote`, `widgets/mainwindow_v768.cpp`) dura 10 s e torna al massimo ogni 10 minuti. Da fare: l'avviso resta a video finché qualcuno mi chiama e sparisce quando rispondo, cambio la scelta, fermo la TX o non chiama più nessuno. Niente risposte automatiche in più. Da unire con la 874 (avvisi a turno, «1 di 2»).
