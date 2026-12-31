@@ -11297,6 +11297,18 @@ Promijenite CQ: Nitko u neku drugu opciju.</translation>
         <translation>W&amp;&amp;P</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce ostaje spreman nakon svake postaje</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Nakon QSO-a, ili postaje koja ne odgovara ili radi drugu, W&amp;P čeka sljedeći CQ. Postaje već odrađene na opsegu se preskaču. Staje kad pozivi bez QSO-a ispune vrijeme Tx watchdoga. Odašilje.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce isključen: %1 poziva bez QSO-a</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Kad zovem CQ, odgovori svima (i onima već u dnevniku, na ovom ili drugim opsezima)</translation>
@@ -22748,6 +22760,18 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <translation>Q65, Besselova metrika (uski signali)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Zadrži zadnjih 10 minuta zvuka</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Ponovno dekodiraj zadnjih 10 minuta</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Mapa zadnjih 10 minuta…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>Postavke proteklih dana…</translation>
     </message>
@@ -32812,6 +32836,10 @@ Države koje su već u dnevniku ne mijenjaju se. Čuva se kopija dnevnika.</tran
         <translation>Bez otključavanja vrijede ograničenja LZ2HV-a: samo 1 slot u HF podopsezima, u Q65 i na VHF-u u Europi, te samo standardni protokol. Kad je uključena «FT8 Activity»: 1 slot i bez SMSG-a. S više slotova (FT8) snaga se dijeli među njima, kao kod Foxa.</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Više TX slotova i u FT4 (ista ograničenja kao FT8, razmak 100 Hz, bez SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ u slobodnom slotu (kao MSHV): s manje QSO-a nego slotova slobodni slot zove CQ</translation>
@@ -40752,6 +40780,18 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Samo Q65: čita više slabih signala s malim Dopplerovim širenjem i unaprijed nepoznatim pozivnim znakovima, označeni (B). Troši malo više CPU-a.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Na disku čuva samo zvuk primljen u zadnjih 10 minuta, na trenutačnom opsegu i u trenutačnom modu: oko 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Isključuje TX, ponovno čita zvuk zadnjih 10 minuta u vodopadu i dekoderu, a zatim se vraća na prijem.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Otvara mapu s WAV datotekama zadnjih 10 minuta za ponovno slušanje.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

@@ -11308,6 +11308,18 @@ Change CQ: None to another option.</source>
         <translation>W&amp;&amp;P</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce лишається увімкненим після кожної станції</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Після QSO або станції, яка не відповідає чи працює з іншою, W&amp;P чекає на наступний CQ. Станції, вже спрацьовані на діапазоні, пропускаються. Зупиняється, коли виклики без QSO заповнять час сторожа передачі. Передає.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce вимкнено: %1 викликів без QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Коли я кличу CQ, відповідати всім (також уже записаним у журнал, на цьому чи інших діапазонах)</translation>
@@ -22693,6 +22705,18 @@ Until the file is back, decoding does not start.</source>
         <translation>Q65, метрика Бесселя (вузькі сигнали)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Зберігати останні 10 хвилин звуку</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Декодувати останні 10 хвилин знову</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Тека останніх 10 хвилин…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>Налаштування минулих днів…</translation>
     </message>
@@ -32691,6 +32715,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <translation>Без розблокування діють обмеження LZ2HV: лише 1 слот у КХ-піддіапазонах, у Q65 і на УКХ у Європі, і лише стандартний протокол. З увімкненою «FT8 Activity»: 1 слот і без SMSG. З кількома слотами (FT8) потужність ділиться між ними, як у Fox.</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Кілька слотів передачі й у FT4 (ті самі обмеження, що у FT8, через 100 Hz, без SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ у вільному слоті (як у MSHV): якщо QSO менше, ніж слотів, вільний слот дає CQ</translation>
@@ -40630,6 +40658,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Лише Q65: читає більше слабких сигналів із малим доплерівським розширенням і заздалегідь невідомими позивними, з позначкою (B). Трохи більше CPU.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Зберігає на диску лише звук, прийнятий за останні 10 хвилин на поточному діапазоні та в поточному режимі: близько 15 МБ.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Вимикає передачу, заново читає звук останніх 10 хвилин у водоспад і декодер, потім повертається до приймання.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Відкриває теку з файлами WAV за останні 10 хвилин, щоб їх прослухати.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

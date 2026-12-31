@@ -20601,6 +20601,18 @@ Finché il file non torna, la decodifica non parte.</translation>
         <translation>saltato</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce resta armato dopo ogni stazione</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Dopo un QSO, o una stazione che non risponde o ne lavora un&apos;altra, il W&amp;P aspetta il prossimo CQ. Le stazioni già lavorate sulla banda si saltano. Si ferma quando le chiamate senza QSO riempiono il tempo del watchdog TX. Trasmette.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce spento: %1 chiamate senza QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Quando chiamo CQ, rispondi a tutti (anche già a log, su questa o altre bande)</translation>
@@ -34843,6 +34855,10 @@ Gli stati già nel log non cambiano. Resta una copia del log.</translation>
         <translation>Messaggio composto SMSG (RR73 + rapporto, come il Fox)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Più slot TX anche in FT4 (stessi limiti dell&apos;FT8, a 100 Hz l&apos;uno dall&apos;altro, senza SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ in uno slot libero (come MSHV): con meno QSO che slot, uno slot libero chiama CQ</translation>
@@ -43647,6 +43663,18 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
         <translation>Gli ultimi 20 avvisi brevi con l&apos;ora: QSO registrati, rifiuti, errori.</translation>
     </message>
     <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Tiene su disco solo l&apos;audio ricevuto negli ultimi 10 minuti, nella banda e nel modo in uso: circa 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Spegne la TX, rilegge l&apos;audio degli ultimi 10 minuti nella cascata e nel decoder, poi torna in ascolto.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Apre la cartella coi file WAV degli ultimi 10 minuti, per riascoltarli.</translation>
+    </message>
+    <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Torna alle impostazioni di uno degli ultimi 7 giorni.</translation>
     </message>
@@ -43775,6 +43803,18 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Tieni gli ultimi 10 minuti di audio</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Decodifica di nuovo gli ultimi 10 minuti</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Cartella degli ultimi 10 minuti…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>

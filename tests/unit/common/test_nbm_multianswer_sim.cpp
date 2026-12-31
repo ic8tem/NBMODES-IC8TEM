@@ -1113,6 +1113,25 @@ private slots:
     QCOMPARE (in[3].second, 1680);
   }
 
+  // voce 860: in FT4 i segnali sono larghi 83 Hz e stanno a 100 Hz
+  void ft4SlotSpacing ()
+  {
+    using L = QList<QPair<QString, int>>;
+    int const step = nbm::ma::slotStepHz ("FT4");
+    QCOMPARE (nbm::ma::slotStepHz ("FT8"), 60);
+    QVERIFY (step > 4 * 12000.0 / 576);
+    L msgs {{"K1ABC IC8TEM RR73", 1500}};
+    QVERIFY (nbm::ma::addCqFreeSlot (msgs, true, 3, 1, "CQ IC8TEM JN70", 1500, step));
+    QCOMPARE (msgs[1].second, 1600);
+    // K1ABC ha chiuso: chi entra prende il posto libero, chi e' in aria non si sposta
+    L const wave {{"K1ABC IC8TEM RR73", 1500}, {"W2XYZ IC8TEM -12", 1600}};
+    L next {{"W2XYZ IC8TEM RR73", 1500}, {"JA1XYZ IC8TEM -10", 1600}, {"CQ IC8TEM JN70", 1700}};
+    nbm::ma::keepFrequencies (next, wave, 1500, step);
+    QCOMPARE (next[0].second, 1600);
+    QCOMPARE (next[1].second, 1500);
+    QCOMPARE (next[2].second, 1700);
+  }
+
   // IC8TEM-Claude (5/12): CQ nello slot libero (come MSHV)
   void cqFreeSlot ()
   {

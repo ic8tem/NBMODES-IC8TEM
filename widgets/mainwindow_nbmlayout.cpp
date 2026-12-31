@@ -15669,7 +15669,7 @@ void MainWindow::nbmBuildMainMenu ()
       // IC8TEM-Claude (9/12, voce 99): Wait and Pounce (spunta = pulsanti W&P) e Locatori e DXCC, stesse azioni dei pulsanti
       // voce 101: e la scelta «CQ:» (sottomenu legato alla tendina); voce 133: rispondi a tutti
       auto * cqm = findChild<QMenu *> (QStringLiteral ("nbmMenuCqResponse"));
-      nbm::wp::addOperating (automation, {nbmWaitPounceAction (), cqm && cqm->menuAction ()->isVisible () ? cqm->menuAction () : nullptr,
+      nbm::wp::addOperating (automation, {nbmWaitPounceAction (), nbmWpStayAction (), cqm && cqm->menuAction ()->isVisible () ? cqm->menuAction () : nullptr,
                                           nbmAnswerAllAction (), nbmSkipTx1Action (), nbmClearAfterQsoAction (), nbmCqAfterQsoAction (), nbmGridAction ()});   // voce 658: Tx1 saltato
       // IC8TEM-Claude (16/12, voce 402): Fox e Hound in ogni vista, lo stesso sottomenu di Decodifica › Modo
       if (m_nbmDxpedMenu)

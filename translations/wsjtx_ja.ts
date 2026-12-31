@@ -14993,6 +14993,18 @@ Change CQ: None to another option.</source>
         <translation>W&amp;&amp;P</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>局ごとの後も Wait and Pounce を待機のままにする</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>QSO の後、または相手が応答しないか他局と交信した場合、W&amp;P は次の CQ を待ちます。そのバンドで交信済みの局は飛ばします。QSO のない呼び出しが送信ウォッチドッグの時間に達すると停止します。送信します。</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce 停止: QSO なしの呼び出し %1 回</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>自局が CQ を出したとき、すべての局に応答 (ログ済みでも、このバンドでも他のバンドでも)</translation>
@@ -23779,6 +23791,18 @@ NBMODESを再インストールしてください: パッケージをダウン�
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65、ベッセル・メトリック(狭い信号)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>直近10分間の音声を保存</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>直近10分間を再デコード</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>直近10分間のフォルダー…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -33955,6 +33979,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <translation>ロック解除しない場合は LZ2HV の制限が適用されます: HF のサブバンド、Q65、VHF ヨーロッパではスロット1つのみ、かつ標準プロトコルのみです。「水曜日のFT8 Activity」がオンの場合: スロット1つで SMSG なし。スロットを増やすと (FT8) Fox と同様に出力がスロット間で分配されます。</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>FT4 でも複数の送信スロット (制限は FT8 と同じ、間隔 100 Hz、SMSG なし)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>空きスロットで CQ(MSHV と同様): QSO 数がスロット数より少ないとき、空きスロットで CQ を出します</translation>
@@ -41888,6 +41916,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Q65 のみ: ドップラー広がりが小さく、コールサインが事前に分からない弱い信号をより多く読み取り、(B) を付けます。CPU を少し多く使います。</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>現在のバンドとモードで直近10分間に受信した音声だけをディスクに残します: 約 15 MB。</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>送信を切り、直近10分間の音声をウォーターフォールとデコーダーで読み直してから受信に戻ります。</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>直近10分間の WAV ファイルのフォルダーを開きます。聞き直すことができます。</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

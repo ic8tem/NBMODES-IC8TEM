@@ -18249,6 +18249,18 @@ jau yra CALL3.TXT, ar norite jį pakeisti?</translation>
         <translation>Wait and Pounce: norėdami naudoti, įjunkite «Enable Wait features» Nustatymai › Bendri</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce lieka įjungtas po kiekvienos stoties</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Po QSO arba stoties, kuri neatsako ar dirba su kita, W&amp;P laukia kito CQ. Diapazone jau dirbtos stotys praleidžiamos. Sustoja, kai šaukimai be QSO užpildo siuntimo sargo laiką. Siunčia.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce išjungtas: %1 šaukimų be QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Kai šaukiu CQ, atsakyti visiems (taip pat jau esantiems žurnale, šiame ar kituose diapazonuose)</translation>
@@ -18869,6 +18881,18 @@ This cannot be undone.</source>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65, Beselio metrika (siauri signalai)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Laikyti paskutines 10 garso minučių</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Iš naujo dekoduoti paskutines 10 minučių</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Paskutinių 10 minučių aplankas…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -32392,6 +32416,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <translation>Sudėtinis pranešimas SMSG (RR73 + raportas, kaip Fox)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Keli TX lizdai ir FT4 režimu (tie patys apribojimai kaip FT8, 100 Hz tarpas, be SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ laisvame tarpe (kaip MSHV): kai QSO mažiau nei tarpų, vienas laisvas tarpas šaukia CQ</translation>
@@ -35597,6 +35625,18 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Tik Q65: perskaito daugiau silpnų signalų su mažu Doplerio išplitimu ir iš anksto nežinomais šaukiniais, pažymėti (B). Naudoja kiek daugiau CPU.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Diske laiko tik per paskutines 10 minučių dabartiniame ruože ir režimu priimtą garsą: apie 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Išjungia siuntimą, iš naujo nuskaito paskutinių 10 minučių garsą krioklyje ir dekoderyje, tada grįžta prie klausymo.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Atidaro paskutinių 10 minučių WAV failų aplanką, kad būtų galima jų pasiklausyti dar kartą.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

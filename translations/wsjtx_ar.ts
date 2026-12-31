@@ -18255,6 +18255,18 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>Wait and Pounce: فعّل «Enable Wait features» في Settings › General لاستخدامه</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>يبقى Wait and Pounce مفعّلًا بعد كل محطة</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>بعد QSO، أو محطة لا ترد أو تعمل مع غيرك، ينتظر W&amp;P نداء CQ التالي. تُتخطى المحطات التي سبق العمل معها على النطاق. يتوقف عندما تملأ النداءات دون QSO وقت مراقب الإرسال. يرسل.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>توقف Wait and Pounce: %1 نداء دون QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>عندما أنادي CQ، الرد على الجميع (حتى من هم في السجل، على هذا النطاق أو غيره)</translation>
@@ -18875,6 +18887,18 @@ This cannot be undone.</source>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65، مقياس بيسل (إشارات ضيقة)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>الاحتفاظ بآخر 10 دقائق من الصوت</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>إعادة فك ترميز آخر 10 دقائق</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>مجلد آخر 10 دقائق…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -32404,6 +32428,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <translation>رسالة مركبة SMSG (RR73 + تقرير، مثل Fox)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>عدة فتحات إرسال في FT4 أيضًا (نفس حدود FT8، بفاصل 100 Hz، دون SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ في فتحة حرة (مثل MSHV): عندما يكون عدد الاتصالات أقل من الفتحات، تنادي فتحة حرة بـ CQ</translation>
@@ -35615,6 +35643,18 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Q65 فقط: يقرأ المزيد من الإشارات الضعيفة ذات انتشار دوبلر الصغير والنداءات غير المعروفة مسبقًا، بالعلامة (B). يستهلك المعالج أكثر قليلًا.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>يحتفظ على القرص فقط بالصوت المستقبَل في آخر 10 دقائق، في النطاق والنمط الحاليين: نحو 15 ميغابايت.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>يوقف الإرسال ويعيد قراءة صوت آخر 10 دقائق في الشلال وفي المفكك، ثم يعود إلى الاستماع.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>يفتح المجلد الذي يحوي ملفات WAV لآخر 10 دقائق، لإعادة الاستماع إليها.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

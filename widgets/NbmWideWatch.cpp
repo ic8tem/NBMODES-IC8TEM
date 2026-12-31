@@ -39,7 +39,7 @@ namespace nbm
   QList<double> WideWatch::defaultDialsMHz ()
   {
     // FT8 standard e frequenze F/H usate dalle spedizioni (HF), come punto di partenza modificabile
-    return {7.074, 7.056, 10.136, 10.131, 14.074, 14.090, 18.100, 18.095, 21.074, 21.091, 24.915, 24.911, 28.074, 28.091};
+    return {1.840, 3.573, 3.567, 7.074, 7.056, 10.136, 10.131, 14.074, 14.090, 18.100, 18.095, 21.074, 21.091, 24.915, 24.911, 28.074, 28.091};
   }
 
   WideWatch::WideWatch (QWidget * parent)
@@ -98,12 +98,7 @@ namespace nbm
     segRow->setContentsMargins (0, 0, 0, 0);
     segRow->addWidget (new QLabel {tr ("Whole segment"), this});
     auto * segBox = new QComboBox {this};
-    struct Seg {char const * name; double lo, hi;};
-    static Seg const segs[] = {{"40 m  7.040-7.080", 7.040, 7.080}, {"30 m  10.130-10.145", 10.130, 10.145},
-                               {"20 m  14.070-14.100", 14.070, 14.100}, {"17 m  18.090-18.110", 18.090, 18.110},
-                               {"15 m  21.070-21.100", 21.070, 21.100}, {"12 m  24.905-24.925", 24.905, 24.925},
-                               {"10 m  28.060-28.100", 28.060, 28.100}};
-    for (auto const& g : segs) segBox->addItem (QString::fromLatin1 (g.name));
+    for (auto const& g : wide::segments ()) segBox->addItem (QString::fromLatin1 (g.name));   // voce 923: anche 160 e 80 m
     segRow->addWidget (segBox);
     auto * fill = new QPushButton {tr ("Fill"), this};
     fill->setToolTip (tr ("Puts in the list one channel every 2.8 kHz over the whole segment; then press Apply. Channels the decoder cannot follow in time are skipped, the status line says how many"));
@@ -130,9 +125,8 @@ namespace nbm
     segAll->addStretch (1);
     v->addWidget (segRow_);
     connect (fill, &QPushButton::clicked, this, [this, segBox] {
-        auto const& g = segs[qBound (0, segBox->currentIndex (), int (sizeof segs / sizeof segs[0]) - 1)];
-        QStringList t;
-        for (double f = g.lo; f < g.hi - 0.0005; f += 0.0028) t << QString::number (f, 'f', 4);
+        auto const g = wide::segments ().value (qBound (0, segBox->currentIndex (), wide::segments ().size () - 1));
+        auto const t = wide::segmentDials (g);
         edit_->setText (t.join (", "));
         LOG_INFO ("Ascolto a banda larga: segmento " << g.name << ", " << t.size () << " canali");
       });

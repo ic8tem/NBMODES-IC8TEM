@@ -329,8 +329,10 @@ void MainWindow::nbmMenuTree ()
       if (QDialog::Accepted == d.exec ()) QTimer::singleShot (0, this, [this] {close ();});
     });
   nbmFullCopyInstall ();   // voce 798
+  auto const last10 = nbmLast10Actions ();   // voce 869
   place (ui->menuFile, {ui->actionOpen, ui->actionOpen_next_in_directory, ui->actionDecode_remaining_files_in_directory,
                         ui->menuSave->menuAction (), act ("nbmActSdrSource"), SEP,
+                        last10[0], last10[1], last10[2], SEP,
                         fileLog->menuAction (), fileLists->menuAction (), fileVerbose->menuAction (), SEP,
                         act ("nbmActImportSettings"), iniDays, act ("nbmActFullCopy"), act ("nbmActFullCopyRestore"), act ("nbmActGuidedReconfig"), ui->actionSettings, SEP,
                         ui->actionExit});

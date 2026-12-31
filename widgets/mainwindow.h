@@ -4,6 +4,7 @@
 
 #include <vector>
 #include "widgets/NbmHunt.hpp"
+#include "widgets/NbmLast10.hpp"   // voce 869
 #include "widgets/NbmRecentCq.hpp"   // voce 915
 #include "widgets/NbmWideUse.hpp"   // voce 829
 #include "widgets/NbmLiveTropo.hpp"
@@ -86,6 +87,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmQsoDone.hpp"   // voci 769 e 770
 #include "widgets/NbmCallArm.hpp"   // IC8TEM-Claude (9/12, voce 90)
 #include "widgets/NbmWaitCallKeep.hpp"
+#include "widgets/NbmWaitPounce.hpp"
 #include "lib/qra/q65/q65_limits.h"
 #include "FastDecode.hpp"
 #include "ReferenceSpectrum.hpp"
@@ -2047,6 +2049,15 @@ private:
   void nbmWaitCallCheck ();
   bool m_nbmWaitCallKeep {false};   // solo mentre si ferma la TX per QRM
   int m_nbmWaitCallTx {0};          // TX fatte da quando il pulsante e' acceso
+  // IC8TEM-Claude (31/12, voce 859): W&P che resta armato
+  nbm::wp::StayArmed m_nbmWpStay;
+  bool m_nbmWpAutoStop {false};     // lo stop in corso viene dall'auto-sequenza, non dall'operatore
+  QAction * nbmWpStayAction ();
+  QString nbmWpStayPlace () const;
+  void nbmWpStayArm ();
+  void nbmWpStayEnd (char const * why);
+  void nbmWpStayTick ();
+  bool nbmWpStaySkips (QString const& message) const;   // riga di CQ a cui vale «gia' lavorati saltati»
   std::optional<nbm::waitcall::Where> m_nbmWaitCallKept;
   QLabel m_nbmCallArmLabel;
   QPointer<QFrame> m_nbmCallArmFrame;   // cornice arancione sopra Abilita TX
@@ -2103,6 +2114,19 @@ private:
   void nbmLotwSubmit (QString const& adif, QString const& call);
   void nbmLotwSetup ();
   void nbmFullCopyInstall ();
+  // voce 869: ultimi 10 minuti di audio (mainwindow_v869.cpp)
+  QList<QAction *> nbmLast10Actions ();
+  QDir nbmLast10Dir () const;
+  QString nbmLast10Key () const;
+  void nbmLast10Save (int samples, Frequency frequency);
+  void nbmLast10Decode ();
+  void nbmLast10Tick ();
+  nbm::Last10 m_nbmLast10;
+  bool m_nbmLast10On {false};
+  bool m_nbmLast10Active {false};
+  bool m_nbmLast10Resume {false};
+  int m_nbmLast10Idle {0};
+  QString m_nbmLast10Path;
   void nbmFullCopyCreate ();
   void nbmFullCopyRestore ();
   void nbmSettingsImport ();

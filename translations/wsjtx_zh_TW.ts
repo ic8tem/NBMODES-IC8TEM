@@ -11668,6 +11668,18 @@ Change CQ: None to another option.</source>
         <translation>W&amp;&amp;P</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>每個電台之後 Wait and Pounce 保持待命</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>完成 QSO 後，或電台不回應、正與他台通聯時，W&amp;P 等待下一個 CQ。跳過本波段已通聯的電台。無 QSO 的呼叫達到發射看門狗時間時停止。會發射。</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce 已關閉：%1 次呼叫沒有 QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>我呼叫 CQ 時，回應所有人（包括已在日誌中的電台，無論在此頻段或其他頻段）</translation>
@@ -23377,6 +23389,18 @@ Until the file is back, decoding does not start.</source>
         <translation>Q65 貝塞爾度量(窄訊號)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>保留最近 10 分鐘的音訊</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>重新解碼最近 10 分鐘</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>最近 10 分鐘的資料夾…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>過去幾天的設定…</translation>
     </message>
@@ -33539,6 +33563,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <translation>未解鎖時適用 LZ2HV 的限制: 在 HF 子波段、Q65 和歐洲 VHF 只有 1 個時槽, 且只用標準協定。開啟「週三 FT8 活動」時: 1 個時槽且無 SMSG。使用多個時槽 (FT8) 時, 功率由各時槽分攤, 如同 Fox。</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>FT4 也可使用多個發射時隙（限制與 FT8 相同，間隔 100 Hz，無 SMSG）</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>空閒時槽中的 CQ(與 MSHV 相同):QSO 少於時槽數時,一個空閒時槽發 CQ</translation>
@@ -41472,6 +41500,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>僅 Q65:讀出更多都卜勒展寬較小且事先不知道呼號的微弱訊號,並標上 (B)。會稍微多用一些 CPU。</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>磁碟上只保留最近 10 分鐘在目前波段和模式下接收的音訊：約 15 MB。</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>關閉發射，在瀑布圖和解碼器中重新讀取最近 10 分鐘的音訊，然後恢復接收。</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>開啟最近 10 分鐘 WAV 檔案所在的資料夾，以便重新收聽。</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

@@ -3872,7 +3872,7 @@ there: with the automatic Hound, or by double-clicking a «SuperFox» line.
 There are two ways of working:
 
 - **one slot (in line)**: one QSO at a time; when one is over, it answers the first in the queue. It works in FT8, in FT4 and in Q65 Pile-up;
-- **several simultaneous slots** (**FT8** only): up to 5 QSOs in the same period, each on its own audio frequency, like the WSJT-X Fox. The idea is the same as **Hristo, LZ2HV**'s in MSHV.
+- **several simultaneous slots** (**FT8** and, from 1.19.0, **FT4** with its own option): up to 5 QSOs in the same period, each on its own audio frequency, like the WSJT-X Fox. The idea is the same as **Hristo, LZ2HV**'s in MSHV.
   If you bring the slots down to one with QSOs still open (from 1.19.0), whoever has already confirmed gets the RR73 first, one per transmission; the others go back to the queue.
 
 Use it when you call CQ. To call stations yourself (W&P) use **Hunt W&P+** instead: the two functions cannot be on together.
@@ -4005,7 +4005,7 @@ With Multi Answer the double-click also queues stations you have already worked:
 
 **One slot (in line).** This is the safest way: all the power goes to one station. After the RR73 Multi Answer waits for the end of the period, then answers the next one.
 
-**Several simultaneous slots** (FT8 only). With **TX slots at most** from 2 to 5:
+**Several simultaneous slots**. In FT4 (from 1.19.0) the option **Several TX slots in FT4 too** is needed as well, off by default: same limits, signals **100 Hz** apart and no SMSG. With **TX slots at most** from 2 to 5:
 
 - each message goes on its own audio frequency, **60 Hz** above the previous one (the first on your Tx frequency, the second at +60 Hz and so on); with SMSG two slots fit in a single message;
 - the signals are summed into a single waveform, like the Fox: **the power is shared** among the slots. The status line shows it: 2 slots −6.0 dB per slot, 3 slots −9.5 dB, 4 slots −12.0 dB, 5 slots −14.0 dB;
@@ -4064,7 +4064,7 @@ Without the unlock the LZ2HV limits apply and there is **1 slot** only:
 
 - from **50 MHz up** (VHF and above);
 - **within 4 kHz of a frequency in the list** (*Settings › Frequencies*), that is in the commonly used HF sub-bands;
-- in **FT4** and in **Q65 Pile-up** (simultaneous slots are only for FT8);
+- in **FT4** with its option off, and always in **Q65 Pile-up**;
 - with **FT8 Activity** on (no SMSG either).
 
 The **Unlock the TX slots (MSHV-IC8TEM)** box removes the first two limits. It does **not** remove those of FT4, Q65 and FT8 Activity. Use it with judgement: in crowded sub-bands several signals at once disturb other stations.
@@ -5667,7 +5667,7 @@ Only the lines of the HF tab, from 1.8 to 30 MHz, go to PSK Reporter: in VHF the
 2. In the drop-down list on the right choose the mode of the channels that have no mode of their own: **FT8**, **FT4**,
    **FT2**, **FT8+FT4** or **FT8+FT4+FT2**.
 3. Press **Apply**.
-4. Or, for a whole segment: in **Whole segment** choose the band (from 40 m to 10 m), press **Fill** (one channel every
+4. Or, for a whole segment: in **Whole segment** choose the band (from 160 m to 10 m; 160 and 80 m from 1.19.0), press **Fill** (one channel every
    2.8 kHz) and then **Apply**.
 5. For FT2: in the **FT2** drop-down next to it choose the band and press **Add**; the frequency goes into the field with
    the FT2 mode (e.g. «14.084 FT2»), then **Apply**. FT2 calling frequencies (dial USB, the defaults of Decodium and
@@ -6443,6 +6443,7 @@ Since 1.11.0 NBMODES notices many faults and puts them right by itself, without 
 - **Fault messages and transmission** (item 651, after 1.12.0). If the decoder is missing or cannot start, if the transmit sound card fails, or if the radio fails while Settings is open, NBMODES stops transmission, Tune, Multi Answer, Hunt and call lock before opening the message. While the message is open nothing turns them on again, not even JTAlert or the footswitch. If the message ends with «NBMODES will now close.», NBMODES closes after OK. If the radio fails while Settings is closed no message opens: there is the red box and NBMODES reconnects by itself.
 - **Who turns transmission on again after a fault** (item 651, after 1.12.0). If transmission was on and a fault (sound card, radio, no receive audio, window not responding) or standby turned it off, you turn **Enable Tx** on again yourself. Until then the Wait features, Hound mode and call lock do not answer by themselves, and a reply from JTAlert or GridTracker selects the callsign without transmitting. The red **Transmission stopped** box says so: «TX stays off until you press Enable Tx: a fault or standby had stopped it». If you arm call lock or **DX Call** (Wait & Call) after the fault, NBMODES answers by itself again as always.
 - **Safety copy of the .ini** (item 499): NBMODES keeps a copy of the last healthy settings file (`.ini.lastgood`). If at start the file is empty, cut or damaged, it puts the copy back, keeps the damaged one with a name ending in `.rovinato-<date>` and warns you.
+- **Last 10 minutes of audio** (from 1.19.0, off by default): with **☰ › File › Keep the last 10 minutes of audio** NBMODES keeps the audio just received on disk, about 15 MB. **Decode the last 10 minutes again** reads it again in the waterfall and the decoder, for example after changing the decoding options: it turns TX off and goes back to listening at the end. Nothing is received while it reads. **Folder of the last 10 minutes** is for listening to them again. Changing band or mode starts afresh.
 - **Settings of the past days** (item 739, from 1.14): NBMODES keeps a copy of the settings for each of the last 7 days you used it. With **☰ › File › Settings of the past days…** choose the day and press **Go back to this day…**: NBMODES closes, and when you open it again you find the radio, audio, profiles and options of that day. The log and ALL.TXT are not touched. The settings you had before stay in the same list, so you can go back to those too.
 - **Full copy in one file** (item 798, from 1.17), to change PC: **☰ › File › Full copy in one file…** puts settings, log and lists in a `.zip` file. On the other PC install NBMODES and choose **Put back a full copy…**: the program closes, and when you open it again you find everything. The QSOs that were only on that PC stay in the log, and the files of before go into a folder `prima-della-copia-<date>`. Before transmitting check radio, ports and sound card. Passwords, keys and tokens are not in the copy: enter them again. The file holds personal data (callsign, locator, contacts, log): do not share it. ALL.TXT and the WAV files are not there.
 

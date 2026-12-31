@@ -18247,6 +18247,18 @@ er þegar í CALL3.TXT, viltu skipta því út?</translation>
         <translation>Wait and Pounce: kveiktu á «Virkja Wait eiginleika» í Stillingar › Almennt til að nota það</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce helst virkt eftir hverja stöð</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Eftir QSO, eða stöð sem svarar ekki eða vinnur aðra, bíður W&amp;P eftir næsta CQ. Stöðvum sem þegar hafa verið unnar á bandinu er sleppt. Það stöðvast þegar köll án QSO fylla tíma Tx-varðhundsins. Sendir.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Slökkt á Wait and Pounce: %1 köll án QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Þegar ég kalla CQ, svara öllum (líka þeim sem þegar eru í logginu, á þessu eða öðrum böndum)</translation>
@@ -18867,6 +18879,18 @@ This cannot be undone.</source>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65, Bessel-mælikvarði (mjó merki)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Geyma síðustu 10 mínútur af hljóði</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Afkóða síðustu 10 mínútur aftur</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Mappa síðustu 10 mínútna…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -32388,6 +32412,10 @@ Ríki sem eru þegar í logginu breytast ekki. Afrit af logginu er geymt.</trans
         <translation>Samsett skilaboð SMSG (RR73 + skýrsla, eins og Fox)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Nokkur TX-hólf líka í FT4 (sömu mörk og í FT8, 100 Hz bil, án SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ í lausri rauf (eins og MSHV): með færri QSO en raufar kallar ein laus rauf CQ</translation>
@@ -35591,6 +35619,18 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Aðeins Q65: les fleiri veik merki með litla Doppler-dreifingu og kallmerki sem eru ekki þekkt fyrir fram, merkt (B). Notar aðeins meiri örgjörva.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Geymir á diski aðeins hljóð sem barst síðustu 10 mínútur, á núverandi bandi og ham: um 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Slekkur á sendingu, les hljóð síðustu 10 mínútna aftur í fossinn og afkóðarann og fer svo aftur að hlusta.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Opnar möppuna með WAV-skrám síðustu 10 mínútna til að hlusta aftur á þær.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

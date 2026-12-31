@@ -18245,6 +18245,18 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>Wait and Pounce: 사용하려면 설정 › 일반에서 «Enable Wait features»를 켜십시오</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>각 국 이후에도 Wait and Pounce 대기 유지</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>QSO 후, 또는 상대국이 응답하지 않거나 다른 국과 교신하면 W&amp;P는 다음 CQ를 기다립니다. 해당 밴드에서 이미 교신한 국은 건너뜁니다. QSO 없는 호출이 송신 워치독 시간을 채우면 멈춥니다. 송신합니다.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce 꺼짐: QSO 없이 %1회 호출</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>내가 CQ를 호출할 때 모두에게 응답 (이미 로그에 있어도, 이 밴드나 다른 밴드에서)</translation>
@@ -18865,6 +18877,18 @@ This cannot be undone.</source>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65, 베셀 메트릭(좁은 신호)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>최근 10분간의 오디오 보관</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>최근 10분 다시 디코드</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>최근 10분 폴더…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -32384,6 +32408,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <translation>복합 메시지 SMSG (RR73 + 리포트, Fox처럼)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>FT4에서도 여러 TX 슬롯 (FT8과 같은 제한, 100 Hz 간격, SMSG 없음)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>빈 슬롯에서 CQ (MSHV처럼): QSO가 슬롯보다 적으면 빈 슬롯 하나가 CQ를 호출합니다</translation>
@@ -35585,6 +35613,18 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Q65 전용: 도플러 확산이 작고 콜사인을 미리 알 수 없는 약한 신호를 더 많이 읽어 (B)로 표시합니다. CPU를 조금 더 사용합니다.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>현재 밴드와 모드에서 최근 10분간 수신한 오디오만 디스크에 보관합니다: 약 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>송신을 끄고 최근 10분간의 오디오를 워터폴과 디코더에서 다시 읽은 다음 수신으로 돌아갑니다.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>최근 10분간의 WAV 파일 폴더를 열어 다시 들을 수 있습니다.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

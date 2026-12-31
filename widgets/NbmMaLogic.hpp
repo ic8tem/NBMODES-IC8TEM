@@ -905,13 +905,18 @@ namespace nbm
     // meno messaggi che slot, un CQ in coda agli altri sulla frequenza dello slot libero (base + 60 Hz per slot).
     // Uno solo; senza QSO in corso niente (resta il CQ normale). Restituisce true se l'ha aggiunto.
     // Revisione: conta gli slot occupati (usedSlots), non i messaggi: con SMSG due QSO stanno in un messaggio solo.
+    // IC8TEM-Claude (31/12, voce 860, IC8TEM: slot simultanei anche in FT4, coi limiti dell'FT8, spenti di serie): un segnale
+    // FT8 e' largo 50 Hz, uno FT4 83: coi 60 Hz dell'FT8 due FT4 vicini si coprirebbero. A 100 Hz cinque segnali sommati si
+    // leggono tutti (provato col decoder a -14 dB)
+    inline int slotStepHz (QString const& mode) {return mode == QLatin1String ("FT4") ? 100 : 60;}
+
     template <typename PairList>
-    bool addCqFreeSlot (PairList& txMsgs, bool on, int nmax, int usedSlots, QString const& cq, int base)
+    bool addCqFreeSlot (PairList& txMsgs, bool on, int nmax, int usedSlots, QString const& cq, int base, int step = 60)
     {
       if (!on || nmax <= 1 || txMsgs.isEmpty () || usedSlots >= nmax || int (txMsgs.size ()) >= nmax
           || !cq.startsWith (QLatin1String ("CQ ")))
         return false;
-      txMsgs << qMakePair (cq, base + 60 * int (txMsgs.size ()));
+      txMsgs << qMakePair (cq, base + step * int (txMsgs.size ()));
       return true;
     }
 
@@ -919,7 +924,7 @@ namespace nbm
     // passano davanti ai rapporti e con «base + 60 Hz per posto» gli altri messaggi si spostavano a meta' trasmissione).
     // Chi entra adesso prende il primo posto libero.
     template <typename PairList>
-    void keepFrequencies (PairList& txMsgs, PairList const& wave, int base)
+    void keepFrequencies (PairList& txMsgs, PairList const& wave, int base, int step = 60)
     {
       auto const who = [] (QString s) {
           auto const w = s.remove ('<').remove ('>').section (' ', 0, 0);
@@ -938,7 +943,7 @@ namespace nbm
       for (int i : toPlace)
         {
           int hz = base;
-          while (used.contains (hz)) hz += 60;
+          while (used.contains (hz)) hz += step;
           txMsgs[i].second = hz;
           used << hz;
         }

@@ -545,7 +545,8 @@ void MainWindow::showNextLogQso ()
                 << (screens.indexOf (dlgScreen) + 1) << " (NBMODES sullo schermo " << (screens.indexOf (mainScreen) + 1)
                 << ", " << screens.size () << " schermi)");
     }
-  if (context == m_qsoCompletion && pounce
+  m_nbmWpStay.qsoDone (Radio::base_callsign (m_openLogQso ? m_openLogQso->data.call : m_hisCall));   // voce 859
+  if (context == m_qsoCompletion && pounce && !m_nbmWpStay.on
       && (!m_pounceSelectionTimer.isActive () || m_pounceSelectionTimer.remainingTime () > 2000))
     m_pounceSelectionTimer.start (2000);
   QTimer::singleShot (2000, this, [this, context] {

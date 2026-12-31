@@ -68,7 +68,18 @@ Il pulsante c'è solo nei modi con la risposta automatica al CQ: **FT8, FT4, FST
 
 ![Vista compatta: pulsante W&P verde in alto a destra; il W&P ha preso il CQ di F5RXL e Abilita TX è rossa.](wp-img/wp-armato-compatta.png){width=520}
 
-Il W&P è **a colpo singolo**: risponde a un CQ e poi si spegne. Per aspettare il prossimo, premi di nuovo **W&P** (con Abilita TX spenta).
+Il W&P è **a colpo singolo**: risponde a un CQ e poi si spegne. Per aspettare il prossimo, premi di nuovo **W&P** (con Abilita TX spenta), oppure usa la casella qui sotto.
+
+## Resta armato (dalla 1.19.0)
+
+La casella **Wait and Pounce resta armato dopo ogni stazione** (**☰ › Automatismi**) è spenta di serie. Accesa, il W&P non si ferma alla prima stazione:
+
+- dopo un **QSO** aspetta il prossimo CQ;
+- se la stazione **non risponde**, insiste per il numero di **Ripetizioni senza risposta** (non più per 6,2 periodi, in FT8 e FT4), poi aspetta un altro CQ;
+- se la stazione **lavora un altro** sulla tua frequenza TX, smette di chiamare e la richiama quando rifà CQ;
+- le stazioni **già lavorate sulla banda** si saltano, tranne con **Bypass** acceso.
+
+Il pulsante W&P resta verde anche mentre chiama; un clic lo spegne senza fermare la TX in corso. Si spegne da solo quando le chiamate senza un QSO riempiono il tempo del **watchdog** (con 6 minuti in FT8: 12 trasmissioni; ogni QSO fa ripartire il conto), con Halt, togliendo Abilita TX, dopo un errore o cambiando modo o banda. Resta con la radio: in questo modo il programma trasmette da solo più volte.
 
 ## Che cosa fa il clic, caso per caso
 
@@ -342,7 +353,7 @@ Vuol dire che il W&P è armato e aspetta. Diventa rossa quando sceglie una stazi
 È voluto: il tasto destro è l'**aggancio** del nominativo scritto in Nominativo DX. Il W&P ha il suo pulsante.
 
 **Voglio rispondere sempre allo stesso DX, anche dopo un po'.**
-Usa l'**aggancio** (tasto destro su Abilita TX): resta armato anche dopo il watchdog. Il W&P invece prende un CQ qualsiasi, una volta sola.
+Usa l'**aggancio** (tasto destro su Abilita TX): resta armato anche dopo il watchdog. Il W&P invece prende un CQ qualsiasi: una volta sola, o più volte con la casella «resta armato».
 
 **Voglio che NBMODES cacci da solo per un'ora.**
 Usa la **Caccia W&P+** (solo FT8/FT4), con il limite di QSO e lo stop per inattività accesi. Restare davanti alla radio è comunque responsabilità dell'operatore.

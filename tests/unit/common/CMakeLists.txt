@@ -1581,6 +1581,13 @@ add_test (NAME test_nbm_tx_window COMMAND test_nbm_tx_window)
 set_tests_properties (test_nbm_tx_window PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (17/12, voce 458): la pulizia dei file salvati tocca solo i nomi del programma
+# IC8TEM-Claude (31/12, voce 869): ultimi 10 minuti di audio
+add_executable (test_nbm_last10 test_nbm_last10.cpp)
+target_include_directories (test_nbm_last10 PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_last10 Qt5::Test)
+add_test (NAME test_nbm_last10 COMMAND test_nbm_last10)
+set_tests_properties (test_nbm_last10 PROPERTIES TIMEOUT 30)
+
 add_executable (test_nbm_saved_files test_nbm_saved_files.cpp)
 target_include_directories (test_nbm_saved_files PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_saved_files Qt5::Test)

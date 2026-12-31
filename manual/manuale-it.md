@@ -4296,7 +4296,7 @@ La **Multi Answer** (protocollo «Multi Answer Auto Seq» di MSHV, di LZ2HV) ser
 Ci sono due modi di lavorare:
 
 - **un solo slot (in fila)**: un QSO alla volta; finito uno, si risponde al primo della coda. Va in FT8, in FT4 e nel Q65 Pile-up;
-- **più slot simultanei** (solo **FT8**): fino a 5 QSO nello stesso periodo, ognuno sulla sua frequenza audio, come il Fox di WSJT-X. L'idea è uguale a quella di **Hristo, LZ2HV** in MSHV.
+- **più slot simultanei** (**FT8** e, dalla 1.19.0, **FT4** con la sua casella): fino a 5 QSO nello stesso periodo, ognuno sulla sua frequenza audio, come il Fox di WSJT-X. L'idea è uguale a quella di **Hristo, LZ2HV** in MSHV.
   Se porti gli slot a uno con dei QSO aperti (dalla 1.19.0), chi ti ha già confermato riceve prima il suo RR73, uno per trasmissione; gli altri tornano in coda.
 
 Usala quando fai CQ. Per chiamare tu le stazioni (W&P) usa invece la **Caccia W&P+**: le due funzioni non stanno accese insieme.
@@ -4429,7 +4429,7 @@ Con la Multi Answer il doppio clic mette in coda anche chi hai già lavorato: la
 
 **Uno slot (in fila).** È il modo più sicuro: tutta la potenza va a una stazione. Dopo l'RR73 la Multi Answer aspetta la fine del periodo, poi risponde al prossimo.
 
-**Più slot simultanei** (solo FT8). Con **Slot TX al massimo** da 2 a 5:
+**Più slot simultanei**. In FT4 (dalla 1.19.0) serve anche la casella **Più slot TX anche in FT4**, spenta di serie: stessi limiti, segnali a **100 Hz** l'uno dall'altro e niente SMSG. Con **Slot TX al massimo** da 2 a 5:
 
 - ogni messaggio va sulla sua frequenza audio, **60 Hz** sopra il precedente (il primo sulla tua frequenza Tx, il secondo a +60 Hz e così via); con l'SMSG due slot stanno in un messaggio solo;
 - i segnali sono sommati in un'onda sola, come il Fox: **la potenza si divide** fra gli slot. La riga di stato la mostra: 2 slot −6,0 dB per slot, 3 slot −9,5 dB, 4 slot −12,0 dB, 5 slot −14,0 dB;
@@ -4488,7 +4488,7 @@ Senza sblocco valgono i limiti di LZ2HV e resta **1 slot**:
 
 - da **50 MHz in su** (VHF e oltre);
 - **entro 4 kHz da una frequenza dell'elenco** (*Impostazioni › Frequenze*), cioè nelle sottobande HF di uso comune;
-- in **FT4** e nel **Q65 Pile-up** (gli slot simultanei sono solo dell'FT8);
+- in **FT4** con la sua casella spenta, e sempre nel **Q65 Pile-up**;
 - con **FT8 Activity** accesa (anche niente SMSG).
 
 La casella **Sblocca gli slot TX (MSHV-IC8TEM)** toglie i primi due limiti. **Non** toglie quelli di FT4, Q65 e FT8 Activity. Usala con giudizio: nelle sottobande affollate più segnali insieme disturbano gli altri.
@@ -6364,7 +6364,7 @@ A PSK Reporter vanno solo le righe della linguetta HF, da 1,8 a 30 MHz: in VHF l
 2. Nella tendina a destra scegli il modo dei canali senza modo proprio: **FT8**, **FT4**, **FT2**, **FT8+FT4** o
    **FT8+FT4+FT2**.
 3. Premi **Applica**.
-4. Oppure, per un segmento intero: in **Segmento intero** scegli la banda (da 40 m a 10 m), premi **Riempi** (un canale
+4. Oppure, per un segmento intero: in **Segmento intero** scegli la banda (da 160 m a 10 m; 160 e 80 m dalla 1.19.0), premi **Riempi** (un canale
    ogni 2,8 kHz) e poi **Applica**.
 5. Per l'FT2: nella tendina **FT2** accanto scegli la banda e premi **Aggiungi**; la frequenza entra nel campo con il
    modo FT2 (es. «14.084 FT2»), poi **Applica**. Frequenze di chiamata FT2 (dial USB, quelle di serie di Decodium e
@@ -7190,6 +7190,10 @@ l'elenco, con le voci dei lavori fra parentesi.
 - **Copia di sicurezza del .ini** (voce 499): NBMODES tiene una copia dell'ultimo file delle impostazioni sano
   (`.ini.lastgood`). Se all'avvio il file è vuoto, tagliato o rovinato, rimette la copia, tiene quello rovinato con un
   nome che finisce in `.rovinato-<data>` e avvisa.
+- **Ultimi 10 minuti di audio** (dalla 1.19.0, spento di serie): con **☰ › File › Tieni gli ultimi 10 minuti di audio** NBMODES
+  conserva su disco l'audio appena ricevuto, circa 15 MB. **Decodifica di nuovo gli ultimi 10 minuti** lo rilegge nella cascata e
+  nel decoder, per esempio dopo aver cambiato le opzioni di decodifica: spegne la TX, e alla fine torna in ascolto. Mentre rilegge non
+  si riceve. **Cartella degli ultimi 10 minuti** serve per riascoltarli. Se cambi banda o modo si ricomincia da capo.
 - **Impostazioni dei giorni scorsi** (voce 739, dalla 1.14): NBMODES tiene una copia delle impostazioni per ognuno degli
   ultimi 7 giorni in cui l'hai usato. Con **☰ › File › Impostazioni dei giorni scorsi…** scegli il giorno e premi **Torna a
   questo giorno…**: NBMODES si chiude, e quando lo riapri trovi radio, audio, profili e opzioni di quel giorno. Il log e

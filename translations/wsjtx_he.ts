@@ -18247,6 +18247,18 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>Wait and Pounce: כדי להשתמש בו הפעל את «Enable Wait features» בהגדרות › כללי</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce נשאר דרוך אחרי כל תחנה</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>אחרי QSO, או תחנה שאינה עונה או עובדת עם אחרת, W&amp;P ממתין ל-CQ הבא. תחנות שכבר עבדת איתן בתחום מדולגות. הוא נעצר כשהקריאות ללא QSO ממלאות את זמן שומר השידור. משדר.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce כבוי: %1 קריאות ללא QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>כשאני קורא CQ, ענה לכולם (גם למי שכבר ביומן, בפס זה או בפסים אחרים)</translation>
@@ -18867,6 +18879,18 @@ This cannot be undone.</source>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65, מדד בסל (אותות צרים)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>שמירת 10 הדקות האחרונות של השמע</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>פענוח מחדש של 10 הדקות האחרונות</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>תיקיית 10 הדקות האחרונות…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -32388,6 +32412,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <translation>הודעה מורכבת SMSG (RR73 + דוח, כמו ה-Fox)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>כמה חריצי שידור גם ב-FT4 (אותן מגבלות כמו FT8, במרווח 100 Hz, ללא SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ בחריץ פנוי (כמו MSHV): עם פחות QSO מחריצים, חריץ פנוי קורא CQ</translation>
@@ -35591,6 +35619,18 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Q65 בלבד: קורא יותר אותות חלשים עם פיזור דופלר קטן ואותות קריאה שאינם ידועים מראש, מסומנים (B). משתמש במעט יותר CPU.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>שומר בדיסק רק את השמע שנקלט ב-10 הדקות האחרונות, בתחום ובאופן הנוכחיים: כ-15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>מכבה את השידור, קורא מחדש את השמע של 10 הדקות האחרונות במפל ובמפענח, ואז חוזר להאזנה.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>פותח את התיקייה עם קובצי ה-WAV של 10 הדקות האחרונות, להאזנה חוזרת.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

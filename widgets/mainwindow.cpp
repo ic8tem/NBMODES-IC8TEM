@@ -4416,6 +4416,7 @@ void MainWindow::dataSink(qint64 frames)
       {
         if (!(m_mode=="FT8" && m_multithreadFT8)) Q_EMIT reset_audio_input_stream (true); // reports dropped samples
       }
+    nbmLast10Save (m_mode == "FT4" ? 21*3456 : int (m_TRperiod*12000), m_freqNominalPeriod);   // voce 869
     if(!m_diskData and (m_saveAll or m_saveDecoded or m_mode=="WSPR")) {
       //Always save unless "Save None"; may delete later
       if(m_TRperiod < 60) {
@@ -4653,6 +4654,7 @@ void MainWindow::fastSink(qint64 frames)
   }
 
   if(decodeNow or m_bFastDone) {
+    nbmLast10Save (int (m_TRperiod * 12000.0), m_operatingFrequency.rx ());   // voce 869
     if(!m_diskData and (m_saveAll or m_saveDecoded)) {
       // IC8TEM-Claude (11/12, voce 182): nome dall'orologio corretto (voce 2), lo stesso del Detector e di nutc0;
       // prima era QDateTime::currentDateTimeUtc () e con T/R 5 s e PC indietro di oltre ~1,6 s il nome era del periodo prima
@@ -4996,7 +4998,8 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile, b
         m_muted = true;
       }
   }
-  if (ui->actionIgnoreB4->isChecked() && (pounce or m_auto) && !nbmAnswerAll) {
+  bool const nbmStaySkips = nbmWpStaySkips (text);   // voce 859
+  if ((nbmStaySkips || ui->actionIgnoreB4->isChecked()) && (pounce or m_auto) && !nbmAnswerAll) {
     QString deCall;
     QString deGrid;
     decodedtext.deCallAndGrid(/*out*/deCall,deGrid);
@@ -5009,7 +5012,8 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile, b
     auto const& looked_up = m_logBook.countries ()->lookup (deCall);
     m_logBook.match (deCall, m_mode, deGrid, looked_up, callB4onBand, countryB4onBand, gridB4onBand,
       continentB4onBand, CQZoneB4onBand, ITUZoneB4onBand, nominalRxBand ());
-    if (callB4onBand && ui->actionIgnoreB4->isChecked() && !ui->cbBypass->isChecked()) {
+    if (nbmStaySkips && m_nbmWpStay.done.contains (Radio::base_callsign (deCall))) callB4onBand = true;
+    if (callB4onBand && !ui->cbBypass->isChecked()) {
       ignored = true;
       m_muted = true;
     }
@@ -5850,6 +5854,7 @@ void MainWindow::nbmRepeatLimitStop (QString const& message, int repeats)
             << " volte senza risposta: TX fermata (\"poi CQ\" spento)");
   {
     QScopedValueRollback<bool> reason {m_nbmRepeatLimitStop, true};
+    m_nbmWpStay.mayRearm ();   // voce 859
     requestTxStop (TxEvidence::TxStopReason::Watchdog);
   }
   if (m_auto) auto_tx_mode (false);
@@ -6371,6 +6376,14 @@ void MainWindow::stopWCTimeout()
     {
       LOG_INFO ("MULTI ANSWER: timeout Wait (chiamata) ignorato, la TX resta accesa");
       return;
+    }
+  // voce 859: col W&P che resta armato quanto insistere lo dicono le «Ripetizioni senza risposta», non i 6,2 periodi di
+  // WSJT-X; solo dove quella regola vale davvero, altrimenti la TX non avrebbe piu' un limite suo
+  if (owner == WaitCallTimeoutOwner::Pounce && m_nbmWpStay.on)
+    {
+      if (m_settings->value ("NBM/AutoSeqRepeats", 4).toInt () > 0 && SpecOp::NONE == m_specOp && (m_mode == "FT8" || m_mode == "FT4")
+          && nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ()) return;
+      m_nbmWpStay.mayRearm ();
     }
   if (!attempt || attempt->call != Radio::base_callsign(m_hisCall) || attempt->mode != m_mode
       || attempt->band != nominalRxBand () || attempt->period != m_TRperiod) return;
@@ -9818,7 +9831,7 @@ void MainWindow::finishDecodeUi ()
     if(ui->cbWorkDupes->isChecked()) QTimer::singleShot (5000, this, [=] {band_activity_cleared();});
   }
   m_startAnother=m_loopall;
-  if(m_bNoMoreFiles) {
+  if(m_bNoMoreFiles && !m_nbmLast10Active) {   // voce 869: li' si torna in ascolto da soli (nbmLast10Tick)
     MessageBox::information_message(this, tr("No more files to open."));
     m_bNoMoreFiles=false;
   }
@@ -10544,7 +10557,8 @@ void MainWindow::readFromStdout()                             //readFromStdout
             // MSK144: prima «ignored» restava falso e il W&P chiamava i gia' lavorati. Regola in nbm::wp::ignoredForAutoAnswer.
             // revisione: solo per le righe che la risposta automatica puo' scegliere (CQ o dirette a me) e con W&P
             // armato o TX accesa, cosi' sui PC lenti niente ricerche in wsjtx.log per ogni riga del periodo
-            if ((ui->actionIgnoreB4->isChecked () || ui->actionIgnoreToday->isChecked () || ui->actionIgnoreIgnored->isChecked ())
+            bool const nbmStaySkips = nbmWpStaySkips (text);   // voce 859: gia' lavorati sulla banda saltati di serie
+            if ((nbmStaySkips || ui->actionIgnoreB4->isChecked () || ui->actionIgnoreToday->isChecked () || ui->actionIgnoreIgnored->isChecked ())
                 && (pounce || m_auto)
                 && (text.contains (" CQ ") || isDirectAutoRespondCandidate (decodedtext0, m_config.my_callsign ())))
               {
@@ -10564,13 +10578,14 @@ void MainWindow::readFromStdout()                             //readFromStdout
                     auto const today = QDateTime::currentDateTimeUtc ().date ();
                     ig.workedToday = workedOn (today) || (m_config.twoDays () && workedOn (today.addDays (-1)));
                   }
-                ig.ignoreB4 = ui->actionIgnoreB4->isChecked ();
+                ig.ignoreB4 = nbmStaySkips || ui->actionIgnoreB4->isChecked ();
                 ig.workedOnBand = same && classification.workedOnBand && classification.workedOnBand->call;
                 if (ig.ignoreB4 && !same && !deCall.isEmpty ())
                   {
                     auto const facts = classifyDecode (decodedtext0, m_mode, nominalRxBand (), m_logBook);
                     ig.workedOnBand = facts.workedOnBand && facts.workedOnBand->call;
                   }
+                if (nbmStaySkips && m_nbmWpStay.done.contains (Radio::base_callsign (deCall))) ig.workedOnBand = true;
                 ig.armedOrTx = pounce || m_auto;
                 ig.answerAll = nbmAnswerAllCaller (decodedtext0);
                 ig.bypass = ui->cbBypass->isChecked ();
@@ -11227,7 +11242,7 @@ void MainWindow::guiUpdate()
   auto const nbmRepeatContext = [this] {
       nbm::repeat::Context rc;
       rc.maxRepeats = m_settings->value ("NBM/AutoSeqRepeats", 4).toInt ();
-      rc.thenCq = m_settings->value ("NBM/AutoSeqRepeatsCq", false).toBool ();
+      rc.thenCq = !m_nbmWpStay.on && m_settings->value ("NBM/AutoSeqRepeatsCq", false).toBool ();   // voce 859: il W&P aspetta, non fa CQ
       rc.txEnabled = m_auto;
       rc.autoSeq = nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ();
       rc.tune = m_tune;
@@ -11477,7 +11492,7 @@ void MainWindow::guiUpdate()
     bool const nbmInAirBefore = m_restart && m_transmitting && !m_tune && (m_mode == "FT8" || m_mode == "FT4")
       && SpecOp::FOX != m_specOp && SpecOp::HOUND != m_specOp;
     bool const nbmFreshTx = !m_restart;
-    bool const nbmMaWaveBefore = m_mode == "FT8" && !m_nbmMaWaveMsgs.isEmpty ();
+    bool const nbmMaWaveBefore = (m_mode == "FT8" || m_mode == "FT4") && !m_nbmMaWaveMsgs.isEmpty ();
     int nbmOldTones[103] {};
     // onda a piu' slot della MA in aria: nessun tono in comune col messaggio singolo che la sostituisce
     if (nbmInAirBefore) for (int i = 0; i < 103; ++i) nbmOldTones[i] = nbmMaWaveBefore ? -1 : itone[i];
@@ -11608,7 +11623,9 @@ void MainWindow::guiUpdate()
             }
           }
         }
-        if(m_mode=="FT4") {
+        if(m_mode=="FT4" && nbmMaMultiWave (msgsent, const_cast<int *> (itone))) {
+          // voce 860: Multi Answer, slot simultanei anche in FT4: onda gia' pronta in nbm_foxwave ()
+        } else if(m_mode=="FT4") {
           int ichk=0;
           char ft4msgbits[77];
           genft4_(message, &ichk, msgsent, const_cast<char *> (ft4msgbits),
@@ -11794,7 +11811,7 @@ void MainWindow::guiUpdate()
     // decodifica: non chiude il QSO, non spegne la TX e non va nel registro; al periodo dopo parte intero e vale come primo
     auto nbmSwitch = nbm::txswitch::Kind::Same;
     if (nbmFreshTx) nbmTxSwitchMaFreshTx ();
-    if (nbmInAirBefore && (m_mode != "FT8" || m_nbmMaWaveMsgs.isEmpty ()))
+    if (nbmInAirBefore && m_nbmMaWaveMsgs.isEmpty ())
       {
         int nbmNewTones[103];
         for (int i = 0; i < 103; ++i) nbmNewTones[i] = itone[i];
@@ -11917,6 +11934,7 @@ void MainWindow::guiUpdate()
           {
             // IC8TEM-Claude (4/12, revisione): fine normale del QSO, non e' uno stop che blocca la Caccia
             QScopedValueRollback<bool> qsoEnd {m_nbmHuntTxBlocked};
+            m_nbmWpStay.qsoDone (Radio::base_callsign (m_hisCall));   // voce 859
             auto_tx_mode (false);
           }
           if (endLog == nbm::logguard::EndLog::NotEnd) nbmMaFinalAgain ();   // voce 843
@@ -12039,6 +12057,7 @@ void MainWindow::guiUpdate()
         }
     }
     if (wait_and_call && m_auto && !m_tune && m_ntx != 6) ++m_nbmWaitCallTx;   // voce 745
+    if (m_auto && !m_tune) m_nbmWpStay.txStarted (m_ntx);   // voce 859
     // IC8TEM-Claude (11/12, voce 250, IC8TEM: «da 250 a 255», JTDX rc4 «Disable Tx if station not decoded N periods in
     // row»): se il DX non e' stato decodificato in N periodi di ricezione di fila (nessuna riga che parte da lui) la TX si
     // ferma come col watchdog. Spento di serie (NBM/DxNotDecodedPeriods = 0). Regola in widgets/NbmJtdxSeq.hpp.
@@ -12223,6 +12242,7 @@ void MainWindow::guiUpdate()
     }
   }
 
+  nbmLast10Tick ();   // voce 869
   if(m_startAnother && !m_wav_load_coordinator.isLoading ()) {
     if(m_mode=="MSK144") {
       m_wait++;
@@ -12773,6 +12793,8 @@ void MainWindow::noteTxStopReason (TxEvidence::TxStopReason reason)
               << (m_nbmRepeatLimitStop ? ", watchdog (limite di ripetizioni), "   // voce 520: non il tempo del watchdog
                                        : " (1 operatore, 2 watchdog, 3 errore, 4 cambio modo, 5 DX in QSO con un altro sulla mia frequenza TX), ")
               << "g_iptt " << g_iptt << " trasmissione " << m_transmitting << " auto " << m_auto << " tune " << m_tune);
+  if (active && !m_nbmWpAutoStop && !m_nbmRepeatLimitStop && reason != TxEvidence::TxStopReason::NormalEnd
+      && reason != TxEvidence::TxStopReason::DxQsoOnTxFrequency) nbmWpStayEnd ("TX fermata");   // voce 859
   if (reason != TxEvidence::TxStopReason::NormalEnd && active)   // voce 843
     m_nbmTxOffWhy = TxEvidence::TxStopReason::UserHalt == reason ? "Arresta TX (operatore o comando equivalente)"
       : TxEvidence::TxStopReason::Watchdog == reason ? (m_nbmRepeatLimitStop ? "ripetizioni senza risposta finite" : "tempo massimo della TX o DX non decodificato")
@@ -13957,7 +13979,10 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
     nbmMaQsoClosed (m_hisCall, m_qsoCompletion.get (), true);
     break;
   case Effect::Kind::StopTx:
-    on_stopTxButton_clicked();
+    {
+      QScopedValueRollback<bool> byItself {m_nbmWpAutoStop, true};   // voce 859
+      on_stopTxButton_clicked();
+    }
     break;
   case Effect::Kind::ClickStopTx:
     // IC8TEM-Claude (4/12, log IK0NHT): era ui->stopTxButton->click(), registrato come
@@ -15142,6 +15167,7 @@ void MainWindow::cease_auto_Tx_after_QSO ()
       // to be a robot.
       // IC8TEM-Claude (4/12, revisione): fine normale del QSO, non e' uno stop che blocca la Caccia
       QScopedValueRollback<bool> qsoEnd {m_nbmHuntTxBlocked};
+      m_nbmWpStay.qsoDone (Radio::base_callsign (m_hisCall));   // voce 859
       auto_tx_mode (false);
     }
 }
@@ -19282,6 +19308,7 @@ void MainWindow::remove_child_from_event_filter (QObject * target)
 void MainWindow::tx_watchdog (bool triggered)
 {
   if (triggered) nbmQsoDoneStop ();   // voce 770
+  if (triggered) nbmWpStayEnd ("watchdog");   // voce 859
   auto prior = m_tx_watchdog;
   m_tx_watchdog = triggered;
   if (triggered)

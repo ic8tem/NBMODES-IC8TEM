@@ -18249,6 +18249,18 @@ už je v CALL3.TXT, chcete ho nahradiť?</translation>
         <translation>Wait and Pounce: zapnite «Enable Wait features» v Nastavenia › Všeobecné</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce zostane po každej stanici zapnutý</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Po QSO alebo po stanici, ktorá neodpovie či pracuje s inou, čaká W&amp;P na ďalšie CQ. Stanice už urobené na pásme sa preskočia. Skončí, keď volania bez QSO vyplnia čas strážcu vysielania. Vysiela.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce vypnuté: %1 volaní bez QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Keď volám CQ, odpovedať všetkým (aj staniciam už v logu, na tomto alebo iných pásmach)</translation>
@@ -18869,6 +18881,18 @@ Toto sa nedá vrátiť späť.</translation>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65, Besselova metrika (úzke signály)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Uchovávať posledných 10 minút zvuku</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Znova dekódovať posledných 10 minút</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Priečinok posledných 10 minút…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -32392,6 +32416,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <translation>Zložená správa SMSG (RR73 + report, ako Fox)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Viac vysielacích slotov aj vo FT4 (rovnaké obmedzenia ako FT8, rozostup 100 Hz, bez SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ vo voľnom slote (ako MSHV): s menej QSO ako slotov volá CQ jeden voľný slot</translation>
@@ -35597,6 +35625,18 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Iba Q65: prečíta viac slabých signálov s malým Dopplerovým rozšírením a vopred neznámymi značkami, označené (B). Zaberie trochu viac CPU.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Na disku uchováva len zvuk prijatý za posledných 10 minút v aktuálnom pásme a móde: asi 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Vypne vysielanie, znova prečíta zvuk posledných 10 minút do vodopádu a dekodéra a potom sa vráti k príjmu.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Otvorí priečinok so súbormi WAV z posledných 10 minút na opätovné vypočutie.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

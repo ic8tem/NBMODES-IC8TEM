@@ -245,6 +245,10 @@ void MainWindow::nbmQ65Check (QString const& file)
   auto next = std::make_shared<std::function<void (int)>> ();
   auto waits = std::make_shared<int> (0);
   *next = [this, file, steps, next, st, waits, check] (int i) {
+      // senza scheda audio la sicurezza «Audio fermo da 5 s» spegneva la TX a meta' prova, secondo il secondo di partenza (come voce 843)
+      short sound[512];
+      for (int k = 0; k < 512; ++k) sound[k] = k % 2 ? 1000 : -1000;
+      nbmRxAudioSeen (sound, 512);
       if (i < steps->size ())
         {
           if ((nbmSpotSettling () || !steps->at (i).ready ()) && ++*waits < 600)

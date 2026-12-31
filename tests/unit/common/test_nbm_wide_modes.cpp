@@ -119,6 +119,25 @@ private Q_SLOTS:
     QVERIFY (!f.seen ("120015 FT8", "CQ K1ABC FN42", 14081500.0));           // periodo nuovo: si ricomincia
   }
 
+  // voce 923: 160 e 80 m nell'elenco dei segmenti, e le frequenze di chiamata stanno nell'audio di un canale
+  void lowBandSegments ()
+  {
+    auto const& all = nbm::wide::segments ();
+    QCOMPARE (all.size (), 9);
+    auto const covered = [&all] (int row, double mhz) {
+        for (auto const& d : nbm::wide::segmentDials (all[row]))
+          // un segnale FT8/FT4 di centro banda (1500 Hz sopra il dial) cade fra 200 e 3000 Hz del canale
+          if (mhz * 1e6 + 1500 >= d.toDouble () * 1e6 + 200 && mhz * 1e6 + 1500 <= d.toDouble () * 1e6 + 3000) return true;
+        return false;
+      };
+    QVERIFY (QString {all[0].name}.startsWith ("160 m"));
+    QVERIFY (QString {all[1].name}.startsWith ("80 m"));
+    for (double f : {1.840, 1.843}) QVERIFY2 (covered (0, f), qPrintable (QString::number (f)));
+    for (double f : {3.567, 3.568, 3.573, 3.575, 3.578}) QVERIFY2 (covered (1, f), qPrintable (QString::number (f)));
+    QCOMPARE (nbm::wide::segmentDials (all[1]).first (), QStringLiteral ("3.5670"));
+    QCOMPARE (nbm::wide::segmentDials (all[1]).size (), 5);
+  }
+
   void modesFromText ()
   {
     QCOMPARE (parseModes ("FT8+FT4"), (QStringList {"FT8", "FT4"}));

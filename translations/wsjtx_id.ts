@@ -18245,6 +18245,18 @@ sudah ada di CALL3.TXT, apakah Anda ingin menggantinya?</translation>
         <translation>Wait and Pounce: aktifkan «Aktifkan fitur Wait» di Pengaturan › Umum untuk memakainya</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce tetap siaga setelah setiap stasiun</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Setelah QSO, atau stasiun yang tidak menjawab atau bekerja dengan yang lain, W&amp;P menunggu CQ berikutnya. Stasiun yang sudah dikerjakan di band dilewati. Berhenti ketika panggilan tanpa QSO memenuhi waktu watchdog Tx. Memancar.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce mati: %1 panggilan tanpa QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Saat saya memanggil CQ, jawab semua (juga yang sudah ada di log, di band ini atau band lain)</translation>
@@ -18865,6 +18877,18 @@ Tindakan ini tidak dapat dibatalkan.</translation>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65, metrik Bessel (sinyal sempit)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Simpan audio 10 menit terakhir</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Dekode ulang 10 menit terakhir</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Folder 10 menit terakhir…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -32384,6 +32408,10 @@ Negara bagian yang sudah ada di log tidak berubah. Salinan log disimpan.</transl
         <translation>Pesan majemuk SMSG (RR73 + laporan, seperti Fox)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Beberapa slot TX juga di FT4 (batas sama dengan FT8, berjarak 100 Hz, tanpa SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ di slot kosong (seperti MSHV): jika QSO lebih sedikit dari slot, satu slot kosong memanggil CQ</translation>
@@ -35585,6 +35613,18 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Hanya Q65: membaca lebih banyak sinyal lemah dengan sebaran Doppler kecil dan callsign yang belum diketahui, ditandai (B). CPU sedikit lebih banyak.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Hanya menyimpan di disk audio yang diterima dalam 10 menit terakhir, pada band dan mode yang dipakai: sekitar 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Mematikan TX, membaca ulang audio 10 menit terakhir di waterfall dan dekoder, lalu kembali mendengarkan.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Membuka folder berisi file WAV 10 menit terakhir, untuk didengarkan kembali.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

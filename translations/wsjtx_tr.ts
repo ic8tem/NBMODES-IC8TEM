@@ -11293,6 +11293,18 @@ CQ: None ayarını başka bir seçenekle değiştirin.</translation>
         <translation>W&amp;&amp;P</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce her istasyondan sonra kurulu kalır</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Bir QSO&apos;dan sonra ya da istasyon yanıt vermez veya başkasıyla çalışırsa W&amp;P sonraki CQ&apos;yu bekler. Bantta daha önce çalışılan istasyonlar atlanır. QSO&apos;suz çağrılar Tx watchdog süresini doldurunca durur. Gönderim yapar.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce kapandı: QSO olmadan %1 çağrı</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>CQ çağırdığımda herkese yanıt ver (bu veya diğer bantlarda zaten logda olanlara da)</translation>
@@ -22739,6 +22751,18 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <translation>Q65, Bessel ölçütü (dar sinyaller)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Son 10 dakikanın sesini sakla</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Son 10 dakikayı yeniden çöz</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Son 10 dakikanın klasörü…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>Geçmiş günlerin ayarları…</translation>
     </message>
@@ -32788,6 +32812,10 @@ Kayıtta zaten bulunan eyaletler değişmez. Kaydın bir kopyası saklanır.</tr
         <translation>Kilit açılmazsa LZ2HV&apos;nin sınırları geçerlidir: HF alt bantlarında, Q65&apos;te ve VHF Avrupa&apos;da yalnızca 1 slot ve yalnızca standart protokol. «FT8 Activity» açıkken: 1 slot ve SMSG yok. Daha fazla slotla (FT8) güç, Fox&apos;ta olduğu gibi slotlar arasında paylaştırılır.</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>FT4&apos;te de birden çok TX yuvası (FT8 ile aynı sınırlar, 100 Hz aralıklı, SMSG yok)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>Boş bir slotta CQ (MSHV gibi): QSO sayısı slot sayısından azsa boş bir slot CQ çağırır</translation>
@@ -40722,6 +40750,18 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Yalnızca Q65: Doppler yayılması az ve çağrı işaretleri önceden bilinmeyen daha çok zayıf sinyali okur, (B) ile işaretler. Biraz daha çok CPU kullanır.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Diskte yalnızca son 10 dakikada, kullanılan bant ve modda alınan sesi saklar: yaklaşık 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>TX&apos;i kapatır, son 10 dakikanın sesini şelalede ve çözücüde yeniden okur, sonra dinlemeye döner.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Son 10 dakikanın WAV dosyalarının bulunduğu klasörü açar, yeniden dinlemek için.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

@@ -18249,6 +18249,18 @@ este deja în CALL3.TXT, vrei să-l înlocuiești?</translation>
         <translation>Wait and Pounce: activează «Activează funcțiile Wait» în Setări › General pentru a-l folosi</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce rămâne armat după fiecare stație</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>După un QSO, sau o stație care nu răspunde ori lucrează alta, W&amp;P așteaptă următorul CQ. Stațiile deja lucrate în bandă sunt sărite. Se oprește când apelurile fără QSO umplu timpul watchdogului de emisie. Emite.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce oprit: %1 apeluri fără QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Când chem CQ, răspunde tuturor (inclusiv celor deja în jurnal, pe această bandă sau pe altele)</translation>
@@ -18869,6 +18881,18 @@ Acțiunea nu poate fi anulată.</translation>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65, metrica Bessel (semnale înguste)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Păstrează ultimele 10 minute de sunet</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Decodează din nou ultimele 10 minute</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Dosarul ultimelor 10 minute…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -32392,6 +32416,10 @@ Statele deja în log nu se schimbă. Se păstrează o copie a logului.</translat
         <translation>Mesaj compus SMSG (RR73 + raport, ca la Fox)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Mai multe sloturi TX și în FT4 (aceleași limite ca la FT8, la 100 Hz distanță, fără SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ într-un slot liber (ca în MSHV): cu mai puține QSO-uri decât sloturi, un slot liber apelează CQ</translation>
@@ -35597,6 +35625,18 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Doar Q65: citește mai multe semnale slabe cu lărgire Doppler mică și indicative necunoscute dinainte, marcate (B). Folosește puțin mai mult CPU.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Păstrează pe disc doar sunetul recepționat în ultimele 10 minute, în banda și modul curente: circa 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Oprește TX, recitește sunetul ultimelor 10 minute în cascadă și în decodor, apoi revine la ascultare.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Deschide dosarul cu fișierele WAV ale ultimelor 10 minute, pentru a le reasculta.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

@@ -91,7 +91,7 @@ void MainWindow::nbmTxSwitchLate (QString const& before)
       || SpecOp::HOUND == m_specOp)
     return;
   // MA a slot simultanei con la sua onda in aria: l'onda si rifa' dai messaggi degli slot (nbmTxSwitchMaSlot)
-  if (m_mode == "FT8" && nbmMaSlotsEffective () > 1 && !m_nbmMaWaveMsgs.isEmpty ())
+  if (nbmMaSlotsEffective () > 1 && !m_nbmMaWaveMsgs.isEmpty ())
     {
       m_restart = false;   // voce 555: quando e' ora la chiede nbmMaMultiStep, non l'auto-sequenza del campo DX
       return;
@@ -153,7 +153,7 @@ void MainWindow::nbmTxSwitchLate (QString const& before)
 // RR73 al prossimo periodo.
 void MainWindow::nbmTxSwitchMaSlot (QString const& call)
 {
-  if (!m_transmitting || m_tune || m_mode != "FT8" || nbmMaSlotsEffective () <= 1 || m_nbmMaWaveMsgs.isEmpty ()
+  if (!m_transmitting || m_tune || (m_mode != "FT8" && m_mode != "FT4") || nbmMaSlotsEffective () <= 1 || m_nbmMaWaveMsgs.isEmpty ()
       || m_nbmMaTxMsgs != m_nbmMaWaveMsgs || SpecOp::FOX == m_specOp)
     return;
   int s = -1;
@@ -437,7 +437,7 @@ qint64 MainWindow::nbmPeriodStartMs (qint64 nowMs, double trPeriod)
 bool MainWindow::nbmTxSwitchRr73InWave (QString const& call) const
 {
   auto onAir = QStringList {m_currentMessage};
-  if (m_mode == "FT8") for (auto const& m : m_nbmMaWaveMsgs) onAir << m.first;
+  if (m_mode == "FT8" || m_mode == "FT4") for (auto const& m : m_nbmMaWaveMsgs) onAir << m.first;
   for (auto const& msg : onAir)
     if (nbm::ma::isFinalFor (msg, call)) return true;
   return false;

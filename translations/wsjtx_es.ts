@@ -15120,6 +15120,18 @@ Cambie «CQ: ninguno» por otra opción.</translation>
         <translation>W&amp;&amp;P</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce sigue armado después de cada estación</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Después de un QSO, o de una estación que no responde o trabaja a otra, W&amp;P espera el siguiente CQ. Las estaciones ya trabajadas en la banda se saltan. Se detiene cuando las llamadas sin QSO llenan el tiempo del watchdog de TX. Transmite.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce apagado: %1 llamadas sin QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Cuando llamo CQ, responder a todos (también a los que ya están en el log, en esta u otras bandas)</translation>
@@ -23914,6 +23926,18 @@ Hasta que el archivo vuelva, la decodificación no arranca.</translation>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65, métrica de Bessel (señales estrechas)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Conservar los últimos 10 minutos de audio</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Decodificar de nuevo los últimos 10 minutos</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Carpeta de los últimos 10 minutos…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -34143,6 +34167,10 @@ Los estados que ya están en el log no cambian. Se guarda una copia del log.</tr
         <translation>Sin desbloqueo se aplican los límites de LZ2HV: 1 solo slot en las subbandas de HF, en Q65 y en VHF Europa, y solo protocolo estándar. Con «FT8 Activity» activado: 1 slot y sin SMSG. Con más slots (FT8) la potencia se reparte entre ellos, como en el Fox.</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Varios slots de TX también en FT4 (mismos límites que FT8, a 100 Hz entre sí, sin SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ en un slot libre (como MSHV): con menos QSO que slots, un slot libre llama CQ</translation>
@@ -42079,6 +42107,18 @@ Mi sufijo = %O   Su sufijo = %H   Número separador + mi sufijo = %SO   Número 
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Solo Q65: lee más señales débiles con poco ensanchamiento Doppler e indicativos no conocidos de antemano, marcadas (B). Usa un poco más de CPU.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Conserva en disco solo el audio recibido en los últimos 10 minutos, en la banda y el modo en uso: unos 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Apaga la TX, vuelve a leer el audio de los últimos 10 minutos en la cascada y en el decodificador, y vuelve a la escucha.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Abre la carpeta con los archivos WAV de los últimos 10 minutos, para volver a escucharlos.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

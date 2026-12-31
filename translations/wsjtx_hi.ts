@@ -18247,6 +18247,18 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>Wait and Pounce: उपयोग के लिए सेटिंग्स › सामान्य में «Enable Wait features» चालू करें</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>हर स्टेशन के बाद Wait and Pounce तैयार रहता है</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>QSO के बाद, या जब स्टेशन उत्तर न दे या किसी और से काम करे, W&amp;P अगले CQ की प्रतीक्षा करता है। बैंड पर पहले किए गए स्टेशन छोड़ दिए जाते हैं। बिना QSO की कॉलें Tx वॉचडॉग का समय पूरा कर दें तो यह रुक जाता है। प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce बंद: बिना QSO के %1 कॉल</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>जब मैं CQ करूँ, सभी को उत्तर दें (जो पहले से लॉग में हैं उन्हें भी, इस या अन्य बैंड पर)</translation>
@@ -18867,6 +18879,18 @@ This cannot be undone.</source>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65, बेसेल मेट्रिक (संकीर्ण सिग्नल)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>पिछले 10 मिनट का ऑडियो रखें</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>पिछले 10 मिनट फिर से डिकोड करें</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>पिछले 10 मिनट का फ़ोल्डर…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -32388,6 +32412,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <translation>संयुक्त संदेश SMSG (RR73 + रिपोर्ट, Fox की तरह)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>FT4 में भी कई TX स्लॉट (FT8 जैसी ही सीमाएँ, 100 Hz की दूरी, SMSG नहीं)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>मुक्त स्लॉट में CQ (MSHV जैसा): स्लॉट से कम QSO हों तो एक मुक्त स्लॉट CQ बुलाता है</translation>
@@ -35591,6 +35619,18 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>केवल Q65: कम डॉप्लर फैलाव और पहले से अज्ञात कॉलसाइन वाले अधिक कमज़ोर सिग्नल पढ़ता है, (B) चिह्न के साथ। CPU का थोड़ा अधिक उपयोग होता है।</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>डिस्क पर केवल पिछले 10 मिनट में मौजूदा बैंड और मोड में प्राप्त ऑडियो रखता है: लगभग 15 MB।</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>TX बंद करता है, पिछले 10 मिनट का ऑडियो वॉटरफ़ॉल और डिकोडर में फिर से पढ़ता है, फिर सुनने पर लौटता है।</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>पिछले 10 मिनट की WAV फ़ाइलों का फ़ोल्डर खोलता है, ताकि उन्हें फिर से सुना जा सके।</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

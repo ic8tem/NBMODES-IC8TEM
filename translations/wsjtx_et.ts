@@ -11296,6 +11296,18 @@ Muuda CQ: None mõneks teiseks valikuks.</translation>
         <translation>W&amp;&amp;P</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce jääb pärast iga jaama ootele</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Pärast QSO-d või jaama, mis ei vasta või töötab teisega, ootab W&amp;P järgmist CQ-d. Sagedusalal juba töötatud jaamad jäetakse vahele. See peatub, kui QSO-ta kutsed täidavad saatevalvuri aja. Saadab.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce väljas: %1 kutset ilma QSO-ta</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Kui kutsun CQ, vasta kõigile (ka juba logis olevatele, sellel või teistel sagedusaladel)</translation>
@@ -22745,6 +22757,18 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <translation>Q65, Besseli mõõdik (kitsad signaalid)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Hoia alles viimased 10 minutit heli</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Dekodeeri viimased 10 minutit uuesti</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Viimase 10 minuti kaust…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>Möödunud päevade seaded…</translation>
     </message>
@@ -32820,6 +32844,10 @@ Logis juba olevaid osariike ei muudeta. Logist säilitatakse koopia.</translatio
         <translation>Ilma avamiseta kehtivad LZ2HV piirangud: HF alamsagedusaladel, Q65-s ja Euroopa VHF-il ainult 1 pesa ning ainult standardprotokoll. Kui «FT8 Activity» on sees: 1 pesa ja SMSG puudub. Mitme pesaga (FT8) jagatakse võimsus nende vahel, nagu Foxil.</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Mitu TX-pesa ka FT4-s (samad piirid mis FT8-s, vahe 100 Hz, ilma SMSG-ta)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ vabas pesas (nagu MSHV): kui QSO-sid on vähem kui pesi, kutsub üks vaba pesa CQ</translation>
@@ -40757,6 +40785,18 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Ainult Q65: loeb rohkem väikese Doppleri hajumisega ja ette teadmata kutsungitega nõrku signaale, märgitud (B). Kasutab veidi rohkem protsessorit.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Hoiab kettal ainult viimase 10 minuti jooksul praegusel sagedusalal ja režiimis vastu võetud heli: umbes 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Lülitab saatmise välja, loeb viimase 10 minuti heli uuesti kosele ja dekoodrile ning naaseb seejärel vastuvõtule.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Avab viimase 10 minuti WAV-failide kausta, et neid uuesti kuulata.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

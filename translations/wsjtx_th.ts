@@ -18245,6 +18245,18 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>Wait and Pounce: เปิด «Enable Wait features» ในการตั้งค่า › ทั่วไปเพื่อใช้</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce ยังพร้อมทำงานหลังแต่ละสถานี</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>หลัง QSO หรือเมื่อสถานีไม่ตอบหรือติดต่อสถานีอื่น W&amp;P จะรอ CQ ถัดไป ข้ามสถานีที่ติดต่อแล้วในย่านนี้ หยุดเมื่อการเรียกที่ไม่มี QSO ครบเวลาของ Tx watchdog มีการส่ง</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>ปิด Wait and Pounce: เรียก %1 ครั้งโดยไม่มี QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>เมื่อฉันเรียก CQ ให้ตอบทุกคน (รวมถึงที่อยู่ในบันทึกแล้ว บนย่านนี้หรือย่านอื่น)</translation>
@@ -18865,6 +18877,18 @@ This cannot be undone.</source>
     <message>
         <source>Q65 Bessel metric (narrow signals)</source>
         <translation>Q65 เมตริกเบสเซล (สัญญาณแคบ)</translation>
+    </message>
+    <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>เก็บเสียง 10 นาทีล่าสุด</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>ถอดรหัส 10 นาทีล่าสุดอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>โฟลเดอร์ 10 นาทีล่าสุด…</translation>
     </message>
     <message>
         <source>Settings of the past days…</source>
@@ -32384,6 +32408,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <translation>ข้อความผสม SMSG (RR73 + รายงาน เหมือน Fox)</translation>
     </message>
     <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>หลายสล็อต TX ใน FT4 ด้วย (ข้อจำกัดเดียวกับ FT8 ห่างกัน 100 Hz ไม่มี SMSG)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ ในสล็อตว่าง (เหมือน MSHV): เมื่อ QSO น้อยกว่าสล็อต หนึ่งสล็อตว่างเรียก CQ</translation>
@@ -35585,6 +35613,18 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>เฉพาะ Q65: อ่านสัญญาณอ่อนที่มีการแผ่กว้างดอปเปลอร์น้อยและไม่ทราบคอลล์ไซน์ล่วงหน้าได้มากขึ้น โดยทำเครื่องหมาย (B) ใช้ CPU เพิ่มขึ้นเล็กน้อย</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>เก็บบนดิสก์เฉพาะเสียงที่รับได้ใน 10 นาทีล่าสุด ในย่านและโหมดที่ใช้อยู่: ประมาณ 15 MB</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>ปิด TX อ่านเสียง 10 นาทีล่าสุดใหม่ในวอเตอร์ฟอลล์และตัวถอดรหัส แล้วกลับไปรับฟัง</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>เปิดโฟลเดอร์ไฟล์ WAV ของ 10 นาทีล่าสุด เพื่อฟังซ้ำ</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
