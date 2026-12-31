@@ -307,6 +307,10 @@ void DisplayText::nbmNoteCallsMe (QString const& text, QString const& sender, bo
 
 void DisplayText::nbmUpdateCallsMeStrip ()
 {
+  // IC8TEM-Claude (30/12, voce 834): scrivendo una riga la barra cambia intervallo e valore, e la striscia si rifaceva tre
+  // volte (ogni volta le righe in vista e fino a 600 righe per chi chiama). La rifa' insertText alla fine, prima del ridisegno
+  if (m_nbmStripHold) return;
+  ++m_nbmStripUpdates;
   m_nbmCallsMeShown.clear ();
   auto const& all = m_nbmCallsMe.entries ();
   if (all.isEmpty () || !high_volume_)
@@ -852,6 +856,15 @@ bool DisplayText::viewportEvent (QEvent * e)
           else if (st & 128)
             warn = tr ("⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two "
                        "callsigns is often noise. It is only marked, never removed: check it before answering.");
+          // voce 840: puo' stare insieme al segno della N2
+          if (st & 256)
+            {
+              if (!warn.isEmpty ()) warn += QStringLiteral ("\n\n");
+              warn += tr ("⚠ locator?: this locator is far from the country of the callsign, so the line is probably a "
+                          "false decode. It is only marked, never removed: it does not count as a new grid, it is not "
+                          "sent to PSK Reporter and nothing answers it automatically. You can still answer with a "
+                          "click. If the station is heard again with the same locator, the mark goes away.");
+            }
         }
       // IC8TEM-Claude (28/12, voce 799, idea vista in Signal DX di K9CJS): sopra un mittente «<...>» il fumetto dice chi c'e' forse
       // dietro (NbmHashGuess.hpp). Solo testo del fumetto: riga, DX Call, messaggi e log non cambiano
@@ -913,6 +926,71 @@ static QTextBlockFormat nbmTightFormat (QFont const& font)
   return f;
 }
 
+// IC8TEM-Claude (30/12, voce 853, IZ7NLJ): i nominativi fra < > un punto piu' piccoli. Le righe che stanno nella colonna del pallino
+// lo tengono li' (lo spazio risparmiato si rimette appena prima); in quelle piu' lunghe il pallino torna indietro e il paese si legge
+// di piu'. Il testo della riga non cambia: doppio clic, log e replay leggono sempre lo stesso
+void DisplayText::nbmSmallHashRow (QTextBlock const& block)
+{
+  QString const t = block.text ();
+  int from = t.indexOf (QLatin1Char ('<'));
+  if (from < 0) return;
+  QFont small {char_font_};
+  if (char_font_.pointSizeF () > 0) small.setPointSizeF (qMax (6., char_font_.pointSizeF () - 1.));
+  else small.setPixelSize (qMax (8, char_font_.pixelSize () - 1));
+  QTextCharFormat f;
+  if (small.pointSizeF () > 0) f.setFontPointSize (small.pointSizeF ());
+  else f.setProperty (QTextFormat::FontPixelSize, small.pixelSize ());
+  QFontMetricsF const big {char_font_, viewport ()}, little {small, viewport ()};
+  QTextCursor c {document ()};
+  qreal saved = 0;
+  while (from >= 0)
+    {
+      int const to = t.indexOf (QLatin1Char ('>'), from);
+      if (to < 0) break;
+      auto const call = t.mid (from, to + 1 - from);
+      if (!call.contains (QLatin1Char (' ')))
+        {
+          c.setPosition (block.position () + from);
+          c.setPosition (block.position () + to + 1, QTextCursor::KeepAnchor);
+          c.mergeCharFormat (f);
+          if (!document ()->property ("nbmSmallHash").toBool ()) document ()->setProperty ("nbmSmallHash", true);   // per nbmPutLines
+          saved += big.horizontalAdvance (call) - little.horizontalAdvance (call);
+        }
+      from = t.indexOf (QLatin1Char ('<'), from + 1);
+    }
+  int const marker = block.blockFormat ().hasProperty (kNbmMarkerProperty) ? block.blockFormat ().property (kNbmMarkerProperty).toInt () : -1;
+  if (marker < 1 || marker >= t.size ()) return;
+  qreal const back = saved - qMax (0, marker - nbmMarkerColumn) * big.horizontalAdvance (QLatin1Char (' '));
+  if (back < 0.5) return;
+  QTextCharFormat gap;
+  gap.setFontLetterSpacingType (QFont::AbsoluteSpacing);
+  gap.setFontLetterSpacing (back);
+  c.setPosition (block.position () + marker - 1);
+  c.setPosition (block.position () + marker, QTextCursor::KeepAnchor);
+  c.mergeCharFormat (gap);
+}
+
+void DisplayText::nbmSmallHashRows ()
+{
+  QTextCharFormat plain;
+  if (char_font_.pointSizeF () > 0) plain.setFontPointSize (char_font_.pointSizeF ());
+  else plain.setProperty (QTextFormat::FontPixelSize, char_font_.pixelSize ());
+  plain.setFontLetterSpacingType (QFont::PercentageSpacing);
+  plain.setFontLetterSpacing (100);
+  QTextCursor c {document ()};
+  c.beginEditBlock ();
+  for (auto b = document ()->begin (); b.isValid (); b = b.next ())
+    {
+      if (!b.text ().contains (QLatin1Char ('<'))) continue;
+      c.setPosition (b.position ());
+      c.setPosition (b.position () + b.length () - 1, QTextCursor::KeepAnchor);
+      c.mergeCharFormat (plain);
+      if (s_nbmSmallHash) nbmSmallHashRow (b);
+    }
+  c.endEditBlock ();
+  document ()->setProperty ("nbmSmallHash", s_nbmSmallHash);
+}
+
 void DisplayText::nbmLineHeights ()
 {
   bool const live = !stickyScrollEnabled () || following_live_activity_;
@@ -954,6 +1032,7 @@ void DisplayText::setContentFont(QFont const& font)
   char_format.setFont (char_font_);
   cursor.mergeCharFormat (char_format);
   if (s_nbmTightLines) cursor.mergeBlockFormat (nbmTightFormat (char_font_));   // voce 740: l'altezza segue il carattere
+  if (s_nbmSmallHash) nbmSmallHashRows ();   // voce 853
   cursor.clearSelection ();
   cursor.movePosition (QTextCursor::End);
 
@@ -1247,6 +1326,7 @@ int DisplayText::nbmPutLines (QTextDocument * lines, QString const& separator)
   // il profilo nuovo puo' avere un altro carattere; se e' lo stesso non si tocca (il grassetto delle righe resta)
   if (before.family () != char_font_.family () || before.pointSizeF () != char_font_.pointSizeF ()) setContentFont (char_font_);
   else if (s_nbmTightLines) nbmLineHeights ();   // voce 740
+  if (lines->property ("nbmSmallHash").toBool () != s_nbmSmallHash) nbmSmallHashRows ();   // voce 853: altra scelta nel profilo nuovo
   nbmReadableOn (lines->property ("nbmBase").value<QColor> ());
   following_live_activity_ = true;
   if (!separator.isEmpty ())
@@ -1303,6 +1383,7 @@ namespace
 void DisplayText::insertText(QString const& text, QColor bg, QColor fg
                              , QString const& call1, QString const& call2, QTextCursor::MoveOperation location)
 {
+  m_nbmStripHold = true;   // voce 834: una volta sola, in fondo a questa funzione
   // IC8TEM-Claude (8/12, IC8TEM: schermo compatto con «32 decodifiche (0 mostrate)» e il pannello pieno di righe
   // grigie): il separatore del periodo si scrive prima di sapere se le righe saranno nascoste (CQ, gia' lavorati,
   // filtri). Se l'ultima riga e' gia' un separatore, cioe' il periodo prima non ha mostrato niente, il nuovo la sostituisce.
@@ -1560,6 +1641,7 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
         pc.setBlockFormat (bf);
       }
   }
+  if (s_nbmSmallHash) nbmSmallHashRow (cursor.block ());   // voce 853
   cursor.endEditBlock ();
   if (location == QTextCursor::End) nbmTrimInChunks ();
   m_nbmMarkerAt = -1;
@@ -1586,6 +1668,7 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
       live_scroll_position_ = vertical_scroll_bar->maximum ();
     }
   nbmScrollLeft ();
+  m_nbmStripHold = false;
   updateReturnToLiveButton ();
 }
 
@@ -1920,8 +2003,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   QString rawState;
   bool entityMismatch = false;
   if (dxGrid.length() > 0 && usFamilyEntity) {
-      rawState = logBook.countries ()->findState (dxGrid);
-      if (rawState == "**") rawState.clear ();
+      rawState = facts.state;   // voce 841: quadrato e CALL3, lo stesso dei colori
       entityMismatch = !rawState.isEmpty ()
         && rawState != home_state_for_entity.value (dxRecord.dxcc.primary_prefix);
   }
@@ -2078,7 +2160,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           }
       }
     // IC8TEM-Claude (23/12, voce 755, IK0NHT: «la barratura delle decodifiche di stazioni non avviene più»): con «colora
-    // ogni riga» spento (di serie dal 1/12) le scelte di «Già lavorato» (barrato, sottolineato, sfondo) non facevano
+    // ogni riga» spento (di serie dal 1/12 alla 1.17.0) le scelte di «Già lavorato» (barrato, sottolineato, sfondo) non facevano
     // niente, neanche accese. Valgono sulle righe CQ e 73, come i colori, e solo col nominativo a log su questa banda:
     // «nessuna novità» non basta, perché «nuovo nominativo» di serie è spento e si barrava chi non è mai stato lavorato
     else if (!style.everyLine && nbmCq73Line)
@@ -2095,7 +2177,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       }
     // IC8TEM-Claude (8/12, IC8TEM: «manca la visualizzazione dei colori», poi «bisogna colorare tutto il rigo»):
     // anche senza «colora ogni riga» le novita' delle righe non CQ/73 (rapporti, RR73...) colorano lo sfondo
-    // dell'intera riga, in grassetto; prima il colore si calcolava solo con «colora ogni riga» acceso (spento di serie)
+    // dell'intera riga, in grassetto; prima il colore si calcolava solo con «colora ogni riga» acceso
     else if (!style.everyLine && style.markOther && !nbmCq73Line && displayDXCCEntity && facts.worked && facts.entity
              && !facts.sender.isEmpty ())
       {
@@ -2184,6 +2266,15 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       }
   }
 
+  // IC8TEM-Claude (29/12, voce 840, IC8TEM: «Sì, falla»): locatore fuori dal paese del mittente («IZ7NLJ DG1DBO R PB21»,
+  // un tedesco in Antartide): segno accanto al paese. La riga resta, col suo colore; il fumetto spiega il segno
+  if (facts.gridDoubt)
+    {
+      message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ") : QString {QChar::Nbsp} + ' ')
+        + QStringLiteral ("⚠ ") + tr ("locator?");
+      nbmMark |= 256;
+      nbmDoubtRow = true;   // il grassetto dei Ricercati resta alle righe sicure
+    }
   bool nbmLotwDot {false};
   // NBMODES (C8, C9): sottolineatura gialla per chi mi ha ricevuto su PSKReporter e
   // segno LoTW a fine riga (facoltativo)
@@ -2518,7 +2609,13 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         m_nbmBlockMark |= 4;
         m_nbmToMeRow = nbmMyCallLine && toMe (m.captured (2));
         m_nbmHlColor = nbmHlFor (m.captured (2));
-        insertText (prefix + m.captured (2) + ' ' + fox + " RR73" + (nbmApMark.isEmpty () ? QString {} : QString {QChar::Nbsp} + ' ' + nbmApMark),
+        // IC8TEM-Claude (30/12, voce 849, IZ7NLJ: «togliamo uno spazio dopo il tilde nel messaggio composto SMSG»): un solo
+        // spazio dopo il segno del modo, come le altre righe. m_nbmCompact lo ricorda: il doppio clic rilegge le colonne intere
+        auto const compactRow = [&] (QString row) {
+            if (nbmJtdxStyle) m_nbmCompact = nbm::jtdxLine::compactHeader (&row);
+            return row;
+          };
+        insertText (compactRow (prefix + m.captured (2) + ' ' + fox + " RR73" + (nbmApMark.isEmpty () ? QString {} : QString {QChar::Nbsp} + ' ' + nbmApMark)),
                     bg, fg, decodedText.call (), dxCall);   // voce 646, revisione: la marca su tutti e due i righi
         m_nbmPskUnderline = keepPsk;
         m_nbmStrike = keepStrike;
@@ -2531,7 +2628,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         second += m.captured (6);
         m_nbmToMeRow = nbmMyCallLine && toMe (m.captured (3));
         m_nbmHlColor = nbmHlFor (m.captured (3));
-        insertText (second, bg, fg, decodedText.call (), dxCall);
+        insertText (compactRow (second), bg, fg, decodedText.call (), dxCall);
         // voce 8: nella striscia «chi mi chiama» solo il rigo col mio nominativo
         if (nbmMyCallLine)
           {

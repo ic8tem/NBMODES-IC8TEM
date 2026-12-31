@@ -58,6 +58,7 @@ namespace nbm
         {"nbmActSdrSource", QT_TRANSLATE_NOOP ("NbmMenuTips", "Receive from an SDR (also over the network) instead of the sound card."), nullptr, false, false},
         {"nbmMenuLog", QT_TRANSLATE_NOOP ("NbmMenuTips", "Everything about the log: window, copies, import, upload, Cabrillo."), nullptr, false, false},
         {"nbmActLogWindow", QT_TRANSLATE_NOOP ("NbmMenuTips", "Window with the QSOs in the log: search, correct, send."), nullptr, false, false},
+        {"nbmActQsoCount", QT_TRANSLATE_NOOP ("NbmMenuTips", "How many QSOs and different grids in the mode in use, from a date you choose."), nullptr, false, false},
         {"nbmActDupeWarn", QT_TRANSLATE_NOOP ("NbmMenuTips", "A warning when you call a station already worked on this band and mode."), nullptr, false, false},
         {"nbmActLogDailyCopy", QT_TRANSLATE_NOOP ("NbmMenuTips", "Once a day keeps a copy of the log, for the last 14 days."), nullptr, false, false},
         {"nbmActLogCopies", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the folder with the daily copies of the log."), nullptr, false, false},
@@ -68,6 +69,7 @@ namespace nbm
         {"nbmActOtherAdif", QT_TRANSLATE_NOOP ("NbmMenuTips", "Uses the log of another program for worked before."), nullptr, false, false},
         {"nbmMenuLogUpload", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sends each QSO to the online logs by itself. Needs the Internet."), nullptr, false, false},
         {"nbmActUploadQrz", QT_TRANSLATE_NOOP ("NbmMenuTips", "As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook."), nullptr, false, false},
+        {"nbmActQrzKey", QT_TRANSLATE_NOOP ("NbmMenuTips", "Enter or change the key of your logbook on QRZ.com."), nullptr, false, false},   // voce 835
         {"nbmActUploadClubLog", QT_TRANSLATE_NOOP ("NbmMenuTips", "As soon as you save a QSO it is sent to Club Log. Needs your Club Log login."), nullptr, false, false},
         {"nbmActClubLogToken", QT_TRANSLATE_NOOP ("NbmMenuTips", "The token you create in Club Log: it replaces e-mail, password and API key."), nullptr, false, false},   // voce 796
         {"nbmActUploadLotw", QT_TRANSLATE_NOOP ("NbmMenuTips", "TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails."), nullptr, false, false},   // voce 797
@@ -130,6 +132,7 @@ namespace nbm
         {"nbmActModeBandRows", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists."), nullptr, false, false},
         {"nbmActSmallMore", QT_TRANSLATE_NOOP ("NbmMenuTips", "Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before."), nullptr, false, false},   // voce 740
         {"nbmActTightLines", QT_TRANSLATE_NOOP ("NbmMenuTips", "Less space between one decode and the next: more lines in every view."), nullptr, false, false},   // voce 740
+        {"nbmActSmallHash", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the callsigns between < > one point smaller in the decoded lines: long lines take less room and the country is easier to read."), nullptr, false, false},   // voce 853
         {"nbmActTxCallsMe", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows under the TX box the stations that are calling you."), nullptr, false, false},
         {"nbmMenuAppearance", QT_TRANSLATE_NOOP ("NbmMenuTips", "Themes, colours and waterfall drawing. Decoding does not change."), nullptr, false, false},
         {"nbmMenuTheme", QT_TRANSLATE_NOOP ("NbmMenuTips", "Colours of the whole program. Changes at once, without restart."), nullptr, true, false},
@@ -234,6 +237,7 @@ namespace nbm
         {"nbmActOnlyNew", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows only countries or grids new on this band."), nullptr, false, false},
         {"nbmActHideB4", QT_TRANSLATE_NOOP ("NbmMenuTips", "Hides the stations already in the log."), nullptr, false, false},
         {"nbmActOnlyLotw", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows only the stations that use LoTW."), nullptr, false, false},
+        {"nbmActLotwOptions", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the Settings on who counts as a LoTW user: days, since, until."), nullptr, false, false},   // voce 827
         {"nbmActWorkedByGroup", QT_TRANSLATE_NOOP ("NbmMenuTips", "A station worked on one band counts as worked on the whole group (HF or VHF and up)."), nullptr, false, false},
         {"actionHide_FT8_dupe_messages", QT_TRANSLATE_NOOP ("NbmMenuTips", "If the same message is decoded twice in a period, shows it only once."), nullptr, false, false},
         // IC8TEM-Claude (17/12, voce 465): due opzioni delle righe che vengono da JTDX
@@ -275,6 +279,7 @@ namespace nbm
         {"nbmActCluster", QT_TRANSLATE_NOOP ("NbmMenuTips", "DX spots in real time. Double click: the radio goes to the frequency."), nullptr, false, false},
         {"nbmActClusterSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Cluster address, login and filters."), nullptr, false, false},
         {"nbmActTelnet", QT_TRANSLATE_NOOP ("NbmMenuTips", "The cluster as plain text, where you can type commands."), nullptr, false, false},
+        {"nbmActLiveCq", QT_TRANSLATE_NOOP ("NbmMenuTips", "Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site."), nullptr, false, false},
         {"nbmActFt4Alert", QT_TRANSLATE_NOOP ("NbmMenuTips", "While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there."), nullptr, false, false},
         {"nbmActKst", QT_TRANSLATE_NOOP ("NbmMenuTips", "ON4KST chat to arrange contacts on VHF, UHF, microwaves, 6 m and low bands."), nullptr, false, false},
         {"nbmActKstSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Callsign, password and room of the KST chat."), nullptr, false, false},
@@ -327,6 +332,7 @@ namespace nbm
         {"nbmActAlcCal", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sets the audio level using Tune and the ALC of the radio. Transmits."), nullptr, false, false},
         {"nbmActProfNew", QT_TRANSLATE_NOOP ("NbmMenuTips", "Creates another profile, for example portable or a special callsign."), nullptr, false, false},
         {"nbmActProfEdit", QT_TRANSLATE_NOOP ("NbmMenuTips", "Changes name and callsign of the profile in use."), nullptr, false, false},
+        {"nbmActProfToRadio", QT_TRANSLATE_NOOP ("NbmMenuTips", "Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay."), nullptr, false, false},
         {"nbmActProfHeadLight", QT_TRANSLATE_NOOP ("NbmMenuTips", "These profiles change only callsign and locator, at once: radio, audio and settings stay as they are."), nullptr, false, false},
         {"nbmActProfHeadFull", QT_TRANSLATE_NOOP ("NbmMenuTips", "These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds."), nullptr, false, false},
         {"nbmActManual", QT_TRANSLATE_NOOP ("NbmMenuTips", "The NBMODES manual."), nullptr, false, false},
@@ -409,6 +415,7 @@ namespace nbm
         {"nbmActLogExportAll", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the whole log to an ADIF file."), nullptr, false, false},
         {"nbmActLogCabrillo", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the log in Cabrillo format for a contest."), nullptr, false, false},
         {"nbmActLogEdi", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the log in EDI format for VHF and UHF contests."), nullptr, false, false},
+        {"nbmActLogStates", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first."), nullptr, false, false},   // voce 858
         {"nbmActLogOqrs", QT_TRANSLATE_NOOP ("NbmMenuTips", "Extracts the QSOs with one station, to answer a QSL request."), nullptr, false, false},
         {"nbmMenuLogSend", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sends the selected QSOs (or all, after a confirmation) to this service. Needs the Internet."), nullptr, true, false},
         {"nbmActPingNarrow", QT_TRANSLATE_NOOP ("NbmMenuTips", "Decodes again only this ping, with a narrow window."), nullptr, false, false},

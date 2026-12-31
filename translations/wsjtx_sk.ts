@@ -2745,8 +2745,8 @@ Nikdy počas vysielania, po chybe CAT alebo páde, ani keď NBMODES zdieľa rád
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Druhý dekodér FSK441 (N), voliteľný, predvolene vypnutý. Beží po MSHV na rovnakom zvuku a hľadá pingy len na 4 tónoch so šumom najtichšej sekundy periódy; širokopásmové cvaknutia zahadzuje. CPU: asi 20 ms na 30 s periódu na novšom PC, niekoľkonásobne viac na starom. Riadky nájdené len ním sú označené (N): zobrazujú sa a logujú, ale neposúvajú automatický sled a nepočítajú sa ako počutie DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Druhý dekodér FSK441 (N), predvolene zapnutý. Beží po MSHV na rovnakom zvuku a hľadá pingy len na 4 tónoch so šumom najtichšej sekundy periódy; širokopásmové cvaknutia zahadzuje. CPU: asi 20 ms na 30 s periódu na novšom PC, niekoľkonásobne viac na starom. Riadky nájdené len ním sú označené (N): zobrazujú sa a logujú, ale neposúvajú automatický sled a nepočítajú sa ako počutie DX.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -3427,6 +3427,88 @@ Nikdy počas vysielania, po chybe CAT alebo páde, ani keď NBMODES zdieľa rád
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO podpíše TQSL a odošlú sa naraz, najviac raz za 30 minút. Pri neúspechu sa zobrazí varovanie a QSO zostanú v poradí</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Varovať, keď je Hound na volacej frekvencii FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound alebo SuperHound je zapnutý a rádio je na bežnej volacej frekvencii FT8 (napríklad 14.074 MHz): správa to raz oznámi. Sama nič nemení.</translation>
+    </message>
+    <message>
+        <source>until</source>
+        <translation>do</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Za používateľov LoTW sa považujú značky, ktorých posledné nahratie do LoTW nie je po tomto dátume (pole dní sa ignoruje). S budúcim dátumom, napr. 01/01/2030, sa počíta každá značka zo zoznamu LoTW, aj so starými nahratiami. Spolu s «alebo od»: len nahratia medzi oboma dátumami.</translation>
+    </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Písmo zoznamu frekvencií, ktorý sa otvára z poľa pásma. Tlačidlo vpravo vráti písmo programu.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Ako program</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Písmo zoznamu frekvencií</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Písmo zoznamu frekvencií:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Zarovnanie zoznamu frekvencií:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Doprava</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Doľava</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Na stred</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Kam sa umiestňujú riadky v zozname frekvencií, ktorý sa otvára z poľa pásma.</translation>
+    </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Pásma a limity TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transvertory a kalibrácia</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Mód:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Všetky módy</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Zobrazí len riadky tohto pásma. Ostatné zostávajú v zozname.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Zobrazí len riadky tohto módu a tie, ktoré platia pre všetky módy. Ostatné zostávajú v zozname.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Vypnuté pásma zmiznú z lišty pásiem, zo zoznamu pásiem kompaktnej lišty a z usporiadania MSHV. Ich frekvencie zostávajú v zozname pracovných frekvencií. Rovnaká voľba ako Zobrazenie › Tlačidlá módov a pásiem.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3896,6 +3978,14 @@ Chyba: %2 - %3</translation>
     <message>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; môže byť %1, zachytená celá na %2 Hz o %3. Len náznak podľa frekvencie: nikdy sa nepoužije na volanie ani na zápis do denníka.</translation>
+    </message>
+    <message>
+        <source>locator?</source>
+        <translation>lokátor?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ lokátor?: tento lokátor je ďaleko od krajiny volacej značky, riadok je teda pravdepodobne falošné dekódovanie. Iba sa označí, nikdy sa neodstráni: nepočíta sa ako nový štvorec, neposiela sa na PSK Reporter a nič naň automaticky neodpovedá. Kliknutím môžete odpovedať aj tak. Ak stanicu znovu počuť s rovnakým lokátorom, značka zmizne.</translation>
     </message>
 </context>
 <context>
@@ -15912,116 +16002,16 @@ Zdroj bol otvorený len na čítanie.</translation>
         <translation>Príkaz (napr. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: nastavenia</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>hostiteľ:port, napr. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Pridať server…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Pridať server</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>hostiteľ:port</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Uložené iba v systémovej kľúčenke, nikdy v súbore nastavení.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Nenašla sa systémová kľúčenka: heslo sa použije iba pre túto reláciu a nezapíše sa do súboru nastavení.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>v systémovej kľúčenke</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>iba táto relácia (neuložené)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>značka používaného profilu</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Číslo za značkou, napr. 2 pre %1. Potrebné len vtedy, keď iný program používa na tomto clusteri rovnakú značku.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Heslo</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Príkazy pri štarte</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>automatické opätovné pripojenie</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>záložný server, ak prvý neodpovedá</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Povoliť spotovanie DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Pridá "Spot na DXSummit…" do kontextovej ponuky dekódovaní. Spot sa odošle na dxsummit.fi až po vašom potvrdení.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Otestovať spojenie</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>testuje sa…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 odpovedí</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20112,10 +20102,6 @@ Stanice, ktoré volajú vás, aktuálny DX, front lovu, automatické volanie Hľ
         <translation>nepripojené, NBMODES to skúša znova sám; žlté podčiarknutia zatiaľ prichádzajú len z PSK Reporter</translation>
     </message>
     <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Po dvoch neúspešných pokusoch na prvom serveri sa použije záložný. Prvý server sa skúša znova každých 15 minút, nikdy počas vysielania.</translation>
-    </message>
-    <message>
         <source>paused below 144 MHz</source>
         <translation>pozastavené pod 144 MHz</translation>
     </message>
@@ -20156,8 +20142,8 @@ Stanice, ktoré volajú vás, aktuálny DX, front lovu, automatické volanie Hľ
         <translation>Vymazať, čo sa neurónové siete naučili na tejto stanici, a začať znova od vstavaných váh?</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP z SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP z SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22473,8 +22459,8 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
         <translation>FSK441: 2. dekodér (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Druhý dekodér FSK441 (N), voliteľný, predvolene vypnutý</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Druhý dekodér FSK441 (N), predvolene zapnutý</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22811,6 +22797,191 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Žiadny e-mailový program: pošlite balík na ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Varovať, keď je Hound na volacej frekvencii FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound alebo SuperHound je zapnutý a rádio je na bežnej volacej frekvencii FT8 (napríklad 14.074 MHz): správa to raz oznámi. Sama nič nemení.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 na volacej frekvencii FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 je zapnutý a rádio je na %2 MHz, bežnej volacej frekvencii FT8.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DXpedície v režime Fox/Hound zvyčajne pracujú na iných frekvenciách: overte tú, ktorú oznámili.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Prejsť na %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Vypnúť %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Už nevarovať</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Znova sa zapína v ponuke DXpedícia (Fox/Hound) alebo v Nastaveniach</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Počítadlo QSO a štvorcov…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 štvorec</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · štvorce: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Všetky módy: %1 QSO, štvorce: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Od %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Celý denník</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Štvorce sa počítajú podľa prvých 4 znakov: JO32cg a JO32 sú ten istý štvorec.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Kliknutie: počiatočný dátum, zapnúť alebo vypnúť</translation>
+    </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>Kľúč API QRZ Logbook…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automaticky: NBMODES nájde ovládač sám; Súbor alebo DLL môže zostať prázdne)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Možnosti LoTW…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Profil pre iné rádio…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Tento profil mení iba značku a lokátor: rádio a zvuk zostávajú rovnaké.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Profil %1 už túto značku a tento lokátor má. Pre iné rádio stlačte «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR na USB (sériové číslo v Súbor alebo DLL, prázdne = prvý nájdený)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 a Mini na USB (sériové číslo v Súbor alebo DLL, prázdne = prvý nájdený)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ na USB (sériové číslo v Súbor alebo DLL, prázdne = prvý nájdený)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF na USB, iba príjem (sériové číslo v Súbor alebo DLL, prázdne = prvý nájdený)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF a ďalšie; zariadenie v Súbor alebo DLL, napr. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR protokol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP adresa v Súbor alebo DLL, prázdne = automatické vyhľadávanie)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Táto frekvencia nie je platná</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES sa zatvára</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES vysiela alebo má zapnuté Povoliť TX: najprv to vypnite</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES je nastavený, aby volal sám: najprv túto funkciu vypnite</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 nie je dostupný so súťažou zvolenou v NBMODES</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES teraz nemôže zmeniť režim</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Rádio frekvenciu neprijalo</translation>
+    </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (rovnaké rádio)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Zmeniť na profil pre jedno rádio…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Rádio a zvuk, ktoré ste práve nastavili, platia pre všetky tieto profily: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Menia iba volaciu značku a lokátor. Ak chcete dať tomuto rádiu vlastný profil, stlačte «%1»: ostatné profily sa vrátia k rádiu, ktoré mali predtým.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Nechať tak</translation>
+    </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Menšie značky medzi &lt; &gt;</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 deň</translation>
     </message>
 </context>
 <context>
@@ -24369,18 +24540,18 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: príliš veľa používateľov, všetky kanály sú obsadené; nový pokus za 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: príliš veľa používateľov, všetky kanály sú obsadené</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: heslo odmietnuté alebo niet voľného kanála bez hesla (pwd= v Súbor alebo DLL); nový pokus za 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: heslo odmietnuté alebo niet voľného kanála bez hesla (pwd= v Súbor alebo DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: prijímač je vypnutý alebo sa aktualizuje; nový pokus za 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: prijímač je vypnutý alebo sa aktualizuje</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24389,8 +24560,33 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: dosiahnutý časový limit prijímača (%1); nový pokus za 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: dosiahnutý časový limit prijímača (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: prijímač ukončil spojenie bez odoslania dát, vaša adresa je možno vylúčená</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: prijímač ukončil spojenie</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: bez spojenia, počet pokusov: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: dosiahnutý denný limit prijímača (%1 min). NBMODES končí: skúste to zajtra, priveľa pokusov môže viesť k vylúčeniu vašej adresy.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES to sám znova neskúša: stlačte OK v Súbor › Zdroj príjmu SDR.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -26228,6 +26424,10 @@ Príklad: rádio na 144 MHz na zobrazenie 10368 MHz -&gt; posun -10224 MHz.</tra
     <message>
         <source>RX and TX lines: none, no labels either</source>
         <translation>Čiary RX a TX: žiadne, ani štítky</translation>
+    </message>
+    <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Stupnica frekvencií so značkami RX a TX: hore</translation>
     </message>
     <message>
         <source>Time: on the left</source>
@@ -29331,6 +29531,14 @@ Pravým kliknutím získate možnosti vloženia a zmazania.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Frázy voľného textu (ako dnes, menu riadkov TX)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Odosiela stanice, ktoré dekódujete v Q65 (všetky pásma) a JT65 (od 50 MHz vyššie), na livecq.n6nu.org, verejnú stránku N6NU so živou aktivitou EME.&lt;/p&gt;&lt;p&gt;S každým dekódovaním sa odošle vaša značka a lokátor, prijatá značka a lokátor, volaná stanica, frekvencia, mód, čas, dB a DT. Na stránke ich vidí každý.&lt;/p&gt;&lt;p&gt;Z nahrávok sa nič neodosiela, ani kým rádio neoznámi svoju frekvenciu. Odosielanie čaká na koniec dekódovania a vysielania.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Odosielať dekódovania Q65 a JT65 na LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -29554,6 +29762,18 @@ The damaged file is kept as:
 
 Poškodený súbor je uložený ako:
 %1</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Zadajte názov.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 je pod týmto názvom už otvorený: zvoľte iný.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Názov nesmie obsahovať \ / , : * ? &quot; &lt; &gt; | ani končiť bodkou.</translation>
     </message>
 </context>
 <context>
@@ -31532,6 +31752,14 @@ PTT ide cez CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>toto je token „Test mode“, nič sa nezaznamená: vytvorte bežný</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ odmietol kľúč (%1). Potrebný je API kľúč z qrz.com, My Logbook, Settings, nie heslo. QRZ prijíma QSO len s plateným predplatným XML</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Ak ste token alebo kľúč stratili, vytvorte na clublog.org nový token a zadajte ho v «Token Club Logu…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -31974,6 +32202,32 @@ Zobrazí sa červeno, keď nejde o platný dátum: potom sa nič nefiltruje</tra
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Bezpečnostnú kópiu logu sa nepodarilo zapísať (plný disk?): log sa nezmenil.</translation>
+    </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Doplniť chýbajúce štáty USA…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Žiadny chýbajúci štát USA sa nedá doplniť.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Štát USA nájdený pre %1 QSO, ktoré ho nemajú: zapísať do denníka?
+
+%2
+
+%3
+Štáty, ktoré už v denníku sú, sa nemenia. Kópia denníka sa uloží.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Ponechané prázdne: %1 (štvorec vo viacerých štátoch), %2 (bez lokátora).</translation>
     </message>
 </context>
 <context>
@@ -32965,8 +33219,8 @@ Samostatne: idú len do vlastného súboru ADIF, jeden na reláciu Multi Answer 
         <translation>2. dekodér (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Druhý dekodér FSK441 (N), voliteľný, predvolene vypnutý. Beží po MSHV na rovnakom zvuku a hľadá pingy len na 4 tónoch so šumom najtichšej sekundy periódy; širokopásmové cvaknutia zahadzuje. CPU: asi 20 ms na 30 s periódu na novšom PC, niekoľkonásobne viac na starom. Riadky nájdené len ním sú označené (N): zobrazujú sa a logujú, ale neposúvajú automatický sled a nepočítajú sa ako počutie DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Druhý dekodér FSK441 (N), predvolene zapnutý. Beží po MSHV na rovnakom zvuku a hľadá pingy len na 4 tónoch so šumom najtichšej sekundy periódy; širokopásmové cvaknutia zahadzuje. CPU: asi 20 ms na 30 s periódu na novšom PC, niekoľkonásobne viac na starom. Riadky nájdené len ním sú označené (N): zobrazujú sa a logujú, ale neposúvajú automatický sled a nepočítajú sa ako počutie DX.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -33739,8 +33993,20 @@ Samostatne: idú len do vlastného súboru ADIF, jeden na reláciu Multi Answer 
         <translation>Windows nevidí IC-7610 na porte [USB 2]: zapnite rádio a jeho port [USB 2] pripojte priamo do portu USB 3 v PC, bez rozbočovača.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows vidí IC-7610 na porte [USB 2], ale nemá preň ovládač. Vypnite rádio, odpojte kábel [USB 2], nainštalujte balík Icom USB I/Q (setup64.exe, alebo setup32.exe na 32-bitovom Windows, v priečinku drivers\icom-ic7610-usb-iq v NBMODES), znova zapojte kábel a zapnite rádio.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>chýba ovládač IC-7610: vypnite rádio, odpojte kábel [USB 2], spustite %1 v priečinku drivers\icom-ic7610-usb-iq programu NBMODES a kábel znova pripojte.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>chýba ExtIO_IC7610.dll: vypnite rádio, spustite %1 v priečinku drivers\icom-ic7610-usb-iq programu NBMODES a rádio zapnite.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 je pripojený, ale nedáva I/Q: zatvorte HDSDR a každý iný program, ktorý ho používa, potom rádio vypnite a zapnite.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>rádio neodpovedá (CAT) a bez jeho frekvencie by ho knižnica ExtIO preladila: skontrolujte pripojenie rádia a potom znova otvorte zdroj SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -33765,6 +34031,226 @@ Samostatne: idú len do vlastného súboru ADIF, jeden na reláciu Multi Answer 
     <message>
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: I/Q je späť.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 sa v tomto %2-bitovom NBMODES nedá použiť, pretože je určený pre iný typ programu: je potrebná %2-bitová verzia (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 sa našiel, ale nefunguje (%2): nainštalujte ho znova (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 sa nenašiel: dodáva sa so softvérom prijímača (%2) a nie je súčasťou NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>prijímač SDR bol odpojený alebo sa zastavil: skontrolujte jeho USB kábel a potom znova otvorte zdroj SDR</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>tento prijímač má iba jeden kanál: na dve polarizácie treba prijímač s dvoma vstupmi na rovnakých hodinách</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>nie je pripojený žiadny %1</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>prijímač «%1» nie je pripojený (nájdené: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 sa nedá otvoriť (%2): zatvorte ostatné programy, ktoré ho používajú</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>alebo mu programom Zadig nainštalujte ovládač WinUSB</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>alebo nainštalujte jeho pravidlá udev, aby ho mohol otvoriť bežný používateľ</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: prijímač sa nespustí (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>prijímač sa nedokáže naladiť na %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automaticky</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>Vstup HF</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Automaticky (priamo pod 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Tuner</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Priamo, vetva I</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Priamo, vetva Q</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Zisk</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Vyp.</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Zapnuté</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Útlmový článok</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Predzosilňovač</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>Zisk mf</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Zisk v základnom pásme</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Anténa</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>verzia %1 SoapySDR nie je podporovaná (treba 0.7, 0.8 alebo 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES anténu nikdy nenapája: odstráňte voľbu bias-tee z «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>žiadna použiteľná vzorkovacia frekvencia</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR neotvorí «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR nenachádza žiadny prijímač: skontrolujte kábel a či je nainštalovaný jeho modul SoapySDR</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: adresu «%1» nemožno prečítať (príklad: 192.168.1.20; prázdne = automatické vyhľadávanie)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>prijímač HPSDR na %1 používa protokol 2: NBMODES potrebuje firmvér s protokolom 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>v miestnej sieti sa nenašiel žiadny prijímač HPSDR: skontrolujte, či je zapnutý, alebo zadajte jeho IP adresu (vyhľadávanie môže blokovať firewall)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>na %1 neodpovedá žiadny prijímač HPSDR</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 má iba jeden anténny vstup: na dve polarizácie treba prijímač s dvoma (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>prijímač HPSDR na %1 už používa iný program (ak žiadny nie je, prijímač vypnite a zapnite)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 prijíma od 0 do %2 MHz: s transverterom zadajte jeho miestny oscilátor</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>Zisk LNA</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: prijímač je späť.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: prijímač na %1 už nič neposiela (vypnutý, alebo sieťový kábel?). NBMODES to skúša ďalej.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>prijímač SDRplay so sériovým číslom %1 sa nenašiel (pripojené: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>na dve polarizácie treba RSPduo: tento prijímač SDRplay má iba jeden tuner</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>dva kanály RSPduo nie sú zarovnané: znova otvorte zdroj SDR</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Anténa A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Anténa B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Anténa C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Tuner 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Tuner 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Zníženie zisku mf</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>Stupeň zníženia zisku LNA (0 = najväčší zisk)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Anténny vstup</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>na dve polarizácie treba zvukovú kartu so 4 vstupnými kanálmi (I1 Q1 I2 Q2): «%1» ich pri %2 Hz neprijíma</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>Zvuková karta I/Q: na kanáloch 3 a 4 nie je nič vlastné. Na dve polarizácie musí mať 4 skutočné vstupy</translation>
     </message>
 </context>
 <context>
@@ -34956,6 +35442,77 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
     <message>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>S IC-7610 je stred pásmo Main rádia a vzorkovacia rýchlosť je pevná: nalaďte rádio blízko nich alebo ich odstráňte zo zoznamu.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 alebo QMAP používa prijímač a drží jeho stred: zatvorte ich alebo odstráňte tieto kanály zo zoznamu.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Stred sleduje príjem: nalaďte ho do ich blízkosti alebo ich odstráňte zo zoznamu.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Prijímač je obsadený programom MAP65 alebo QMAP: tu sa nič neprijíma. Ak chcete počúvať tu, zatvorte ich.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Prijímač je za konvertorom (posun transvertora %1 MHz): frekvencie KV by boli nesprávne, preto sa tu nič neprijíma. Na anténe KV nastavte posun na 0 v Súbor › Zdroj príjmu SDR a vypnite QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Rovnaký prijímač slúži na príjem s posunom transvertora %1 MHz, tu je %2 MHz: tu sa nič neprijíma. Nastavte ich rovnako alebo ukončite príjem z SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q sleduje rádio, ktoré je na %1 MHz: tu sa nič neprijíma. Nalaďte rádio na pásmo tejto karty; transvertor sa zadáva v Nastavenia › Frekvencie.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>pre druhú kartu: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Rádio je za transvertorom: zadajte tu jeho posun a stlačte Použiť.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Prijímač je pridelený programu MAP65 alebo QMAP, ale nič k nim neprichádza: dôvod uvádza ich okno.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>KV a 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VKV a vyššie, s transvertorom</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Počúva iba otvorená karta. Každá má svoje vlastné kanály a módy</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Iba pre túto kartu, napríklad 116 MHz zo 144 na 28 MHz. 0 = bez transvertora. Potom stlačte Použiť</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 alebo QMAP prijíma z %1, stred %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 a QMAP neprijímajú z NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Posun transvertora (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP z SDR…</translation>
     </message>
 </context>
 <context>
@@ -36762,6 +37319,34 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Obnoví nastavenia, denník a zoznamy z úplnej kópie pri ďalšom spustení.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Koľko QSO a rôznych štvorcov v používanom móde od dátumu, ktorý zvolíte.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Koho počuť v Q65 a JT65 na vašom pásme, zo stránky LiveCQ od N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Zadať alebo zmeniť kľúč svojho logu na QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Otvorí Nastavenia, kto sa počíta ako používateľ LoTW: dni, od, do.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Z používaného profilu vytvorí profil s vlastným rádiom, zvukom a nastaveniami. Denník, QSO čakajúce na odoslanie a heslá zostanú.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Píše volacie značky medzi &lt; &gt; v dekódovaných riadkoch o bod menšie: dlhé riadky zaberú menej miesta a krajina sa lepšie číta.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Zapíše štát USA do QSO, ktoré ho nemajú, podľa lokátora a CALL3. Najprv sa opýta.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38358,8 +38943,8 @@ Zmena sa uloží po stlačení OK v Nastaveniach; Zrušiť ponechá všetko, ako
         <translation>Výstup I/Q pre QMAP/MAP65</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Nástroje › MAP65 / QMAP z SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Nástroje › MAP65 / QMAP / MSKMAP z SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39351,8 +39936,8 @@ Oddeľovacia číslica + môj sufix = %SO   Oddeľovacia číslica + jeho sufix 
         <translation>Súbor WAV I/Q</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 a QMAP z SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP z SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39661,6 +40246,82 @@ Oddeľovacia číslica + môj sufix = %SO   Oddeľovacia číslica + jeho sufix 
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Tento prijímač je pre MAP65 a QMAP príliš úzky: zvoľte iný.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automaticky)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Otvoriť MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>prázdne = prvý nájdený</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 a Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (iba príjem)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Dve antény, po jednej pre každú polarizáciu</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Pre prijímače s dvoma vstupmi na rovnakých hodinách: MAP65 dekóduje obe polarizácie, QMAP tú zvolenú pri otvorení. Po zmene oba programy zatvorte a otvorte</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Zariadenie</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Sériové číslo</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64-bitová DLL: NBMODES ju otvára svojím programom nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Používa knižnicu %1 nainštalovanú s prijímačom, s rovnakým počtom bitov ako NBMODES. Zatvorte ostatné programy, ktoré ho používajú.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Používa SoapySDR (napríklad z PothosSDR) a modul vášho prijímača. NBMODES iba prijíma.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Tieto prijímače dosahujú 61 MHz: pre toto pásmo zadajte nižšie oscilátor transvertera.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Protokol 1 v miestnej sieti. NBMODES iba prijíma a nikdy nekľúčuje vysielač. Zatvorte ostatné programy, ktoré ho používajú.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 v celej šírke prijímača, nielen na volacej frekvencii</translation>
     </message>
 </context>
 <context>
@@ -41028,6 +41689,125 @@ Môj sufix = %O   Jeho sufix = %H   Oddeľovacia číslica + môj sufix = %SO   
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: nastavenia</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>hostiteľ:port, napr. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Pridať server…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Pridať server</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>hostiteľ:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>značka používaného profilu</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Značka</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Uložené iba v systémovej kľúčenke, nikdy v súbore nastavení.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Nenašla sa systémová kľúčenka: heslo sa použije iba pre túto reláciu a nezapíše sa do súboru nastavení.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>v systémovej kľúčenke</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>iba táto relácia (neuložené)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Heslo</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Príkazy pri štarte</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>automatické opätovné pripojenie</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>záložný server, ak prvý neodpovedá</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Po dvoch neúspešných pokusoch na prvom serveri sa použije záložný. Prvý server sa skúša znova každých 15 minút, nikdy počas vysielania.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>automaticky spotovať každé zalogované QSO</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Po zapísaní QSO do logu sa urobená stanica ohlási na DX clusteri s vašou značkou: vidia to všetci. Len keď je cluster pripojený, a len raz pre tú istú stanicu a pásmo.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Povoliť spotovanie DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Pridá "Spot na DXSummit…" do kontextovej ponuky dekódovaní. Spot sa odošle na dxsummit.fi až po vašom potvrdení.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Otestovať spojenie</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušiť</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Uložiť</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>nenastavené</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Číslo za značkou, napr. 2 pre %1. Potrebné len vtedy, keď iný program používa na tomto clusteri rovnakú značku.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>testuje sa…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 odpovedí</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41080,6 +41860,18 @@ Môj sufix = %O   Jeho sufix = %H   Oddeľovacia číslica + môj sufix = %SO   
     <message>
         <source>Connect</source>
         <translation>Pripojiť</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Nastavenia</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Písmo…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Písmo textu clustera</translation>
     </message>
 </context>
 <context>
@@ -41635,6 +42427,220 @@ Importovať: jeho QSO sa raz skopírujú do logu NBMODES bez duplicít.</transla
     <message>
         <source>the settings cannot be written</source>
         <translation>nastavenia nemožno zapísať</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Celý denník</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Štvorce sa počítajú podľa prvých 4 znakov: JO32cg a JO32 sú ten istý štvorec.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Zobraziť počítadlo</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Od (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Počítadlo QSO a štvorcov</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Odteraz</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Začne počítať od tejto minúty, napríklad na začiatku preteku</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Čítať zo stránky raz za minútu</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Pýta sa livecq.n6nu.org, koho bolo za poslednú hodinu počuť na používanom pásme. Len kým je toto okno otvorené, nikdy počas dekódovania alebo vysielania. Vaša značka sa neodosiela.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Značka</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokátor</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mód</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Správa</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Počul</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dvojklik: značka, lokátor a frekvencia DX. Režim a perióda zostávajú vaše, vysielanie sa nikdy nespustí.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Čítanie je vypnuté.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Stránka toto pásmo nepokrýva.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Čaká sa na stránku…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Aktualizované o %1 UTC, pásmo %2 MHz: %3 hlásení za poslednú hodinu.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Stránka neodpovedá. Ďalší pokus o %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>MF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Prevrátené spektrum</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Anténa alebo transvertor</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Výstup MF rádia</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Medzifrekvencia tohto výstupu z návodu k rádiu: napríklad 8.215 alebo 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Pri niektorých rádiách je spektrum MF zrkadlové: zaškrtnite, ak stanicu, ktorá ide vo frekvencii nahor, vidno ísť nadol</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Prijímač je pripojený k</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Zapíšte MF rádia.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Prijímač zostáva na MF a frekvencia sleduje rádio. Kam vedie kábel a či je spektrum prevrátené, sa nedá zistiť: overte to so stanicou, ktorej frekvenciu poznáte.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Tento prijímač ladí samotné rádio, nie je teda na jeho MF: zvoľte anténu.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Prijímač je na %1 a nedosiahne na MF, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Rádio neodpovedá (CAT): použije sa posledná známa frekvencia, ktorá môže byť chybná.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Frekvencia rádia je zapísaná ručne: pri ladení ju zmeňte. S CAT v NBMODES sleduje rádio sama.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Prijímač neoznamuje svoju frekvenciu: nedá sa overiť.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Overené: prijímač je na %1 a pokrýva MF.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Príjem NBMODES z SDR je zatiaľ vypnutý.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Vaše vysielanie nevidno, preto sa nestlmí.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Prijíma sa len to, čo prejde filtrami rádia.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Rádio odpovedá a sleduje sa.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Frekvencia rádia</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Adresa prijímača (Súbor alebo DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Obľúbený: zostáva na začiatku zoznamu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Odstráni tento prijímač zo zoznamu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Verejný zoznam…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Otvorí v prehliadači verejný zoznam prijímačov KiwiSDR. Vyberte jeden, skopírujte adresu jeho stránky, stránku zatvorte (zaberá miesto) a adresu vložte sem.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Vložte adresu webovej stránky KiwiSDR tak, ako je. Frekvencia je tá z NBMODES: bez rádia vyberte pásmo v hlavnom okne.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Použité a obľúbené prijímače</translation>
     </message>
 </context>
 </TS>

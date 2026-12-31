@@ -7,6 +7,7 @@
 //  - le chiavi che hanno una copia in memoria si rileggono (blocco della TX, server cluster, rotore, orologio).
 // Tutto si fa una volta, dopo che la finestra delle Impostazioni si e' chiusa. Niente timer.
 #include "mainwindow.h"
+#include "ui_mainwindow.h"
 #include "Configuration.hpp"
 #include "Logger.hpp"
 #include "widgets/NbmCfgMore.hpp"
@@ -32,8 +33,17 @@ namespace
   QString cfgName (QString key) {return QStringLiteral ("nbmCfg_") + key.replace (QLatin1Char {'/'}, QLatin1Char {'_'});}
 }
 
+// IC8TEM-Claude (30/12, voce 854, IZ7NLJ): carattere e allineamento dell'elenco delle frequenze (Impostazioni › Generale)
+void MainWindow::nbmFreqListLook ()
+{
+  auto const font = m_settings->value (QStringLiteral ("NBM/FreqList/Font")).toString ();
+  auto const align = m_settings->value (QStringLiteral ("NBM/FreqList/Align"), QStringLiteral ("right")).toString ();
+  ui->bandComboBox->setListLook (font, align);
+}
+
 void MainWindow::nbmV526Setup ()
 {
+  nbmFreqListLook ();
   // le righe di CPU LOAD con una chiave che ora ha una casella nelle Impostazioni si agganciano a quella casella (live):
   // altrimenti all'OK scriverebbero in due la stessa chiave e vincerebbe l'ultimo.
   // 22/12: le caselle nascono alla prima apertura delle Impostazioni (nbm_settings_built, collegamento diretto: si
@@ -88,6 +98,7 @@ void MainWindow::nbmV526Apply (QStringList const& keys)
       return false;
     };
 
+  if (hasPrefix ("NBM/FreqList/")) nbmFreqListLook ();   // voce 854
   if (hasPrefix ("NBM/Upload/Tqsl")) nbmLotwSetup ();   // voce 797: posizione o programma nuovi valgono subito
 
   // voci di menu con le stesse chiavi: l'etichetta si mette qui e non alla creazione, perche' il menu ad albero
@@ -108,6 +119,7 @@ void MainWindow::nbmV526Apply (QStringList const& keys)
     {"nbmActTci", "NBM/TciServer", false},
     {"nbmActRigctld", "NBM/RigctldServer", false},
     {"nbmActHoundAuto", "NBM/HoundAuto", true},
+    {"nbmActHoundFreqWarn", "NBM/HoundFreqWarn", true},   // voce 817
     {"nbmActSuperFoxProbe", "NBM/SuperFoxProbe", nbm::cpuCount () >= 4},
     {"nbmActMenuTips", "NBM/MenuTips", true},
     {"nbmActCountryPrefix", "NBM/PrefixBesideCountry", false},

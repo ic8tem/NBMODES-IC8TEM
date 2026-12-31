@@ -595,6 +595,12 @@ contains
        ibwb=min(15,ibwb+2)
        maxiters=100
     endif
+! IC8TEM-Claude (29/12, voce 822): C, D ed E qui sopra a profondita' 1 provano solo 131 e 227 Hz, e un segnale quasi fermo si perde.
+! Nel secondo giro di QMAP si provano solo le strette (15, 26 e 45 Hz), sui segnali che il giro normale non ha letto
+    if(this%state%narrow_only .and. mode_q65.ge.4 .and. mode_q65.le.16) then
+       ibwa=5
+       ibwb=7
+    endif
 
 ! Generate codewords for full-AP list decoding
     if(ichar(hiscall(1:1)).eq.0) hiscall=' '

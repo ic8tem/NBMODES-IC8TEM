@@ -13,6 +13,8 @@
 #include "logbook/BandGroups.hpp"
 #include "logbook/NbmLists.hpp"
 #include "logbook/NbmNotify.hpp"
+#include "logbook/NbmUsState.hpp"
+#include "widgets/NbmGridCountry.hpp"
 
 namespace nbm
 {
@@ -39,14 +41,43 @@ struct DecodeClassification
 
   QString sender;
   QString grid;
+  QString state;                               // voce 841: stato USA, «OH» o «OH-PA» se incerto; vuoto = non e' negli Stati Uniti
   std::optional<AD1CCty::Record> entity;
   std::optional<WorkedBefore> worked;
   std::optional<WorkedBefore> workedOnBand;
   std::optional<WorkedBefore> workedInGroup;   // NBMODES: su una banda del gruppo (HF/VHF/UHF/Up)
   QString prefix;                              // NBMODES: prefisso WPX
   bool newPrefix {false};
+  bool gridDoubt {false};                      // voce 840: il locatore della riga non sta in quel paese
   DecodeHighlightingModel::HighlightTypes highlights;
 };
+
+// IC8TEM-Claude (29/12, voce 840, IC8TEM: «si potrebbe fare un controllo di congruenza della decodifica tra paese e
+// locatore?»): vero se il locatore scritto nella riga e' fuori dal paese del mittente (NbmGridCountry.hpp). Solo FT8 e
+// FT4, dove e' misurato. Nessun giudizio per i nominativi con la barra (/P, /MM, EA8/DL1ABC), per chi CALL3.TXT mette
+// gia' in quel campo e per chi si e' risentito con lo stesso locatore in un altro periodo
+inline bool decodeGridDoubt (DecodedText const& decoded, QString const& mode, QString const& sender, QString const& grid,
+                             AD1CCty::Record const& entity)
+{
+  if ((mode != QLatin1String ("FT8") && mode != QLatin1String ("FT4")) || grid.size () < 4 || sender.contains ('/')
+      || nbm::gridcountry::plausible (entity.dxcc.primary_prefix, grid)) return false;
+  if (nbm::knownGridLookup () && nbm::knownGridLookup () (sender).left (2).toUpper () == grid.left (2).toUpper ()) return false;
+  // non confermano la riga incerta, la «a7»-«a9» e la «q» (ripropongono messaggi gia' sentiti). La «a1»-«a6» si': e'
+  // la sigla di chi risponde debole al mio CQ, e un americano in Germania che mi chiama non si sbloccherebbe mai
+  static QRegularExpression const aided {R"(\s(?:\?|a[7-9]|q[0-9]))"};
+  auto const line = decoded.string ();
+  bool const sure = !decoded.isLowConfidence () && !line.contains (aided);
+  return !nbm::gridcountry::heard ().confirmed (sender, grid, line.left (6).trimmed (), sure);
+}
+
+inline bool decodeGridDoubt (DecodedText const& decoded, QString const& mode, LogBook const& logbook)
+{
+  if (mode != QLatin1String ("FT8") && mode != QLatin1String ("FT4")) return false;   // prima di ogni ricerca
+  QString sender, grid;
+  decoded.deCallAndGrid (sender, grid);
+  return grid.contains (Radio::decoded_grid_pattern ()) && Radio::is_callsign (sender)
+    && decodeGridDoubt (decoded, mode, sender, grid, logbook.countries ()->lookup (sender));
+}
 
 inline DecodeClassification classifyDecode (DecodedText const& decoded, QString const& mode,
                                              QString const& band, LogBook const& logbook,
@@ -61,12 +92,18 @@ inline DecodeClassification classifyDecode (DecodedText const& decoded, QString 
       return result;
     }
   if (!result.grid.contains (Radio::decoded_grid_pattern ())) result.grid.clear ();
-  if (result.grid.isEmpty () && nbm::knownGridLookup ())
+  result.entity = logbook.countries ()->lookup (result.sender);
+  // voce 840: il locatore dubbio non vale come locatore: niente «quadrato nuovo», ne' stato, ne' voce locatore dei Ricercati
+  if (!result.grid.isEmpty () && decodeGridDoubt (decoded, mode, result.sender, result.grid, *result.entity))
+    {
+      result.gridDoubt = true;
+      result.grid.clear ();
+    }
+  if (result.grid.isEmpty () && !result.gridDoubt && nbm::knownGridLookup ())
     {
       auto const g = nbm::knownGridLookup () (result.sender).left (4).toUpper ();
       if (g.size () == 4 && g.contains (Radio::decoded_grid_pattern ())) result.grid = g;
     }
-  result.entity = logbook.countries ()->lookup (result.sender);
   // NBMODES: notifiche come JTDX: «per modo» scelto categoria per categoria
   auto const& rules = nbm::notifyRules ();
   bool anyPerMode = false;
@@ -113,10 +150,10 @@ inline DecodeClassification classifyDecode (DecodedText const& decoded, QString 
       add (pick (nbm::NotifyCQZone, true).cqZone, Highlight::CQZoneBand);
       add (pick (nbm::NotifyITUZone, true).ituZone, Highlight::ITUZoneBand);
     }
-  // stato dal locatore (tabella di JTDX); i colori per gruppo di bande sono tolti (30/11)
-  if (!result.grid.isEmpty ())
+  // stato dal locatore (tabella di JTDX); i colori per gruppo di bande sono tolti (30/11). Voce 841: e da CALL3
+  if (!result.grid.isEmpty () && nbm::usStateFamily (result.entity->dxcc.primary_prefix))
     {
-      auto const state = logbook.countries ()->findState (result.grid);
+      auto const state = result.state = nbm::usState (*logbook.countries (), result.sender, result.grid);
       if (!state.isEmpty ())
         {
           auto const& wb = logbook.worked_before ();

@@ -7,6 +7,7 @@
 #include "../revision_utils.hpp"
 #include "../Network/PSKReporter.hpp"
 #include "../Network/LiveCQUpload.hpp"
+#include "../Network/NbmIqLaunch.hpp"
 #include "livecq_decode.hpp"
 #include "pskreporter_decode.h"
 #include "pskreporter_settings.h"
@@ -116,7 +117,8 @@ void Messages::sendLiveCQData(QStringList decodeList) {
   QString const m_otherUrl = settings.value("otherUrl", "").toString();
   QString const m_myCall = settings.value("MyCall", "").toString();
   QString const m_myGrid = settings.value("MyGrid", "").toString();
-  bool const m_xpol = settings.value("Xpol", false).toBool();
+  // voce 813: con un SDR le antenne sono quelle del popup, nel .ini restano quelle dell'operatore
+  bool const m_xpol = NbmIqLaunch::current().active() ? NbmIqLaunch::current().twoAntennas : settings.value("Xpol", false).toBool();
 
   QString const theUrl = m_w3szUrl ? w3szUrlAddr : m_otherUrl;
   QUrl const endpoint {theUrl};

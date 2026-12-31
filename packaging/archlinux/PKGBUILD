@@ -10,7 +10,7 @@
 # Versione mostrata dal programma: NBM_VERSION (di serie = pkgver), per le compilazioni di prova.
 
 pkgname=nbmodes-ic8tem
-pkgver=1.17.0
+pkgver=1.18.0
 pkgrel=1
 pkgdesc="NBMODES-IC8TEM: narrow band digital modes for amateur radio (VHF/UHF, meteor scatter), based on WSJT-X"
 arch=('x86_64')
@@ -92,6 +92,7 @@ package() {
   # senza MAP65 ci si ferma; senza QMAP il pacchetto esce lo stesso (interruttore, oppure ripiego di compila-qmap.sh)
   [ -x "$pkgdir$_prefix/bin/map65" ] || { echo "manca map65 nel pacchetto" >&2; return 1; }
   [ -x "$pkgdir$_prefix/bin/qmap" ] || echo "::warning::pacchetto senza QMAP"
+  [ -x "$pkgdir$_prefix/bin/mskmap" ] || { echo "manca mskmap nel pacchetto" >&2; return 1; }   # voce 820
   # niente intestazioni e librerie statiche di Hamlib nel pacchetto
   rm -rf "$pkgdir$_prefix/include" "$pkgdir$_prefix/lib/pkgconfig" "$pkgdir$_prefix/share/aclocal"
   find "$pkgdir$_prefix/lib" -name '*.la' -delete

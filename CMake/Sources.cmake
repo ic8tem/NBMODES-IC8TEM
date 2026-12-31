@@ -90,6 +90,7 @@ set (wsjt_qt_CXXSRCS
   widgets/NbmDxccAlert.cpp
   widgets/NbmListenBlock.cpp
   widgets/NbmNotices.cpp
+  widgets/NbmQsoCounter.cpp   # voce 818
   logbook/logbook.cpp
   logbook/AdifQso.cpp
   logbook/EmeCabrillo.cpp
@@ -191,6 +192,9 @@ set (wsjtx_CXXSRCS
   Network/PSKReporter.cpp
   Network/PSKReporterConfiguration.cpp
   Network/PSKReporterIPFIX.cpp
+  Network/LiveCQUpload.cpp
+  Network/NbmLiveCq.cpp
+  Network/NbmLiveCqRead.cpp        # voce 824
   Audio/WavLoadCoordinator.cpp
   Audio/WavInputLoader.cpp
   Modulator/Modulator.cpp
@@ -211,6 +215,8 @@ set (wsjtx_CXXSRCS
   Audio/NbmTciIq.cpp
   Audio/NbmSdrAngel.cpp
   Audio/NbmSdrIcomD3xx.cpp
+  Audio/NbmSdrIc7610Auto.cpp
+  Audio/NbmIc7610Auto.hpp   # voce 833: ha frasi da tradurre; qui perche' lupdate le trovi
   Audio/NbmSdrSoundIq.cpp
   Audio/NbmSdrRtlTcp.cpp
   Audio/NbmRtlTcp.cpp
@@ -221,6 +227,14 @@ set (wsjtx_CXXSRCS
   Audio/NbmKiwiAudio.cpp
   Audio/NbmSdrKiwiAudio.cpp
   Audio/NbmIcomLanAudio.cpp
+  # voce 813: ricevitori nuovi, e il processo che li tiene aperti per MAP65 e QMAP
+  Audio/NbmIqSourceServer.cpp
+  Audio/NbmSdrRtlSdr.cpp
+  Audio/NbmSdrAirspy.cpp
+  Audio/NbmSdrAirspyHf.cpp
+  Audio/NbmSdrHackRf.cpp
+  Audio/NbmSdrSoapy.cpp
+  Audio/NbmSdrHpsdr.cpp
   widgets/meterwidget.cpp
   widgets/signalmeter.cpp
   widgets/TxDriveSlider.cpp
@@ -261,6 +275,7 @@ set (wsjtx_CXXSRCS
   widgets/SpecOpLabel.cpp
   widgets/mainwindow.cpp
   widgets/NbmHostDialogs.cpp
+  widgets/NbmKiwiPanel.cpp         # IC8TEM-Claude (29/12, voce 832): righe del KiwiSDR nella finestra della sorgente SDR
   widgets/NbmCores.cpp   # voce 742
   widgets/NbmGpu.cpp
   widgets/NbmStrips.cpp
@@ -298,12 +313,17 @@ set (wsjtx_CXXSRCS
   widgets/NbmAirDataWindow.cpp
   widgets/NbmTelnet.cpp
   widgets/NbmTelnetWindow.cpp
+  widgets/NbmClusterSettingsPanel.cpp   # voce 839: impostazioni del cluster nella finestra Telnet
+  widgets/mainwindow_v838.cpp      # voce 838: spot automatico sul DX cluster
   widgets/NbmIniCopiesDialog.cpp   # IC8TEM-Claude (23/12, voce 739): impostazioni dei giorni scorsi
   widgets/mainwindow_nbm409.cpp
+  widgets/NbmLiveCqWindow.cpp      # voce 824: finestra LiveCQ di N6NU
+  widgets/mainwindow_v824.cpp
   widgets/NbmPingDisplay.cpp
   widgets/NbmResources.cpp
   widgets/NbmMshvEngine.cpp
   widgets/NbmWideWatch.cpp
+  widgets/NbmWideTabs.cpp   # voce 829: linguette dell'ascolto a banda larga
   widgets/NbmWideFeeds.cpp
   widgets/NbmTropoAlert.cpp
   widgets/NbmRotator.cpp
@@ -399,18 +419,26 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v581.cpp   # voce 581: qui e non in wsjt_qt, perche' ui_mainwindow.h nasce col programma
   widgets/mainwindow_v583.cpp   # voce 583: prova della vista compatta con la finestra bassa
   widgets/mainwindow_v678.cpp   # voce 678: prova della larghezza salvata di Attivita' di banda
+  widgets/mainwindow_v819.cpp   # voce 819: prova generale delle viste a percentuali
   widgets/mainwindow_v655.cpp   # voci 655-658 (CE3SX): Pulisci DX, Tx1 saltato
   widgets/mainwindow_v748.cpp   # voce 748: DX in FT4 mentre si e' in FT8
   widgets/mainwindow_v740.cpp   # voce 740: piu' decodifiche sugli schermi piccoli
   widgets/mainwindow_v765.cpp   # voce 765: spot FT4 preso in FT8 (o il contrario)
   widgets/mainwindow_v768.cpp   # voce 768: Q65, chi mi chiama con «CQ: nessuno»; prova dei QSO in Q65
+  widgets/mainwindow_v843.cpp   # voce 843: Multi Answer, la TX restava spenta dopo un QSO
   widgets/mainwindow_v769.cpp   # voce 769: Q65, a QSO finito si vuotano le caselle del DX
   widgets/mainwindow_v789.cpp   # voce 789: QSO di altri programmi via UDP, uscita ADIF con la somma
+  widgets/mainwindow_v829.cpp   # voce 829: ascolto a banda larga, un ricevitore solo per tutti gli usi
+  widgets/mainwindow_v818.cpp   # voce 818: contatore dei QSO e dei quadrati
   widgets/mainwindow_v810.cpp   # voce 810: paracadute, la radio che si sposta da sola
+  widgets/mainwindow_v817.cpp   # voce 817: avviso con l'Hound sulla frequenza di chiamata FT8
+  widgets/mainwindow_v820.cpp   # voce 820: MSKMAP chiede una frequenza
   widgets/mainwindow_v805.cpp   # voce 805: i miei QSO nuovi anche nel log dell'altro programma
   widgets/mainwindow_v796.cpp   # voci 796-798: token di Club Log, LoTW automatico, copia completa
   widgets/mainwindow_v770.cpp   # voce 770: Q65, dopo il QSO si torna al CQ (a scelta)
   widgets/mainwindow_v741.cpp   # voce 741: comandi portati nelle viste compatta, 1024 e JTDX
+  widgets/mainwindow_v827.cpp   # voce 827: prova del rimando alle opzioni LoTW accanto ai Filtri
+  widgets/mainwindow_v815.cpp   # voce 815: tutti i comandi in tutte le viste
   widgets/mainwindow_v655check.cpp   # voci 655-658: prove senza schermo
   widgets/NbmViewInventory.cpp   # voci 740 e 741: inventario delle viste, solo prove
   widgets/mainwindow_waitpounce.cpp
@@ -709,6 +737,7 @@ set (wsjt_FSRCS
   lib/ft8/h1.f90
   lib/hash.f90
   lib/hint65.f90
+  lib/nbm_mskmobile.f90
   lib/hspec.f90
   lib/nbm_mskavg.f90
   lib/nbm_mskpick.f90

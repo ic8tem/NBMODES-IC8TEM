@@ -147,6 +147,7 @@ namespace nbm
     ++r;
     {
       auto * h = new QHBoxLayout;
+      h->setSpacing (14);   // 31/12, foto della 1.18: coi fogli di stile lo spazio di serie era 0, caselle attaccate alle scritte
       h->addWidget (new QLabel {tr ("Markers"), box});
       markRed_ = new QCheckBox {tr ("red / my call in message"), box};
       markBlue_ = new QCheckBox {tr ("blue / my call at QSO"), box};
@@ -165,6 +166,7 @@ namespace nbm
       g->addLayout (h, r, 0, 1, 5);
       ++r;
       auto * h2 = new QHBoxLayout;
+      h2->setSpacing (14);
       h2->addSpacing (box->fontMetrics ().horizontalAdvance (tr ("Markers")) + qMax (6, h->spacing ()));
       h2->addWidget (hideHint_);
       h2->addWidget (markOther_);
@@ -181,6 +183,7 @@ namespace nbm
       desktopNewBand_->setToolTip (tr ("A DXCC already worked, but never on the band in use: same notification, with the "
                                        "bands worked and whether it is confirmed on LoTW"));
       auto * h3 = new QHBoxLayout;
+      h3->setSpacing (14);
       h3->addWidget (desktopAtno_);
       h3->addWidget (desktopNewBand_);
       h3->addStretch (1);
@@ -552,7 +555,7 @@ namespace nbm
     workedColor_ = workedSet_[liveDark_];
     // IC8TEM-Claude (4/12, C13): voci JTDX; la casella RR73/73 segue da sola la scheda Registro e LoTW
     QSignalBlocker b3 {potential_}, b4 {inverse_}, b5 {markRed_}, b6 {markBlue_}, b7 {hideHint_}, b8 {markOther_};
-    potential_->setChecked (settings_->value ("NBM/ColorEveryLine", false).toBool ());
+    potential_->setChecked (settings_->value ("NBM/ColorEveryLine", true).toBool ());
     inverse_->setChecked (settings_->value (kGroup + "Inverse", false).toBool ());
     markRed_->setChecked (settings_->value (kGroup + "MarkMyCall", true).toBool ());
     markBlue_->setChecked (settings_->value (kGroup + "MarkQsoPartner", false).toBool ());

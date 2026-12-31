@@ -10,7 +10,9 @@ ExitProcess@4
 FreeLibrary@4
 GetCommandLineW@0
 GetCurrentProcess@0
+GetCurrentThreadId@0
 GetEnvironmentVariableA@12
+GetFileAttributesW@4
 GetFileType@4
 GetLastError@0
 GetModuleHandleW@4

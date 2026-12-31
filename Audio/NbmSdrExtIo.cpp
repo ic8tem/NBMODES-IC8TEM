@@ -7,8 +7,15 @@
 // collegamento: dentro NBMODES se e' la stessa, col ponte nbm-extio32.exe se la DLL e' a 32 bit e NBMODES a 64. Per
 // l'operatore non cambia niente, e name () resta "extio".
 //
+// IC8TEM-Claude (29/12, voce 813, IC8TEM: «Sì, preparale»): anche le DLL della stessa architettura
+// girano in un processo a parte (nbm-extio64.exe, o nbm-extio32.exe per NBMODES a 32 bit): una DLL che si pianta o chiama
+// ExitProcess (ExtIO_sddc) chiudeva NBMODES. Dentro NBMODES solo se quel programma manca o non parte. Attenuatore, guadagno e
+// AGC della DLL si vedono e si scelgono (onControls, setControl), e le sue regolazioni si conservano.
+//
 // Config oltre a device, centerHz e rate: extioShowGui (finestra della DLL aperta all'avvio), extioSetRate (campionamento
-// piu' basso della DLL che basti per rate; di serie la DLL tiene il suo), extioOpenMs e extioCloseMs (attese massime).
+// piu' basso della DLL che basti per rate; di serie la DLL tiene il suo), extioOpenMs e extioCloseMs (attese massime),
+// extioSettings (file dove conservare le regolazioni della DLL; vuoto = non si conservano) e controls (voce 813: mappa "att", "mgc",
+// "agc" -> testo dell'opzione da rimettere appena aperta).
 //
 // Una DLL puo' metterci secondi ad aprirsi (carica il firmware nella radio, apre un riquadro se la radio manca) o non rispondere
 // piu'. Nel thread della sorgente ci sono anche l'audio della radio e la trasmissione: percio' open () torna subito, e come e'
@@ -27,9 +34,13 @@
 #include <QElapsedTimer>
 #include <QFile>
 #include <QFileInfo>
+#include <QJsonDocument>
+#include <QJsonArray>
+#include <QJsonObject>
 #include <QMetaObject>
 #include <QObject>
 #include <QPointer>
+#include <QSaveFile>
 #include <QTimer>
 #include <algorithm>
 #include <atomic>
@@ -68,9 +79,11 @@ namespace nbm
         state_ = std::make_shared<State> ();
         state_->dll = QDir::toNativeSeparators (p.dll).toStdWString ();
         state_->listener = listener;
+        if (!p.settings.isEmpty ()) state_->keeper.reset (new extio::SettingsKeeper {p.settings, p.dll});
         NbmExtIoHost& host = state_->host;
         host.dll = &state_->dll[0];
-        host.flags = (p.showGui ? NbmExtIoOpenShow : 0) | (p.setRate ? NbmExtIoOpenSetRate : 0);
+        host.flags = (p.showGui ? NbmExtIoOpenShow : 0) | (p.setRate ? NbmExtIoOpenSetRate : 0)
+          | (state_->keeper ? NbmExtIoOpenSettings : 0);
         host.center = p.centerHz;
         host.wantRate = p.rate;
         host.deliver = &DirectLink::deliver;
@@ -81,6 +94,12 @@ namespace nbm
               {
                 DWORD before = 0;      // niente finestre di Windows se alla DLL ne manca un'altra: lo dice NBMODES
                 SetThreadErrorMode (SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX, &before);
+                if (state->keeper) state->saved = state->keeper->load ();
+                if (!state->saved.isEmpty ())
+                  {
+                    state->host.settings = state->saved.constData ();
+                    state->host.settingsSize = quint32 (state->saved.size ());
+                  }
                 nbmExtIoHostRun (&state->host);
                 leaveTurn ();
               }
@@ -129,6 +148,11 @@ namespace nbm
         if (state_) nbmExtIoHostPost (&state_->host, NbmExtIoCmdShow, on, 0);
       }
 
+      void setControl (int kind, int index) override
+      {
+        if (state_ && kind >= 0) nbmExtIoHostPost (&state_->host, NbmExtIoCmdControl, quint32 (kind), index);
+      }
+
     private:
       struct State                     // resta vivo finche' il thread dell'ospite non finisce
       {
@@ -138,6 +162,8 @@ namespace nbm
         State& operator= (State const&) = delete;
         NbmExtIoHost host {};
         std::wstring dll;
+        std::unique_ptr<extio::SettingsKeeper> keeper;   // voce 813: usato solo dal thread dell'ospite
+        QByteArray saved;
         std::mutex feed;               // listener
         extio::Listener * listener {nullptr};
         std::mutex mutex;              // done e left
@@ -182,6 +208,7 @@ namespace nbm
       static int deliver (NbmExtIoHost * host, NbmExtIoHeader const * head, void const * data)
       {
         auto * state = static_cast<State *> (host->user);
+        if (state->keeper && state->keeper->message (*head, data)) return 1;
         std::lock_guard<std::mutex> lock {state->feed};
         if (!state->listener) return 0;
         state->listener->message (*head, data);
@@ -199,6 +226,8 @@ namespace nbm
     struct Dll
     {
       QString error;                   // vuoto = si puo' aprire
+      int bits {0};                    // 0 = non si sa: la prova a caricare NBMODES
+      bool native {false};             // si puo' aprire anche dentro NBMODES
       bool bridge {false};
     };
 
@@ -208,13 +237,22 @@ namespace nbm
       QFile f {path};
       if (!f.open (QIODevice::ReadOnly))
         return {QCoreApplication::translate ("nbm::SdrAudioInput", "ExtIO DLL not loaded: %1")
-                .arg (QDir::toNativeSeparators (path) + ": " + f.errorString ()), false};
+                .arg (QDir::toNativeSeparators (path) + ": " + f.errorString ())};
       quint16 const machine = peMachine (f.read (4096));
-      if (!machine || machine == peMachineOfThisBuild ()) return {};
-      if (machine == PeMachineI386 && peMachineOfThisBuild () == PeMachineAmd64) return {{}, true};
+      if (!machine) return {{}, 0, true, false};
+      if (machine == peMachineOfThisBuild ())
+        {
+          int const bits = QT_POINTER_SIZE * 8;
+          if (qEnvironmentVariableIntValue ("NBM_EXTIO_DIRECT")) return {{}, bits, true, false};   // per le prove
+          auto const program = extio::bridgeProgram (bits);
+          bool const there = QFileInfo::exists (program);
+          if (!there) LOG_WARN ("ExtIO: manca " << QDir::toNativeSeparators (program) << ", apro la DLL dentro NBMODES");
+          return {{}, bits, true, there};
+        }
+      if (machine == PeMachineI386 && peMachineOfThisBuild () == PeMachineAmd64) return {{}, 32, false, true};
       if (machine == PeMachineAmd64)
-        return {QCoreApplication::translate ("nbm::SdrAudioInput", "this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)"), false};
-      return {QCoreApplication::translate ("nbm::SdrAudioInput", "this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded").arg (machine, 0, 16), false};
+        return {QCoreApplication::translate ("nbm::SdrAudioInput", "this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)")};
+      return {QCoreApplication::translate ("nbm::SdrAudioInput", "this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded").arg (machine, 0, 16)};
     }
 
     // ---- motore ----
@@ -235,6 +273,18 @@ namespace nbm
         if (link_ && !dead_) link_->showGui (on);
       }
 
+      // voce 813: qui niente attese; il valore vero torna con onControls, anche se la DLL ha rifiutato
+      void setControl (QString const& id, int option) override
+      {
+        wanted_.remove (id);           // l'operatore ha scelto: quello salvato non vale piu'
+        for (auto const& c : shown_)
+          if (c.id == id && option >= 0 && option < c.options.size () && link_ && !dead_)
+            {
+              controlAsked_ = true;
+              link_->setControl (kindOf (id), option);
+            }
+      }
+
       bool open (QVariantMap const& config, QString *) override
       {
         close ();
@@ -245,6 +295,14 @@ namespace nbm
         params_.setRate = config.value ("extioSetRate").toBool ();
         params_.showGui = config.value ("extioShowGui").toBool ();
         params_.closeMs = config.value ("extioCloseMs", 2500).toInt ();
+        params_.settings = config.value ("extioSettings").toString ();
+        wanted_ = config.value ("controls").toMap ();
+        shown_.clear ();
+        controlAsked_ = false;
+        logLeft_ = MaxLog;
+        warnLeft_ = MaxWarnings;
+        lastText_.clear ();
+        sinceTexts_.start ();
         label_ = "ExtIO " + file.completeBaseName ();
         radioCenter_ = config.value ("extioHoldCenter").toBool () || extioCenterIsRadio (file.completeBaseName ());
         if (!radioCenter_ && onCenterAsked) onCenterAsked (params_.centerHz);   // voce 810: la DLL ci va appena aperta
@@ -311,6 +369,8 @@ namespace nbm
       // Voce 806: se il centro e' la frequenza della radio (IC-7610) no, come col motore nativo: la sposta solo il CAT, e il centro
       // nuovo lo dice la DLL
       void holdCenter () override {radioCenter_ = true;}
+      bool centerIsRadio () const override {return radioCenter_;}   // voce 821
+      bool centerRead () const override {return centerRead_;}
 
       bool setCenterHz (double hz) override
       {
@@ -358,10 +418,46 @@ namespace nbm
         // motore in inglese con la traduzione italiana (prima solo italiano anche con l'interfaccia in inglese); si vedono nel
         // riquadro «Errore della sorgente SDR» (voce 381)
         if (!dll.error.isEmpty ()) return opened (dll.error);
+        bits_ = dll.bits;
+        native_ = dll.native;
+        connectLink (dll.bridge);
+      }
+
+      void connectLink (bool bridge)
+      {
+        // voce 833: la DLL porta la radio dove le si dice. Se il motore automatico sa dove sta, si parte da li', letta adesso;
+        // finche' non lo sa, o si trasmette, si aspetta (al piu' extioOpenMs)
+        if (radioCentre)
+          {
+            double const at = radioCentre ();
+            if (!(at > 0))
+              {
+                QTimer::singleShot (200, ctx_.get (), [this, bridge] {if (opening_) connectLink (bridge);});
+                return;
+              }
+            params_.centerHz = center_ = askedHz_ = at;
+          }
         LOG_INFO ("ExtIO: apro " << QDir::toNativeSeparators (params_.dll)
-                  << (dll.bridge ? " (32 bit, col ponte)" : " (dentro NBMODES)"));
-        link_ = dll.bridge ? extio::makeBridgeLink () : extio::makeDirectLink ();
+                  << (!bridge ? " (dentro NBMODES)" : bits_ == 32 ? " (32 bit, col ponte)" : " (64 bit, col ponte)"));
+        bridge_ = bridge;
+        link_ = bridge ? extio::makeBridgeLink (bits_) : extio::makeDirectLink ();
         link_->start (params_, this);
+        if (seq_) link_->setCenter (seq_, askedHz_);   // chiesto a un ponte che poi non e' partito
+      }
+
+      // Voce 813, dal thread del collegamento: il ponte non c'e' o non parte (un antivirus). Una DLL della stessa architettura si
+      // apre lo stesso dentro NBMODES
+      void noBridge (QString const& why) override
+      {
+        if (!native_) return gone (why);
+        post ([this, why, link = links_.load ()] {
+            if (!opening_ || !link_ || link != links_) return;
+            LOG_WARN ("ExtIO: il ponte non va (" << why << "), apro la DLL dentro NBMODES");
+            link_->mute ();
+            ++links_;                  // quello che aveva gia' messo in coda non conta piu'
+            SdrClosings::start (name (), [old = std::move (link_)] {old->stop (false);});
+            connectLink (false);
+          });
       }
 
       // thread della sorgente: la DLL e' partita, o no
@@ -369,6 +465,7 @@ namespace nbm
       {
         opening_ = false;
         dead_ = !error.isEmpty ();
+        sinceOpened_.start ();
         if (onOpened) onOpened (error);
       }
 
@@ -383,6 +480,13 @@ namespace nbm
             if (extioCenterIsRadio (hwName + ' ' + hwModel)) radioCenter_ = true;   // voce 806: DLL con un altro nome
             if (radioCenter_) LOG_INFO ("ExtIO: il centro e' la frequenza della radio, NBMODES non lo sposta");
             else if (onCenterAsked) onCenterAsked (askedHz_);   // voce 810: ci va adesso, l'apertura puo' durare mezzo minuto
+            // voce 833: banda cambiata proprio mentre partiva: la radio l'ha riportata indietro la DLL, e il paracadute deve saperlo
+            double const now = radioCentre ? radioCentre () : 0;
+            if (now > 0 && std::abs (now - params_.centerHz) > 1000.0)
+              {
+                LOG_WARN ("ExtIO: mentre si apriva a " << qint64 (params_.centerHz) << " Hz la radio e' andata a " << qint64 (now) << " Hz");
+                if (onCenterAsked) onCenterAsked (params_.centerHz);
+              }
             if (hello.rate > 0) rate_ = hello.rate;
             if (hello.center > 0 && !seq_) center_ = hello.center;   // con un centro gia' chiesto vale la sua risposta
             LOG_INFO ("ExtIO: " << hwName << " " << hwModel << ", formato " << hello.type << ", " << rate_.load ()
@@ -413,21 +517,33 @@ namespace nbm
               hello.name[sizeof hello.name - 1] = hello.model[sizeof hello.model - 1] = 0;
               rateSeen_ = hello.rate > 0 ? hello.rate : rate_.load ();
               holdSamples ();
-              post ([this, hello] {started (hello);});
+              post ([this, hello, read = head.value != 0] {centerRead_ = read; started (hello);});
             }
             break;
           case NbmExtIoMsgError:
-            post ([this, text = errorText (head.value, head.detail)] {if (opening_) opened (text);});
+            if (head.value == NbmExtIoErrProtocol && native_ && bridge_) noBridge (errorText (head.value, head.detail));
+            else post ([this, text = errorText (head.value, head.detail)] {if (opening_) opened (text);});
             break;
           case NbmExtIoMsgRate:
             newRate (number (head, data));
             break;
           case NbmExtIoMsgCenter:
-            post ([this, seq = head.value, hz = number (head, data)] {centerAnswer (seq, hz);});
+            post ([this, seq = head.value, read = head.detail != 0, hz = number (head, data)] {centerRead_ = read; centerAnswer (seq, hz);});
             break;
           case NbmExtIoMsgRun:
             flush ();
             post ([this, on = head.value != 0] {run (on);});
+            break;
+          case NbmExtIoMsgControls:
+            {
+              NbmExtIoControls c;
+              if (head.size < sizeof c) break;
+              std::memcpy (&c, data, sizeof c);
+              post ([this, c] {controlsRead (c);});
+            }
+            break;
+          case NbmExtIoMsgText:
+            dllText (int (head.value), QByteArray {static_cast<char const *> (data), int (head.size)});
             break;
           }
       }
@@ -441,7 +557,8 @@ namespace nbm
       void gone (QString const& why) override
       {
         flush ();
-        post ([this, why] {
+        post ([this, why, link = links_.load ()] {
+            if (link != links_) return;   // quello di un ponte lasciato (noBridge)
             if (opening_) return opened (why);
             if (dead_) return;         // il motivo l'ha gia' detto la DLL
             dead_ = true;
@@ -525,6 +642,95 @@ namespace nbm
         if (onHealth) onHealth (on ? 0 : 5, -1);
         if (!on && onWarning)
           onWarning (QCoreApplication::translate ("nbm::SdrAudioInput", "the ExtIO DLL stopped the I/Q stream: start it again from its window, or reopen the SDR source"));
+      }
+
+      // ---- regolazioni e messaggi della DLL, voce 813 ----
+
+      static int kindOf (QString const& id)
+      {
+        return id == QLatin1String ("att") ? NbmExtIoAtt : id == QLatin1String ("mgc") ? NbmExtIoMgc : NbmExtIoAgc;
+      }
+
+      // un attenuatore positivo e' un preamplificatore: il segno si scrive
+      static QStringList decibels (float const * db, int n, bool sign)
+      {
+        QStringList texts;
+        for (int i = 0; i < n; ++i)
+          {
+            double const v = double (db[i]);
+            if (!(std::abs (v) < 1000)) texts << QString {"#%1"}.arg (i + 1);   // non e' un numero sensato
+            else texts << (sign && v > 0 ? "+" : "") + QString::number (std::round (v * 10) / 10 + 0.0) + " dB";
+          }
+        return texts;
+      }
+
+      // thread della sorgente
+      void controlsRead (NbmExtIoControls const& c)
+      {
+        if (!link_ || dead_ || opening_) return;
+        auto const count = [&c] (int kind, int max) {return std::max (0, std::min<int> (c.count[kind], max));};
+        IqControls list;
+        auto const add = [&] (int kind, char const * id, QString const& label, QStringList const& options) {
+            if (options.isEmpty ()) return;
+            IqControl x;
+            x.id = id;
+            x.label = label;
+            x.options = options;
+            x.current = c.current[kind] < options.size () ? c.current[kind] : -1;
+            list << x;
+          };
+        add (NbmExtIoAtt, "att", QCoreApplication::translate ("nbm::SdrAudioInput", "Attenuator"),
+             decibels (c.att, count (NbmExtIoAtt, NbmExtIoMaxGains), true));
+        QStringList agcs;
+        for (int i = 0; i < count (NbmExtIoAgc, NbmExtIoMaxAgcs); ++i)
+          {
+            auto const text = QString::fromLocal8Bit (c.agc[i], int (qstrnlen (c.agc[i], NbmExtIoAgcText))).simplified ();
+            agcs << (text.isEmpty () ? QString {"#%1"}.arg (i + 1) : text);
+          }
+        add (NbmExtIoAgc, "agc", QCoreApplication::translate ("nbm::SdrAudioInput", "AGC"), agcs);
+        add (NbmExtIoMgc, "mgc", QCoreApplication::translate ("nbm::SdrAudioInput", "Gain"),
+             decibels (c.mgc, count (NbmExtIoMgc, NbmExtIoMaxGains), false));
+        // Quelle salvate, appena aperta. Il guadagno puo' comparire solo dopo che l'AGC e' cambiato: si aspetta un po', ma non per
+        // sempre, se no piu' tardi si cambierebbe una cosa che l'operatore non ha chiesto
+        if (sinceOpened_.elapsed () > 5000) wanted_.clear ();
+        for (auto const& x : list)
+          {
+            if (!wanted_.contains (x.id)) continue;
+            int const at = x.options.indexOf (wanted_.take (x.id).toString ());
+            if (at >= 0 && at != x.current) link_->setControl (kindOf (x.id), at);
+          }
+        if (list == shown_ && !controlAsked_) return;
+        controlAsked_ = false;
+        shown_ = list;
+        if (onControls) onControls (list);
+      }
+
+      // Dal thread del collegamento. Ci sono DLL che scrivono di continuo: un limite di righe ogni dieci minuti, e lo stesso avviso
+      // non si ripete all'operatore
+      void dllText (int status, QByteArray const& bytes)
+      {
+        if (sinceTexts_.elapsed () > 600000)
+          {
+            logLeft_ = MaxLog;
+            warnLeft_ = MaxWarnings;
+            lastText_.clear ();
+            sinceTexts_.start ();
+          }
+        bool const warning = status <= 150;
+        int& left = warning ? warnLeft_ : logLeft_;
+        if (left <= 0 || (warning && bytes == lastText_)) return;
+        --left;
+        auto text = QString::fromUtf8 (bytes);
+        if (text.toUtf8 () != bytes) text = QString::fromLocal8Bit (bytes);
+        text = text.simplified ();
+        if (text.isEmpty ()) return;
+        if (status <= 149) LOG_ERROR ("ExtIO, errore dalla DLL: " << text);
+        else if (warning) LOG_WARN ("ExtIO, avviso dalla DLL: " << text);
+        else LOG_INFO ("ExtIO, dalla DLL: " << text);
+        if (!left) LOG_WARN ("ExtIO: la DLL scrive troppo, per un po' non registro altri messaggi come questo");
+        if (!warning) return;
+        lastText_ = bytes;
+        post ([this, text] {if (onWarning) onWarning ("ExtIO: " + text);});
       }
 
       // ---- campioni ----
@@ -621,6 +827,7 @@ namespace nbm
 
       static size_t constexpr MaxBatch = 16384;   // coppie per onSamples: il lucchetto della sorgente non si tiene a lungo
       static int constexpr MaxChain = 4;
+      static int constexpr MaxLog = 200, MaxWarnings = 20;   // righe della DLL in dieci minuti
 
       std::thread looking_;            // guarda il file della DLL, poi launch ()
       extio::Params params_;
@@ -629,9 +836,22 @@ namespace nbm
       QString label_ {"extio"};
       std::atomic<double> rate_ {0}, center_ {0};
       std::atomic<bool> dead_ {false}, paused_ {false};
+      // voce 813. Come e' collegata: li scrive il thread della sorgente prima di far partire il collegamento che li legge
+      int bits_ {0};
+      bool native_ {false}, bridge_ {false};
+      std::atomic<int> links_ {0};     // collegamenti lasciati per strada (noBridge)
+      // messaggi della DLL: solo in message (), poi open () a collegamento chiuso
+      int logLeft_ {MaxLog}, warnLeft_ {MaxWarnings};
+      QByteArray lastText_;
+      QElapsedTimer sinceTexts_;
       // solo nel thread della sorgente
+      IqControls shown_;               // l'ultimo elenco dato a onControls
+      QVariantMap wanted_;             // regolazioni salvate, ancora da rimettere
+      bool controlAsked_ {false};      // la prossima lettura va detta comunque
+      QElapsedTimer sinceOpened_;
       double askedHz_ {0}, told_ {0};
       bool answered_ {true}, answering_ {false};
+      bool centerRead_ {false};        // voce 821: detto dalla DLL (GetHWLO)
       bool radioCenter_ {false};       // voce 806: il centro e' la frequenza della radio
       int chain_ {0};
       quint32 seq_ {0};
@@ -648,6 +868,116 @@ namespace nbm
       qint64 lost_ {0}, lostLogged_ {0};
       QElapsedTimer lostLog_;
     };
+  }
+
+  // ---- regolazioni conservate, voce 813 ----
+
+  namespace
+  {
+    // {"nbmodesExtIo": 1, "dlls": {"extio_x.dll": ["...", {"base64": "..."}]}}: i byte che non sono UTF-8 vanno in base64
+    QJsonObject readSettingsFile (QString const& path)
+    {
+      QFile f {path};
+      if (!f.open (QIODevice::ReadOnly)) return {};
+      return QJsonDocument::fromJson (f.read (16 << 20)).object ().value ("dlls").toObject ();
+    }
+  }
+
+  extio::SettingsKeeper::SettingsKeeper (QString const& file, QString const& dll)
+    : file_ {file}, dll_ {QFileInfo {dll}.fileName ().toLower ()}
+  {
+  }
+
+  extio::SettingsKeeper::~SettingsKeeper ()
+  {
+    if (writer_.joinable ()) writer_.join ();
+  }
+
+  QByteArray extio::SettingsKeeper::load ()
+  {
+    last_.clear ();
+    QByteArray all;
+    for (auto const& v : readSettingsFile (file_).value (dll_).toArray ())
+      {
+        auto value = v.isString () ? v.toString ().toUtf8 ()
+          : QByteArray::fromBase64 (v.toObject ().value ("base64").toString ().toLatin1 ());
+        // un file toccato a mano: uno zero in mezzo sposterebbe tutti quelli dopo
+        if (value.contains ('\0') || value.size () > NBM_EXTIO_MAX_SETTING || last_.size () >= NBM_EXTIO_MAX_SETTINGS)
+          {
+            LOG_WARN ("ExtIO: regolazioni conservate non valide, non le uso: " << file_);
+            last_.clear ();
+            return {};
+          }
+        last_ << value;
+        all += value;
+        all += '\0';
+      }
+    if (!last_.isEmpty ()) LOG_INFO ("ExtIO: rimetto " << last_.size () << " regolazioni della DLL");
+    return all;
+  }
+
+  bool extio::SettingsKeeper::message (NbmExtIoHeader const& head, void const * data)
+  {
+    if (head.type == NbmExtIoMsgSetting)
+      {
+        if (!head.value) coming_.clear ();
+        if (int (head.value) == coming_.size () && head.value < NBM_EXTIO_MAX_SETTINGS && head.size <= NBM_EXTIO_MAX_SETTING)
+          coming_ << QByteArray {static_cast<char const *> (data), int (head.size)};
+        return true;
+      }
+    if (head.type != NbmExtIoMsgSettings) return false;
+    auto const values = coming_;
+    coming_.clear ();
+    if (values.isEmpty () || quint32 (values.size ()) != head.value || (values == last_ && !failed_)) return true;
+    last_ = values;
+    std::lock_guard<std::mutex> lock {mutex_};
+    pending_ = values;
+    if (writing_) return true;         // lo prende il thread che sta gia' scrivendo
+    if (writer_.joinable ()) writer_.join ();   // ha finito: writing_ e' l'ultima cosa che tocca
+    writing_ = true;
+    writer_ = std::thread {[this] {write ();}};
+    return true;
+  }
+
+  void extio::SettingsKeeper::write ()
+  {
+    for (;;)
+      {
+        QList<QByteArray> values;
+        {
+          std::lock_guard<std::mutex> lock {mutex_};
+          if (pending_.isEmpty ())
+            {
+              writing_ = false;
+              return;
+            }
+          values.swap (pending_);
+        }
+        QJsonArray list;
+        for (auto const& v : values)
+          {
+            auto const text = QString::fromUtf8 (v);
+            if (text.toUtf8 () == v) list << text;
+            else list << QJsonObject {{"base64", QString::fromLatin1 (v.toBase64 ())}};
+          }
+        // le altre DLL restano. Un file che c'e' ma non si legge (lo tiene un altro programma) non si sostituisce
+        failed_ = QFile::exists (file_) && !QFile {file_}.open (QIODevice::ReadOnly);
+        if (failed_)
+          {
+            LOG_WARN ("ExtIO: " << file_ << " non si legge, regolazioni della DLL non conservate");
+            continue;
+          }
+        auto dlls = readSettingsFile (file_);
+        dlls[dll_] = list;
+        QDir {}.mkpath (QFileInfo {file_}.absolutePath ());
+        QSaveFile f {file_};           // il file buono si sostituisce solo quando quello nuovo e' intero
+        if (!f.open (QIODevice::WriteOnly)
+            || f.write (QJsonDocument {QJsonObject {{"nbmodesExtIo", 1}, {"dlls", dlls}}}.toJson ()) < 0 || !f.commit ())
+          {
+            failed_ = true;
+            LOG_WARN ("ExtIO: regolazioni della DLL non conservate in " << file_ << ": " << f.errorString ());
+          }
+      }
   }
 
   std::unique_ptr<extio::Link> extio::makeDirectLink () {return std::unique_ptr<extio::Link> {new DirectLink};}

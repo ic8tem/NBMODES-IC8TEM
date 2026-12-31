@@ -10,6 +10,7 @@
 #include <QDate>
 #include "AD1CCty.hpp"
 #include "HistoryFolder.hpp"
+#include "NbmQsoCount.hpp"
 #include "pimpl_h.hpp"
 
 class Configuration;
@@ -104,6 +105,12 @@ public:
 
   Q_SIGNAL void finished_loading (int worked_before_record_count, QString const, QString const& error) const;
   Q_SIGNAL void loading_started () const;
+  // IC8TEM-Claude (29/12, voce 818): QSO e quadrati del log di NBMODES (e dei file della Multi Answer), da una partenza scelta;
+  // modo vuoto = tutti. Non gli ADIF di altri programmi. Il segnale parte a ogni QSO e a ogni lettura
+  nbm::qsocount::Count qso_count (QString const& mode = QString {}) const;
+  bool qso_count_ready () const;   // il log e' stato letto almeno una volta
+  void set_qso_count_start (quint32 seconds);   // nbm::qsocount::startSeconds, 0 = tutto il log
+  Q_SIGNAL void qso_count_changed () const;
   // IC8TEM-Claude (22/12, voce 560): un file aggiuntivo (l'ADIF di un altro programma) non si legge: manca, e' su una
   // chiavetta staccata, e' chiuso da un altro programma o dentro non c'e' un log. Un avviso solo per file.
   enum HistoryFileIssue

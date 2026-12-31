@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Kasutusjuhend"
-subtitle: "Versioon 1.11.0 · detsember 2026"
+subtitle: "Versioon 1.18.0 · detsember 2026"
 lang: et
 toc-title: "Sisukord"
 ---
@@ -25,6 +25,52 @@ Lühidalt saad WSJT-X-iga võrreldes:
 See juhend avaneb ka programmis: **Abi › NBMODES-i juhend…** näitab akent klõpsatava sisukorra, otsingu (Ctrl+F) ja printimiseks mõeldud nupuga **Ava PDF**.
 
 > **Nimedest.** Selles juhendis on käsud kirjutatud nii, nagu need eesti keeles paistavad: *Menüü › Alammenüü › Kirje*. Teises keeles nimed muutuvad, aga asukoht jääb samaks. Alates versioonist 1.11.0 on igas vaates üks menüü, **☰** (ka **Ctrl+Shift+M**): *Fail › …* tähendab *☰ › Fail › …*.
+
+# Mis on uut versioonis 1.18.0
+
+## QSO-d ja dekodeerimine
+
+- **Multi Answer, TX, mis jäi välja** (IZ0BTV, Simone): kolmel juhul naaseb NBMODES nüüd ise CQ juurde. Logi kirjutab, miks TX välja läks.
+- **Multi Answer mitme pesaga** (IW0QOX, Andrea): jaamad, kes on QSO juba lõpetanud, saavad 73, mitte uue RR73.
+- **Kahtlane lokaator:** FT8-s ja FT4-s näitab märk «⚠» lokaatorit, mis on kutsungi riigist kaugel. Rida jääb alles, kuid ei loe uue ruuduna.
+- **MSK144:** veel üks katse pingidel, kus signaali faas nihkub. See lisandub senisele dekoodrile seda muutmata.
+- **FT8, vähem valesid raporteid:** kadunud on need, mille dekooder kandis üle eelmisest perioodist.
+- **Houndi hoiatus:** teade ütleb, kui Hound või SuperHound on sees FT8 tavalisel väljakutsesagedusel.
+- **Kutsung ja lokaator ilma CQ-ta** (IZ7NLJ, Fabio): «IZ0DZX JN61» ei ole enam märgitud Jaapaniks; riik on kutsungi oma.
+
+## Aknad
+
+- **Aknad kohanduvad paremini:** sama suurus annab alati sama välimuse ja nupud tõmbuvad kitsamaks, mitte ei lähe üle serva.
+- **Samad käsud igas vaates.** Ühe režiimi käsud on näha ainult selles režiimis.
+- **QSO-de ja ruutude loendur** kasutatava režiimi jaoks.
+- **Logi aken on järjestatud kuupäeva ja kellaaja järgi** (IC8FAX).
+- **Värv kõigil ridadel** (IK3BNO, Emiliano): vaikimisi sees, üks kord ka uuendajatel.
+- **Kosk skaalaga ülal** (IC8AIK, Mario): valikuline, spektri joonte ja kellaaja nupus.
+- **Tumedad teemad:** «juba töötatud» roheline on tumedam ja tekst on loetav.
+
+## Raadio ja SDR
+
+- **Klõps režiimil** (IK0NHT, Pierluigi): viib raadio tagasi andmerežiimi, kui mõni muu programm jättis selle LSB või CW peale.
+- **IC-7610 SDR-ina** (IK0XBX): üksainus valik, «IC-7610 (automaatne)», leiab õige tee ise.
+- **KiwiSDR ja võrgu-SDR-id:** kleebi veebilehe aadress; hiljutised ja lemmikvastuvõtjad jäetakse meelde.
+- **MAP65 ja QMAP rohkemate vastuvõtjatega:** RTL-SDR, Airspy, HackRF, SoapySDR ja HPSDR, ka kahe antenniga. Linrad töötab nagu varem. Need järgivad raadiot ka siis, kui SDR on raadio IF-väljundis.
+- **Lairiba vahekaartidel** (IK0NHT): HF ja 50 MHz, VHF transverteriga, MAP65 ja QMAP, igaüks oma kanalitega.
+- **MSKMAP, katseline:** eraldi programm, mis dekodeerib MSK144 kogu SDR-i laiuses.
+- **Profiilid** (DK5EW): kutsung ja lokaator on juba täidetud ning nupp teeb profiili teise raadio jaoks.
+
+## Võrk ja logi
+
+- **N6NU LiveCQ:** saad saata oma dekodeeringuid ja lugeda teiste omi. Vaikimisi väljas.
+- **DX cluster** (IC8FAX): kirjatüübi valik, seaded samas aknas, iga QSO automaatne spott (vaikimisi väljas).
+- **LoTW** (DD0VF, Steffen): lõppkuupäev sinu valikul ja suvandid avanevad ka Filtritest.
+- **QRZ ja Club Log** (IU8MHG, Gianni): võtmega kaasa kopeeritud tühikud eemaldatakse ja võtme saab menüüst uuesti sisestada.
+- **QSO-de import Log4OM-ist ja CQRLOG-ist:** sagedus, päev ja kellaaeg on õiged. Kui oled juba CQRLOG-ist või muust SQLite-logist importinud, kustuta need QSO-d enne uut importi, muidu on need topelt.
+
+## Kergem
+
+- CALL3.TXT iga tunni salvestamine kestab nüüd umbes 3,5 sekundi asemel 0,3 sekundit. Käsupaneeli ei mõõdeta enam iga TX alguses ja lõpus uuesti. Väljaspool FT8 ja FT4 vabaneb umbes 50 MB.
+
+Neid funktsioone on katsetatud arvutis, mitte veel eetris. Kui sa neid kasutad, anna meile teada, kuidas läks.
 
 # Mis on uut versioonis 1.11.0
 
@@ -371,6 +417,47 @@ A priori dekodeeringud (märgistusega a1…a9, q1…q3) on kõige nõrgemad, aga
 
 Alates 50 MHz on filter vaikimisi väljas (kast «Ka alates 50 MHz»). Võrdlustesti aken näitab statistikat ja lubab kinnihoitud ridu käsitsi näidata (märk **[MAN]**, ei lähe kunagi automaatjärjestusse) või usaldada saatjat seansi lõpuni.
 
+### Kuidas see töötab, samm-sammult
+
+FT8- või FT4-teates on 77 bitti: 29 esimese kutsungi, 29 teise ja 19 ülejäänu jaoks (raport, lokaator, RR73 ja teate tüüp). Saatja lisab 14 kontrollbitti ja 83 parandusbitti: kokku 174. Dekooder töötab nii:
+
+1. Kõigepealt proovib ta ilma abita. Kui see õnnestub, tuleb rida ilma märgiseta.
+2. Kui ei õnnestu, eeldab ta osa teatest, näiteks kaht kutsungit, nagu oleks see täiuslikult vastu võetud, ja otsib ainult ülejäänut.
+3. Ta kontrollib tulemust: see peab sobima signaali ja 14 kontrollbitiga. Kui ei sobi, ei tule midagi. Kontroll võib siiski eksida: juhuslikult läheb läbi üks katse 16 384-st, ja katseid on palju. Sealt tulevad valed read.
+4. Kui kontroll õnnestub, tuleb rida kasutatud abi märgisega.
+
+| AP | Eeldatud bitid | Loetavad bitid |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | mitte ühtegi: kontrollib ainult, kas see teade on olemas |
+
+WSJT-X autorite järgi annab AP kuni 4 dB võitu, valesid dekodeeringuid on veidi rohkem. **a7** ja **a8** töötavad teisiti: nad võrdlevad signaali täielike teadete loendiga ja jätavad alles kõige sarnasema.
+
+### Milliseid abisid ta QSO igal hetkel proovib
+
+See sõltub valitud teatest (Tx1…Tx6), sest selle järgi teab dekooder, millist vastust oodata:
+
+| Valitud teade | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 ja a6 vajavad DX-i kutsungit oma väljal. a7, a8 ja a9 järgivad oma reegleid, need on märgiste tabelis.
+
+### Millal AP aidata ei saa
+
+- **DX-i väli on tühi või vale.** Tühi: a3…a6 ei proovita. Vale: dekooder otsib valet jaama ja vale rida kannaks just seda kutsungit. Tühjenda väli pärast QSO lõppu.
+- **Kaugel sinu sagedusest.** a3…a6 otsitakse ainult sinu RX-sageduse lähedalt (FT8-s ka TX): kui DX on liikunud, liigu kaasa.
+- **Luba AP on väljas** või liitkutsungid: WSJT-X dekoodriga jäävad mõned abid proovimata.
+
+### Kuidas AP-rida hinnata
+
+Vaata **loetud** osa, mitte eeldatut: reas «IC8TEM K1ABC R-15 a3» luges dekooder ainult «R-15». Usalda, kui jaam oli juba seal, sarnase sageduse ja DT-ga, ja kui teade on see, mida selles QSO punktis ootad. Kahtle, kui kutsungit pole kunagi kuuldud, lokaator ei sobi riigiga või DT on imelik. Kahtluse korral oota veel üks periood: õige teade tavaliselt kordub, vale peaaegu mitte kunagi.
+
 ### Mida iga märgis tähendab
 
 Märgis ütleb, **mida dekooder pidas teadaolevaks**: seda sõnumi osa ta signaalist ei lugenud, vaid eeldas. Ülejäänu («???») luges ta päriselt. Mida rohkem osi peetakse teadaolevaks, seda rohkem nõrku signaale välja tuleb, aga seda kergemini võib rida olla vale.
@@ -425,7 +512,7 @@ Värvid on nagu JTDX-is: **värv kehtib alati kogu reale**.
 - **Tekst** ütleb sõnumi tüübi: CQ must, sõnumid sulle punased ja paksus kirjas, sinu DX-i read teistega hallid.
 - **Taust** ütleb, mis on uut: DXCC, ruut, prefiks, kutsung, ka «sagedusalal» või «sagedusalade rühmas».
 - **Varem töötatud**: läbi kriipsutatud.
-- Värve kasutatakse ainult töötamist väärivate ridade jaoks (CQ, 73, kes sind kutsub), et vältida «harlekiini» efekti.
+- Värve kasutatakse kõigil ridadel, ka raportite, RRR ja RR73 puhul.
 
 Prioriteetide järjekorda ja värve muudetakse menüüs **Seaded › Värvid**, kõigile sagedusaladele või rühmade kaupa (HF, VHF, UHF, Up).
 
@@ -758,6 +845,6 @@ Eriline tänu **beetatestijatele**:
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK
 
 ja kõigile raadioamatööridele, kes proovivad testversioone ja saadavad oma logisid.

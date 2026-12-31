@@ -23,7 +23,7 @@ namespace nbm
   // al posto di Audio/NbmSdrInput.cpp: gli stessi nomi, su ogni sistema
   QStringList iqBackendNames ()
   {
-    return {"file", "extio", "sdrplay", "tci", "ic7610", "soundiq", "sdrangel", "rtl_tcp", "spyserver", "kiwisdr", "kiwisdr-audio"};
+    return {"file", "extio", "sdrplay", "tci", "ic7610auto", "ic7610", "soundiq", "sdrangel", "rtl_tcp", "spyserver", "kiwisdr", "kiwisdr-audio"};
   }
 }
 
@@ -88,6 +88,8 @@ namespace
       if (qmap) writeFile (dir.filePath ("qmap" + exe));
       settings.setValue ("NBM/Sdr/IqOutPort", freePort ());
       settings.setValue ("NBM/Sdr/IqOutPort2", freePort ());
+      settings.setValue ("NBM/Sdr/IqOutPort3", freePort ());
+      writeFile (dir.filePath ("mskmap" + exe));
       for (auto i = saved.cbegin (); i != saved.cend (); ++i) settings.setValue (i.key (), i.value ());
       reception = receptionNow ();
     }
@@ -108,6 +110,7 @@ namespace
       env.stationOffsetHz = [this] (double) {return stationOffset;};
       env.programDir = dir.path ();
       env.testMode = testMode;
+      env.qsyServer = "nome";
       env.q65Mode = [this] {return q65;};
       env.radioKnown = [this] {return radio;};
       env.radioByHand = [this] {return byHand;};
@@ -159,6 +162,12 @@ class TestNbmMap65Window final : public QObject
 {
   Q_OBJECT
 
+#if defined (Q_OS_WIN)
+  static constexpr char const * icom {"ic7610auto"};   // voce 833: la scelta proposta
+#else
+  static constexpr char const * icom {"ic7610"};
+#endif
+
 private Q_SLOTS:
   void initTestCase () {QLocale::setDefault (QLocale::c ());}
 
@@ -170,12 +179,12 @@ private Q_SLOTS:
     QStringList keys;
     for (int i = 0; i < r->count (); ++i) keys << r->itemData (i).toString ();
     // senza KiwiSDR e SDRangel (troppo stretti) e senza il file
-    QCOMPARE (keys, (QStringList {"sdrplay", "extio", "ic7610", "tci", "rtl_tcp", "spyserver", "soundiq"}));
+    QCOMPARE (keys, (QStringList {"sdrplay", "extio", icom, "tci", "rtl_tcp", "spyserver", "soundiq"}));
     QCOMPARE (r->currentData ().toString (), QString {"sdrplay"});
 
     struct {char const * key; int rate; bool choice, device, file, dll;} const rows[] {
-      {"sdrplay", 192000, true, false, false, false}, {"extio", 192000, true, true, true, true},
-      {"ic7610", 1920000, false, true, true, false}, {"tci", 192000, true, true, false, false},
+      {"sdrplay", 192000, true, true, false, false}, {"extio", 192000, true, true, true, true},
+      {icom, 1920000, false, true, true, QString {icom} == "ic7610auto"}, {"tci", 192000, true, true, false, false},
       {"rtl_tcp", 240000, true, true, false, false}, {"spyserver", 192000, true, true, false, false},
       {"soundiq", 192000, true, true, false, false}};
     for (auto const& x : rows)
@@ -189,6 +198,70 @@ private Q_SLOTS:
         QCOMPARE (b.button ("Browse…")->isVisible (), x.file);
         QCOMPARE (b.get<QCheckBox> ("nbmMap65DllWindow")->isVisible (), x.dll);
       }
+  }
+
+  // IC8TEM-Claude (29/12, voce 821): l'SDR sull'uscita IF della radio. Una risposta per ogni DLL; radio muta = una riga, mai un blocco
+  void ifOutputOfTheRadio ()
+  {
+    Bench b;
+    b.open ();
+    auto * where = b.get<QComboBox> ("nbmTapWhere");
+    b.choose ("nbmMap65Receiver", icom);
+    QVERIFY (!where->isVisible ());
+    b.choose ("nbmMap65Receiver", "extio");
+    QVERIFY (where->isVisible ());
+    b.get<QLineEdit> ("nbmMap65Device")->setText ("C:/sdr/ExtIO_Uno.dll");
+    b.button ("Open MAP65")->click ();
+    QVERIFY (!b.config ("iqOutIfHz").isValid ());                  // senza la IF tutto come prima
+    where->setCurrentIndex (1);
+    QVERIFY (!b.button ("Open QMAP")->isEnabled ());               // manca il numero
+    QVERIFY (b.shows ("Write the IF of the radio."));
+    b.get<QDoubleSpinBox> ("nbmTapIf")->setValue (73.095);
+    b.get<QCheckBox> ("nbmTapInverted")->setChecked (true);
+    QTRY_COMPARE (b.config ("iqOutIfHz").toDouble (), 73095000.0);
+    QCOMPARE (b.config ("iqOutIfInverted").toBool (), true);
+    QCOMPARE (b.config ("iqOutCenterHz").toDouble (), 144125000.0);
+    QVERIFY (b.button ("Open QMAP")->isEnabled () && !b.get<QDoubleSpinBox> ("nbmMap65Center")->isEnabled ());
+    b.radio = false;
+    QCOMPARE (b.config ("iqOutRadioSilent").toBool (), true);
+    QCOMPARE (b.config ("iqOutWait").toBool (), false);
+    using Item = nbm::iftap::Item;
+    b.w->setIqOutStatus (nbm::SdrAudioInput::IqOutSending, "ExtIO", 192000, 73.046e6, 432.065e6, -72, 552);
+    b.w->setIfTap ({int (Item::RadioSilent), int (Item::CentreOk), int (Item::Narrow)});
+    QVERIFY (b.shows ("The radio does not answer (CAT)") && b.shows ("Checked: the receiver is on 73.046 MHz"));
+    // senza schermo il carattere e' largo il triplo: si misura in caratteri (130 sono meno di 1000 pixel su un PC vero)
+    QVERIFY2 (b.w->sizeHint ().width () <= 130 * b.w->fontMetrics ().averageCharWidth () && b.w->minimumHeight () <= 700,
+              qPrintable (QString {"%1 x %2"}.arg (b.w->sizeHint ().width ()).arg (b.w->minimumHeight ())));
+    b.choose ("nbmMap65Receiver", "rtl_tcp");
+    QCOMPARE (where->currentIndex (), 0);
+    QTRY_VERIFY (!b.config ("iqOutIfHz").isValid ());
+    b.choose ("nbmMap65Receiver", "extio");
+    QCOMPARE (where->currentIndex (), 1);
+    QCOMPARE (b.get<QDoubleSpinBox> ("nbmTapIf")->value (), 73.095);
+    QTRY_COMPARE (b.config ("iqOutIfHz").toDouble (), 73095000.0);
+  }
+
+  // voce 813: due antenne solo coi ricevitori a due ingressi, e lo si dice a MAP65; regolazioni salvate col testo
+  void twoAntennasAndControls ()
+  {
+    Bench b;
+    b.open ();
+    auto * two = b.get<QCheckBox> ("nbmMap65Two");
+    QVERIFY (two->isVisible ());
+    two->setChecked (true);
+    b.button ("Open MAP65")->click ();
+    QVERIFY (b.launched.value (0).endsWith ("--nbmodes-channels=2"));
+    QVERIFY (b.config ("dualPol").toBool ());
+    QSignalSpy asked {b.w.get (), &nbm::Map65Window::controlAsked};
+    b.w->setControls ({{"gain", "Gain", {"10 dB", "20 dB"}, 0}});
+    auto * gain = b.get<QComboBox> ("nbmControl_gain");
+    QCOMPARE (gain->currentIndex (), 0);
+    Q_EMIT gain->activated (1);
+    QCOMPARE (asked.count (), 1);
+    QCOMPARE (b.config ("controls").toMap ()["gain"].toString (), QString {"20 dB"});
+    b.choose ("nbmMap65Receiver", "tci");
+    QVERIFY (!two->isVisible ());
+    QTRY_VERIFY (!b.config ("dualPol").toBool ());
   }
 
   void aSavedReceiverStays ()
@@ -327,7 +400,7 @@ private Q_SLOTS:
     b.open ();
     auto const port = [&b] (char const * name) {return QString::number (b.sdr (name).toInt ());};
     b.button ("Open MAP65")->click ();
-    QCOMPARE (b.launched, (QStringList {"map65" + exe + " --nbmodes-iq=" + port ("IqOutPort2") + " --test-mode"}));
+    QCOMPARE (b.launched, (QStringList {"map65" + exe + " --nbmodes-iq=" + port ("IqOutPort2") + " --nbmodes-source=SDRplay RSP --test-mode"}));
     QVERIFY (b.get<QCheckBox> ("nbmMap65Send")->isChecked ());
     QVERIFY (b.sdr ("IqOut").toBool ());
     QCOMPARE (b.config ("backend").toString (), QString {"sdrplay"});
@@ -341,7 +414,7 @@ private Q_SLOTS:
     b.open ();
     b.launched.clear ();
     b.button ("Open QMAP")->click ();
-    QCOMPARE (b.launched, (QStringList {"qmap" + exe + " --nbmodes-iq=" + port ("IqOutPort")}));
+    QCOMPARE (b.launched, (QStringList {"qmap" + exe + " --nbmodes-iq=" + port ("IqOutPort") + " --nbmodes-source=SDRplay RSP"}));
 
     b.launchOk = false;
     b.open ();
@@ -372,6 +445,55 @@ private Q_SLOTS:
     auto * q = b.get<QLabel> ("nbmMap65QmapState");
     QTRY_VERIFY_WITH_TIMEOUT (q->text ().contains ("It is open.") && q->text ().contains ("only with NBMODES in Q65"), 4000);
     QVERIFY (b.button ("Open QMAP")->isEnabled ());
+  }
+
+  // voce 820: MSKMAP si apre come gli altri due, e il ricevitore va dove si usa l'MSK144. Se un altro e' aperto resta dov'e'
+  void opensMskmap ()
+  {
+    Bench b;
+    b.open ();
+    auto * center = b.get<QDoubleSpinBox> ("nbmMap65Center");
+    center->setValue (144.130);
+    b.button ("Open MSKMAP")->click ();
+    QCOMPARE (b.launched, (QStringList {QStringLiteral ("mskmap%1 --nbmodes-iq=%2 --nbmodes-source=SDRplay RSP --nbmodes-qsy=nome").arg (exe).arg (b.sdr ("IqOutPort3").toInt ())}));
+    QCOMPARE (center->value (), 144.350);
+    QCOMPARE (b.config ("iqOutCenterHz").toDouble (), 144350000.0);
+    QCOMPARE (b.config ("iqOutPort3").toInt (), b.sdr ("IqOutPort3").toInt ());
+    center->setValue (144.340);                // il suo centro si ricorda a parte
+
+    QUdpSocket mskmap;
+    QVERIFY (listenOn (mskmap, b.sdr ("IqOutPort3").toInt ()));
+    QVERIFY (Map65Window::programListening (b.settings, Bench::owner));
+    QTRY_VERIFY_WITH_TIMEOUT (b.get<QLabel> ("nbmMap65MskmapState")->text ().contains ("It is open"), 4000);
+    b.button ("Open QMAP")->click ();
+    QCOMPARE (center->value (), 144.340);
+    mskmap.close ();
+    b.button ("Open MAP65")->click ();        // QMAP sta ancora aprendosi: non gli si toglie la banda
+    QCOMPARE (center->value (), 144.340);
+    b.open ();
+    center = b.get<QDoubleSpinBox> ("nbmMap65Center");
+    b.button ("Open MAP65")->click ();
+    QCOMPARE (center->value (), 144.130);
+    QTRY_COMPARE (b.sdr ("IqOutCenterMHz").toDouble (), 144.130);
+    b.open ();
+    b.button ("Open MSKMAP")->click ();
+    QCOMPARE (b.get<QDoubleSpinBox> ("nbmMap65Center")->value (), 144.340);
+  }
+
+  // voce 851, IC8TEM: MSKMAP parte «Sempre 2 metri»; chi sceglie un'altra banda prima di premere trova quella
+  void mskmapStartsOnTwoMetres ()
+  {
+    for (bool const byHand : {false, true})
+      {
+        Bench b;
+        b.open ();
+        auto * band = b.get<QComboBox> ("nbmMap65Band");
+        band->setCurrentIndex (0);
+        QCOMPARE (b.get<QDoubleSpinBox> ("nbmMap65Center")->value (), 50.190);
+        if (byHand) Q_EMIT band->activated (0);
+        b.button ("Open MSKMAP")->click ();
+        QCOMPARE (b.get<QDoubleSpinBox> ("nbmMap65Center")->value (), byHand ? 50.270 : 144.350);
+      }
   }
 
   void qmapNotIncluded ()
@@ -440,8 +562,11 @@ private Q_SLOTS:
     b.open ();
     b.button ("Open MAP65")->click ();
     b.button ("Open QMAP")->click ();
-    QCOMPARE (b.launched, (QStringList {QStringLiteral ("map65%1 --nbmodes-iq=%2").arg (exe).arg (b.config ("iqOutPort2").toInt ()),
-                                        QStringLiteral ("qmap%1 --nbmodes-iq=%2").arg (exe).arg (port)}));
+    // e la terza, scritta uguale a una delle altre due, si sposta
+    b.settings.setValue ("NBM/Sdr/IqOutPort3", port);
+    QVERIFY (b.config ("iqOutPort3").toInt () != port && b.config ("iqOutPort3").toInt () != b.config ("iqOutPort2").toInt ());
+    QCOMPARE (b.launched, (QStringList {QStringLiteral ("map65%1 --nbmodes-iq=%2 --nbmodes-source=SDRplay RSP").arg (exe).arg (b.config ("iqOutPort2").toInt ()),
+                                        QStringLiteral ("qmap%1 --nbmodes-iq=%2 --nbmodes-source=SDRplay RSP").arg (exe).arg (port)}));
   }
 
   // il ricevitore si apre solo se MAP65 o QMAP e' aperto su questo PC
@@ -472,7 +597,7 @@ private Q_SLOTS:
   // per chi ha acceso l'uscita nella 1.12 e i programmi li apre a mano
   void onlyMap65AndQmapOpenTheReceiver ()
   {
-    Bench b {{{"NBM/Sdr/IqOut", true}, {"NBM/Map65/Backend", "sdrplay"}, {"NBM/Sdr/IqOutPort", 50004}, {"NBM/Sdr/IqOutPort2", 50005}}};
+    Bench b {{{"NBM/Sdr/IqOut", true}, {"NBM/Map65/Backend", "sdrplay"}, {"NBM/Sdr/IqOutPort", 50004}, {"NBM/Sdr/IqOutPort2", 50005}, {"NBM/Sdr/IqOutPort3", 50006}}};
     auto const opens = [&b] (int busyPort, QString const& program) {
         return Map65Window::programListening (b.settings, [&] (int port, QStringList const& programs) {return port == busyPort && programs.contains (program);});
       };
@@ -739,7 +864,7 @@ private Q_SLOTS:
     status (Sdr::IqOutSending, -72, 552);
     QVERIFY (has ({"Running"}, ok));
     // IC-7610 col CAT che non risponde: dove sta la radio non si sa e non si manda niente
-    b.choose ("nbmMap65Receiver", "ic7610");
+    b.choose ("nbmMap65Receiver", icom);
     status (Sdr::IqOutOff);
     QVERIFY (has ({"The radio does not answer (CAT)", "sends nothing"}, bad));
     b.radio = b.byHand = true;               // radio «None»: la frequenza la mette l'operatore
@@ -774,8 +899,11 @@ private Q_SLOTS:
         QVERIFY2 (!waits (true, false), other);
       }
     s.setValue ("NBM/Sdr/Backend", "sdrplay");
-    s.setValue ("NBM/Map65/Backend", "ic7610");
-    QVERIFY (waits (true, false) && !waits (true, true));
+    for (auto const * k : {"ic7610auto", "ic7610"})
+      {
+        s.setValue ("NBM/Map65/Backend", k);
+        QVERIFY (waits (true, false) && !waits (true, true));
+      }
     QVERIFY (!waits (false, false));             // ne' MAP65 ne' QMAP aperti: non c'e' niente da mandare
     s.setValue ("NBM/Sdr/IqOutHost", "192.168.1.20");
     QVERIFY (waits (false, false));              // su un altro PC non si sa se ascoltano: si manda sempre, ma non alla cieca
@@ -824,6 +952,10 @@ private Q_SLOTS:
     writeFile (io, dll (mine));
     QVERIFY (is (need ("extio", io), Level::Ok, "opens it directly"));
     QVERIFY (is (need ("extio", '"' + io + '"'), Level::Ok, "opens it directly"));   // «Copia come percorso»
+    // voce 813: col programma ponte della stessa larghezza la DLL gira a parte
+    QString const own = QString {"/extio%1/nbm-extio%1.exe"}.arg (app64 ? 64 : 32);
+    writeFile (p.appDir + own);
+    QVERIFY (is (need ("extio", io), Level::Ok, app64 ? "nbm-extio64.exe" : "nbm-extio32.exe"));
     writeFile (io, dll (other));
     if (app64)
       {
@@ -837,6 +969,13 @@ private Q_SLOTS:
     QVERIFY (is (need ("extio", io), Level::Missing, "not a DLL"));
 
     QVERIFY (is (need ("ic7610"), Level::Missing, "install the Icom USB I/Q package"));
+    // voce 833: con la scelta automatica basta la DLL ExtIO di Icom
+    QVERIFY (is (need ("ic7610auto"), Level::Missing, "install the Icom USB I/Q package"));
+    writeFile (t.filePath ("pf/HDSDR/ExtIO_IC7610.dll"), dll (0x014c));
+    writeFile (p.appDir + "/extio32/nbm-extio32.exe");
+    QVERIFY (is (need ("ic7610auto"), Level::Ok, "32-bit DLL"));
+    QVERIFY (is (need ("ic7610"), Level::Missing, "FTD3XX.dll not found"));
+    QVERIFY (is (need ("ic7610", t.filePath ("pf/HDSDR/ExtIO_IC7610.dll")), Level::Ok, "32-bit DLL"));   // la foto di IK0XBX
     writeFile (t.filePath ("pf/Icom/IC-7610/FTD3XX.dll"), dll (mine));
     QVERIFY (is (need ("ic7610", {}, 28.125e6, 914e3), Level::Ok, "Main of the radio within 914 kHz of 28.125 MHz"));
 #endif

@@ -107,41 +107,49 @@ void MainWindow::scheduleModeRefresh (int delay, QString const& mode, std::funct
 
 void MainWindow::on_actionFST4_triggered()
 {
+  nbmModeClickRigMode ();   // voce 842
   requestModeChange ({QStringLiteral ("FST4")});
 }
 
 void MainWindow::on_actionFST4W_triggered()
 {
+  nbmModeClickRigMode ();   // voce 842
   requestModeChange ({QStringLiteral ("FST4W")});
 }
 
 void MainWindow::on_actionFT4_triggered()
 {
+  nbmModeClickRigMode ();   // voce 842
   requestModeChange ({QStringLiteral ("FT4")});
 }
 
 void MainWindow::on_actionFT8_triggered()
 {
+  nbmModeClickRigMode ();   // voce 842
   requestModeChange ({QStringLiteral ("FT8")});
 }
 
 void MainWindow::on_actionJT4_triggered()
 {
+  nbmModeClickRigMode ();   // voce 842
   requestModeChange ({QStringLiteral ("JT4")});
 }
 
 void MainWindow::on_actionJT9_triggered()
 {
+  nbmModeClickRigMode ();   // voce 842
   requestModeChange ({QStringLiteral ("JT9")});
 }
 
 void MainWindow::on_actionJT65_triggered()
 {
+  nbmModeClickRigMode ();   // voce 842
   requestModeChange ({QStringLiteral ("JT65")});
 }
 
 void MainWindow::on_actionQ65_triggered()
 {
+  nbmModeClickRigMode ();   // voce 842
   requestModeChange ({QStringLiteral ("Q65")});
 }
 
@@ -152,11 +160,13 @@ void MainWindow::on_actionJTTY_triggered()
 
 void MainWindow::on_actionMSK144_triggered()
 {
+  nbmModeClickRigMode ();   // voce 842
   requestModeChange ({QStringLiteral ("MSK144")});
 }
 
 void MainWindow::on_actionWSPR_triggered()
 {
+  nbmModeClickRigMode ();   // voce 842
   requestModeChange ({QStringLiteral ("WSPR")});
 }
 

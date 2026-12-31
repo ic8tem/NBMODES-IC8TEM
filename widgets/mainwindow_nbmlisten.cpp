@@ -15,6 +15,7 @@
 #include <QPushButton>
 #include <QSpinBox>
 #include <QTimer>
+#include <QToolButton>
 
 #include "Logger.hpp"
 #include "NbmApBenchmark.hpp"
@@ -53,6 +54,14 @@ namespace
 
 void MainWindow::nbmListenSetup ()
 {
+  // IC8TEM-Claude (30/12, voce 898, IC8TEM: «Sì, subito», per tutti): ogni OK delle Impostazioni scriveva «spento» anche a
+  // chi non l'aveva mai toccato, quindi a chi aggiorna il secondo decoder FSK441 si accende una volta sola; poi vale la sua
+  // scelta. All'avvio e non all'apertura del display MS: li' cancellava uno «spento» scelto prima nelle Impostazioni
+  if (!m_settings->value ("NBM/Fsk441NOnce", false).toBool ())
+    {
+      m_settings->setValue ("NBM/Fsk441NOnce", true);
+      m_settings->setValue ("NBM/Fsk441MotoreN", true);
+    }
   if (m_nbmListen || !m_nbmMock) return;
   m_nbmListen = new nbm::listen::Hub {this};
 
@@ -118,7 +127,7 @@ void MainWindow::nbmListenSetup ()
         }
       m_settings->setValue ("NBM/Sdr/SameFreq", on);
       LOG_INFO ("Ascolto: doppio ascolto SDR + radio " << (on ? "acceso" : "spento"));
-      nbmApplySdrConfig (true);
+      nbmApplySdrConfig (true, on);
     });
   auto cleaning = [this] (char const * key, bool on) {
       m_settings->setValue (QLatin1String {key}, on);
@@ -136,7 +145,7 @@ void MainWindow::nbmListenSetup ()
                            "a longer rise like a ping is left untouched (MSK144)."),
                        [cleaning] (bool on) {cleaning ("NBM/MsNb", on);});
   m_nbmFskNAct = make ("nbmActFsk441N", tr ("FSK441: 2nd decoder (N)"),
-                       tr ("Second FSK441 decoder (N), optional, off by default"), [this] (bool on) {
+                       tr ("Second FSK441 decoder (N), on by default"), [this] (bool on) {
       m_settings->setValue ("NBM/Fsk441MotoreN", on);
       if (m_nbmPing) m_nbmPing->applyFskEngineN (on);
       LOG_INFO ("Ascolto: secondo decoder FSK441 (N) " << (on ? "acceso" : "spento"));
@@ -201,6 +210,17 @@ void MainWindow::nbmListenSetup ()
     };
   mirrorAction ("nbmActHideB4", tr ("Hide worked before"), ui->actionHideB4);
   if (m_nbmHideNonLotw) mirrorAction ("nbmActOnlyLotw", tr ("Only LoTW stations"), m_nbmHideNonLotw);
+  // IC8TEM-Claude (29/12, voce 827, IC8TEM: «dove c'è la scheda filtri inseriamo anche il rimando opzioni [...] in tutte le
+  // gui»): un comando solo per menu, clic destro su Filtri, pannello «Altro…», finestra Filtri e scheda
+  auto * lotwOptions = new QAction {tr ("LoTW options…"), this};
+  lotwOptions->setObjectName (QStringLiteral ("nbmActLotwOptions"));
+  lotwOptions->setToolTip (QCoreApplication::translate ("NbmMenuTips", "Opens the Settings on who counts as a LoTW user: days, since, until."));
+  connect (lotwOptions, &QAction::triggered, this, [this] {nbmOpenLotwSettings ();});
+  if (auto * slot = findChild<QToolButton *> (QStringLiteral ("nbmCardLotwOptions")))   // testata della scheda «Opzioni ascolto»
+    {
+      slot->setToolTip (lotwOptions->toolTip ());
+      connect (slot, &QToolButton::clicked, lotwOptions, &QAction::trigger);
+    }
 
   // ---- lo stato di ogni opzione: casella o azione di sempre, col valore di serie (per «Altro (n)»)
   using namespace nbm::listen;
@@ -246,7 +266,7 @@ void MainWindow::nbmListenSetup ()
   hub->bindChoice (DriftMax, [this] {return nbmDriftMax () != 5;});
   hub->bind (AdaptLoad, m_nbmAdaptLoad, true);
   hub->bindChoice (CandThin, [this] {return m_settings->value ("NBM/CandThin", 0).toInt () != 0;});
-  hub->bind (Fsk441SecondDecoder, m_nbmFskNAct, false);
+  hub->bind (Fsk441SecondDecoder, m_nbmFskNAct, true);   // voce 898: acceso di serie
   hub->bindChoice (MskDecoders, [this] {return m_nbmMskChoice != int (nbm::MskDecoders::Auto);});
   hub->bind (Swl, ui->cbSWL, false);
   hub->bind (DualSdr, m_nbmDualAct, false);
@@ -311,7 +331,7 @@ void MainWindow::nbmListenRefresh ()
   tick (m_nbmDualAct, "NBM/Sdr/SameFreq", false);
   tick (m_nbmZapAct, "NBM/MsZap", false);
   tick (m_nbmMsNbAct, "NBM/MsNb", false);
-  tick (m_nbmFskNAct, "NBM/Fsk441MotoreN", false);
+  tick (m_nbmFskNAct, "NBM/Fsk441MotoreN", true);
   tick (m_nbmNoClicksAct, "NBM/Fsk441ScartoImpulsi", true);
   if (m_nbmOnlyNewAct) m_nbmOnlyNewAct->setChecked (m_nbmFilter.onlyNew);
   if (m_nbmApfAct && m_nbmApf) m_nbmApfAct->setChecked (m_nbmApf->enabled ());
@@ -340,11 +360,27 @@ QWidget * MainWindow::nbmListenNewBlock (QWidget * parent, bool captions)
       QMenu menu {this};
       menu.setToolTipsVisible (true);
       nbm::named (menu.addAction (tr ("Filters window…"), this, [this] {nbmFilterDialog ();}), "nbmActFiltersWindow");
+      if (auto * a = findChild<QAction *> (QStringLiteral ("nbmActLotwOptions"))) menu.addAction (a);   // voce 827
       menu.addSeparator ();
       nbmAddGeneralFilterActions (&menu);
       menu.exec (pos);
       nbmListenRefresh ();
     });
+  return b;
+}
+
+// voce 827: pulsante che preme la voce «Opzioni LoTW…», lo stesso nella finestra Filtri e nel pannello «Altro…»
+QPushButton * MainWindow::nbmLotwOptionsButton (QWidget * parent, char const * name)
+{
+  auto * act = findChild<QAction *> (QStringLiteral ("nbmActLotwOptions"));
+  auto * b = new QPushButton {tr ("LoTW options…"), parent};
+  b->setObjectName (QLatin1String {name});
+  b->setAutoDefault (false);
+  if (act)
+    {
+      b->setToolTip (act->toolTip ());
+      connect (b, &QPushButton::clicked, act, &QAction::trigger);
+    }
   return b;
 }
 
@@ -463,7 +499,12 @@ void MainWindow::nbmListenOpenPanel ()
       row (Group::Rows, Bypass, tr ("Bypass"), tr ("switches Filters off"), true);
       row (Group::Rows, CqOnly, tr ("CQ/73"), note (CqOnly), true);
       row (Group::Rows, HideWorked, tr ("Hide worked before"), tr ("on this band"), true);
-      if (m_nbmHideNonLotw) row (Group::Rows, LotwOnly, tr ("Only LoTW stations"), {}, true);
+      if (m_nbmHideNonLotw)
+        {
+          auto * lotw = nbmLotwOptionsButton (nullptr, "nbmListenLotwOptions");   // voce 827
+          lotw->setText (QStringLiteral ("LoTW…"));   // corta come nella scheda: per intero allargava il pannello di 10 px in italiano
+          row (Group::Rows, LotwOnly, tr ("Only LoTW stations"), {}, true).extra = lotw;
+        }
       row (Group::Rows, WorkedByGroup, tr ("Worked = whole band group (HF / VHF-up)"), {}, true);
       row (Group::Rows, HideDupes, tr ("Hide FT8 dupe messages"), note (HideDupes), true);
 

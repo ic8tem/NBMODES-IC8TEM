@@ -186,6 +186,32 @@ private Q_SLOTS:
     QVERIFY (up.credentialsRefused (LogUpload::Service::ClubLog));
     QVERIFY (QFile::exists (dir.filePath ("coda.adi")));
   }
+  // ---- 835: chiave copiata con uno spazio in fondo, rapporto col «+», e la chiave rifiutata detta in chiaro
+  void qrzKeyAndPlus ()
+  {
+    Server server;
+    server.status = "200 OK";
+    server.body = "RESULT=OK&LOGID=1&COUNT=1";
+    QTemporaryDir dir;
+    qputenv ("NBM_TEST_UPLOAD_URL", "http://127.0.0.1:" + QByteArray::number (server.srv.serverPort ()));
+    qputenv ("NBM_TEST_UPLOAD_CRED", "||| 12AB-34CD ");
+    qputenv ("NBM_TEST_UPLOAD_NOW", "1");
+    QNetworkAccessManager nam;
+    LogUpload up {&nam, dir.filePath ("coda.adi")};
+    QSignalSpy result {&up, &LogUpload::result}, stopped {&up, &LogUpload::stopped};
+    up.setMyCall ("N0ME");
+    up.setEnabled (LogUpload::Service::Qrz, true);
+    up.submit (kRecord + " <RST_SENT:3>+05");
+    QTRY_COMPARE_WITH_TIMEOUT (result.size (), 1, 10000);
+    QVERIFY (result[0][1].toBool ());
+    QVERIFY (server.got[0].contains ("KEY=12AB-34CD&ACTION=INSERT&"));
+    QVERIFY (server.got[0].contains ("%2B05"));
+    server.body = "RESULT=FAIL&REASON=invalid api key 12AB";
+    up.submit (kRecord);
+    QTRY_COMPARE_WITH_TIMEOUT (stopped.size (), 1, 15000);
+    QVERIFY (stopped[0][1].toString ().contains ("(invalid api key 12AB)"));
+    QCOMPARE (up.queued (LogUpload::Service::Qrz), 1);
+  }
   // token di sola lettura (messo per lo stato DXCC) e credenziali di prima: il QSO parte lo stesso, per la strada vecchia
   void refusedTokenUsesTheOldWay ()
   {

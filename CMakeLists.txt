@@ -509,6 +509,13 @@ if (MINGW AND CMAKE_SIZEOF_VOID_P EQUAL 4)
   add_compile_options ("$<$<NOT:$<COMPILE_LANGUAGE:RC>>:-msse2>" "$<$<NOT:$<COMPILE_LANGUAGE:RC>>:-mfpmath=sse>")
 endif ()
 
+# IC8TEM-Claude (29/12, voce 816, IC8TEM: «per la 1.18 voglio queste distribuzioni»): su Linux ARM «char» e' senza segno, su
+# x86, Windows e Mac (anche Apple Silicon) ha il segno. Il codice nato sui PC (MSHV, WSJT-X, NBMODES) conta sul segno: stessa
+# regola dappertutto, cosi' i decoder non cambiano su Raspberry Pi
+if (NOT APPLE AND NOT WIN32 AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm)")
+  add_compile_options ("$<$<COMPILE_LANGUAGE:C>:-fsigned-char>" "$<$<COMPILE_LANGUAGE:CXX>:-fsigned-char>")
+endif ()
+
 # build a library of package functionality (without and optionally with OpenMP support)
 add_library (wsjt_cxx STATIC ${wsjt_CSRCS} ${wsjt_CXXSRCS})
 target_link_libraries (wsjt_cxx Boost::log_setup ${LIBM_LIBRARIES})
@@ -1125,6 +1132,12 @@ if (WSJT_ENABLE_TESTS)
       samples/FT4/000000_000002.wav
       test/fixtures/ft4_000000_000002.expected.txt
       --ft4 -d 3)
+    # IC8TEM-Claude (29/12, voce 814): segnale FT4 con DT +1,3 s, prima fuori dalla ricerca
+    wsjt_add_jt9_golden_test (
+      test_jt9_golden_ft4_ritardo
+      test/fixtures/ft4_ritardo_000000_000003.wav
+      test/fixtures/ft4_ritardo_000000_000003.expected.txt
+      --ft4 -d 3)
     wsjt_add_jt9_golden_test (
       test_jt9_golden_jt65_000000_0004
       samples/JT65/JT65B/000000_0004.wav
@@ -1322,10 +1335,21 @@ if (WSJT_ENABLE_TESTS AND (APPLE OR CMAKE_SYSTEM_NAME STREQUAL "Linux"))
 endif ()
 
 find_package (Portaudio REQUIRED)
+# IC8TEM-Claude (29/12, voce 813, IC8TEM: «sia in map65, sia in qmap deve partire un popup»): fonte e polarizzazione, una volta
+# sola per i due programmi. MAP65 e' in C++14: qui serve il 17, percio' una libreria
+add_library (nbm_iq_source STATIC widgets/NbmIqSource.cpp widgets/NbmIqSource.hpp widgets/NbmIqPrograms.cpp)
+wsjt_enable_qt_automoc (nbm_iq_source)
+target_include_directories (nbm_iq_source PUBLIC ${CMAKE_SOURCE_DIR})
+target_link_libraries (nbm_iq_source Qt5::Widgets Qt5::Network)
+if (WIN32)
+  target_link_libraries (nbm_iq_source iphlpapi ws2_32)
+endif ()
 add_subdirectory (map65)
 if (TARGET map65)
   wsjt_enable_qt_automoc (map65)
 endif ()
+
+add_subdirectory (mskmap)   # IC8TEM-Claude (29/12, voce 820)
 
 if (NOT WSJT_SKIP_QMAP)
   add_subdirectory (qmap)
@@ -1401,6 +1425,7 @@ if (WSJT_ENABLE_TESTS)
     TIMEOUT 60)
   add_subdirectory (tests/integration/audio_card)   # IC8TEM-Claude (22/12, voci 571 e 593): scheda audio finta
   add_subdirectory (tests/integration/profiles)     # IC8TEM-Claude (22/12, voce 650): profili completi, dopo audio_card (usa il suo plugin)
+  add_subdirectory (tests/integration/import_qso)   # IC8TEM-Claude (30/12, voce 846): importazione QSO dalla finestra, usa il plugin di audio_card
   # IC8TEM-Claude (19/12, voce 539): il rapporto delle decodifiche (numero, consegna, DT medio) visibile e intero nella
   # testata di Attivita' di banda in ogni vista, a 1024x768 e 1366x768 (schermo piccolo) e a 1920x1080
   foreach (_nbm_stat IN ITEMS "1024x768;1" "1366x768;1" "1920x1080;0")
@@ -1426,7 +1451,7 @@ if (WSJT_ENABLE_TESTS)
     add_test (NAME test_wsjtx_view1024_${_nbm_1024_name}
       COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-VIEW1024-${_nbm_1024_name} --language ${_nbm_1024_lang})
     set_tests_properties (test_wsjtx_view1024_${_nbm_1024_name} PROPERTIES
-      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${_nbm_1024_scale};NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=${_nbm_1024_small};NBM_V1024_SIZE=${_nbm_1024_size};NBM_V1024_ROWS=${_nbm_1024_rows};NBM_V1024_CHECK=${CMAKE_BINARY_DIR}/view1024-${_nbm_1024_name}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_view1024_${_nbm_1024_name}"
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${_nbm_1024_scale};NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_GRAB_AUDIO_OK=1;NBM_SMALL_SCREEN=${_nbm_1024_small};NBM_V1024_SIZE=${_nbm_1024_size};NBM_V1024_ROWS=${_nbm_1024_rows};NBM_V1024_CHECK=${CMAKE_BINARY_DIR}/view1024-${_nbm_1024_name}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_view1024_${_nbm_1024_name}"
       LABELS "gui;integration"
       PROCESSORS 1
       TIMEOUT 180)
@@ -1445,6 +1470,47 @@ if (WSJT_ENABLE_TESTS)
       TIMEOUT 120)
     if (WIN32)
       set_property (TEST test_wsjtx_split_keep_${_nbm_sk} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
+  # IC8TEM-Claude (29/12, voce 819): ogni vista, stringendo e allargando la finestra, in italiano e in tedesco: niente esce, si
+  # copre o si taglia, i comandi TX, H e SH restano visibili e alla stessa misura si torna allo stesso aspetto
+  # it e de: regole dello schermo piccolo; grande: le altre
+  foreach (_nbm_pv IN ITEMS Normal Band Classic Compact 1024 Jtdx Mshv)
+    foreach (_nbm_pk IN ITEMS it de grande)
+      set (_nbm_pn test_wsjtx_percent_${_nbm_pv}_${_nbm_pk})
+      set (_nbm_pl ${_nbm_pk})
+      set (_nbm_ps 1)
+      if (_nbm_pk STREQUAL grande)
+        set (_nbm_pl it)
+        set (_nbm_ps 0)
+      endif ()
+      add_test (NAME ${_nbm_pn}
+        COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-PERCENT-${_nbm_pv}-${_nbm_pk} --language ${_nbm_pl})
+      set_tests_properties (${_nbm_pn} PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=${_nbm_ps};NBM_V819_VIEW=${_nbm_pv};NBM_V819_MODES=FT8,MSK144,Q65;NBM_V819_CHECK=${CMAKE_BINARY_DIR}/percent-${_nbm_pv}-${_nbm_pk}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-${_nbm_pn}"
+        LABELS "gui;integration"
+        PROCESSORS 1
+        TIMEOUT 480)
+      if (_nbm_pv STREQUAL Jtdx AND _nbm_pk STREQUAL grande)   # con le regole dello schermo grande sotto ~690 px i comandi non sarebbero leggibili
+        set_property (TEST ${_nbm_pn} APPEND PROPERTY ENVIRONMENT "NBM_V819_SIZES=1920x1080,1366x705,1024x705,800x705")
+      endif ()
+      if (WIN32)   # senza caratteri le misure offscreen non valgono
+        set_property (TEST ${_nbm_pn} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+      endif ()
+    endforeach ()
+  endforeach ()
+  # IC8TEM-Claude (30/12, voce 852, IZ7NLJ): vista JTDX con la barra fra le decodifiche tirata tutta a destra: stesse regole
+  foreach (_nbm_pk IN ITEMS it de)
+    set (_nbm_pn test_wsjtx_percent_Jtdx_tirata_${_nbm_pk})
+    add_test (NAME ${_nbm_pn}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-PERCENT-Jtdx-tirata-${_nbm_pk} --language ${_nbm_pk})
+    set_tests_properties (${_nbm_pn} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=0;NBM_V852_SHARE=850;NBM_V819_VIEW=Jtdx;NBM_V819_MODES=FT8,MSK144,Q65;NBM_V819_SIZES=1920x1080,1366x768,1024x705;NBM_V819_CHECK=${CMAKE_BINARY_DIR}/percent-Jtdx-tirata-${_nbm_pk}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-${_nbm_pn}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 480)
+    if (WIN32)
+      set_property (TEST ${_nbm_pn} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
     endif ()
   endforeach ()
   # IC8TEM-Claude (22/12, voce 583): vista compatta con la finestra bassa, a 1024x705, 1024x768, 1280x720 e 1366x768, al 100% e
@@ -1479,6 +1545,28 @@ if (WSJT_ENABLE_TESTS)
     TIMEOUT 120)
   if (WIN32)
     set_property (TEST test_wsjtx_radio_guard APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
+  # IC8TEM-Claude (29/12, voce 820): la richiesta di MSKMAP nel programma vero con la radio finta: frequenza e modo si', TX mai
+  add_test (NAME test_wsjtx_mskmap_qsy
+    COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-MSKQSY)
+  set_tests_properties (test_wsjtx_mskmap_qsy PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_QSY_CHECK=${CMAKE_BINARY_DIR}/mskmap-qsy.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_mskmap_qsy"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 120)
+  if (WIN32)
+    set_property (TEST test_wsjtx_mskmap_qsy APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
+  # IC8TEM-Claude (29/12, voce 817): avviso con l'Hound sulla frequenza di chiamata, nel programma vero con la radio finta
+  add_test (NAME test_wsjtx_hound_freq
+    COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-HOUNDFREQ)
+  set_tests_properties (test_wsjtx_hound_freq PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_HOUNDFREQ_CHECK=${CMAKE_BINARY_DIR}/hound-freq.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_hound_freq"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 180)
+  if (WIN32)
+    set_property (TEST test_wsjtx_hound_freq APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
   endif ()
   # IC8TEM-Claude (22/12, voce 658, CE3SX): Tx1 saltato resta saltato (Esc, Hound, modi, Multi Answer, ogni vista e tema) e
   # c'e' ancora al riavvio, con le stesse impostazioni
@@ -1551,6 +1639,29 @@ if (WSJT_ENABLE_TESTS)
   if (WIN32)
     set_property (TEST test_wsjtx_comandi_viste APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
   endif ()
+  # IC8TEM-Claude (29/12, voce 827): il rimando alle opzioni LoTW accanto ai Filtri, in ogni vista a 1024x768, in italiano e tedesco
+  foreach (_nbm_lang IN ITEMS it de)
+    add_test (NAME test_wsjtx_lotw_rimandi_${_nbm_lang}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-LOTW-${_nbm_lang} --language ${_nbm_lang})
+    set_tests_properties (test_wsjtx_lotw_rimandi_${_nbm_lang} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V827_CHECK=${CMAKE_BINARY_DIR}/lotw-rimandi-${_nbm_lang}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_lotw_${_nbm_lang}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 240)
+    if (WIN32)
+      set_property (TEST test_wsjtx_lotw_rimandi_${_nbm_lang} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
+  # IC8TEM-Claude (29/12, voce 815): tutti i comandi in tutte le viste, quelli di un modo (Q65, JT65, FT4, FSK441, WSPR) solo li'
+  add_test (NAME test_wsjtx_comandi_ovunque COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-OVUNQUE)
+  set_tests_properties (test_wsjtx_comandi_ovunque PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V815_CHECK=${CMAKE_BINARY_DIR}/comandi-ovunque.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_comandi_ovunque"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 600)
+  if (WIN32)
+    set_property (TEST test_wsjtx_comandi_ovunque APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
   # IC8TEM-Claude (24/12, voce 765): spot FT4 preso in FT8 e il contrario (tabella del cluster, POTA, Telnet), mai la TX nel modo sbagliato
   add_test (NAME test_wsjtx_spot_mode COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-SPOT)
   set_tests_properties (test_wsjtx_spot_mode PROPERTIES
@@ -1560,6 +1671,16 @@ if (WSJT_ENABLE_TESTS)
     TIMEOUT 300)
   if (WIN32)
     set_property (TEST test_wsjtx_spot_mode APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
+  # IC8TEM-Claude (30/12, voce 843, IZ0BTV): Multi Answer a uno slot, dopo un QSO la TX torna sul CQ
+  add_test (NAME test_wsjtx_ma_tx COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-MATX)
+  set_tests_properties (test_wsjtx_ma_tx PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_MATX_CHECK=${CMAKE_BINARY_DIR}/ma-tx.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_ma_tx"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 300)
+  if (WIN32)
+    set_property (TEST test_wsjtx_ma_tx APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
   endif ()
   # IC8TEM-Claude (24/12, voci 768-770, DK5EW): QSO in Q65 con righe come le scrive il decoder: risposta automatica, fine del QSO
   add_test (NAME test_wsjtx_q65_qso COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-Q65QSO)

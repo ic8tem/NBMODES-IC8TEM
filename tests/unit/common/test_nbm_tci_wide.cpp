@@ -9,6 +9,8 @@
 #include "nbm_fake_tci.hpp"
 
 #include <QDateTime>
+#include <QWebSocket>
+#include <QWebSocketServer>
 #include <QtTest>
 #include <cmath>
 
@@ -119,6 +121,67 @@ private Q_SLOTS:
     QVERIFY (server.onlyReceiveCommands ());
   }
 
+  // voce 830: un KiwiSDR (finto) che rifiuta non si riprova quando NBMODES rifa' la configurazione da solo, solo quando
+  // l'operatore conferma la sorgente
+  void kiwiRefusedWaitsForOperator ()
+  {
+    QWebSocketServer server {QStringLiteral ("finto KiwiSDR"), QWebSocketServer::NonSecureMode};
+    int accepted = 0;
+    connect (&server, &QWebSocketServer::newConnection, this, [&] {
+        while (auto * s = server.nextPendingConnection ())
+          {
+            ++accepted;
+            s->setParent (&server);
+            connect (s, &QWebSocket::textMessageReceived, s, [s] (QString const& t) {
+                if (t.startsWith ("SET auth")) s->sendBinaryMessage ("MSG ip_limit=30%2C1.2.3.4");
+              });
+          }
+      });
+    QVERIFY (server.listen (QHostAddress::LocalHost, 0));
+    for (auto const * backend : {"kiwisdr", "kiwisdr-audio"})
+      {
+        accepted = 0;
+        nbm::SdrAudioInput sdr;
+        QStringList warnings;
+        connect (&sdr, &nbm::SdrAudioInput::sdrWarning, this, [&] (QString t) {warnings << t;});
+        QVariantMap c;
+        c["enabled"] = false;
+        c["backend"] = backend;
+        c["device"] = QStringLiteral ("ws://127.0.0.1:%1").arg (server.serverPort ());
+        c["rate"] = 12000;
+        c["centerHz"] = 14076500.0;
+        c["ch2Enabled"] = true;
+        c["ch2DialHz"] = 14074000.0;
+        c["operatorRetry"] = true;
+        sdr.setConfig (c);
+        sdr.startSecondOnly ();
+        QTRY_COMPARE_WITH_TIMEOUT (warnings.size (), 1, 5000);
+        QVERIFY2 (warnings[0].contains ("30 min"), qPrintable (warnings[0]));
+
+        c.remove ("operatorRetry");
+        sdr.setConfig (c);                       // la stessa
+        sdr.startSecondOnly ();
+        QTest::qWait (300);
+        QCOMPARE (warnings.size (), 1);          // il motore resta quello, fermo
+        c["ch2DialHz"] = 7074000.0;
+        sdr.setConfig (c);
+        c["wideDials"] = QVariantList {14074000.0};   // qui il motore si riapre
+        sdr.setConfig (c);
+        c.remove ("wideDials");
+        sdr.setConfig (c);
+        sdr.startSecondOnly ();
+        QTest::qWait (1000);
+        QCOMPARE (accepted, 1);
+
+        c["operatorRetry"] = true;
+        sdr.setConfig (c);
+        sdr.startSecondOnly ();
+        QTRY_COMPARE_WITH_TIMEOUT (accepted, 2, 5000);
+        QTest::qWait (300);
+        QCOMPARE (accepted, 2);
+      }
+  }
+
   // IC8TEM-Claude (16/12, voce 380, punto 4): decimazione comune prima dei canali larghi. A 192 kHz con 5 canali entro
   // +-30 kHz dal DDS si decima una volta (96 kHz, banda utile +-36,8 kHz) e il tono resta pulito; un canale vicino al
   // limite non la riaccende (2 kHz di margine), uno oltre la spegne; con 3 canali non conviene
@@ -174,6 +237,56 @@ private Q_SLOTS:
     sdr.setConfig (c);
     QTRY_VERIFY_WITH_TIMEOUT (!server.connectedClient (), 5000);
     QVERIFY (server.onlyReceiveCommands ());
+  }
+
+  // IC8TEM-Claude (29/12, voce 829, IK0NHT): la banda larga ha il suo oscillatore. Transverter da 144 a 14 MHz (130 MHz): il tono
+  // e' a 144,0755; quello scritto per la ricezione non conta. Passando all'altra linguetta lo stesso I/Q vale 14 MHz
+  void wideOwnOscillator ()
+  {
+    FakeTciServer server {192000, 15500.0};      // dds 14,060 MHz
+    QVERIFY (server.listen ());
+    nbm::SdrAudioInput sdr;
+    QVector<short> audio;
+    QList<int> out {-1};
+    double low = 0;
+    int gen = -1;
+    connect (&sdr, &nbm::SdrAudioInput::wideChannel, this, [&] (int, QVector<short> x, qint64) {audio += x;});
+    connect (&sdr, &nbm::SdrAudioInput::wideBand, this, [&] (QList<int> o, double lo, double, int g) {out = o; low = lo; gen = g;});
+    QVariantMap c;
+    c["enabled"] = false;
+    c["backend"] = "tci";
+    c["tciControl"] = server.address ();
+    c["tciControlRx"] = 0;
+    c["rate"] = 192000;
+    c["centerHz"] = 14060000.0;
+    c["loOffsetHz"] = 9750000000.0;
+    c["wideDials"] = QVariantList {144074000.0};
+    c["wideLoHz"] = 130000000.0;
+    sdr.setConfig (c);
+    sdr.startSecondOnly ();
+    QTRY_VERIFY_WITH_TIMEOUT (audio.size () >= 30000, 10000);
+    QVERIFY (dbAt (audio.mid (6000), 1500) > dbAt (audio.mid (6000), 1000) + 40);
+    QVERIFY (out.isEmpty ());
+    QCOMPARE (low, 143964000.0);
+    // stesso canale, transverter tolto: non si sente piu', e si dice
+    c["wideLoHz"] = 0.0;
+    sdr.setConfig (c);
+    QCOMPARE (out, QList<int> {0});
+    QCOMPARE (low, 13964000.0);
+    c["wideDials"] = QVariantList {14074000.0};
+    sdr.setConfig (c);
+    QVERIFY (out.isEmpty ());
+    QTest::qWait (300);
+    audio.clear ();
+    QTRY_VERIFY_WITH_TIMEOUT (audio.size () >= 24000, 8000);
+    QVERIFY (dbAt (audio.mid (6000), 1500) > dbAt (audio.mid (6000), 1000) + 40);
+    // stesso elenco con un numero nuovo (HF, VHF e di nuovo HF durante la TX): la conferma torna lo stesso
+    out = {-1};
+    c["wideGen"] = 7;
+    sdr.setConfig (c);
+    QVERIFY (out.isEmpty ());
+    QCOMPARE (gen, 7);
+    QCOMPARE (server.accepted, 1);               // il ricevitore non si e' mai riaperto
   }
 };
 

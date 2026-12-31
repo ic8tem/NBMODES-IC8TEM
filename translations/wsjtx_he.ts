@@ -2744,8 +2744,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>מפענח FSK441 שני (N), אופציונלי, כבוי כברירת מחדל. הוא רץ אחרי MSHV על אותו שמע ומחפש פינגים ב-4 הטונים בלבד, עם הרעש של השנייה השקטה ביותר בתקופה; קליקים רחבי-פס נזרקים. CPU: כ-‎20 ms לתקופה של ‎30 s במחשב חדש, פי כמה במחשב ישן. שורות שנמצאו רק על ידו מסומנות (N): הן מוצגות ונרשמות, אך אינן מקדמות את הרצף האוטומטי ואינן נחשבות כ-DX שנשמע.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>מפענח FSK441 שני (N), פעיל כברירת מחדל. הוא רץ אחרי MSHV על אותו שמע ומחפש פינגים ב-4 הטונים בלבד, עם הרעש של השנייה השקטה ביותר בתקופה; קליקים רחבי-פס נזרקים. CPU: כ-‎20 ms לתקופה של ‎30 s במחשב חדש, פי כמה במחשב ישן. שורות שנמצאו רק על ידו מסומנות (N): הן מוצגות ונרשמות, אך אינן מקדמות את הרצף האוטומטי ואינן נחשבות כ-DX שנשמע.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -3426,6 +3426,88 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>ה-QSO נחתמים על ידי TQSL ונשלחים יחד, לכל היותר פעם ב-30 דקות. אם השליחה נכשלת מופיעה אזהרה וה-QSO נשארים בתור</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>להזהיר אם Hound על תדר הקריאה של FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound או SuperHound פעיל והרדיו על תדר הקריאה הרגיל של FT8 (למשל 14.074 MHz): הודעה אומרת זאת פעם אחת. היא לא משנה דבר מעצמה.</translation>
+    </message>
+    <message>
+        <source>until</source>
+        <translation>עד</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>כמשתמשי LoTW נחשבים אותות קריאה שההעלאה האחרונה שלהם ל-LoTW אינה מאוחרת מתאריך זה (שדה הימים אינו נחשב). עם תאריך עתידי, למשל 01/01/2030, כל אות קריאה ברשימת LoTW נחשב, גם עם העלאות ישנות. יחד עם «או מאז»: רק העלאות בין שני התאריכים.</translation>
+    </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>הגופן של רשימת התדרים שנפתחת מתיבת התחום. הכפתור בצד מחזיר את הגופן של התוכנית.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>כמו התוכנית</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>גופן רשימת התדרים</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>גופן רשימת התדרים:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>יישור רשימת התדרים:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>לימין</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>לשמאל</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>במרכז</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>היכן ממוקמות השורות ברשימת התדרים שנפתחת מתיבת התחום.</translation>
+    </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>תחומים ומגבלות TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>טרנסוורטרים וכיול</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>אופן:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>כל האופנים</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>מציג רק את השורות של תחום זה. האחרות נשארות ברשימה.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>מציג רק את השורות של אופן זה ואת אלה שתקפות לכל האופנים. האחרות נשארות ברשימה.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>פסים כבויים נעלמים מרצועת הפסים, מרשימת הפסים של הרצועה הקומפקטית ומסידור MSHV. התדרים שלהם נשארים ברשימת תדרי העבודה. זו אותה בחירה כמו בתצוגה › כפתורי מצבים ופסים.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3895,6 +3977,14 @@ Error: %2 - %3</source>
     <message>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; עשוי להיות %1, שנקלט במלואו ב-%2 Hz בשעה %3. רק רמז לפי התדר: לעולם לא משמש לקריאה או לרישום ביומן.</translation>
+    </message>
+    <message>
+        <source>locator?</source>
+        <translation>לוקטור?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ לוקטור?: לוקטור זה רחוק ממדינת אות הקריאה, ולכן השורה היא כנראה פענוח שגוי. היא רק מסומנת ולעולם אינה מוסרת: אינה נחשבת כריבוע חדש, אינה נשלחת ל-PSK Reporter ודבר אינו עונה לה אוטומטית. עדיין אפשר לענות בלחיצה. אם התחנה נשמעת שוב עם אותו לוקטור, הסימון נעלם.</translation>
     </message>
 </context>
 <context>
@@ -15911,116 +16001,16 @@ QSO שנקראו: %2
         <translation>פקודה (למשל sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: הגדרות</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port, למשל dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>הוסף שרת…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>הוסף שרת</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:port</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>שרת</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>נשמר רק בצרור המפתחות של המערכת, לעולם לא בקובץ ההגדרות.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>לא נמצא מחזיק מפתחות של המערכת: הסיסמה משמשת להפעלה זו בלבד ואינה נכתבת בקובץ ההגדרות.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>בצרור המפתחות של המערכת</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>לסשן זה בלבד (לא נשמר)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>אות הקריאה של הפרופיל שבשימוש</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>מספר אחרי אות הקריאה, למשל 2 עבור %1. נחוץ רק אם תוכנה אחרת משתמשת באותו אות קריאה בקלאסטר הזה.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>סיסמה</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>פקודות הפעלה</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>חיבור מחדש אוטומטי</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>שרת גיבוי אם הראשון לא עונה</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>אפשר spots ב-DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>מוסיף את "שלח Spot ל-DXSummit…" לתפריט הלחיצה הימנית של הפענוחים. Spot נשלח ל-dxsummit.fi רק לאחר שתאשר אותו.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>בדוק חיבור</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>בודק…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 עונה</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20110,10 +20100,6 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>לא מחובר, NBMODES מנסה שוב מעצמו; בינתיים הקווים התחתונים הצהובים מגיעים רק מ-PSK Reporter</translation>
     </message>
     <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>אחרי שני ניסיונות כושלים בשרת הראשון נעשה שימוש בשרת הגיבוי. השרת הראשון מנוסה שוב כל 15 דקות, לעולם לא בזמן שידור.</translation>
-    </message>
-    <message>
         <source>paused below 144 MHz</source>
         <translation>מושהה מתחת ל-‎144 MHz</translation>
     </message>
@@ -20154,8 +20140,8 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>למחוק את מה שהרשתות העצביות למדו בתחנה זו ולהתחיל שוב מהמשקלים המובנים?</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP מה-SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP מה-SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22470,8 +22456,8 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>FSK441: מפענח שני (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>מפענח FSK441 שני (N), אופציונלי, כבוי כברירת מחדל</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>מפענח FSK441 שני (N), פעיל כברירת מחדל</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22808,6 +22794,191 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>אין תוכנת דוא״ל: שלח את החבילה אל ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>להזהיר אם Hound על תדר הקריאה של FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound או SuperHound פעיל והרדיו על תדר הקריאה הרגיל של FT8 (למשל 14.074 MHz): הודעה אומרת זאת פעם אחת. היא לא משנה דבר מעצמה.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>‎%1 על תדר הקריאה של FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>‎%1 פעיל והרדיו על ‎%2 MHz, תדר הקריאה הרגיל של FT8.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>משלחות DXpedition במצב Fox/Hound עובדות בדרך כלל בתדרים אחרים: בדקו את התדר שהן פרסמו.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>מעבר ל-‎%1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>כיבוי ‎%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>לא להזהיר שוב</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>אפשר להפעיל שוב בתפריט DXpedition ‏(Fox/Hound) או בהגדרות</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>מונה קשרים ומשבצות…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · משבצת 1</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · משבצות: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>כל האופנים: %1 QSO, משבצות: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>מאז %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>כל היומן</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>המשבצות נספרות לפי 4 התווים הראשונים: JO32cg ו-JO32 הן אותה משבצת.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>לחיצה: תאריך התחלה, פעיל או כבוי</translation>
+    </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>מפתח API של QRZ Logbook…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (אוטומטי: NBMODES מוצא לבד את מנהל ההתקן; אפשר להשאיר את «קובץ או DLL» ריק)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>אפשרויות LoTW…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>פרופיל לרדיו אחר…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>פרופיל זה משנה רק את אות הקריאה ואת הלוקטור: הרדיו והשמע נשארים כפי שהם.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>לפרופיל %1 כבר יש אות קריאה זה ולוקטור זה. לרדיו אחר לחץ על «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR ב-USB (מספר סידורי בקובץ או DLL, ריק = הראשון שנמצא)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 ו-Mini ב-USB (מספר סידורי בקובץ או DLL, ריק = הראשון שנמצא)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+‎ ב-USB (מספר סידורי בקובץ או DLL, ריק = הראשון שנמצא)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF ב-USB, קליטה בלבד (מספר סידורי בקובץ או DLL, ריק = הראשון שנמצא)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF ואחרים; ההתקן בקובץ או DLL, למשל driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR פרוטוקול 1 (Hermes-Lite 2, ANAN, Red Pitaya; כתובת IP בקובץ או DLL, ריק = חיפוש אוטומטי)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>תדר זה אינו תקין</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES נסגר</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES משדר או שאפשר Tx פעיל: כבה אותו קודם</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES מוגדר לקרוא בעצמו: כבה זאת קודם</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 אינו זמין עם התחרות שנבחרה ב-NBMODES</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES לא יכול להחליף מצב כעת</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>הרדיו לא קיבל את התדר</translation>
+    </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (אותו מכשיר קשר)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>הפוך לפרופיל עבור מכשיר קשר אחד…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>מכשיר הקשר והשמע שהגדרת עכשיו חלים על כל הפרופילים האלה: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>הם משנים רק את אות הקריאה ואת הלוקייטור. כדי לתת למכשיר הזה פרופיל משלו לחץ על «%1»: שאר הפרופילים חוזרים למכשיר שהיה להם קודם.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>השאר כמו שהוא</translation>
+    </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>אותות קריאה קטנים יותר בין &lt; &gt;</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>יום אחד</translation>
     </message>
 </context>
 <context>
@@ -24366,18 +24537,18 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: יותר מדי משתמשים, כל הערוצים תפוסים; ניסיון חדש בעוד ‎30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: יותר מדי משתמשים, כל הערוצים תפוסים</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: הסיסמה נדחתה, או שאין ערוץ פנוי ללא סיסמה (pwd= ב-File או DLL); ניסיון חדש בעוד ‎30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: הסיסמה נדחתה, או שאין ערוץ פנוי ללא סיסמה (pwd= ב-File או DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: המקלט מושבת או מתעדכן; ניסיון חדש בעוד ‎30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: המקלט מושבת או מתעדכן</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24386,8 +24557,33 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: הגיעה מגבלת הזמן של המקלט (%1); ניסיון חדש בעוד ‎30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: הגיעה מגבלת הזמן של המקלט (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: המקלט סגר את החיבור בלי לשלוח נתונים, ייתכן שהכתובת שלך חסומה</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: המקלט סגר את החיבור</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: אין חיבור לאחר %1 ניסיונות</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: הגיעה המגבלה היומית של המקלט (%1 דקות). NBMODES נעצר: נסה מחר, ניסיונות רבים מדי עלולים לחסום את הכתובת שלך.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES לא מנסה שוב מעצמו: לחץ OK ב-קובץ › מקור SDR לקליטה.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -26225,6 +26421,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <source>RX and TX lines: none, no labels either</source>
         <translation>קווי RX ו-TX: ללא, גם ללא תוויות</translation>
+    </message>
+    <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>סולם התדרים עם סימוני RX ו-TX: למעלה</translation>
     </message>
     <message>
         <source>Time: on the left</source>
@@ -29328,6 +29528,14 @@ Right click for insert and delete options.</source>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>ביטויי טקסט חופשי (כמו היום, תפריט של שורות ה-Tx)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;שולח את התחנות שפענחת ב-Q65 (כל התחומים) וב-JT65 (מ-50 MHz ומעלה) אל livecq.n6nu.org, הדף הציבורי של N6NU עם פעילות EME בזמן אמת.&lt;/p&gt;&lt;p&gt;עם כל פענוח נשלחים אות הקריאה והלוקייטור שלך, אות הקריאה והלוקייטור שנקלטו, התחנה שנקראה, התדר, אופן השידור, השעה, dB ו-DT. כל אחד יכול לראות אותם באתר.&lt;/p&gt;&lt;p&gt;שום דבר לא נשלח מהקלטות, או כל עוד הרדיו לא מסר את התדר שלו. השליחה ממתינה לסיום הפענוח והשידור.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>שלח פענוחי Q65 ו-JT65 אל LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -29551,6 +29759,18 @@ The damaged file is kept as:
 
 הקובץ הפגום נשמר בתור:
 %1</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>הזן שם.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 כבר פתוח בשם זה: בחר שם אחר.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>השם לא יכול להכיל \ / , : * ? &quot; &lt; &gt; | או להסתיים בנקודה.</translation>
     </message>
 </context>
 <context>
@@ -31529,6 +31749,14 @@ The PTT goes through CAT.</source>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>זהו אסימון «Test mode», דבר אינו נרשם: צרו אסימון רגיל</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ דחה את המפתח (%1). נדרש מפתח ה-API שנמצא ב-qrz.com תחת My Logbook, Settings, ולא הסיסמה. QRZ מקבל QSO רק עם מנוי XML בתשלום</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>אם איבדת את האסימון או המפתח, צור אסימון חדש ב-clublog.org והזן אותו ב-«אסימון Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -31971,6 +32199,32 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>לא ניתן היה לכתוב את עותק הבטיחות של היומן (הדיסק מלא?): היומן לא שונה.</translation>
+    </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>השלמת מדינות ארה&quot;ב חסרות…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>אין מדינה חסרה בארה&quot;ב שאפשר להשלים.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>נמצאה מדינה בארה&quot;ב עבור %1 קשרים שאין להם: לכתוב אותה ביומן?
+
+%2
+
+%3
+מדינות שכבר נמצאות ביומן אינן משתנות. נשמר עותק של היומן.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>נשארו ריקים: %1 (ריבוע ביותר ממדינה אחת), %2 (ללא לוקייטור).</translation>
     </message>
 </context>
 <context>
@@ -32961,8 +33215,8 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>מפענח שני (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>מפענח FSK441 שני (N), אופציונלי, כבוי כברירת מחדל. הוא רץ אחרי MSHV על אותו שמע ומחפש פינגים ב-4 הטונים בלבד, עם הרעש של השנייה השקטה ביותר בתקופה; קליקים רחבי-פס נזרקים. CPU: כ-‎20 ms לתקופה של ‎30 s במחשב חדש, פי כמה במחשב ישן. שורות שנמצאו רק על ידו מסומנות (N): הן מוצגות ונרשמות, אך אינן מקדמות את הרצף האוטומטי ואינן נחשבות כ-DX שנשמע.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>מפענח FSK441 שני (N), פעיל כברירת מחדל. הוא רץ אחרי MSHV על אותו שמע ומחפש פינגים ב-4 הטונים בלבד, עם הרעש של השנייה השקטה ביותר בתקופה; קליקים רחבי-פס נזרקים. CPU: כ-‎20 ms לתקופה של ‎30 s במחשב חדש, פי כמה במחשב ישן. שורות שנמצאו רק על ידו מסומנות (N): הן מוצגות ונרשמות, אך אינן מקדמות את הרצף האוטומטי ואינן נחשבות כ-DX שנשמע.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -33735,8 +33989,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows לא רואה את IC-7610 ביציאת [USB 2]: הדלק את הרדיו וחבר את יציאת [USB 2] שלו ישירות ליציאת USB 3 במחשב, בלי רכזת.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows רואה את IC-7610 ביציאת [USB 2] אך אין לו מנהל התקן עבורו. כבה את הרדיו, נתק את כבל [USB 2], התקן את חבילת Icom USB I/Q (‏setup64.exe, או setup32.exe ב-Windows 32 סיביות, בתיקייה drivers\icom-ic7610-usb-iq של NBMODES), חבר את הכבל שוב והדלק את הרדיו.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>מנהל ההתקן של IC-7610 חסר: כבה את הרדיו, נתק את כבל [USB 2], הפעל את %1 מהתיקייה drivers\icom-ic7610-usb-iq של NBMODES, ואז חבר את הכבל שוב.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>הקובץ ExtIO_IC7610.dll חסר: כבה את הרדיו, הפעל את %1 מהתיקייה drivers\icom-ic7610-usb-iq של NBMODES, ואז הדלק את הרדיו.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>ה-IC-7610 מחובר אך אינו נותן I/Q: סגור את HDSDR וכל תוכנה אחרת שמשתמשת בו, ואז כבה והדלק את הרדיו.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>הרדיו אינו עונה (CAT), ובלי התדר שלו ה-DLL של ExtIO היה מזיז אותו: בדוק את חיבור הרדיו, ואז פתח שוב את מקור ה-SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -33761,6 +34027,226 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: ה-I/Q חזר.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 לא ניתן לשימוש ב-NBMODES זה של %2 סיביות, כי נבנה לסוג תוכנה אחר: נדרש עותק של %2 סיביות (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 נמצאה אך אינה עובדת (%2): התקן אותה מחדש (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 לא נמצאה: היא מגיעה עם תוכנת המקלט (%2) ואינה כלולה ב-NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>מקלט ה-SDR נותק או נעצר: בדוק את כבל ה-USB ואז פתח מחדש את מקור SDR</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>למקלט זה ערוץ אחד בלבד: לשני קיטובים נדרש מקלט עם שתי כניסות על אותו שעון</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>%1 אינו מחובר</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>המקלט «%1» אינו מחובר (נמצאו: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 לא נפתח (%2): סגור את התוכנות האחרות שמשתמשות בו</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>או התקן לו את דרייבר WinUSB באמצעות התוכנה Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>או התקן את כללי ה-udev שלו, כדי שמשתמש רגיל יוכל לפתוח אותו</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: המקלט לא מתחיל (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>המקלט לא יכול להתכוונן ל-%1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>אוטומטי</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>כניסת HF</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>אוטומטי (ישיר מתחת ל-24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>טיונר</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>ישיר, ענף I</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>ישיר, ענף Q</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>הגבר</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>כבוי</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>פעיל</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>מנחת</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>מגבר קדם</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>הגבר IF</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>הגבר פס בסיס</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>אנטנה</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>גרסה %1 של SoapySDR אינה נתמכת (נדרשת 0.7, 0.8 או 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES לעולם אינו מזין את האנטנה: הסר את אפשרות ה-bias-tee מ-«%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>אין קצב דגימה שמיש</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR לא פותח את «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR לא מוצא מקלט: בדוק את הכבל ושמודול SoapySDR המתאים מותקן</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: לא ניתן לקרוא את הכתובת &quot;%1&quot; (דוגמה: 192.168.1.20; ריק = חיפוש אוטומטי)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>מקלט ה-HPSDR בכתובת %1 משתמש בפרוטוקול 2: NBMODES צריך קושחה עם פרוטוקול 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>לא נמצא מקלט HPSDR ברשת המקומית: בדוק שהוא דלוק, או כתוב את כתובת ה-IP שלו (חומת האש עלולה לחסום את החיפוש)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>אף מקלט HPSDR לא עונה בכתובת %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>ל-%1 כניסת אנטנה אחת בלבד: לשני קיטובים נדרש מקלט עם שתיים (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>מקלט ה-HPSDR בכתובת %1 כבר בשימוש של תוכנה אחרת (אם אין כזו, כבה והדלק מחדש את המקלט)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 קולט מ-0 עד %2 MHz: עם טרנסברטר כתוב את המתנד המקומי שלו</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>הגבר LNA</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: המקלט חזר.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: המקלט בכתובת %1 כבר לא שולח דבר (כבוי, או כבל רשת?). NBMODES ממשיך לנסות.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>מקלט SDRplay עם המספר הסידורי %1 לא נמצא (מחוברים: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>לשני קיטובים נדרש RSPduo: למקלט SDRplay זה טיונר אחד בלבד</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>שני הערוצים של ה-RSPduo אינם מיושרים: פתח מחדש את מקור SDR</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>אנטנה A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>אנטנה B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>אנטנה C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>טיונר 1, 50 אוהם</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>טיונר 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>הפחתת הגבר IF</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>שלב הפחתת הגבר LNA (0 = ההגבר הגבוה ביותר)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>כניסת אנטנה</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>לשני קיטובים נדרש כרטיס קול עם 4 ערוצי כניסה (I1 Q1 I2 Q2): &quot;%1&quot; לא מקבל אותם ב-%2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>כרטיס קול I/Q: בערוצים 3 ו-4 אין אות משלהם. לשני קיטובים צריכות להיות לו 4 כניסות אמיתיות</translation>
     </message>
 </context>
 <context>
@@ -34950,6 +35436,77 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>עם IC-7610 המרכז הוא פס ה-Main של הרדיו וקצב הדגימה קבוע: כוון את הרדיו לידם, או הסר אותם מהרשימה.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 או QMAP משתמש במקלט ושומר על המרכז שלו: סגור אותם, או הסר ערוצים אלה מהרשימה.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>המרכז עוקב אחר הקליטה: כוון אותה קרוב אליהם, או הסר אותם מהרשימה.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>המקלט תפוס על ידי MAP65 או QMAP: כאן לא נקלט דבר. כדי להאזין כאן, סגור אותם.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>המקלט נמצא מאחורי ממיר (היסט transverter %1 MHz): תדרי HF יהיו שגויים, ולכן כאן לא נקלט דבר. באנטנת HF, קבע את ההיסט ל-0 ב-קובץ › מקור SDR לקליטה וכבה את QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>אותו מקלט משמש לקליטה עם היסט transverter של %1 MHz, וכאן הוא %2 MHz: כאן לא נקלט דבר. השווה ביניהם, או הפסק לקלוט מה-SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>ה-I/Q עוקב אחר מכשיר הקשר, שנמצא על %1 MHz: כאן לא נקלט דבר. כוון את המכשיר לתחום של לשונית זו; את ה-transverter מזינים ב-הגדרות › תדרים.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>ללשונית האחרת: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>מכשיר הקשר נמצא מאחורי transverter: הזן כאן את ההיסט שלו ולחץ החל.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>המקלט הוקצה ל-MAP65 או ל-QMAP, אך דבר אינו מגיע אליהם: החלון שלהם מסביר מדוע.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF ו-50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF ומעלה, עם transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>רק הלשונית הפתוחה מאזינה. כל אחת שומרת את הערוצים והאופנים שלה</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>רק ללשונית זו, למשל 116 MHz מ-144 ל-28 MHz. 0 = ללא transverter. לאחר מכן לחץ החל</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 או QMAP קולט מ-%1, מרכז %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 ו-QMAP אינם קולטים מ-NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>היסט Transverter (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP מה-SDR…</translation>
     </message>
 </context>
 <context>
@@ -36756,6 +37313,34 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>משחזר הגדרות, יומן ורשימות מהעתק מלא, בהפעלה הבאה.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>כמה קשרים ומשבצות שונות באופן שבשימוש, מתאריך שתבחר.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>מי נשמע ב-Q65 וב-JT65 בתחום שלך, מאתר LiveCQ של N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>הזנה או שינוי של מפתח היומן שלך ב-QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>פותח את ההגדרות: מי נחשב משתמש LoTW (ימים, מאז, עד).</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>יוצר מהפרופיל שבשימוש פרופיל עם מכשיר קשר, שמע והגדרות משלו. היומן, הקשרים שממתינים לשליחה והסיסמאות נשארים.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>כותב את אותות הקריאה שבין &lt; &gt; בנקודה אחת קטן יותר בשורות המפוענחות: שורות ארוכות תופסות פחות מקום וקל יותר לקרוא את המדינה.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>כותב את המדינה בארה&quot;ב בקשרים שאין להם, לפי הלוקייטור ו-CALL3. שואל קודם.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38352,8 +38937,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>יציאת I/Q ל-QMAP/MAP65</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › כלים › MAP65 / QMAP מה-SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › כלים › MAP65 / QMAP / MSKMAP מה-SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39345,8 +39930,8 @@ QRG אקראי = %QRG   מספר סידורי = %N
         <translation>קובץ WAV של I/Q</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 ו-QMAP מה-SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP מה-SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39655,6 +40240,82 @@ QRG אקראי = %QRG   מספר סידורי = %N
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>מקלט זה צר מדי ל-MAP65 ול-QMAP: בחר אחר.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (אוטומטי)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>פתח את MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>ריק = הראשון שנמצא</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 ו-Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+‎</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (קליטה בלבד)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>שתי אנטנות, אחת לכל קיטוב</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>למקלטים עם שתי כניסות על אותו שעון: MAP65 מפענח את שני הקיטובים, QMAP את זה שנבחר בעת הפתיחה. לאחר שינוי סגור ופתח מחדש את שתי התוכנות</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>התקן</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>מספר סידורי</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>DLL של 64 סיביות: NBMODES פותח אותה בעזרת התוכנה שלו nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>משתמש בספרייה %1 שהותקנה עם המקלט, עם אותו מספר סיביות כמו NBMODES. סגור את התוכנות האחרות שמשתמשות בה.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>משתמש ב-SoapySDR (למשל מ-PothosSDR) ובמודול של המקלט שלך. NBMODES קולט בלבד.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>מקלטים אלה מגיעים עד 61 MHz: לפס זה כתוב למטה את מתנד הטרנסברטר.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>פרוטוקול 1 ברשת המקומית. NBMODES קולט בלבד ולעולם אינו מפעיל את המשדר. סגור את התוכנות האחרות שמשתמשות בו.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 על כל רוחב הפס של המקלט, לא רק בתדר הקריאה</translation>
     </message>
 </context>
 <context>
@@ -41021,6 +41682,125 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: הגדרות</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port, למשל dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>הוסף שרת…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>הוסף שרת</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>שרת</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>אות הקריאה של הפרופיל שבשימוש</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>סימן קריאה</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>נשמר רק בצרור המפתחות של המערכת, לעולם לא בקובץ ההגדרות.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>לא נמצא מחזיק מפתחות של המערכת: הסיסמה משמשת להפעלה זו בלבד ואינה נכתבת בקובץ ההגדרות.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>בצרור המפתחות של המערכת</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>לסשן זה בלבד (לא נשמר)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>סיסמה</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>פקודות הפעלה</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>חיבור מחדש אוטומטי</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>שרת גיבוי אם הראשון לא עונה</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>אחרי שני ניסיונות כושלים בשרת הראשון נעשה שימוש בשרת הגיבוי. השרת הראשון מנוסה שוב כל 15 דקות, לעולם לא בזמן שידור.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>שליחת ספוט אוטומטית לכל QSO שנרשם ביומן</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>כאשר QSO נרשם ביומן, התחנה שעבדת איתה מדווחת ב-DX cluster עם אות הקריאה שלך: כולם רואים זאת. רק כאשר ה-cluster מחובר, ופעם אחת בלבד לאותה תחנה ולאותו תחום.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>אפשר spots ב-DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>מוסיף את "שלח Spot ל-DXSummit…" לתפריט הלחיצה הימנית של הפענוחים. Spot נשלח ל-dxsummit.fi רק לאחר שתאשר אותו.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>בדוק חיבור</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ביטול</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>שמירה</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>לא הוגדר</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>מספר אחרי אות הקריאה, למשל 2 עבור %1. נחוץ רק אם תוכנה אחרת משתמשת באותו אות קריאה בקלאסטר הזה.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>בודק…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 עונה</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41073,6 +41853,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Connect</source>
         <translation>התחבר</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>הגדרות</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>גופן…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>הגופן של טקסט ה-cluster</translation>
     </message>
 </context>
 <context>
@@ -41628,6 +42420,220 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>the settings cannot be written</source>
         <translation>לא ניתן לכתוב את ההגדרות</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>כל היומן</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>המשבצות נספרות לפי 4 התווים הראשונים: JO32cg ו-JO32 הן אותה משבצת.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>הצג את המונה</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>מאז (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>מונה קשרים ומשבצות</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>מעכשיו</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>מתחיל לספור מהדקה הזאת, למשל בתחילת תחרות</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>קריאה מהאתר פעם בדקה</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>שואל את livecq.n6nu.org מי נשמע בשעה האחרונה בתחום שבשימוש. רק כשהחלון הזה פתוח, אף פעם לא בזמן פענוח או שידור. אות הקריאה שלך לא נשלח.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>אות קריאה</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>לוקטור</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>מצב</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>הודעה</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>נשמע על ידי</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>תוכנה</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>לחיצה כפולה: אות קריאה, לוקטור ותדר של ה-DX. המצב והמחזור נשארים שלך, השידור לעולם לא מתחיל.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>הקריאה כבויה.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>האתר אינו מכסה את התחום הזה.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>ממתין לאתר…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>עודכן ב-%1 UTC, תחום %2 MHz: %3 דיווחים בשעה האחרונה.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>האתר אינו עונה. הניסיון הבא ב-%1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>ספקטרום הפוך</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>אנטנה או טרנסוורטר</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>יציאת IF של המכשיר</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>תדר הביניים של יציאה זו, לפי מדריך המכשיר: לדוגמה 8.215 או 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>במכשירים מסוימים ספקטרום ה-IF הוא תמונת ראי: סמנו אם תחנה שעולה בתדר נראית יורדת</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>המקלט מחובר אל</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>כתבו את ה-IF של המכשיר.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>המקלט נשאר על ה-IF והתדר עוקב אחרי המכשיר. לאן מחובר הכבל, והאם הספקטרום הפוך, אי אפשר לקרוא: בדקו עם תחנה שתדרה ידוע לכם.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>מקלט זה מכוון את המכשיר עצמו, ולכן אינו על ה-IF שלו: בחרו באנטנה.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>המקלט על %1 ואינו מגיע אל ה-IF, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>המכשיר אינו עונה (CAT): נעשה שימוש בתדר הידוע האחרון, והוא עלול להיות שגוי.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>תדר המכשיר הוא זה שנכתב ידנית: שנו אותו בעת כוונון. עם ה-CAT של NBMODES הוא עוקב מעצמו.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>המקלט אינו מוסר את תדרו: אי אפשר לבדוק.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>נבדק: המקלט על %1 ומכסה את ה-IF.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>בינתיים הקליטה של NBMODES מה-SDR כבויה.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>השידורים שלכם אינם נראים, ולכן אינם מושתקים.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>נקלט רק מה שעובר דרך מסנני המכשיר.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>המכשיר עונה והתדר עוקב אחריו.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>תדר המכשיר</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>כתובת המקלט (קובץ או DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>מועדף: נשאר בראש הרשימה</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>מסיר את המקלט הזה מהרשימה</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>רשימה ציבורית…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>פותח בדפדפן שלך את הרשימה הציבורית של מקלטי KiwiSDR. בחר אחד, העתק את כתובת הדף שלו, סגור את הדף (הוא תופס מקום) והדבק את הכתובת כאן.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>הדבק את כתובת דף האינטרנט של ה-KiwiSDR כפי שהיא. התדר הוא זה של NBMODES: ללא מכשיר קשר, בחר את התחום בחלון הראשי.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>מקלטים שהיו בשימוש ומועדפים</translation>
     </message>
 </context>
 </TS>

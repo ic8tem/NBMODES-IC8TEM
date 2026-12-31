@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Korisnički priručnik"
-subtitle: "Inačica 1.11.0 · prosinac 2026."
+subtitle: "Inačica 1.18.0 · prosinac 2026."
 lang: hr
 toc-title: "Sadržaj"
 ---
@@ -25,6 +25,52 @@ Ukratko, u usporedbi s WSJT-X-om dobivate:
 Ovaj se priručnik otvara i u programu: **Pomoć › Priručnik NBMODES…** prikazuje prozor sa sadržajem na koji se može kliknuti, pretraživanjem (Ctrl+F) i gumbom **Otvori PDF** za ispis.
 
 > **O nazivima.** U ovom su priručniku naredbe napisane onako kako izgledaju na hrvatskom: *Izbornik › Podizbornik › Stavka*. Na drugom jeziku nazivi se mijenjaju, ali položaj ostaje isti. Od inačice 1.11.0 postoji jedan izbornik, **☰**, u svim prikazima (i **Ctrl+Shift+M**): *Datoteka › …* znači *☰ › Datoteka › …*.
+
+# Što je novo u 1.18.0
+
+## QSO-ovi i dekodiranje
+
+- **Multi Answer, TX koji je ostajao isključen** (IZ0BTV, Simone): u tri slučaja NBMODES se sada sam vraća na CQ. Zapisnik kaže zašto se TX isključio.
+- **Multi Answer s više slotova** (IW0QOX, Andrea): postaje koje su već zaključile QSO dobivaju 73, a ne još jedan RR73.
+- **Sumnjiv lokator:** u FT8 i FT4 oznaka «⚠» pokazuje lokator daleko od države pozivnog znaka. Redak ostaje, ali se ne računa kao novo polje.
+- **MSK144:** još jedan pokušaj na pingovima kod kojih se faza signala pomiče. Dodaje se prijašnjem dekoderu, a da ga ne mijenja.
+- **FT8, manje pogrešnih raporta:** nestali su oni koje je dekoder prenosio iz prethodnog perioda.
+- **Upozorenje Hound:** poruka vam javlja je li Hound ili SuperHound uključen na uobičajenoj pozivnoj frekvenciji FT8.
+- **Pozivna oznaka i lokator bez CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» više se ne prikazuje kao Japan; država je ona pozivne oznake.
+
+## Prozori
+
+- **Prozori koji se bolje prilagođavaju:** ista veličina uvijek daje isti izgled, a gumbi se sužavaju umjesto da izlaze preko ruba.
+- **Iste naredbe u svim prikazima.** Naredbe samo jednog moda vide se samo u tom modu.
+- **Brojač QSO-a i polja** za mod koji se koristi.
+- **Prozor Log poredan po datumu i vremenu** (IC8FAX).
+- **Boja u svim redovima** (IK3BNO, Emiliano): uključena od početka, a jednom i za one koji nadograđuju.
+- **Vodopad sa skalom gore** (IC8AIK, Mario): po izboru, u gumbu za linije i vrijeme u spektru.
+- **Tamne teme:** zelena za «već rađeno» je tamnija i tekst se čita.
+
+## Radio i SDR
+
+- **Klik na mod** (IK0NHT, Pierluigi): vraća radio u podatkovni mod ako ga je drugi program ostavio na LSB-u ili CW-u.
+- **IC-7610 kao SDR** (IK0XBX): jedna stavka, «IC-7610 (automatski)», sama pronalazi pravi put.
+- **KiwiSDR i mrežni SDR:** zalijepite adresu web-stranice; čuvaju se posljednje korišteni i omiljeni prijemnici.
+- **MAP65 i QMAP s više prijemnika:** RTL-SDR, Airspy, HackRF, SoapySDR i HPSDR, također s dvije antene. Linrad radi kao i prije. Prate radio i kad je SDR na njegovu MF izlazu.
+- **Široki pojas u karticama** (IK0NHT): KV i 50 MHz, VHF s transverterom, MAP65 i QMAP, svaki sa svojim kanalima.
+- **MSKMAP, eksperimentalno:** zaseban program koji dekodira MSK144 po cijeloj širini SDR-a.
+- **Profili** (DK5EW): pozivni znak i lokator već su upisani, a gumb izrađuje profil za drugi radio.
+
+## Mreža i dnevnik
+
+- **LiveCQ od N6NU:** možete slati svoja dekodiranja i čitati tuđa. Prema zadanim postavkama isključeno.
+- **DX cluster** (IC8FAX): izbor fonta, postavke u istom prozoru, automatski spot svakog QSO-a (prema zadanim postavkama isključen).
+- **LoTW** (DD0VF, Steffen): završni datum po izboru, a opcije se otvaraju i iz Filtara.
+- **QRZ i Club Log** (IU8MHG, Gianni): razmaci kopirani s ključem uklanjaju se, a ključ se može ponovno upisati iz izbornika.
+- **Uvoz QSO-a iz Log4OM i CQRLOG:** frekvencija, dan i vrijeme su točni. Ako ste već uvozili iz CQRLOG-a ili drugog SQLite dnevnika, izbrišite te QSO-e prije novog uvoza, inače će biti dvostruki.
+
+## Lakše
+
+- Spremanje datoteke CALL3.TXT svakog sata skraćeno je s približno 3,5 na 0,3 sekunde. Ploča s naredbama više se ne mjeri ponovno pri svakom početku i kraju TX-a. Izvan FT8 i FT4 oslobađa se približno 50 MB.
+
+Ove su funkcije isprobane na računalu, još ne u eteru. Ako ih koristite, javite nam kako je prošlo.
 
 # Što je novo u 1.11.0
 
@@ -371,6 +417,47 @@ A priori dekodiranja (označena a1…a9, q1…q3) su najslabija, ali i najizlož
 
 Od 50 MHz naviše filtar je zadano isključen (okvir «I od 50 MHz naviše»). Prozor testa prikazuje statistiku i omogućuje ručni prikaz zadržanih redova (oznaka **[MAN]**, nikad se ne prosljeđuju automatskom slijedu) ili povjerenje pošiljatelju za sesiju.
 
+### Kako radi, korak po korak
+
+Poruka FT8 ili FT4 ima 77 bitova: 29 za prvu pozivnu oznaku, 29 za drugu i 19 za ostalo (raport, lokator, RR73 i vrsta poruke). Odašiljač dodaje 14 kontrolnih bitova i 83 za ispravljanje: ukupno 174. Dekoder radi ovako:
+
+1. Prvo pokušava bez pomoći. Ako uspije, red izlazi bez oznake.
+2. Ako ne uspije, pretpostavlja dio poruke, na primjer dvije pozivne oznake, kao da ga je savršeno primio, i traži samo ostatak.
+3. Provjerava rezultat: mora se slagati sa signalom i s 14 kontrolnih bitova. Ako se ne slaže, ništa ne izlazi. Provjera ipak može pogriješiti: slučajno prolazi jedan pokušaj od 16.384, a pokušaja je mnogo. Odatle dolaze lažni redovi.
+4. Ako provjera prođe, red izlazi s oznakom korištene pomoći.
+
+| AP | Pretpostavljeni bitovi | Bitovi za čitanje |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | nijedan: samo provjerava je li ta poruka prisutna |
+
+Prema autorima WSJT-X-a AP donosi do 4 dB, uz nešto više lažnih dekodiranja. **a7** i **a8** rade drukčije: uspoređuju signal s popisom cijelih poruka i zadržavaju najsličniju.
+
+### Koje pomoći pokušava u svakom trenutku QSO-a
+
+Ovisi o odabranoj poruci (Tx1…Tx6), jer po njoj dekoder zna kakav odgovor očekivati:
+
+| Odabrana poruka | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 i a6 trebaju pozivnu oznaku DX-a u njezinu polju. a7, a8 i a9 imaju svoja pravila, u tablici oznaka.
+
+### Kada AP ne može pomoći
+
+- **Polje DX-a prazno ili pogrešno.** Prazno: a3…a6 se ne pokušavaju. Pogrešno: dekoder traži krivu postaju, a lažni red nosio bi upravo tu oznaku. Očisti polje kad QSO završi.
+- **Daleko od tvoje frekvencije.** a3…a6 traže se samo blizu tvoje RX frekvencije (u FT8 i TX): ako se DX pomaknuo, pomakni se i ti.
+- **Omogući AP isključeno** ili složene pozivne oznake: s dekoderom WSJT-X neke se pomoći ne pokušavaju.
+
+### Kako procijeniti AP red
+
+Gledaj **pročitani** dio, ne pretpostavljeni: u «IC8TEM K1ABC R-15 a3» dekoder je pročitao samo «R-15». Vjeruj mu ako je postaja već bila tamo, sa sličnom frekvencijom i DT-om, i ako je to poruka koju očekuješ u tom trenutku QSO-a. Sumnjaj u oznaku koju nikad nisi čuo, u lokator koji ne odgovara zemlji ili u čudan DT. Ako sumnjaš, pričekaj još jedan period: prava se poruka obično ponavlja, lažna gotovo nikad.
+
 ### Što znači svaka oznaka
 
 Oznaka govori **što je dekoder uzeo kao poznato**: taj dio poruke nije pročitao iz signala, nego ga je pretpostavio. Ostatak («???») zaista je pročitao. Što je više dijelova uzeto kao poznato, to izlazi više slabih signala, ali je i lakše da red bude pogrešan.
@@ -425,7 +512,7 @@ Boje su kao u JTDX-u: **boja se uvijek odnosi na cijeli red**.
 - **Tekst** govori vrstu poruke: CQ crno, poruke vama crveno i podebljano, redovi vašeg DX-a s drugima sivo.
 - **Pozadina** govori što je novo: DXCC, lokator, prefiks, pozivni znak, također «na opsegu» ili «u skupini opsega».
 - **Već odrađeno**: precrtano.
-- Boje se koriste samo za redove za rad (CQ, 73, tko vas zove), da se izbjegne efekt «harlekina».
+- Boje se koriste za sve redove, i za raporte, RRR i RR73.
 
 Redoslijed prioriteta i boje mijenjaju se u **Postavke › Boje**, za sve opsege ili po skupinama (HF, VHF, UHF, Up).
 
@@ -762,6 +849,6 @@ Posebna zahvala **beta testerima**:
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK
 
 i svim radioamaterima koji isprobavaju testne inačice i šalju svoje dnevnike.

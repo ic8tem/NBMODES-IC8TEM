@@ -13,10 +13,18 @@
 //  - qsoToLogIsKept: con la finestra Log QSO aperta non si cambia; il QSO confermato e' nel log, una volta sola, e poi si cambia.
 //  - everyView: in ogni vista ☰ › Profili ha i profili completi, e su un portatile 1366x768 li ha anche un pulsante o la tendina a video.
 //  - newRenameDelete: la finestra «Nuovo, rinomina, elimina…» come la usa l'operatore, e che cosa resta nel .ini dopo ogni passo.
+//  - ic9700AndFtdx10 (voce 825, DK5EW): il profilo per una seconda radio come lo crea l'operatore, a radio spente (porte che non ci
+//    sono): copia, scelta della radio nelle Impostazioni, andata e ritorno, riavvio. Niente passa da una radio all'altra.
+//  - plusLeadsToTheRadioProfile (voce 825): «+» crea solo nominativo e locatore; per un'altra radio porta al profilo completo.
+//  - lightTurnsIntoRadioProfile (voce 845, DK5EW): due profili leggeri coi nomi delle radio diventano profili completi, senza perdere niente.
+//  - settingsTellAboutTheRadio (voce 845): con due leggeri, la seconda radio messa nelle Impostazioni fa uscire l'avviso; da li' nasce il
+//    suo profilo, e quello di prima riprende radio, porta e scheda. La radio finta di prima risponde di nuovo quando si torna.
+//  - settingsTellOnlyOnce (voce 845): con «No» non cambia niente e l'avviso non esce piu'.
 //  - tenSwitches: dieci cambi di fila, con la durata e la memoria di ognuno; niente radio, schede o decoder lasciati aperti.
 //  - blockedRadioRestarts e stuckCloseRestarts: la chiusura del cambio si ferma (radio che non risponde piu', o altro oltre i 60 s
 //    della voce 652). NBMODES esce e riparte da solo, una volta sola, col profilo scelto e senza perdere niente. Solo su Windows.
 // NBM_AUDIO_PROGRAM, NBM_AUDIO_PLUGIN, NBM_AUDIO_APP e NBM_AUDIO_KEEP: come in test_nbm_audio_card
+#include <QColor>
 #include <QtTest>
 
 #include <QDir>
@@ -239,6 +247,24 @@ namespace
 
   using Profiles = QMap<QString, QVariantMap>;   // i profili non in uso, per nome
 
+  // voce 845: un solo profilo completo e due leggeri col nome di due radio, come DK5EW
+  QString const kIcom = QStringLiteral ("IC-9700"), kYaesu = QStringLiteral ("FTDX10");
+  QVariantMap twoLights (QVariantMap p, int active)
+  {
+    QString const group = QStringLiteral ("NBM/SubProfiles/");
+    p.insert (group + QStringLiteral ("List/size"), 2);
+    p.insert (group + QStringLiteral ("Active"), active);
+    for (int i = 0; i < 2; ++i)
+      {
+        auto const at = group + QStringLiteral ("List/%1/").arg (i + 1);
+        p.insert (at + QStringLiteral ("Name"), i ? kYaesu : kIcom);
+        p.insert (at + QStringLiteral ("Call"), p.value (QStringLiteral ("Configuration/MyCall")));
+        p.insert (at + QStringLiteral ("Grid"), p.value (QStringLiteral ("Configuration/MyGrid")));
+      }
+    return p;
+  }
+  QString const kLights = QStringLiteral ("NbmMultiSettingsShared/SubProfiles/List/");
+
   // ogni testo sta in una riga sola, e nell'ordine in cui e' stato scritto
   bool onceInOrder (QStringList const& rows, QStringList const& texts)
   {
@@ -371,6 +397,7 @@ namespace
 
     bool launch (QStringList const& arguments = {})
     {
+      commands_.clear ();   // voce 847: un secondo avvio della stessa stazione non rifa' i comandi del primo
       write (QStringLiteral ("schede"), {QStringLiteral ("in 0 ") + kOtherCard, QStringLiteral ("in ") + kInputA,
                                          QStringLiteral ("in ") + kInputB, QStringLiteral ("out 0 ") + kOtherCard,
                                          QStringLiteral ("out ") + kInputA, QStringLiteral ("out ") + kInputB});
@@ -468,8 +495,9 @@ namespace
     // avvio finito: la finestra risponde e per 4 s nessuna scheda si apre e nessun elenco si legge
     bool ready ()
     {
+      int const from = log ().size ();   // voce 847: al secondo avvio non vale la risposta del primo
       command (QStringLiteral ("pronta"));
-      if (!wait (QStringLiteral ("COMANDO pronta"), 120)) return false;
+      if (!wait (QStringLiteral ("COMANDO pronta"), 120, from)) return false;
       for (int i = 0; i < 30; ++i)
         {
           int const lines = log ().size ();
@@ -584,6 +612,35 @@ namespace
       QSettings const s {ini_, QSettings::IniFormat};
       return s.value (key).toString ();
     }
+    // voce 847: l'operatore cambia il tema a programma chiuso. Solo quella riga del file: QSettings, qui, non conosce i tipi del
+    // programma (@Variant) e riscrivendo tutto il .ini li perderebbe
+    bool saveTheme (QString const& name)
+    {
+      QFile in {ini_};
+      if (!in.open (QIODevice::ReadOnly)) return false;
+      auto lines = in.readAll ().split ('\n');
+      in.close ();
+      int changed = 0;
+      bool inGroup = false;
+      for (auto& line : lines)
+        {
+          if (line.startsWith ('[')) inGroup = "[NBM]" == line.trimmed ();
+          else if (inGroup && line.startsWith ("Theme=")) {line = "Theme=" + name.toLatin1 () + (line.endsWith ('\r') ? "\r" : ""); ++changed;}
+        }
+      QSaveFile out {ini_};
+      return 1 == changed && out.open (QIODevice::WriteOnly) && out.write (lines.join ('\n')) > 0 && out.commit ();
+    }
+    // split e PTT sono tipi del programma (@Variant): qui si guarda il testo del file. profile vuoto = quello in uso
+    bool savedSplit (QString const& profile, char const * mode) const {return savedType (profile, "SplitMode", mode);}
+    bool savedType (QString const& profile, char const * name, char const * mode) const
+    {
+      QFile file {ini_};
+      if (!file.open (QIODevice::ReadOnly)) return false;
+      auto const key = (profile.isEmpty () ? QByteArray {} : profile.toLatin1 () + "\\Configuration\\") + name + '=';
+      for (auto const& line : file.readAll ().split ('\n'))
+        if (line.startsWith (key)) return line.contains (mode);
+      return false;
+    }
     QVariantMap savedProfile (QString const& name) const
     {
       QSettings const s {ini_, QSettings::IniFormat};
@@ -658,6 +715,21 @@ namespace
   do {if (!(condition)) {s.tell (); QFAIL (#condition);}} while (false)
 #define SAME(actual, expected) \
   do {auto const is_ = (actual); if (!(is_ == (expected))) s.tell (); QCOMPARE (is_, (expected));} while (false)
+
+// voce 845: radio e scheda nuove dalle Impostazioni; told = dopo l'OK esce l'avviso coi nomi dei due profili leggeri, se no niente
+static bool setRadio (Station& s, QString const& address, QString const& card, bool told)
+{
+  int const settings = s.log ().size ();
+  s.command (QStringLiteral ("azione actionSettings"));
+  if (!s.done (QStringLiteral ("tendina CAT_port_combo_box ") + address) || !s.done (QStringLiteral ("scegli ") + card)) return false;
+  int const from = s.log ().size ();
+  if (!s.done (QStringLiteral ("ok"))) return false;
+  auto const notice = QStringLiteral ("%1, %2").arg (kIcom, kYaesu);
+  if (told) return s.wait (notice, 60, from);
+  if (!s.wait (QStringLiteral ("FINESTRA chiusa"), 60, settings)) return false;
+  s.listen (8);
+  return 0 == s.count (notice, from);
+}
 
 class TestNbmProfiles : public QObject
 {
@@ -1045,6 +1117,120 @@ private Q_SLOTS:
     CHECK (s.close ());
   }
 
+  // IC8TEM-Claude (30/12, voce 847, IK3BNO): «Colore su tutte le righe» acceso di serie e, una volta sola, per chi aggiorna
+  // (IC8TEM: «accendila anche per chi aggiorna, come Emiliano»); chi poi la spegne la ritrova spenta, anche cambiando tema
+  // o in un profilo completo nuovo. Ogni stazione di prova e' un'istanza a parte (--rig-name) col suo .ini
+  void everyLineOnOnce () {everyLine (false);}
+  void everyLineClassicTheme () {everyLine (true);}
+
+private:
+  void everyLine (bool classicTheme)
+  {
+    QString const key = QStringLiteral ("NBM/ColorEveryLine"), theme = QStringLiteral ("NBM/Theme");
+    QString const classic = QStringLiteral ("WSJT-X classico");
+    auto fresh = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14074000);
+    fresh.remove (QStringLiteral ("NBM/Defaults/Revision"));   // un'installazione nuova: le impostazioni di serie passano davvero
+    auto updated = fresh;   // la 1.17.0: impostazioni di serie gia' passate, opzione spenta
+    updated.insert (key, false);
+    updated.insert (theme, QStringLiteral ("Chiaro"));
+    updated.insert (QStringLiteral ("NBM/DecodeColors"), QStringLiteral ("chiaro-v6"));
+    updated.insert (QStringLiteral ("NBM/Defaults/Revision"), 2);
+    auto classicOld = fresh;
+    classicOld.insert (key, false);
+    classicOld.insert (theme, classic);
+    auto classicNew = fresh;
+    classicNew.insert (theme, classic);
+    int round {classicTheme ? 2 : 0};
+    for (auto const& ini : (classicTheme ? QList<QVariantMap> {classicOld, classicNew} : QList<QVariantMap> {fresh, updated}))
+      {
+        Station s {QStringLiteral ("PROFCOLORI%1").arg (++round)};
+        CHECK (s.prepare (ini, {}));
+        // un avvio: com'e' l'opzione nel registro, poi l'eventuale clic sul menu, e che cosa resta nel .ini
+        auto const run = [&] (bool wanted, bool click) {
+            int const from = s.log ().size ();
+            qint64 const position = s.verboseEnd ();
+            if (!s.launch () || !s.wait (kListening + kInputA, 120, from) || !s.ready ())
+              {
+                qWarning ().noquote () << "non parte:" << s.log (from).join (QLatin1Char ('\n'));
+                return false;
+              }
+            auto const state = [&] {
+                auto const lines = s.verbose (position).filter (QStringLiteral ("Colori: tutte le righe "));
+                return lines.isEmpty () ? QString {} : lines.last ().section (QStringLiteral ("tutte le righe "), 1).section (QLatin1Char (','), 0, 0);
+              };
+            if (state () != (wanted ? QStringLiteral ("true") : QStringLiteral ("false")))
+              {
+                qWarning ().noquote () << "opzione attesa" << wanted << "nel registro:" << s.verbose (position).filter (QStringLiteral ("Colori")).join (QLatin1Char ('\n'));
+                return false;
+              }
+            if (click)
+              {
+                if (!s.done (QStringLiteral ("azione ") + key)) return false;
+                if (!s.waitFor ([&] {return state () == (wanted ? QStringLiteral ("false") : QStringLiteral ("true"));}, 30)) return false;
+              }
+            bool const closed = s.close ();
+            auto const kept = s.saved (key);
+            if (closed && kept == (wanted != click ? QStringLiteral ("true") : QStringLiteral ("false"))) return true;
+            qWarning ().noquote () << "chiuso" << closed << "opzione nel .ini" << kept;
+            return false;
+          };
+        CHECK (run (true, true));     // accesa; poi l'operatore la spegne
+        CHECK (run (false, false));   // al riavvio resta spenta
+        // cambio di tema: dal chiaro allo scuro, e dal classico, che non ha ancora avuto le impostazioni di serie
+        if (1 != round)
+          {
+            CHECK (s.saveTheme (2 == round ? QStringLiteral ("Notte") : QStringLiteral ("Chiaro")));
+            CHECK (run (false, false));
+          }
+        if (2 == round)
+          {
+            CHECK (run (false, true));    // e si riaccende quando vuole
+            CHECK (run (true, false));
+          }
+      }
+  }
+
+private Q_SLOTS:
+  // un profilo completo nuovo e' una copia: tiene la scelta fatta, e passarci non la cambia
+  void everyLineProfiles ()
+  {
+    QString const key = QStringLiteral ("NBM/ColorEveryLine");
+    auto updated = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14074000);
+    updated.insert (key, false);
+    // voce 850: tema scuro col verde del «gia' lavorato». Nel primo e' quello vecchio di serie, nel secondo lo ha scelto l'operatore
+    QString const green = QStringLiteral ("NBM/WorkedColor"), mine = QStringLiteral ("#128034");
+    updated.insert (QStringLiteral ("NBM/Theme"), QStringLiteral ("Notte"));
+    updated.insert (QStringLiteral ("NBM/DecodeColors"), QStringLiteral ("scuro-v6"));
+    updated.insert (green, QStringLiteral ("#00bf00"));
+    auto chosen = updated;
+    chosen.insert (QStringLiteral ("NBM/ColorEveryLineOnce"), true);
+    updated.insert (green, mine);
+    auto const renewed = [] (Station const& s) {return s.verbose ().filter (QStringLiteral ("dei temi scuri rinnovato, 1 chiavi (voce 850)")).size ();};
+    Station s {QStringLiteral ("PROFCOLORI9")};
+    CHECK (s.start (chosen, {{kSecond, updated}}));   // il secondo non e' ancora stato aperto con la 1.18.0
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    SAME (s.saved (key), QStringLiteral ("false"));
+    SAME (renewed (s), 1);
+    CHECK (s.shows (QStringLiteral ("azione nbmActProfManage"), QStringLiteral ("[nbmFullProfilesDialog]")));
+    CHECK (s.shows (QStringLiteral ("clic nbmFullProfNew"), QStringLiteral ("[nbmFullProfName]")));
+    CHECK (s.done (QStringLiteral ("scrivi nbmFullProfNameEdit Terzo")));
+    CHECK (s.done (QStringLiteral ("clic nbmFullProfNow")));
+    CHECK (s.shows (QStringLiteral ("ok"), QStringLiteral ("[nbmFullProfilesDialog]")));
+    SAME (s.savedProfile (QStringLiteral ("Terzo")).value (key).toString (), QStringLiteral ("false"));
+    CHECK (s.done (QStringLiteral ("clic nbmFullProfClose")));
+    CHECK (!s.switchTo (QStringLiteral ("Terzo")).isEmpty ());
+    CHECK (!s.switchTo (kSecond).isEmpty ());
+    CHECK (s.silent ());
+    CHECK (s.close ());
+    SAME (s.savedProfile (QStringLiteral ("Terzo")).value (key).toString (), QStringLiteral ("false"));
+    SAME (s.savedProfile (kHome).value (key).toString (), QStringLiteral ("false"));
+    SAME (s.saved (key), QStringLiteral ("true"));   // il secondo si accende la prima volta che si apre
+    SAME (s.saved (green), mine);                    // e il suo colore resta
+    SAME (renewed (s), 1);
+    SAME (s.savedProfile (kHome).value (green).value<QColor> ().name (), QStringLiteral ("#1a441a"));
+  }
+
   void newRenameDelete ()
   {
     QString const list = QStringLiteral ("[nbmFullProfilesDialog]"), nameWindow = QStringLiteral ("[nbmFullProfName]");
@@ -1125,6 +1311,255 @@ private Q_SLOTS:
     SAME (s.saved (current), stored);
     SAME (s.saved (Station::groupOf (home) + call), QStringLiteral ("IU8TST"));
     SAME (s.saved (Station::groupOf (home) + kUnknown), QStringLiteral ("IU8TST"));
+  }
+
+  // IC8TEM-Claude (29/12, voce 825, DK5EW: «errori nella creazione profili per ic9700 e ftdx10»)
+  void ic9700AndFtdx10 ()
+  {
+    QString const icom = QStringLiteral ("IC-9700"), yaesu = QStringLiteral ("FTDX-10");
+    auto const configuration = [] (char const * key) {return QStringLiteral ("Configuration/") + QLatin1String (key);};
+    auto a = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 144174000);
+    a.insert (QStringLiteral ("MultiSettings/CurrentName"), icom);
+    a.insert (configuration ("Rig"), QStringLiteral ("Icom IC-9700"));
+    a.insert (configuration ("CATSerialPort"), QStringLiteral ("COM251"));   // non esiste: nessuna porta vera si apre
+    a.insert (configuration ("CATSerialRate"), 115200);
+    a.insert (configuration ("PTTMethod"), QStringLiteral ("PTT_method_DTR"));   // voce 845: anche il PTT e la sua porta
+    a.insert (configuration ("PTTport"), QStringLiteral ("COM253"));
+    a.insert (configuration ("SplitMode"), QStringLiteral ("split_mode_emulate"));
+    Station s {QStringLiteral ("PROFICOMYAESU")};
+    CHECK (s.start (a, {}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+
+    // nuovo, con la spunta «passa subito»
+    auto const position = s.verboseEnd ();
+    CHECK (s.shows (QStringLiteral ("azione nbmActProfManage"), QStringLiteral ("[nbmFullProfilesDialog]")));
+    CHECK (s.shows (QStringLiteral ("clic nbmFullProfNew"), QStringLiteral ("[nbmFullProfName]")));
+    CHECK (s.done (QStringLiteral ("scrivi nbmFullProfNameEdit ") + yaesu));
+    CHECK (s.done (QStringLiteral ("ok")));
+    CHECK (s.waitFor ([&] {return !s.verbose (position).filter (kFull + yaesu + QStringLiteral (" pronto in ")).isEmpty ();}, 120));
+    SAME (s.profiles (), (QStringList {yaesu + QLatin1Char ('*'), icom}));
+
+    // la sua radio e la sua scheda
+    int const settings = s.log ().size ();
+    s.command (QStringLiteral ("azione actionSettings"));
+    CHECK (s.done (QStringLiteral ("tendina rig_combo_box Yaesu FTDX-10")));
+    CHECK (s.done (QStringLiteral ("tendina CAT_port_combo_box COM252")));
+    CHECK (s.done (QStringLiteral ("tendina CAT_serial_baud_combo_box 38400")));
+    CHECK (s.done (QStringLiteral ("tendina PTT_port_combo_box COM254")));
+    CHECK (s.done (QStringLiteral ("clic PTT_RTS_radio_button")));
+    CHECK (s.done (QStringLiteral ("clic split_rig_radio_button")));
+    CHECK (s.done (QStringLiteral ("scegli ") + kInputB.mid (2)));
+    CHECK (s.done (QStringLiteral ("ok")));
+    CHECK (s.wait (QStringLiteral ("FINESTRA chiusa"), 60, settings));
+    CHECK (s.wait (kListening + kInputB, 60, settings));
+
+    auto const isIcom = [&] (QString const& name) {
+        auto const group = name.isEmpty () ? name : Station::groupOf (name);
+        return s.saved (group + configuration ("Rig")) == QLatin1String ("Icom IC-9700")
+          && s.saved (group + configuration ("CATSerialPort")) == QLatin1String ("COM251")
+          && s.saved (group + configuration ("CATSerialRate")) == QLatin1String ("115200")
+          && s.savedSplit (name, "split_mode_emulate")
+          && s.savedType (name, "PTTMethod", "PTT_method_DTR")
+          && s.saved (group + configuration ("PTTport")) == QLatin1String ("COM253")
+          && s.saved (group + configuration ("SoundOutName")) == kCardA
+          && s.saved (group + configuration ("SoundInName")) == kCardA;
+      };
+    auto const isYaesu = [&] (QString const& name) {
+        auto const group = name.isEmpty () ? name : Station::groupOf (name);
+        return s.saved (group + configuration ("Rig")) == QLatin1String ("Yaesu FTDX-10")
+          && s.saved (group + configuration ("CATSerialPort")) == QLatin1String ("COM252")
+          && s.saved (group + configuration ("CATSerialRate")) == QLatin1String ("38400")
+          && s.savedSplit (name, "split_mode_rig")
+          && s.savedType (name, "PTTMethod", "PTT_method_RTS")
+          && s.saved (group + configuration ("PTTport")) == QLatin1String ("COM254")
+          && s.saved (group + configuration ("SoundOutName")) == kCardB
+          && s.saved (group + configuration ("SoundInName")) == kCardB;
+      };
+    CHECK (s.waitFor ([&] {return isYaesu ({});}, 30));
+    CHECK (isIcom (icom));
+
+    // andata e ritorno, con le due radio che non rispondono
+    CHECK (!s.switchTo (icom).isEmpty ());
+    CHECK (isIcom ({}));
+    CHECK (isYaesu (yaesu));
+    CHECK (!s.switchTo (yaesu).isEmpty ());
+    CHECK (isYaesu ({}));
+    CHECK (isIcom (icom));
+    CHECK (s.silent ());
+    CHECK (s.close ());
+
+    // e dopo un riavvio
+    s.forget ();
+    int const again = s.log ().size ();
+    CHECK (s.launch ());
+    CHECK (s.wait (kListening + kInputB, 120, again));
+    CHECK (s.ready ());
+    SAME (s.profiles (), (QStringList {yaesu + QLatin1Char ('*'), icom}));
+    CHECK (isYaesu ({}));
+    CHECK (isIcom (icom));
+    CHECK (s.silent ());
+    CHECK (s.close ());
+  }
+
+  void plusLeadsToTheRadioProfile ()
+  {
+    QString const light = QStringLiteral ("[nbmLightProfDialog]"), nameWindow = QStringLiteral ("[nbmFullProfName]");
+    QString const yaesu = QStringLiteral ("FTDX-10");
+    auto a = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14074000);
+    Station s {QStringLiteral ("PROFPIU")};
+    CHECK (s.start (a, {}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    QString const size = QStringLiteral ("NbmMultiSettingsShared/SubProfiles/List/size");
+    SAME (s.saved (size), QStringLiteral ("1"));
+
+    // solo il nome di una radio: nominativo e locatore sono gia' quelli in uso, e un secondo profilo uguale non cambierebbe niente
+    CHECK (s.shows (QStringLiteral ("clic nbmProfHeaderPlus"), light));
+    CHECK (s.done (QStringLiteral ("scrivi nbmLightProfName ") + yaesu));
+    int const refused = s.log ().size ();
+    CHECK (s.done (QStringLiteral ("ok")));
+    s.listen (2);
+    SAME (s.count (QStringLiteral ("FINESTRA"), refused), 0);
+    SAME (s.saved (size), QStringLiteral ("1"));
+
+    // da qui al profilo con la sua radio, col nome gia' scritto
+    CHECK (s.shows (QStringLiteral ("clic nbmLightProfRadio"), nameWindow));
+    auto const position = s.verboseEnd ();
+    CHECK (s.done (QStringLiteral ("ok")));
+    CHECK (s.waitFor ([&] {return !s.verbose (position).filter (kFull + yaesu + QStringLiteral (" pronto in ")).isEmpty ();}, 120));
+    SAME (s.profiles (), (QStringList {kHome, yaesu + QLatin1Char ('*')}));
+
+    // un nominativo diverso si aggiunge come sempre
+    CHECK (s.shows (QStringLiteral ("clic nbmProfHeaderPlus"), light));
+    CHECK (s.done (QStringLiteral ("scrivi nbmLightProfName Portatile")));
+    CHECK (s.done (QStringLiteral ("scrivi nbmLightProfCall IU8TST/P")));
+    int const added = s.log ().size ();
+    CHECK (s.done (QStringLiteral ("ok")));
+    CHECK (s.wait (QStringLiteral ("FINESTRA chiusa"), 30, added));
+    SAME (s.saved (size), QStringLiteral ("2"));
+    CHECK (s.silent ());
+    CHECK (s.close ());
+  }
+
+  // IC8TEM-Claude (30/12, voce 845, DK5EW: «when I switch from Profile 2 to Profile 1, it says IC-9700, but the CAT settings are still set to
+  // the FTDX10»)
+  void lightTurnsIntoRadioProfile ()
+  {
+    QString const code = QStringLiteral ("NBM/Upload/Qrz"), account = QStringLiteral ("Configuration/CloudLogKeyAccount");
+    auto a = twoLights (profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14074000), 0);
+    a.insert (account, QStringLiteral ("NBMODES-prova/845"));   // dove sta la password, che resta nel portachiavi
+    Station s {QStringLiteral ("PROFTRASFORMA")};
+    CHECK (s.start (a, {}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    auto const lights = [&] {return s.saved (kLights + QStringLiteral ("size"));};
+    auto const first = [&] {return s.saved (kLights + QStringLiteral ("1/Name"));};
+    SAME (lights (), QStringLiteral ("2"));
+
+    // con «Annulla» non cambia niente
+    CHECK (s.shows (QStringLiteral ("azione nbmActProfToRadio"), QStringLiteral ("[nbmFullProfName]")));
+    int const cancelled = s.log ().size ();
+    CHECK (s.done (QStringLiteral ("annulla")));
+    CHECK (s.wait (QStringLiteral ("FINESTRA chiusa"), 30, cancelled));
+    SAME (lights (), QStringLiteral ("2"));
+    SAME (s.profiles (), QStringList {kHome + QLatin1Char ('*')});
+
+    auto const turn = [&] (QString const& name) {
+        auto const position = s.verboseEnd ();
+        return s.shows (QStringLiteral ("azione nbmActProfToRadio"), QStringLiteral ("[nbmFullProfName]"))
+          && s.done (QStringLiteral ("ok"))   // il nome e' gia' scritto
+          && s.waitFor ([&] {return !s.verbose (position).filter (kFull + name + QStringLiteral (" pronto in ")).isEmpty ();}, 120);
+      };
+    CHECK (turn (kIcom));
+    SAME (s.profiles (), (QStringList {kHome, kIcom + QLatin1Char ('*')}));
+    SAME (lights (), QStringLiteral ("1"));
+    SAME (first (), kYaesu);
+    for (auto const& key : {account, code, kUnknown, QStringLiteral ("Configuration/MyCall"), QStringLiteral ("Configuration/SoundInName")})
+      {
+        SAME (s.saved (key), a.value (key).toString ());
+        SAME (s.saved (Station::groupOf (kHome) + key), a.value (key).toString ());
+      }
+
+    // e l'altro. Il nominativo resta, perche' i profili lo usano ancora
+    CHECK (turn (kYaesu));
+    SAME (s.profiles (), (QStringList {kHome, kYaesu + QLatin1Char ('*'), kIcom}));
+    SAME (lights (), QStringLiteral ("1"));
+    SAME (first (), QStringLiteral ("IU8TST"));
+    CHECK (!s.switchTo (kIcom).isEmpty ());
+    SAME (lights (), QStringLiteral ("1"));
+    CHECK (s.silent ());
+    CHECK (s.close ());
+  }
+
+  void settingsTellAboutTheRadio ()
+  {
+    FakeRig one {144174000}, two {14074000};
+    QVERIFY (one.port () && two.port ());
+    auto const address = [] (FakeRig const& rig) {return QStringLiteral ("127.0.0.1:%1").arg (rig.port ());};
+    QString const port = QStringLiteral ("Configuration/CATNetworkPort"), in = QStringLiteral ("Configuration/SoundInName")
+      , out = QStringLiteral ("Configuration/SoundOutName"), home = Station::groupOf (kHome);
+    auto const a = twoLights (profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, one.port (), 144174000), 1);
+    Station s {QStringLiteral ("PROFAVVISO"), {&one, &two}};
+    CHECK (s.start (a, {}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    CHECK (s.settled (one, 144174000));
+
+    CHECK (setRadio (s, address (two), kCardB, true));
+    CHECK (s.shows (QStringLiteral ("rispondi si"), QStringLiteral ("[nbmFullProfName]")));
+    // con «Annulla» sul nome la radio di prima non si perde: l'avviso torna
+    CHECK (s.shows (QStringLiteral ("annulla"), kIcom + QStringLiteral (", ") + kYaesu));
+    CHECK (s.shows (QStringLiteral ("rispondi si"), QStringLiteral ("[nbmFullProfName]")));
+    auto const position = s.verboseEnd ();
+    int const from = s.log ().size ();
+    CHECK (s.done (QStringLiteral ("ok")));
+    CHECK (s.waitFor ([&] {return !s.verbose (position).filter (kFull + kYaesu + QStringLiteral (" pronto in ")).isEmpty ();}, 120));
+    CHECK (s.wait (kListening + kInputB, 60, from));
+    SAME (s.profiles (), (QStringList {kHome, kYaesu + QLatin1Char ('*')}));
+    SAME (s.saved (port), address (two));
+    SAME (s.saved (in), kCardB);
+    SAME (s.saved (out), kCardB);
+    // il profilo di prima ha di nuovo la sua radio
+    SAME (s.saved (home + port), address (one));
+    SAME (s.saved (home + in), kCardA);
+    SAME (s.saved (home + out), kCardA);
+    SAME (s.saved (home + QStringLiteral ("Common/DialFreq")), QStringLiteral ("144174000"));
+    CHECK (s.waitFor ([&] {return 1 == two.open () && 0 == one.open ();}, 60));
+
+    int const back = s.log ().size ();
+    CHECK (!s.switchTo (kHome).isEmpty ());
+    CHECK (s.wait (kListening + kInputA, 60, back));
+    CHECK (s.waitFor ([&] {return 1 == one.open () && 0 == two.open ();}, 60));
+    CHECK (s.settled (one, 144174000));   // la sua frequenza, non quella dell'altra radio
+    SAME (s.saved (port), address (one));
+    SAME (s.saved (Station::groupOf (kYaesu) + port), address (two));
+    CHECK (s.silent ());
+    CHECK (s.close ());
+    SAME (s.saved (port), address (one));
+  }
+
+  void settingsTellOnlyOnce ()
+  {
+    FakeRig one {144174000}, two {14074000};
+    QVERIFY (one.port () && two.port ());
+    auto const address = [] (FakeRig const& rig) {return QStringLiteral ("127.0.0.1:%1").arg (rig.port ());};
+    Station s {QStringLiteral ("PROFAVVISOUNO"), {&one, &two}};
+    CHECK (s.start (twoLights (profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, one.port (), 144174000), 1), {}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    CHECK (s.waitFor ([&] {return 1 == one.open ();}, 60));
+
+    CHECK (setRadio (s, address (two), kCardB, true));
+    int const answered = s.log ().size ();
+    CHECK (s.done (QStringLiteral ("rispondi no")));
+    CHECK (s.wait (QStringLiteral ("FINESTRA chiusa"), 30, answered));
+    SAME (s.profiles (), QStringList {kHome + QLatin1Char ('*')});
+    SAME (s.saved (QStringLiteral ("Configuration/CATNetworkPort")), address (two));
+    CHECK (setRadio (s, address (one), kCardA, false));
+    CHECK (s.waitFor ([&] {return 1 == one.open () && 0 == two.open ();}, 60));
+    CHECK (s.silent ());
+    CHECK (s.close ());
   }
 
   void tenSwitches ()

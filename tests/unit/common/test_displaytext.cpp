@@ -607,6 +607,65 @@ private slots:
     style = nbm::WorkedStyle {};
   }
 
+  // IC8TEM-Claude (30/12, voce 847, IK3BNO): «Colore su tutte le righe» e' acceso di serie, quindi la regola della voce 755
+  // deve valere anche li': «gia' lavorato» solo col nominativo a log su questa banda. Regge perche' facts.highlights
+  // contiene anche le novita' delle categorie spente: chi non e' a log qui ha sempre una novita'
+  void everyLineWorkedOnlyIfLogged_data ()
+  {
+    QTest::addColumn<bool> ("newCall");
+    QTest::addColumn<bool> ("everyLine");
+    QTest::newRow ("nuovo nominativo acceso, tutte le righe (di serie)") << true << true;
+    QTest::newRow ("nuovo nominativo spento, tutte le righe") << false << true;
+    QTest::newRow ("nuovo nominativo acceso, solo CQ e 73") << true << false;
+    QTest::newRow ("nuovo nominativo spento, solo CQ e 73") << false << false;
+  }
+
+  void everyLineWorkedOnlyIfLogged ()
+  {
+    QFETCH (bool, newCall);
+    QFETCH (bool, everyLine);
+    createConfigurationAllHighlights ();
+    {
+      auto items = DecodeHighlightingModel::default_items ();
+      for (auto& h : items) h.enabled_ = newCall && h.type_ == DecodeHighlightingModel::Highlight::Call;
+      configuration_.reset ();
+      settings_->setValue ("Configuration/DecodeHighlighting", QVariant::fromValue (items));
+      settings_->sync ();
+      configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
+    }
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    QVERIFY (logbook.add ("TA2ABC", "KN40", "20m", "FT4", QByteArray {}));
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    style.everyLine = everyLine;
+    style.background = true;
+    style.strike = false;
+    style.color = QColor {0x01, 0xfe, 0x02};
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    int second {0};
+    auto row = [&] (char const * text, char const * band = "20m") {
+        auto const line = QStringLiteral ("0605%1 -10  0.3  815 ~  %2").arg (second++, 2, 10, QChar {'0'}).arg (text);
+        [&] {QVERIFY (display.displayDecodedText (DecodedText {line}, "W1AAA", "FT4", true, logbook, band));} ();
+        return lastBlockOf (display);
+      };
+    QCOMPARE (lineBg (row ("CQ TA2ABC KN40")), style.color);              // a log qui: gia' lavorato
+    // anche nei rapporti, nel segno; con l'opzione spenta i rapporti restano senza colore
+    QCOMPARE (markerBg (row ("K1ABC TA2ABC -12")), everyLine ? style.color : QColor {});
+    QVERIFY (lineBg (row ("CQ VK2XYZ QF56")) != style.color);             // mai lavorato
+    QVERIFY (markerBg (row ("K1ABC VK2XYZ -12")) != style.color);
+    // a log solo su un'altra banda: il colore normale di quel tipo di messaggio
+    auto const elsewhere = row ("CQ TA2ABC KN40", "40m");
+    QVERIFY (lineBg (elsewhere) != style.color);
+    auto const report = row ("K1ABC TA2ABC -12", "40m");
+    QVERIFY (!lineBg (report).isValid () && !markerBg (report).isValid ());
+    if (everyLine) QCOMPARE (report.blockCharFormat ().foreground ().color (), style.otherStd);
+    style = nbm::WorkedStyle {};
+  }
+
   // IC8TEM-Claude (8/12, IC8TEM: «copia questo come impilaggio delle righe, dei caratteri, e dei colori», immagine
   // di JTDX 2.2.160 rc9): CQ da una stazione nuova, il colore copre la riga fino al carattere di controllo; il
   // carattere di controllo e il paese restano sul fondo del pannello
@@ -951,12 +1010,105 @@ private slots:
     auto const first = display.document ()->firstBlock ();
     QVERIFY (DisplayText::nbmLineText (first) != first.text ());   // la FT8 e' compattata e si rilegge allargata
     QCOMPARE (DisplayText::nbmLineText (first).mid (24, 13), QString {"CQ N5AAA EM12"});
-    int n = 0;
-    for (auto b = first.next (); b.isValid (); b = b.next (), ++n) QCOMPARE (DisplayText::nbmLineText (b), b.text ());
+    int n = 0, dual = 0;
+    for (auto b = first.next (); b.isValid (); b = b.next (), ++n)
+      if (b.text ().contains ("<KH1DX>")) ++dual;   // voce 849: compattate anche loro, vedi compoundRowsHaveOneSpaceAfterTheMode
+      else QCOMPARE (DisplayText::nbmLineText (b), b.text ());
     QCOMPARE (n, 6);
+    QCOMPARE (dual, 2);
     // e sotto quelle la FT8 torna compattata
     QVERIFY (show ("060545 -12  0.3 1900 ~  CQ N5AAA EM12", "FT8"));
     QCOMPARE (DisplayText::nbmLineText (display.document ()->lastBlock ()).mid (24, 13), QString {"CQ N5AAA EM12"});
+  }
+
+  // voce 853 (IZ7NLJ): nominativi fra < > un punto piu' piccoli, a scelta; il testo della riga non cambia, il pallino delle
+  // righe corte resta in colonna, quello delle righe lunghe torna indietro; spegnendo tutto torna com'era
+  void smallHashCallsAreOptional ()
+  {
+    createConfiguration (false, false, true);   // col paese: senza, la riga finisce prima del pallino
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    DisplayText::setNbmSmallHash (false);
+    DisplayText display;
+    display.resize (900, 400);
+    display.setContentFont (QFont {"Courier New", 20});   // a 14 e 13 punti i caratteri veri sono larghi uguali (11 px)
+    display.set_configuration (configuration_.get (), true);
+    display.show ();
+    auto const show = [&] (QString const& line) {
+        return display.displayDecodedText (DecodedText {line}, "IC8TEM", "FT8", true, logbook, "20m");
+      };
+    QStringList const rows {"175415   2  0.1 1203 ~  CQ IK1DOL JN69", "175445   0  0.1 1203 ~  <F1PBZ> IK1DOL 73",
+                            "175415  -1  0.1  941 ~  <PJ4/K1ABC/P> JA1FCH R-19"};
+    for (auto const& r : rows) QVERIFY (show (r));
+    QCOMPARE (display.document ()->blockCount (), 3);   // stesso mittente, periodo e frequenza: ne resterebbe una
+    auto const block = [&] (int i) {return display.document ()->findBlockByNumber (i);};
+    // misura del primo carattere di s nella riga
+    auto const size = [&] (int i, QString const& s) {
+        QTextCursor c {block (i)};
+        c.setPosition (block (i).position () + block (i).text ().indexOf (s) + 1);
+        return c.charFormat ().fontPointSize ();
+      };
+    auto const dotX = [&] (int i) {
+        QTextCursor c {block (i)};
+        c.setPosition (block (i).position () + DisplayText::nbmMarkerAt (block (i)));
+        return display.cursorRect (c).left ();
+      };
+    for (int i = 0; i < 3; ++i) QVERIFY2 (DisplayText::nbmMarkerAt (block (i)) > 0, qPrintable (block (i).text ()));
+    QStringList texts; QList<int> dots;
+    for (int i = 0; i < 3; ++i) {texts << block (i).text (); dots << dotX (i);}
+    QCOMPARE (dots[0], dots[1]);
+    QVERIFY (dots[2] > dots[0]);
+    QCOMPARE (size (1, "<F1PBZ>"), 20.);   // spento di serie
+    auto const check = [&] {
+        QCOMPARE (size (0, "CQ IK1DOL"), 20.);
+        QCOMPARE (size (1, "<F1PBZ>"), 19.);
+        QCOMPARE (size (1, "IK1DOL"), 20.);
+        QCOMPARE (size (2, "<PJ4/K1ABC/P>"), 19.);
+        QCOMPARE (size (2, "JA1FCH"), 20.);
+        for (int i = 0; i < 3; ++i) QCOMPARE (block (i).text (), texts[i]);
+        QVERIFY2 (qAbs (dotX (1) - dots[0]) <= 1, qPrintable (QString {"%1 %2"}.arg (dotX (1)).arg (dots[0])));
+        QVERIFY2 (dotX (2) < dots[2] && dotX (2) >= dots[0] - 1, qPrintable (QString {"%1 %2"}.arg (dotX (2)).arg (dots[2])));
+      };
+    DisplayText::setNbmSmallHash (true);
+    display.nbmSmallHashRows ();
+    check ();
+    display.clear ();
+    for (auto const& r : rows) QVERIFY (show (r));   // righe nuove con la scelta accesa
+    check ();
+    DisplayText::setNbmSmallHash (false);
+    display.nbmSmallHashRows ();
+    QCOMPARE (size (1, "<F1PBZ>"), 20.);
+    for (int i = 0; i < 3; ++i) QCOMPARE (dotX (i), dots[i]);
+  }
+
+  // voce 849 (IZ7NLJ, riga delle 145600 del 30/12): i due righi di un SMSG hanno un solo spazio dopo il «~», come le altre
+  // righe, e si rileggono nelle colonne di WSJT-X (doppio clic)
+  void compoundRowsHaveOneSpaceAfterTheMode ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    DisplayText display;
+    display.set_configuration (configuration_.get (), true);
+    for (auto const * mark : {"~", "+"})
+      {
+        display.clear ();
+        QString const head = QString {"145600  -3  0.1 1328 %1"}.arg (mark);
+        auto const * mode = *mark == '~' ? "FT8" : "FT4";
+        QVERIFY (display.displayDecodedText (DecodedText {head + "  CQ CO2JD EL83"}, "IC8TEM", mode, true, logbook, "15m"));
+        QVERIFY (display.displayDecodedText (DecodedText {head + "  F2QD RR73; DG0LGG <CT3MD> -06"}, "IC8TEM", mode, true, logbook, "15m"));
+        QStringList const messages {"CQ CO2JD EL83", "F2QD <CT3MD> RR73", "DG0LGG <CT3MD> -06"};
+        QCOMPARE (display.document ()->blockCount (), 3);
+        for (int i = 0; i < 3; ++i)
+          {
+            auto const b = display.document ()->findBlockByNumber (i);
+            QVERIFY2 (b.text ().startsWith (head + ' ' + messages[i]), qPrintable (b.text ()));
+            QVERIFY (DisplayText::nbmLineText (b).startsWith (head + "  " + messages[i]));
+            QVERIFY (DecodedText {DisplayText::nbmLineText (b)}.message ().startsWith (QString {messages[i]}.remove ('<').remove ('>')));
+          }
+      }
   }
 
   // voce 646, revisione: con «Nuovo periodo in alto» le grigie che si tolgono stanno sopra la vista: il periodo in corso non si sposta
@@ -1135,6 +1287,12 @@ private slots:
     QVERIFY (strip->isVisible ());     // la riga e' uscita in alto: striscia
     QVERIFY (strip->text ().contains ("K1ABC"));
     QVERIFY (strip->text ().contains ("#e02020"));   // rosso
+    QVERIFY (strip->geometry ().top () < 10);
+    // voce 834: una riga nuova rifa' la striscia una volta sola (prima tre: intervallo della barra, valore, fine riga)
+    int const updates = display.nbmStripUpdates ();
+    display.insertText (QStringLiteral ("060600 -12  0.1 1200 ~  CQ W9XYZ EN37"));
+    QCOMPARE (display.nbmStripUpdates (), updates + 1);
+    QVERIFY (strip->isVisible ());
     QVERIFY (strip->geometry ().top () < 10);
 
     // clic: la riga torna in vista, la striscia si nasconde
@@ -1785,6 +1943,24 @@ private slots:
     QVERIFY (!facts.workedOnBand);
   }
 
+  // voce 840: locatore fuori dal paese, segno accanto al paese; la riga resta e non e' grigia
+  void gridDoubtMark ()
+  {
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    nbm::gridcountry::heard ().clear ();
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~ CQ TA2ABC PB21"}, "W1AAA", "FT8", true, logbook, "20m"));
+    QVERIFY2 (display.toPlainText ().contains ("locator?"), qPrintable (display.toPlainText ()));
+    QVERIFY (display.toPlainText ().contains ("CQ TA2ABC PB21"));
+    display.clear ();
+    QVERIFY (display.displayDecodedText (DecodedText {"060537 -10  0.3  815 ~ CQ TA2ABC KN40"}, "W1AAA", "FT8", true, logbook, "20m"));
+    QVERIFY (!display.toPlainText ().contains ("locator?"));
+    nbm::gridcountry::heard ().clear ();
+  }
+
   void initTestCase ()
   {
     register_types ();
@@ -1798,7 +1974,9 @@ private slots:
     QByteArray const contents {
       "Asiatic Turkey:20:39:AS:39:-35:-3:TA\nTA;\n"
       "European Turkey:20:39:EU:41:-28:-3:*TA1\nTA1;\n"
-      "Asiatic Russia:17:30:AS:55:-80:-6:UA9\nUA9;\n"};
+      "Asiatic Russia:17:30:AS:55:-80:-6:UA9\nUA9;\n"
+      "Italy:15:28:EU:42:-12:-1:I\nI;\n"
+      "Japan:25:45:AS:36:-138:-9:JA\nJA,JN;\n"};
     QCOMPARE (countries.write (contents), qint64 {contents.size ()});
   }
 
@@ -1853,6 +2031,26 @@ private slots:
     auto const rendered = display.toPlainText ();
     QVERIFY (rendered.startsWith (decoded.string ()));
     QCOMPARE (rendered.mid (decoded.string ().size ()).trimmed (), expected);
+  }
+
+  // voce 844 (IZ7NLJ): la riga come nella foto. Prima dopo «IZ0DZX JN61» c'era scritto «Japan»
+  void freeTextCallGridShowsTheCallCountry ()
+  {
+    createConfiguration (false, false, true);
+    LogBook logbook {configuration_.get ()};
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    auto const country = [&] (QString const& message) {
+        display.clear ();
+        DecodedText const decoded {"142930  -9  0.5 2635 ~  " + message};
+        display.displayDecodedText (decoded, "W1AAA", "FT8", true, logbook, "15m", false);
+        return display.toPlainText ().mid (decoded.string ().size ()).trimmed ();
+      };
+    QCOMPARE (country ("IZ0DZX JN61"), QString {"Italy"});
+    QCOMPARE (country ("JN1ABC PM95"), QString {"Japan"});
+    QCOMPARE (country ("IZ7NLJ JN1ABC PM95"), QString {"Japan"});
+    QCOMPARE (country ("IZ7NLJ IZ0DZX JN61"), QString {"Italy"});
+    QCOMPARE (country ("TNX JN61"), QString {});
   }
 
   void jttyTransmitHighlightDoesNotLeakIntoNewLines_data ()

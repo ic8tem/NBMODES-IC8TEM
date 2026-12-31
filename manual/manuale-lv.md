@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Lietotāja rokasgrāmata"
-subtitle: "Versija 1.11.0 · 2026. gada decembris"
+subtitle: "Versija 1.18.0 · 2026. gada decembris"
 lang: lv
 toc-title: "Saturs"
 ---
@@ -25,6 +25,52 @@ Programma ir paredzēta **arī veciem datoriem**: pietiek ar Windows 7, 4 GB RAM
 Šī rokasgrāmata atveras arī programmā: **Palīdzība › NBMODES rokasgrāmata…** parāda logu ar noklikšķināmu saturu, meklēšanu (Ctrl+F) un pogu **Atvērt PDF** drukāšanai.
 
 > **Par nosaukumiem.** Šajā rokasgrāmatā komandas ir rakstītas tā, kā tās izskatās latviski: *Izvēlne › Apakšizvēlne › Vienums*. Citā valodā nosaukumi mainās, bet atrašanās vieta paliek tā pati. Kopš versijas 1.11.0 katrā skatā ir viena izvēlne, **☰** (arī **Ctrl+Shift+M**): *Fails › …* nozīmē *☰ › Fails › …*.
+
+# Kas jauns versijā 1.18.0
+
+## QSO un dekodēšana
+
+- **Multi Answer, TX, kas palika izslēgts** (IZ0BTV, Simone): trīs gadījumos NBMODES tagad pats atgriežas pie CQ. Žurnāls pieraksta, kāpēc TX izslēdzās.
+- **Multi Answer ar vairākiem slotiem** (IW0QOX, Andrea): stacijas, kas QSO jau pabeigušas, saņem 73, nevis vēl vienu RR73.
+- **Apšaubāms lokators:** FT8 un FT4 režīmā zīme «⚠» parāda lokatoru, kas ir tālu no izsaukuma signāla valsts. Rinda paliek, bet netiek skaitīta kā jauns kvadrāts.
+- **MSK144:** vēl viens mēģinājums pingos, kuros signāla fāze nobīdās. Tas papildina līdzšinējo dekoderi, to nemainot.
+- **FT8, mazāk nepareizu raportu:** pazuduši tie, ko dekoderis pārnesa no iepriekšējā perioda.
+- **Hound brīdinājums:** ziņojums pasaka, ja Hound vai SuperHound ir ieslēgts parastajā FT8 izsaukuma frekvencē.
+- **Izsaukuma signāls un lokators bez CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» vairs netiek rādīts kā Japāna; valsts ir izsaukuma signāla valsts.
+
+## Logi
+
+- **Logi pielāgojas labāk:** vienāds izmērs vienmēr dod vienādu izskatu, un pogas sašaurinās, nevis iziet ārpus malas.
+- **Tās pašas komandas katrā skatā.** Viena režīma komandas redzamas tikai tajā režīmā.
+- **QSO un kvadrātu skaitītājs** izmantotajam režīmam.
+- **Žurnāla logs sakārtots pēc datuma un laika** (IC8FAX).
+- **Krāsa visās rindās** (IK3BNO, Emiliano): ieslēgta pēc noklusējuma, vienu reizi arī tiem, kas atjaunina.
+- **Ūdenskritums ar skalu augšā** (IC8AIK, Mario): pēc izvēles, spektra līniju un laika pogā.
+- **Tumšie motīvi:** «jau strādāts» zaļā krāsa ir tumšāka, un tekstu var izlasīt.
+
+## Radio un SDR
+
+- **Klikšķis uz režīma** (IK0NHT, Pierluigi): atgriež radio datu režīmā, ja cita programma to atstājusi LSB vai CW.
+- **IC-7610 kā SDR** (IK0XBX): viens vienīgs ieraksts, «IC-7610 (automātiski)», pats atrod pareizo ceļu.
+- **KiwiSDR un tīkla SDR:** ielīmē tīmekļa lapas adresi; nesen lietotie un iecienītie uztvērēji tiek saglabāti.
+- **MAP65 un QMAP ar vairāk uztvērējiem:** RTL-SDR, Airspy, HackRF, SoapySDR un HPSDR, arī ar divām antenām. Linrad darbojas kā līdz šim. Tie seko radio pat tad, ja SDR ir pie tā IF izejas.
+- **Platjosla cilnēs** (IK0NHT): HF un 50 MHz, VHF ar transverteri, MAP65 un QMAP, katrai savi kanāli.
+- **MSKMAP, eksperimentāla:** atsevišķa programma, kas dekodē MSK144 visā SDR platumā.
+- **Profili** (DK5EW): izsaukuma signāls un lokators jau ir aizpildīti, un poga izveido profilu citam radio.
+
+## Tīkls un žurnāls
+
+- **N6NU LiveCQ:** vari sūtīt savus dekodējumus un lasīt citu. Pēc noklusējuma izslēgts.
+- **DX cluster** (IC8FAX): fonta izvēle, iestatījumi tajā pašā logā, automātisks katra QSO spots (pēc noklusējuma izslēgts).
+- **LoTW** (DD0VF, Steffen): beigu datums pēc tavas izvēles, un opcijas atveras arī no Filtriem.
+- **QRZ un Club Log** (IU8MHG, Gianni): kopā ar atslēgu nokopētās atstarpes tiek noņemtas, un atslēgu var ievadīt no jauna no izvēlnes.
+- **QSO imports no Log4OM un CQRLOG:** frekvence, diena un laiks ir pareizi. Ja jau importējāt no CQRLOG vai cita SQLite žurnāla, pirms jauna importa izdzēsiet šos QSO, citādi tie būs dubulti.
+
+## Vieglāk
+
+- CALL3.TXT ikstundas saglabāšana no apmēram 3,5 sekundēm samazinās līdz 0,3. Komandu panelis vairs netiek mērīts no jauna katrā TX sākumā un beigās. Ārpus FT8 un FT4 tiek atbrīvoti apmēram 50 MB.
+
+Šīs funkcijas ir pārbaudītas datorā, vēl ne ēterā. Ja tās lieto, pastāsti mums, kā gāja.
 
 # Kas jauns versijā 1.11.0
 
@@ -371,6 +417,47 @@ A priori dekodēšanas (atzīmētas a1…a9, q1…q3) ir visvājākās, bet arī
 
 No 50 MHz uz augšu filtrs pēc noklusējuma ir izslēgts (lodziņš «Arī no 50 MHz»). Salīdzinājuma logs rāda statistiku un ļauj aizturētās rindas rādīt ar roku (zīme **[MAN]**, nekad netiek nodota automātiskajai secībai) vai uzticēties sūtītājam uz sesijas laiku.
 
+### Kā tas darbojas, soli pa solim
+
+FT8 vai FT4 ziņojumā ir 77 biti: 29 pirmajam izsaukuma signālam, 29 otrajam un 19 pārējam (raports, lokators, RR73 un ziņojuma veids). Raidītājs pievieno 14 kontroles bitus un 83 labošanas bitus: kopā 174. Dekoders strādā šādi:
+
+1. Vispirms tas mēģina bez palīdzības. Ja izdodas, rinda parādās bez zīmes.
+2. Ja neizdodas, tas pieņem daļu ziņojuma, piemēram, abus izsaukuma signālus, it kā tā būtu saņemta nevainojami, un meklē tikai pārējo.
+3. Tas pārbauda rezultātu: tam jāsaskan ar signālu un 14 kontroles bitiem. Ja nesaskan, nekas neparādās. Pārbaude tomēr var kļūdīties: nejauši iziet viens mēģinājums no 16 384, un mēģinājumu ir daudz. No turienes rodas nepatiesās rindas.
+4. Ja pārbaude izdodas, rinda parādās ar izmantotās palīdzības zīmi.
+
+| AP | Pieņemtie biti | Nolasāmie biti |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | neviens: tikai pārbauda, vai šis ziņojums ir |
+
+Pēc WSJT-X autoru teiktā, AP dod līdz 4 dB, ar nedaudz vairāk nepatiesu dekodējumu. **a7** un **a8** darbojas citādi: tie salīdzina signālu ar pilnu ziņojumu sarakstu un patur līdzīgāko.
+
+### Kādu palīdzību tas izmēģina katrā QSO brīdī
+
+Tas atkarīgs no izvēlētā ziņojuma (Tx1…Tx6), jo pēc tā dekoders zina, kāda atbilde gaidāma:
+
+| Izvēlētais ziņojums | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 un a6 vajag DX izsaukuma signālu tā laukā. a7, a8 un a9 ir savi noteikumi, tie ir zīmju tabulā.
+
+### Kad AP nevar palīdzēt
+
+- **DX lauks ir tukšs vai nepareizs.** Tukšs: a3…a6 netiek mēģināti. Nepareizs: dekoders meklē ne to staciju, un nepatiesa rinda nestu tieši šo signālu. Pēc QSO beigām notīri lauku.
+- **Tālu no tavas frekvences.** a3…a6 meklē tikai pie tavas RX frekvences (FT8 arī TX): ja DX ir pārvietojies, pārvietojies arī tu.
+- **Ieslēgt AP izslēgts** vai salikti izsaukuma signāli: ar WSJT-X dekoderu daļa palīdzības netiek mēģināta.
+
+### Kā vērtēt AP rindu
+
+Skaties uz **nolasīto** daļu, nevis pieņemto: rindā «IC8TEM K1ABC R-15 a3» dekoders nolasīja tikai «R-15». Uzticies, ja stacija tur jau bija ar līdzīgu frekvenci un DT un ja ziņojums ir tas, ko gaidi šajā QSO brīdī. Šaubies par nekad nedzirdētu signālu, lokatoru, kas neatbilst valstij, vai dīvainu DT. Ja šaubies, pagaidi vēl vienu periodu: īsts ziņojums parasti atkārtojas, nepatiess gandrīz nekad.
+
 ### Ko nozīmē katra zīme
 
 Zīme pasaka, **ko dekoders pieņēma kā zināmu**: šo ziņojuma daļu tas nenolasīja no signāla, bet pieņēma. Pārējo («???») tas tiešām nolasīja. Jo vairāk daļu pieņemts kā zināmas, jo vairāk vāju signālu iznāk, bet jo vieglāk rinda var būt kļūdaina.
@@ -425,7 +512,7 @@ Krāsas ir kā JTDX: **krāsa vienmēr attiecas uz visu rindu**.
 - **Teksts** pasaka ziņojuma veidu: CQ melns, ziņojumi tev sarkani un treknrakstā, tava DX rindas ar citiem pelēkas.
 - **Fons** pasaka, kas ir jauns: DXCC, kvadrāts, prefikss, izsaukuma signāls, arī «joslā» vai «joslu grupā».
 - **Jau nostrādāti**: pārsvītroti.
-- Krāsas lieto tikai rindām, ar kurām strādāt (CQ, 73, kas tevi sauc), lai izvairītos no «arlekīna» efekta.
+- Krāsas lieto visām rindām, arī raportiem, RRR un RR73.
 
 Prioritāšu secību un krāsas maina izvēlnē **Iestatījumi › Krāsas**, visām joslām vai pa grupām (HF, VHF, UHF, Up).
 
@@ -758,6 +845,6 @@ NBMODES-IC8TEM ir **IC8TEM** brīvā programmatūra (GPL-3.0), kas balstās uz:
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK
 
 un visiem radioamatieriem, kas izmēģina testa versijas un sūta savus žurnālus.

@@ -69,9 +69,12 @@ namespace nbm
     // Windows della porta [USB 2] della radio (collegata adesso? con quale driver?). Solo lettura, SetupAPI (Windows 7).
     d3xx::UsbDriver usbDriverInWindows (QString * services)
     {
-      // voce 596, solo per test_nbm_icom_d3xx: il driver che Windows darebbe alla radio
+      // voce 596, solo per le prove: il driver che Windows darebbe alla radio. Voce 833: «-» = non la vede, «?» = senza driver
       if (qEnvironmentVariableIsSet ("NBM_TEST_USB_DRIVER"))
-        return d3xx::usbDriverOf (true, {qEnvironmentVariable ("NBM_TEST_USB_DRIVER")});
+        {
+          auto const fake = qEnvironmentVariable ("NBM_TEST_USB_DRIVER");
+          return d3xx::usbDriverOf (fake != QLatin1String ("-"), fake == QLatin1String ("?") ? QStringList {} : QStringList {fake});
+        }
       QStringList found;
       bool present = false;
       HDEVINFO const set = SetupDiGetClassDevsW (nullptr, L"USB", nullptr, DIGCF_PRESENT | DIGCF_ALLCLASSES);
@@ -161,7 +164,8 @@ namespace nbm
         // la FTD3XXWU.dll inclusa non vede la radio e la FTD3XX.dll classica manca o e' dell'altra larghezza: si dice
         // cosa manca (col driver del pacchetto Icom serve proprio la FTD3XX.dll)
         if (!n && usingWu_ && !failure_.isEmpty ())
-          return fail (failure_ + QLatin1Char (' ') + (usb == d3xx::UsbDriver::NotSeen || usb == d3xx::UsbDriver::NoDriver
+          // voce 833: senza driver la prima cosa da fare e' quella, la DLL viene dopo
+          return fail (usb == d3xx::UsbDriver::NoDriver ? d3xx::noDeviceMessage (usb) + QLatin1Char ('\n') + failure_ : failure_ + QLatin1Char (' ') + (usb == d3xx::UsbDriver::NotSeen
             ? d3xx::noDeviceMessage (usb)
             : QCoreApplication::translate ("nbm::SdrAudioInput", "The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed.")));
         if (!n) return fail (d3xx::noDeviceMessage (usb));
@@ -605,6 +609,11 @@ namespace nbm
       std::thread thread_;
     };
   }
+
+#if defined (Q_OS_WIN)
+  // voce 833: anche per il motore «IC-7610 (automatico)»
+  d3xx::UsbDriver icomUsbDriver (QString * services) {return usbDriverInWindows (services);}
+#endif
 
   std::unique_ptr<IqBackend> makeIcomD3xxBackend ()
   {

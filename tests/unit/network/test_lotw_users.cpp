@@ -256,6 +256,75 @@ private Q_SLOTS:
     QVERIFY (!users.user ("K9ZZZ"));
   }
 
+  // IC8TEM-Claude (29/12, voce 827, DD0VF): giorni, «oppure dal» e la data limite «fino al»
+  void date_window_data ()
+  {
+    QTest::addColumn<bool> ("sinceOn");
+    QTest::addColumn<QDate> ("since");
+    QTest::addColumn<bool> ("untilOn");
+    QTest::addColumn<QDate> ("until");
+    QTest::addColumn<QString> ("counted");   // giorni fa dei caricamenti che contano, fra 0, 10, 100, 365, 366, 4000
+    QDate const today {2026, 12, 29};
+    QDate const none;
+    QTest::newRow ("solo giorni") << false << none << false << none << "0 10 100 365";
+    QTest::newRow ("dal, passata") << true << today.addDays (-100) << false << none << "0 10 100";
+    QTest::newRow ("dal, oggi") << true << today << false << none << "0";
+    QTest::newRow ("dal, futura: solo chi carica oggi, come prima") << true << QDate {2030, 1, 1} << false << none << "0";
+    QTest::newRow ("dal, non valida: i giorni") << true << none << false << none << "0 10 100 365";
+    QTest::newRow ("fino al spenta: i giorni") << false << none << false << QDate {2030, 1, 1} << "0 10 100 365";
+    QTest::newRow ("fino al, futura: tutto l'elenco") << false << none << true << QDate {2030, 1, 1} << "0 10 100 365 366 4000";
+    QTest::newRow ("fino al, oggi") << false << none << true << today << "0 10 100 365 366 4000";
+    QTest::newRow ("fino al, passata") << false << none << true << today.addDays (-100) << "100 365 366 4000";
+    QTest::newRow ("fino al, non valida: i giorni") << false << none << true << none << "0 10 100 365";
+    QTest::newRow ("fino al, non valida: resta dal") << true << today.addDays (-10) << true << none << "0 10";
+    QTest::newRow ("dal e fino al futura") << true << QDate {2025, 12, 1} << true << QDate {2030, 1, 1} << "0 10 100 365 366";
+    QTest::newRow ("dal e fino al, estremi compresi") << true << today.addDays (-366) << true << today.addDays (-10) << "10 100 365 366";
+    QTest::newRow ("dal e fino al scambiate") << true << today.addDays (-10) << true << today.addDays (-366) << "10 100 365 366";
+    QTest::newRow ("dal futura e fino al futura: conta solo la fine") << true << QDate {2028, 1, 1} << true << QDate {2030, 1, 1} << "0 10 100 365 366 4000";
+    QTest::newRow ("dal futura e fino al passata, scambiate") << true << QDate {2030, 1, 1} << true << today.addDays (-100) << "0 10 100";
+    QTest::newRow ("dal spenta non conta") << false << today.addDays (-10) << true << today << "0 10 100 365 366 4000";
+    QTest::newRow ("dal non valida con fino al") << true << none << true << today << "0 10 100 365 366 4000";
+  }
+
+  void date_window ()
+  {
+    QFETCH (bool, sinceOn);
+    QFETCH (QDate, since);
+    QFETCH (bool, untilOn);
+    QFETCH (QDate, until);
+    QFETCH (QString, counted);
+    QDate const today {2026, 12, 29};
+    auto const w = nbm::lotwWindow (365, sinceOn, since, untilOn, until, today);
+    QStringList got;
+    for (int ago : {0, 10, 100, 365, 366, 4000}) if (nbm::lotwCounts (today.addDays (-ago), today, w)) got << QString::number (ago);
+    QCOMPARE (got.join (' '), counted);
+    QVERIFY (!nbm::lotwCounts (today.addDays (1), today, w));   // un caricamento nel futuro non conta mai
+    QVERIFY (!nbm::lotwCounts (QDate {}, today, w));
+  }
+
+  // la stessa regola nell'elenco vero, e il ritorno ai giorni
+  void date_window_in_the_list ()
+  {
+    QTemporaryDir directory;
+    QVERIFY (directory.isValid ());
+    auto const path = directory.filePath ("users.csv");
+    auto const day = utc_today ();
+    QVERIFY (write_csv (path, record ("RECENT", day.addDays (-2)) + record ("OLD", day.addDays (-3000))));
+    QNetworkAccessManager network;
+    LotWUsers users {&network};
+    QSignalSpy finished {&users, &LotWUsers::load_finished};
+    users.set_local_file_path (path);
+    users.load ({}, false);
+    QTRY_COMPARE (finished.size (), 1);
+    QVERIFY (users.user ("RECENT") && !users.user ("OLD"));   // di serie 365 giorni
+    users.set_window (nbm::lotwWindow (365, false, {}, true, day.addYears (3), day));
+    QVERIFY (users.user ("RECENT") && users.user ("OLD") && !users.user ("ABSENT"));
+    users.set_window (nbm::lotwWindow (365, false, {}, true, day.addDays (-1000), day));
+    QVERIFY (!users.user ("RECENT") && users.user ("OLD"));
+    users.set_age_constraint (30);
+    QVERIFY (users.user ("RECENT") && !users.user ("OLD"));
+  }
+
   void upload_age_requires_valid_past_activity ()
   {
     for (int attempt = 0; attempt < 3; ++attempt)

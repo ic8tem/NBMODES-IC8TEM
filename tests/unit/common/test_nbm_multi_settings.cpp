@@ -98,6 +98,42 @@ private slots:
     QVERIFY (ms.exit ());                                // la chiusura dopo e' una chiusura
   }
 
+  // IC8TEM-Claude (29/12, voce 825, DK5EW: profili per IC-9700 e FTDX-10): i nomi come li scrive un operatore
+  void radioNames ()
+  {
+    using nbm::fullprof::toStore;
+    QStringList const typed {"IC9700", "IC-9700", "IC 9700", "FTDX10", "FTDX-10", "FT DX 10, casa", "IC-9700 & FTDX-10", "IC9700:1", "FTDX10 [B] 100%"};
+    {
+      MultiSettings ms {QString {}, ini_};
+      int k {0};
+      for (auto const& n : typed)
+        {
+          QVERIFY2 (ms.name_problem (n).isEmpty (), qPrintable (n));
+          ms.settings ()->setValue ("Configuration/CATSerialPort", QString {"COM%1"}.arg (200 + k++));   // ognuno la sua porta
+          QVERIFY2 (ms.copy_configuration (toStore (n)), qPrintable (n));
+        }
+      for (auto const * used : {"ic9700", " IC-9700 ", "ftdx-10", "contest", "default"})
+        QCOMPARE (ms.name_problem (used), QStringLiteral ("used"));
+      for (auto const * bad : {"IC9700/FTDX10", "IC9700\\1"}) QCOMPARE (ms.name_problem (bad), QStringLiteral ("chars"));
+      QCOMPARE (ms.name_problem ("  "), QStringLiteral ("name"));
+      QVERIFY (ms.name_problem ("ic-9700", "IC-9700").isEmpty ());      // rinomina: solo le maiuscole
+      QVERIFY (ms.rename_configuration ("IC-9700", "ic-9700"));
+      QVERIFY (ms.remove_configuration ("FTDX10"));                     // e «FTDX-10» resta
+      ms.settings ()->sync ();
+    }
+    MultiSettings ms {QString {}, ini_};                                // riaperto dal file
+    auto const all = ms.configurations ();
+    for (int k = 0; k < typed.size (); ++k)
+      {
+        auto const name = typed[k] == QLatin1String {"IC-9700"} ? QString {"ic-9700"} : toStore (typed[k]);
+        QCOMPARE (all.contains (name), typed[k] != QLatin1String {"FTDX10"});
+        if (!all.contains (name)) continue;
+        QCOMPARE (ms.configuration_value (name, "Configuration/CATSerialPort").toString (), QString {"COM%1"}.arg (200 + k));
+        QCOMPARE (ms.configuration_value (name, "Configuration/MyCall").toString (), QStringLiteral ("K1ABC"));
+      }
+    QCOMPARE (all.size (), typed.size () + 2);                          // meno uno, piu' Default, Contest e Terza
+  }
+
   void refusedSwitch ()
   {
     MultiSettings ms {QString {}, ini_};

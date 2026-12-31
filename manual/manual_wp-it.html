@@ -856,14 +856,16 @@ non si è ancora sentito usa i <strong>Ricercati</strong>.</li>
 </ul>
 <p>Lo stato si ricava dal locatore, come nel log, e vale solo per le
 stazioni USA; Alaska (AK) e Hawaii (HI) sono stati come gli altri. Se il
-quadrato cade in più stati (EM28 è a metà fra Kansas e Missouri) lo
-stato non è sicuro e la Caccia non chiama per quel motivo. Undici sigle
-non hanno nessun quadrato tutto loro e quindi non si possono cacciare
-come stato: CT, DC, DE, IN, MA, MD, MS, NH, NJ, VT, WV. Per quelle
-scrivi i quadrati (per esempio <code>FM29, FN20</code> per il New
-Jersey). «Nuovo» vuol dire la stessa cosa dei colori dello stato nuovo e
-del quadrato nuovo in Attività di banda, compresa la scelta «per modo»
-delle notifiche.</p>
+quadrato cade in più stati (EM28 è a metà fra Kansas e Missouri) dalla
+1.18.0 NBMODES guarda il locatore di quella stazione in CALL3: se sta
+nello stesso quadrato vale il suo stato (giusto circa 98 volte su 100).
+Se CALL3 non basta lo stato non è sicuro e la Caccia non chiama per quel
+motivo. Undici sigle non hanno nessun quadrato tutto loro, e quindi si
+riconoscono solo con CALL3: CT, DC, DE, IN, MA, MD, MS, NH, NJ, VT, WV.
+Per non perderne nessuna scrivi i quadrati (per esempio
+<code>FM29, FN20</code> per il New Jersey). «Nuovo» vuol dire la stessa
+cosa dei colori dello stato nuovo e del quadrato nuovo in Attività di
+banda, compresa la scelta «per modo» delle notifiche.</p>
 <p>Ordine: coda, chi mi chiama, DXCC nuovo, stato o quadrato nuovo,
 elenco, tutto il resto. SNR minimo, continenti, filtri, limiti e «mai
 due volte sulla banda» valgono come sempre.</p>

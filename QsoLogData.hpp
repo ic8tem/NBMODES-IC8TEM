@@ -17,6 +17,7 @@ struct QsoLogData
   QDateTime dateTimeOn;
   QDateTime dateTimeOff;
   Radio::Frequency dialFreq {0};
+  Radio::Frequency nbmDialRx {0};   // voce 838: dial RX alla richiesta di log, senza audio
   bool noSuffix {false};
   QString xSent;
   QString xRcvd;

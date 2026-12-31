@@ -595,7 +595,7 @@ void MainWindow::nbmV655Check (QString const& file)
           auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuWfLines"));
           int choices = 0;
           if (m) for (auto * a : m->actions ()) choices += a->isCheckable () && a->isVisible ();
-          check (where + QStringLiteral (", ☰ › Vista"), m && choices == 7   /* 7 dalla voce 737: i nominativi */ && m->menuAction ()->isVisible () && ui->menuView->actions ().contains (m->menuAction ()),
+          check (where + QStringLiteral (", ☰ › Vista"), m && choices == 8   /* 7 dalla voce 737: i nominativi; 8 dalla 848: la scala */ && m->menuAction ()->isVisible () && ui->menuView->actions ().contains (m->menuAction ()),
                  QStringLiteral ("%1 scelte in «%2»").arg (choices).arg (m ? m->title () : QString {}));
           auto * b = m_wideGraph->findChild<QPushButton *> (QStringLiteral ("nbmSpectrumLook"));
           auto const bad = buttonLook ();
@@ -686,14 +686,16 @@ void MainWindow::nbmV655Check (QString const& file)
       // foto della finestra aperta da un'azione, anche modale: la scatta un timer partito prima, che poi la chiude
       auto window = [=] (QString const& name, std::function<void ()> const& open) {
           auto const before = QApplication::topLevelWidgets ();
+          // voce 839: le impostazioni del cluster stanno nella finestra Telnet, che non e' un QDialog
+          auto isWindow = [] (QWidget * t) {return qobject_cast<QDialog *> (t) || t->objectName () == QLatin1String ("nbmTelnetWindow");};
           auto photo = [=] {
               QWidget * w = QApplication::activeModalWidget ();
               if (!w)
                 for (auto * t : QApplication::topLevelWidgets ())
-                  if (t != this && t != m_wideGraph.data () && t != m_nbmHeardWin && t->isVisible () && qobject_cast<QDialog *> (t) && !before.contains (t)) w = t;
+                  if (t != this && t != m_wideGraph.data () && t != m_nbmHeardWin && t->isVisible () && isWindow (t) && !before.contains (t)) w = t;
               if (!w)   // finestra che esisteva gia' ed e' tornata a vista
                 for (auto * t : QApplication::topLevelWidgets ())
-                  if (t != this && t != m_wideGraph.data () && t->isVisible () && qobject_cast<QDialog *> (t)) w = t;
+                  if (t != this && t != m_wideGraph.data () && t->isVisible () && isWindow (t)) w = t;
               check (name, w != nullptr, w ? QStringLiteral ("«%1» %2x%3, minimo %4x%5").arg (w->windowTitle ()).arg (w->width ()).arg (w->height ())
                                                  .arg (w->minimumSizeHint ().width ()).arg (w->minimumSizeHint ().height ()) : QStringLiteral ("non si e' aperta"));
               if (!w) return;

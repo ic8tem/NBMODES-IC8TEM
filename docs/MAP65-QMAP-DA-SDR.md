@@ -14,12 +14,45 @@ aperto usa quello scelto nella finestra.
 segnali Q65 e JT65 generati, motore vero di NBMODES, rete vera, programmi veri. Lo si è fatto solo su Windows a 64 bit; sugli
 altri sistemi il codice è lo stesso, ma la prova la devono fare i tester.
 
+## Voce 813 (29/12): più ricevitori, finestra all'avvio, due polarizzazioni
+
+IC8TEM: «voglio implementare quanti più sdr in map65 e qmap», «sia in map65, sia in qmap deve partire un popup con la fonte scelta e
+l'assegnazione della polarizzazione», «devi mantenere la compatibilità con linrad».
+
+- **Ricevitori nuovi**: RTL-SDR, Airspy R2 e Mini, Airspy HF+ e HackRF con la libreria del produttore; SoapySDR (Lime, Pluto, USRP, bladeRF);
+  HPSDR protocollo 1 (Hermes-Lite 2, ANAN, Red Pitaya). Le librerie si caricano se ci sono: nei pacchetti non entra niente di nuovo.
+- **Due canali** sullo stesso orologio: RSPduo, SoapySDR, HPSDR, scheda audio a 4 ingressi. Escono nel formato di Linrad a due ricevitori
+  (`userx_no` = -2, 87 campioni per pacchetto, un solo guadagno per i due). Il flusso a un canale non è cambiato.
+- **Finestra all'avvio** (`widgets/NbmIqSource.*`), uguale nei due programmi. Di serie è la rete, cioè Linrad: Start e si parte come prima.
+  `--no-popup` la salta, per le prove.
+- **Senza NBMODES aperto** il ricevitore lo tiene `nbmodes --iq-source` (`Audio/NbmIqSourceServer.*`), senza finestre: uno solo per i due
+  programmi, sulle porte 50024 (QMAP) e 50025 (MAP65), chiuso 3 secondi dopo l'ultimo programma. NBMODES resta su 50004 e 50005.
+- **Polarizzazione in ricezione** (`Network/LinradPolarization.hpp`): MAP65 può scambiare i due canali, QMAP prende il primo, il secondo, la
+  somma o la differenza. Vale anche per Linrad a due canali. I pacchetti a un canale passano intatti.
+- **ExtIO**: regolazioni conservate da NBMODES (un file per DLL), attenuatore, guadagno e AGC dalla nostra finestra se la DLL li offre, errori
+  della DLL nella nostra finestra, DLL a 64 bit fuori dal processo con `nbm-extio64.exe`.
+
+**Nessun ricevitore vero collegato**, nemmeno qui: solo librerie, schede e server finti. Da provare coi tester:
+
+1. Ogni ricevitore nuovo: si apre, frequenza di una stazione nota, livello del rumore, cavo staccato e riattaccato.
+2. **HPSDR**: il verso dello spettro. Viene da descrizioni pubbliche, non da una scheda vera. Le uscite dei filtri N2ADR della Hermes-Lite 2
+   restano a 0, perché possono comandare un lineare: guardare se così si riceve bene.
+3. **RSPduo** e due antenne vere, con «Find Delta Phi». Con SoapySDR e Red Pitaya la fase è stabile solo se i due ingressi hanno lo stesso
+   oscillatore, e NBMODES non può saperlo: sulla Red Pitaya può cambiare a ogni cambio di frequenza.
+4. **RTL-SDR Blog V4**: può volere la librtlsdr del suo produttore.
+5. PC con 2 core: togliere campioni costa sul PC di prova (i7-7700) il 3 % di un core a 2,5 MS/s e il 13,5 % a 10 MS/s.
+6. **Bias-tee**: NBMODES non lo accende mai. Rifiuta gli argomenti SoapySDR che lo nominano, e delle DLL ExtIO non conserva né rimette le
+   regolazioni la cui descrizione parla di «bias» o di alimentazione dell'antenna. Se una DLL lo riaccende da sé, o se un altro programma
+   lo ha lasciato acceso su una RTL-SDR, NBMODES non lo tocca.
+7. Compilazione su Linux, Mac e Windows a 32 bit prima di pubblicare: il popup è in comune fra MAP65 e QMAP, quindi se non si compila si
+   ferma il pacchetto, e saltare QMAP non basta.
+
 ## La tabella vera
 
 | Ricevitore | Windows 64 bit (provato) | Windows 32 bit (da provare) | Linux (da provare) | macOS (da provare) |
 |---|---|---|---|---|
 | **SDRplay** (tutta la famiglia RSP) | MAP65 sì, QMAP sì. Serve la API SDRplay 3.x | MAP65 sì, QMAP sì, con la API a 32 bit | MAP65 sì, QMAP sì, con la API 3.x per Linux | MAP65 sì, QMAP sì, con la API 3.x per Mac |
-| **DLL ExtIO** | MAP65 sì, QMAP sì. DLL a 64 bit diretta, a 32 bit col ponte `nbm-extio32.exe` | MAP65 sì, QMAP sì, DLL a 32 bit diretta | no: le ExtIO sono DLL di Windows | no |
+| **DLL ExtIO** | MAP65 sì, QMAP sì. DLL a 64 bit col ponte `nbm-extio64.exe`, a 32 bit con `nbm-extio32.exe` | MAP65 sì, QMAP sì, DLL a 32 bit col ponte | no: le ExtIO sono DLL di Windows | no |
 | **IC-7610** ([USB 2]) | MAP65 sì, QMAP sì. Serve il pacchetto USB I/Q di Icom | MAP65 sì, QMAP sì, stesso pacchetto | MAP65 sì, QMAP sì, solo PC x86_64 | MAP65 sì, QMAP sì, con la libreria del sito FTDI |
 | **TCI** (SunSDR, ExpertSDR) | MAP65 sì, QMAP sì | MAP65 sì, QMAP sì | MAP65 sì, QMAP sì | MAP65 sì, QMAP sì |
 
@@ -118,6 +151,32 @@ NBMODES anche l'oscillatore della finestra (voce 636): con quello dell'altro ric
 NBMODES trasmette, a MAP65 e QMAP arriva silenzio al posto del proprio segnale, anche col transverter scritto solo nella finestra
 (voce 635).
 
+## L'SDR sull'uscita IF della radio (voce 821)
+
+IC8TEM, 29/12: «dove usi una EXTIO che si collega ad un SDR che viene dichiarato come sintonizzato sulla IF della radio, questo lo
+accerti nel popup iniziale», e «lo stesso si muoverà con la sintonia della radio: non creiamo imbarazzi, ma seguiamo senza fare
+intoppi».
+
+Si sceglie con «Il ricevitore è collegato a»: antenna o transverter, oppure uscita IF della radio, con la IF in MHz e lo spettro
+invertito. La risposta vale per quella DLL o quel ricevitore e non si chiede più (`NbmSource/IfTap/*` e `NBM/Map65/IfTap/*`).
+
+- **L'SDR sta fermo sulla IF** e non va mai sulla banda. La frequenza al centro è quella della radio, dal CAT, col transverter e la
+  correzione Doppler. Conti in `Audio/NbmIfTap.hpp`.
+- **La radio si sposta di poco** (2-5 kHz, secondo il campionamento): il centro resta e lo scarto si recupera da solo. **Di più**: centro
+  nuovo subito, al massimo quattro volte al secondo. MAP65 e QMAP mettono a silenzio quello che avevano già ricevuto in quel periodo, che
+  era di un'altra frequenza (`Network/LinradCentre.hpp`). Con Linrad non cambia niente.
+- **Che cosa si accerta**: dove sta davvero il ricevitore, se lo dice (`GetHWLO` delle DLL), se la IF ci sta dentro, se la radio risponde.
+  **Che cosa no**: dove va il cavo e se lo spettro è invertito. La finestra lo scrive.
+- **La radio non risponde**: si continua con l'ultima frequenza e si scrive nella finestra. Qui, al contrario dell'IC-7610, l'invio non si
+  ferma: MAP65 può mandare a PSK Reporter spot sbagliati finché il CAT non torna.
+- **Senza NBMODES** la frequenza della radio si scrive a mano nel popup, e la trasmissione non si vede.
+- Ricezione principale, secondo canale e banda larga dallo stesso SDR si spengono finché MAP65 o QMAP è aperto: lo sposterebbero.
+- **Limite**: la frequenza arriva dal CAT, fino a circa un secondo dopo. L'I/Q di quel momento ha ancora la frequenza di prima.
+
+Da provare con una radio e un SDR veri: stazione nota al suo posto, verso dello spettro, manopola girata a metà periodo.
+
+## L'IC-7610 e il CAT
+
 Dove sta l'IC-7610 NBMODES lo sa solo dal CAT. Finché la radio non risponde NBMODES non manda niente a MAP65 e QMAP e la finestra lo
 dice in rosso: MAP65 segnala da solo a PSK Reporter, di serie, e gli spot uscirebbero sulla frequenza sbagliata (è la regola della
 voce 579). Il ricevitore resta aperto e l'invio riparte da solo quando la radio risponde. Con la radio «None» vale la frequenza
@@ -135,11 +194,12 @@ Non c'è niente da scegliere: NBMODES guarda la DLL e decide da solo.
 - La DLL si apre e si chiude in secondo piano, anche quella a 64 bit: la ricezione di NBMODES non aspetta. Se dopo 30 secondi non
   ha risposto NBMODES lo dice.
 - Se NBMODES si chiude, il ponte si chiude da solo entro mezzo secondo (al massimo 4 secondi se la DLL è bloccata).
-- Una DLL **a 64 bit** che si blocca resta bloccata dentro NBMODES: per riaprirla si riavvia NBMODES. Col ponte non serve.
+- Una DLL **a 64 bit** ha dal 29/12 (voce 813) il suo ponte, `extio64\nbm-extio64.exe`. Se manca o non parte la DLL si apre dentro
+  NBMODES, come prima: se allora si blocca, per riaprirla si riavvia NBMODES.
 - A 2 MS/s il ponte usa meno dell'1 % di un core (i7-7700) e 7 MB di RAM. In prova nessun campione perso o fuori posto.
 - Formati: interi a 8, 16, 24 e 32 bit e virgola mobile a 32 bit. I tipi 1, 2 e 4 (le ExtIO che usano la scheda audio) no: per quelle
   si sceglie «Scheda audio stereo».
-- Le regolazioni fatte nella finestra della DLL le salva la DLL, se lo sa fare: NBMODES non le conserva.
+- Le regolazioni della DLL le conserva NBMODES (voce 813), se la DLL le sa dare con `ExtIoGetSetting`.
 - È un programma piccolo e senza firma: un antivirus può bloccarlo. NBMODES in quel caso dice che il ponte non è partito.
 
 ## Quando si apre il ricevitore
@@ -204,9 +264,9 @@ da altre compilazioni; CPU media in percentuale di un solo core.
 **PC con 2 core e 4 GB: un programma alla volta.** Un processore di 10 anni fa fa lo stesso lavoro nel doppio del tempo o più: è un conto,
 non una prova fatta su quel PC.
 
-## Due polarizzazioni con l'RSPduo (solo valutata)
+## Due polarizzazioni con l'RSPduo (FATTA con la voce 813)
 
-Si può fare. L'RSPduo in «dual tuner» dà due flussi sullo stesso orologio, fino a 2 MS/s per ricevitore, e MAP65 sa già leggere due
+Questa era la valutazione, prima di farla. L'RSPduo in «dual tuner» dà due flussi sullo stesso orologio, fino a 2 MS/s per ricevitore, e MAP65 sa già leggere due
 ricevitori dalla rete di Linrad e trovare la fase («Find Delta Phi»). Mancano: il modo doppio nel motore SDRplay, un secondo flusso
 fino all'uscita I/Q (stesso guadagno per i due canali) e una casella nella finestra; QMAP deve continuare a riceverne uno solo.
 Stima: 2-3 giorni di lavoro, più la prova con un RSPduo e un'antenna a due polarizzazioni.

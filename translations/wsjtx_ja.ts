@@ -2789,8 +2789,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>第2の FSK441 デコーダ(N)、オプション、既定はオフ。同じ音声で MSHV の後に動作し、周期中で最も静かな1秒の雑音を基準に、4つのトーンだけでピングを探します。広帯域のクリックは捨てられます。CPU: 最近の PC で 30 秒周期あたり約 20 ms、古い PC ではその数倍。これだけが見つけた行には (N) の印が付きます: 表示とログはされますが、自動シーケンスを進めず、DX を受信したとはみなされません。</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>第2の FSK441 デコーダ(N)、既定はオン。同じ音声で MSHV の後に動作し、周期中で最も静かな1秒の雑音を基準に、4つのトーンだけでピングを探します。広帯域のクリックは捨てられます。CPU: 最近の PC で 30 秒周期あたり約 20 ms、古い PC ではその数倍。これだけが見つけた行には (N) の印が付きます: 表示とログはされますが、自動シーケンスを進めず、DX を受信したとはみなされません。</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -3429,6 +3429,88 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO は TQSL が署名し、まとめて送られます。多くても 30 分に 1 回です。失敗すると警告が出て、QSO は待ち行列に残ります</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound が FT8 の呼び出し周波数にあるとき警告する</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound または SuperHound がオンで、無線機が通常の FT8 呼び出し周波数(例: 14.074 MHz)にあるとき、一度だけメッセージで知らせます。自動では何も変更しません。</translation>
+    </message>
+    <message>
+        <source>until</source>
+        <translation>次の日付まで</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>LoTWへの最終アップロードがこの日付以前のコールサインをLoTWユーザーとみなします（日数欄は無視されます）。未来の日付（例：01/01/2030）にすると、古いアップロードでもLoTWリストのすべてのコールサインが対象です。「または次の日付以降」と併用すると、2つの日付の間のアップロードだけが対象です。</translation>
+    </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>バンド欄から開く周波数一覧のフォント。右のボタンでプログラムのフォントに戻ります。</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>プログラムと同じ</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>周波数一覧のフォント</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>周波数一覧のフォント:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>周波数一覧の配置:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>右揃え</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>左揃え</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>中央揃え</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>バンド欄から開く周波数一覧で行を配置する位置。</translation>
+    </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>バンドと TX 制限</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>トランスバーターと校正</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>モード:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>全モード</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>このバンドの行だけを表示します。他の行はリストに残ります。</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>このモードの行と全モード共通の行だけを表示します。他の行はリストに残ります。</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>オフにしたバンドは、バンド列、コンパクト列のバンドリスト、MSHV 配置から消えます。その周波数は運用周波数のリストに残ります。表示 › モードとバンドのボタン と同じ設定です。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3932,6 +4014,14 @@ Error: %2 - %3</source>
     <message>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; は %1 かもしれません (%2 Hz で %3 に全体を受信)。周波数からの推測にすぎず、呼び出しやログには使いません。</translation>
+    </message>
+    <message>
+        <source>locator?</source>
+        <translation>ロケーター?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ ロケーター?: このロケーターはコールサインの国から遠く離れているため、この行はおそらく誤デコードです。印を付けるだけで、削除はしません。新しいグリッドとして数えず、PSK Reporter にも送らず、自動応答もしません。クリックすれば応答できます。同じロケーターで再び受信されると、印は消えます。</translation>
     </message>
 </context>
 <context>
@@ -11985,33 +12075,6 @@ NBMODESのログに取り込み: %3
         <translation>コマンド (例: sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: 設定</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port、例: dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>サーバーを追加…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>サーバーを追加</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:port</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
@@ -12026,83 +12089,10 @@ NBMODESのログに取り込み: %3
         <translation>コールサイン</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>システムのキーチェーンにのみ保存され、設定ファイルには保存されません。</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>システムのキーチェーンが見つかりません: パスワードはこのセッションのみ有効で、設定ファイルには書き込まれません。</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>システムのキーチェーン内</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>このセッションのみ (保存しない)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>使用中のプロファイルのコールサイン</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>コールサインの後ろの番号です(例: %1 なら 2)。このクラスターで別のプログラムが同じコールサインを使っている場合だけ必要です。</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>パスワード</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>起動時のコマンド</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>自動再接続</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>最初のサーバーが応答しない場合の予備サーバー</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>DXSummit へのスポットを有効にする</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>デコードの右クリックメニューに「DXSummit にスポット…」を追加します。スポットは確認した後にのみ dxsummit.fi に送信されます。</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>接続テスト</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>テスト中…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 が応答しました</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -22503,8 +22493,8 @@ HOT A %5° · HOT B %6° · オフセット %7° · 仰角 %8°
         <translation>FSK441: 第2デコーダ(N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>第2の FSK441 デコーダ(N)、オプション、既定はオフ</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>第2の FSK441 デコーダ(N)、既定はオン</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -23535,10 +23525,6 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>未接続です。NBMODESが自動で再試行します。その間、黄色の下線はPSK Reporterからのみ届きます</translation>
     </message>
     <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>最初のサーバーで2回失敗すると予備を使います。最初のサーバーは15分ごとに再試行しますが、送信中は行いません。</translation>
-    </message>
-    <message>
         <source>paused below 144 MHz</source>
         <translation>144 MHz未満では一時停止</translation>
     </message>
@@ -23559,8 +23545,8 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>航空機の計算は144 MHz以上で動作し、QO-100では動きません: このバンドでは送るウィンドウがありません。</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>SDRからMAP65 / QMAP…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>SDRからMAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -23973,6 +23959,191 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>メールソフトがありません: パッケージを ic8tem@gmail.com に送ってください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound が FT8 の呼び出し周波数にあるとき警告する</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound または SuperHound がオンで、無線機が通常の FT8 呼び出し周波数(例: 14.074 MHz)にあるとき、一度だけメッセージで知らせます。自動では何も変更しません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 が FT8 の呼び出し周波数にあります</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 がオンで、無線機は通常の FT8 呼び出し周波数 %2 MHz にあります。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>Fox/Hound モードの DXペディションは通常ほかの周波数で運用します: 発表された周波数を確認してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>%1 MHz へ移動</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>%1 をオフにする</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>今後は警告しない</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>DXペディション(Fox/Hound) メニューまたは設定で再びオンにできます</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO・グリッドカウンター…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 グリッド</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 グリッド</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>全モード: %1 QSO、%2 グリッド</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>%1 UTC から</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>ログ全体</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>グリッドは最初の4文字で数えます。JO32cg と JO32 は同じグリッドです。</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>クリック: 開始日時、オン/オフ</translation>
+    </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook の API キー…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (自動: NBMODES がドライバーを自分で探します。ファイルまたは DLL は空欄でかまいません)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTWオプション…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>別の無線機用のプロファイル…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>このプロファイルで変わるのはコールサインとグリッドロケーターだけです。無線機と音声の設定は同じままです。</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>プロファイル %1 にはすでにこのコールサインとグリッドロケーターがあります。別の無線機には「%2」を押してください。</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB の RTL-SDR (「ファイルまたは DLL」にシリアル番号、空欄 = 最初に見つかったもの)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB の Airspy R2 / Mini (「ファイルまたは DLL」にシリアル番号、空欄 = 最初に見つかったもの)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB の Airspy HF+ (「ファイルまたは DLL」にシリアル番号、空欄 = 最初に見つかったもの)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB の HackRF、受信専用 (「ファイルまたは DLL」にシリアル番号、空欄 = 最初に見つかったもの)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime、Pluto、USRP、bladeRF など。「ファイルまたは DLL」にデバイス指定、例: driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR プロトコル 1 (Hermes-Lite 2、ANAN、Red Pitaya。「ファイルまたは DLL」に IP アドレス、空欄 = 自動検索)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>この周波数は無効です</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES を終了しています</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES が送信中か、送信許可がオンです。先にオフにしてください</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES は自動で呼び出す設定になっています。先にその機能をオフにしてください</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>NBMODES で選択中のコンテストでは MSK144 は使えません</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES は今はモードを変更できません</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>無線機が周波数を受け付けませんでした</translation>
+    </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (同じ無線機)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>無線機用のプロファイルに変える…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>いま設定した無線機とオーディオは、次のすべてのプロファイルに適用されます: %1</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>これらはコールサインとグリッドロケーターだけを切り替えます。この無線機専用のプロファイルを作るには「%1」を押してください。ほかのプロファイルは前の無線機に戻ります。</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>このままにする</translation>
+    </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>&lt; &gt; 内のコールサインを小さく表示</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1日</translation>
     </message>
 </context>
 <context>
@@ -25553,18 +25724,18 @@ NBMODESを再インストールしてください: パッケージをダウン�
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: ユーザーが多すぎて全チャンネルが使用中です。30 秒後に再試行</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: ユーザーが多すぎて全チャンネルが使用中です</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: パスワードが拒否されたか、パスワードなしの空きチャンネルがありません(「ファイルまたは DLL」に pwd=)。30 秒後に再試行</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: パスワードが拒否されたか、パスワードなしの空きチャンネルがありません(「ファイルまたは DLL」に pwd=)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: 受信機が停止中または更新中です。30 秒後に再試行</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: 受信機が停止中または更新中です</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -25573,8 +25744,33 @@ NBMODESを再インストールしてください: パッケージをダウン�
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: 受信機の時間制限に達しました(%1)。30 秒後に再試行</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: 受信機の時間制限に達しました(%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: 受信機がデータを送らずに接続を閉じました。アドレスが拒否されている可能性があります</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: 受信機が接続を閉じました</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: %1 回試しても接続できません</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: 受信機の 1 日の制限に達しました(%1 分)。NBMODES は停止します。明日試してください。試行が多すぎるとアドレスが拒否されることがあります。</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES は自動では再試行しません。ファイル › SDR 受信ソース で OK を押してください。</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -27437,6 +27633,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <source>RX and TX lines: none, no labels either</source>
         <translation>RX・TX線: なし、ラベルもなし</translation>
+    </message>
+    <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>RX・TXマーク付き周波数目盛: 上部</translation>
     </message>
     <message>
         <source>Time: on the left</source>
@@ -30790,6 +30990,14 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
         <source>Log the dial frequency (without audio)</source>
         <translation>ダイアル周波数を記録 (音声分を除く)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Q65(全バンド)とJT65(50 MHz以上)でデコードした局を、EMEの運用状況をライブで表示するN6NUの公開ページ livecq.n6nu.org へ送信します。&lt;/p&gt;&lt;p&gt;デコードごとに、自局のコールサインとロケーター、受信したコールサインとロケーター、呼ばれていた局、周波数、モード、時刻、dB、DTを送ります。サイトでは誰でも見ることができます。&lt;/p&gt;&lt;p&gt;録音からは何も送信しません。無線機が周波数を知らせるまでも送信しません。送信はデコードと電波の送信が終わるまで待ちます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Q65とJT65のデコードをLiveCQ (N6NU) へ送信</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -31066,6 +31274,18 @@ The damaged file is kept as:
     <message>
         <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
         <translation>すでに開いているコピーのウィンドウが見えない場合は、1分待ってください: まだ起動中かもしれません。何も表示されなければ、このメッセージを閉じ、プロセス %1 を終了して (システムモニターまたは kill -9 %1) %2 をもう一度起動してください。</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>名前を入力してください。</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>この名前の %1 はすでに起動しています。別の名前を選んでください。</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>名前に \ / , : * ? &quot; &lt; &gt; | は使えません。また、末尾をドットにはできません。</translation>
     </message>
 </context>
 <context>
@@ -33025,6 +33245,14 @@ PTT は CAT 経由です。</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>これは「Test mode」トークンで、何も記録されません: 通常のトークンを作成してください</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ がキーを拒否しました (%1)。パスワードではなく、qrz.com の My Logbook、Settings にある API キーが必要です。QRZ は有料の XML 契約がある場合だけ QSO を受け付けます</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>トークンやキーを失くした場合は、clublog.org で新しいトークンを作成し、«Club Log トークン…» に入力してください</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -33475,6 +33703,32 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>ログの安全コピーを書き込めませんでした(ディスクがいっぱい?): ログは変更されていません。</translation>
+    </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>不足している米国の州を補完…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>補完できる米国の州はありません。</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>州のない %1 件の QSO で米国の州が見つかりました。ログに書き込みますか?
+
+%2
+
+%3
+ログにすでにある州は変わりません。ログのコピーを残します。</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>空欄のまま: %1(複数の州にまたがるグリッド)、%2(ロケーターなし)。</translation>
     </message>
 </context>
 <context>
@@ -34462,8 +34716,8 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>第2デコーダ(N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>第2の FSK441 デコーダ(N)、オプション、既定はオフ。同じ音声で MSHV の後に動作し、周期中で最も静かな1秒の雑音を基準に、4つのトーンだけでピングを探します。広帯域のクリックは捨てられます。CPU: 最近の PC で 30 秒周期あたり約 20 ms、古い PC ではその数倍。これだけが見つけた行には (N) の印が付きます: 表示とログはされますが、自動シーケンスを進めず、DX を受信したとはみなされません。</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>第2の FSK441 デコーダ(N)、既定はオン。同じ音声で MSHV の後に動作し、周期中で最も静かな1秒の雑音を基準に、4つのトーンだけでピングを探します。広帯域のクリックは捨てられます。CPU: 最近の PC で 30 秒周期あたり約 20 ms、古い PC ではその数倍。これだけが見つけた行には (N) の印が付きます: 表示とログはされますが、自動シーケンスを進めず、DX を受信したとはみなされません。</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -35191,8 +35445,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows が [USB 2] ポートの IC-7610 を認識していません: 無線機の電源を入れ、その [USB 2] ポートをハブを使わずに PC の USB 3 ポートへ直接接続してください。</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows は [USB 2] ポートの IC-7610 を認識していますが、ドライバーがありません。無線機の電源を切り、[USB 2] ケーブルを抜いて、Icom の USB I/Q パッケージ (NBMODES のフォルダー drivers\icom-ic7610-usb-iq にある setup64.exe、32 ビット版 Windows では setup32.exe) をインストールし、ケーブルを接続し直してから無線機の電源を入れてください。</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>IC-7610 のドライバーがありません: 無線機の電源を切り、[USB 2] ケーブルを抜き、NBMODES のフォルダー drivers\icom-ic7610-usb-iq にある %1 を実行してから、ケーブルを接続し直してください。</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll がありません: 無線機の電源を切り、NBMODES のフォルダー drivers\icom-ic7610-usb-iq にある %1 を実行してから、無線機の電源を入れてください。</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 は接続されていますが I/Q が届きません: HDSDR など、この無線機を使うほかのプログラムを閉じてから、無線機の電源を入れ直してください。</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>無線機が応答しません (CAT)。周波数が分からないまま ExtIO DLL を開くと周波数が動いてしまいます。無線機の接続を確認してから、SDR ソースを開き直してください。</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -35257,6 +35523,226 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
         <translation>ExtIO DLLが動作を停止しました (エラー 0x%1): SDRソースを開き直して再試行してください</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 はこの %2 ビット版 NBMODES では使えません。別の種類のプログラム用です。%2 ビット版が必要です (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 は見つかりましたが動作しません (%2)。インストールし直してください (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 が見つかりません。受信機のソフトウェア (%2) に付属するもので、NBMODES には含まれていません</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR 受信機が取り外されたか停止しました。USB ケーブルを確認して、SDR ソースを開き直してください</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>この受信機は 1 チャンネルしかありません。2 偏波には、同じクロックで動く 2 入力の受信機が必要です</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>%1 が接続されていません</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>受信機 «%1» は接続されていません (検出: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 を開けません (%2)。使用中の他のプログラムを閉じてください</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>または Zadig で WinUSB ドライバーを割り当ててください</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>または udev ルールをインストールして、一般ユーザーでも開けるようにしてください</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: 受信機が起動しません (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>受信機は %1 MHz に同調できません</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF 入力</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>自動 (24 MHz 未満はダイレクト)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>チューナー</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>ダイレクト、I ブランチ</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>ダイレクト、Q ブランチ</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>ゲイン</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>オフ</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>オン</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>アッテネーター</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>プリアンプ</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>IF ゲイン</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>ベースバンドゲイン</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>アンテナ</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR バージョン %1 には対応していません (0.7、0.8、0.9 のいずれかが必要)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES はアンテナに給電しません。«%1» から bias-tee のオプションを削除してください</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>使用できるサンプリングレートがありません</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR で «%1» を開けません: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR で受信機が見つかりません。ケーブルと、対応する SoapySDR モジュールがインストールされているかを確認してください</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: アドレス &quot;%1&quot; を読み取れません (例: 192.168.1.20、空欄 = 自動検索)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>%1 の HPSDR 受信機はプロトコル 2 を使っています。NBMODES にはプロトコル 1 のファームウェアが必要です</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>ローカルネットワークに HPSDR 受信機が見つかりません。電源を確認するか、IP アドレスを入力してください (ファイアウォールが検索を妨げる場合があります)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>%1 の HPSDR 受信機から応答がありません</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 のアンテナ入力は 1 つだけです。2 偏波には 2 入力の受信機が必要です (ANAN-100D、200D、7000、8000、Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>%1 の HPSDR 受信機は他のプログラムが使用中です (該当がなければ、受信機の電源を入れ直してください)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 の受信範囲は 0 ～ %2 MHz です。トランスバーター使用時は局部発振周波数を入力してください</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA ゲイン</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: 受信機が復帰しました。</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: %1 の受信機からデータが届かなくなりました (電源オフ、または LAN ケーブル?)。NBMODES は再試行を続けます。</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>シリアル番号 %1 の SDRplay 受信機が見つかりません (接続中: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>2 偏波には RSPduo が必要です。この SDRplay 受信機はチューナーが 1 つだけです</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>RSPduo の 2 チャンネルがそろっていません。SDR ソースを開き直してください</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>アンテナ A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>アンテナ B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>アンテナ C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>チューナー 1、50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>チューナー 1、Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>IF ゲインリダクション</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA ゲインリダクションの段階 (0 = 最大ゲイン)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>アンテナ入力</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>2 偏波には 4 入力チャンネル (I1 Q1 I2 Q2) のサウンドカードが必要です。&quot;%1&quot; は %2 Hz で 4 チャンネルを受け付けません</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q サウンドカード: チャンネル 3 と 4 に独立した信号がありません。2 偏波には実際の 4 入力が必要です</translation>
     </message>
 </context>
 <context>
@@ -36440,6 +36926,77 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>選んだFT2周波数をFT2モードで一覧に追加します。その後「適用」を押してください</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 または QMAP が受信機を使用中で、中心周波数を保持しています。それらを閉じるか、これらのチャンネルをリストから削除してください。</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>中心は受信に追従します。その近くに同調するか、リストから削除してください。</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>受信機は MAP65 または QMAP が使用中です。ここでは何も受信しません。ここで受信するには、それらを閉じてください。</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>受信機はコンバーターの後段にあります (トランスバーターのオフセット %1 MHz)。HF の周波数が誤りになるため、ここでは何も受信しません。HF アンテナの場合は ファイル › SDR 受信ソース でオフセットを 0 にし、QO-100 をオフにしてください。</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>同じ受信機がトランスバーターのオフセット %1 MHz で受信に使われていますが、ここでは %2 MHz です。ここでは何も受信しません。同じ値にするか、SDR からの受信を止めてください。</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q は無線機に追従し、無線機は %1 MHz にあります。ここでは何も受信しません。無線機をこのタブのバンドに合わせてください。トランスバーターは 設定 › 周波数 で設定します。</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>別のタブ用: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>無線機はトランスバーターの後段にあります。ここにオフセットを入力し、「適用」を押してください。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>受信機は MAP65 または QMAP に割り当てられていますが、何も届いていません。理由はそのウィンドウに表示されます。</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF と 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF 以上、トランスバーター使用</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>開いているタブだけが受信します。チャンネルとモードはタブごとに保存されます</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>このタブ専用です。例: 144 から 28 MHz なら 116 MHz。0 = トランスバーターなし。その後「適用」を押してください</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 または QMAP が %1 から受信中、中心 %2 MHz。</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 と QMAP は NBMODES から受信していません。</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>トランスバーターのオフセット (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>SDRからMAP65 / QMAP / MSKMAP…</translation>
     </message>
 </context>
 <context>
@@ -38962,6 +39519,125 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: 設定</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port、例: dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>サーバーを追加…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>サーバーを追加</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>サーバー</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>使用中のプロファイルのコールサイン</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>コールサイン</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>システムのキーチェーンにのみ保存され、設定ファイルには保存されません。</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>システムのキーチェーンが見つかりません: パスワードはこのセッションのみ有効で、設定ファイルには書き込まれません。</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>システムのキーチェーン内</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>このセッションのみ (保存しない)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>パスワード</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>起動時のコマンド</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>自動再接続</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>最初のサーバーが応答しない場合の予備サーバー</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>最初のサーバーで2回失敗すると予備を使います。最初のサーバーは15分ごとに再試行しますが、送信中は行いません。</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>ログした QSO を自動でスポットする</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>QSO をログに記録すると、交信した局があなたのコールサインで DX クラスターにスポットされ、全員に見えます。クラスター接続中のみ、同じ局・同じバンドは 1 回だけです。</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>DXSummit へのスポットを有効にする</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>デコードの右クリックメニューに「DXSummit にスポット…」を追加します。スポットは確認した後にのみ dxsummit.fi に送信されます。</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>接続テスト</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>未設定</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>コールサインの後ろの番号です(例: %1 なら 2)。このクラスターで別のプログラムが同じコールサインを使っている場合だけ必要です。</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>テスト中…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 が応答しました</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -39014,6 +39690,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Connect</source>
         <translation>接続</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>設定</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>フォント…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>クラスターのテキストのフォント</translation>
     </message>
 </context>
 <context>
@@ -41237,6 +41925,34 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>次回起動時に完全コピーから設定、ログ、リストを戻します。</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>使用中のモードでの QSO 数と異なるグリッド数（選んだ日時から）。</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>N6NU の LiveCQ サイトから、使用中のバンドで Q65 と JT65 で聞こえている局。</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>QRZ.com のログのキーを入力または変更します。</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>LoTWユーザーとみなす条件（日数、開始日、終了日）の設定を開きます。</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>使用中のプロファイルから、専用の無線機、オーディオ、設定を持つプロファイルを作ります。ログ、送信待ちの QSO、パスワードは残ります。</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>デコード行の &lt; &gt; 内のコールサインを1ポイント小さく表示します。長い行の幅が狭くなり、国名が読みやすくなります。</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>州のない QSO に、ロケーターと CALL3 から米国の州を書き込みます。先に確認します。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42408,8 +43124,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>遅いPCでは最後のウィンドウを省きます: 応答が遅れることはありません。</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › ツール › SDRからMAP65 / QMAP…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › ツール › SDRからMAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -42577,8 +43293,8 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <translation>I/Q WAVファイル</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>SDRからMAP65とQMAP</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>SDRからMAP65 / QMAP / MSKMAP</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -42888,6 +43604,82 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>この受信機はMAP65とQMAPには帯域が狭すぎます: 別の受信機を選んでください。</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (自動)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAPを開く</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>空欄 = 最初に見つかったもの</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 / Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (受信専用)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>偏波ごとに 1 本、計 2 本のアンテナ</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>同じクロックで動く 2 入力の受信機用です。MAP65 は両偏波を、QMAP は起動時に選んだ偏波をデコードします。変更後は両プログラムを閉じて開き直してください</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>デバイス</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>シリアル番号</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64 ビット DLL: NBMODES は付属の nbm-extio64.exe で開きます。</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>受信機と一緒にインストールされた %1 ライブラリを使います (NBMODES と同じ 32/64 ビット版)。このライブラリを使う他のプログラムは閉じてください。</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>SoapySDR (例: PothosSDR 付属のもの) と受信機用モジュールを使います。NBMODES は受信のみです。</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>これらの受信機は 61 MHz までです。このバンドでは下にトランスバーターの局発周波数を入力してください。</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>ローカルネットワーク上のプロトコル 1 を使います。NBMODES は受信のみで、送信機をキーイングすることはありません。受信機を使う他のプログラムは閉じてください。</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>呼び出し周波数だけでなく、受信機の全帯域で MSK144 をデコード</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -43134,6 +43926,220 @@ NBMODES は今すぐ終了します。もう一度開くと、この設定にな
     <message>
         <source>the settings cannot be written</source>
         <translation>設定を書き込めません</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>ログ全体</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>グリッドは最初の4文字で数えます。JO32cg と JO32 は同じグリッドです。</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>カウンターを表示</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>開始 (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO・グリッドカウンター</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>今から</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>この分から数え始めます。コンテストの開始時などに</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>1分に1回サイトから読み込む</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>使用中のバンドで過去1時間に聞こえた局を livecq.n6nu.org に問い合わせます。このウィンドウが開いている間だけで、デコード中や送信中には行いません。自局のコールサインは送信されません。</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>コールサイン</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>ロケーター</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>モード</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>メッセージ</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>受信局</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>プログラム</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>ダブルクリック: DXのコール、ロケーター、周波数。モードと周期はそのままで、送信は始まりません。</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>読み込みはオフです。</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>このバンドはサイトの対象外です。</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>サイトを待っています…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>%1 UTC に更新、バンド %2 MHz: 過去1時間のレポート %3 件。</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>サイトが応答しません。次の試行は %1 UTC です。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>スペクトル反転</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>アンテナまたはトランスバーター</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>無線機の IF 出力</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>その出力の中間周波数。無線機の取扱説明書にあります。例: 8.215 または 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>無線機によっては IF スペクトルが鏡像になります。周波数が上がる局が下がって見える場合はチェックしてください</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>受信機の接続先</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>無線機の IF を入力してください。</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>受信機は IF にとどまり、周波数は無線機に追従します。ケーブルの接続先とスペクトル反転の有無は読み取れません。周波数の分かっている局で確認してください。</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>この受信機は無線機自体を同調させるため、その IF にはありません。アンテナを選んでください。</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>受信機は %1 にあり、IF %2 に届きません。</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>無線機が応答しません (CAT)。最後に分かった周波数を使用しますが、間違っている可能性があります。</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>無線機の周波数は手入力の値です。同調を変えたら書き換えてください。NBMODES の CAT なら自動で追従します。</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>受信機が周波数を知らせないため、確認できません。</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>確認済み: 受信機は %1 にあり、IF をカバーしています。</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>その間、NBMODES の SDR からの受信はオフです。</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>あなたの送信は検出できないため、ミュートされません。</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>無線機のフィルターを通るものだけが受信されます。</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>無線機は応答し、追従しています。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>無線機の周波数</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>受信機のアドレス (ファイルまたは DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>お気に入り: 一覧の先頭に残ります</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>この受信機を一覧から削除します</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>公開リスト…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>KiwiSDR 受信機の公開リストをブラウザーで開きます。1 つ選んでそのページのアドレスをコピーし、ページを閉じて(接続枠を 1 つ使うため)、アドレスをここに貼り付けてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>KiwiSDR のウェブページのアドレスをそのまま貼り付けてください。周波数は NBMODES のものを使います。無線機がないときは、メインウィンドウでバンドを選んでください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>使用した受信機とお気に入り</translation>
     </message>
 </context>
 </TS>

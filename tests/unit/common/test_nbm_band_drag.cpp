@@ -51,6 +51,22 @@ private slots:
     QVERIFY (!wantsMore (340, 340));       // la scelta di sempre gia' la da'
     QVERIFY (wantsMore (426, 340));
   }
+
+  // voce 819: le misure salvate dal divisore si leggono dai dati, qualunque sia la finestra all'avvio
+  void savedState ()
+  {
+    auto state = [] (qint32 marker, QList<int> const& sizes) {
+        QByteArray a;
+        QDataStream out {&a, QIODevice::WriteOnly};
+        out << marker << qint32 (1) << sizes << false << qint32 (6) << true << qint32 (1);
+        return a;
+      };
+    QCOMPARE (savedSizes (state (0xff, {700, 500})), (QList<int> {700, 500}));
+    QVERIFY (savedSizes (state (0xff, {700})).isEmpty ());
+    QVERIFY (savedSizes (state (0xfe, {700, 500})).isEmpty ());
+    QVERIFY (savedSizes (state (0xff, {700, 500}).left (14)).isEmpty ());
+    QVERIFY (savedSizes ({}).isEmpty ());
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmBandDrag)

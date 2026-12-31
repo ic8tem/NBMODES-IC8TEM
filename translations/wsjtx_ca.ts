@@ -2753,8 +2753,8 @@ Mai durant una transmissió, després d'un error CAT o una fallada, ni mentre NB
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Segon descodificador FSK441 (N), opcional, desactivat per defecte. S'executa després de MSHV sobre el mateix àudio i busca pings només als 4 tons, amb el soroll del segon més tranquil del període; els clics de banda ampla es descarten. CPU: uns 20 ms per període de 30 s en un PC recent, unes quantes vegades més en un d'antic. Les línies trobades només per ell es marquen (N): es mostren i es registren, però no fan avançar la seqüència automàtica i no compten com a DX sentit.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Segon descodificador FSK441 (N), activat per defecte. S'executa després de MSHV sobre el mateix àudio i busca pings només als 4 tons, amb el soroll del segon més tranquil del període; els clics de banda ampla es descarten. CPU: uns 20 ms per període de 30 s en un PC recent, unes quantes vegades més en un d'antic. Les línies trobades només per ell es marquen (N): es mostren i es registren, però no fan avançar la seqüència automàtica i no compten com a DX sentit.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -3393,6 +3393,88 @@ Mai durant una transmissió, després d'un error CAT o una fallada, ni mentre NB
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>Els QSO els signa TQSL i s&apos;envien junts, com a màxim un cop cada 30 minuts. Si falla apareix un avís i els QSO queden a la cua</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Avisa si Hound és a la freqüència de crida FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound o SuperHound activat amb la ràdio a la freqüència normal de crida FT8 (per exemple 14.074 MHz): un missatge ho diu, una sola vegada. Per si sol no canvia res.</translation>
+    </message>
+    <message>
+        <source>until</source>
+        <translation>fins al</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Compten com a usuaris de LoTW els indicatius amb l&apos;última pujada a LoTW no posterior a aquesta data (el camp dels dies no compta). Amb una data futura, p. ex. 01/01/2030, compta cada indicatiu de la llista LoTW, encara que les pujades siguin antigues. Juntament amb «o des del»: només les pujades entre les dues dates.</translation>
+    </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Lletra de la llista de freqüències que s&apos;obre des de la casella de banda. El botó de la dreta torna a la lletra del programa.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Com el programa</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Lletra de la llista de freqüències</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Lletra de la llista de freqüències:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Alineació de la llista de freqüències:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>A la dreta</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>A l&apos;esquerra</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Centrada</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>On es posen les línies a la llista de freqüències que s&apos;obre des de la casella de banda.</translation>
+    </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Bandes i límits TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverters i calibratge</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Mode:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Tots els modes</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Mostra només les línies d&apos;aquesta banda. Les altres queden a la llista.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Mostra només les línies d&apos;aquest mode i les vàlides per a tots els modes. Les altres queden a la llista.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Les bandes desactivades desapareixen de la franja de bandes, de la llista de bandes de la franja compacta i de la disposició MSHV. Les seves freqüències queden a la llista de freqüències de treball. És la mateixa opció que Visualitza › Botons de modes i bandes.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3890,6 +3972,14 @@ Error: %2 - %3</translation>
     <message>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; podria ser %1, rebut sencer a %2 Hz a les %3. És només una pista per la freqüència: no s&apos;usa mai per trucar ni per registrar.</translation>
+    </message>
+    <message>
+        <source>locator?</source>
+        <translation>locator?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ locator?: aquest locator és lluny del país de l'indicatiu, així que la línia és probablement una descodificació falsa. Només es marca, mai no s'elimina: no compta com a quadrícula nova, no s'envia a PSK Reporter i res no hi respon automàticament. Pots respondre igualment amb un clic. Si l'estació es torna a sentir amb el mateix locator, la marca desapareix.</translation>
     </message>
 </context>
 <context>
@@ -14501,33 +14591,6 @@ L&apos;origen s&apos;ha obert només en lectura.</translation>
         <translation>Ordre (p. ex. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: configuració</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port, p. ex. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Afegeix un servidor…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Afegeix un servidor</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:port</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
@@ -14542,83 +14605,10 @@ L&apos;origen s&apos;ha obert només en lectura.</translation>
         <translation>Indicatiu</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Desada només al clauer del sistema, mai al fitxer de configuració.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>No s&apos;ha trobat cap clauer del sistema: la contrasenya només s&apos;utilitza en aquesta sessió i no s&apos;escriu al fitxer de configuració.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>al clauer del sistema</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>només en aquesta sessió (no desada)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>indicatiu del perfil en ús</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Número després de l&apos;indicatiu, p. ex. 2 per a %1. Només cal si un altre programa fa servir el mateix indicatiu en aquest clúster.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Contrasenya</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Ordres en iniciar</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>reconnexió automàtica</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>servidor de reserva si el primer no respon</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Activa els spots a DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Afegeix &quot;Spot a DXSummit…&quot; al menú del botó dret de les descodificacions. Un spot només s&apos;envia a dxsummit.fi després que el confirmis.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Prova la connexió</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>provant…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 respon</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -21843,8 +21833,8 @@ Millor ara per als meteors esporàdics: costat %9 = HOT %10. Enviat al rotor: %1
         <translation>FSK441: 2n descodificador (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Segon descodificador FSK441 (N), opcional, desactivat per defecte</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Segon descodificador FSK441 (N), activat per defecte</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22876,10 +22866,6 @@ Les estacions que us criden, el DX actual, la cua de Caça, la crida automàtica
         <translation>no connectat, NBMODES ho torna a provar sol; mentrestant els subratllats grocs arriben només de PSK Reporter</translation>
     </message>
     <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Després de dos intents fallits amb el primer servidor es fa servir el de reserva. El primer es torna a provar cada 15 minuts, mai mentre es transmet.</translation>
-    </message>
-    <message>
         <source>paused below 144 MHz</source>
         <translation>en pausa per sota de 144 MHz</translation>
     </message>
@@ -22900,8 +22886,8 @@ Les estacions que us criden, el DX actual, la cua de Caça, la crida automàtica
         <translation>El càlcul d&apos;avions funciona a partir de 144 MHz i no a QO-100: en aquesta banda no hi ha finestres per enviar.</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP des de l&apos;SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP des de l&apos;SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -23314,6 +23300,191 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Cap programa de correu: envia el paquet a ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Avisa si Hound és a la freqüència de crida FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound o SuperHound activat amb la ràdio a la freqüència normal de crida FT8 (per exemple 14.074 MHz): un missatge ho diu, una sola vegada. Per si sol no canvia res.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 a la freqüència de crida FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 està activat i la ràdio és a %2 MHz, la freqüència normal de crida FT8.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>Les DXpedicions en mode Fox/Hound solen treballar en altres freqüències: comprova la que han anunciat.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Ves a %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Desactiva %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>No avisis més</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Es torna a activar al menú DXpedició (Fox/Hound) o a la Configuració</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Comptador de QSO i quadrícules…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 quadrícula</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 quadrícules</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Tots els modes: %1 QSO, %2 quadrícules</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Des del %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Tot el registre</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Les quadrícules es compten pels 4 primers caràcters: JO32cg i JO32 són la mateixa quadrícula.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Clic: data d’inici, activat o desactivat</translation>
+    </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>Clau API de QRZ Logbook…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automàtic: NBMODES troba sol el controlador; Fitxer o DLL pot quedar buit)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Opcions LoTW…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Perfil per a una altra ràdio…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Aquest perfil només canvia l&apos;indicatiu i el locator: la ràdio i l&apos;àudio continuen igual.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>El perfil %1 ja té aquest indicatiu i aquest locator. Per a una altra ràdio prem «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR per USB (número de sèrie a Fitxer o DLL, buit = el primer trobat)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 i Mini per USB (número de sèrie a Fitxer o DLL, buit = el primer trobat)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ per USB (número de sèrie a Fitxer o DLL, buit = el primer trobat)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF per USB, només recepció (número de sèrie a Fitxer o DLL, buit = el primer trobat)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF i altres; dispositiu a Fitxer o DLL, p. ex. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; adreça IP a Fitxer o DLL, buit = cerca automàtica)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Aquesta freqüència no és vàlida</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES s&apos;està tancant</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES està transmetent o té Activa TX activat: desactiva-ho primer</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES està preparat per cridar tot sol: desactiva primer aquesta funció</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 no està disponible amb el concurs triat a NBMODES</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES ara no pot canviar de mode</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>La ràdio no ha acceptat la freqüència</translation>
+    </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (mateixa ràdio)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Converteix en perfil per a una ràdio…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>La ràdio i l&apos;àudio que acabes de triar valen per a tots aquests perfils: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Només canvien l&apos;indicatiu i el locator. Per donar a aquesta ràdio un perfil propi prem «%1»: els altres perfils tornen a la ràdio que tenien abans.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Deixa-ho així</translation>
+    </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Indicatius entre &lt; &gt; més petits</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 dia</translation>
     </message>
 </context>
 <context>
@@ -24886,18 +25057,18 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: massa usuaris, tots els canals ocupats; nou intent d'aquí a 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: massa usuaris, tots els canals ocupats</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: contrasenya rebutjada, o cap canal lliure sense contrasenya (pwd= a Fitxer o DLL); nou intent d'aquí a 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: contrasenya rebutjada, o cap canal lliure sense contrasenya (pwd= a Fitxer o DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: el receptor està fora de servei o s'està actualitzant; nou intent d'aquí a 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: el receptor està fora de servei o s&apos;està actualitzant</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24906,8 +25077,33 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: s'ha arribat al límit de temps del receptor (%1); nou intent d'aquí a 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: s&apos;ha arribat al límit de temps del receptor (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: el receptor ha tancat la connexió sense enviar dades, potser la teva adreça està exclosa</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: el receptor ha tancat la connexió</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: sense connexió després de %1 intents</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: s&apos;ha arribat al límit diari del receptor (%1 min). NBMODES s&apos;atura: torna-ho a provar demà, massa intents poden fer excloure la teva adreça.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES no ho torna a provar tot sol: prem OK a Fitxer › Font SDR de recepció.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -26804,6 +27000,10 @@ Exemple: ràdio a 144 MHz per mostrar 10368 MHz -&gt; desplaçament -10224 MHz.<
     <message>
         <source>RX and TX lines: none, no labels either</source>
         <translation>Línies RX i TX: cap, tampoc etiquetes</translation>
+    </message>
+    <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Escala de freqüències amb les marques RX i TX: a dalt</translation>
     </message>
     <message>
         <source>Time: on the left</source>
@@ -30123,6 +30323,14 @@ Fes clic amb el botó dret per a les opcions d&apos;inserció i eliminació.</tr
         <source>Log the dial frequency (without audio)</source>
         <translation>Registra la freqüència del dial (sense àudio)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Envia les estacions que descodifiques en Q65 (totes les bandes) i JT65 (a partir de 50 MHz) a livecq.n6nu.org, la pàgina pública de N6NU amb l’activitat EME en directe.&lt;/p&gt;&lt;p&gt;Amb cada descodificació s’envien el teu indicatiu i locator, l’indicatiu i el locator rebuts, l’estació cridada, la freqüència, el mode, l’hora, els dB i el DT. Qualsevol els pot veure al lloc web.&lt;/p&gt;&lt;p&gt;No s’envia res dels enregistraments, ni mentre la ràdio no hagi donat la seva freqüència. Els enviaments esperen el final de la descodificació i de la transmissió.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Envia les descodificacions Q65 i JT65 a LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -30347,6 +30555,18 @@ El fitxer malmès es conserva com a:
     <message>
         <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
         <translation>Si no veieu la finestra de la còpia ja oberta, espereu un minut: potser encara s&apos;està obrint. Si no apareix res, tanqueu aquest missatge, tanqueu el procés %1 (monitor del sistema, o kill -9 %1) i torneu a iniciar %2.</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Escriu un nom.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 ja està obert amb aquest nom: tria&apos;n un altre.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>El nom no pot contenir \ / , : * ? &quot; &lt; &gt; | ni acabar amb un punt.</translation>
     </message>
 </context>
 <context>
@@ -32306,6 +32526,14 @@ El PTT passa pel CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>aquest és un testimoni «Test mode», no registra res: creeu-ne un de normal</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ ha rebutjat la clau (%1). Cal la clau API que hi ha a qrz.com a My Logbook, Settings, no la contrasenya. QRZ només accepta QSO amb la subscripció XML de pagament</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Si has perdut el token o la clau, crea un token nou a clublog.org i escriu-lo a «Testimoni de Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32756,6 +32984,32 @@ En vermell si no és una data vàlida: aleshores no es filtra res</translation>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>No s'ha pogut escriure la còpia de seguretat del log (disc ple?): el log no s'ha canviat.</translation>
+    </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Completa els estats dels EUA que falten…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>No es pot completar cap estat dels EUA que falti.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>S&apos;ha trobat l&apos;estat dels EUA per a %1 QSO que no el tenen: el vols escriure al registre?
+
+%2
+
+%3
+Els estats que ja són al registre no canvien. Es conserva una còpia del registre.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Deixats buits: %1 (quadrat en més d&apos;un estat), %2 (sense locator).</translation>
     </message>
 </context>
 <context>
@@ -33744,8 +33998,8 @@ A part: van només a un fitxer ADIF propi, un per sessió de la Multi Answer (ca
         <translation>2n descodificador (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Segon descodificador FSK441 (N), opcional, desactivat per defecte. S'executa després de MSHV sobre el mateix àudio i busca pings només als 4 tons, amb el soroll del segon més tranquil del període; els clics de banda ampla es descarten. CPU: uns 20 ms per període de 30 s en un PC recent, unes quantes vegades més en un d'antic. Les línies trobades només per ell es marquen (N): es mostren i es registren, però no fan avançar la seqüència automàtica i no compten com a DX sentit.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Segon descodificador FSK441 (N), activat per defecte. S'executa després de MSHV sobre el mateix àudio i busca pings només als 4 tons, amb el soroll del segon més tranquil del període; els clics de banda ampla es descarten. CPU: uns 20 ms per període de 30 s en un PC recent, unes quantes vegades més en un d'antic. Les línies trobades només per ell es marquen (N): es mostren i es registren, però no fan avançar la seqüència automàtica i no compten com a DX sentit.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -34473,8 +34727,20 @@ A part: van només a un fitxer ADIF propi, un per sessió de la Multi Answer (ca
         <translation>Windows no veu l&apos;IC-7610 al port [USB 2]: encén la ràdio i connecta el seu port [USB 2] directament a un port USB 3 del PC, sense concentrador.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows veu l&apos;IC-7610 al port [USB 2] però no en té el controlador. Apaga la ràdio, desconnecta el cable [USB 2], instal·la el paquet USB I/Q d&apos;Icom (setup64.exe, o setup32.exe amb Windows de 32 bits, a la carpeta drivers\icom-ic7610-usb-iq de NBMODES), torna a connectar el cable i encén la ràdio.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>falta el controlador de l&apos;IC-7610: apagueu la ràdio, desconnecteu el cable [USB 2], executeu %1 a la carpeta drivers\icom-ic7610-usb-iq de NBMODES i torneu a connectar el cable.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>falta ExtIO_IC7610.dll: apagueu la ràdio, executeu %1 a la carpeta drivers\icom-ic7610-usb-iq de NBMODES i engegueu la ràdio.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>l&apos;IC-7610 està connectat però no dona el seu I/Q: tanqueu HDSDR i qualsevol altre programa que l&apos;utilitzi, després apagueu i engegueu la ràdio.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>la ràdio no respon (CAT) i sense la seva freqüència la DLL ExtIO la mouria: comproveu la connexió de la ràdio i torneu a obrir la font SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -34539,6 +34805,226 @@ A part: van només a un fitxer ADIF propi, un per sessió de la Multi Answer (ca
     <message>
         <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
         <translation>la DLL ExtIO ha deixat de funcionar (error 0x%1): torneu a obrir la font SDR per provar-ho de nou</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>Aquest NBMODES de %2 bits no pot fer servir %1 perquè es va fer per a un altre tipus de programa: cal una còpia de %2 bits (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 s&apos;ha trobat però no funciona (%2): torna&apos;l a instal·lar (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>No s&apos;ha trobat %1: ve amb el programari del receptor (%2) i no està inclosa a NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>el receptor SDR s&apos;ha desconnectat o s&apos;ha aturat: comprova el cable USB i torna a obrir la font SDR</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>aquest receptor només té un canal: dues polaritzacions necessiten un receptor amb dues entrades al mateix rellotge</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>cap %1 connectat</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>el receptor «%1» no està connectat (trobats: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 no s&apos;obre (%2): tanca els altres programes que el fan servir</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>o posa-li el controlador WinUSB amb el programa Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>o instal·la les seves regles udev, perquè un usuari normal el pugui obrir</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: el receptor no s&apos;engega (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>el receptor no pot sintonitzar %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automàtica</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>Entrada HF</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Automàtica (directa per sota de 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Sintonitzador</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Directa, branca I</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Directa, branca Q</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Guany</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desactivat</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Activat</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Atenuador</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Preamplificador</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>Guany de FI</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Guany en banda base</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Antena</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR versió %1 no és compatible (cal la 0.7, la 0.8 o la 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES no alimenta mai l&apos;antena: treu l&apos;opció del bias-tee de «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>cap freqüència de mostreig utilitzable</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR no obre «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR no troba cap receptor: comprova el cable i que el seu mòdul de SoapySDR estigui instal·lat</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: no s&apos;entén l&apos;adreça &quot;%1&quot; (exemple: 192.168.1.20; buit = cerca automàtica)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>el receptor HPSDR a %1 fa servir el protocol 2: NBMODES necessita el firmware amb el protocol 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>no s&apos;ha trobat cap receptor HPSDR a la xarxa local: comprova que estigui engegat o escriu la seva adreça IP (el tallafoc pot bloquejar la cerca)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>cap receptor HPSDR respon a %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 només té una entrada d&apos;antena: dues polaritzacions necessiten un receptor amb dues (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>un altre programa ja fa servir el receptor HPSDR a %1 (si no n&apos;hi ha cap, apaga i torna a engegar el receptor)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 rep de 0 a %2 MHz: amb un transverter escriu el seu oscil·lador local</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>Guany del LNA</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: el receptor ha tornat.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: el receptor a %1 ja no envia res (apagat, o el cable de xarxa?). NBMODES continua intentant-ho.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>no s&apos;ha trobat el receptor SDRplay amb número de sèrie %1 (connectats: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>dues polaritzacions necessiten un RSPduo: aquest receptor SDRplay només té un sintonitzador</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>els dos canals de l&apos;RSPduo no estan alineats: torna a obrir la font SDR</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Antena A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Antena B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Antena C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Sintonitzador 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Sintonitzador 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Reducció del guany de FI</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>Pas de reducció de l&apos;LNA (0 = guany màxim)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Entrada d&apos;antena</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>dues polaritzacions necessiten una targeta de so amb 4 canals d&apos;entrada (I1 Q1 I2 Q2): &quot;%1&quot; no els accepta a %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>Targeta de so I/Q: no hi ha senyal propi als canals 3 i 4. Per a dues polaritzacions ha de tenir 4 entrades reals</translation>
     </message>
 </context>
 <context>
@@ -35724,6 +36210,77 @@ Fitxer › Configuració › Freqüències (fes clic aquí per obrir-la).</trans
     <message>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>Afegeix a la llista la freqüència FT2 triada, amb el mode FT2; després premeu Aplica</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 o QMAP està fent servir el receptor i en manté el centre: tanca&apos;ls o treu aquests canals de la llista.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>El centre segueix la recepció: sintonitza-la a prop d&apos;ells o treu-los de la llista.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>El receptor està ocupat per MAP65 o QMAP: aquí no es rep res. Per escoltar aquí, tanca&apos;ls.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>El receptor és darrere d&apos;un convertidor (desplaçament del transvertidor %1 MHz): les freqüències d&apos;HF serien errònies, així que aquí no es rep res. A l&apos;antena d&apos;HF, posa el desplaçament a 0 a Fitxer › Font SDR de recepció i apaga QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>El mateix receptor s&apos;usa per a la recepció amb un desplaçament del transvertidor de %1 MHz, aquí és de %2 MHz: aquí no es rep res. Iguala&apos;ls o deixa de rebre de l&apos;SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>L&apos;I/Q segueix la ràdio, que és a %1 MHz: aquí no es rep res. Sintonitza la ràdio a la banda d&apos;aquesta pestanya; el transvertidor s&apos;indica a Configuració › Freqüències.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>per a l&apos;altra pestanya: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>La ràdio és darrere d&apos;un transvertidor: escriu aquí el seu desplaçament i prem Aplica.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>El receptor està assignat a MAP65 o QMAP, però no els arriba res: la seva finestra diu per què.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF i 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF i superiors, amb transvertidor</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Només escolta la pestanya oberta. Cadascuna guarda els seus canals i modes</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Només per a aquesta pestanya, per exemple 116 MHz de 144 a 28 MHz. 0 = sense transvertidor. Després prem Aplica</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 o QMAP està rebent de %1, centre %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 i QMAP no estan rebent de NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Desplaçament del transvertidor (RF − FI)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP des de l&apos;SDR…</translation>
     </message>
 </context>
 <context>
@@ -38247,6 +38804,125 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: configuració</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port, p. ex. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Afegeix un servidor…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Afegeix un servidor</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Servidor</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>indicatiu del perfil en ús</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicatiu</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Desada només al clauer del sistema, mai al fitxer de configuració.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>No s&apos;ha trobat cap clauer del sistema: la contrasenya només s&apos;utilitza en aquesta sessió i no s&apos;escriu al fitxer de configuració.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>al clauer del sistema</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>només en aquesta sessió (no desada)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Contrasenya</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Ordres en iniciar</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>reconnexió automàtica</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>servidor de reserva si el primer no respon</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Després de dos intents fallits amb el primer servidor es fa servir el de reserva. El primer es torna a provar cada 15 minuts, mai mentre es transmet.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>spot automàtic de cada QSO registrat</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Quan es registra un QSO, l&apos;estació treballada s&apos;anuncia al DX cluster amb el vostre indicatiu: ho veu tothom. Només amb el cluster connectat, i una sola vegada per a la mateixa estació i banda.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Activa els spots a DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Afegeix &quot;Spot a DXSummit…&quot; al menú del botó dret de les descodificacions. Un spot només s&apos;envia a dxsummit.fi després que el confirmis.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Prova la connexió</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Guardar</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>no configurat</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Número després de l&apos;indicatiu, p. ex. 2 per a %1. Només cal si un altre programa fa servir el mateix indicatiu en aquest clúster.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>provant…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 respon</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -38299,6 +38975,18 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>Connect</source>
         <translation>Connecta</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Configuració</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Tipus de lletra…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Tipus de lletra del text del cluster</translation>
     </message>
 </context>
 <context>
@@ -40522,6 +41210,34 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Restaura la configuració, el log i les llistes d&apos;una còpia completa a la propera arrencada.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Quants QSO i quantes quadrícules diferents en el mode en ús, des d’una data que tries.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Qui s’està sentint en Q65 i JT65 a la teva banda, del lloc LiveCQ de N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Escriure o canviar la clau del teu log a QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Obre la Configuració sobre qui compta com a usuari de LoTW: dies, des del, fins al.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>A partir del perfil en ús en fa un amb ràdio, àudio i configuració propis. Es conserven el registre, els QSO pendents d&apos;enviar i les contrasenyes.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Escriu els indicatius entre &lt; &gt; un punt més petits a les línies descodificades: les línies llargues ocupen menys espai i el país es llegeix millor.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Escriu l&apos;estat dels EUA als QSO que no el tenen, a partir del locator i de CALL3. Primer ho demana.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41693,8 +42409,8 @@ El canvi es guarda quan prems D'acord a la Configuració; Cancel·la ho deixa to
         <translation>En un PC lent se salten les últimes finestres: mai no retarden la vostra resposta.</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Eines › MAP65 / QMAP des de l&apos;SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Eines › MAP65 / QMAP / MSKMAP des de l&apos;SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -41862,8 +42578,8 @@ Importa&apos;l: els seus QSO es copien un sol cop al log de NBMODES, sense dupli
         <translation>Fitxer WAV I/Q</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 i QMAP des de l&apos;SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP des de l&apos;SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -42173,6 +42889,82 @@ Importa&apos;l: els seus QSO es copien un sol cop al log de NBMODES, sense dupli
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Aquest receptor és massa estret per a MAP65 i QMAP: trieu-ne un altre.</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automàtic)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Obre MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>buit = el primer trobat</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 i Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (només recepció)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Dues antenes, una per a cada polarització</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Per a receptors amb dues entrades al mateix rellotge: MAP65 descodifica les dues polaritzacions, QMAP la triada en obrir-se. Tanca i torna a obrir els dos programes després de canviar-ho</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Dispositiu</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Número de sèrie</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>DLL de 64 bits: NBMODES l&apos;obre amb el seu programa nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Fa servir la biblioteca %1 instal·lada amb el receptor, amb els mateixos bits que NBMODES. Tanca els altres programes que el fan servir.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Fa servir SoapySDR (per exemple el de PothosSDR) i el mòdul del teu receptor. NBMODES només rep.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Aquests receptors arriben a 61 MHz: per a aquesta banda escriu a sota l&apos;oscil·lador del transverter.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Protocol 1 a la xarxa local. NBMODES només rep i no posa mai el transmissor en emissió. Tanca els altres programes que el fan servir.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 a tota l&apos;amplada del receptor, no només a la freqüència de crida</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -42419,6 +43211,220 @@ NBMODES es tanca ara: torneu-lo a obrir i la trobareu. La configuració actual e
     <message>
         <source>the settings cannot be written</source>
         <translation>no es pot escriure la configuració</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Tot el registre</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Les quadrícules es compten pels 4 primers caràcters: JO32cg i JO32 són la mateixa quadrícula.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Mostra el comptador</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Des del (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Comptador de QSO i quadrícules</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Des d’ara</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Comença a comptar des d’aquest minut, per exemple a l’inici d’un concurs</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Llegeix del lloc web un cop per minut</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Demana a livecq.n6nu.org qui s’ha sentit l’última hora a la banda en ús. Només amb aquesta finestra oberta, mai durant la descodificació o la transmissió. El teu indicatiu no s’envia.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Indicatiu</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mode</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Missatge</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Sentit per</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programa</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Doble clic: indicatiu, locator i freqüència del DX. El mode i el període queden com els tens, la TX no comença mai.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>La lectura està desactivada.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>El lloc web no cobreix aquesta banda.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Esperant el lloc web…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Actualitzat a les %1 UTC, banda %2 MHz: %3 informes l’última hora.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>El lloc web no respon. Pròxim intent a les %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>FI</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Espectre invertit</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antena o transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Sortida de FI de la ràdio</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>La freqüència intermèdia d&apos;aquesta sortida, segons el manual de la ràdio: per exemple 8.215 o 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>En algunes ràdios l&apos;espectre de FI està en mirall: marqueu-ho si una estació que puja de freqüència es veu baixar</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>El receptor està connectat a</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Escriviu la FI de la ràdio.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>El receptor es queda a la FI i la freqüència segueix la ràdio. On va el cable, i si l&apos;espectre està invertit, no es pot llegir: comproveu-ho amb una estació de la qual conegueu la freqüència.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Aquest receptor sintonitza la mateixa ràdio, per tant no és a la seva FI: trieu l&apos;antena.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>El receptor és a %1 i no arriba a la FI, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>La ràdio no respon (CAT): s&apos;utilitza l&apos;última freqüència coneguda, que pot ser errònia.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>La freqüència de la ràdio és l&apos;escrita a mà: canvieu-la quan sintonitzeu. Amb el CAT de NBMODES la segueix sola.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>El receptor no diu la seva freqüència: no es pot comprovar.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Comprovat: el receptor és a %1 i cobreix la FI.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Mentrestant, la recepció de NBMODES des de l&apos;SDR està apagada.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Les vostres transmissions no es poden veure, per tant no se silencien.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Només es rep el que passa pels filtres de la ràdio.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>La ràdio respon i se la segueix.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Freqüència de la ràdio</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Adreça del receptor (Fitxer o DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Preferit: es queda al capdamunt de la llista</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Treu aquest receptor de la llista</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Llista pública…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Obre al navegador la llista pública de receptors KiwiSDR. Tria&apos;n un, copia l&apos;adreça de la seva pàgina, tanca la pàgina (ocupa una plaça) i enganxa l&apos;adreça aquí.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Enganxa l&apos;adreça de la pàgina web del KiwiSDR tal com és. La freqüència és la de NBMODES: sense ràdio, tria la banda a la finestra principal.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Receptors usats i preferits</translation>
     </message>
 </context>
 </TS>

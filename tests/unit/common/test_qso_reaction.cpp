@@ -863,6 +863,57 @@ private slots:
     QVERIFY(select >= 0 && check > select && progress > check);
   }
 
+  // voce 856 (IZ7NLJ, registro 18:10 UTC): clic sul 73 fra altri due con un nominativo composto: si prende chi trasmette
+  void clickOnCompoundForeignSignoffTakesTheSender()
+  {
+    for (auto const * text : {"IU5SEY/7 <E21EIC> 73", "IU5SEY/7 <E21EIC> RR73"})
+      for (auto progress : {QsoProgress::Calling, QsoProgress::Signoff})
+        {
+          auto snapshot = baseSnapshot();
+          snapshot.qsoProgress = progress;
+          snapshot.quickCall = snapshot.doubleClicked = true;
+          snapshot.tx1Enabled = true;
+          snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::ManualRightPane;
+          auto plan = DecodedMessageReaction::planProcessMessage(decode(text), snapshot);
+          QCOMPARE(textEffect(plan, Effect::Kind::SetDxCall), QString {"E21EIC"});
+          QCOMPARE(finalState(plan, snapshot).txMessage, 1);
+          QVERIFY(effectIndex(plan, Effect::Kind::SetAutoEnabled) >= 0);
+          snapshot.dxCall.clear();      // dopo «Pulisci DX»
+          snapshot.hisCall.clear();
+          plan = DecodedMessageReaction::planProcessMessage(decode(text), snapshot);
+          QCOMPARE(textEffect(plan, Effect::Kind::SetDxCall), QString {"E21EIC"});
+          QCOMPARE(finalState(plan, snapshot).txMessage, 1);
+        }
+    // chi trasmette non si sa: niente TX verso il DX di prima
+    auto snapshot = baseSnapshot();
+    snapshot.quickCall = snapshot.doubleClicked = true;
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::ManualRightPane;
+    auto plan = DecodedMessageReaction::planProcessMessage(decode("IU5SEY/7 <...> 73"), snapshot);
+    QCOMPARE(plan.disposition, DecodedMessageReaction::ReactionDisposition::NoReaction);
+    QVERIFY(effectIndex(plan, Effect::Kind::SetAutoEnabled) < 0);
+    // il testo libero vero resta com'era
+    plan = DecodedMessageReaction::planProcessMessage(decode("TNX QSO 73"), snapshot);
+    QCOMPARE(finalState(plan, snapshot).txMessage, 5);
+    QVERIFY(textEffect(plan, Effect::Kind::SetDxCall).isEmpty());
+  }
+
+  // voce 856: lo stesso 73 fra altri due, vicino alla mia frequenza, non chiude il mio QSO; quello del mio DX si'
+  void compoundForeignSignoffDoesNotEndMyQso()
+  {
+    auto snapshot = baseSnapshot();
+    snapshot.qsoProgress = QsoProgress::RogerReport;
+    snapshot.autoEnabled = snapshot.autoSequenceEnabled = true;
+    auto const advances = [&snapshot] (QString const& text) {
+      return effectIndex(DecodedMessageReaction::planAutoSequence(
+               decode(text), snapshot, DecodedMessageReaction::AutoSequencePhase::StandardDecode, 25, 50),
+                         Effect::Kind::ProcessSyntheticMessageNow) >= 0;
+    };
+    QVERIFY(!advances("IU5SEY/7 <E21EIC> 73"));
+    QVERIFY(!advances("IU5SEY/7 <...> RR73"));
+    QVERIFY(advances("IU5SEY/7 <W1AW> 73"));
+    QVERIFY(advances("TNX QSO 73"));
+  }
+
   void repeatTxUsesClickableTx5AndLiveAutoTimer()
   {
     auto snapshot = baseSnapshot();

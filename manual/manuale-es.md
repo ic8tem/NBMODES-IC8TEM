@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Manual de usuario"
-subtitle: "Versión 1.11.0 · diciembre de 2026"
+subtitle: "Versión 1.18.0 · diciembre de 2026"
 lang: es
 toc-title: "Índice"
 ---
@@ -25,6 +25,52 @@ En resumen, respecto a WSJT-X tiene:
 Este manual también se abre dentro del programa: **Ayuda › Manual de NBMODES…** muestra una ventana con índice cliqueable, búsqueda (Ctrl+F) y el botón **Abrir el PDF** para imprimirlo.
 
 > **Sobre los nombres.** En este manual los mandos se escriben como aparecen en español: *Menú › Submenú › Elemento*. En otro idioma los nombres cambian, pero la posición es la misma. Desde la 1.11.0 hay un solo menú, **☰**, en todas las vistas (también **Ctrl+Mayús+M**): *Archivo › …* significa *☰ › Archivo › …*.
+
+# Novedades de la 1.18.0
+
+## QSO y decodificación
+
+- **Multi Answer, TX que se quedaba apagada** (IZ0BTV, Simone): en tres casos NBMODES vuelve ahora solo al CQ. El registro indica por qué se apagó la TX.
+- **Multi Answer con varios slots** (IW0QOX, Andrea): las estaciones que ya cerraron el QSO reciben 73, no otro RR73.
+- **Locator dudoso:** en FT8 y FT4 una marca «⚠» señala un locator lejos del país del indicativo. La línea se mantiene, pero no cuenta como cuadrícula nueva.
+- **MSK144:** un intento más en los pings en los que la fase de la señal se desplaza. Se añade al decodificador anterior sin cambiarlo.
+- **FT8, menos reportes erróneos:** han desaparecido los que el decodificador arrastraba del periodo anterior.
+- **Aviso Hound:** un mensaje le avisa si Hound o SuperHound está activado en la frecuencia de llamada normal de FT8.
+- **Indicativo y locator sin CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» ya no sale como Japón; el país es el del indicativo.
+
+## Ventanas
+
+- **Ventanas que se adaptan mejor:** con el mismo tamaño el aspecto es siempre el mismo, y los botones se estrechan en lugar de salirse del borde.
+- **Los mismos mandos en todas las vistas.** Los de un solo modo se muestran únicamente en ese modo.
+- **Contador de QSO y cuadrículas** para el modo en uso.
+- **Ventana Log ordenada por fecha y hora** (IC8FAX).
+- **Color en todas las líneas** (IK3BNO, Emiliano): activado de serie, y una vez también para quien actualiza.
+- **Cascada con la escala arriba** (IC8AIK, Mario): opcional, en el botón de líneas y hora del espectro.
+- **Temas oscuros:** el verde de «ya trabajado» es más oscuro y el texto se lee.
+
+## Radio y SDR
+
+- **Clic en el modo** (IK0NHT, Pierluigi): devuelve la radio al modo de datos si otro programa la dejó en LSB o CW.
+- **IC-7610 como SDR** (IK0XBX): una sola entrada, «IC-7610 (automático)», encuentra sola el camino correcto.
+- **KiwiSDR y SDR en red:** pegue la dirección de la página web; se conservan los últimos receptores usados y los favoritos.
+- **MAP65 y QMAP con más receptores:** RTL-SDR, Airspy, HackRF, SoapySDR y HPSDR, también con dos antenas. Linrad funciona como antes. Siguen a la radio incluso con el SDR en su salida de FI.
+- **Banda ancha en pestañas** (IK0NHT): HF y 50 MHz, VHF con transverter, MAP65 y QMAP, cada uno con sus propios canales.
+- **MSKMAP, experimental:** un programa aparte que decodifica MSK144 en toda la anchura del SDR.
+- **Perfiles** (DK5EW): el indicativo y el locator ya vienen rellenados, y un botón crea el perfil para otra radio.
+
+## Red y log
+
+- **LiveCQ de N6NU:** puede enviar sus decodificaciones y leer las de los demás. Desactivado por defecto.
+- **DX cluster** (IC8FAX): tipo de letra a elegir, ajustes en la misma ventana, spot automático de cada QSO (desactivado por defecto).
+- **LoTW** (DD0VF, Steffen): una fecha final a elegir, y las opciones también se abren desde los Filtros.
+- **QRZ y Club Log** (IU8MHG, Gianni): se eliminan los espacios copiados con la clave, y la clave se puede volver a escribir desde el menú.
+- **Importar QSO de Log4OM y CQRLOG:** frecuencia, día y hora correctos. Si ya habías importado de CQRLOG o de otro registro SQLite, borra esos QSO antes de volver a importar; si no, saldrán duplicados.
+
+## Más ligero
+
+- El guardado de CALL3.TXT cada hora pasa de unos 3,5 a 0,3 segundos. El panel de mandos ya no se vuelve a medir en cada inicio y fin de TX. Fuera de FT8 y FT4 se liberan unos 50 MB.
+
+Estas funciones se han probado en un PC, todavía no en el aire. Si las usa, díganos cómo le ha ido.
 
 # Novedades de la 1.11.0
 
@@ -371,6 +417,47 @@ Las decodificaciones a priori (marcadas a1…a9, q1…q3) son las más débiles 
 
 Desde 50 MHz el filtro está apagado por defecto (casilla «También desde 50 MHz»). La ventana del banco de pruebas muestra estadísticas y permite mostrar a mano las líneas retenidas (marca **[MAN]**, nunca pasada a la secuencia automática) o fiarse de un emisor durante la sesión.
 
+### Cómo funciona, paso a paso
+
+Un mensaje FT8 o FT4 tiene 77 bits: 29 para el primer indicativo, 29 para el segundo y 19 para el resto (reporte, locator, RR73 y tipo de mensaje). Quien transmite añade 14 bits de control y 83 de corrección: 174 en total. El decodificador trabaja así:
+
+1. Primero lo intenta sin ninguna ayuda. Si lo consigue, la línea sale sin sigla.
+2. Si no, supone una parte del mensaje, por ejemplo los dos indicativos, como si la hubiera recibido perfectamente, y busca solo el resto.
+3. Comprueba el resultado: debe concordar con la señal y con los 14 bits de control. Si no, no sale nada. El control puede fallar: por azar pasa un intento de cada 16.384, y los intentos son muchos. De ahí vienen las líneas falsas.
+4. Si la comprobación pasa, la línea sale con la sigla de la ayuda usada.
+
+| AP | Bits supuestos | Bits por leer |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | ninguno: solo comprueba si ese mensaje está |
+
+Según los autores de WSJT-X, el AP hace ganar hasta 4 dB, con alguna decodificación falsa más. **a7** y **a8** trabajan de otro modo: comparan la señal con una lista de mensajes completos y se quedan con el más parecido.
+
+### Qué ayudas prueba en cada momento del QSO
+
+Depende del mensaje elegido (Tx1…Tx6), porque así el decodificador sabe qué respuesta puedes esperar:
+
+| Mensaje elegido | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 y a6 necesitan el indicativo del DX en su casilla. a7, a8 y a9 tienen reglas propias, en la tabla de las siglas.
+
+### Cuándo el AP no puede ayudar
+
+- **Casilla del DX vacía o equivocada.** Vacía: a3…a6 no se prueban. Equivocada: el decodificador busca la estación que no es, y una línea falsa llevaría justo ese indicativo. Limpia la casilla al acabar el QSO.
+- **Lejos de tu frecuencia.** a3…a6 se buscan solo cerca de tu frecuencia RX (en FT8 también TX): si el DX se ha movido, muévete tú también.
+- **Habilitar AP apagado**, o indicativos compuestos: con el decodificador de WSJT-X algunas ayudas no se prueban.
+
+### Cómo juzgar una línea AP
+
+Mira la parte **leída**, no la supuesta: en «IC8TEM K1ABC R-15 a3» el decodificador solo ha leído «R-15». Fíate si la estación ya estaba ahí, con frecuencia y DT parecidos, y si el mensaje es el que esperas en ese punto del QSO. Duda de un indicativo nunca oído, de un locator que no cuadra con el país o de un DT raro. En la duda espera otro periodo: un mensaje verdadero suele repetirse, uno falso casi nunca.
+
 ### Qué significa cada sigla
 
 La sigla dice **qué ha dado por conocido el decodificador**: esa parte del mensaje no la ha leído de la señal, la ha supuesto. El resto (los «???») sí lo ha leído. Cuantas más partes da por conocidas, más señales débiles salen, pero más fácil es que la línea sea errónea.
@@ -425,7 +512,7 @@ Los colores siguen a JTDX: **el color siempre se aplica a toda la línea**.
 - El **texto** indica el tipo de mensaje: CQ en negro, mensajes para usted en rojo y negrita, líneas de su DX con otros en gris.
 - El **fondo** indica qué es nuevo: DXCC, cuadrícula, prefijo, indicativo, también «en la banda» o «en el grupo de bandas».
 - **Ya trabajados**: tachados.
-- Los colores solo se usan en las líneas por trabajar (CQ, 73, quién le llama), para evitar un efecto «arlequín».
+- Los colores se usan en todas las líneas, también en los informes, RRR y RR73.
 
 El orden de prioridad y los colores se cambian en **Ajustes › Colores**, para todas las bandas o por grupos (HF, VHF, UHF, Up).
 
@@ -758,6 +845,6 @@ Un agradecimiento especial a los **beta testers**:
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK
 
 y a todos los radioaficionados que prueban las versiones de prueba y envían sus registros.

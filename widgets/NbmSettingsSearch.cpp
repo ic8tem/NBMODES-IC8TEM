@@ -50,6 +50,27 @@ namespace nbm
     }
   }
 
+  namespace
+  {
+    // voce 855: come isVisibleTo, ma le linguette interne chiuse contano come visibili (si aprono scegliendo la voce)
+    bool shownInPage (QWidget const * w, QWidget const * page)
+    {
+      for (auto const * p = w; p && p != page; p = p->parentWidget ())
+        {
+          auto const * stack = qobject_cast<QStackedWidget const *> (p->parentWidget ());
+          if (p->isHidden () && !(stack && qobject_cast<QTabWidget const *> (stack->parentWidget ()))) return false;
+        }
+      return true;
+    }
+  }
+
+  void showInnerTabs (QWidget * target, QWidget const * stop)
+  {
+    for (auto * child = target; child && child != stop; child = child->parentWidget ())
+      if (auto * stack = qobject_cast<QStackedWidget *> (child->parentWidget ()))
+        if (auto * tw = qobject_cast<QTabWidget *> (stack->parentWidget ())) tw->setCurrentWidget (child);
+  }
+
   SettingsSearch::SettingsSearch (QTabWidget * tabs, QWidget * parent)
     : QWidget {parent}
     , tabs_ {tabs}
@@ -121,7 +142,9 @@ namespace nbm
           };
         for (auto * w : page->findChildren<QWidget *> ())
           {
-            if (w == this || isAncestorOf (w) || !w->isVisibleTo (page)) continue;
+            if (w == this || isAncestorOf (w) || !shownInPage (w, page)) continue;
+            if (auto * inner = qobject_cast<QTabWidget *> (w))   // voce 855: anche il nome delle linguette interne
+              for (int k = 0; k < inner->count (); ++k) add (inner->widget (k), nullptr, inner->tabText (k), QString {});
             if (auto * l = qobject_cast<QLabel *> (w))
               {
                 if (l->text ().isEmpty () || !l->pixmap (Qt::ReturnByValue).isNull ()) continue;

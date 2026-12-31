@@ -2756,8 +2756,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Второй декодер FSK441 (N), необязательный, по умолчанию выключен. Работает после MSHV на том же звуке и ищет пинги только на 4 тонах, с шумом самой тихой секунды периода; широкополосные щелчки отбрасываются. CPU: около 20 мс на 30-секундный период на современном ПК, в несколько раз больше на старом. Строки, найденные только им, помечаются (N): они показываются и записываются в журнал, но не продвигают автопоследовательность и не считаются услышанным DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Второй декодер FSK441 (N), по умолчанию включён. Работает после MSHV на том же звуке и ищет пинги только на 4 тонах, с шумом самой тихой секунды периода; широкополосные щелчки отбрасываются. CPU: около 20 мс на 30-секундный период на современном ПК, в несколько раз больше на старом. Строки, найденные только им, помечаются (N): они показываются и записываются в журнал, но не продвигают автопоследовательность и не считаются услышанным DX.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -3396,6 +3396,88 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO подписывает TQSL, и они отправляются вместе, не чаще раза в 30 минут. При неудаче появляется предупреждение, а QSO остаются в очереди</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Предупреждать, если Hound на вызывной частоте FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound или SuperHound включён, а радио на обычной вызывной частоте FT8 (например, 14.074 MHz): сообщение говорит об этом один раз. Само оно ничего не меняет.</translation>
+    </message>
+    <message>
+        <source>until</source>
+        <translation>по</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Пользователями LoTW считаются позывные, у которых последняя загрузка в LoTW не позже этой даты (поле дней не учитывается). С будущей датой, например 01/01/2030, учитывается каждый позывной из списка LoTW, даже со старыми загрузками. Вместе с «или с»: только загрузки между двумя датами.</translation>
+    </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Шрифт списка частот, который открывается из поля диапазона. Кнопка справа возвращает шрифт программы.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Как в программе</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Шрифт списка частот</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Шрифт списка частот:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Выравнивание списка частот:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Вправо</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Влево</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>По центру</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Где стоят строки в списке частот, который открывается из поля диапазона.</translation>
+    </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Диапазоны и пределы TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Трансвертеры и калибровка</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Вид:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Все виды</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Показывает только строки этого диапазона. Остальные остаются в списке.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Показывает только строки этого вида и общие для всех видов. Остальные остаются в списке.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Выключенные диапазоны исчезают с панели «Диапазон», из списка диапазонов компактной панели и из раскладки MSHV. Их частоты остаются в списке рабочих частот. Тот же выбор, что и Вид › Кнопки режимов и диапазонов.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3894,6 +3976,14 @@ Error: %2 - %3</source>
     <message>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; может быть %1, принятым полностью на %2 Hz в %3. Это лишь подсказка по частоте: она никогда не используется для вызова или записи в журнал.</translation>
+    </message>
+    <message>
+        <source>locator?</source>
+        <translation>локатор?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ локатор?: этот локатор далеко от страны позывного, поэтому строка, вероятно, ложное декодирование. Она только помечается и никогда не удаляется: не считается новым квадратом, не отправляется в PSK Reporter, и автоматически на неё ничто не отвечает. Ответить можно щелчком. Если станция снова слышна с тем же локатором, пометка исчезает.</translation>
     </message>
 </context>
 <context>
@@ -14337,33 +14427,6 @@ The source was opened read-only.</source>
         <translation>Команда (напр. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX-кластер: настройки</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>хост:порт, напр. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Добавить сервер…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Добавить сервер</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>хост:порт</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
@@ -14378,83 +14441,10 @@ The source was opened read-only.</source>
         <translation>Позывной</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Хранится только в системном хранилище паролей, никогда — в файле настроек.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Системное хранилище паролей не найдено: пароль используется только в этом сеансе и не записывается в файл настроек.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>в системном хранилище паролей</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>только для этого сеанса (не сохраняется)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>позывной используемого профиля</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Номер после позывного, напр. 2 для %1. Нужен, только если другая программа использует тот же позывной на этом кластере.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Пароль</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Команды при запуске</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>автоматическое переподключение</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>резервный сервер, если первый не отвечает</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Разрешить споты на DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Добавляет «Спот на DXSummit…» в контекстное меню декодирований. Спот отправляется на dxsummit.fi только после вашего подтверждения.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Проверить подключение</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>проверка…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 отвечает</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -21680,8 +21670,8 @@ HOT A %5° · HOT B %6° · смещение %7° · угол места %8°
         <translation>FSK441: 2-й декодер (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Второй декодер FSK441 (N), необязательный, по умолчанию выключен</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Второй декодер FSK441 (N), по умолчанию включён</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22714,10 +22704,6 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>нет соединения, NBMODES сам повторит попытку; пока жёлтое подчёркивание приходит только от PSK Reporter</translation>
     </message>
     <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>После двух неудачных попыток на первом сервере используется резервный. Первый сервер пробуется снова каждые 15 минут, но никогда во время передачи.</translation>
-    </message>
-    <message>
         <source>paused below 144 MHz</source>
         <translation>на паузе ниже 144 МГц</translation>
     </message>
@@ -22738,8 +22724,8 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>Расчёт самолётов работает от 144 МГц и выше и не на QO-100: на этом диапазоне отправлять окна незачем.</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP от SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP от SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -23152,6 +23138,191 @@ Until the file is back, decoding does not start.</source>
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Нет почтовой программы: отправьте пакет на ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Предупреждать, если Hound на вызывной частоте FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound или SuperHound включён, а радио на обычной вызывной частоте FT8 (например, 14.074 MHz): сообщение говорит об этом один раз. Само оно ничего не меняет.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 на вызывной частоте FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 включён, а радио на %2 MHz, обычной вызывной частоте FT8.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DX-экспедиции в режиме Fox/Hound обычно работают на других частотах: проверьте ту, которую они объявили.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Перейти на %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Выключить %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Больше не предупреждать</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Снова включается в меню DX-экспедиция (Fox/Hound) или в Настройках</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Счётчик QSO и квадратов…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 квадрат</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · квадратов: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Все виды: %1 QSO, квадратов: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>С %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Весь журнал</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Квадраты считаются по первым 4 знакам: JO32cg и JO32 — один и тот же квадрат.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Щелчок: дата начала, вкл. или выкл.</translation>
+    </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>Ключ API QRZ Logbook…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (автоматически: NBMODES сам находит драйвер; поле «Файл или DLL» можно оставить пустым)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Параметры LoTW…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Профиль для другого трансивера…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Этот профиль меняет только позывной и локатор: трансивер и звук остаются прежними.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>У профиля %1 уже есть этот позывной и этот локатор. Для другого трансивера нажмите «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR по USB (серийный номер в поле «Файл или DLL», пусто = первый найденный)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 и Mini по USB (серийный номер в поле «Файл или DLL», пусто = первый найденный)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ по USB (серийный номер в поле «Файл или DLL», пусто = первый найденный)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF по USB, только приём (серийный номер в поле «Файл или DLL», пусто = первый найденный)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF и другие; устройство в поле «Файл или DLL», напр. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR, протокол 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP-адрес в поле «Файл или DLL», пусто = автоматический поиск)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Эта частота недопустима</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES закрывается</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES передаёт или в нём включено «Разреш. TX»: сначала выключите</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES настроен вызывать сам: сначала отключите это</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 недоступен при выбранном в NBMODES контесте</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES сейчас не может сменить режим</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Трансивер не принял частоту</translation>
+    </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (та же радиостанция)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Превратить в профиль для одной радиостанции…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Только что заданные радиостанция и звук действуют для всех этих профилей: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Они меняют только позывной и локатор. Чтобы дать этой радиостанции свой профиль, нажмите «%1»: остальные профили вернутся к прежней радиостанции.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Оставить так</translation>
+    </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Позывные в &lt; &gt; мельче</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 день</translation>
     </message>
 </context>
 <context>
@@ -24720,18 +24891,18 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: слишком много пользователей, все каналы заняты; новая попытка через 30 с</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: слишком много пользователей, все каналы заняты</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: пароль отклонён или нет свободного канала без пароля (pwd= в Файл или DLL); новая попытка через 30 с</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: пароль отклонён или нет свободного канала без пароля (pwd= в Файл или DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: приёмник не работает или обновляется; новая попытка через 30 с</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: приёмник не работает или обновляется</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24740,8 +24911,33 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: достигнут лимит времени приёмника (%1); новая попытка через 30 с</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: достигнут лимит времени приёмника (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: приёмник закрыл соединение, не прислав данных, возможно, ваш адрес заблокирован</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: приёмник закрыл соединение</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: нет соединения, попыток: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: достигнут суточный лимит приёмника (%1 мин). NBMODES останавливается: попробуйте завтра, из-за слишком частых попыток ваш адрес могут заблокировать.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES сам больше не пробует: нажмите OK в окне Файл › Источник приёма SDR.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -26620,6 +26816,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <source>RX and TX lines: none, no labels either</source>
         <translation>Линии RX и TX: нет, и меток тоже</translation>
+    </message>
+    <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Шкала частот с метками RX и TX: сверху</translation>
     </message>
     <message>
         <source>Time: on the left</source>
@@ -29882,6 +30082,14 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
         <source>Log the dial frequency (without audio)</source>
         <translation>Записывать частоту настройки (без звуковой)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Отправляет станции, декодированные в Q65 (все диапазоны) и JT65 (от 50 МГц и выше), на livecq.n6nu.org — открытую страницу N6NU с текущей активностью EME.&lt;/p&gt;&lt;p&gt;С каждым декодированием отправляются ваш позывной и локатор, принятые позывной и локатор, вызываемая станция, частота, вид связи, время, dB и DT. На сайте их видят все.&lt;/p&gt;&lt;p&gt;Из записей ничего не отправляется, как и до тех пор, пока трансивер не сообщил свою частоту. Отправка ждёт окончания декодирования и передачи.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Отправлять декодирования Q65 и JT65 в LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -30106,6 +30314,18 @@ The damaged file is kept as:
     <message>
         <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
         <translation>Если окна уже открытой копии не видно, подождите минуту: она может ещё запускаться. Если ничего не появится, закройте это сообщение, завершите процесс %1 (системный монитор или kill -9 %1) и снова запустите %2.</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Введите имя.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 уже открыт с этим именем: выберите другое.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Имя не может содержать \ / , : * ? &quot; &lt; &gt; | или оканчиваться точкой.</translation>
     </message>
 </context>
 <context>
@@ -32065,6 +32285,14 @@ PTT через CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>это токен «Test mode», ничего не записывается: создайте обычный</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ отклонил ключ (%1). Нужен API-ключ с qrz.com, раздел My Logbook, Settings, а не пароль. QRZ принимает QSO только с платной подпиской XML</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Если токен или ключ утерян, создайте новый токен на clublog.org и введите его в «Токен Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32515,6 +32743,32 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Не удалось записать резервную копию журнала (диск заполнен?): журнал не изменён.</translation>
+    </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Заполнить недостающие штаты США…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Нет недостающих штатов США, которые можно заполнить.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Штат США найден для %1 QSO, у которых его нет: записать в журнал?
+
+%2
+
+%3
+Штаты, уже записанные в журнале, не меняются. Копия журнала сохраняется.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Оставлено пустыми: %1 (квадрат в нескольких штатах), %2 (без локатора).</translation>
     </message>
 </context>
 <context>
@@ -33504,8 +33758,8 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>2-й декодер (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Второй декодер FSK441 (N), необязательный, по умолчанию выключен. Работает после MSHV на том же звуке и ищет пинги только на 4 тонах, с шумом самой тихой секунды периода; широкополосные щелчки отбрасываются. CPU: около 20 мс на 30-секундный период на современном ПК, в несколько раз больше на старом. Строки, найденные только им, помечаются (N): они показываются и записываются в журнал, но не продвигают автопоследовательность и не считаются услышанным DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Второй декодер FSK441 (N), по умолчанию включён. Работает после MSHV на том же звуке и ищет пинги только на 4 тонах, с шумом самой тихой секунды периода; широкополосные щелчки отбрасываются. CPU: около 20 мс на 30-секундный период на современном ПК, в несколько раз больше на старом. Строки, найденные только им, помечаются (N): они показываются и записываются в журнал, но не продвигают автопоследовательность и не считаются услышанным DX.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -34233,8 +34487,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows не видит IC-7610 на порту [USB 2]: включите трансивер и подключите его порт [USB 2] напрямую к порту USB 3 на PC, без хаба.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows видит IC-7610 на порту [USB 2], но драйвера для него нет. Выключите трансивер, отсоедините кабель [USB 2], установите пакет Icom USB I/Q (setup64.exe или setup32.exe для 32-битной Windows, в папке drivers\icom-ic7610-usb-iq программы NBMODES), снова подсоедините кабель и включите трансивер.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>нет драйвера IC-7610: выключите трансивер, отсоедините кабель [USB 2], запустите %1 из папки drivers\icom-ic7610-usb-iq программы NBMODES и снова подсоедините кабель.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>нет ExtIO_IC7610.dll: выключите трансивер, запустите %1 из папки drivers\icom-ic7610-usb-iq программы NBMODES и включите трансивер.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 подключён, но не отдаёт I/Q: закройте HDSDR и все другие программы, которые его используют, затем выключите и включите трансивер.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>трансивер не отвечает (CAT), а без его частоты ExtIO DLL перестроила бы его: проверьте подключение трансивера, затем снова откройте источник SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -34299,6 +34565,226 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
         <translation>DLL ExtIO перестала работать (ошибка 0x%1): заново откройте источник SDR</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 не подходит для этой %2-битной версии NBMODES, так как создан для программ другого типа: нужна %2-битная копия (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 найдена, но не работает (%2): установите её заново (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 не найдена: она поставляется с программами приёмника (%2) и не входит в NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR-приёмник отключён или перестал работать: проверьте USB-кабель, затем снова откройте источник SDR</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>у этого приёмника только один канал: для двух поляризаций нужен приёмник с двумя входами на общем тактовом генераторе</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>%1 не подключён</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>приёмник «%1» не подключён (найдены: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 не открывается (%2): закройте другие программы, которые его используют</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>или установите для него драйвер WinUSB программой Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>или установите его правила udev, чтобы обычный пользователь мог его открыть</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: приёмник не запускается (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>приёмник не может настроиться на %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Автоматически</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>Вход HF</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Автоматически (прямой ниже 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Тюнер</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Прямой, ветвь I</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Прямой, ветвь Q</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Усиление</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Выкл.</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Вкл.</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>АРУ</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Аттенюатор</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Предусилитель</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>Усиление ПЧ</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Усиление в основной полосе</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Антенна</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>версия SoapySDR %1 не поддерживается (нужна 0.7, 0.8 или 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES никогда не подаёт питание на антенну: уберите параметр bias-tee из «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>нет подходящей частоты дискретизации</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR не открывает «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR не находит приёмников: проверьте кабель и то, что установлен нужный модуль SoapySDR</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: не удаётся разобрать адрес &quot;%1&quot; (пример: 192.168.1.20; пусто = автоматический поиск)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>приёмник HPSDR по адресу %1 использует протокол 2: для NBMODES нужна прошивка с протоколом 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>в локальной сети не найдено ни одного приёмника HPSDR: проверьте, что он включён, или введите его IP-адрес (брандмауэр может блокировать поиск)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>ни один приёмник HPSDR не отвечает по адресу %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>у %1 только один антенный вход: для двух поляризаций нужен приёмник с двумя (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>приёмник HPSDR по адресу %1 уже занят другой программой (если таких нет, выключите и снова включите приёмник)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 принимает от 0 до %2 MHz: с трансвертером укажите частоту его гетеродина</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>Усиление МШУ</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: приёмник снова на связи.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: приёмник по адресу %1 больше ничего не передаёт (выключен или сетевой кабель?). NBMODES продолжает попытки.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>приёмник SDRplay с серийным номером %1 не найден (подключены: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>для двух поляризаций нужен RSPduo: у этого приёмника SDRplay только один тюнер</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>два канала RSPduo не выровнены: откройте источник SDR заново</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Антенна A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Антенна B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Антенна C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Тюнер 1, 50 ом</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Тюнер 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Ослабление усиления ПЧ</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>Ступень ослабления LNA (0 = максимальное усиление)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Антенный вход</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>для двух поляризаций нужна звуковая карта с 4 входными каналами (I1 Q1 I2 Q2): &quot;%1&quot; не принимает их при %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>Звуковая карта I/Q: на каналах 3 и 4 нет своего сигнала. Для двух поляризаций нужны 4 настоящих входа</translation>
     </message>
 </context>
 <context>
@@ -35486,6 +35972,77 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>Добавляет выбранную частоту FT2 в список с режимом FT2; затем нажмите «Применить»</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 или QMAP использует приёмник и держит его центр: закройте их или уберите эти каналы из списка.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Центр следует за приёмом: настройте его рядом с ними или уберите их из списка.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Приёмник занят MAP65 или QMAP: здесь ничего не принимается. Чтобы слушать здесь, закройте их.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Приёмник стоит за конвертером (смещение трансвертера %1 МГц): частоты КВ были бы неверны, поэтому здесь ничего не принимается. На КВ-антенне установите смещение 0 в меню Файл › Источник приёма SDR и выключите QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Тот же приёмник используется для приёма со смещением трансвертера %1 МГц, здесь %2 МГц: здесь ничего не принимается. Сделайте их равными или прекратите приём с SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q следует за радиостанцией, которая на %1 МГц: здесь ничего не принимается. Настройте радиостанцию на диапазон этой вкладки; трансвертер указывается в Настройки › Частоты.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>для другой вкладки: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Радиостанция стоит за трансвертером: введите здесь его смещение и нажмите «Применить».</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Приёмник назначен MAP65 или QMAP, но до них ничего не доходит: причина указана в их окне.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>КВ и 50 МГц</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>УКВ и выше, с трансвертером</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Слушает только открытая вкладка. Каждая хранит свои каналы и режимы</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Только для этой вкладки, например 116 МГц со 144 на 28 МГц. 0 = без трансвертера. Затем нажмите «Применить»</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 или QMAP принимает с %1, центр %2 МГц.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 и QMAP не принимают из NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Смещение трансвертера (ВЧ − ПЧ)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP от SDR…</translation>
     </message>
 </context>
 <context>
@@ -38010,6 +38567,125 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX-кластер: настройки</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>хост:порт, напр. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Добавить сервер…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Добавить сервер</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>хост:порт</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Сервер</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>позывной используемого профиля</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Позывной</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Хранится только в системном хранилище паролей, никогда — в файле настроек.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Системное хранилище паролей не найдено: пароль используется только в этом сеансе и не записывается в файл настроек.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>в системном хранилище паролей</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>только для этого сеанса (не сохраняется)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Пароль</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Команды при запуске</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>автоматическое переподключение</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>резервный сервер, если первый не отвечает</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>После двух неудачных попыток на первом сервере используется резервный. Первый сервер пробуется снова каждые 15 минут, но никогда во время передачи.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>автоматически отправлять спот о каждом записанном QSO</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Когда QSO записывается в журнал, отработанная станция объявляется в DX-кластере с вашим позывным: это видят все. Только при подключённом кластере и только один раз для той же станции и диапазона.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Разрешить споты на DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Добавляет «Спот на DXSummit…» в контекстное меню декодирований. Спот отправляется на dxsummit.fi только после вашего подтверждения.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Проверить подключение</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Сохранить</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>не задан</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Номер после позывного, напр. 2 для %1. Нужен, только если другая программа использует тот же позывной на этом кластере.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>проверка…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 отвечает</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -38062,6 +38738,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Connect</source>
         <translation>Подключиться</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Настройки</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Шрифт…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Шрифт текста кластера</translation>
     </message>
 </context>
 <context>
@@ -40285,6 +40973,34 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Восстанавливает настройки, журнал и списки из полной копии при следующем запуске.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Сколько QSO и разных квадратов в текущем виде связи, начиная с выбранной вами даты.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Кого слышно в Q65 и JT65 на вашем диапазоне, с сайта LiveCQ от N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Ввести или изменить ключ вашего журнала на QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Открывает Настройки: кто считается пользователем LoTW (дни, с, по).</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Делает из используемого профиля профиль со своими радиостанцией, звуком и настройками. Журнал, QSO, ожидающие отправки, и пароли остаются.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Пишет позывные в &lt; &gt; на один пункт мельче в декодированных строках: длинные строки занимают меньше места, а страну легче прочитать.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Записывает штат США в QSO, у которых его нет, по локатору и CALL3. Сначала спрашивает.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41456,8 +42172,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>На медленном ПК последние окна пропускаются: они никогда не задерживают ваш ответ.</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Инструменты › MAP65 / QMAP от SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Инструменты › MAP65 / QMAP / MSKMAP от SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -41625,8 +42341,8 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <translation>Файл I/Q WAV</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 и QMAP от SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP от SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -41936,6 +42652,82 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Этот приёмник слишком узкополосен для MAP65 и QMAP: выберите другой.</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (автоматически)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Открыть MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>пусто = первый найденный</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 и Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (только приём)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Две антенны, по одной на каждую поляризацию</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Для приёмников с двумя входами на общем тактовом генераторе: MAP65 декодирует обе поляризации, QMAP — выбранную при открытии. После изменения закройте и снова откройте обе программы</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Устройство</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Серийный номер</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64-битная DLL: NBMODES открывает её своей программой nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Используется библиотека %1, установленная с приёмником, той же разрядности, что и NBMODES. Закройте другие программы, которые её используют.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Используется SoapySDR (например, из PothosSDR) и модуль вашего приёмника. NBMODES только принимает.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Эти приёмники работают до 61 MHz: для этого диапазона укажите ниже гетеродин трансвертера.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Протокол 1 в локальной сети. NBMODES только принимает и никогда не включает передатчик. Закройте другие программы, которые используют приёмник.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 по всей полосе приёмника, а не только на вызывной частоте</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -42182,6 +42974,220 @@ NBMODES сейчас закроется: откройте программу с�
     <message>
         <source>the settings cannot be written</source>
         <translation>не удаётся записать настройки</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Весь журнал</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Квадраты считаются по первым 4 знакам: JO32cg и JO32 — один и тот же квадрат.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Показывать счётчик</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>С (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Счётчик QSO и квадратов</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>С этого момента</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Начинает считать с этой минуты, например в начале соревнований</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Читать с сайта раз в минуту</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Спрашивает у livecq.n6nu.org, кого слышали за последний час на текущем диапазоне. Только пока это окно открыто, никогда во время декодирования или передачи. Ваш позывной не отправляется.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Позывной</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Локатор</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Режим</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Сообщение</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Кто слышал</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Программа</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Двойной щелчок: позывной, локатор и частота DX. Режим и период остаются вашими, передача никогда не включается.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Чтение выключено.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Сайт не охватывает этот диапазон.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Ожидание сайта…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Обновлено в %1 UTC, диапазон %2 МГц: %3 сообщений за последний час.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Сайт не отвечает. Следующая попытка в %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>ПЧ</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Инвертированный спектр</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Антенна или трансвертер</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Выход ПЧ трансивера</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Промежуточная частота этого выхода из руководства трансивера: например, 8.215 или 73.095 МГц</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>В некоторых трансиверах спектр ПЧ зеркальный: отметьте, если станция, идущая вверх по частоте, видна идущей вниз</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Приёмник подключён к</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Укажите ПЧ трансивера.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Приёмник остаётся на ПЧ, а частота следует за трансивером. Куда идёт кабель и инвертирован ли спектр, прочитать нельзя: проверьте по станции с известной частотой.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Этот приёмник перестраивает сам трансивер, значит, он не на его ПЧ: выберите антенну.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Приёмник на %1 и не достаёт до ПЧ, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Трансивер не отвечает (CAT): используется последняя известная частота, она может быть неверной.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Частота трансивера введена вручную: меняйте её при перестройке. С CAT программы NBMODES она следует сама.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Приёмник не сообщает свою частоту: проверить нельзя.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Проверено: приёмник на %1 и охватывает ПЧ.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Приём NBMODES с SDR на это время выключен.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Ваши передачи не видны, поэтому они не заглушаются.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Принимается только то, что проходит через фильтры трансивера.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Трансивер отвечает, частота следует за ним.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Частота трансивера</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Адрес приёмника (Файл или DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Избранный: остаётся вверху списка</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Убирает этот приёмник из списка</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Общий список…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Открывает в браузере общедоступный список приёмников KiwiSDR. Выберите один, скопируйте адрес его страницы, закройте страницу (она занимает место) и вставьте адрес сюда.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Вставьте адрес веб-страницы KiwiSDR как есть. Частота берётся из NBMODES: без радио выберите диапазон в главном окне.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Использованные и избранные приёмники</translation>
     </message>
 </context>
 </TS>

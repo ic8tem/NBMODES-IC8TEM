@@ -1,0 +1,58 @@
+# IC8TEM-Claude (29/12, voce 816, IC8TEM: «per la 1.18 voglio queste distribuzioni»): prova dello zip di Windows senza
+# installazione su macchine che non hanno compilato niente: Windows a 64 bit e Windows 11 su ARM (come i PC Snapdragon, dove i
+# programmi a 64 e 32 bit girano emulati). Si estrae, si decodifica un campione pubblico, NBMODES parte e si chiude da solo.
+# Lo chiamano nbmodes-win64.yml e nbmodes-win32.yml. Una prova rossa non toglie il pacchetto. Windows 7 su GitHub non esiste.
+name: NBMODES-IC8TEM prova Windows
+
+on:
+  workflow_call:
+    inputs:
+      artefatto:
+        description: "artefatto con lo zip"
+        required: true
+        type: string
+      minime:
+        description: "righe attese della decodifica, minimo su 14"
+        required: true
+        type: number
+
+permissions:
+  contents: read
+
+jobs:
+  prova:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artefatto }}
+          path: pacchetto
+      - name: Estrai
+        shell: pwsh
+        run: |
+          $zip = @(Get-ChildItem pacchetto -Filter *.zip)
+          if ($zip.Count -ne 1) { throw "atteso un solo zip, trovati $($zip.Count)" }
+          Expand-Archive -LiteralPath $zip[0].FullName -DestinationPath estratto
+          $bin = @(Get-ChildItem estratto -Recurse -Filter nbmodes.exe)
+          if ($bin.Count -ne 1) { throw "nbmodes.exe non trovato nello zip" }
+          "BIN=$($bin[0].DirectoryName -replace '\\', '/')" >> $env:GITHUB_ENV
+      - name: Avvia e decodifica
+        shell: bash
+        env:
+          MINIME: ${{ inputs.minime }}
+          # piattaforma di Windows vera: nel pacchetto c'e' solo quella
+          NBM_PIATTAFORMA: windows
+        run: |
+          set -euo pipefail
+          # solo Windows e gli strumenti di Git Bash: una DLL che manca nel pacchetto non deve saltare fuori da un altro
+          # programma della macchina
+          export PATH="/usr/bin:$(cygpath -u "$SYSTEMROOT")/System32:$(cygpath -u "$SYSTEMROOT")"
+          bash .github/scripts/prova-pacchetto.sh "$(cygpath -u "$BIN")" "$MINIME"

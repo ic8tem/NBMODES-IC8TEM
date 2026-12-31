@@ -58,6 +58,14 @@ wsjt_link_common_fortran (test_msk144_frame_sum)
 add_test (NAME test_msk144_frame_sum COMMAND test_msk144_frame_sum)
 set_tests_properties (test_msk144_frame_sum PROPERTIES TIMEOUT 60)
 
+# IC8TEM-Claude (29/12, voce 828): fase mobile di MSK144, righe di oggi identiche e messaggi in piu'
+add_executable (test_msk144_mobile_phase test_msk144_mobile_phase.f90)
+set_source_files_properties (test_msk144_mobile_phase.f90 PROPERTIES
+  COMPILE_FLAGS "-Wno-unused-dummy-argument")
+wsjt_link_common_fortran (test_msk144_mobile_phase)
+add_test (NAME test_msk144_mobile_phase COMMAND test_msk144_mobile_phase)
+set_tests_properties (test_msk144_mobile_phase PROPERTIES TIMEOUT 600 LABELS "msk144")
+
 # IC8TEM-Claude (9/12, voce 96): mskrtd chiamato insieme da hspec (tempo reale) e dal clic del display MS
 add_executable (test_mskrtd_threads test_mskrtd_threads.cpp)
 target_link_libraries (test_mskrtd_threads PRIVATE Qt5::Test)

@@ -182,6 +182,7 @@ bool MainWindow::nbmSuperFoxLineClicked (QString const& line)
   m_nbmHoundAutoBusy = true;
   nbmSuperFoxSetMode (true);
   ui->houndButton->setChecked (true);
+  nbmHoundFreqFoxHere ();   // voce 817
   configureHound (true, ModeEntry::RetunePolicy::Preserve);
   ui->RxFreqSpinBox->setValue (750);
   ui->dxCallEntry->setText (fox);

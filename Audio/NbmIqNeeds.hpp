@@ -11,7 +11,9 @@
 #include <QLocale>
 #include <QString>
 #include <QStringList>
+#include <utility>
 #include "Audio/NbmD3xxFind.hpp"
+#include "Audio/NbmIc7610Auto.hpp"
 
 namespace nbm
 {
@@ -100,9 +102,14 @@ namespace nbm
         return {Level::Missing, QCoreApplication::translate ("nbm::Map65Window", "Choose the ExtIO DLL of your receiver: its maker supplies it (ExtIO_….dll).")};
       auto const m = d3xx::peMachineOfFile (file);
       if (m == d3xx::PeMachine::Missing) return {Level::Missing, QCoreApplication::translate ("nbm::Map65Window", "The file does not exist.")};
-      if (m == d3xx::processMachine ())
+      // voce 813: anche queste col ponte, se c'e' (Audio/NbmSdrExtIo.cpp); se no dentro NBMODES
+      if (m == d3xx::PeMachine::X64 && m == d3xx::processMachine ()
+          && QFileInfo::exists (p.appDir + QStringLiteral ("/extio64/nbm-extio64.exe")))
+        return {Level::Ok, QCoreApplication::translate ("nbm::Map65Window", "64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.")};
+      if (m == d3xx::processMachine () && !(m == d3xx::PeMachine::X86
+                                            && QFileInfo::exists (p.appDir + QStringLiteral ("/extio32/nbm-extio32.exe"))))
         return {Level::Ok, QCoreApplication::translate ("nbm::Map65Window", "%1-bit DLL: NBMODES opens it directly.").arg (d3xx::bitsText (m))};
-      if (m == d3xx::PeMachine::X86)              // NBMODES a 64 bit: col ponte (Audio/NbmSdrExtIoBridge.cpp)
+      if (m == d3xx::PeMachine::X86)              // col ponte (Audio/NbmSdrExtIoBridge.cpp)
         return QFileInfo::exists (p.appDir + QStringLiteral ("/extio32/nbm-extio32.exe"))
           ? Need {Level::Ok, QCoreApplication::translate ("nbm::Map65Window", "32-bit DLL: NBMODES opens it with its nbm-extio32.exe program.")}
           : Need {Level::Missing, QCoreApplication::translate ("nbm::Map65Window", "32-bit DLL: it needs the nbm-extio32.exe program of NBMODES, which is missing. Install NBMODES again.")};
@@ -121,12 +128,20 @@ namespace nbm
           return {Level::Missing, QCoreApplication::translate ("nbm::Map65Window", "SDRplay API not found: install the SDRplay API 3.x from %1, then come back here.")
                     .arg (QStringLiteral ("<a href=\"https://www.sdrplay.com/api/\">sdrplay.com</a>"))};
         }
-      if (backend == QLatin1String ("extio")) return extio (device, p);
+      auto const engine = ic7610::effectiveBackend (backend, device);   // voce 833
+      if (engine == QLatin1String ("extio")) return extio (device, p);
       auto const within = QString::number (qRound (halfHz / 1e3));
-      if (backend == QLatin1String ("ic7610"))
+      if (engine.startsWith (QLatin1String ("ic7610")))
         {
-          bool const found = haveD3xx (device, p);
+          bool found = haveD3xx (device, p);
           Need n {found ? Level::Ok : Level::Missing, QCoreApplication::translate ("nbm::Map65Window", "I/Q driver found (FTD3XX).")};
+          if (engine == ic7610::autoKey () && !found)      // voce 833: va bene anche la DLL ExtIO di Icom, come nel motore
+            for (auto const& f : ic7610::userFiles (device) + ic7610::knownExtIo (p.appDir, p.programFiles))
+              if (f.kind == ic7610::Kind::ExtIo && !found)
+                {
+                  auto const e = extio (f.path, p);
+                  if ((found = e.level == Level::Ok)) n = e;
+                }
 #if defined (Q_OS_WIN)
           if (!found) n.text = QCoreApplication::translate ("nbm::Map65Window", "FTD3XX.dll not found: install the Icom USB I/Q package (folder drivers\\icom-ic7610-usb-iq of NBMODES).");
 #elif defined (Q_OS_MACOS)
@@ -146,6 +161,18 @@ namespace nbm
         return {Level::Info, QCoreApplication::translate ("nbm::Map65Window", "Start rtl_tcp first. Without an address: this computer, port 1234.")};
       if (backend == QLatin1String ("spyserver"))
         return {Level::Info, QCoreApplication::translate ("nbm::Map65Window", "Start SpyServer first. Without an address: this computer, port 5555.")};
+      // IC8TEM-Claude (29/12, voce 813, IC8TEM: «voglio implementare quanti più sdr in map65 e qmap»): se la libreria manca, o e' a
+      // 32 bit, lo dice il motore aprendo, con i posti dove l'ha cercata
+      for (auto const& l : {std::make_pair ("rtlsdr", "rtlsdr"), std::make_pair ("airspy", "airspy"),
+                            std::make_pair ("airspyhf", "airspyhf"), std::make_pair ("hackrf", "hackrf")})
+        if (backend == QLatin1String (l.first))
+          return {Level::Info, QCoreApplication::translate ("nbm::Map65Window", "It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.").arg (QLatin1String (l.second))};
+      if (backend == QLatin1String ("soapy"))
+        return {Level::Info, QCoreApplication::translate ("nbm::Map65Window", "It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.")};
+      if (backend == QLatin1String ("hpsdr"))
+        return ifHz > 61.44e6
+          ? Need {Level::Missing, QCoreApplication::translate ("nbm::Map65Window", "These receivers reach 61 MHz: for this band write the transverter oscillator below.")}
+          : Need {Level::Info, QCoreApplication::translate ("nbm::Map65Window", "Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.")};
       if (backend == QLatin1String ("soundiq"))
         return device.trimmed ().isEmpty ()
           ? Need {Level::Missing, QCoreApplication::translate ("nbm::Map65Window", "Write the name of the sound card, or part of it.")}

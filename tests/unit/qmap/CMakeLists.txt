@@ -85,7 +85,17 @@ add_test (NAME test_qmap_q65_connection_30_second_half COMMAND test_qmap_q65_con
 add_executable (test_nbm_iq_qmap test_nbm_iq_qmap.cpp)
 target_include_directories (test_nbm_iq_qmap PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/qmap)
 target_link_libraries (test_nbm_iq_qmap PRIVATE qmap_impl Qt5::Test Qt5::Network Qt5::Multimedia)
-foreach (receiver IN ITEMS ic7610 sdrplay2M extio192k tci384k tci96k)
+foreach (receiver IN ITEMS ic7610 sdrplay2M extio192k tci384k tci96k movedIf)
   add_test (NAME test_nbm_iq_qmap_${receiver} COMMAND test_nbm_iq_qmap receives:${receiver})
   set_tests_properties (test_nbm_iq_qmap_${receiver} PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=1" TIMEOUT 300)
 endforeach ()
+
+# IC8TEM-Claude (29/12, voce 822): secondo giro con le larghezze strette in C, D ed E, solo in aggiunta
+add_executable (test_qmap_narrow_pass test_qmap_narrow_pass.f90)
+target_include_directories (test_qmap_narrow_pass PRIVATE ${CMAKE_BINARY_DIR}/qmap/libqmap)
+target_link_libraries (test_qmap_narrow_pass PRIVATE qmap_impl)
+if (WIN32)
+  set_property (TARGET test_qmap_narrow_pass APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--stack,33554432")
+endif ()
+add_test (NAME test_qmap_narrow_pass COMMAND test_qmap_narrow_pass)
+set_tests_properties (test_qmap_narrow_pass PROPERTIES TIMEOUT 300)

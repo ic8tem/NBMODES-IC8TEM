@@ -32,6 +32,8 @@ namespace nbm
       std::function<QString ()> myCall;
       std::function<QString ()> myGrid;
       std::function<void (int target, QStringList records)> upload;   // 0 Club Log, 1 QRZ, 2 eQSL, 3 LoTW (voce 57)
+      std::function<bool (QString const& call)> isUsa;                                   // voce 858: stazione dei 50 stati
+      std::function<QString (QString const& call, QString const& grid)> usState;         // stato sicuro oppure vuoto
       std::function<void ()> fictChanged;                // azzeramento fittizio cambiato (vale anche per il «gia' lavorato»)
     };
     LogWindow (QString const& adifPath, QSettings * settings, Hooks hooks, QWidget * parent = nullptr);
@@ -52,6 +54,7 @@ namespace nbm
     bool refuseLogPath (QString const& dst, QWidget * parent);   // vero (e avviso) se dst e' il file del log
     void findDuplicates ();
     void showStatistics ();
+    void fillStates ();   // voce 858
     void editQso (int record, bool isNew);
     void deleteSelected ();
     void newLog (bool keepOld);

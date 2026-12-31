@@ -10,6 +10,7 @@
 #ifndef NBM_WIDE_WATCH_HPP
 #define NBM_WIDE_WATCH_HPP
 
+#include <QHash>
 #include <QPointer>
 #include <QQueue>
 #include <QStringList>
@@ -17,6 +18,7 @@
 #include <QWidget>
 #include <functional>
 #include "widgets/NbmWideModes.hpp"   // IC8TEM-Claude (7/12): wide::DupFilter
+#include "widgets/NbmWideUse.hpp"     // voce 829: linguette
 #include "widgets/NbmDxAlertLogic.hpp"  // IC8TEM-Claude (16/12, voce 62 / T3): scheda Segnalazioni DX
 
 class QTableWidget;
@@ -32,6 +34,7 @@ class QTimer;
 namespace nbm
 {
   class MshvEngine;
+  class WideTabs;
 
   class WideWatch final : public QWidget
   {
@@ -42,10 +45,19 @@ namespace nbm
     static QList<double> defaultDialsMHz ();             // frequenze FT8 standard e F/H delle spedizioni
     QList<double> dialsHz () const {return dials_;}
     void setDialsHz (QList<double> const&);
+    // IC8TEM-Claude (29/12, voce 829, IK0NHT: «inserire linguette diverse per vari modi e bande»): canali, modi e transverter sono
+    // della linguetta aperta (chiavi NBM/Wide/Hf e NBM/Wide/Vhf); le altre non ascoltano. L'elenco unico di prima lo divide
+    // wide::migrate, prima che nasca la finestra
+    wide::Use use () const;
+    double loHz () const {return loHz_;}
+    WideTabs * tabs () const {return uses_;}
+    void setClash (QString const& text);     // il ricevitore serve a un altro uso: perche' qui non si riceve
+    Q_SIGNAL void openMap65 ();
     // IC8TEM-Claude (10/12, voce 115): canali che l'SDR non riceve (SdrAudioInput::wideBand): riquadro rosso con
     // quali e perche', invece di saltarli in silenzio
     // voce 380: tciCenter = sorgente TCI (il centro e' il DDS della radio): il consiglio dice di spostare il DDS
-    void setBandCheck (QList<int> const& outOfBand, double loRfHz, double hiRfHz, int centre = 0);   // centre: nbm::wide::CentreBy
+    void setBandCheck (QList<int> const& outOfBand, double loRfHz, double hiRfHz, int centre = 0, int gen = -1);   // centre: nbm::wide::CentreBy
+    int generation () const {return gen_;}   // voce 829: numero dell'elenco, da mandare con lui (wideGen)
     QString bandWarning () const;
     // IC8TEM-Claude (11/12, voce 13): stato del flusso I/Q (SdrAudioInput::streamHealth, codici nbm::tciiq::Cause):
     // riga gialla sotto le frequenze finche' la correzione automatica lavora, rossa se ha finito i tentativi
@@ -127,8 +139,10 @@ namespace nbm
     // IC8TEM-Claude (5/12, T3 multimodo): una corsia per canale e modo, ognuna con il suo periodo (15/7,5/3,75 s)
     struct Lane {int ch {0}; QString mode; QVector<short> buf; qint64 period {-1};};
     void setChannels (QList<double> const& dialsHz, QList<QStringList> const& explicitModes);
+    void loadUse ();                         // voce 829: i canali della linguetta aperta
+    void useChosen ();
     QString modesText () const;              // modi in uso su tutti i canali, es. "FT8+FT4"
-    void saveModes (QList<double> const& dialsHz, QList<QStringList> const& explicitModes) const;
+    QStringList modesToSave (QList<double> const& dialsHz, QList<QStringList> const& explicitModes) const;
     // N6: rete leggera (un neurone, apprendimento in linea) che guarda lo spettro del canale e da' la precedenza a quelli con segnale
     void n6Features (Job& job) const;
     double n6Score (float const * x) const;
@@ -139,6 +153,18 @@ namespace nbm
     int n6Explore_ {0};
     QList<double> dials_;
     QString mode_ {"FT8"};
+    // voce 829
+    double loHz_ {0};
+    int gen_ {0};
+    bool stale_ {false};                     // canali nuovi: finche' l'SDR non li conferma l'audio che arriva e' di quelli di prima
+    wide::Use shown_ {wide::Use::Hf};
+    struct Draft {QString text, mode; double loHz;};
+    QHash<int, Draft> drafts_;               // quello scritto in una linguetta e non ancora applicato
+    WideTabs * uses_ {nullptr};
+    QWidget * freqRow_ {nullptr};
+    QWidget * segRow_ {nullptr};
+    QWidget * segPart_ {nullptr};
+    QComboBox * ft2Box_ {nullptr};
     QList<QStringList> chanModes_;          // IC8TEM-Claude (5/12, T3 multimodo): modi di ogni canale
     QList<QStringList> explicit_;           // modi scritti nell'elenco (vuoti = modo della finestra)
     QVector<Lane> lanes_;

@@ -3,6 +3,7 @@
 #include "NbmLogWindow.hpp"
 #include "NbmMenuTips.hpp"
 #include "NbmLogBook.hpp"
+#include "NbmLogOrder.hpp"
 #include "NbmAircraft.hpp"
 #include "NbmImport.hpp"
 #include "NbmResources.hpp"   // voce 522: nbm::MemoryStep
@@ -40,6 +41,7 @@
 #include <QVBoxLayout>
 
 #include "Logger.hpp"
+#include "NbmLogStates.hpp"
 
 namespace
 {
@@ -56,6 +58,22 @@ namespace
     {QT_TRANSLATE_NOOP ("nbm::LogWindow", "Comment"), "COMMENT"}};
   int const kNCols = int (sizeof kCols / sizeof kCols[0]);
   int const kRecordRole = Qt::UserRole + 1;
+
+  // voce 837: celle di Data, Inizio e Fine. Si confrontano data e ora insieme, a parita' l'ordine del file; mai il testo
+  class WhenItem final : public QTableWidgetItem
+  {
+  public:
+    WhenItem (QString const& text, qint64 when, int record) : QTableWidgetItem {text}, when_ {when}, record_ {record} {}
+    bool operator< (QTableWidgetItem const& other) const override
+    {
+      auto const * o = dynamic_cast<WhenItem const *> (&other);
+      if (!o) return QTableWidgetItem::operator< (other);
+      return when_ != o->when_ ? when_ < o->when_ : record_ < o->record_;
+    }
+  private:
+    qint64 when_;
+    int record_;
+  };
 
   QString niceDate (QString const& d) {return d.size () == 8 ? d.left (4) + '-' + d.mid (4, 2) + '-' + d.mid (6, 2) : d;}
   QString niceTime (QString const& t) {return t.size () >= 4 ? t.left (2) + ':' + t.mid (2, 2) + (t.size () >= 6 ? ':' + t.mid (4, 2) : QString {}) : t;}
@@ -142,6 +160,8 @@ namespace nbm
       }
     menu->addSeparator ();
     connect (menu->addAction (tr ("Find and delete duplicate QSOs…")), &QAction::triggered, this, [this] {findDuplicates ();});
+    if (hooks_.isUsa && hooks_.usState)
+      connect (nbm::named (menu->addAction (tr ("Fill in the missing US states…")), "nbmActLogStates"), &QAction::triggered, this, [this] {fillStates ();});
     connect (menu->addAction (tr ("Log statistics by band and mode")), &QAction::triggered, this, [this] {showStatistics ();});
     menuBtn->setMenu (menu);
     head->addWidget (menuBtn);
@@ -314,7 +334,14 @@ namespace nbm
                 if (my.valid && g.valid) t = QStringLiteral ("%1 km").arg (qRound (nbm::aircraft::distanceKm (my, g)));
               }
             else t = field (r, name);
-            auto * it = new QTableWidgetItem {t};
+            QTableWidgetItem * it;
+            if (c < 3)   // voce 837: Data e Inizio valgono l'inizio del QSO, Fine la fine
+              {
+                auto const date = field (r, QStringLiteral ("QSO_DATE")), on = field (r, QStringLiteral ("TIME_ON"));
+                it = new WhenItem {t, c < 2 ? nbm::logorder::when (date, on)
+                                            : nbm::logorder::end (date, on, field (r, QStringLiteral ("QSO_DATE_OFF")), field (r, name)), i};
+              }
+            else it = new QTableWidgetItem {t};
             if (c == 0) it->setData (kRecordRole, i);
             table_->setItem (row, c, it);
           }
@@ -578,6 +605,26 @@ namespace nbm
     std::sort (drop.begin (), drop.end (), std::greater<int> ());
     for (int i : drop) records_.removeAt (i);
     save (QStringLiteral ("%1 QSO doppi tolti").arg (drop.size ()));
+  }
+
+  // IC8TEM-Claude (30/12, voce 858): prima i numeri, poi la conferma; la copia del log la fa save ()
+  void LogWindow::fillStates ()
+  {
+    QApplication::setOverrideCursor (Qt::WaitCursor);
+    auto const r = nbm::logbook::fillUsStates (records_, hooks_.isUsa, hooks_.usState);
+    QApplication::restoreOverrideCursor ();
+    LOG_INFO ("Log, stati USA mancanti: trovati " << r.filled << ", incerti " << r.unsure << ", senza locatore " << r.noGrid);
+    QString const rest = tr ("Left empty: %1 (square across more than one state), %2 (no locator).").arg (r.unsure).arg (r.noGrid);
+    if (!r.filled)
+      {
+        QMessageBox::information (this, windowTitle (), tr ("No missing US state can be filled in.") + QLatin1Char ('\n') + rest);
+        return;
+      }
+    if (QMessageBox::question (this, windowTitle (), tr ("US state found for %1 QSOs that have none: write it in the log?\n\n%2\n\n%3\nStates already in the log are not changed. A copy of the log is kept.")
+                               .arg (r.filled).arg (r.sample.join (QLatin1Char ('\n')) + (r.filled > r.sample.size () ? QStringLiteral ("\n…") : QString {}), rest))
+        != QMessageBox::Yes) return;
+    records_ = r.records;
+    save (QStringLiteral ("stato USA scritto in %1 QSO").arg (r.filled));
   }
 
   void LogWindow::showStatistics ()

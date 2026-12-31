@@ -2743,8 +2743,8 @@ Tidak pernah selama pemancaran, setelah kesalahan CAT atau crash, atau saat NBMO
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Dekoder FSK441 kedua (N), opsional, bawaan mati. Berjalan setelah MSHV pada audio yang sama dan hanya mencari ping pada 4 nada, dengan derau dari detik paling hening dalam periode; klik pita lebar dibuang. CPU: sekitar 20 ms per periode 30 s pada PC baru, beberapa kali lipat pada PC lama. Baris yang hanya ditemukan olehnya ditandai (N): ditampilkan dan dicatat, tetapi tidak memajukan auto-sequence dan tidak dianggap sebagai DX yang terdengar.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Dekoder FSK441 kedua (N), bawaan nyala. Berjalan setelah MSHV pada audio yang sama dan hanya mencari ping pada 4 nada, dengan derau dari detik paling hening dalam periode; klik pita lebar dibuang. CPU: sekitar 20 ms per periode 30 s pada PC baru, beberapa kali lipat pada PC lama. Baris yang hanya ditemukan olehnya ditandai (N): ditampilkan dan dicatat, tetapi tidak memajukan auto-sequence dan tidak dianggap sebagai DX yang terdengar.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -3425,6 +3425,88 @@ Tidak pernah selama pemancaran, setelah kesalahan CAT atau crash, atau saat NBMO
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO ditandatangani oleh TQSL dan dikirim bersama, paling banyak sekali tiap 30 menit. Jika gagal muncul peringatan, dan QSO tetap dalam antrean</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Peringatkan jika Hound di frekuensi panggilan FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound atau SuperHound aktif dengan radio di frekuensi panggilan FT8 biasa (misalnya 14.074 MHz): sebuah pesan memberi tahu, satu kali. Pesan itu tidak mengubah apa pun.</translation>
+    </message>
+    <message>
+        <source>until</source>
+        <translation>sampai</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Yang dihitung sebagai pengguna LoTW adalah callsign dengan unggahan LoTW terakhir tidak setelah tanggal ini (kolom hari diabaikan). Dengan tanggal di masa depan, mis. 01/01/2030, setiap callsign dalam daftar LoTW dihitung, juga dengan unggahan lama. Bersama «atau sejak»: hanya unggahan di antara kedua tanggal.</translation>
+    </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Fon daftar frekuensi yang terbuka dari kotak band. Tombol di kanan mengembalikan fon program.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Sama dengan program</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Fon daftar frekuensi</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Fon daftar frekuensi:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Perataan daftar frekuensi:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Ke kanan</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Ke kiri</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Di tengah</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Letak baris dalam daftar frekuensi yang terbuka dari kotak band.</translation>
+    </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Band dan batas TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverter dan kalibrasi</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Mode:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Semua mode</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Hanya menampilkan baris band ini. Yang lain tetap ada di daftar.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Hanya menampilkan baris mode ini dan yang berlaku untuk semua mode. Yang lain tetap ada di daftar.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Band yang dimatikan hilang dari bilah Band, dari daftar band pada bilah ringkas, dan dari susunan MSHV. Frekuensinya tetap ada di daftar frekuensi kerja. Pilihan yang sama dengan Tampilan › Tombol mode dan band.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3894,6 +3976,14 @@ Kesalahan: %2 - %3</translation>
     <message>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; mungkin %1, yang diterima lengkap pada %2 Hz pukul %3. Hanya petunjuk dari frekuensi: tidak pernah dipakai untuk memanggil atau mencatat log.</translation>
+    </message>
+    <message>
+        <source>locator?</source>
+        <translation>lokator?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ lokator?: lokator ini jauh dari negara tanda panggilan, jadi baris ini kemungkinan dekode palsu. Baris hanya ditandai, tidak pernah dihapus: tidak dihitung sebagai grid baru, tidak dikirim ke PSK Reporter dan tidak ada yang menjawabnya secara otomatis. Anda tetap dapat menjawab dengan klik. Jika stasiun terdengar lagi dengan lokator yang sama, tandanya hilang.</translation>
     </message>
 </context>
 <context>
@@ -15910,116 +16000,16 @@ Sumber dibuka dalam mode hanya baca.</translation>
         <translation>Perintah (mis. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: pengaturan</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port, mis. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Tambah server…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Tambah server</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:port</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Disimpan hanya di keychain sistem, tidak pernah di file pengaturan.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Keychain sistem tidak ditemukan: kata sandi hanya dipakai untuk sesi ini dan tidak ditulis di file pengaturan.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>di keychain sistem</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>hanya untuk sesi ini (tidak disimpan)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>tanda panggil profil yang dipakai</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Angka setelah tanda panggil, mis. 2 untuk %1. Hanya perlu jika program lain memakai tanda panggil yang sama di cluster ini.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Kata sandi</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Perintah awal</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>sambung ulang otomatis</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>server cadangan jika yang pertama tidak menjawab</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Aktifkan spotting DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Menambahkan "Spot ke DXSummit…" ke menu klik kanan dekode. Spot dikirim ke dxsummit.fi hanya setelah Anda mengonfirmasinya.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Uji koneksi</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>menguji…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 menjawab</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20108,10 +20098,6 @@ Stasiun yang memanggil Anda, DX saat ini, antrean hunt, panggilan otomatis Wante
         <translation>tidak terhubung, NBMODES mencoba lagi sendiri; sementara itu garis bawah kuning hanya datang dari PSK Reporter</translation>
     </message>
     <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Setelah dua percobaan gagal pada server pertama, dipakai server cadangan. Server pertama dicoba lagi setiap 15 menit, tidak pernah saat memancar.</translation>
-    </message>
-    <message>
         <source>paused below 144 MHz</source>
         <translation>dijeda di bawah 144 MHz</translation>
     </message>
@@ -20152,8 +20138,8 @@ Stasiun yang memanggil Anda, DX saat ini, antrean hunt, panggilan otomatis Wante
         <translation>Hapus apa yang telah dipelajari jaringan neural di stasiun ini dan mulai lagi dari bobot bawaan?</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP dari SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP dari SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22467,8 +22453,8 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <translation>FSK441: dekoder ke-2 (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Dekoder FSK441 kedua (N), opsional, bawaan mati</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Dekoder FSK441 kedua (N), bawaan nyala</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22805,6 +22791,191 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Tidak ada program e-mail: kirim paket ke ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Peringatkan jika Hound di frekuensi panggilan FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound atau SuperHound aktif dengan radio di frekuensi panggilan FT8 biasa (misalnya 14.074 MHz): sebuah pesan memberi tahu, satu kali. Pesan itu tidak mengubah apa pun.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 di frekuensi panggilan FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 aktif dan radio berada di %2 MHz, frekuensi panggilan FT8 biasa.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DXpedition dalam mode Fox/Hound biasanya bekerja di frekuensi lain: periksa frekuensi yang mereka umumkan.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Ke %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Matikan %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Jangan peringatkan lagi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Aktifkan lagi di menu DXpedition (Fox/Hound) atau di Pengaturan</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Penghitung QSO dan grid…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 grid</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 grid</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Semua mode: %1 QSO, %2 grid</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Sejak %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Seluruh log</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Grid dihitung dari 4 karakter pertama: JO32cg dan JO32 adalah grid yang sama.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Klik: tanggal mulai, aktif atau nonaktif</translation>
+    </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>Kunci API QRZ Logbook…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (otomatis: NBMODES menemukan sendiri drivernya; File atau DLL boleh kosong)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Opsi LoTW…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Profil untuk radio lain…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Profil ini hanya mengubah tanda panggil dan lokator: radio dan audio tetap sama.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Profil %1 sudah memiliki tanda panggil dan lokator ini. Untuk radio lain tekan «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR di USB (nomor seri di File atau DLL, kosong = yang pertama)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 dan Mini di USB (nomor seri di File atau DLL, kosong = yang pertama)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ di USB (nomor seri di File atau DLL, kosong = yang pertama)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF di USB, hanya terima (nomor seri di File atau DLL, kosong = yang pertama)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF, dan lainnya; perangkat di File atau DLL, mis. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR protokol 1 (Hermes-Lite 2, ANAN, Red Pitaya; alamat IP di File atau DLL, kosong = pencarian otomatis)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Frekuensi ini tidak valid</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES sedang ditutup</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES sedang memancar atau Aktifkan Tx menyala: matikan dulu</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES disetel untuk memanggil sendiri: matikan fungsi itu dulu</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 tidak tersedia dengan kontes yang dipilih di NBMODES</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES tidak dapat mengganti mode sekarang</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Radio tidak menerima frekuensi tersebut</translation>
+    </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (radio yang sama)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Ubah menjadi profil untuk satu radio…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Radio dan audio yang baru Anda atur berlaku untuk semua profil ini: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Profil ini hanya mengganti callsign dan locator. Untuk memberi radio ini profil sendiri tekan «%1»: profil lain kembali ke radio sebelumnya.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Biarkan saja</translation>
+    </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Tanda panggil di antara &lt; &gt; lebih kecil</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 hari</translation>
     </message>
 </context>
 <context>
@@ -24363,18 +24534,18 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: terlalu banyak pengguna, semua kanal sibuk; percobaan baru dalam 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: terlalu banyak pengguna, semua kanal sibuk</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: kata sandi ditolak, atau tidak ada kanal bebas tanpa kata sandi (pwd= di File atau DLL); percobaan baru dalam 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: kata sandi ditolak, atau tidak ada kanal bebas tanpa kata sandi (pwd= di File atau DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: penerima mati atau sedang diperbarui; percobaan baru dalam 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: penerima mati atau sedang diperbarui</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24383,8 +24554,33 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: batas waktu penerima tercapai (%1); percobaan baru dalam 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: batas waktu penerima tercapai (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: penerima menutup koneksi tanpa mengirim data, alamat Anda mungkin diblokir</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: penerima menutup koneksi</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: tidak ada koneksi setelah %1 percobaan</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: batas harian penerima tercapai (%1 menit). NBMODES berhenti: coba besok, terlalu banyak percobaan dapat membuat alamat Anda diblokir.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES tidak mencoba lagi sendiri: tekan OK di File › Sumber penerimaan SDR.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -26222,6 +26418,10 @@ Contoh: radio di 144 MHz untuk menampilkan 10368 MHz -&gt; offset -10224 MHz.</t
     <message>
         <source>RX and TX lines: none, no labels either</source>
         <translation>Garis RX dan TX: tidak ada, tanpa label juga</translation>
+    </message>
+    <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Skala frekuensi dengan tanda RX dan TX: di atas</translation>
     </message>
     <message>
         <source>Time: on the left</source>
@@ -29325,6 +29525,14 @@ Klik kanan untuk opsi sisip dan hapus.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Frasa teks bebas (seperti sekarang, menu baris Tx)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mengirim stasiun yang Anda dekode dalam Q65 (semua band) dan JT65 (50 MHz ke atas) ke livecq.n6nu.org, halaman publik N6NU dengan aktivitas EME langsung.&lt;/p&gt;&lt;p&gt;Setiap dekode mengirim callsign dan locator Anda, callsign dan locator yang diterima, stasiun yang dipanggil, frekuensi, mode, waktu, dB dan DT. Siapa pun dapat melihatnya di situs.&lt;/p&gt;&lt;p&gt;Tidak ada yang dikirim dari rekaman, atau selama radio belum memberikan frekuensinya. Pengiriman menunggu akhir dekode dan transmisi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Kirim dekode Q65 dan JT65 ke LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -29548,6 +29756,18 @@ The damaged file is kept as:
 
 File yang rusak disimpan sebagai:
 %1</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Masukkan nama.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 sudah terbuka dengan nama ini: pilih nama lain.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Nama tidak boleh berisi \ / , : * ? &quot; &lt; &gt; | atau diakhiri titik.</translation>
     </message>
 </context>
 <context>
@@ -31526,6 +31746,14 @@ PTT melalui CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>ini token «Test mode», tidak ada yang dicatat: buat token biasa</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ menolak kunci (%1). Yang diperlukan adalah kunci API di qrz.com pada My Logbook, Settings, bukan kata sandi. QRZ hanya menerima QSO dengan langganan XML berbayar</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Jika token atau kunci hilang, buat token baru di clublog.org dan masukkan di «Token Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -31968,6 +32196,32 @@ Ditampilkan merah bila bukan tanggal yang valid: maka tidak ada yang disaring</t
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Salinan pengaman log tidak bisa ditulis (disk penuh?): log tidak diubah.</translation>
+    </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Lengkapi negara bagian AS yang kosong…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Tidak ada negara bagian AS yang bisa dilengkapi.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Negara bagian AS ditemukan untuk %1 QSO yang belum memilikinya: tulis ke log?
+
+%2
+
+%3
+Negara bagian yang sudah ada di log tidak berubah. Salinan log disimpan.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Dibiarkan kosong: %1 (kotak di lebih dari satu negara bagian), %2 (tanpa lokator).</translation>
     </message>
 </context>
 <context>
@@ -32957,8 +33211,8 @@ Terpisah: hanya masuk ke file ADIF sendiri, satu per sesi Multi Answer (folder M
         <translation>Dekoder ke-2 (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Dekoder FSK441 kedua (N), opsional, bawaan mati. Berjalan setelah MSHV pada audio yang sama dan hanya mencari ping pada 4 nada, dengan derau dari detik paling hening dalam periode; klik pita lebar dibuang. CPU: sekitar 20 ms per periode 30 s pada PC baru, beberapa kali lipat pada PC lama. Baris yang hanya ditemukan olehnya ditandai (N): ditampilkan dan dicatat, tetapi tidak memajukan auto-sequence dan tidak dianggap sebagai DX yang terdengar.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Dekoder FSK441 kedua (N), bawaan nyala. Berjalan setelah MSHV pada audio yang sama dan hanya mencari ping pada 4 nada, dengan derau dari detik paling hening dalam periode; klik pita lebar dibuang. CPU: sekitar 20 ms per periode 30 s pada PC baru, beberapa kali lipat pada PC lama. Baris yang hanya ditemukan olehnya ditandai (N): ditampilkan dan dicatat, tetapi tidak memajukan auto-sequence dan tidak dianggap sebagai DX yang terdengar.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -33731,8 +33985,20 @@ Terpisah: hanya masuk ke file ADIF sendiri, satu per sesi Multi Answer (folder M
         <translation>Windows tidak melihat IC-7610 pada port [USB 2]: nyalakan radio dan sambungkan port [USB 2]-nya langsung ke port USB 3 PC, tanpa hub.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows melihat IC-7610 pada port [USB 2] tetapi tidak punya drivernya. Matikan radio, cabut kabel [USB 2], instal paket Icom USB I/Q (setup64.exe, atau setup32.exe pada Windows 32 bit, di folder drivers\icom-ic7610-usb-iq milik NBMODES), pasang lagi kabel dan nyalakan radio.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>driver IC-7610 tidak ada: matikan radio, lepaskan kabel [USB 2], jalankan %1 di folder drivers\icom-ic7610-usb-iq milik NBMODES, lalu pasang lagi kabelnya.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll tidak ada: matikan radio, jalankan %1 di folder drivers\icom-ic7610-usb-iq milik NBMODES, lalu nyalakan radio.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 terhubung tetapi tidak memberikan I/Q: tutup HDSDR dan semua program lain yang memakainya, lalu matikan dan nyalakan radio.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>radio tidak menjawab (CAT), dan tanpa frekuensinya DLL ExtIO akan menggesernya: periksa sambungan radio, lalu buka lagi sumber SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -33757,6 +34023,226 @@ Terpisah: hanya masuk ke file ADIF sendiri, satu per sesi Multi Answer (folder M
     <message>
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: I/Q kembali.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 tidak dapat digunakan oleh NBMODES %2-bit ini karena dibuat untuk jenis program lain: diperlukan salinan %2-bit (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 ditemukan tetapi tidak berfungsi (%2): instal ulang (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 tidak ditemukan: disertakan dalam perangkat lunak penerima (%2) dan tidak ada di dalam NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>penerima SDR dicabut atau berhenti: periksa kabel USB, lalu buka lagi sumber SDR untuk mencoba kembali</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>penerima ini hanya punya satu kanal: dua polarisasi memerlukan penerima dengan dua input pada clock yang sama</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>tidak ada %1 yang tersambung</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>penerima «%1» tidak tersambung (ditemukan: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 tidak bisa dibuka (%2): tutup program lain yang memakainya</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>atau pasang driver WinUSB dengan program Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>atau pasang aturan udev-nya agar pengguna biasa bisa membukanya</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: penerima tidak mau mulai (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>penerima tidak bisa menala ke %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Otomatis</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>Input HF</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Otomatis (langsung di bawah 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Tuner</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Langsung, cabang I</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Langsung, cabang Q</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Penguatan</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Mati</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Menyala</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Atenuator</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Preamplifier</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>Penguatan IF</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Penguatan baseband</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Antena</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR versi %1 tidak didukung (diperlukan 0.7, 0.8, atau 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES tidak pernah memberi catu daya ke antena: hapus opsi bias-tee dari «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>tidak ada laju pencuplikan yang bisa dipakai</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR tidak bisa membuka «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR tidak menemukan penerima: periksa kabelnya dan pastikan modul SoapySDR untuknya sudah terpasang</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: alamat &quot;%1&quot; tidak bisa dibaca (contoh: 192.168.1.20; kosong = pencarian otomatis)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>penerima HPSDR di %1 memakai protokol 2: NBMODES memerlukan firmware dengan protokol 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>tidak ada penerima HPSDR di jaringan lokal: pastikan sudah menyala, atau tulis alamat IP-nya (firewall mungkin memblokir pencarian)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>tidak ada penerima HPSDR yang menjawab di %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 hanya punya satu input antena: dua polarisasi memerlukan penerima dengan dua input (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>penerima HPSDR di %1 sudah dipakai program lain (jika tidak ada, matikan lalu nyalakan lagi penerimanya)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 menerima dari 0 hingga %2 MHz: jika memakai transverter, tulis frekuensi osilator lokalnya</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>Penguatan LNA</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: penerima sudah kembali.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: penerima di %1 tidak mengirim apa pun lagi (dimatikan, atau kabel jaringan?). NBMODES terus mencoba.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>penerima SDRplay dengan nomor seri %1 tidak ditemukan (tersambung: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>dua polarisasi memerlukan RSPduo: penerima SDRplay ini hanya punya satu tuner</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>dua kanal RSPduo tidak selaras: buka lagi sumber SDR</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Antena A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Antena B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Antena C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Tuner 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Tuner 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Pengurangan penguatan IF</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>Langkah pengurangan penguatan LNA (0 = penguatan maksimum)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Input antena</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>dua polarisasi memerlukan kartu suara dengan 4 kanal input (I1 Q1 I2 Q2): &quot;%1&quot; tidak menerimanya pada %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>Kartu suara I/Q: tidak ada sinyal tersendiri di kanal 3 dan 4. Untuk dua polarisasi harus ada 4 input sungguhan</translation>
     </message>
 </context>
 <context>
@@ -34944,6 +35430,77 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
     <message>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Dengan IC-7610 pusatnya adalah band Main radio dan laju sampelnya tetap: tune radio di dekatnya, atau hapus dari daftar.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 atau QMAP sedang memakai penerima dan mempertahankan pusatnya: tutup keduanya, atau hapus kanal ini dari daftar.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Pusat mengikuti penerimaan: setel di dekatnya, atau hapus dari daftar.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Penerima sedang dipakai MAP65 atau QMAP: tidak ada yang diterima di sini. Untuk mendengarkan di sini, tutup keduanya.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Penerima berada di belakang konverter (offset transverter %1 MHz): frekuensi HF akan salah, jadi tidak ada yang diterima di sini. Pada antena HF, setel offset ke 0 di File › Sumber penerimaan SDR dan matikan QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Penerima yang sama dipakai untuk penerimaan dengan offset transverter %1 MHz, di sini %2 MHz: tidak ada yang diterima di sini. Samakan keduanya, atau hentikan penerimaan dari SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q mengikuti radio, yang berada di %1 MHz: tidak ada yang diterima di sini. Setel radio ke band tab ini; transverter diisi di Pengaturan › Frekuensi.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>untuk tab lain: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Radio berada di belakang transverter: isi offsetnya di sini, lalu tekan Terapkan.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Penerima ditetapkan untuk MAP65 atau QMAP, tetapi tidak ada yang sampai: jendelanya menjelaskan sebabnya.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF dan 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF ke atas, dengan transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Hanya tab yang terbuka yang mendengarkan. Masing-masing menyimpan kanal dan modenya sendiri</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Hanya untuk tab ini, misalnya 116 MHz dari 144 ke 28 MHz. 0 = tanpa transverter. Lalu tekan Terapkan</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 atau QMAP sedang menerima dari %1, pusat %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 dan QMAP tidak sedang menerima dari NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Offset transverter (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP dari SDR…</translation>
     </message>
 </context>
 <context>
@@ -36750,6 +37307,34 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Memulihkan pengaturan, log, dan daftar dari salinan lengkap pada start berikutnya.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Berapa QSO dan grid berbeda dalam mode yang dipakai, sejak tanggal yang Anda pilih.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Siapa yang terdengar di Q65 dan JT65 pada band Anda, dari situs LiveCQ N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Masukkan atau ganti kunci log Anda di QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Membuka Pengaturan tentang siapa yang dihitung sebagai pengguna LoTW: hari, sejak, sampai.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Membuat dari profil yang dipakai sebuah profil dengan radio, audio, dan pengaturan sendiri. Log, QSO yang menunggu dikirim, dan kata sandi tetap ada.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Menulis tanda panggil di antara &lt; &gt; satu poin lebih kecil pada baris hasil dekode: baris panjang memakan lebih sedikit tempat dan negara lebih mudah dibaca.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Menulis negara bagian AS di QSO yang belum memilikinya, dari lokator dan CALL3. Bertanya dulu.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38346,8 +38931,8 @@ Perubahan disimpan saat Anda menekan OK di Pengaturan; Batal membiarkan semuanya
         <translation>Output I/Q untuk QMAP/MAP65</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Alat › MAP65 / QMAP dari SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Alat › MAP65 / QMAP / MSKMAP dari SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39414,8 +39999,8 @@ Angka pemisah + sufiks saya = %SO   Angka pemisah + sufiks dia = %SH</translatio
         <translation>File WAV I/Q</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 dan QMAP dari SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP dari SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39724,6 +40309,82 @@ Angka pemisah + sufiks saya = %SO   Angka pemisah + sufiks dia = %SH</translatio
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Penerima ini terlalu sempit untuk MAP65 dan QMAP: pilih yang lain.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (otomatis)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Buka MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>kosong = yang pertama</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 dan Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (hanya terima)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Dua antena, satu untuk tiap polarisasi</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Untuk penerima dengan dua input pada clock yang sama: MAP65 mendekode kedua polarisasi, QMAP yang dipilih saat dibuka. Tutup dan buka lagi kedua program setelah mengubahnya</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Perangkat</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Nomor seri</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>DLL 64-bit: NBMODES membukanya dengan program nbm-extio64.exe miliknya.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Memakai pustaka %1 yang terpasang bersama penerima, dengan bit yang sama seperti NBMODES (32 atau 64). Tutup program lain yang memakainya.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Memakai SoapySDR (misalnya dari PothosSDR) dan modul penerima Anda. NBMODES hanya menerima.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Penerima ini hanya sampai 61 MHz: untuk band ini tulis osilator transverter di bawah.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Protokol 1 di jaringan lokal. NBMODES hanya menerima dan tidak pernah menyalakan pemancar. Tutup program lain yang memakainya.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 pada seluruh lebar penerima, tidak hanya di frekuensi panggilan</translation>
     </message>
 </context>
 <context>
@@ -41089,6 +41750,125 @@ Sufiks saya = %O   Sufiks dia = %H   Angka pemisah + sufiks saya = %SO   Angka p
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: pengaturan</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port, mis. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Tambah server…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Tambah server</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>tanda panggil profil yang dipakai</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Callsign</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Disimpan hanya di keychain sistem, tidak pernah di file pengaturan.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Keychain sistem tidak ditemukan: kata sandi hanya dipakai untuk sesi ini dan tidak ditulis di file pengaturan.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>di keychain sistem</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>hanya untuk sesi ini (tidak disimpan)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Kata sandi</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Perintah awal</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>sambung ulang otomatis</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>server cadangan jika yang pertama tidak menjawab</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Setelah dua percobaan gagal pada server pertama, dipakai server cadangan. Server pertama dicoba lagi setiap 15 menit, tidak pernah saat memancar.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>spot otomatis untuk setiap QSO yang dicatat</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Saat QSO dicatat ke log, stasiun yang dihubungi diumumkan di DX cluster dengan tanda panggilan Anda: semua orang melihatnya. Hanya saat cluster terhubung, dan hanya sekali untuk stasiun dan band yang sama.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Aktifkan spotting DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Menambahkan "Spot ke DXSummit…" ke menu klik kanan dekode. Spot dikirim ke dxsummit.fi hanya setelah Anda mengonfirmasinya.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Uji koneksi</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Simpan</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>belum diatur</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Angka setelah tanda panggil, mis. 2 untuk %1. Hanya perlu jika program lain memakai tanda panggil yang sama di cluster ini.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>menguji…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 menjawab</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41141,6 +41921,18 @@ Sufiks saya = %O   Sufiks dia = %H   Angka pemisah + sufiks saya = %SO   Angka p
     <message>
         <source>Connect</source>
         <translation>Sambungkan</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Pengaturan</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Font…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Font teks cluster</translation>
     </message>
 </context>
 <context>
@@ -41696,6 +42488,220 @@ Impor: QSO-nya disalin sekali ke log NBMODES, tanpa duplikat.</translation>
     <message>
         <source>the settings cannot be written</source>
         <translation>pengaturan tidak dapat ditulis</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Seluruh log</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Grid dihitung dari 4 karakter pertama: JO32cg dan JO32 adalah grid yang sama.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Tampilkan penghitung</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Sejak (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Penghitung QSO dan grid</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Mulai sekarang</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Mulai menghitung dari menit ini, misalnya pada awal kontes</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Baca dari situs sekali per menit</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Menanyakan livecq.n6nu.org siapa yang terdengar dalam satu jam terakhir di band yang dipakai. Hanya saat jendela ini terbuka, tidak pernah saat dekode atau transmisi. Tanda panggil Anda tidak dikirim.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Tanda panggil</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mode</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Pesan</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Didengar oleh</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Klik ganda: tanda panggil, lokator, dan frekuensi DX. Mode dan periode tetap milik Anda, TX tidak pernah dimulai.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Pembacaan mati.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Situs tidak mencakup band ini.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Menunggu situs…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Diperbarui pukul %1 UTC, band %2 MHz: %3 laporan dalam satu jam terakhir.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Situs tidak menjawab. Percobaan berikutnya pukul %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Spektrum terbalik</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antena atau transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Keluaran IF radio</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Frekuensi antara keluaran itu, dari buku panduan radio: misalnya 8.215 atau 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Pada beberapa radio spektrum IF tercermin: centang jika stasiun yang naik frekuensinya terlihat turun</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Penerima terhubung ke</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Tulis IF radio.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Penerima tetap di IF dan frekuensi mengikuti radio. Ke mana kabelnya, dan apakah spektrumnya terbalik, tidak dapat dibaca: periksa dengan stasiun yang frekuensinya Anda ketahui.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Penerima ini menala radio itu sendiri, jadi tidak berada di IF-nya: pilih antena.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Penerima berada di %1 dan tidak mencapai IF, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Radio tidak menjawab (CAT): frekuensi terakhir yang diketahui dipakai dan mungkin salah.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Frekuensi radio adalah yang ditulis tangan: ubah saat Anda menala. Dengan CAT NBMODES frekuensi mengikuti sendiri.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Penerima tidak menyebutkan frekuensinya: tidak dapat diperiksa.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Diperiksa: penerima berada di %1 dan mencakup IF.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Sementara itu penerimaan NBMODES dari SDR dimatikan.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Pancaran Anda tidak terlihat, jadi tidak dibisukan.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Hanya yang lolos dari filter radio yang diterima.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Radio menjawab dan diikuti.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Frekuensi radio</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Alamat penerima (File atau DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Favorit: tetap di bagian atas daftar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Menghapus penerima ini dari daftar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Daftar publik…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Membuka daftar publik penerima KiwiSDR di peramban Anda. Pilih satu, salin alamat halamannya, tutup halamannya (memakan satu tempat), lalu tempel alamatnya di sini.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Tempel alamat halaman web KiwiSDR apa adanya. Frekuensinya mengikuti NBMODES: tanpa radio, pilih band di jendela utama.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Penerima yang pernah dipakai dan favorit</translation>
     </message>
 </context>
 </TS>

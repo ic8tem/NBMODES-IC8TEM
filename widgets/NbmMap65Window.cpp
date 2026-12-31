@@ -25,8 +25,12 @@
 #include <QVBoxLayout>
 #include <algorithm>
 #include <utility>
+#include "Audio/NbmIc7610Auto.hpp"
 #include "Audio/NbmIqNeeds.hpp"
 #include "Audio/NbmSdrInput.hpp"
+#include "widgets/NbmIfTapRow.hpp"
+#include "widgets/NbmIqControlsRow.hpp"
+#include "widgets/NbmIqReceivers.hpp"
 #include "widgets/NbmPopupOnlyCombo.hpp"
 #include "widgets/nbm_sdr_status.hpp"
 
@@ -37,65 +41,33 @@ namespace nbm
     using iqneeds::mhz;
     using iqprograms::portBusy;
 
-    // MHz. Il centro contiene entro 40 kHz le frequenze Q65 di models/FrequencyList.cpp, che da 5,7 GHz in su stanno a .200
-    struct Band {char const * key; char const * name; double from, to, center;};
-    Band const bands[] {
-      {"6m", "6 m", 50, 54, 50.190}, {"2m", "2 m", 144, 148, 144.125}, {"1.25m", "1.25 m", 222, 225, 222.080},
-      {"70cm", "70 cm", 420, 450, 432.080}, {"33cm", "33 cm", 902, 928, 902.080}, {"23cm", "23 cm", 1240, 1300, 1296.090},
-      {"13cm", "13 cm", 2300, 2450, 2304.090}, {"9cm", "9 cm", 3300, 3500, 3400.090}, {"6cm", "6 cm", 5650, 5925, 5760.160},
-      {"3cm", "3 cm", 10000, 10500, 10368.160}, {"1.25cm", "1.25 cm", 24000, 24250, 24048.160}};
-
-    // I ricevitori che danno almeno 96 kHz, nell'ordine della tendina. device: che cosa si scrive nel suo campo; hint: esempio a
-    // campo vuoto; rates: campionamenti utili dal piu' basso, uno solo = fisso
-    enum class Device {None, File, Address, Card};
-    struct Receiver {QString key; char const * label; Device device; char const * hint; QList<int> rates;};
-    Receiver const& receiver (QString const& key)
-    {
-      static QList<Receiver> const list {
-        {"sdrplay", QT_TRANSLATE_NOOP ("nbm::Map65Window", "SDRplay RSP"), Device::None, "", {96000, 192000, 384000, 768000, 2000000}},
-        {"extio", QT_TRANSLATE_NOOP ("nbm::Map65Window", "ExtIO DLL"), Device::File, "ExtIO_….dll", {96000, 192000, 384000, 768000, 2000000}},
-        {"ic7610", QT_TRANSLATE_NOOP ("nbm::Map65Window", "IC-7610 ([USB 2] port)"), Device::File,
-         QT_TRANSLATE_NOOP ("nbm::Map65Window", "empty = automatic search"), {1920000}},
-        {"tci", QT_TRANSLATE_NOOP ("nbm::Map65Window", "TCI (SunSDR, ExpertSDR)"), Device::Address, "localhost:40001", {96000, 192000, 384000}},
-        {"rtl_tcp", QT_TRANSLATE_NOOP ("nbm::Map65Window", "RTL-SDR via network (rtl_tcp)"), Device::Address, "127.0.0.1:1234 gain=30", {240000, 960000, 2048000, 2400000}},
-        {"spyserver", QT_TRANSLATE_NOOP ("nbm::Map65Window", "SpyServer (Airspy, HF+)"), Device::Address, "127.0.0.1:5555 gain=10", {96000, 192000, 384000, 768000}},
-        {"soundiq", QT_TRANSLATE_NOOP ("nbm::Map65Window", "Stereo sound card (FUNcube, Softrock)"), Device::Card, "FUNcube", {96000, 192000, 384000}},
-        // solo se e' gia' quello scelto, come gli altri motori (troppo stretti), che stanno sotto l'ultimo
-        {"file", QT_TRANSLATE_NOOP ("nbm::Map65Window", "I/Q WAV file"), Device::File, "", {}},
-        {"", "", Device::Address, "", {}}};
-      for (auto const& r : list) if (r.key == key) return r;
-      return list.last ();
-    }
-
-    QString labelOf (QString const& key)
-    {
-      auto const& r = receiver (key);
-      return r.key.isEmpty () ? key : QCoreApplication::translate ("nbm::Map65Window", r.label);
-    }
-
-    QString rateText (double hz)
-    {
-      return hz < 1e6 ? QLocale {}.toString (hz / 1e3, 'g', 6) + QStringLiteral (" kS/s") : QLocale {}.toString (hz / 1e6, 'g', 6) + QStringLiteral (" MS/s");
-    }
-
-    // SpyServer legge il campionamento solo dall'indirizzo (rate=192000, anche 192k): qui lo sceglie la tendina
-    QRegularExpression const& rateToken ()
-    {
-      static QRegularExpression const re {QStringLiteral ("[\\s,;&?]*\\brate=([0-9.]*)([km]?)[^\\s,;&?]*"), QRegularExpression::CaseInsensitiveOption};
-      return re;
-    }
+    using iqreceivers::Device;
+    using iqreceivers::labelOf;
+    using iqreceivers::rateText;
+    using iqreceivers::rateToken;
+    QVector<iqreceivers::Band> const& bands = iqreceivers::bands ();
+    iqreceivers::Receiver const& receiver (QString const& key) {return iqreceivers::find (key);}
 
     QString dotted (char const * color, QString const& html)
     {
       return QStringLiteral ("<span style=\"color:%1\">●</span>&nbsp; %2").arg (QLatin1String (color), html);
     }
     char const * const grey = "#8a93a3";
+    QString const tapGroup {QStringLiteral ("NBM/Map65/")};
 
     // Porta di QMAP e porta di MAP65: mai la stessa, i pacchetti arriverebbero a uno solo dei due
     std::pair<int, int> ports (QSettings const& s)
     {
       int const qmap = s.value ("NBM/Sdr/IqOutPort", 50004).toInt (), map65 = s.value ("NBM/Sdr/IqOutPort2", 50005).toInt ();
       return {qmap, map65 != qmap ? map65 : qmap < 65535 ? qmap + 1 : qmap - 1};
+    }
+    // voce 820: quella di MSKMAP, diversa dalle altre due
+    int mskPort (QSettings const& s)
+    {
+      auto const p = ports (s);
+      int port = s.value ("NBM/Sdr/IqOutPort3", 50006).toInt ();
+      while (port == p.first || port == p.second || port < 1 || port > 65535) port = port < 65535 ? port + 1 : 1024;
+      return port;
     }
   }
 
@@ -105,7 +77,7 @@ namespace nbm
     bool const here = thisComputer (host), on = s.value ("NBM/Sdr/IqOut", false).toBool () && (listening || !here);
     double const center = s.value ("NBM/Sdr/IqOutCenterMHz", 144.125).toDouble () * 1e6;
     auto const p = ports (s);
-    QVariantMap c {{"iqOut", on}, {"iqOutCenterHz", center}, {"iqOutPort", p.first}, {"iqOutPort2", p.second},
+    QVariantMap c {{"iqOut", on}, {"iqOutCenterHz", center}, {"iqOutPort", p.first}, {"iqOutPort2", p.second}, {"iqOutPort3", mskPort (s)},
                    // MAP65 e QMAP aperti da NBMODES ascoltano solo su 127.0.0.1
                    {"iqOutHost", here ? QStringLiteral ("127.0.0.1") : host},
                    {"iqOutHold", s.value ("NBM/Sdr/IqOutHold", false).toBool ()},
@@ -115,18 +87,31 @@ namespace nbm
     auto const backend = s.value ("NBM/Map65/Backend").toString ();
     // l'I/Q dell'IC-7610 e' centrato dov'e' la radio, e lo dice solo il CAT. Finche' non risponde non si manda niente: MAP65
     // segnala da solo a PSK Reporter, di serie, e gli spot uscirebbero sulla frequenza sbagliata (regola della voce 579)
+    // voce 833: anche con la scelta automatica, e col file dell'altra strada
+    auto const inUse = backend.isEmpty () ? s.value ("NBM/Sdr/Backend").toString () : backend;
     c["iqOutWait"] = on && !radioKnown
-      && (backend.isEmpty () ? s.value ("NBM/Sdr/Backend").toString () : backend) == QLatin1String ("ic7610");
+      && ic7610::effectiveBackend (inUse, s.value (backend.isEmpty () ? QStringLiteral ("NBM/Sdr/Device") : "NBM/Map65/Device/" + backend).toString ())
+           .startsWith (QLatin1String ("ic7610"));
     if (!on || backend.isEmpty ()) return c;             // vuoto: uscita accesa nella 1.12, col ricevitore di NBM/Sdr/*
     double const lo = s.value ("NBM/Map65/LoMHz").toDouble () * 1e6;
     int const rate = s.value ("NBM/Map65/Rate", 192000).toInt ();
-    auto device = s.value ("NBM/Map65/Device/" + backend).toString ();
-    if (backend == QLatin1String ("spyserver")) device = (device.remove (rateToken ()) + QStringLiteral (" rate=%1").arg (rate)).trimmed ();
+    auto const device = iqreceivers::deviceFor (backend, s.value ("NBM/Map65/Device/" + backend).toString (), rate);
     c["backend"] = backend;
     c["device"] = device;
     c["rate"] = rate;
+    c["dualPol"] = receiver (backend).two && s.value ("NBM/Map65/Two", false).toBool ();   // voce 813
+    c["controls"] = s.value ("NBM/Map65/Controls/" + backend).toMap ();
     c["iqOutLoHz"] = lo;
     c["centerHz"] = double (qRound64 (center - lo));
+    // IC8TEM-Claude (29/12, voce 821): sull'uscita IF della radio. Dove sta la radio lo dice il CAT; se tace si va avanti con
+    // l'ultima frequenza e si scrive nella finestra (IC8TEM: «seguiamo senza fare intoppi»)
+    auto const tap = IfTapChoice::load (s, tapGroup, backend, s.value ("NBM/Map65/Device/" + backend).toString ());
+    if (tap.ifHz () > 0)
+      {
+        c["iqOutIfHz"] = tap.ifHz ();
+        c["iqOutIfInverted"] = tap.inverted;
+        c["iqOutRadioSilent"] = !radioKnown;
+      }
     // correzione del quarzo e oscillatore di «Sorgente SDR in ricezione» sono dell'altro ricevitore. Voce 636: col suo oscillatore
     // il secondo canale e la banda larga ascoltavano questo sulla frequenza sbagliata
     if (backend != s.value ("NBM/Sdr/Backend").toString ())
@@ -145,7 +130,7 @@ namespace nbm
     auto const p = ports (settings);
     QStringList qmap {QStringLiteral ("qmap")}, map65 {QStringLiteral ("map65")};
     if (settings.value ("NBM/Map65/Backend").toString ().isEmpty ()) qmap = map65 = qmap + map65;
-    return ownedBy (p.first, qmap) || ownedBy (p.second, map65);
+    return ownedBy (p.first, qmap) || ownedBy (p.second, map65) || ownedBy (mskPort (settings), {QStringLiteral ("mskmap")});
   }
 
   Map65Window::Map65Window (QSettings * settings, Env env, QWidget * parent)
@@ -159,7 +144,7 @@ namespace nbm
     if (!env_.map65Running) env_.map65Running = [] {return iqprograms::map65Running ();};
     if (!env_.portOwnedBy) env_.portOwnedBy = iqprograms::portOwnedBy;
     setObjectName (QStringLiteral ("nbmMap65Window"));
-    setWindowTitle (tr ("MAP65 and QMAP from the SDR"));
+    setWindowTitle (tr ("MAP65 / QMAP / MSKMAP from the SDR"));
     setWindowFlag (Qt::WindowContextHelpButtonHint, false);
     auto * all = new QVBoxLayout {this};
     auto const box = [this, all] (QString const& title) {
@@ -198,8 +183,8 @@ namespace nbm
     receiver_ = new QComboBox;
     receiver_->setObjectName (QStringLiteral ("nbmMap65Receiver"));
     auto const available = iqBackendNames ();
-    for (auto const * k : {"sdrplay", "extio", "ic7610", "tci", "rtl_tcp", "spyserver", "soundiq"})
-      if (available.contains (QLatin1String (k))) receiver_->addItem (labelOf (k), QString {k});
+    for (auto const& r : iqreceivers::all ())
+      if (r.shown && available.contains (r.key)) receiver_->addItem (labelOf (r.key), r.key);
     rate_ = new QComboBox;
     rate_->setObjectName (QStringLiteral ("nbmMap65Rate"));
     rate_->setSizeAdjustPolicy (QComboBox::AdjustToContents);
@@ -221,6 +206,28 @@ namespace nbm
     h->addWidget (dllWindow_);
     needs_ = lines ("nbmMap65Needs", 2);
     v->addWidget (needs_);
+    // IC8TEM-Claude (29/12, voce 821): una volta sola per ogni DLL e per ogni ricevitore
+    tap_ = new IfTapRow {[this] {
+        if (loading_) return;
+        changed ();
+        refreshNeeds ();
+      }};
+    v->addWidget (tap_);
+    tapInfo_ = lines ("nbmTapInfo", 2);
+    v->addWidget (tapInfo_);
+    // IC8TEM-Claude (29/12, voce 813, IC8TEM: «l'assegnazione della polarizzazione»)
+    two_ = new QCheckBox {tr ("Two antennas, one for each polarization")};
+    two_->setObjectName (QStringLiteral ("nbmMap65Two"));
+    two_->setToolTip (tr ("For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it"));
+    v->addWidget (two_);
+    controls_ = new IqControlsRow {[this] (QString const& id, int option, QString const& text) {
+        auto const k = QStringLiteral ("NBM/Map65/Controls/") + backend_;
+        auto saved = settings_->value (k).toMap ();
+        saved[id] = text;                      // il testo: con un altro ricevitore il numero sarebbe di un'altra voce
+        settings_->setValue (k, saved);
+        Q_EMIT controlAsked (id, option);
+      }};
+    v->addWidget (controls_);
 
     v = box (tr ("Band"));
     h = row (v);
@@ -257,16 +264,19 @@ namespace nbm
     v->addLayout (grid);
     programs_[0].name = "MAP65";
     programs_[1].name = "QMAP";
-    for (int i = 0; i < 2; ++i)
+    programs_[2].name = "MSKMAP";   // IC8TEM-Claude (29/12, voce 820): MSK144 su tutta la banda
+    char const * const states[] {"nbmMap65Map65State", "nbmMap65QmapState", "nbmMap65MskmapState"};
+    for (int i = 0; i < 3; ++i)
       {
         auto& p = programs_[i];
-        p.open = button (i ? tr ("Open QMAP") : tr ("Open MAP65"));
-        p.state = lines (i ? "nbmMap65QmapState" : "nbmMap65Map65State", 1);
+        p.open = button (i == 0 ? tr ("Open MAP65") : i == 1 ? tr ("Open QMAP") : tr ("Open MSKMAP"));
+        p.state = lines (states[i], 1);
         p.state->setAlignment (Qt::AlignLeft | Qt::AlignVCenter);
         grid->addWidget (p.open, i, 0);
         grid->addWidget (p.state, i, 1);
         connect (p.open, &QPushButton::clicked, this, [this, &p] {openProgram (p);});
       }
+    programs_[2].open->setToolTip (tr ("MSK144 on the whole width of the receiver, not only on the calling frequency"));
     grid->setColumnStretch (1, 1);
     h = row (v);
     send_ = new QCheckBox {tr ("Send the I/Q")};
@@ -305,16 +315,18 @@ namespace nbm
           backend_ = receiver_->currentData ().toString ();
           device_->setText (settings_->value (QStringLiteral ("NBM/Map65/Device/") + backend_).toString ());
           fillRates (0, false);
+          tap_->setReceiver (*settings_, tapGroup, backend_, device_->text (), false);
         }
         refreshNeeds ();
         changed ();
       });
+    connect (band_, QOverload<int>::of (&QComboBox::activated), this, [this] {bandByHand_ = true;});
     connect (band_, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this] (int i) {
         if (loading_ || i < 0) return;
         {
           QScopedValueRollback<bool> const guard {loading_, true};
           center_->setRange (bands[i].from, bands[i].to);
-          center_->setValue (settings_->value (bandKey ("CenterMHz"), bands[i].center).toDouble ());
+          center_->setValue (settings_->value (bandKey (msk_ ? "MskCenterMHz" : "CenterMHz"), msk_ ? iqreceivers::msk144Centre (bands[i]) : bands[i].center).toDouble ());
           lo_->setValue (transverterMHz (center_->value ()));
         }
         changed ();
@@ -323,21 +335,27 @@ namespace nbm
         connect (spin, QOverload<double>::of (&QDoubleSpinBox::valueChanged), this, [this, what] (double value) {
             if (loading_) return;
             // un oscillatore piu' alto della banda e' un errore di scrittura
-            if (band_->currentIndex () >= 0 && ifHz () > 0) settings_->setValue (bandKey (what), value);
+            if (band_->currentIndex () >= 0 && ifHz () > 0) settings_->setValue (bandKey (msk_ && !qstrcmp (what, "CenterMHz") ? "MskCenterMHz" : what), value);
             changed ();
           });
       };
     saveBand (center_, "CenterMHz");
     saveBand (lo_, "LoMHz");
     for (auto * c : {rate_, computer_}) connect (c, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this] {changed ();});
-    for (auto * c : {send_, hold_}) connect (c, &QCheckBox::toggled, this, [this] {changed ();});
+    for (auto * c : {send_, hold_, two_}) connect (c, &QCheckBox::toggled, this, [this] {changed ();});
     for (auto * e : {device_, host_}) connect (e, &QLineEdit::editingFinished, this, [this] {changed ();});
+    connect (device_, &QLineEdit::textChanged, this, [this] {
+        if (loading_) return;
+        tap_->setReceiver (*settings_, tapGroup, backend_, device_->text (), true);
+        refresh ();
+      });
     connect (dllWindow_, &QCheckBox::toggled, this, [this] {if (!loading_) commit (false);});
     connect (browse_, &QPushButton::clicked, this, [this] {
         auto const f = QFileDialog::getOpenFileName (this, labelOf (backend_), device_->text (),
                                                      backend_ == QLatin1String ("file") ? tr ("WAV (*.wav)") : tr ("DLL (*.dll *.so *.dylib)"));
         if (f.isEmpty ()) return;
         device_->setText (QDir::toNativeSeparators (f));
+        tap_->setReceiver (*settings_, tapGroup, backend_, device_->text (), false);   // voce 821: un'altra DLL, un'altra risposta
         changed ();
       });
     saveTimer_->setSingleShot (true);
@@ -372,10 +390,10 @@ namespace nbm
     device_->setText (device.trimmed ());
     dllWindow_->setChecked (settings_->value ("NBM/Sdr/ExtioShowGui", false).toBool ());
     fillRates (rate, on || used);
+    tap_->setReceiver (*settings_, tapGroup, backend_, device_->text (), false);
 
     double const center = settings_->value ("NBM/Sdr/IqOutCenterMHz", 144.125).toDouble ();
-    int band = int (std::size (bands)) - 1;
-    while (band >= 0 && !(center >= bands[band].from && center <= bands[band].to)) --band;   // -1 = centro fuori da tutte
+    int const band = iqreceivers::bandOf (center);   // -1 = centro fuori da tutte
     band_->setCurrentIndex (band);
     if (band < 0) center_->setRange (0.1, 50000); else center_->setRange (bands[band].from, bands[band].to);
     center_->setValue (center);
@@ -390,7 +408,10 @@ namespace nbm
     auto const p = ports (*settings_);
     programs_[0].port = p.second;
     programs_[1].port = p.first;
+    programs_[2].port = mskPort (*settings_);
+    msk_ = settings_->value ("NBM/Map65/Msk", false).toBool ();
     send_->setChecked (on);
+    two_->setChecked (settings_->value ("NBM/Map65/Two", false).toBool ());
     hold_->setChecked (settings_->value ("NBM/Sdr/IqOutHold", false).toBool ());
     auto const host = settings_->value ("NBM/Sdr/IqOutHost").toString ().trimmed ();
     bool const here = thisComputer (host);
@@ -413,8 +434,7 @@ namespace nbm
   {
     auto rates = receiver (backend_).rates;
     bool const fixed = rates.size () < 2;
-    int wanted = 0;
-    for (int r : rates) if (!wanted && r >= 192000) wanted = r;
+    int wanted = iqreceivers::bestRate (rates);
     if (!fixed && saved > 0 && (keep || rates.contains (saved)))
       {
         wanted = saved;
@@ -440,7 +460,11 @@ namespace nbm
     return env_.stationOffsetHz ? 0.0 - env_.stationOffsetHz (mhz * 1e6) / 1e6 : 0.0;
   }
 
-  double Map65Window::ifHz () const {return double (qRound64 ((center_->value () - lo_->value ()) * 1e6));}
+  double Map65Window::ifHz () const
+  {
+    auto const tap = tap_->choice ();
+    return tap.on ? tap.ifHz () : double (qRound64 ((center_->value () - lo_->value ()) * 1e6));
+  }
 
   // il motore non cerca i nomi dei computer: solo indirizzi IP
   QString Map65Window::hostText () const
@@ -464,7 +488,7 @@ namespace nbm
   void Map65Window::changed ()
   {
     if (loading_) return;
-    saveTimer_->start ();
+    saveTimer_->start (tap_ && tap_->choice ().on ? 1500 : 500);   // voce 821: la IF si scrive una cifra alla volta
     refresh ();
   }
 
@@ -497,6 +521,16 @@ namespace nbm
         put ("Sdr/IqOutCenterMHz", center_->value (), 144.125);
       }
     put ("Sdr/IqOutHold", hold_->isChecked (), false);
+    {
+      // voce 821
+      auto const tap = tap_->choice ();
+      auto const device = device_->text ();
+      auto const k = IfTapChoice::key (tapGroup, backend_, device);
+      auto const before = settings_->value (k);
+      if (tap.ready ()) tap.save (*settings_, tapGroup, backend_, device);
+      any = any || settings_->value (k) != before;
+    }
+    if (receiver (backend_).two) put ("Map65/Two", two_->isChecked (), false);
     bool const dllWindow = dllWindow_->isChecked () != settings_->value ("NBM/Sdr/ExtioShowGui").toBool ();
     put ("Sdr/ExtioShowGui", dllWindow_->isChecked (), false);
     if (!hostText ().isEmpty ()) put ("Sdr/IqOutHost", hostText (), QStringLiteral ("127.0.0.1"));
@@ -512,15 +546,53 @@ namespace nbm
     refreshStatus ();
   }
 
+  bool Map65Window::starting (Program const& p) {return iqprograms::starting (QString {p.name}.toLower ().toLatin1 ().constData ());}
+
+  void Map65Window::useCentre (bool msk)
+  {
+    int const band = band_->currentIndex ();
+    if (msk == msk_ || band < 0) return;
+    // quello che si lascia si ritrova, anche se era scritto solo come centro in uso (prima della 1.18)
+    settings_->setValue (bandKey (msk_ ? "MskCenterMHz" : "CenterMHz"), center_->value ());
+    msk_ = msk;
+    settings_->setValue ("NBM/Map65/Msk", msk);
+    {
+      QScopedValueRollback<bool> const guard {loading_, true};
+      center_->setValue (settings_->value (bandKey (msk ? "MskCenterMHz" : "CenterMHz"), msk ? iqreceivers::msk144Centre (bands[band]) : bands[band].center).toDouble ());
+    }
+    changed ();
+  }
+
   void Map65Window::openProgram (Program& p)
   {
+    // voce 820: il ricevitore e' uno. Se gli altri sono chiusi va dove serve a questo programma; se no resta dov'e'
+    bool alone = true;
+    for (auto const& o : programs_) if (&o != &p && (portBusy (o.port) || o.phase == Program::Starting || starting (o))) alone = false;   // anche ferma al suo popup
+    if (alone && !portBusy (p.port))
+      {
+        useCentre (&p == &programs_[2]);
+        // voce 851 (30/12, IC8TEM: MSKMAP parte «Sempre 2 metri»): qualunque banda sia rimasta dall'altra volta. Chi ne ha appena scelta
+        // una qui, prima di premere, trova quella; con la IF il centro lo da' la radio
+        int const two = iqreceivers::bandOf (144.350);
+        if (&p == &programs_[2] && !bandByHand_ && !tap_->choice ().on && band_->currentIndex () != two) band_->setCurrentIndex (two);
+        if (&p == &programs_[2]) bandByHand_ = false;
+      }
     p.failed = false;
     // voce 639: un secondo MAP65 rovina le decodifiche del primo (stesso blocco di memoria) e vuole un altro giga e mezzo di RAM
     p.other = &p == &programs_[0] && !portBusy (p.port) && env_.map65Running ();
     if (p.other) return refreshPrograms ();
+    if (!portBusy (p.port) && starting (p))
+      {
+        p.phase = Program::Starting;             // la sua finestra della fonte aspetta Start: un secondo no (voce 639)
+        p.since.start ();
+        return refreshPrograms ();
+      }
     if (!portBusy (p.port))
       {
-        QStringList args {QStringLiteral ("--nbmodes-iq=%1").arg (p.port)};
+        // voce 813: per il popup d'avvio di MAP65 e QMAP
+        QStringList args {QStringLiteral ("--nbmodes-iq=%1").arg (p.port), QStringLiteral ("--nbmodes-source=") + labelOf (backend_)};
+        if (receiver (backend_).two && two_->isChecked ()) args << QStringLiteral ("--nbmodes-channels=2");
+        if (&p == &programs_[2] && !env_.qsyServer.isEmpty ()) args << QStringLiteral ("--nbmodes-qsy=") + env_.qsyServer;
         if (env_.testMode) args << QStringLiteral ("--test-mode");
         p.failed = !env_.launch (program (p), args);
         p.phase = p.failed ? Program::Idle : Program::Starting;
@@ -539,12 +611,19 @@ namespace nbm
   {
     auto const& r = receiver (backend_);
     bool const file = r.device == Device::File;
-    deviceLabel_->setText (file ? tr ("File or DLL") : r.device == Device::Card ? tr ("Sound card") : tr ("Address"));
+    deviceLabel_->setText (file ? tr ("File or DLL") : r.device == Device::Card ? tr ("Sound card") : r.device == Device::Serial
+                           ? (backend_ == QLatin1String ("soapy") ? tr ("Device") : tr ("Serial number")) : tr ("Address"));
+    two_->setVisible (r.two);
     device_->setPlaceholderText (QCoreApplication::translate ("nbm::Map65Window", r.hint));
     for (auto * w : {static_cast<QWidget *> (deviceLabel_), static_cast<QWidget *> (device_)}) w->setVisible (r.device != Device::None);
     browse_->setVisible (file);
-    dllWindow_->setVisible (backend_ == QLatin1String ("extio"));
+    bool const dll = backend_ == QLatin1String ("extio") || backend_ == ic7610::autoKey ();   // voce 833
+    dllWindow_->setVisible (dll);
     host_->setVisible (computer_->currentIndex ());
+    // voce 821: con la IF il centro e' dov'e' la radio
+    auto const tap = tap_->choice ();
+    tapInfo_->setVisible (tap.on);
+    center_->setEnabled (!tap.on);
     if_->setText (ifHz () > 0 ? tr ("receiver on %1").arg (mhz (ifHz ()))
                   : QStringLiteral ("<span style=\"color:%1\">%2</span>").arg (sdrstatus::levelColor (sdrstatus::Level::Bad), tr ("too high for this band")));
     refreshPrograms ();
@@ -569,6 +648,8 @@ namespace nbm
         bool const there = QFileInfo::exists (program (p));
         p.other = p.other && !busy && env_.map65Running ();
         if (busy ? p.phase == Program::Starting : p.phase == Program::Running) p.phase = busy ? Program::Running : Program::Idle;
+        // voce 813: finche' e' aperta la sua finestra della fonte non ascolta ancora, e non e' detto che l'operatore prema subito
+        if (p.phase == Program::Starting && p.since.elapsed () > 25000 && starting (p)) p.since.start ();
         if (p.phase == Program::Starting && p.since.elapsed () > 30000) p.phase = Program::Idle;
         p.open->setEnabled (here && there && p.phase != Program::Starting && ifHz () > 0);
         auto const * color = grey;
@@ -620,11 +701,28 @@ namespace nbm
     refreshStatus ();
   }
 
+  void Map65Window::setIfTap (QList<int> items)
+  {
+    tapItems_ = items;
+    refreshStatus ();
+  }
+
+  void Map65Window::setControls (IqControls list)
+  {
+    // solo quelle del ricevitore di questa finestra: quello di «Sorgente SDR in ricezione» ha le sue impostazioni
+    QVector<IqControlsRow::Item> items;
+    if (send_->isChecked ()) for (auto const& c : list) items << IqControlsRow::Item {c.id, c.label, c.options, c.current};
+    controls_->set (items);
+  }
+
   void Map65Window::refreshStatus ()
   {
     using sdrstatus::Level;
     auto const say = [this] (char const * color, QString const& t) {status_->setText (dotted (color, t.toHtmlEscaped ()));};
     auto const * const ok = sdrstatus::levelColor (Level::Ok), * const wait = sdrstatus::levelColor (Level::Wait), * const bad = sdrstatus::levelColor (Level::Bad);
+    bool const onIf = tap_->choice ().on;
+    tapInfo_->setText (send_->isChecked () && last_.state != SdrAudioInput::IqOutOff && !tapItems_.isEmpty ()
+                       ? IfTapRow::line (tapItems_, ifHz (), last_.centerRfHz) : IfTapRow::before (tap_->choice ()));
     if (!send_->isChecked ()) return say (grey, tr ("Off: it starts when you open MAP65 or QMAP."));
     if (hostText ().isEmpty ()) return say (bad, tr ("Write the IP address of the other computer, for example 192.168.1.20."));
     if (last_.state == SdrAudioInput::IqOutOff && !computer_->currentIndex () && !listening_)
@@ -636,7 +734,7 @@ namespace nbm
     if (last_.state == SdrAudioInput::IqOutOff && env_.transmitting && env_.transmitting ())
       return say (wait, tr ("NBMODES is transmitting: the receiver opens as soon as it ends."));
     double const lo = lo_->value () * 1e6;
-    bool const icom = backend_ == QLatin1String ("ic7610"), follows = icom || backend_ == QLatin1String ("tci");   // il centro lo decide la radio
+    bool const icom = ic7610::effectiveBackend (backend_, device_->text ()).startsWith (QLatin1String ("ic7610")), follows = icom || backend_ == QLatin1String ("tci");   // il centro lo decide la radio
     if (icom && env_.radioKnown && !env_.radioKnown ())   // iqOutWait in sdrConfig
       return say (bad, tr ("The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP."));
     // radio «None»: l'I/Q dell'IC-7610 parte, ma il centro e' solo la frequenza scritta in NBMODES
@@ -661,6 +759,7 @@ namespace nbm
       case SdrAudioInput::IqOutRateTooLow:
         return say (bad, tr ("%1 gives only %2: MAP65 and QMAP need at least 96 kS/s. Choose a higher sample rate.").arg (last_.receiver, rateText (last_.rateHz)));
       case SdrAudioInput::IqOutOutOfBand:
+        if (onIf) return say (bad, IfTapRow::line ({int (iftap::Item::OutOfReach)}, ifHz (), last_.centerRfHz));   // voce 821
         if (follows)
           return say (bad, tr ("Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.")
                            .arg (mhz (last_.centerRfHz - lo), mhz (last_.outRfHz - lo)).arg (qRound (last_.rateHz / 2e3 - 46)) + blind);

@@ -68,6 +68,8 @@ private:
     QVERIFY (removableAutomatic (QStringLiteral ("241209_120000_S.wav"), old, now, 7));
     QVERIFY (removableAutomatic (QStringLiteral ("241209_120000_07.5s.wav"), old, now, 7));
     QVERIFY (!removableAutomatic (QStringLiteral ("241209_120000_07.5s.wav"), now.addDays (-6), now, 7));
+    QVERIFY (removableAutomatic (QStringLiteral ("241209_120000.wav"), now.addSecs (-24 * 3600 - 1), now, 1));   // voce 870: un giorno
+    QVERIFY (!removableAutomatic (QStringLiteral ("241209_120000.wav"), now.addSecs (-23 * 3600), now, 1));
     QVERIFY (!removableAutomatic (QStringLiteral ("241209_120000_IK0NHT_MSK144.wav"), old, now, 7));   // Salva 1/2
     QVERIFY (!removableAutomatic (QStringLiteral ("241209_120000_123.wav"), old, now, 7));            // JTTY
     QVERIFY (!removableAutomatic (QStringLiteral ("registrazione.wav"), old, now, 7));

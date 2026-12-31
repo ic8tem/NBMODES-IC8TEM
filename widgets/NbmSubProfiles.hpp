@@ -137,6 +137,33 @@ namespace nbm
       return name;
     }
 
+    // IC8TEM-Claude (30/12, voce 845, DK5EW: «it says IC-9700, but the CAT settings are still set to the FTDX10»): con piu' profili
+    // completi il nome della radio lo dice il completo, e del leggero si scrive il nominativo. Il nome serve solo se un altro leggero
+    // ha lo stesso nominativo con un altro locatore
+    inline QString label (QList<Profile> const& list, int index, int fulls)
+    {
+      if (index < 0 || index >= list.size ()) return {};
+      auto const& p = list[index];
+      auto const call = p.call.trimmed ();
+      if (fulls < 2 || call.isEmpty ()) return p.name;
+      for (auto const& o : list)
+        if (0 == o.call.trimmed ().compare (call, Qt::CaseInsensitive)
+            && 0 != o.grid.trimmed ().compare (p.grid.trimmed (), Qt::CaseInsensitive)) return p.name;
+      return call;
+    }
+
+    // il leggero «index» e' diventato un profilo completo: esce dall'elenco se un altro ha lo stesso nominativo e locatore; se e' il
+    // solo resta, col nominativo per nome (il profilo che si lascia lo usa ancora). Torna l'indice di quello in uso
+    inline int movedToFull (QList<Profile>& list, int index)
+    {
+      if (index < 0 || index >= list.size ()) return index;
+      auto const p = list.takeAt (index);
+      int const same = find (list, p.call, p.grid);
+      if (same >= 0) return same;
+      list.insert (index, Profile {p.call.trimmed ().isEmpty () ? p.name : freeName (list, p.call), p.call, p.grid});
+      return index;
+    }
+
     // unisce «more» ad «all» senza togliere niente: chi c'e' gia' con lo stesso nominativo e locatore non si ripete
     inline bool merge (QList<Profile>& all, QList<Profile> const& more)
     {

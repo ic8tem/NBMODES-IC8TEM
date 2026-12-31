@@ -51,6 +51,7 @@ namespace
     bool tx1 {false};
     QString since;
     bool answered {false};
+    bool bye {false};
   };
 
   Entry entry (QString const& call, int score, qint64 ms, int first = -1)
@@ -477,7 +478,7 @@ private slots:
     QCOMPARE (m.slots_[0].rcvd, QString {"-12"});
     QCOMPARE (m.slots_[0].tries, 0);
     // il suo RR73 chiude: RR73 e registrazione una volta
-    QCOMPARE (m.step ("120130", {{"JA1AAA", "RR73"}}), (QStringList {"JA1AAA IC8TEM RR73"}));
+    QCOMPARE (m.step ("120130", {{"JA1AAA", "RR73"}}), (QStringList {"JA1AAA IC8TEM 73"}));   // voce 831
     QCOMPARE (m.logBook, (QStringList {"JA1AAA"}));
   }
 
@@ -720,7 +721,7 @@ private slots:
     QCOMPARE (m.step ("120000", {}), (QStringList {"JA1AAA IC8TEM -10", "RN6MA IC8TEM R-08"}));
     // JA1AAA manda R-07, RN6MA il suo RR73: entrambi al RR73, registrati una volta sola
     QCOMPARE (m.step ("120030", {{"JA1AAA", "R-07"}, {"RN6MA", "RR73"}}),
-              (QStringList {"JA1AAA IC8TEM RR73", "RN6MA IC8TEM RR73"}));
+              (QStringList {"JA1AAA IC8TEM RR73", "RN6MA IC8TEM 73"}));   // voce 831: RN6MA ha gia' chiuso, gli va il 73
     QCOMPARE (m.logBook, (QStringList {"JA1AAA", "RN6MA"}));
     QCOMPARE (m.slots_[0].rcvd, QString {"-07"});
     // periodo dopo: niente R ripetuto; alla prima passata (non finale) gli slot aspettano, alla finale si chiudono
@@ -730,6 +731,71 @@ private slots:
     QVERIFY (m.slots_.isEmpty ());
     QCOMPARE (m.closed.size (), 2);
     QCOMPARE (m.logBook.size (), 2);
+  }
+
+  // IC8TEM-Claude (29/12, voce 831, IW0QOX 14:58:45 «IW0QOX SH6SSH RR73» -> «SH6SSH IW0QOX RR73»; IC8TEM: «siamo su tx5»):
+  // a chi ha gia' chiuso va il 73; a chi manda R+rapporto resta l'RR73, che e' la mia conferma
+  void closedPartnerGets73 ()
+  {
+    for (auto const& end : {QStringLiteral ("RR73"), QStringLiteral ("73"), QStringLiteral ("RRR")})
+      {
+        MapSim m;
+        auto a = entry ("SH6SSH", 100, kT0);
+        a.rFirst = true; a.rcvd = "-10"; a.sent = "-08";
+        m.queue << a;
+        QCOMPARE (m.step ("145815", {}), QStringList {"SH6SSH IC8TEM R-08"});
+        QCOMPARE (m.step ("145845", {{"SH6SSH", end}}, true, false), QStringList {"SH6SSH IC8TEM 73"});
+        QCOMPARE (m.step ("145845", {{"SH6SSH", end}}, false, true), QStringList {"SH6SSH IC8TEM 73"});   // passata dopo: resta il 73
+        QCOMPARE (m.logBook, QStringList {"SH6SSH"});
+        QVERIFY (m.step ("145915", {}).isEmpty ());
+        QCOMPARE (m.closed, QStringList {"SH6SSH"});
+        QCOMPARE (m.logBook, QStringList {"SH6SSH"});
+      }
+    // R+rapporto: RR73; se poi ripete l'R dopo il mio 73 non aveva finito, torna l'RR73 e il registro non raddoppia
+    MapSim r;
+    auto b = entry ("SH6SSH", 100, kT0);
+    b.rFirst = true; b.rcvd = "-10"; b.sent = "-08";
+    r.queue << b << entry ("K1ABC", 10, kT0);
+    r.step ("145815", {});
+    QCOMPARE (r.step ("145845", {{"SH6SSH", "RR73"}, {"K1ABC", "R-05"}}), (QStringList {"SH6SSH IC8TEM 73", "K1ABC IC8TEM RR73"}));
+    QCOMPARE (r.step ("145915", {{"SH6SSH", "R-10"}}), QStringList {"SH6SSH IC8TEM RR73"});
+    QCOMPARE (r.logBook, (QStringList {"SH6SSH", "K1ABC"}));
+  }
+
+  void closedPartner73OtherPaths ()
+  {
+    // ripete l'RRR perche' non ha copiato il 73: di nuovo 73
+    Slot again; again.call = "SH6SSH"; again.rFirst = true; again.state = 2; again.rr73At = "145845"; again.bye = true; again.logged = true;
+    QCOMPARE (nbm::ma::slotStep (again, QString {"RRR"}, true, true, QString {"145915"}, 4, true), nbm::ma::SlotStep::Keep);
+    QCOMPARE (nbm::ma::finalMessage (again, QString {"IC8TEM"}), QString {"SH6SSH IC8TEM 73"});
+    // un RR73 dubbio nella prima passata, poi nello stesso periodo l'R+rapporto sicuro: gli serve l'RR73
+    Slot d; d.call = "SH6SSH"; d.rFirst = true; d.state = 2; d.rr73At = "145845"; d.bye = true;
+    QCOMPARE (nbm::ma::slotStep (d, QString {"R-10"}, false, true, QString {"145845"}, 4, true), nbm::ma::SlotStep::Keep);
+    QCOMPARE (nbm::ma::finalMessage (d, QString {"IC8TEM"}), QString {"SH6SSH IC8TEM RR73"});
+    // slot nuovo per chi ha gia' chiuso senza registrazione
+    Slot n; n.call = "SH6SSH"; n.sent = "-08";
+    QCOMPARE (nbm::ma::slotStart (n, QString {"RR73"}, false), nbm::ma::SlotStart::ClosedNotLogged);
+    QCOMPARE (nbm::ma::finalMessage (n, QString {"IC8TEM"}), QString {"SH6SSH IC8TEM 73"});
+    // fase tardiva
+    Slot l; l.call = "SH6SSH"; l.sent = "-08"; l.rFirst = true;
+    QCOMPARE (nbm::ma::lateLine (l, QString {"RR73"}, QString {"145845"}, false), nbm::ma::LateStep::Rr73Next);
+    QCOMPARE (nbm::ma::finalMessage (l, QString {"IC8TEM"}), QString {"SH6SSH IC8TEM 73"});
+    // nominativi non standard: stesse forme dell'RR73
+    Slot z; z.call = "OZ99X"; z.bye = true;
+    QCOMPARE (nbm::ma::finalMessage (z, QString {"IC8TEM"}), QString {"OZ99X <IC8TEM> 73"});
+    // SMSG: il messaggio composto porta solo l'RR73, quindi il 73 va da solo
+    QList<Slot> s = slotList (2);
+    s[0].call = "JF4GRK"; s[0].state = 1; s[0].bye = true;
+    s[1].call = "IQ4JO"; s[1].sent = "-15";
+    QCOMPARE (nbm::ma::composeTx (s, true, QString {"IC8TEM"}, QString {"071130"}, [] (Slot const&) {}, [] (Slot const&, QString const&) {}),
+              (QStringList {"JF4GRK IC8TEM 73", "IQ4JO IC8TEM -15"}));
+    // e' in aria? (registrazione a fine TX): vale il 73 come l'RR73, mai il rapporto o un altro nominativo
+    QVERIFY (nbm::ma::isFinalFor (QString {"SH6SSH IC8TEM 73"}, QString {"SH6SSH"}));
+    QVERIFY (nbm::ma::isFinalFor (QString {"OZ99X <IC8TEM> RR73"}, QString {"OZ99X"}));
+    QVERIFY (nbm::ma::isFinalFor (QString {"JF4GRK RR73; IQ4JO <IC8TEM> -16"}, QString {"JF4GRK"}));
+    QVERIFY (!nbm::ma::isFinalFor (QString {"JF4GRK RR73; IQ4JO <IC8TEM> -16"}, QString {"IQ4JO"}));
+    QVERIFY (!nbm::ma::isFinalFor (QString {"SH6SSH IC8TEM R-08"}, QString {"SH6SSH"}));
+    QVERIFY (!nbm::ma::isFinalFor (QString {"SH6SSH IC8TEM 73"}, QString {"K1ABC"}));
   }
 
   void smsgCompositeEvenReport ()

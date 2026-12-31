@@ -133,6 +133,7 @@ private slots:
     QCOMPARE (target (r, "NBM/Cluster/Server").toString (), QString {"cluster.example.org:7300"});
     QCOMPARE (target (r, "NBM/SwrLimit").toInt (), 250);
     QCOMPARE (target (r, "NBM/LotwSince").toDate (), QDate (2026, 1, 2));
+    QCOMPARE (target (r, "NBM/LotwUntilOn"), QVariant {false});   // voce 827: MSHV ha solo l'inizio
     r = mshvFull::convert (read ("tcp_server=dm4x.example.net\ntcp_port=8500\ndx_spot_telnet_val=1\n"));
     QCOMPARE (target (r, "NBM/Dm4x/Server").toString (), QString {"dm4x.example.net:8500"});
     QCOMPARE (target (r, "NBM/Dm4x/On").toBool (), true);

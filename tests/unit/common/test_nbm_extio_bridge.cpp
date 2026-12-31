@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): il motore ExtIO con le DLL a
-// 32 bit (ponte nbm-extio32.exe) e a 64 bit (dentro NBMODES), con DLL finte: niente radio, niente finestre.
+// 32 bit (ponte nbm-extio32.exe) e a 64 bit (ponte nbm-extio64.exe e dentro NBMODES), con DLL finte: niente radio, niente finestre.
 // La DLL finta (extio_finta32.c) simula una portante a 7074 kHz e si comanda con variabili d'ambiente (prima di aprirla) e
 // con centri sotto i 100 Hz (mentre va).
 #include <QtTest>
@@ -9,6 +9,9 @@
 #include <QElapsedTimer>
 #include <QFile>
 #include <QFileInfo>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QProcess>
 #include <QTemporaryDir>
 #include <QThread>
@@ -37,9 +40,9 @@ namespace
   double constexpr Rf = 7074000;       // FINTA_RF
   double constexpr Pi = 3.14159265358979323846;
   // come nella DLL finta
-  enum {GuastoInit = 1, GuastoOpen, GuastoStart, CrashInit, BloccoInit, BloccoStop, CrashStop};
+  enum {GuastoInit = 1, GuastoOpen, GuastoStart, CrashInit, BloccoInit, BloccoStop, CrashStop, EsceInit};
   enum {OrdineRate = 1, OrdineCentro, OrdineCrash, OrdineBlocco, OrdineStop, OrdineStart, OrdineFloat, OrdineScambio,
-        OrdineTimer, OrdineBlocchi};
+        OrdineTimer, OrdineBlocchi, OrdineRegola, OrdineAtt, OrdineAgc, OrdineMessaggi};
 
   void finta (QByteArray const& name, int value) {qputenv ("NBM_FINTA_" + name, QByteArray::number (value));}
 
@@ -61,6 +64,7 @@ namespace
     std::vector<double> centers, rates;
     std::vector<int> healths;
     QStringList warnings;
+    std::vector<nbm::IqControls> controls;
     int opened {0};                          // chiamate a onOpened
     int wrongThread {0};
 
@@ -87,6 +91,7 @@ namespace
         };
       b->onHealth = [this] (int code, int) {here (); healths.push_back (code);};
       b->onWarning = [this] (QString const& text) {here (); warnings << text;};
+      b->onControls = [this] (nbm::IqControls const& list) {here (); controls.push_back (list);};
       b->onOpened = [this] (QString const& e) {here (); ++opened; error = e;};
     }
     ~Receiver () {b->close ();}
@@ -192,7 +197,8 @@ namespace
     PROCESSENTRY32W e {};
     e.dwSize = sizeof e;
     for (BOOL ok = Process32FirstW (snap, &e); ok; ok = Process32NextW (snap, &e))
-      if (e.th32ParentProcessID == parent && !_wcsicmp (e.szExeFile, L"nbm-extio32.exe")) v.push_back (e.th32ProcessID);
+      if (e.th32ParentProcessID == parent
+          && (!_wcsicmp (e.szExeFile, L"nbm-extio32.exe") || !_wcsicmp (e.szExeFile, L"nbm-extio64.exe"))) v.push_back (e.th32ProcessID);
     CloseHandle (snap);
     return v;
   }
@@ -248,7 +254,9 @@ private slots:
   void init ()
   {
     qputenv ("NBM_EXTIO32", NBM_EXTIO32_EXE);
-    for (auto const * n : {"RATE", "TIPO", "CNT", "GUASTO", "NOME", "ORDINE", "LENTA"}) qunsetenv (QByteArray ("NBM_FINTA_") + n);
+    qputenv ("NBM_EXTIO64", NBM_EXTIO64_EXE);
+    qunsetenv ("NBM_EXTIO_DIRECT");
+    for (auto const * n : {"RATE", "TIPO", "CNT", "GUASTO", "NOME", "ORDINE", "LENTA", "REGOLE", "GUADAGNI", "DICE", "MUTA"}) qunsetenv (QByteArray ("NBM_FINTA_") + n);
     QVERIFY (bridges ().empty ());
   }
 
@@ -271,6 +279,55 @@ private slots:
     QVERIFY (r.inPlace ());                                    // a +24 kHz: il verso di I e Q e' giusto
     r.b->close ();
     QVERIFY (r.warnings.isEmpty ());
+  }
+
+  // voce 833 (IK0XBX): la DLL dell'IC-7610 cerca FTD3XX.dll per nome, e il pacchetto di Icom la mette nella sottocartella
+  // col nome della DLL: C:/Program Files (x86)/HDSDR/ExtIO_IC7610/FTD3XX.dll
+  void ftdiInTheSubfolder ()
+  {
+    qputenv ("NBM_FINTA_NOME", "2");
+    QTemporaryDir d;
+    QString const dll = d.filePath ("ExtIO_IC7610.dll");
+    QVERIFY (QFile::copy (dll32, dll));
+    {
+      Receiver r;
+      QVERIFY (!r.open (dll));                                   // senza: la DLL di Icom non parte
+      QVERIFY2 (!r.error.isEmpty (), "nessun errore");
+    }
+    QVERIFY (QDir {d.path ()}.mkpath ("ExtIO_IC7610"));
+    QVERIFY (QFile::copy (dll32, d.filePath ("ExtIO_IC7610/FTD3XX.dll")));
+    Receiver r;
+    QVERIFY2 (r.open (dll, 7050300), qPrintable (r.error));
+    QVERIFY (r.inPlace ());
+    r.b->close ();
+  }
+
+  // voce 833: il centro vale quello che dice la radio quando la DLL parte, non quando la si e' chiesta; finche' non lo dice si aspetta
+  void startsWhereTheRadioIsNow ()
+  {
+    double radio = 0;
+    Receiver r;
+    std::vector<double> asked;
+    r.b->radioCentre = [&] {return radio;};
+    r.b->onCenterAsked = [&] (double hz) {asked.push_back (hz);};
+    QVERIFY (r.begin (dll32, 3573000, {{"extioHoldCenter", true}}));
+    QTest::qWait (1500);
+    QCOMPARE (int (bridges ().size ()), 0);
+    QVERIFY (r.b->opening ());
+    radio = 7070000;
+    QTRY_COMPARE_WITH_TIMEOUT (r.opened, 1, 20000);
+    QCOMPARE (r.error, QString {});
+    QCOMPARE (r.b->centerHz (), 7070000.0);
+    QVERIFY (r.inPlace ());
+    QVERIFY (asked.empty ());                                    // niente per il paracadute
+    r.b->close ();
+    // banda cambiata mentre la DLL parte: la DLL riporta li' la radio, e il paracadute lo sa
+    qputenv ("NBM_FINTA_LENTA", "1500");
+    QVERIFY (r.begin (dll32, 3573000, {{"extioHoldCenter", true}}));
+    QTRY_COMPARE_WITH_TIMEOUT (int (bridges ().size ()), 1, 10000);
+    radio = 14074000;
+    QTRY_COMPARE_WITH_TIMEOUT (r.opened, 1, 20000);
+    QCOMPARE (asked, std::vector<double> {7070000});
   }
 
   void center ()
@@ -426,11 +483,13 @@ private slots:
     QTest::addColumn<QString> ("dll");
     QTest::newRow ("32 bit") << dll32;
     QTest::newRow ("64 bit") << dll64;
+    QTest::newRow ("64 bit dentro NBMODES") << dll64;
   }
 
   void longerBlocks ()
   {
     QFETCH (QString, dll);
+    if (QByteArray {QTest::currentDataTag ()}.contains ("dentro")) qputenv ("NBM_EXTIO_DIRECT", "1");
     Receiver r;
     QVERIFY2 (r.open (dll), qPrintable (r.error));
     QVERIFY (r.inPlace ());
@@ -504,8 +563,10 @@ private slots:
   // apre, e segue il centro che dice lei
   void radioCenter ()
   {
+    for (bool const direct : {false, true})
     for (auto const& dll : {dll32, dll64})
       {
+        if (direct) qputenv ("NBM_EXTIO_DIRECT", "1");
         QTemporaryDir temp;
         QString const icom = temp.filePath ("ExtIO_IC7610.dll");
         QVERIFY (QFile::copy (dll, icom));
@@ -629,9 +690,11 @@ private slots:
   // (voce 707), dopo e' dentro InitHW
   void centerWhileOpening ()
   {
+    for (bool const direct : {false, true})
     for (auto const& dll : {dll32, dll64})
       for (int const after : {0, 300})
         {
+          if (direct) qputenv ("NBM_EXTIO_DIRECT", "1");
           finta ("LENTA", after ? 800 : 0);
           Receiver r;
           QVERIFY (r.begin (dll));
@@ -730,8 +793,10 @@ private slots:
   // voce 707: chiusa prima che il file della DLL sia letto, o appena partita. Non resta indietro niente, e poi si apre come sempre
   void closesAtOnce ()
   {
+    for (bool const direct : {false, true})
     for (auto const& dll : {dll32, dll64})
       {
+        if (direct) qputenv ("NBM_EXTIO_DIRECT", "1");
         Receiver r;
         for (int i = 0; i < 30; ++i)
           {
@@ -855,10 +920,303 @@ private slots:
     QCOMPARE (wrong, qint64 (0));
   }
 
+  // ---- voce 813: DLL a 64 bit col suo ponte, regolazioni, guadagni, messaggi ----
+
+private:
+  // le stesse prove nei tre modi: ponte a 32 bit, ponte a 64 bit, dentro NBMODES
+  void threeWays ()
+  {
+    QTest::addColumn<QString> ("dll");
+    QTest::addColumn<bool> ("direct");
+    QTest::newRow ("ponte a 32 bit") << dll32 << false;
+    QTest::newRow ("ponte a 64 bit") << dll64 << false;
+    QTest::newRow ("dentro NBMODES") << dll64 << true;
+  }
+
+  static QJsonArray saved (QString const& file, QString const& dll)
+  {
+    QFile f {file};
+    if (!f.open (QIODevice::ReadOnly)) return {};
+    return QJsonDocument::fromJson (f.readAll ()).object ().value ("dlls").toObject ().value (QFileInfo {dll}.fileName ().toLower ()).toArray ();
+  }
+
+  static QByteArray content (QString const& file)
+  {
+    QFile f {file};
+    return f.open (QIODevice::ReadOnly) ? f.readAll () : QByteArray {};
+  }
+
+  static nbm::IqControl control (nbm::IqControls const& list, QString const& id)
+  {
+    for (auto const& c : list) if (c.id == id) return c;
+    return {};
+  }
+
+private slots:
+  void wideBridge ()
+  {
+    Receiver r;
+    QVERIFY2 (r.open (dll64, 7050300), qPrintable (r.error));
+    QCOMPARE (int (bridges ().size ()), 1);
+    QCOMPARE (r.b->label (), QString {"ExtIO Finta a 64 bit"});
+    QVERIFY (r.inPlace ());
+    QVERIFY (r.b->setCenterHz (7080700));
+    QTRY_COMPARE (r.b->centerHz (), 7080000.0);
+    QVERIFY (r.inPlace ());
+    r.b->setCenterHz (OrdineCrash);                            // errore in un thread della DLL
+    QTRY_VERIFY (r.b->stopped ());
+    QVERIFY2 (r.warnings.value (0).contains ("0xc0000005"), qPrintable (r.warnings.value (0)));
+    r.b->close ();
+    finta ("GUASTO", CrashInit);                               // e nel thread dell'ospite
+    QVERIFY (!r.open (dll64));
+    QVERIFY2 (r.error.contains ("0xc0000005"), qPrintable (r.error));
+    finta ("GUASTO", 0);
+    QVERIFY2 (r.open (dll64), qPrintable (r.error));
+    QVERIFY (r.inPlace ());
+  }
+
+  // una DLL che chiude il programma che la usa: NBMODES resta, e lo dice
+  void dllExits ()
+  {
+    for (auto const& dll : {dll32, dll64})
+      {
+        finta ("GUASTO", EsceInit);
+        Receiver r;
+        QVERIFY (!r.open (dll));
+        QVERIFY2 (r.error.contains ("0x5"), qPrintable (r.error));
+        finta ("GUASTO", 0);
+        QVERIFY2 (r.open (dll), qPrintable (r.error));
+        QVERIFY (r.inPlace ());
+      }
+  }
+
+  // il ponte a 64 bit manca, non e' un programma, o finisce senza aver detto niente: la DLL si apre dentro NBMODES, col centro
+  // chiesto intanto
+  void withoutWideBridge ()
+  {
+    QTemporaryDir temp;
+    QString const broken = temp.filePath ("nbm-extio64.exe");
+    SetErrorMode (SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX);   // nessuna finestra di Windows per quello rotto
+    {
+      QFile f {broken};
+      QVERIFY (f.open (QIODevice::WriteOnly) && f.write ("non sono un programma") > 0);
+    }
+    for (auto const& exe : {QString {"C:/non/esiste/nbm-extio64.exe"}, broken, qEnvironmentVariable ("SystemRoot") + "/System32/hostname.exe"})
+      {
+        qputenv ("NBM_EXTIO64", exe.toLocal8Bit ());
+        Receiver r;
+        QVERIFY (r.begin (dll64));
+        QTest::qWait (5);
+        QVERIFY (r.b->setCenterHz (7080700));
+        QTRY_VERIFY_WITH_TIMEOUT (!r.b->opening (), 15000);
+        QVERIFY2 (r.error.isEmpty () && r.opened == 1, qPrintable (exe + ": " + r.error));
+        QVERIFY (bridges ().empty ());
+        QTRY_COMPARE (r.b->centerHz (), 7080000.0);
+        QVERIFY (r.inPlace ());
+        QVERIFY (r.warnings.isEmpty ());
+        r.b->close ();
+        QVERIFY (closed (10000));
+      }
+  }
+
+  void settings_data () {threeWays ();}
+  void settings ()
+  {
+    QFETCH (QString, dll);
+    QFETCH (bool, direct);
+    if (direct) qputenv ("NBM_EXTIO_DIRECT", "1");
+    QTemporaryDir temp;
+    QString const file = temp.filePath ("cartella nuova/extio.json");
+    QVariantMap const config {{"extioSettings", file}};
+    QJsonArray good {"Finta 813", "07", QJsonObject {{"base64", "/w=="}}, ""};
+    finta ("DICE", 1);
+    finta ("REGOLE", 1);
+    {
+      Receiver r;                                              // senza file da usare: niente si chiede e niente si scrive
+      QVERIFY2 (r.open (dll), qPrintable (r.error));
+      QTRY_COMPARE (r.warnings, QStringList {"ExtIO: i2 i5 i6 i7 i8 i9 i10 i11"});
+      r.b->close ();
+      QVERIFY (closed (10000));
+      QVERIFY (QDir {temp.path ()}.isEmpty ());
+    }
+    {
+      Receiver r;                                              // la prima volta: niente da rimettere, si conserva chiudendo
+      QVERIFY2 (r.open (dll, 7050000, config), qPrintable (r.error));
+      QTRY_COMPARE (r.warnings, QStringList {"ExtIO: i1 i2 i5 i6 i7 i8 i9 i10 i11"});
+      QVERIFY (!QFile::exists (file));
+      r.b->close ();
+      QVERIFY (closed (10000));
+      QCOMPARE (saved (file, dll), good);
+    }
+    {
+      Receiver r;                                              // la seconda si rimettono, e un cambio si conserva mentre va
+      QVERIFY2 (r.open (dll, 7050000, config), qPrintable (r.error));
+      QTRY_COMPARE (r.warnings, QStringList {"ExtIO: i1 i2 i5 i6 i7 i8 i9 i10 i11 -1=Finta 813 0=Finta 813 1=07 2=ff 3="});
+      r.b->setCenterHz (OrdineRegola);
+      QTest::qWait (200);
+      QCOMPARE (saved (file, dll), good);                      // non subito
+      good[1] = "08";
+      QTRY_COMPARE_WITH_TIMEOUT (saved (file, dll), good, 8000);
+      QVERIFY (r.inPlace ());
+      auto const before = content (file);
+      if (!direct)
+        {
+          r.b->setCenterHz (OrdineRegola);                     // cambiata e poi errore: resta l'ultimo buono
+          r.b->setCenterHz (OrdineCrash);
+          QTRY_VERIFY (r.b->stopped ());
+        }
+      r.b->close ();
+      QVERIFY (closed (10000));
+      if (!direct) QCOMPARE (content (file), before);
+    }
+    if (!direct)
+      {
+        auto const before = content (file);
+        finta ("REGOLE", 3);                                   // errore mentre le da'
+        Receiver r;
+        QVERIFY2 (r.open (dll, 7050000, config), qPrintable (r.error));
+        r.b->close ();
+        QVERIFY (closed (10000));
+        QCOMPARE (content (file), before);
+        finta ("REGOLE", 1);
+        finta ("GUASTO", GuastoOpen);                          // non aperta: non si chiede niente
+        QVERIFY (!r.open (dll, 7050000, config));
+        QVERIFY (closed (10000));
+        QCOMPARE (content (file), before);
+        finta ("GUASTO", 0);
+      }
+    // il bias-tee acceso nella finestra della DLL: ne' conservato ne' rimesso
+    finta ("REGOLE", 4);
+    good << QString {QChar {1}};
+    for (int i = 0; i < 2; ++i)
+      {
+        Receiver r;
+        QVERIFY2 (r.open (dll, 7050000, config), qPrintable (r.error));
+        QTRY_COMPARE (r.warnings.size (), 1);
+        QVERIFY2 (r.warnings[0].contains (" 3=") && !r.warnings[0].contains (" 4="), qPrintable (r.warnings[0]));
+        r.b->close ();
+        QVERIFY (closed (10000));
+        QCOMPARE (saved (file, dll).size (), 5);
+        QCOMPARE (saved (file, dll)[4], good[4]);
+      }
+    // spazzatura: ne' memoria rovinata ne' attese; e quelle di un'altra DLL restano
+    QString const other = temp.filePath ("ExtIO_Altra.dll");
+    QVERIFY (QFile::copy (dll, other));
+    finta ("REGOLE", 2);
+    for (int i = 0; i < 2; ++i)                                // la seconda volta si rimettono tutte: quasi 1 MB
+      {
+        Receiver r;
+        QVERIFY2 (r.open (other, 7050000, config), qPrintable (r.error));
+        QVERIFY (r.inPlace ());
+        r.b->close ();
+        QVERIFY (closed (10000));
+        auto const list = saved (file, other);
+        QCOMPARE (list.size (), NBM_EXTIO_MAX_SETTINGS);
+        QCOMPARE (list[999].toString ().size (), NBM_EXTIO_MAX_SETTING);
+      }
+    QCOMPARE (saved (file, dll), good);
+    // un file rovinato non impedisce di aprire
+    {
+      QFile f {file};
+      QVERIFY (f.open (QIODevice::WriteOnly) && f.write ("{\"dlls\": {") > 0);
+    }
+    finta ("REGOLE", 1);
+    Receiver r;
+    QVERIFY2 (r.open (dll, 7050000, config), qPrintable (r.error));
+    QTRY_VERIFY (r.warnings.value (0).endsWith (" i11"));
+  }
+
+  void controls_data () {threeWays ();}
+  void controls ()
+  {
+    QFETCH (QString, dll);
+    QFETCH (bool, direct);
+    if (direct) qputenv ("NBM_EXTIO_DIRECT", "1");
+    {
+      Receiver r;                                              // una DLL che non ne ha
+      QVERIFY2 (r.open (dll), qPrintable (r.error));
+      QTest::qWait (200);
+      QVERIFY (r.controls.empty ());
+    }
+    finta ("GUADAGNI", 1);
+    {
+      Receiver r;
+      QVERIFY2 (r.open (dll), qPrintable (r.error));
+      QTRY_COMPARE (int (r.controls.size ()), 1);
+      auto list = r.controls.back ();
+      QCOMPARE (list.size (), 3);
+      QCOMPARE (control (list, "att").options, (QStringList {"-20 dB", "-10 dB", "0 dB", "+10 dB"}));
+      QCOMPARE (control (list, "att").label, QString {"Attenuator"});
+      QCOMPARE (control (list, "att").current, 2);
+      QCOMPARE (control (list, "mgc").options, (QStringList {"0 dB", "14.5 dB", "29.7 dB"}));
+      QCOMPARE (control (list, "mgc").current, 1);
+      QCOMPARE (control (list, "agc").options, (QStringList {"Manuale", "Lento"}));
+      QCOMPARE (control (list, "agc").current, 0);
+      r.b->setCenterHz (OrdineAtt);                            // cambiato dalla finestra della DLL
+      QTRY_COMPARE (control (r.controls.back (), "att").current, 0);
+      r.b->setControl ("att", 1);
+      QTRY_COMPARE (control (r.controls.back (), "att").current, 1);
+      size_t const n = r.controls.size ();
+      r.b->setControl ("att", 3);                              // rifiutato: la finestra torna al valore vero
+      QTRY_COMPARE (r.controls.size (), n + 1);
+      QCOMPARE (control (r.controls.back (), "att").current, 1);
+      r.b->setControl ("att", 4);                              // fuori dall'elenco, o sconosciuto: niente
+      r.b->setControl ("ant", 0);
+      r.b->setControl ("mgc", 2);
+      QTRY_COMPARE (control (r.controls.back (), "mgc").current, 2);
+      r.b->setCenterHz (OrdineAgc);                            // con l'AGC il guadagno manuale non serve
+      QTRY_COMPARE (r.controls.back ().size (), 2);
+      QCOMPARE (control (r.controls.back (), "agc").current, 1);
+      r.b->setControl ("agc", 0);
+      QTRY_COMPARE (r.controls.back ().size (), 3);
+      QCOMPARE (control (r.controls.back (), "mgc").current, 2);
+      QCOMPARE (r.wrongThread, 0);
+      QVERIFY (r.inPlace ());
+      r.b->close ();
+      QVERIFY (closed (10000));
+    }
+    {
+      Receiver r;                                              // quelle salvate dalla finestra
+      QVariantMap const wanted {{"att", "-10 dB"}, {"mgc", "29.7 dB"}, {"agc", "non c'e' piu'"}};
+      QVERIFY2 (r.open (dll, 7050000, {{"controls", wanted}}), qPrintable (r.error));
+      QTRY_VERIFY (!r.controls.empty () && control (r.controls.back (), "att").current == 1
+                   && control (r.controls.back (), "mgc").current == 2);
+      QCOMPARE (control (r.controls.back (), "agc").current, 0);
+      r.b->close ();
+      QVERIFY (closed (10000));
+    }
+    finta ("GUADAGNI", 2);                                     // annuncia un cambio dentro la lettura: non si gira a vuoto
+    Receiver r;
+    QVERIFY2 (r.open (dll), qPrintable (r.error));
+    QTRY_VERIFY (!r.controls.empty ());
+    QVERIFY (r.b->setCenterHz (7080000));
+    QVERIFY (r.inPlace ());
+    QCOMPARE (int (r.controls.size ()), 1);
+  }
+
+  void messages_data () {threeWays ();}
+  void messages ()
+  {
+    QFETCH (QString, dll);
+    QFETCH (bool, direct);
+    if (direct) qputenv ("NBM_EXTIO_DIRECT", "1");
+    Receiver r;
+    QVERIFY2 (r.open (dll), qPrintable (r.error));
+    r.b->setCenterHz (OrdineMessaggi);
+    // 151 e 152 solo nel registro; lo stesso avviso ripetuto una volta sola
+    QTRY_COMPARE (r.warnings, (QStringList {"ExtIO: a", "ExtIO: b", "ExtIO: c", "ExtIO: z"}));
+    QVERIFY (r.inPlace ());
+    QTest::qWait (100);
+    QCOMPARE (r.warnings.size (), 4);
+    QVERIFY (r.healths.empty () && !r.b->stopped ());
+    QCOMPARE (r.wrongThread, 0);
+  }
+
   // ---- DLL a 64 bit, dentro NBMODES ----
 
   void direct ()
   {
+    qputenv ("NBM_EXTIO_DIRECT", "1");
     for (int i = 0; i < 3; ++i)
       {
         Receiver r;
@@ -897,6 +1255,7 @@ private slots:
 
   void directErrors ()
   {
+    qputenv ("NBM_EXTIO_DIRECT", "1");
     Receiver r;
     finta ("GUASTO", GuastoInit);
     QVERIFY (!r.open (dll64));
@@ -916,6 +1275,7 @@ private slots:
   // per ultima: la DLL piantata resta nel processo di prova
   void zDirectHangs ()
   {
+    qputenv ("NBM_EXTIO_DIRECT", "1");
     finta ("GUASTO", BloccoStop);
     Receiver r;
     QVERIFY2 (r.open (dll64), qPrintable (r.error));

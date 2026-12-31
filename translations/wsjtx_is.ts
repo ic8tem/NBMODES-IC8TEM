@@ -2744,8 +2744,8 @@ Aldrei meðan á sendingu stendur, eftir CAT-villu eða hrun, eða meðan NBMODE
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Annar FSK441 afkóðari (N), valkvæður, sjálfgefið slökkt. Hann keyrir eftir MSHV á sama hljóði og leitar aðeins að pingum á tónunum 4, með hávaða hljóðlátustu sekúndu tímabilsins; breiðbandssmellir eru felldir brott. CPU: um 20 ms á 30 s tímabili á nýlegri tölvu, nokkrum sinnum meira á gamalli. Línur sem aðeins hann finnur eru merktar (N): þær eru sýndar og skráðar í logg, en þær ýta ekki sjálfvirku röðinni áfram og teljast ekki sem DX sem heyrðist.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Annar FSK441 afkóðari (N), sjálfgefið á. Hann keyrir eftir MSHV á sama hljóði og leitar aðeins að pingum á tónunum 4, með hávaða hljóðlátustu sekúndu tímabilsins; breiðbandssmellir eru felldir brott. CPU: um 20 ms á 30 s tímabili á nýlegri tölvu, nokkrum sinnum meira á gamalli. Línur sem aðeins hann finnur eru merktar (N): þær eru sýndar og skráðar í logg, en þær ýta ekki sjálfvirku röðinni áfram og teljast ekki sem DX sem heyrðist.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -3426,6 +3426,88 @@ Aldrei meðan á sendingu stendur, eftir CAT-villu eða hrun, eða meðan NBMODE
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>TQSL undirritar QSO-in og þau eru send saman, í mesta lagi einu sinni á 30 mínútna fresti. Viðvörun birtist ef það mistekst og QSO-in bíða áfram í biðröðinni</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Vara við ef Hound er á FT8 kalltíðninni</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Kveikt á Hound eða SuperHound með talstöðina á venjulegri FT8 kalltíðni (til dæmis 14.074 MHz): skilaboð segja frá því, einu sinni. Þau breyta engu sjálf.</translation>
+    </message>
+    <message>
+        <source>until</source>
+        <translation>til og með</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Sem LoTW-notendur teljast kallmerki sem hlóðu síðast upp í LoTW ekki seinna en þennan dag (dagareiturinn er hunsaður). Með dagsetningu í framtíðinni, t.d. 01/01/2030, telst hvert kallmerki á LoTW-listanum, líka með gömlum upphleðslum. Ásamt «eða síðan»: aðeins upphleðslur milli dagsetninganna tveggja.</translation>
+    </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Letur tíðnilistans sem opnast úr bandreitnum. Hnappurinn til hægri setur aftur letur forritsins.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Eins og forritið</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Letur tíðnilistans</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Letur tíðnilistans:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Jöfnun tíðnilistans:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Til hægri</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Til vinstri</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Miðjað</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Hvar línurnar eru í tíðnilistanum sem opnast úr bandreitnum.</translation>
+    </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Bönd og TX-mörk</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverterar og kvörðun</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Háttur:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Allir hættir</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Sýnir aðeins línur þessa bands. Hinar eru áfram á listanum.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Sýnir aðeins línur þessa háttar og þær sem gilda fyrir alla hætti. Hinar eru áfram á listanum.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Bönd sem slökkt er á hverfa af bandastikunni, úr bandalista þéttu stikunnar og úr MSHV-uppröðuninni. Tíðnir þeirra eru áfram á lista vinnutíðna. Sama val og í Skoða › Hnappar fyrir hami og bönd.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3895,6 +3977,14 @@ Villa: %2 - %3</translation>
     <message>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; gæti verið %1, sem heyrðist í heild á %2 Hz kl. %3. Aðeins vísbending út frá tíðninni: hún er aldrei notuð til að kalla eða skrá í logg.</translation>
+    </message>
+    <message>
+        <source>locator?</source>
+        <translation>reitur?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ reitur?: þessi reitur er langt frá landi kallmerkisins, svo línan er líklega röng afkóðun. Hún er aðeins merkt, aldrei fjarlægð: hún telst ekki sem nýr reitur, er ekki send til PSK Reporter og ekkert svarar henni sjálfkrafa. Þú getur samt svarað með smelli. Ef stöðin heyrist aftur með sama reit hverfur merkið.</translation>
     </message>
 </context>
 <context>
@@ -15911,116 +16001,16 @@ Uppruninn var opnaður aðeins til lestrar.</translation>
         <translation>Skipun (t.d. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: stillingar</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>hýsill:gátt, t.d. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Bæta við þjóni…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Bæta við þjóni</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>hýsill:gátt</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>Þjónn</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Vistað aðeins í lyklakippu kerfisins, aldrei í stillingaskránni.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Engin lyklakippa kerfisins fannst: lykilorðið er aðeins notað í þessari lotu og er ekki skrifað í stillingaskrána.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>í lyklakippu kerfisins</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>aðeins þessi lota (ekki vistað)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>kallmerki sniðsins sem er í notkun</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Tala á eftir kallmerkinu, t.d. 2 fyrir %1. Þarf aðeins ef annað forrit notar sama kallmerki á þessum klasa.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Lykilorð</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Ræsiskipanir</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>sjálfvirk endurtenging</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>varaþjónn ef sá fyrsti svarar ekki</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Virkja DXSummit spot</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Bætir "Spot á DXSummit…" við hægrismellivalmynd afkóðananna. Spot er aðeins sent á dxsummit.fi eftir að þú staðfestir það.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Prófa tengingu</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>prófa…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 svarar</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20110,10 +20100,6 @@ Stöðvar sem kalla á þig, núverandi DX, veiðiröðin, sjálfvirka kallið �
         <translation>ekki tengt, NBMODES reynir sjálfkrafa aftur; á meðan koma gulu undirstrikanirnar aðeins frá PSK Reporter</translation>
     </message>
     <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Eftir tvær misheppnaðar tilraunir á fyrsta þjóninum er sá til vara notaður. Fyrsti þjónninn er reyndur aftur á 15 mínútna fresti, aldrei meðan sent er.</translation>
-    </message>
-    <message>
         <source>paused below 144 MHz</source>
         <translation>í hléi undir 144 MHz</translation>
     </message>
@@ -20154,8 +20140,8 @@ Stöðvar sem kalla á þig, núverandi DX, veiðiröðin, sjálfvirka kallið �
         <translation>Eyða því sem tauganetin hafa lært á þessari stöð og byrja aftur frá innbyggðu vigtunum?</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP frá SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP frá SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22470,8 +22456,8 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <translation>FSK441: 2. afkóðari (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Annar FSK441 afkóðari (N), valkvæður, sjálfgefið af</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Annar FSK441 afkóðari (N), sjálfgefið á</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22808,6 +22794,191 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Ekkert tölvupóstforrit: sendu pakkann á ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Vara við ef Hound er á FT8 kalltíðninni</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Kveikt á Hound eða SuperHound með talstöðina á venjulegri FT8 kalltíðni (til dæmis 14.074 MHz): skilaboð segja frá því, einu sinni. Þau breyta engu sjálf.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 á FT8 kalltíðninni</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>Kveikt er á %1 og talstöðin er á %2 MHz, venjulegri FT8 kalltíðni.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DXpedition í Fox/Hound ham vinna yfirleitt á öðrum tíðnum: athugaðu þá sem þau tilkynntu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Fara í %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Slökkva á %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Ekki vara við aftur</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Kveikt aftur í valmyndinni DXpedition (Fox/Hound) eða í Stillingum</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Teljari fyrir QSO og reiti…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 reitur</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · reitir: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Allir hættir: %1 QSO, reitir: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Frá %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Öll dagbókin</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Reitir eru taldir eftir fyrstu 4 stöfunum: JO32cg og JO32 eru sami reiturinn.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Smellur: upphafsdagur, kveikt eða slökkt</translation>
+    </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API lykill…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (sjálfvirkt: NBMODES finnur rekilinn sjálft; Skrá eða DLL má vera autt)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW-valkostir…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Snið fyrir aðra talstöð…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Þetta snið breytir aðeins kallmerkinu og staðsetningunni: talstöðin og hljóðið haldast óbreytt.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Sniðið %1 er þegar með þetta kallmerki og þessa staðsetningu. Fyrir aðra talstöð skaltu ýta á «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR á USB (raðnúmer í Skrá eða DLL, autt = sá fyrsti sem finnst)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 og Mini á USB (raðnúmer í Skrá eða DLL, autt = sá fyrsti sem finnst)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ á USB (raðnúmer í Skrá eða DLL, autt = sá fyrsti sem finnst)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF á USB, aðeins móttaka (raðnúmer í Skrá eða DLL, autt = sá fyrsti sem finnst)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF og fleiri; tæki í Skrá eða DLL, t.d. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR samskiptaregla 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP-vistfang í Skrá eða DLL, autt = sjálfvirk leit)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Þessi tíðni er ekki gild</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES er að lokast</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES er að senda eða Leyfa TX er á: slökktu á því fyrst</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES er stillt á að kalla sjálfkrafa: slökktu á því fyrst</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 er ekki í boði með keppninni sem er valin í NBMODES</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES getur ekki skipt um mótunarhátt núna</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Talstöðin samþykkti ekki tíðnina</translation>
+    </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (sama talstöð)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Breyta í snið fyrir eina talstöð…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Talstöðin og hljóðið sem þú varst að stilla gilda fyrir öll þessi snið: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Þau breyta aðeins kallmerki og staðsetningarreit. Til að gefa þessari talstöð eigið snið skaltu ýta á «%1»: hin sniðin fara aftur á talstöðina sem þau höfðu áður.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Láta þetta vera</translation>
+    </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Minni kallmerki milli &lt; &gt;</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 dagur</translation>
     </message>
 </context>
 <context>
@@ -24366,18 +24537,18 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: of margir notendur, allar rásir uppteknar; reyni aftur eftir 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: of margir notendur, allar rásir uppteknar</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: lykilorði hafnað, eða engin laus rás án lykilorðs (pwd= í Skrá eða DLL); reyni aftur eftir 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: lykilorði hafnað, eða engin laus rás án lykilorðs (pwd= í Skrá eða DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: viðtækið er niðri eða verið að uppfæra það; reyni aftur eftir 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: viðtækið er niðri eða verið að uppfæra það</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24386,8 +24557,33 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: tímamörk viðtækisins náð (%1); reyni aftur eftir 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: tímamörk viðtækisins náð (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: viðtækið lokaði tengingunni án þess að senda gögn, vistfangið þitt er hugsanlega útilokað</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: viðtækið lokaði tengingunni</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: engin tenging, fjöldi tilrauna: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: dagsmörkum viðtækisins náð (%1 mín). NBMODES hættir: reyndu á morgun, of margar tilraunir geta útilokað vistfangið þitt.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES reynir ekki aftur af sjálfu sér: ýttu á OK í Skrá › SDR móttökuuppspretta.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -26225,6 +26421,10 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <source>RX and TX lines: none, no labels either</source>
         <translation>RX og TX línur: engar, heldur engin merki</translation>
+    </message>
+    <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Tíðnikvarði með RX og TX merkjum: efst</translation>
     </message>
     <message>
         <source>Time: on the left</source>
@@ -29328,6 +29528,14 @@ Hægri smelltu fyrir valkosti til að setja inn og eyða.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Setningar með frjálsum texta (eins og nú, valmynd Tx línanna)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sendir stöðvarnar sem þú afkóðar í Q65 (öll bönd) og JT65 (50 MHz og ofar) til livecq.n6nu.org, opinberrar síðu N6NU með EME-virkni í rauntíma.&lt;/p&gt;&lt;p&gt;Með hverri afkóðun eru send kallmerki þitt og staðsetningarreitur, móttekið kallmerki og staðsetningarreitur, stöðin sem kallað var á, tíðni, mótun, tími, dB og DT. Allir geta séð þau á síðunni.&lt;/p&gt;&lt;p&gt;Ekkert er sent úr upptökum, né á meðan talstöðin hefur ekki gefið upp tíðni sína. Sendingar bíða þar til afkóðun og útsendingu lýkur.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Senda Q65- og JT65-afkóðanir til LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -29551,6 +29759,18 @@ The damaged file is kept as:
 
 Skemmda skráin er geymd sem:
 %1</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Sláðu inn nafn.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 er þegar opið með þessu nafni: veldu annað.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Nafnið má ekki innihalda \ / , : * ? &quot; &lt; &gt; | eða enda á punkti.</translation>
     </message>
 </context>
 <context>
@@ -31529,6 +31749,14 @@ PTT fer í gegnum CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>þetta er «Test mode» tóki, ekkert er skráð: búðu til venjulegan</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ hafnaði lyklinum (%1). Nota þarf API-lykilinn á qrz.com undir My Logbook, Settings, ekki lykilorðið. QRZ tekur aðeins við QSO með greiddri XML-áskrift</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Ef þú hefur týnt tákninu eða lyklinum skaltu búa til nýtt á clublog.org og slá það inn í «Club Log tóki…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -31971,6 +32199,32 @@ Sýnd rauð þegar hún er ekki gild dagsetning: þá er ekkert síað</translat
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Ekki tókst að skrifa öryggisafrit loggsins (diskur fullur?): logginu hefur ekki verið breytt.</translation>
+    </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Fylla inn bandarísk ríki sem vantar…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Ekki er hægt að fylla inn neitt bandarískt ríki sem vantar.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Bandarískt ríki fannst fyrir %1 QSO sem hafa það ekki: skrifa það í loggið?
+
+%2
+
+%3
+Ríki sem eru þegar í logginu breytast ekki. Afrit af logginu er geymt.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Skilið eftir autt: %1 (reitur í fleiri en einu ríki), %2 (enginn lokator).</translation>
     </message>
 </context>
 <context>
@@ -32961,8 +33215,8 @@ Sér: þau fara aðeins í eigin ADIF skrá, ein fyrir hverja Multi Answer lotu 
         <translation>2. afkóðari (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Annar FSK441 afkóðari (N), valkvæður, sjálfgefið slökkt. Hann keyrir eftir MSHV á sama hljóði og leitar aðeins að pingum á tónunum 4, með hávaða hljóðlátustu sekúndu tímabilsins; breiðbandssmellir eru felldir brott. CPU: um 20 ms á 30 s tímabili á nýlegri tölvu, nokkrum sinnum meira á gamalli. Línur sem aðeins hann finnur eru merktar (N): þær eru sýndar og skráðar í logg, en þær ýta ekki sjálfvirku röðinni áfram og teljast ekki sem DX sem heyrðist.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Annar FSK441 afkóðari (N), sjálfgefið á. Hann keyrir eftir MSHV á sama hljóði og leitar aðeins að pingum á tónunum 4, með hávaða hljóðlátustu sekúndu tímabilsins; breiðbandssmellir eru felldir brott. CPU: um 20 ms á 30 s tímabili á nýlegri tölvu, nokkrum sinnum meira á gamalli. Línur sem aðeins hann finnur eru merktar (N): þær eru sýndar og skráðar í logg, en þær ýta ekki sjálfvirku röðinni áfram og teljast ekki sem DX sem heyrðist.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -33735,8 +33989,20 @@ Sér: þau fara aðeins í eigin ADIF skrá, ein fyrir hverja Multi Answer lotu 
         <translation>Windows sér ekki IC-7610 á [USB 2] gáttinni: kveiktu á talstöðinni og tengdu [USB 2] gáttina beint í USB 3 gátt tölvunnar, án fjöltengis.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows sér IC-7610 á [USB 2] gáttinni en hefur engan rekil fyrir hana. Slökktu á talstöðinni, taktu [USB 2] snúruna úr sambandi, settu upp Icom USB I/Q pakkann (setup64.exe, eða setup32.exe á 32 bita Windows, í möppunni drivers\icom-ic7610-usb-iq í NBMODES), stingdu snúrunni aftur í og kveiktu á talstöðinni.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>rekilinn fyrir IC-7610 vantar: slökktu á talstöðinni, taktu snúruna [USB 2] úr sambandi, keyrðu %1 í möppunni drivers\icom-ic7610-usb-iq í NBMODES og tengdu svo snúruna aftur.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll vantar: slökktu á talstöðinni, keyrðu %1 í möppunni drivers\icom-ic7610-usb-iq í NBMODES og kveiktu svo á talstöðinni.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 er tengd en gefur ekki I/Q: lokaðu HDSDR og öllum öðrum forritum sem nota hana, slökktu svo og kveiktu á talstöðinni.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>talstöðin svarar ekki (CAT) og án tíðni hennar myndi ExtIO DLL færa hana: athugaðu tengingu talstöðvarinnar og opnaðu svo SDR-gjafann aftur.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -33761,6 +34027,226 @@ Sér: þau fara aðeins í eigin ADIF skrá, ein fyrir hverja Multi Answer lotu 
     <message>
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: I/Q er komið aftur.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>Þetta %2 bita NBMODES getur ekki notað %1 því það er gert fyrir annars konar forrit: það þarf %2 bita útgáfu (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 fannst en virkar ekki (%2): settu það upp aftur (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 fannst ekki: það fylgir hugbúnaði viðtækisins (%2) og er ekki innifalið í NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR viðtækið var tekið úr sambandi eða hefur stöðvast: athugaðu USB snúruna og opnaðu svo SDR uppsprettuna aftur</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>þetta viðtæki hefur aðeins eina rás: tvær skautanir þurfa viðtæki með tveimur inngöngum á sömu klukku</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>ekkert %1 tengt</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>viðtækið «%1» er ekki tengt (fundust: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 opnast ekki (%2): lokaðu hinum forritunum sem nota það</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>eða settu WinUSB rekilinn á það með forritinu Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>eða settu upp udev reglur þess, svo venjulegur notandi geti opnað það</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: viðtækið fer ekki í gang (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>viðtækið getur ekki stillt á %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Sjálfvirkt</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF inngangur</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Sjálfvirkt (beint undir 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Stillir</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Beint, I grein</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Beint, Q grein</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Mögnun</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Slökkt</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Á</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Deyfir</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Formagnari</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>Millitíðnimögnun</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Mögnun í grunnbandi</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Loftnet</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR útgáfa %1 er ekki studd (þarf 0.7, 0.8 eða 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES veitir loftnetinu aldrei spennu: fjarlægðu bias-tee valkostinn úr «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>engin nothæf söfnunartíðni</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR opnar ekki «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR finnur ekkert viðtæki: athugaðu snúruna og að SoapySDR einingin fyrir það sé uppsett</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: ekki er hægt að lesa vistfangið &quot;%1&quot; (dæmi: 192.168.1.20; autt = sjálfvirk leit)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>HPSDR viðtækið á %1 notar samskiptareglu 2: NBMODES þarf fastbúnaðinn með samskiptareglu 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>ekkert HPSDR viðtæki fannst á staðarnetinu: athugaðu að kveikt sé á því eða skrifaðu IP-vistfang þess (eldveggurinn gæti lokað á leitina)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>ekkert HPSDR viðtæki svarar á %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 hefur aðeins einn loftnetsinngang: tvær skautanir þurfa viðtæki með tveimur (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>HPSDR viðtækið á %1 er þegar í notkun í öðru forriti (ef ekkert slíkt er til, slökktu á viðtækinu og kveiktu aftur)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 tekur á móti frá 0 upp í %2 MHz: með transverter skaltu skrifa sveifluvaka hans</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA mögnun</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: viðtækið er komið aftur.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: viðtækið á %1 sendir ekkert lengur (slökkt á því, eða netsnúran?). NBMODES heldur áfram að reyna.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>SDRplay viðtæki með raðnúmerið %1 fannst ekki (tengd: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>tvær skautanir þurfa RSPduo: þetta SDRplay viðtæki hefur aðeins einn stilli</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>rásirnar tvær í RSPduo eru ekki samstilltar: opnaðu SDR uppsprettuna aftur</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Loftnet A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Loftnet B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Loftnet C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Stillir 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Stillir 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Lækkun millitíðnimögnunar</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA lækkunarþrep (0 = mest mögnun)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Loftnetsinngangur</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>tvær skautanir þurfa hljóðkort með 4 inngangsrásum (I1 Q1 I2 Q2): &quot;%1&quot; samþykkir þær ekki á %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q hljóðkort: ekkert eigið merki á rásum 3 og 4. Fyrir tvær skautanir þarf það að hafa 4 raunverulega innganga</translation>
     </message>
 </context>
 <context>
@@ -34950,6 +35436,77 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Með IC-7610 er miðjan Main band talstöðvarinnar og sýnatökutíðnin föst: stilltu talstöðina nálægt þeim, eða fjarlægðu þær af listanum.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 eða QMAP notar viðtækið og heldur miðju þess: lokaðu þeim eða fjarlægðu þessar rásir af listanum.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Miðjan fylgir móttökunni: stilltu hana nálægt þeim eða fjarlægðu þær af listanum.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Viðtækið er upptekið af MAP65 eða QMAP: hér er engin móttaka. Lokaðu þeim til að hlusta hér.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Viðtækið er á eftir breyti (frávik transverters %1 MHz): HF-tíðnir yrðu rangar, því er engin móttaka hér. Á HF-loftneti skaltu setja frávikið á 0 í Skrá › SDR móttökuuppspretta og slökkva á QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Sama viðtæki er notað við móttöku með fráviki transverters %1 MHz, hér er það %2 MHz: hér er engin móttaka. Gerðu þau jöfn eða hættu móttöku frá SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q fylgir talstöðinni, sem er á %1 MHz: hér er engin móttaka. Stilltu talstöðina á band þessa flipa; transverter er skráður í Stillingar › Tíðnir.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>fyrir hinn flipann: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Talstöðin er á eftir transverter: skráðu frávik hans hér og ýttu á Virkja.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Viðtækinu er úthlutað til MAP65 eða QMAP, en ekkert berst þangað: gluggi þeirra segir hvers vegna.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF og 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF og ofar, með transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Aðeins opni flipinn hlustar. Hver flipi heldur sínum rásum og mótunum</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Aðeins fyrir þennan flipa, til dæmis 116 MHz frá 144 í 28 MHz. 0 = enginn transverter. Ýttu síðan á Virkja</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 eða QMAP tekur á móti frá %1, miðja %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 og QMAP taka ekki á móti frá NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Frávik transverters (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP frá SDR…</translation>
     </message>
 </context>
 <context>
@@ -36756,6 +37313,34 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Setur stillingar, logg og lista úr fullu afriti til baka við næstu ræsingu.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Hversu mörg QSO og ólíkir reitir í þeim hætti sem er í notkun, frá degi sem þú velur.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Hverjir heyrast í Q65 og JT65 á þínu bandi, af LiveCQ-vef N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Slá inn eða breyta lyklinum að loggnum þínum á QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Opnar stillingar um hver telst LoTW-notandi: dagar, síðan, til og með.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Býr til úr sniðinu í notkun snið með eigin talstöð, hljóði og stillingum. Dagbókin, QSO sem bíða sendingar og lykilorð haldast.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Skrifar kallmerkin milli &lt; &gt; einum punkti minni í afkóðuðu línunum: langar línur taka minna pláss og landið er auðveldara að lesa.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Skrifar bandaríska ríkið í QSO sem hafa það ekki, út frá lokator og CALL3. Spyr fyrst.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38352,8 +38937,8 @@ Breytingin er vistuð þegar þú ýtir á OK í Stillingum; Hætta við skilur 
         <translation>I/Q úttak fyrir QMAP/MAP65</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Verkfæri › MAP65 / QMAP frá SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Verkfæri › MAP65 / QMAP / MSKMAP frá SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39420,8 +40005,8 @@ Aðskilnaðartala + mitt viðskeyti = %SO   Aðskilnaðartala + hans viðskeyti 
         <translation>I/Q WAV skrá</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 og QMAP frá SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP frá SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39730,6 +40315,82 @@ Aðskilnaðartala + mitt viðskeyti = %SO   Aðskilnaðartala + hans viðskeyti 
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Þetta viðtæki er of þröngt fyrir MAP65 og QMAP: veldu annað.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (sjálfvirkt)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Opna MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>autt = sá fyrsti sem finnst</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 og Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (aðeins móttaka)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Tvö loftnet, eitt fyrir hvora skautun</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Fyrir viðtæki með tveimur inngöngum á sömu klukku: MAP65 afkóðar báðar skautanir, QMAP þá sem er valin þegar það opnast. Lokaðu forritunum tveimur og opnaðu aftur eftir breytingu</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Tæki</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Raðnúmer</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64 bita DLL: NBMODES opnar það með forritinu sínu nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Notar safnið %1 sem var sett upp með viðtækinu, með sama bitafjölda og NBMODES. Lokaðu hinum forritunum sem nota það.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Notar SoapySDR (til dæmis úr PothosSDR) og einingu viðtækisins þíns. NBMODES tekur aðeins á móti.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Þessi viðtæki ná upp í 61 MHz: fyrir þetta band skaltu skrifa sveifluvaka transvertersins hér fyrir neðan.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Samskiptaregla 1 á staðarnetinu. NBMODES tekur aðeins á móti og setur sendinn aldrei í gang. Lokaðu hinum forritunum sem nota það.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 á allri breidd viðtækisins, ekki aðeins á kalltíðninni</translation>
     </message>
 </context>
 <context>
@@ -41096,6 +41757,125 @@ Viðskeyti mitt = %O   Viðskeyti hans = %H   Aðskilnaðartala + mitt viðskeyt
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: stillingar</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>hýsill:gátt, t.d. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Bæta við þjóni…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Bæta við þjóni</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>hýsill:gátt</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Þjónn</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>kallmerki sniðsins sem er í notkun</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Kallmerki</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Vistað aðeins í lyklakippu kerfisins, aldrei í stillingaskránni.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Engin lyklakippa kerfisins fannst: lykilorðið er aðeins notað í þessari lotu og er ekki skrifað í stillingaskrána.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>í lyklakippu kerfisins</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>aðeins þessi lota (ekki vistað)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Lykilorð</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Ræsiskipanir</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>sjálfvirk endurtenging</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>varaþjónn ef sá fyrsti svarar ekki</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Eftir tvær misheppnaðar tilraunir á fyrsta þjóninum er sá til vara notaður. Fyrsti þjónninn er reyndur aftur á 15 mínútna fresti, aldrei meðan sent er.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>senda sjálfvirkt spott fyrir hvert skráð QSO</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Þegar QSO er skráð er stöðin spottuð á DX-klasanum með kallmerki þínu: allir sjá það. Aðeins þegar klasinn er tengdur, og aðeins einu sinni fyrir sömu stöð og band.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Virkja DXSummit spot</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Bætir "Spot á DXSummit…" við hægrismellivalmynd afkóðananna. Spot er aðeins sent á dxsummit.fi eftir að þú staðfestir það.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Prófa tengingu</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hætta við</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Vista</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>ekki stillt</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Tala á eftir kallmerkinu, t.d. 2 fyrir %1. Þarf aðeins ef annað forrit notar sama kallmerki á þessum klasa.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>prófa…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 svarar</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41148,6 +41928,18 @@ Viðskeyti mitt = %O   Viðskeyti hans = %H   Aðskilnaðartala + mitt viðskeyt
     <message>
         <source>Connect</source>
         <translation>Tengja</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Stillingar</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Letur…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Letur klasatextans</translation>
     </message>
 </context>
 <context>
@@ -41703,6 +42495,220 @@ Flytja hana inn: QSO-in eru afrituð einu sinni í NBMODES loggið, án tvítekn
     <message>
         <source>the settings cannot be written</source>
         <translation>ekki er hægt að skrifa stillingarnar</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Öll dagbókin</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Reitir eru taldir eftir fyrstu 4 stöfunum: JO32cg og JO32 eru sami reiturinn.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Sýna teljarann</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Frá (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Teljari fyrir QSO og reiti</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Frá og með núna</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Byrjar að telja frá þessari mínútu, til dæmis við upphaf keppni</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Lesa af vefnum einu sinni á mínútu</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Spyr livecq.n6nu.org hverjir hafa heyrst síðustu klukkustund á bandinu sem er í notkun. Aðeins þegar þessi gluggi er opinn, aldrei við afkóðun eða sendingu. Kallmerkið þitt er ekki sent.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Kallmerki</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Staðsetning</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Hamur</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Skilaboð</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Heyrt af</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Forrit</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Tvísmellur: kallmerki, staðsetning og tíðni DX. Hamur og lota haldast þín, sending fer aldrei af stað.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Slökkt er á lestri.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Vefurinn nær ekki yfir þetta band.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Beðið eftir vefnum…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Uppfært kl. %1 UTC, band %2 MHz: %3 skýrslur síðustu klukkustund.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Vefurinn svarar ekki. Næsta tilraun kl. %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>MT</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Speglað róf</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Loftnet eða transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>MT-útgangur stöðvarinnar</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Millitíðni þess útgangs, úr handbók stöðvarinnar: til dæmis 8.215 eða 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Í sumum stöðvum er MT-rófið speglað: hakaðu við ef stöð sem hækkar í tíðni sést lækka</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Viðtækið er tengt við</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Skrifaðu MT stöðvarinnar.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Viðtækið er áfram á MT og tíðnin fylgir stöðinni. Hvert snúran liggur, og hvort rófið er speglað, er ekki hægt að lesa: athugaðu með stöð sem þú veist tíðnina á.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Þetta viðtæki stillir stöðina sjálfa og er því ekki á MT hennar: veldu loftnetið.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Viðtækið er á %1 og nær ekki MT, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Stöðin svarar ekki (CAT): síðasta þekkta tíðni er notuð og getur verið röng.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Tíðni stöðvarinnar er sú sem var handskrifuð: breyttu henni þegar þú stillir. Með CAT í NBMODES fylgir hún sjálf.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Viðtækið gefur ekki upp tíðni sína: ekki er hægt að athuga hana.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Athugað: viðtækið er á %1 og nær yfir MT.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Á meðan er móttaka NBMODES frá SDR slökkt.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Sendingar þínar sjást ekki og eru því ekki þaggaðar.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Aðeins það sem kemst í gegnum síur stöðvarinnar er móttekið.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Stöðin svarar og er fylgt.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Tíðni stöðvarinnar</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Vistfang viðtækis (Skrá eða DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Uppáhald: helst efst á listanum</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Fjarlægir þetta viðtæki af listanum</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Opinber listi…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Opnar opinbera listann yfir KiwiSDR-viðtæki í vafranum þínum. Veldu eitt, afritaðu vistfang síðunnar, lokaðu síðunni (hún tekur upp pláss) og límdu vistfangið hér.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Límdu vistfang vefsíðu KiwiSDR eins og það er. Tíðnin er sú sem er í NBMODES: án talstöðvar skaltu velja bandið í aðalglugganum.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Notuð viðtæki og uppáhald</translation>
     </message>
 </context>
 </TS>

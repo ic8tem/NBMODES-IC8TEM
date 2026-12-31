@@ -60,9 +60,11 @@ QString MainWindow::nbmAudioStalled (qint64 silentMs)
   // revisione: anche con la TX gia' spenta Multi Answer e Caccia non la riaccendono da sole quando tornano le
   // decodifiche (come dopo uno stop: la riaccende l'operatore)
   m_nbmHuntTxBlocked = m_nbmMaHalt = true;
+  m_nbmTxOffWhy = "audio di ricezione fermo";   // voce 843
   if (!txOn) return {};
   nbmFaultTxHold ();   // voce 651: ne' Wait & Reply, l'Hound, l'Aggancio e i Reply via UDP
   requestTxStop (TxEvidence::TxStopReason::Error);
+  m_nbmTxOffWhy = "audio di ricezione fermo";
   return tr ("Transmission stopped: enable it again when the audio is back.");
 }
 
@@ -293,7 +295,7 @@ void MainWindow::nbmReopenAfterResume ()
   // TCI ha l'audio dentro il collegamento appena riaperto; l'SDR non si riapre. Voce 593: col doppio ascolto la scheda si',
   // perche' un I/Q che arriva resta aperto (voce 565)
   bool const sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
-    && (nbmSdrMainRx () || m_settings->value ("NBM/Sdr/SameFreq", false).toBool ());   // voce 659: dove l'SDR non arriva riceve la radio
+    && (nbmSdrHears () || m_settings->value ("NBM/Sdr/SameFreq", false).toBool ());   // voce 659: dove l'SDR non arriva riceve la radio
   bool const rxCard = nbmRxFromCard ();
   bool rxFound = false;
   if (rxCard)
@@ -347,7 +349,7 @@ QString MainWindow::nbmCardName (QAudio::Mode mode) const
 bool MainWindow::nbmRxFromCard () const
 {
   return !m_tci_audio && !nbmCardName (QAudio::AudioInput).isEmpty ()
-    && !(qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && nbmSdrMainRx ());   // voce 659: compreso «SameFreq»
+    && !(qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && nbmSdrHears ());   // voce 659: compreso «SameFreq»
 }
 
 namespace

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmTelnetWindow.hpp"
+#include "NbmClusterCall.hpp"
+#include "NbmClusterSettingsPanel.hpp"
 
 #include <QApplication>
 #include <QCheckBox>
@@ -7,6 +9,9 @@
 #include <QCloseEvent>
 #include <QDateTime>
 #include <QFontDatabase>
+#include <QFontDialog>
+#include <QFontInfo>
+#include <QFontMetricsF>
 #include <QHBoxLayout>
 #include <QKeyEvent>
 #include <QLabel>
@@ -14,7 +19,11 @@
 #include <QMouseEvent>
 #include <QPlainTextEdit>
 #include <QPushButton>
+#include <QScreen>
+#include <QScrollArea>
 #include <QSettings>
+#include <QSignalBlocker>
+#include <QSplitter>
 #include <QTextBlock>
 #include <QTextCursor>
 #include <QVBoxLayout>
@@ -24,6 +33,8 @@ namespace nbm
   namespace
   {
     int constexpr kStampLen = 11;   // «hh:mm:ss X »
+    char const * const kFontKey = "NBM/Telnet/Font";
+    int constexpr kPanelWidth = 420;
   }
 
   TelnetWindow::TelnetWindow (ClusterClient * client, QSettings * settings, QWidget * parent)
@@ -45,6 +56,10 @@ namespace nbm
     head->addStretch (1);
     head->addWidget (state_);
     head->addWidget (link_);
+    settingsButton_ = new QPushButton {tr ("Settings"), this};   // voce 839
+    settingsButton_->setObjectName ("nbmTelnetSettings");
+    settingsButton_->setCheckable (true);
+    head->addWidget (settingsButton_);
     v->addLayout (head);
 
     view_ = new QPlainTextEdit {this};
@@ -52,9 +67,12 @@ namespace nbm
     view_->setReadOnly (true);
     view_->setUndoRedoEnabled (false);
     view_->setMaximumBlockCount (kMaxLines);
-    view_->setFont (QFontDatabase::systemFont (QFontDatabase::FixedFont));
     view_->viewport ()->installEventFilter (this);
-    v->addWidget (view_, 1);
+    split_ = new QSplitter {Qt::Horizontal, this};
+    split_->setChildrenCollapsible (false);
+    split_->addWidget (view_);
+    v->addWidget (split_, 1);
+    setTextFont (savedFont (settings_));
 
     auto * cmdRow = new QHBoxLayout;
     cmdRow->addWidget (new QLabel {tr ("Command:"), this});
@@ -71,11 +89,14 @@ namespace nbm
     pause_ = new QCheckBox {tr ("Stop scrolling"), this};
     auto * hint = new QLabel {tr ("Double click on a «DX de» line: QSY and DX call, never TX"), this};
     hint->setObjectName ("nbmMuted");
+    auto * font = new QPushButton {tr ("Font…"), this};   // voce 839
+    font->setObjectName ("nbmTelnetFont");
     auto * copy = new QPushButton {tr ("Copy"), this};
     auto * clear = new QPushButton {tr ("Clear"), this};
     bottom->addWidget (pause_);
     bottom->addSpacing (12);
     bottom->addWidget (hint, 1);
+    bottom->addWidget (font);
     bottom->addWidget (copy);
     bottom->addWidget (clear);
     v->addLayout (bottom);
@@ -83,6 +104,8 @@ namespace nbm
     connect (command_, &QLineEdit::returnPressed, this, &TelnetWindow::send);
     connect (sendB, &QPushButton::clicked, this, &TelnetWindow::send);
     connect (link_, &QPushButton::clicked, this, &TelnetWindow::toggleConnection);
+    connect (settingsButton_, &QPushButton::toggled, this, &TelnetWindow::showSettings);
+    connect (font, &QPushButton::clicked, this, &TelnetWindow::chooseFont);
     connect (pause_, &QCheckBox::toggled, this, [this] (bool on) {if (!on) flush ();});
     connect (copy, &QPushButton::clicked, this, [this] {
         // a schermo le password sono gia' sostituite: negli appunti va solo quello che si vede
@@ -114,6 +137,7 @@ namespace nbm
           });
         connect (client_, &ClusterClient::stateChanged, this, [this] (QString const& st) {
             updateState (st);
+            if (panel_) panel_->callsignChanged ();
             appendLine (st, QChar {0x00B7});
           });
       }
@@ -135,6 +159,119 @@ namespace nbm
     return parent ? parent->findChild<TelnetWindow *> (QStringLiteral ("nbmTelnetWindow"), Qt::FindDirectChildrenOnly) : nullptr;
   }
 
+  QFont TelnetWindow::defaultFont ()
+  {
+    int const points = qMax (QApplication::font ().pointSize (), 10);
+    QFont f {QStringLiteral ("Courier New"), points};
+    if (!QFontDatabase {}.families ().contains (f.family ())) f.setFamily (QFontDatabase::systemFont (QFontDatabase::FixedFont).family ());
+    f.setStyleHint (QFont::Monospace);
+    f.setFixedPitch (true);
+    return f;
+  }
+
+  QFont TelnetWindow::savedFont (QSettings const * settings)
+  {
+    auto const serie = defaultFont ();
+    auto const text = settings ? settings->value (kFontKey).toString () : QString {};
+    QFont f;
+    if (text.isEmpty () || !f.fromString (text)) return serie;
+    if (!QFontDatabase {}.families ().contains (f.family ())) f.setFamily (serie.family ());   // impostazioni portate da un altro PC
+    if (f.pointSize () < 6 || f.pointSize () > 40) f.setPointSize (serie.pointSize ());
+    return f;
+  }
+
+  // IC8TEM-Claude (29/12, voce 839, IC8FAX: «un carattere diverso, più vicino a courier new o simili, ma modificabile»): la
+  // finestra chiedeva gia' un carattere a larghezza fissa con setFont, ma il foglio di stile del programma («* {font-family…}»,
+  // carattere dell'interfaccia) vince su setFont, e le colonne degli spot erano storte. Qui un foglio di stile suo
+  void TelnetWindow::setTextFont (QFont const& font)
+  {
+    auto family = font.family ();
+    view_->setFont (font);
+    view_->setStyleSheet (QStringLiteral ("QPlainTextEdit {font-family: \"%1\"; font-size: %2pt; font-weight: %3; font-style: %4;}")
+                          .arg (family.remove (QLatin1Char {'"'})).arg (font.pointSize () > 0 ? font.pointSize () : 10)
+                          .arg (font.bold () ? QStringLiteral ("bold") : QStringLiteral ("normal"),
+                                font.italic () ? QStringLiteral ("italic") : QStringLiteral ("normal")));
+    setTabs ();
+  }
+
+  // i tabulatori dei nodi valgono 8 caratteri, come su un terminale; anche dopo un cambio di stile del programma
+  void TelnetWindow::setTabs ()
+  {
+    view_->ensurePolished ();
+    view_->setTabStopDistance (8 * QFontMetricsF {view_->font ()}.horizontalAdvance (QLatin1Char {' '}));
+  }
+
+  void TelnetWindow::changeEvent (QEvent * event)
+  {
+    QWidget::changeEvent (event);
+    if (event->type () == QEvent::StyleChange && view_) setTabs ();
+  }
+
+  void TelnetWindow::chooseFont ()
+  {
+    bool ok {false};
+    auto const f = QFontDialog::getFont (&ok, savedFont (settings_), this, tr ("Font of the cluster text"), QFontDialog::MonospacedFonts);
+    if (!ok) return;
+    setTextFont (f);
+    if (settings_) settings_->setValue (kFontKey, f.toString ());
+  }
+
+  void TelnetWindow::showSettings (bool on)
+  {
+    if (!client_ || !settings_) on = false;
+    {
+      QSignalBlocker const quiet {settingsButton_};
+      settingsButton_->setChecked (on);
+    }
+    if (on == (panelArea_ && !panelArea_->isHidden ())) return;
+    if (!on)
+      {
+        panelArea_->hide ();
+        // si toglie solo quello che si era aggiunto: una larghezza cambiata a mano intanto resta. Da massimizzata si aspetta il
+        // ritorno alla misura normale (closeEvent o la prossima chiusura del riquadro)
+        if (widened_ && !isMaximized () && !isFullScreen ())
+          {
+            resize (qMax (minimumSizeHint ().width (), width () - widened_), height ());
+            widened_ = 0;
+          }
+        return;
+      }
+    if (!panel_)
+      {
+        auto call = myCall_ ? myCall_ : [this] {return clustercall::withoutSsid (client_->settings ().callsign);};
+        panelArea_ = new QScrollArea {split_};   // schermi bassi: il riquadro scorre, la finestra non cresce
+        panelArea_->setFrameShape (QFrame::NoFrame);
+        panelArea_->setWidgetResizable (true);
+        panel_ = new ClusterSettingsPanel {client_, settings_, call, panelArea_};
+        panelArea_->setWidget (panel_);
+        split_->addWidget (panelArea_);
+        split_->setStretchFactor (0, 1);
+        split_->setStretchFactor (1, 0);
+        connect (panel_, &ClusterSettingsPanel::saved, this, [this] {
+            Q_EMIT settingsSaved ();
+            updateState ();
+            showSettings (false);
+          });
+        connect (panel_, &ClusterSettingsPanel::cancelled, this, [this] {showSettings (false);});
+      }
+    else panel_->load ();   // sempre i valori salvati, anche se intanto li ha cambiati qualcun altro
+    if (!widened_ && !isMaximized () && !isFullScreen ())
+      {
+        auto const free = screen ()->availableGeometry ();
+        int const wanted = qMin (width () + kPanelWidth, free.width () - (frameGeometry ().width () - width ()));
+        if (wanted > width ())
+          {
+            settings_->setValue ("NBM/Telnet/Geometry", saveGeometry ());
+            widened_ = wanted - width ();
+            resize (wanted, height ());
+            if (frameGeometry ().right () > free.right ())
+              move (qMax (free.left (), free.right () + 1 - frameGeometry ().width ()), y ());
+          }
+      }
+    panelArea_->show ();
+    split_->setSizes ({qMax (200, split_->width () - kPanelWidth), kPanelWidth});
+  }
+
   QStringList TelnetWindow::shownLines () const
   {
     QStringList out;
@@ -147,8 +284,10 @@ namespace nbm
   {
     if (!client_) return;
     auto const srv = client_->currentServer ().isEmpty () ? client_->settings ().server : client_->currentServer ();
-    state_->setText (QString {"%1 · %2 · %3"}.arg (srv.section (':', 0, 0), client_->settings ().callsign,
-                                                   state.isEmpty () ? (client_->isConnected () ? tr ("connected") : tr ("disconnected")) : state));
+    QStringList parts {srv.section (':', 0, 0), client_->settings ().callsign,
+                       state.isEmpty () ? (client_->isConnected () ? tr ("connected") : tr ("disconnected")) : state};
+    parts.removeAll (QString {});   // 31/12: senza server scelto la riga cominciava con un punto
+    state_->setText (parts.join (QString {" · "}));
     link_->setText (client_->isConnected () ? tr ("Disconnect") : tr ("Connect"));
   }
 
@@ -232,6 +371,17 @@ namespace nbm
 
   void TelnetWindow::closeEvent (QCloseEvent * event)
   {
+    showSettings (false);   // si ricorda la larghezza senza le impostazioni
+    if (widened_)
+      {
+        if (isMaximized () || isFullScreen ())   // allargata e poi massimizzata: resta la misura salvata prima di allargarla
+          {
+            QWidget::closeEvent (event);
+            return;
+          }
+        resize (qMax (minimumSizeHint ().width (), width () - widened_), height ());
+        widened_ = 0;
+      }
     if (settings_) settings_->setValue ("NBM/Telnet/Geometry", saveGeometry ());
     QWidget::closeEvent (event);
   }

@@ -5,6 +5,7 @@
 #define NBM_WIDE_MODES_HPP
 
 #include <QCoreApplication>
+#include <QFileInfo>
 #include <QList>
 #include <QRegularExpression>
 #include <QString>
@@ -13,6 +14,7 @@
 #include <algorithm>
 #include <cmath>
 #include <functional>
+#include "Audio/NbmRadioCenter.hpp"
 
 namespace nbm
 {
@@ -239,10 +241,15 @@ namespace nbm
     // mette canali a 60 kHz dal DDS e non capisce perche' non decodificano. tciCenter = sorgente TCI.
     // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): chi decide il centro. Con l'IC-7610 diretto e' il Main della
     // radio e il campionamento e' fisso: «sposta il centro o alza il campionamento» non si poteva fare.
-    enum CentreBy {CentreByProgram = 0, CentreByTci = 1, CentreByIc7610 = 2};
-    inline int centreBy (QString const& backend)
+    // IC8TEM-Claude (29/12, voce 829): anche con la DLL ExtIO dell'IC-7610 (device: il file della DLL, o quello che la DLL dice di
+    // se'). map65, reception: il centro lo tengono MAP65 e QMAP, o la ricezione dallo stesso SDR
+    enum CentreBy {CentreByProgram = 0, CentreByTci = 1, CentreByIc7610 = 2, CentreByMap65 = 3, CentreByReception = 4};
+    inline int centreBy (QString const& backend, QString const& device = {}, bool map65 = false, bool reception = false)
     {
-      return backend == QLatin1String ("tci") ? CentreByTci : backend == QLatin1String ("ic7610") ? CentreByIc7610 : CentreByProgram;
+      if (backend == QLatin1String ("tci")) return CentreByTci;
+      if (backend.startsWith (QLatin1String ("ic7610"))
+          || (backend == QLatin1String ("extio") && extioCenterIsRadio (QFileInfo {device}.completeBaseName ()))) return CentreByIc7610;
+      return map65 ? CentreByMap65 : reception ? CentreByReception : CentreByProgram;
     }
 
     inline QString outOfBandWarning (QList<double> const& dialsHz, QList<int> const& out, double loRfHz, double hiRfHz,
@@ -262,6 +269,11 @@ namespace nbm
         + (centre == CentreByIc7610
              ? QCoreApplication::translate ("nbm::WideWatch", "With the IC-7610 the centre is the Main band of the radio and the sample rate "
                                             "is fixed: tune the radio near them, or remove them from the list.")
+           : centre == CentreByMap65
+             ? QCoreApplication::translate ("nbm::WideWatch", "MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove "
+                                            "these channels from the list.")
+           : centre == CentreByReception
+             ? QCoreApplication::translate ("nbm::WideWatch", "The centre follows the reception: tune it near them, or remove them from the list.")
            : tciCenter && hiRfHz - loRfHz >= 383000.0
              ? QCoreApplication::translate ("nbm::WideWatch", "With TCI the centre is the radio's DDS and NBMODES cannot move it: "
                                             "move the DDS on the radio, or remove them from the list.")

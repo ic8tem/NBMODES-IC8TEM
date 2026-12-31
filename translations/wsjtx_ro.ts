@@ -2745,8 +2745,8 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Al doilea decodor FSK441 (N), opțional, dezactivat implicit. Rulează după MSHV pe același audio și caută ping-uri doar pe cele 4 tonuri, cu zgomotul celei mai liniștite secunde a perioadei; clicurile de bandă largă sunt eliminate. CPU: circa 20 ms pe perioadă de 30 s pe un PC recent, de câteva ori mai mult pe unul vechi. Liniile găsite doar de el sunt marcate (N): sunt afișate și înregistrate, dar nu avansează auto-secvența și nu contează ca DX auzit.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Al doilea decodor FSK441 (N), activat implicit. Rulează după MSHV pe același audio și caută ping-uri doar pe cele 4 tonuri, cu zgomotul celei mai liniștite secunde a perioadei; clicurile de bandă largă sunt eliminate. CPU: circa 20 ms pe perioadă de 30 s pe un PC recent, de câteva ori mai mult pe unul vechi. Liniile găsite doar de el sunt marcate (N): sunt afișate și înregistrate, dar nu avansează auto-secvența și nu contează ca DX auzit.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -3427,6 +3427,88 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO-urile sunt semnate de TQSL și trimise împreună, cel mult o dată la 30 de minute. Dacă nu reușește, apare un avertisment, iar QSO-urile rămân în coadă</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Avertizează dacă Hound este pe frecvența de apel FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound sau SuperHound pornit cu radioul pe frecvența normală de apel FT8 (de exemplu 14.074 MHz): un mesaj o spune, o singură dată. Nu schimbă nimic de la sine.</translation>
+    </message>
+    <message>
+        <source>until</source>
+        <translation>până la</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Sunt considerați utilizatori LoTW indicativele a căror ultimă încărcare în LoTW nu este după această dată (câmpul cu zile este ignorat). Cu o dată viitoare, de ex. 01/01/2030, contează fiecare indicativ din lista LoTW, chiar și cu încărcări vechi. Împreună cu «sau de la»: numai încărcările dintre cele două date.</translation>
+    </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Fontul listei de frecvențe care se deschide din caseta benzii. Butonul din dreapta revine la fontul programului.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Ca programul</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Fontul listei de frecvențe</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Fontul listei de frecvențe:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Alinierea listei de frecvențe:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>La dreapta</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>La stânga</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>La centru</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Unde se așază liniile în lista de frecvențe care se deschide din caseta benzii.</translation>
+    </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Benzi și limite TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transvertere și calibrare</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Mod:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Toate modurile</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Arată doar liniile acestei benzi. Celelalte rămân în listă.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Arată doar liniile acestui mod și cele valabile pentru toate modurile. Celelalte rămân în listă.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Benzile oprite dispar din bara Bandă, din lista de benzi a barei compacte și din aranjamentul MSHV. Frecvențele lor rămân în lista frecvențelor de lucru. Este aceeași alegere ca în Vizualizare › Butoane mod și bandă.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3896,6 +3978,14 @@ Eroare: %2 - %3</translation>
     <message>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; ar putea fi %1, recepționat în întregime pe %2 Hz la %3. Doar un indiciu după frecvență: nu se folosește niciodată pentru apel sau pentru log.</translation>
+    </message>
+    <message>
+        <source>locator?</source>
+        <translation>locator?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ locator?: acest locator este departe de țara indicativului, deci linia este probabil o decodare falsă. Este doar marcată, niciodată eliminată: nu contează ca pătrat nou, nu se trimite la PSK Reporter și nimic nu răspunde automat. Puteți răspunde totuși cu un clic. Dacă stația se aude din nou cu același locator, marcajul dispare.</translation>
     </message>
 </context>
 <context>
@@ -15912,116 +16002,16 @@ Sursa a fost deschisă doar pentru citire.</translation>
         <translation>Comandă (ex. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: setări</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>gazdă:port, ex. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Adaugă server…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Adaugă server</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>gazdă:port</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Salvat doar în keychain-ul sistemului, niciodată în fișierul de setări.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Nu s-a găsit niciun portofel de chei (keychain) al sistemului: parola se folosește doar în această sesiune și nu se scrie în fișierul de setări.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>în keychain-ul sistemului</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>doar această sesiune (nesalvat)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>indicativul profilului folosit</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Numărul de după indicativ, de ex. 2 pentru %1. Este necesar numai dacă alt program folosește același indicativ pe acest cluster.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Parolă</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Comenzi la pornire</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>reconectare automată</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>server de rezervă dacă primul nu răspunde</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Activează spotarea DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Adaugă „Spot pe DXSummit…” în meniul de clic dreapta al decodărilor. Un spot este trimis la dxsummit.fi doar după ce îl confirmi.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Testează conexiunea</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>se testează…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 răspunsuri</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20112,10 +20102,6 @@ Stațiile care te cheamă, DX-ul curent, coada de vânătoare, apelul automat al
         <translation>neconectat, NBMODES reîncearcă singur; între timp sublinierile galbene vin doar de la PSK Reporter</translation>
     </message>
     <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>După două încercări nereușite pe primul server se folosește cel de rezervă. Primul server e reîncercat la fiecare 15 minute, niciodată în timpul transmisiei.</translation>
-    </message>
-    <message>
         <source>paused below 144 MHz</source>
         <translation>în pauză sub 144 MHz</translation>
     </message>
@@ -20156,8 +20142,8 @@ Stațiile care te cheamă, DX-ul curent, coada de vânătoare, apelul automat al
         <translation>Ștergi ce au învățat rețelele neuronale la această stație și pornești din nou de la ponderile integrate?</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP din SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP din SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22473,8 +22459,8 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <translation>FSK441: al 2-lea decodor (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Al doilea decodor FSK441 (N), opțional, dezactivat implicit</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Al doilea decodor FSK441 (N), activat implicit</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22811,6 +22797,191 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Niciun program de e-mail: trimite pachetul la ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Avertizează dacă Hound este pe frecvența de apel FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound sau SuperHound pornit cu radioul pe frecvența normală de apel FT8 (de exemplu 14.074 MHz): un mesaj o spune, o singură dată. Nu schimbă nimic de la sine.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 pe frecvența de apel FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 este pornit și radioul este pe %2 MHz, frecvența normală de apel FT8.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DXpedițiile în modul Fox/Hound lucrează de obicei pe alte frecvențe: verificați-o pe cea anunțată.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Mergi la %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Oprește %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Nu mai avertiza</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Se repornește din meniul DXpediție (Fox/Hound) sau din Setări</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Contor de QSO-uri și careuri…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 careu</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · careuri: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Toate modurile: %1 QSO, careuri: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Din %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Tot jurnalul</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Careurile se numără după primele 4 caractere: JO32cg și JO32 sunt același careu.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Clic: data de început, pornit sau oprit</translation>
+    </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>Cheie API QRZ Logbook…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automat: NBMODES găsește singur driverul; Fișier sau DLL poate rămâne gol)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Opțiuni LoTW…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Profil pentru alt radio…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Acest profil schimbă doar indicativul și locatorul: radioul și audio rămân aceleași.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Profilul %1 are deja acest indicativ și acest locator. Pentru alt radio apasă «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR pe USB (număr de serie în Fișier sau DLL, gol = primul găsit)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 și Mini pe USB (număr de serie în Fișier sau DLL, gol = primul găsit)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ pe USB (număr de serie în Fișier sau DLL, gol = primul găsit)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF pe USB, doar recepție (număr de serie în Fișier sau DLL, gol = primul găsit)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF și altele; dispozitivul în Fișier sau DLL, ex. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; adresa IP în Fișier sau DLL, gol = căutare automată)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Această frecvență nu este validă</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES se închide</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES transmite sau are Activează Tx pornit: oprește-l mai întâi</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES este setat să apeleze singur: oprește mai întâi această funcție</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 nu este disponibil cu concursul ales în NBMODES</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES nu poate schimba modul acum</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Radioul nu a acceptat frecvența</translation>
+    </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (aceeași stație)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Transformă în profil pentru o stație…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Stația și sunetul pe care tocmai le-ai setat sunt valabile pentru toate aceste profiluri: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Ele schimbă doar indicativul și locatorul. Pentru a da acestei stații un profil propriu apasă «%1»: celelalte profiluri revin la stația pe care o aveau înainte.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Lasă așa</translation>
+    </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Indicative între &lt; &gt; mai mici</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 zi</translation>
     </message>
 </context>
 <context>
@@ -24369,18 +24540,18 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: prea mulți utilizatori, toate canalele sunt ocupate; nouă încercare în 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: prea mulți utilizatori, toate canalele sunt ocupate</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: parolă refuzată sau niciun canal liber fără parolă (pwd= în Fișier sau DLL); nouă încercare în 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: parolă refuzată sau niciun canal liber fără parolă (pwd= în Fișier sau DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: receptorul e căzut sau în actualizare; nouă încercare în 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: receptorul e căzut sau în actualizare</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24389,8 +24560,33 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: limita de timp a receptorului atinsă (%1); nouă încercare în 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: limita de timp a receptorului atinsă (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: receptorul a închis conexiunea fără să trimită date, poate că adresa ta este exclusă</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: receptorul a închis conexiunea</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: nicio conexiune după %1 încercări</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: limita zilnică a receptorului atinsă (%1 min). NBMODES se oprește: încearcă mâine, prea multe încercări pot duce la excluderea adresei tale.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES nu mai încearcă singur: apasă OK în Fișier › Sursă de recepție SDR.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -26228,6 +26424,10 @@ Exemplu: radio pe 144 MHz pentru a afișa 10368 MHz -&gt; decalaj -10224 MHz.</t
     <message>
         <source>RX and TX lines: none, no labels either</source>
         <translation>Linii RX și TX: niciuna, nici etichete</translation>
+    </message>
+    <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Scala de frecvențe cu marcajele RX și TX: sus</translation>
     </message>
     <message>
         <source>Time: on the left</source>
@@ -29331,6 +29531,14 @@ Clic dreapta pentru opțiunile de inserare și ștergere.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Fraze de text liber (ca azi, meniul liniilor Tx)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Trimite stațiile pe care le decodezi în Q65 (toate benzile) și JT65 (de la 50 MHz în sus) la livecq.n6nu.org, pagina publică a lui N6NU cu activitatea EME în direct.&lt;/p&gt;&lt;p&gt;Cu fiecare decodare se trimit indicativul și locatorul tău, indicativul și locatorul recepționate, stația chemată, frecvența, modul, ora, dB și DT. Pe site le poate vedea oricine.&lt;/p&gt;&lt;p&gt;Din înregistrări nu se trimite nimic, nici cât timp radioul nu și-a comunicat frecvența. Trimiterile așteaptă sfârșitul decodării și al transmisiei.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Trimite decodările Q65 și JT65 la LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -29554,6 +29762,18 @@ The damaged file is kept as:
 
 Fișierul deteriorat este păstrat ca:
 %1</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Introdu un nume.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 este deja deschis cu acest nume: alege altul.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Numele nu poate conține \ / , : * ? &quot; &lt; &gt; | și nu se poate termina cu un punct.</translation>
     </message>
 </context>
 <context>
@@ -31532,6 +31752,14 @@ PTT-ul trece prin CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>acesta este un token «Test mode», nu se înregistrează nimic: creați unul normal</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ a refuzat cheia (%1). Este nevoie de cheia API de pe qrz.com din My Logbook, Settings, nu de parolă. QRZ acceptă QSO-uri numai cu abonamentul XML plătit</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Dacă ai pierdut tokenul sau cheia, creează un token nou pe clublog.org și scrie-l în «Token Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -31974,6 +32202,32 @@ Afișată cu roșu când nu este o dată validă: atunci nu se filtrează nimic<
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Copia de siguranță a jurnalului nu a putut fi scrisă (disc plin?): jurnalul nu a fost modificat.</translation>
+    </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Completează statele SUA lipsă…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Niciun stat SUA lipsă nu poate fi completat.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Stat SUA găsit pentru %1 QSO-uri care nu îl au: îl scriu în log?
+
+%2
+
+%3
+Statele deja în log nu se schimbă. Se păstrează o copie a logului.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Lăsate goale: %1 (careu în mai multe state), %2 (fără locator).</translation>
     </message>
 </context>
 <context>
@@ -32965,8 +33219,8 @@ Separat: merg doar într-un fișier ADIF propriu, unul pe sesiune Multi Answer (
         <translation>Al 2-lea decodor (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Al doilea decodor FSK441 (N), opțional, dezactivat implicit. Rulează după MSHV pe același audio și caută ping-uri doar pe cele 4 tonuri, cu zgomotul celei mai liniștite secunde a perioadei; clicurile de bandă largă sunt eliminate. CPU: circa 20 ms pe perioadă de 30 s pe un PC recent, de câteva ori mai mult pe unul vechi. Liniile găsite doar de el sunt marcate (N): sunt afișate și înregistrate, dar nu avansează auto-secvența și nu contează ca DX auzit.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Al doilea decodor FSK441 (N), activat implicit. Rulează după MSHV pe același audio și caută ping-uri doar pe cele 4 tonuri, cu zgomotul celei mai liniștite secunde a perioadei; clicurile de bandă largă sunt eliminate. CPU: circa 20 ms pe perioadă de 30 s pe un PC recent, de câteva ori mai mult pe unul vechi. Liniile găsite doar de el sunt marcate (N): sunt afișate și înregistrate, dar nu avansează auto-secvența și nu contează ca DX auzit.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -33739,8 +33993,20 @@ Separat: merg doar într-un fișier ADIF propriu, unul pe sesiune Multi Answer (
         <translation>Windows nu vede IC-7610 pe portul [USB 2]: pornește radioul și conectează portul lui [USB 2] direct la un port USB 3 al PC-ului, fără hub.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows vede IC-7610 pe portul [USB 2], dar nu are driver pentru el. Oprește radioul, scoate cablul [USB 2], instalează pachetul Icom USB I/Q (setup64.exe sau setup32.exe pe Windows 32 de biți, în folderul drivers\icom-ic7610-usb-iq al NBMODES), conectează din nou cablul și pornește radioul.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>lipsește driverul pentru IC-7610: opriți radioul, deconectați cablul [USB 2], rulați %1 din dosarul drivers\icom-ic7610-usb-iq al NBMODES, apoi reconectați cablul.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>lipsește ExtIO_IC7610.dll: opriți radioul, rulați %1 din dosarul drivers\icom-ic7610-usb-iq al NBMODES, apoi porniți radioul.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 este conectat, dar nu dă semnalul I/Q: închideți HDSDR și orice alt program care îl folosește, apoi opriți și porniți radioul.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>radioul nu răspunde (CAT), iar fără frecvența lui DLL-ul ExtIO l-ar muta: verificați conexiunea radioului, apoi redeschideți sursa SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -33765,6 +34031,226 @@ Separat: merg doar într-un fișier ADIF propriu, unul pe sesiune Multi Answer (
     <message>
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: I/Q a revenit.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 nu poate fi folosit de acest NBMODES pe %2 biți, deoarece a fost făcut pentru alt tip de program: este necesară o copie pe %2 biți (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 a fost găsit, dar nu funcționează (%2): instalează-l din nou (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 nu a fost găsit: vine cu programul receptorului (%2) și nu este inclus în NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>receptorul SDR a fost deconectat sau s-a oprit: verifică cablul USB, apoi redeschide sursa SDR ca să încerci din nou</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>acest receptor are un singur canal: pentru două polarizări trebuie un receptor cu două intrări pe același ceas</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>niciun %1 conectat</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>receptorul «%1» nu este conectat (găsite: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 nu se deschide (%2): închide celelalte programe care îl folosesc</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>sau instalează-i driverul WinUSB cu programul Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>sau instalează regulile udev, ca să îl poată deschide un utilizator obișnuit</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: receptorul nu pornește (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>receptorul nu se poate acorda pe %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automat</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>Intrare HF</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Automat (direct sub 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Tuner</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Direct, ramura I</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Direct, ramura Q</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Amplificare</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Oprit</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Activ</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Atenuator</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Preamplificator</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>Amplificare FI</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Amplificare în banda de bază</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Antenă</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>versiunea %1 de SoapySDR nu este suportată (trebuie 0.7, 0.8 sau 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES nu alimentează niciodată antena: scoate opțiunea bias-tee din «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>nicio rată de eșantionare utilizabilă</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR nu deschide «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR nu găsește niciun receptor: verifică cablul și dacă modulul SoapySDR pentru el este instalat</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: adresa «%1» nu poate fi citită (exemplu: 192.168.1.20; gol = căutare automată)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>receptorul HPSDR de la %1 folosește protocolul 2: NBMODES are nevoie de firmware-ul cu protocolul 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>niciun receptor HPSDR găsit în rețeaua locală: verifică dacă este pornit sau scrie adresa lui IP (firewallul poate bloca căutarea)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>niciun receptor HPSDR nu răspunde la %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 are o singură intrare de antenă: pentru două polarizări trebuie un receptor cu două (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>receptorul HPSDR de la %1 este deja folosit de alt program (dacă nu există niciunul, oprește și repornește receptorul)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 recepționează de la 0 la %2 MHz: cu un transverter scrie oscilatorul lui local</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>Amplificare LNA</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: receptorul a revenit.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: receptorul de la %1 nu mai trimite nimic (oprit sau cablul de rețea?). NBMODES continuă să încerce.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>receptorul SDRplay cu numărul de serie %1 nu a fost găsit (conectate: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>pentru două polarizări trebuie un RSPduo: acest receptor SDRplay are un singur tuner</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>cele două canale ale RSPduo nu sunt aliniate: redeschide sursa SDR</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Antena A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Antena B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Antena C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Tuner 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Tuner 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Reducerea amplificării FI</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>Treapta de reducere a amplificării LNA (0 = amplificare maximă)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Intrare de antenă</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>pentru două polarizări trebuie o placă de sunet cu 4 canale de intrare (I1 Q1 I2 Q2): «%1» nu le acceptă la %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>Placă de sunet I/Q: niciun semnal propriu pe canalele 3 și 4. Pentru două polarizări trebuie să aibă 4 intrări reale</translation>
     </message>
 </context>
 <context>
@@ -34956,6 +35442,77 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Cu IC-7610 centrul este banda Main a radioului și rata de eșantionare e fixă: acordează radioul în apropiere sau scoate-le din listă.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 sau QMAP folosește receptorul și îi păstrează centrul: închide-le sau scoate aceste canale din listă.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Centrul urmează recepția: acord-o lângă ele sau scoate-le din listă.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Receptorul este ocupat de MAP65 sau QMAP: aici nu se recepționează nimic. Pentru a asculta aici, închide-le.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Receptorul este în spatele unui convertor (decalaj transverter %1 MHz): frecvențele HF ar fi greșite, deci aici nu se recepționează nimic. Pe antena HF, pune decalajul la 0 în Fișier › Sursă de recepție SDR și oprește QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Același receptor este folosit pentru recepție cu un decalaj de transverter de %1 MHz, aici este %2 MHz: aici nu se recepționează nimic. Fă-le egale sau oprește recepția de la SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q urmează radioul, care este pe %1 MHz: aici nu se recepționează nimic. Acordează radioul pe banda acestei file; transverterul se introduce în Setări › Frecvențe.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>pentru cealaltă filă: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Radioul este în spatele unui transverter: introdu aici decalajul lui, apoi apasă Aplică.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Receptorul este atribuit pentru MAP65 sau QMAP, dar nu ajunge nimic la ele: fereastra lor spune de ce.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF și 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF și mai sus, cu transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Ascultă doar fila deschisă. Fiecare își păstrează canalele și modurile</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Doar pentru această filă, de exemplu 116 MHz de la 144 la 28 MHz. 0 = fără transverter. Apoi apasă Aplică</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 sau QMAP recepționează de la %1, centru %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 și QMAP nu recepționează de la NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Decalaj transverter (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP din SDR…</translation>
     </message>
 </context>
 <context>
@@ -36762,6 +37319,34 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Restaurează setările, logul și listele dintr-o copie completă la următoarea pornire.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Câte QSO-uri și careuri diferite în modul folosit, de la o dată aleasă de tine.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Cine se aude în Q65 și JT65 în banda dvs., de pe site-ul LiveCQ al N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Scrie sau schimbă cheia logului tău de pe QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Deschide Setările despre cine este considerat utilizator LoTW: zile, de la, până la.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Din profilul folosit face unul cu stație, sunet și setări proprii. Jurnalul, QSO-urile care așteaptă trimiterea și parolele rămân.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Scrie indicativele dintre &lt; &gt; cu un punct mai mici în liniile decodate: liniile lungi ocupă mai puțin loc, iar țara se citește mai ușor.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Scrie statul SUA în QSO-urile care nu îl au, din locator și CALL3. Întreabă mai întâi.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38358,8 +38943,8 @@ Schimbarea se salvează când apeși OK în Setări; Anulează lasă totul cum e
         <translation>Ieșire I/Q pentru QMAP/MAP65</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Instrumente › MAP65 / QMAP din SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Instrumente › MAP65 / QMAP / MSKMAP din SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39426,8 +40011,8 @@ Cifră de separare + sufixul meu = %SO   cifră de separare + sufixul lui = %SH<
         <translation>Fișier WAV I/Q</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 și QMAP din SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP din SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39736,6 +40321,82 @@ Cifră de separare + sufixul meu = %SO   cifră de separare + sufixul lui = %SH<
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Acest receptor este prea îngust pentru MAP65 și QMAP: alege altul.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automat)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Deschide MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>gol = primul găsit</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 și Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (doar recepție)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Două antene, câte una pentru fiecare polarizare</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Pentru receptoare cu două intrări pe același ceas: MAP65 decodează ambele polarizări, QMAP pe cea aleasă la deschidere. Închide și redeschide cele două programe după ce o schimbi</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Dispozitiv</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Număr de serie</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>DLL pe 64 de biți: NBMODES o deschide cu programul său nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Folosește biblioteca %1 instalată odată cu receptorul, pe același număr de biți ca NBMODES. Închide celelalte programe care îl folosesc.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Folosește SoapySDR (de exemplu din PothosSDR) și modulul receptorului tău. NBMODES doar recepționează.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Aceste receptoare ajung la 61 MHz: pentru această bandă scrie mai jos oscilatorul transverterului.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Protocolul 1 în rețeaua locală. NBMODES doar recepționează și nu trece niciodată emițătorul în emisie. Închide celelalte programe care îl folosesc.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 pe toată lățimea receptorului, nu doar pe frecvența de apel</translation>
     </message>
 </context>
 <context>
@@ -41103,6 +41764,125 @@ Sufixul meu = %O   Sufixul lui = %H   Cifră de separare + sufixul meu = %SO   C
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: setări</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>gazdă:port, ex. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Adaugă server…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Adaugă server</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>gazdă:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>indicativul profilului folosit</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicativ</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Salvat doar în keychain-ul sistemului, niciodată în fișierul de setări.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Nu s-a găsit niciun portofel de chei (keychain) al sistemului: parola se folosește doar în această sesiune și nu se scrie în fișierul de setări.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>în keychain-ul sistemului</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>doar această sesiune (nesalvat)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Parolă</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Comenzi la pornire</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>reconectare automată</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>server de rezervă dacă primul nu răspunde</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>După două încercări nereușite pe primul server se folosește cel de rezervă. Primul server e reîncercat la fiecare 15 minute, niciodată în timpul transmisiei.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>spot automat pentru fiecare QSO înregistrat</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Când un QSO este înregistrat în log, stația lucrată este anunțată pe DX cluster cu indicativul dvs.: o vede toată lumea. Numai cât timp clusterul este conectat și o singură dată pentru aceeași stație și bandă.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Activează spotarea DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Adaugă „Spot pe DXSummit…” în meniul de clic dreapta al decodărilor. Un spot este trimis la dxsummit.fi doar după ce îl confirmi.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Testează conexiunea</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulează</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvare</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>nesetat</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Numărul de după indicativ, de ex. 2 pentru %1. Este necesar numai dacă alt program folosește același indicativ pe acest cluster.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>se testează…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 răspunsuri</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41155,6 +41935,18 @@ Sufixul meu = %O   Sufixul lui = %H   Cifră de separare + sufixul meu = %SO   C
     <message>
         <source>Connect</source>
         <translation>Conectează</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Setări</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Font…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Fontul textului din cluster</translation>
     </message>
 </context>
 <context>
@@ -41710,6 +42502,220 @@ Importă: QSO-urile lui sunt copiate o dată în jurnalul NBMODES, fără duplic
     <message>
         <source>the settings cannot be written</source>
         <translation>setările nu pot fi scrise</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Tot jurnalul</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Careurile se numără după primele 4 caractere: JO32cg și JO32 sunt același careu.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Arată contorul</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Din (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Contor de QSO-uri și careuri</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>De acum</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Începe să numere din acest minut, de exemplu la începutul unui concurs</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Citește de pe site o dată pe minut</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Întreabă livecq.n6nu.org cine a fost auzit în ultima oră în banda folosită. Doar cât timp această fereastră este deschisă, niciodată în timpul decodării sau al emisiei. Indicativul dvs. nu este trimis.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Indicativ</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mod</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mesaj</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Auzit de</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dublu clic: indicativul, locatorul și frecvența DX. Modul și perioada rămân ale dvs., emisia nu pornește niciodată.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Citirea este oprită.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Site-ul nu acoperă această bandă.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Se așteaptă site-ul…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Actualizat la %1 UTC, banda %2 MHz: %3 rapoarte în ultima oră.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Site-ul nu răspunde. Următoarea încercare la %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>FI</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Spectru inversat</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antenă sau transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Ieșirea FI a stației</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Frecvența intermediară a acelei ieșiri, din manualul stației: de exemplu 8.215 sau 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>La unele stații spectrul FI este în oglindă: bifați dacă o stație care urcă în frecvență se vede coborând</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Receptorul este conectat la</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Scrieți FI a stației.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Receptorul rămâne pe FI, iar frecvența urmează stația. Unde merge cablul și dacă spectrul este inversat nu se poate citi: verificați cu o stație a cărei frecvență o cunoașteți.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Acest receptor acordează chiar stația, deci nu este pe FI a ei: alegeți antena.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Receptorul este pe %1 și nu ajunge la FI, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Stația nu răspunde (CAT): se folosește ultima frecvență cunoscută, care poate fi greșită.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Frecvența stației este cea scrisă de mână: schimbați-o când vă acordați. Cu CAT-ul NBMODES urmează singură.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Receptorul nu își spune frecvența: nu se poate verifica.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Verificat: receptorul este pe %1 și acoperă FI.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Între timp, recepția NBMODES de la SDR este oprită.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Emisiile dvs. nu pot fi văzute, deci nu sunt amuțite.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Se recepționează doar ce trece prin filtrele stației.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Stația răspunde și este urmărită.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Frecvența stației</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Adresa receptorului (Fișier sau DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Favorit: rămâne la începutul listei</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Elimină acest receptor din listă</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Lista publică…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Deschide în browser lista publică a receptoarelor KiwiSDR. Alege unul, copiază adresa paginii lui, închide pagina (ocupă un loc) și lipește adresa aici.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Lipește adresa paginii web a KiwiSDR așa cum este. Frecvența este cea din NBMODES: fără radio, alege banda în fereastra principală.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Receptoare folosite și favorite</translation>
     </message>
 </context>
 </TS>

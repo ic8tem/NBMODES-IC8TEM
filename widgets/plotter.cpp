@@ -220,9 +220,11 @@ void CPlotter::nbmReset2D ()
 void CPlotter::paintTo (QPainter& painter)
 {
   // NBMODES-IC8TEM (bozzetto Spettro): scala delle frequenze in basso, sotto waterfall e spettro
-  painter.drawPixmap(0,0,m_WaterfallPixmap,0,0,m_scale.width(),std::max (0, m_h1-30));
-  painter.drawPixmap(0,std::max (0, m_h1-30),m_2DPixmap);
-  painter.drawPixmap(0,m_h-30,m_ScalePixmap);
+  // IC8TEM-Claude (30/12, voce 848, IC8AIK): o in alto, a scelta, come in WSJT-X: cascata e spettro scendono di 30 px
+  int const top = waterfallTop ();
+  painter.drawPixmap(0,top,m_WaterfallPixmap,0,0,m_scale.width(),std::max (0, m_h1-30));
+  painter.drawPixmap(0,top + std::max (0, m_h1-30),m_2DPixmap);
+  painter.drawPixmap(0,m_scaleOnTop ? 0 : m_h-30,m_ScalePixmap);
   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels): le etichette JTTY sopra lo spettro,
   // disegnate qui perche' paintTo serve sia la CPU sia la vista OpenGL
   if (hasCallStrip ()) drawCallStrip (painter);
@@ -230,6 +232,7 @@ void CPlotter::paintTo (QPainter& painter)
   int linesAt = -1;   // voce 542: x delle linee bianche tracciate in questo disegno
   if (m_bars) {
     painter.save ();
+    painter.translate (0, top);   // voce 848: lo strato comincia con la cascata
     painter.setClipRect (0, 0, m_scale.width (), std::max (0, m_h-30));
     // voce 809: lo strato di RX, TX e marcatori e' quasi tutto trasparente: si stendono solo le parti disegnate. Con la GPU o con
     // un ingrandimento non intero (i pixel si ricampionano) tutto lo strato, come prima
@@ -817,15 +820,16 @@ void CPlotter::drawJttyLabels (QPainter& painter, bool newestOnly)
 // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels), 7d57da0 (striscia sopra lo spettro),
 // 49133fe (10 pt), 286560b (niente barra sopra le etichette), 2dfa1ec (fondo scuro solo sotto ogni etichetta)
 // e 15de7da (un solo font per disposizione e disegno). In NBMODES la cascata parte da y = 0 (scala in basso).
+// Voce 848: con la scala in alto parte sotto la scala, alta 30 px.
 int CPlotter::waterfallTop () const
 {
-  return 0;
+  return m_scaleOnTop ? 30 : 0;
 }
 
 int CPlotter::callStripTop () const
 {
   // NBMODES: lo spettro parte da m_h1 - 30 (paintTo), sopra la scala delle frequenze in basso
-  return std::max (0, m_h1 - 30 - callStripHeight);
+  return waterfallTop () + std::max (0, m_h1 - 30 - callStripHeight);
 }
 
 void CPlotter::setCallLabels (QVector<WaterfallCalls::Label> const& labels)
@@ -1566,7 +1570,8 @@ int CPlotter::rxFreq() {return m_rxFreq;}                      //rxFreq
 // bozzetto Multi Answer 4: la tacca (o la sua etichetta) sotto il mouse, -1 se nessuna
 int CPlotter::nbmMarkAt (int x, int y) const
 {
-  if (!m_bars || y > m_h - 30) return -1;
+  y -= waterfallTop ();   // voce 848: riquadri misurati dall'inizio della cascata
+  if (!m_bars || (m_scaleOnTop && y < 0) || y > m_h - 30) return -1;
   for (int i = m_nbmMarkLabels.size () - 1; i >= 0; --i)
     if (m_nbmMarkLabels[i].contains (x, y)) return i;
   for (int i = 0; i < m_nbmMarkBoxes.size (); ++i)
@@ -1905,6 +1910,13 @@ void CPlotter::setBarsOnTop (bool on)
   if (on == m_barsOnTop) return;
   m_barsOnTop = on;
   DrawOverlay ();
+  refresh ();
+}
+
+void CPlotter::setScaleOnTop (bool on)
+{
+  if (on == m_scaleOnTop) return;
+  m_scaleOnTop = on;   // cambia solo dove paintTo stende gli strati: niente da ridisegnare dentro
   refresh ();
 }
 

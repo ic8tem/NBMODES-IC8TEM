@@ -56,6 +56,13 @@ private Q_SLOTS:
       }
   }
 
+  // voce 820: a MSKMAP si dice quale NBMODES spostare
+  void the_name_for_mskmap ()
+  {
+    QCOMPARE (parse ({"--nbmodes-iq=50006", "--nbmodes-qsy=nbmodes-qsy-abc"}).qsyServer, QString {"nbmodes-qsy-abc"});
+    QVERIFY (parse ({"--nbmodes-iq=50006"}).qsyServer.isEmpty ());
+  }
+
   void unknown_arguments_are_ignored ()
   {
     auto const launch = parse ({"-style", "fusion", "--pippo", "50010", "--test-mode-no", "--nbmodes-iq", "--Nbmodes-iq=50010"});

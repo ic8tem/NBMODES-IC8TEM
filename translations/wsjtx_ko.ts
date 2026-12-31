@@ -2743,8 +2743,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>두 번째 FSK441 디코더(N), 선택 사항, 기본값은 꺼짐. 같은 오디오에 대해 MSHV 다음에 실행되며, 주기에서 가장 조용한 1초의 잡음을 기준으로 4개 톤에서만 핑을 찾습니다; 광대역 클릭은 버립니다. CPU: 최신 PC에서 30 s 주기당 약 20 ms, 오래된 PC에서는 몇 배 더 걸립니다. 이 디코더만 찾은 줄에는 (N)이 표시됩니다: 표시되고 기록되지만 자동 시퀀스를 진행시키지 않으며 DX를 들은 것으로 세지 않습니다.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>두 번째 FSK441 디코더(N), 기본값은 켜짐. 같은 오디오에 대해 MSHV 다음에 실행되며, 주기에서 가장 조용한 1초의 잡음을 기준으로 4개 톤에서만 핑을 찾습니다; 광대역 클릭은 버립니다. CPU: 최신 PC에서 30 s 주기당 약 20 ms, 오래된 PC에서는 몇 배 더 걸립니다. 이 디코더만 찾은 줄에는 (N)이 표시됩니다: 표시되고 기록되지만 자동 시퀀스를 진행시키지 않으며 DX를 들은 것으로 세지 않습니다.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -3425,6 +3425,88 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO는 TQSL이 서명해 모아서 보냅니다. 최대 30분에 한 번입니다. 실패하면 경고가 나타나고 QSO는 대기열에 남습니다</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound가 FT8 호출 주파수에 있으면 경고</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound 또는 SuperHound가 켜져 있고 무전기가 일반 FT8 호출 주파수(예: 14.074 MHz)에 있으면 메시지로 한 번 알려 줍니다. 스스로 아무것도 바꾸지 않습니다.</translation>
+    </message>
+    <message>
+        <source>until</source>
+        <translation>까지</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>마지막 LoTW 업로드가 이 날짜 이후가 아닌 호출부호를 LoTW 사용자로 봅니다(일수 칸은 무시). 미래 날짜(예: 01/01/2030)를 넣으면 오래된 업로드라도 LoTW 목록의 모든 호출부호가 포함됩니다. «또는 이후»와 함께 쓰면 두 날짜 사이의 업로드만 포함됩니다.</translation>
+    </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>밴드 상자에서 열리는 주파수 목록의 글꼴입니다. 오른쪽 버튼을 누르면 프로그램 글꼴로 돌아갑니다.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>프로그램과 같게</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>주파수 목록 글꼴</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>주파수 목록 글꼴:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>주파수 목록 정렬:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>오른쪽</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>왼쪽</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>가운데</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>밴드 상자에서 열리는 주파수 목록에서 줄을 놓는 위치입니다.</translation>
+    </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>밴드와 TX 한계</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>트랜스버터와 보정</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>모드:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>모든 모드</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>이 밴드의 줄만 표시합니다. 나머지는 목록에 남습니다.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>이 모드의 줄과 모든 모드에 유효한 줄만 표시합니다. 나머지는 목록에 남습니다.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>꺼진 밴드는 밴드 표시줄, 컴팩트 표시줄의 밴드 목록 및 MSHV 배치에서 사라집니다. 해당 주파수는 작업 주파수 목록에 남습니다. 보기 › 모드 및 밴드 버튼과 같은 선택입니다.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3894,6 +3976,14 @@ Error: %2 - %3</source>
     <message>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt;는 %1일 수 있습니다. %2 Hz에서 %3에 전체를 수신했습니다. 주파수에 따른 추정일 뿐이며, 호출이나 로그 기록에는 절대 사용하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>locator?</source>
+        <translation>로케이터?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ 로케이터?: 이 로케이터는 호출부호의 국가에서 멀리 떨어져 있으므로 이 줄은 아마 잘못된 디코드입니다. 표시만 하고 절대 삭제하지 않습니다. 새 그리드로 세지 않고, PSK Reporter로 보내지 않으며, 자동으로 응답하지 않습니다. 클릭하면 그래도 응답할 수 있습니다. 같은 로케이터로 다시 들리면 표시가 사라집니다.</translation>
     </message>
 </context>
 <context>
@@ -15910,116 +16000,16 @@ NBMODES 로그로 가져옴: %3
         <translation>명령 (예: sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX 클러스터: 설정</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port, 예: dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>서버 추가…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>서버 추가</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:port</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>서버</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>시스템 키체인에만 저장되며 설정 파일에는 절대 저장되지 않습니다.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>시스템 키체인을 찾을 수 없습니다: 암호는 이 세션에서만 사용되며 설정 파일에는 기록되지 않습니다.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>시스템 키체인에</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>이 세션에서만 (저장되지 않음)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>사용 중인 프로필의 콜사인</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>콜사인 뒤의 번호, 예: %1의 경우 2. 다른 프로그램이 이 클러스터에서 같은 콜사인을 사용할 때만 필요합니다.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>비밀번호</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>시작 명령</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>자동 재연결</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>첫 서버가 응답하지 않을 때의 백업 서버</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>DXSummit 스팟 사용</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>디코딩의 마우스 오른쪽 클릭 메뉴에 "DXSummit에 스팟 전송…"을 추가합니다. 스팟은 확인한 후에만 dxsummit.fi로 전송됩니다.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>연결 테스트</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>테스트 중…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ 응답 %1개</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20108,10 +20098,6 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>연결되지 않음, NBMODES가 스스로 다시 시도합니다. 그동안 노란 밑줄은 PSK Reporter에서만 옵니다</translation>
     </message>
     <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>첫 번째 서버에 두 번 실패하면 백업 서버를 사용합니다. 첫 번째 서버는 15분마다 다시 시도하며 송신 중에는 절대 하지 않습니다.</translation>
-    </message>
-    <message>
         <source>paused below 144 MHz</source>
         <translation>144 MHz 아래에서 일시 정지</translation>
     </message>
@@ -20152,8 +20138,8 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>이 국에서 신경망이 학습한 내용을 지우고 내장 가중치로 다시 시작하시겠습니까?</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>SDR에서 MAP65 / QMAP…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>SDR에서 MAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22467,8 +22453,8 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>FSK441: 두 번째 디코더(N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>두 번째 FSK441 디코더(N), 선택 사항, 기본값은 꺼짐</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>두 번째 FSK441 디코더(N), 기본값은 켜짐</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22805,6 +22791,191 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>이메일 프로그램이 없습니다: 패키지를 ic8tem@gmail.com으로 보내십시오</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound가 FT8 호출 주파수에 있으면 경고</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound 또는 SuperHound가 켜져 있고 무전기가 일반 FT8 호출 주파수(예: 14.074 MHz)에 있으면 메시지로 한 번 알려 줍니다. 스스로 아무것도 바꾸지 않습니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1: FT8 호출 주파수에 있음</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 켜짐, 무전기는 일반 FT8 호출 주파수인 %2 MHz에 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>Fox/Hound 모드의 DXpedition은 보통 다른 주파수에서 운용합니다: 발표된 주파수를 확인하세요.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>%1 MHz로 이동</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>%1 끄기</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>다시 경고하지 않기</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>DXpedition(Fox/Hound) 메뉴나 설정에서 다시 켤 수 있습니다</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO 및 그리드 카운터…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 그리드</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 그리드</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>모든 모드: %1 QSO, %2 그리드</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>%1 UTC부터</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>전체 로그</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>그리드는 처음 4자로 셉니다. JO32cg와 JO32는 같은 그리드입니다.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>클릭: 시작 날짜, 켜기 또는 끄기</translation>
+    </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API 키…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (자동: NBMODES가 드라이버를 스스로 찾습니다. 파일 또는 DLL은 비워 두어도 됩니다)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW 옵션…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>다른 무전기용 프로필…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>이 프로필은 호출부호와 로케이터만 바꿉니다. 무전기와 오디오는 그대로입니다.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>프로필 %1에 이미 이 호출부호와 로케이터가 있습니다. 다른 무전기용이면 «%2»를 누르세요.</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB의 RTL-SDR (파일 또는 DLL에 일련번호, 비우면 = 첫 번째 장치)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB의 Airspy R2 및 Mini (파일 또는 DLL에 일련번호, 비우면 = 첫 번째 장치)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB의 Airspy HF+ (파일 또는 DLL에 일련번호, 비우면 = 첫 번째 장치)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB의 HackRF, 수신 전용 (파일 또는 DLL에 일련번호, 비우면 = 첫 번째 장치)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF 등; 파일 또는 DLL에 장치, 예: driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR 프로토콜 1 (Hermes-Lite 2, ANAN, Red Pitaya; 파일 또는 DLL에 IP 주소, 비우면 = 자동 검색)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>이 주파수는 올바르지 않습니다</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES를 종료하는 중입니다</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES가 송신 중이거나 Enable Tx가 켜져 있습니다. 먼저 끄세요</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES가 자동으로 호출하도록 설정되어 있습니다. 먼저 그 기능을 끄세요</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>NBMODES에서 선택한 콘테스트에서는 MSK144를 사용할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES는 지금 모드를 바꿀 수 없습니다</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>무전기가 주파수를 받아들이지 않았습니다</translation>
+    </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (같은 무전기)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>무전기 하나의 프로필로 바꾸기…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>방금 설정한 무전기와 오디오는 다음 모든 프로필에 적용됩니다: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>이 프로필들은 호출부호와 그리드 로케이터만 바꿉니다. 이 무전기에 전용 프로필을 주려면 «%1»을(를) 누르세요. 다른 프로필은 이전 무전기로 돌아갑니다.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>그대로 두기</translation>
+    </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>&lt; &gt; 안의 호출부호를 작게</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1일</translation>
     </message>
 </context>
 <context>
@@ -24363,18 +24534,18 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: 사용자가 너무 많고 모든 채널이 사용 중; 30 s 후 다시 시도</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: 사용자가 너무 많고 모든 채널이 사용 중</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: 비밀번호가 거부되었거나 비밀번호 없는 빈 채널이 없음(File 또는 DLL의 pwd=); 30 s 후 다시 시도</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: 비밀번호가 거부되었거나 비밀번호 없는 빈 채널이 없음(File 또는 DLL의 pwd=)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: 수신기가 꺼져 있거나 업데이트 중; 30 s 후 다시 시도</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: 수신기가 꺼져 있거나 업데이트 중</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24383,8 +24554,33 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: 수신기의 시간 제한에 도달함(%1); 30 s 후 다시 시도</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: 수신기의 시간 제한에 도달함(%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: 수신기가 데이터를 보내지 않고 연결을 닫음, 주소가 차단되었을 수 있음</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: 수신기가 연결을 닫았습니다</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: %1회 시도 후에도 연결되지 않음</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: 수신기의 일일 제한에 도달함(%1분). NBMODES가 중지합니다: 내일 시도하십시오. 시도가 너무 많으면 주소가 차단될 수 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES는 스스로 다시 시도하지 않습니다: File › SDR receive source에서 OK를 누르십시오.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -26222,6 +26418,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <source>RX and TX lines: none, no labels either</source>
         <translation>RX/TX 선: 없음, 라벨도 없음</translation>
+    </message>
+    <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>RX/TX 표시가 있는 주파수 눈금: 위쪽</translation>
     </message>
     <message>
         <source>Time: on the left</source>
@@ -29325,6 +29525,14 @@ Right click for insert and delete options.</source>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>자유 텍스트 문구(현재처럼, Tx 줄 메뉴)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Q65(모든 밴드)와 JT65(50 MHz 이상)로 디코드한 무선국을 실시간 EME 활동을 보여 주는 N6NU의 공개 페이지 livecq.n6nu.org로 보냅니다.&lt;/p&gt;&lt;p&gt;디코드마다 내 호출부호와 로케이터, 수신한 호출부호와 로케이터, 호출 대상 무선국, 주파수, 모드, 시각, dB, DT를 보냅니다. 사이트에서는 누구나 볼 수 있습니다.&lt;/p&gt;&lt;p&gt;녹음 파일에서는 아무것도 보내지 않으며, 무전기가 주파수를 알려 주기 전에도 보내지 않습니다. 업로드는 디코딩과 송신이 끝날 때까지 기다립니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Q65 및 JT65 디코드를 LiveCQ (N6NU)로 보내기</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -29548,6 +29756,18 @@ The damaged file is kept as:
 
 손상된 파일은 다음에 보관됩니다:
 %1</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>이름을 입력하세요.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1이(가) 이미 이 이름으로 실행 중입니다. 다른 이름을 고르세요.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>이름에는 \ / , : * ? &quot; &lt; &gt; | 를 쓸 수 없고 마침표로 끝날 수 없습니다.</translation>
     </message>
 </context>
 <context>
@@ -31526,6 +31746,14 @@ PTT는 CAT를 통해 처리됩니다.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>「Test mode」 토큰이라 아무것도 기록되지 않습니다: 일반 토큰을 만드세요</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ가 키를 거부했습니다 (%1). 비밀번호가 아니라 qrz.com의 My Logbook, Settings에 있는 API 키가 필요합니다. QRZ는 유료 XML 구독이 있어야만 QSO를 받습니다</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>토큰이나 키를 잃어버렸다면 clublog.org에서 새 토큰을 만들어 «Club Log 토큰…»에 입력하세요</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -31968,6 +32196,32 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>로그의 안전 사본을 쓸 수 없었습니다(디스크가 가득 찼습니까?): 로그는 바뀌지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>빠진 미국 주 채우기…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>채울 수 있는 빠진 미국 주가 없습니다.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>주가 없는 QSO %1개의 미국 주를 찾았습니다. 로그에 기록할까요?
+
+%2
+
+%3
+로그에 이미 있는 주는 바뀌지 않습니다. 로그 사본을 보관합니다.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>비워 둠: %1(여러 주에 걸친 그리드), %2(로케이터 없음).</translation>
     </message>
 </context>
 <context>
@@ -32957,8 +33211,8 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>2번째 디코더(N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>두 번째 FSK441 디코더(N), 선택 사항, 기본값은 꺼짐. 같은 오디오에 대해 MSHV 다음에 실행되며, 주기에서 가장 조용한 1초의 잡음을 기준으로 4개 톤에서만 핑을 찾습니다; 광대역 클릭은 버립니다. CPU: 최신 PC에서 30 s 주기당 약 20 ms, 오래된 PC에서는 몇 배 더 걸립니다. 이 디코더만 찾은 줄에는 (N)이 표시됩니다: 표시되고 기록되지만 자동 시퀀스를 진행시키지 않으며 DX를 들은 것으로 세지 않습니다.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>두 번째 FSK441 디코더(N), 기본값은 켜짐. 같은 오디오에 대해 MSHV 다음에 실행되며, 주기에서 가장 조용한 1초의 잡음을 기준으로 4개 톤에서만 핑을 찾습니다; 광대역 클릭은 버립니다. CPU: 최신 PC에서 30 s 주기당 약 20 ms, 오래된 PC에서는 몇 배 더 걸립니다. 이 디코더만 찾은 줄에는 (N)이 표시됩니다: 표시되고 기록되지만 자동 시퀀스를 진행시키지 않으며 DX를 들은 것으로 세지 않습니다.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -33731,8 +33985,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows가 [USB 2] 포트의 IC-7610을 인식하지 못합니다: 무전기를 켜고 [USB 2] 포트를 허브 없이 PC의 USB 3 포트에 직접 연결하십시오.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows가 [USB 2] 포트의 IC-7610을 인식하지만 드라이버가 없습니다. 무전기를 끄고 [USB 2] 케이블을 뽑은 뒤 Icom USB I/Q 패키지(NBMODES의 drivers\icom-ic7610-usb-iq 폴더의 setup64.exe, 32비트 Windows는 setup32.exe)를 설치하고, 케이블을 다시 꽂고 무전기를 켜십시오.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>IC-7610 드라이버가 없습니다: 무전기를 끄고 [USB 2] 케이블을 뽑은 뒤 NBMODES의 drivers\icom-ic7610-usb-iq 폴더에 있는 %1을(를) 실행하고 케이블을 다시 연결하세요.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll이 없습니다: 무전기를 끄고 NBMODES의 drivers\icom-ic7610-usb-iq 폴더에 있는 %1을(를) 실행한 뒤 무전기를 켜세요.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610이 연결되어 있지만 I/Q를 보내지 않습니다: HDSDR과 이 무전기를 쓰는 다른 프로그램을 모두 닫은 뒤 무전기를 껐다가 켜세요.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>무전기가 응답하지 않습니다(CAT). 주파수를 모르면 ExtIO DLL이 무전기의 주파수를 바꾸게 됩니다. 무전기 연결을 확인한 뒤 SDR 소스를 다시 여세요.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -33757,6 +34023,226 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: I/Q가 돌아왔습니다.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1은(는) 다른 유형의 프로그램용이라 이 %2비트 NBMODES에서 쓸 수 없습니다. %2비트 버전이 필요합니다 (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1을(를) 찾았지만 작동하지 않습니다 (%2). 다시 설치하세요 (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1을(를) 찾을 수 없습니다. 수신기 소프트웨어(%2)에 함께 제공되며 NBMODES에는 포함되어 있지 않습니다</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR 수신기가 분리되었거나 멈췄습니다. USB 케이블을 확인한 다음 SDR 소스를 다시 여세요</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>이 수신기는 채널이 하나뿐입니다. 두 편파를 쓰려면 같은 클록으로 동작하는 입력 2개짜리 수신기가 필요합니다</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>연결된 %1이(가) 없습니다</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>수신기 «%1»이(가) 연결되어 있지 않습니다 (발견: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1을(를) 열 수 없습니다 (%2). 이 장치를 사용하는 다른 프로그램을 닫으세요</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>또는 Zadig 프로그램으로 WinUSB 드라이버를 설치하세요</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>또는 일반 사용자도 열 수 있도록 udev 규칙을 설치하세요</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: 수신기가 시작되지 않습니다 (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>수신기가 %1 MHz에 동조할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>자동</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF 입력</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>자동 (24 MHz 미만은 직접 샘플링)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>튜너</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>직접, I 브랜치</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>직접, Q 브랜치</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>게인</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>끔</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>켬</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>감쇠기</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>프리앰프</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>IF 게인</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>베이스밴드 게인</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>안테나</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR 버전 %1은(는) 지원하지 않습니다 (0.7, 0.8 또는 0.9 필요)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES는 안테나에 전원을 공급하지 않습니다. «%1»에서 bias-tee 옵션을 지우세요</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>사용할 수 있는 샘플링 속도가 없습니다</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR이 «%1»을(를) 열지 못합니다: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR이 수신기를 찾지 못합니다. 케이블과 해당 SoapySDR 모듈 설치 여부를 확인하세요</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: 주소 &quot;%1&quot;을(를) 읽을 수 없습니다 (예: 192.168.1.20, 비우면 = 자동 검색)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>%1의 HPSDR 수신기는 프로토콜 2를 사용합니다. NBMODES에는 프로토콜 1 펌웨어가 필요합니다</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>로컬 네트워크에서 HPSDR 수신기를 찾지 못했습니다. 켜져 있는지 확인하거나 IP 주소를 입력하세요 (방화벽이 검색을 막을 수 있음)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>%1의 HPSDR 수신기가 응답하지 않습니다</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1은(는) 안테나 입력이 하나뿐입니다. 두 편파를 쓰려면 입력 2개짜리 수신기가 필요합니다 (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>%1의 HPSDR 수신기는 이미 다른 프로그램이 사용 중입니다 (그런 프로그램이 없으면 수신기를 껐다가 켜세요)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1의 수신 범위는 0~%2 MHz입니다. 트랜스버터를 쓰면 국부 발진 주파수를 입력하세요</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA 게인</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: 수신기가 다시 연결되었습니다.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: %1의 수신기가 더 이상 데이터를 보내지 않습니다 (전원 꺼짐 또는 네트워크 케이블?). NBMODES가 계속 다시 시도합니다.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>일련번호 %1인 SDRplay 수신기를 찾을 수 없습니다 (연결됨: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>두 편파에는 RSPduo가 필요합니다. 이 SDRplay 수신기는 튜너가 하나뿐입니다</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>RSPduo의 두 채널이 정렬되어 있지 않습니다. SDR 소스를 다시 여세요</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>안테나 A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>안테나 B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>안테나 C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>튜너 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>튜너 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>IF 게인 감소</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA 게인 감소 단계 (0 = 최대 게인)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>안테나 입력</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>두 편파에는 입력 채널 4개(I1 Q1 I2 Q2)짜리 사운드 카드가 필요합니다. &quot;%1&quot;은(는) %2 Hz에서 이를 지원하지 않습니다</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q 사운드 카드: 채널 3과 4에 독립된 신호가 없습니다. 두 편파에는 실제 입력 4개가 있어야 합니다</translation>
     </message>
 </context>
 <context>
@@ -34944,6 +35430,77 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>IC-7610에서는 중심이 무전기의 Main 밴드이며 샘플 속도가 고정입니다: 무전기를 그 근처에 맞추거나 목록에서 제거하십시오.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 또는 QMAP이 수신기를 사용 중이며 중심을 유지합니다: 해당 프로그램을 닫거나 이 채널을 목록에서 제거하십시오.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>중심은 수신을 따라갑니다: 채널 가까이로 동조하거나 목록에서 제거하십시오.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>수신기를 MAP65 또는 QMAP이 사용 중입니다: 여기서는 아무것도 수신되지 않습니다. 여기서 들으려면 해당 프로그램을 닫으십시오.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>수신기가 컨버터 뒤에 있습니다(트랜스버터 오프셋 %1 MHz): HF 주파수가 틀리게 되므로 여기서는 아무것도 수신되지 않습니다. HF 안테나라면 File › SDR receive source에서 오프셋을 0으로 하고 QO-100을 끄십시오.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>같은 수신기가 트랜스버터 오프셋 %1 MHz로 수신에 사용되고 있으나 여기는 %2 MHz입니다: 여기서는 아무것도 수신되지 않습니다. 같게 맞추거나 SDR 수신을 중지하십시오.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q는 무전기를 따라가며, 무전기는 %1 MHz에 있습니다: 여기서는 아무것도 수신되지 않습니다. 무전기를 이 탭의 밴드로 맞추십시오. 트랜스버터는 설정 › 주파수에서 입력합니다.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>다른 탭용: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>무전기가 트랜스버터 뒤에 있습니다: 여기에 오프셋을 입력한 다음 적용을 누르십시오.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>수신기가 MAP65 또는 QMAP에 할당되었지만 아무것도 도달하지 않습니다: 이유는 해당 창에 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF 및 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF 이상, 트랜스버터 사용</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>열린 탭만 수신합니다. 탭마다 고유한 채널과 모드를 유지합니다</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>이 탭에만 적용됩니다. 예: 144에서 28 MHz로는 116 MHz. 0 = 트랜스버터 없음. 그런 다음 적용을 누르십시오</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 또는 QMAP이 %1에서 수신 중, 중심 %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65와 QMAP이 NBMODES에서 수신하고 있지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>트랜스버터 오프셋 (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>SDR에서 MAP65 / QMAP / MSKMAP…</translation>
     </message>
 </context>
 <context>
@@ -36750,6 +37307,34 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>다음 시작 때 전체 사본에서 설정, 로그, 목록을 되돌립니다.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>선택한 날짜부터 사용 중인 모드의 QSO 수와 서로 다른 그리드 수.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>N6NU의 LiveCQ 사이트에서 본, 내 밴드에서 Q65와 JT65로 들리는 국.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>QRZ.com 로그의 키를 입력하거나 변경합니다.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>누구를 LoTW 사용자로 볼지(일수, 시작일, 종료일) 정하는 설정을 엽니다.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>사용 중인 프로필로 전용 무전기, 오디오, 설정이 있는 프로필을 만듭니다. 로그, 전송 대기 중인 QSO, 비밀번호는 그대로 남습니다.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>디코드된 줄에서 &lt; &gt; 안의 호출부호를 1포인트 작게 씁니다. 긴 줄이 자리를 덜 차지하고 국가를 읽기 쉬워집니다.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>주가 없는 QSO에 로케이터와 CALL3으로 미국 주를 기록합니다. 먼저 묻습니다.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38346,8 +38931,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>QMAP/MAP65용 I/Q 출력</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › 도구 › SDR에서 MAP65 / QMAP…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › 도구 › SDR에서 MAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39339,8 +39924,8 @@ Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</so
         <translation>I/Q WAV 파일</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>SDR의 MAP65 및 QMAP</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>SDR에서 MAP65 / QMAP / MSKMAP</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39649,6 +40234,82 @@ Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</so
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>이 수신기는 MAP65와 QMAP에 너무 좁습니다: 다른 것을 선택하십시오.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (자동)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP 열기</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>비우면 = 첫 번째 장치</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 및 Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (수신 전용)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>편파마다 하나씩, 안테나 2개</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>같은 클록으로 동작하는 입력 2개짜리 수신기용입니다. MAP65는 두 편파를, QMAP은 열 때 선택한 편파를 디코드합니다. 바꾼 뒤에는 두 프로그램을 닫았다가 다시 여세요</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>장치</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>일련번호</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64비트 DLL: NBMODES가 nbm-extio64.exe 프로그램으로 엽니다.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>수신기와 함께 설치된 %1 라이브러리를 NBMODES와 같은 비트(32/64)로 사용합니다. 이를 사용하는 다른 프로그램은 닫으세요.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>SoapySDR(예: PothosSDR에 포함된 것)과 수신기 모듈을 사용합니다. NBMODES는 수신만 합니다.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>이 수신기들은 61 MHz까지만 수신합니다. 이 밴드에서는 아래에 트랜스버터 발진 주파수를 입력하세요.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>로컬 네트워크의 프로토콜 1을 사용합니다. NBMODES는 수신만 하며 송신기를 절대 키잉하지 않습니다. 수신기를 사용하는 다른 프로그램은 닫으세요.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>호출 주파수뿐 아니라 수신기 전체 대역폭에서 MSK144 디코드</translation>
     </message>
 </context>
 <context>
@@ -41014,6 +41675,125 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX 클러스터: 설정</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port, 예: dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>서버 추가…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>서버 추가</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>서버</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>사용 중인 프로필의 콜사인</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>콜사인</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>시스템 키체인에만 저장되며 설정 파일에는 절대 저장되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>시스템 키체인을 찾을 수 없습니다: 암호는 이 세션에서만 사용되며 설정 파일에는 기록되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>시스템 키체인에</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>이 세션에서만 (저장되지 않음)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>비밀번호</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>시작 명령</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>자동 재연결</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>첫 서버가 응답하지 않을 때의 백업 서버</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>첫 번째 서버에 두 번 실패하면 백업 서버를 사용합니다. 첫 번째 서버는 15분마다 다시 시도하며 송신 중에는 절대 하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>로그에 기록된 QSO를 자동으로 스폿</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>QSO가 로그에 기록되면 교신한 무선국이 내 호출부호로 DX 클러스터에 스폿되며 모두가 볼 수 있습니다. 클러스터가 연결된 동안에만, 같은 무선국과 밴드는 한 번만 보냅니다.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>DXSummit 스팟 사용</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>디코딩의 마우스 오른쪽 클릭 메뉴에 "DXSummit에 스팟 전송…"을 추가합니다. 스팟은 확인한 후에만 dxsummit.fi로 전송됩니다.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>연결 테스트</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>저장</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>설정 안 됨</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>콜사인 뒤의 번호, 예: %1의 경우 2. 다른 프로그램이 이 클러스터에서 같은 콜사인을 사용할 때만 필요합니다.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>테스트 중…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ 응답 %1개</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41066,6 +41846,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Connect</source>
         <translation>연결</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>설정</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>글꼴…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>클러스터 텍스트 글꼴</translation>
     </message>
 </context>
 <context>
@@ -41621,6 +42413,220 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>the settings cannot be written</source>
         <translation>설정을 쓸 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>전체 로그</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>그리드는 처음 4자로 셉니다. JO32cg와 JO32는 같은 그리드입니다.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>카운터 표시</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>시작 (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO 및 그리드 카운터</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>지금부터</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>이 분부터 세기 시작합니다. 예: 콘테스트 시작 시</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>1분에 한 번 사이트에서 읽기</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>사용 중인 밴드에서 지난 한 시간 동안 들린 국을 livecq.n6nu.org에 묻습니다. 이 창이 열려 있을 때만 하며, 디코딩이나 송신 중에는 하지 않습니다. 내 호출부호는 보내지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>호출부호</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>로케이터</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>모드</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>메시지</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>수신국</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>프로그램</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>두 번 클릭: DX 호출부호, 로케이터, 주파수. 모드와 주기는 그대로이고 송신은 절대 시작되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>읽기가 꺼져 있습니다.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>사이트가 이 밴드를 다루지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>사이트를 기다리는 중…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>%1 UTC에 업데이트, 밴드 %2 MHz: 지난 한 시간 보고 %3건.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>사이트가 응답하지 않습니다. 다음 시도는 %1 UTC입니다.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>반전된 스펙트럼</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>안테나 또는 트랜스버터</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>무전기의 IF 출력</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>그 출력의 중간 주파수로, 무전기 설명서에 있습니다. 예: 8.215 또는 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>일부 무전기는 IF 스펙트럼이 거울상입니다. 주파수가 올라가는 국이 내려가는 것으로 보이면 선택하세요</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>수신기 연결 위치</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>무전기의 IF를 입력하세요.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>수신기는 IF에 머물고 주파수는 무전기를 따라갑니다. 케이블이 어디에 연결되었는지와 스펙트럼 반전 여부는 읽을 수 없습니다. 주파수를 아는 국으로 확인하세요.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>이 수신기는 무전기 자체를 동조하므로 그 IF에 있지 않습니다. 안테나를 선택하세요.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>수신기가 %1에 있어 IF %2에 닿지 않습니다.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>무전기가 응답하지 않습니다 (CAT). 마지막으로 알려진 주파수를 사용하며 틀릴 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>무전기 주파수는 손으로 입력한 값입니다. 동조를 바꾸면 고치세요. NBMODES의 CAT를 쓰면 스스로 따라갑니다.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>수신기가 자기 주파수를 알려 주지 않아 확인할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>확인됨: 수신기가 %1에 있고 IF를 포함합니다.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>그동안 SDR을 통한 NBMODES 수신은 꺼집니다.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>송신을 감지할 수 없으므로 음소거되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>무전기 필터를 통과한 것만 수신됩니다.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>무전기가 응답하며 따라가고 있습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>무전기 주파수</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>수신기 주소 (파일 또는 DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>즐겨찾기: 목록 맨 위에 남습니다</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>이 수신기를 목록에서 제거합니다</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>공개 목록…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>브라우저에서 KiwiSDR 수신기의 공개 목록을 엽니다. 하나를 골라 해당 페이지의 주소를 복사하고, 페이지를 닫은 다음(자리를 하나 차지합니다) 주소를 여기에 붙여 넣으십시오.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>KiwiSDR 웹 페이지의 주소를 그대로 붙여 넣으십시오. 주파수는 NBMODES의 주파수입니다. 무전기가 없으면 메인 창에서 밴드를 선택하십시오.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>사용한 수신기 및 즐겨찾기</translation>
     </message>
 </context>
 </TS>

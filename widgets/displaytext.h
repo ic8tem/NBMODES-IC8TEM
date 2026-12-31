@@ -28,7 +28,7 @@ namespace nbm
   struct WorkedStyle
   {
     bool background {true};          // sfondo colorato (verde JTDX)
-    QColor color {0x00, 0xff, 0x00}; // #00ff00 chiaro, #00bf00 nei temi scuri
+    QColor color {0x00, 0xff, 0x00}; // #00ff00 chiaro, #1a441a nei temi scuri (voce 850)
     bool strike {true};              // barrato
     bool underline {false};          // sottolineato
     bool everyLine {true};           // colore su tutte le righe (CQ, rapporti, RRR, 73)
@@ -139,6 +139,11 @@ public:
   // Dopo un cambio nbmLineHeights rifa' le righe gia' scritte
   static void setNbmTightLines (bool on) {s_nbmTightLines = on;}
   void nbmLineHeights ();
+  // IC8TEM-Claude (30/12, voce 853, IZ7NLJ: «rendi opzionale il decremento di 1pt di carattere i nominativi composti che vengono
+  // mostrati con le parentesi triangolari»): nominativi fra < > scritti un punto piu' piccoli, spento di serie. Dopo un cambio
+  // nbmSmallHashRows rifa' le righe gia' scritte
+  static void setNbmSmallHash (bool on) {s_nbmSmallHash = on;}
+  void nbmSmallHashRows ();
   // IC8TEM-Claude (22/12, voce 650, Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB; IC8TEM: «le decodifiche a video restano»):
   // il cambio di profilo completo ricrea la finestra; il documento delle righe (testo, colori, segni) passa intero a quella nuova.
   // nbmTakeLines: al massimo maxLines righe, le piu' nuove; nullptr = pannello vuoto; il documento diventa di chi chiama.
@@ -252,6 +257,8 @@ private:
   int m_nbmMarkerAt {-1};
   static inline int s_nbmMaxLines {5000};   // voce 481 A14
   static inline bool s_nbmTightLines {false};   // voce 740
+  static inline bool s_nbmSmallHash {false};   // voce 853
+  void nbmSmallHashRow (QTextBlock const& block);
   static constexpr int nbmMarkerColumn {42};   // IC8TEM-Claude (8/12): pallino delle righe stile JTDX dopo 42 caratteri
   QColor m_nbmMarkerBg;
   int m_nbmCompact {0};
@@ -267,6 +274,7 @@ public:
   // IC8TEM-Claude (9/12, voce 8): striscia «chi mi chiama» in cima ad Attivita' di banda (per le prove)
   nbm::CallsMeList const& nbmCallsMe () const {return m_nbmCallsMe;}
   QLabel const * nbmCallsMeStrip () const {return nbm_calls_me_strip_;}
+  int nbmStripUpdates () const {return m_nbmStripUpdates;}   // voce 834: prove
   // voce 40: rispondere a una riga di chi mi chiama come col doppio clic sulla riga (anche se e' scorsa via)
   void nbmAnswerCallsMe (nbm::CallsMeEntry const& e, Qt::KeyboardModifiers modifiers);
   // IC8TEM-Claude (7/12): doppia passata MSK144, la riga (W) gia' mostrata diventa (WM) quando MSHV conferma il ping
@@ -334,6 +342,8 @@ private:
   nbm::CallsMeEntry m_nbmCallsMeClicked;
   void nbmNoteCallsMe (QString const& text, QString const& sender, bool partner);
   void nbmUpdateCallsMeStrip ();
+  bool m_nbmStripHold {false};                  // voce 834: insertText in corso, la striscia si rifa' alla fine
+  int m_nbmStripUpdates {0};                    // voce 834: rifacimenti della striscia (prove)
   bool eventFilter (QObject *, QEvent *) override;   // clic sulla striscia
 };
 

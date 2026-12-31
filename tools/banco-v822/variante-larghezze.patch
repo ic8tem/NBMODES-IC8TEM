@@ -1,0 +1,18 @@
+--- a/lib/q65_decode.f90
++++ b/lib/q65_decode.f90
+@@ -596,6 +596,15 @@
+        maxiters=100
+     endif
+ 
++    block                                 !banco 822: larghezza minima dei sottomodi C, D, E
++      character*8 cw
++      integer lw,iw
++      call get_environment_variable('BANCO_IBWA',cw,length=lw)
++      if(lw.gt.0 .and. mode_q65.ge.4) then
++         read(cw,*) iw
++         ibwa=min(ibwa,iw)
++      endif
++    end block
+ ! Generate codewords for full-AP list decoding
+     if(ichar(hiscall(1:1)).eq.0) hiscall=' '
+     if(ichar(hisgrid(1:1)).eq.0) hisgrid=' '

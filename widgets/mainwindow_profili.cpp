@@ -21,6 +21,13 @@
 //     con la stessa radio e lo stesso modo, la frequenza. I QSO in sospeso li registra la chiusura (voci 585, 621 e 622).
 //   - Mai in TX, col Tune, con l'accordatore, un QSO, la Multi Answer o la Caccia in corso: si dice perche' e non si fa niente.
 //   - L'elenco dei leggeri e' uno solo per tutti i completi (NbmSubProfiles.hpp).
+//
+// IC8TEM-Claude (30/12, voce 845, DK5EW: «when I switch from Profile 2 to Profile 1, it says "IC-9700", but the CAT settings are still set
+// to the FTDX10»): aveva due profili leggeri coi nomi delle radio. La radio resta fuori dai leggeri (IC8TEM: «mero cambio di call e
+// locatore»), ma ora:
+//   - «Trasforma in profilo per una radio…» fa del leggero in uso un profilo completo con lo stesso nome;
+//   - chi ha piu' leggeri e cambia radio o audio nelle Impostazioni legge, una volta sola, che valgono per tutti (nbmProfRadioAsk);
+//   - negli elenchi i completi portano il nome della loro radio e, se sono piu' d'uno, vengono per primi.
 #include "mainwindow.h"
 #include "NbmMenuTips.hpp"
 #include "ui_mainwindow.h"
@@ -85,9 +92,14 @@ namespace
   using nbm::subprof::saveAll;
 
   // dialogo piccolo: nome, nominativo, locatore. false = annullato
-  bool askProfile (QWidget * parent, Profile& p, QList<Profile> const& all, int ignore)
+  // IC8TEM-Claude (29/12, voce 825, DK5EW: «errori nella creazione profili per ic9700 e ftdx10»): da «+» e da «Nuovo profilo…» si
+  // crea solo un nominativo col suo locatore. Chi ci scriveva il nome di una radio trovava le caselle vuote e gli errori «Scrivi un
+  // nominativo valido», e alla fine un profilo che non cambiava niente. Ora lo si dice, e un pulsante porta al profilo con la sua
+  // radio: *radio diventa vero, col nome gia' scritto in p.name. radio nullo = modifica, o niente profili completi
+  bool askProfile (QWidget * parent, Profile& p, QList<Profile> const& all, int ignore, bool * radio = nullptr)
   {
     QDialog d {parent};
+    d.setObjectName (QStringLiteral ("nbmLightProfDialog"));
     d.setWindowTitle (ignore < 0 ? QCoreApplication::translate ("MainWindow", "New profile") : QCoreApplication::translate ("MainWindow", "Edit profile"));
     auto * form = new QFormLayout {&d};
     auto * name = new QLineEdit {p.name, &d};
@@ -95,18 +107,48 @@ namespace
     auto * grid = new QLineEdit {p.grid, &d};
     call->setMaxLength (12);
     grid->setMaxLength (10);
+    name->setObjectName (QStringLiteral ("nbmLightProfName"));
+    name->setMinimumWidth (260);
+    call->setObjectName (QStringLiteral ("nbmLightProfCall"));
     form->addRow (QCoreApplication::translate ("MainWindow", "Name"), name);
     form->addRow (QCoreApplication::translate ("MainWindow", "Callsign"), call);
     form->addRow (QCoreApplication::translate ("MainWindow", "Grid locator"), grid);
+    auto const radioButton = QCoreApplication::translate ("MainWindow", "Profile for another radio…");
+    if (radio)
+      {
+        auto * note = new QLabel {QCoreApplication::translate ("MainWindow", "This profile changes only the callsign and the grid locator: the radio and the audio stay the same."), &d};
+        note->setWordWrap (true);
+        form->addRow (note);
+      }
     auto * err = new QLabel {&d};
+    err->setWordWrap (true);
     err->setStyleSheet (QStringLiteral ("color: #b00020"));
     form->addRow (err);
     auto * box = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &d};
     form->addRow (box);
+    if (radio)
+      {
+        auto * full = box->addButton (radioButton, QDialogButtonBox::ActionRole);
+        full->setObjectName (QStringLiteral ("nbmLightProfRadio"));
+        full->setAutoDefault (false);
+        QObject::connect (full, &QPushButton::clicked, &d, [&] {
+            p.name = name->text ().trimmed ();
+            *radio = true;
+            d.reject ();
+          });
+      }
     QObject::connect (box, &QDialogButtonBox::rejected, &d, &QDialog::reject);
     QObject::connect (box, &QDialogButtonBox::accepted, &d, [&] {
         auto const q = nbm::subprof::normalized ({name->text (), call->text (), grid->text ()});
         auto const why = nbm::subprof::problem (q, all, ignore);
+        int const same = radio && why.isEmpty () ? nbm::subprof::find (all, q.call, q.grid) : -1;
+        if (same >= 0)
+          {
+            err->setText (QCoreApplication::translate ("MainWindow", "The profile %1 already has this callsign and this grid locator. For another radio press «%2».")
+                          .arg (all[same].name, radioButton));
+            d.adjustSize ();   // due righe
+            return;
+          }
         if (why.isEmpty ()) {p = q; d.accept (); return;}
         err->setText (why == "name" ? QCoreApplication::translate ("MainWindow", "Enter a name.")
                       : why == "name-used" ? QCoreApplication::translate ("MainWindow", "That name is already used.")
@@ -120,6 +162,24 @@ namespace
   constexpr int kKeptRows = 1000;   // righe rimesse in ogni pannello dopo un cambio (il pannello ne tiene 5000, 2000 con 4 GB)
   using nbm::fullprof::kLastFull;
   QString const kFullItem {QStringLiteral ("full:")};   // voci dei completi nella tendina della vista compatta
+  QString const kLightItem {QStringLiteral ("light:")};   // e dei leggeri (voce 845: non sono piu' sempre in cima)
+  // l'avviso «la radio vale per tutti i profili leggeri» e' gia' uscito (voce 845)
+  constexpr char const * kRadioTold = "NbmMultiSettingsShared/LightRadioTold";
+
+  // «IC-9700 · Icom IC-9700»: il nome di un profilo completo e la sua radio (voce 845)
+  QString fullText (MultiSettings const& settings, QString const& name)
+  {
+    auto const rig = settings.configuration_value (name, QStringLiteral ("Configuration/Rig")).toString ();
+    auto const text = nbm::fullprof::shown (name);
+    return rig.isEmpty () || rig == QLatin1String ("None") ? text : QStringLiteral ("%1 · %2").arg (text, rig);
+  }
+
+  // tasto destro su un pulsante dei profili: lo stesso menu del sinistro (voce 845)
+  void menuOnRightClick (QWidget * widget, QMenu * menu)
+  {
+    widget->setContextMenuPolicy (Qt::CustomContextMenu);
+    QObject::connect (widget, &QWidget::customContextMenuRequested, menu, [widget, menu] (QPoint const& at) {menu->popup (widget->mapToGlobal (at));});
+  }
 
   // QSO ancora da mandare fuori (NbmFullProfiles.hpp, holdQueue): file nella cartella dei dati e chiave dove aspettano
   constexpr char const * kWavelogFile = "wavelog-in-coda.adi";
@@ -237,16 +297,17 @@ namespace
   };
 
   // nome di un profilo completo, nuovo o da rinominare. now = «passa subito» (solo per il nuovo). «» = annullato
-  QString askFullName (QWidget * parent, MultiSettings const& settings, QString const& renaming, bool * now)
+  QString askFullName (QWidget * parent, MultiSettings const& settings, QString const& renaming, bool * now, QString const& proposed = {})
   {
     QDialog d {parent};
     d.setObjectName (QStringLiteral ("nbmFullProfName"));
     d.setWindowTitle (renaming.isEmpty () ? QCoreApplication::translate ("MainWindow", "New profile")
                       : QCoreApplication::translate ("MainWindow", "Rename profile"));
     auto * form = new QFormLayout {&d};
-    auto * name = new QLineEdit {nbm::fullprof::shown (renaming), &d};
+    auto * name = new QLineEdit {&d};
     name->setObjectName (QStringLiteral ("nbmFullProfNameEdit"));
     name->setMaxLength (nbm::fullprof::kMaxName);
+    name->setText (renaming.isEmpty () ? proposed : nbm::fullprof::shown (renaming));
     name->setMinimumWidth (260);
     form->addRow (QCoreApplication::translate ("MainWindow", "Profile name"), name);
     QCheckBox * go {nullptr};
@@ -321,9 +382,15 @@ void MainWindow::nbmProfSwitch (int index)
 void MainWindow::nbmProfEdit (int index)
 {
   auto list = loadList (m_settings);
-  Profile p = index >= 0 && index < list.size () ? list[index] : Profile {};
+  Profile p = index >= 0 && index < list.size () ? list[index]
+    : Profile {{}, m_config.my_callsign ().trimmed ().toUpper (), m_config.my_fixed_grid ().trimmed ()};   // voce 825: di solito cambia una cosa sola
   if (index >= 0 && index == loadActive (m_settings, list.size ()) && nbmProfRefuse ()) return;   // il profilo in uso non si tocca in aria
-  if (!askProfile (this, p, list, index)) return;
+  bool radio {false};
+  if (!askProfile (this, p, list, index, index < 0 && m_multi_settings ? &radio : nullptr))
+    {
+      if (radio) nbmFullDialog (true, p.name);
+      return;
+    }
   int active = loadActive (m_settings, list.size ());
   if (index >= 0 && index == active && !nbmProfBusyReason ().isEmpty ())   // il dialogo e' modale: lo stato puo' essere cambiato
     {
@@ -413,7 +480,7 @@ namespace
   }
 }
 
-void MainWindow::nbmFullSwitch (QString const& name, bool byProgram)
+void MainWindow::nbmFullSwitch (QString const& name, bool byProgram, QVariantMap const& radioBack)
 {
   using nbm::fullprof::Busy;
   using nbm::fullprof::shown;
@@ -437,6 +504,16 @@ void MainWindow::nbmFullSwitch (QString const& name, bool byProgram)
   if (auto const why = nbmFullBusy (byProgram); Busy::No != why) {refuse (why); return;}
   LOG_INFO ("PROFILO COMPLETO: da " << shown (from).toStdString () << " a " << shown (to).toStdString ()
             << (byProgram ? " (chiesto via UDP)" : ""));
+  // voce 845: la tiene nbmFullTake, solo se il cambio avviene. Se all'ultimo momento e' stato rifiutato vale ancora per chi riprova con
+  // lo stesso profilo, finche' la radio in uso e' la sua
+  if (!radioBack.isEmpty ()) m_nbmRadioBack = radioBack;
+  else if (!m_nbmRadioBack.isEmpty ())
+    {
+      QVariantMap its;
+      for (auto const& k : nbm::fullprof::radioKeys ()) its.insert (k, m_multi_settings->configuration_value (to, QStringLiteral ("Configuration/") + k));
+      if (to != m_nbmRadioBackTo || nbm::fullprof::radioChanged (its, nbm::fullprof::radioOf (*m_settings))) m_nbmRadioBack.clear ();
+    }
+  m_nbmRadioBackTo = to;
   m_nbmSwitchByProgram = true;   // la domanda di uscita non serve: l'operatore ha appena scelto il profilo
   handover ().since.start ();
   SwitchNotice::show (this, tr ("Changing profile: %1").arg (shown (to)), tr ("Closing the radio and the audio…"));
@@ -452,8 +529,99 @@ void MainWindow::nbmFullSwitch (QString const& name, bool byProgram)
     });
 }
 
+// IC8TEM-Claude (30/12, voce 845, DK5EW): il profilo leggero in uso diventa un profilo completo con lo stesso nome, copia di com'e' adesso
+// il programma. Registro, code di invio e password non si muovono: il log e' uno solo, le code le tiene il cambio di profilo e le
+// password stanno nel portachiavi, con lo stesso posto scritto nella copia.
+// radioBefore = la radio di prima delle Impostazioni (solo da nbmProfRadioAsk): torna al profilo che si lascia, e si cambia subito
+// Falso = non si e' fatto niente
+bool MainWindow::nbmProfToRadio (QVariantMap const& radioBefore)
+{
+  using namespace nbm::fullprof;
+  if (!m_multi_settings) return false;
+  auto list = loadList (m_settings);
+  int const active = loadActive (m_settings, list.size ());
+  if (active >= list.size ()) return false;
+  auto const light = list[active].name;
+  bool const fromSettings = !radioBefore.isEmpty ();
+  bool now {true};
+  auto const name = askFullName (this, *m_multi_settings, {}, fromSettings ? nullptr : &now, nameFrom (light, m_multi_settings->configurations ()));
+  if (name.isEmpty ()) return false;
+  // senza il cambio la radio di prima andrebbe persa: se intanto e' partito qualcosa non si fa niente
+  if (fromSettings)
+    if (auto const why = nbmFullBusy (false); Busy::No != why)
+      {
+        QMessageBox::warning (this, tr ("Profiles"), busyText (why));
+        return false;
+      }
+  writeSettings ();   // la copia parte da com'e' il programma adesso, non dall'ultima chiusura
+  if (!m_multi_settings->copy_configuration (name))
+    {
+      QMessageBox::warning (this, tr ("Profiles"), tr ("The settings file cannot be written: nothing was changed."));
+      return false;
+    }
+  int const next = nbm::subprof::movedToFull (list, active);
+  saveAll (m_settings, list, next);
+  LOG_INFO ("PROFILO COMPLETO: nuovo " << shown (name).toStdString () << ", dal profilo di nominativo " << light.toStdString ()
+            << (fromSettings ? ", la radio di prima torna a " + shown (m_multi_settings->configuration_name ()).toStdString () : std::string {}));
+  nbmProfRebuild ();
+  if (now) nbmFullSwitch (name, false, radioBefore);
+  return true;
+}
+
+// dopo l'OK nelle Impostazioni (voce 845). before = la radio com'era quando si sono aperte
+void MainWindow::nbmProfRadioNotice (QVariantMap const& before)
+{
+  if (!m_nbmRadioBefore.isEmpty ()) return;   // un avviso aspetta gia': la radio di prima e' la sua
+  m_nbmRadioBefore = before;
+  QTimer::singleShot (0, this, &MainWindow::nbmProfRadioAsk);
+}
+
+// una volta sola, e solo a chi puo' sbagliarsi: due o piu' leggeri e un solo profilo completo. Mai in TX, in QSO o sopra un'altra
+// finestra: si aspetta
+void MainWindow::nbmProfRadioAsk ()
+{
+  if (m_closing || m_nbmRadioBefore.isEmpty ()) return;
+  auto const list = loadList (m_settings);
+  if (!m_multi_settings || m_settings->value (kRadioTold).toBool () || list.size () < 2 || m_multi_settings->configurations ().size () > 1
+      || !nbm::fullprof::radioChanged (m_nbmRadioBefore, nbm::fullprof::radioOf (*m_settings)))
+    {
+      m_nbmRadioBefore.clear ();
+      return;
+    }
+  if (nbm::fullprof::Busy::No != nbmFullBusy (false) || QApplication::activeModalWidget () || QApplication::activePopupWidget ())
+    {
+      QTimer::singleShot (3000, this, &MainWindow::nbmProfRadioAsk);
+      return;
+    }
+  auto const before = m_nbmRadioBefore;
+  m_nbmRadioBefore.clear ();
+  QStringList names;
+  for (auto const& p : list) names << p.name;
+  if (names.size () > 6) names = names.mid (0, 6) << QString {QChar {0x2026}};
+  LOG_INFO ("PROFILO: radio o audio cambiati con " << list.size () << " profili di nominativo, avviso che valgono per tutti");
+  QMessageBox box {QMessageBox::Information, tr ("Profiles"),
+                   tr ("The radio and the audio you have just set apply to all these profiles: %1.").arg (names.join (QStringLiteral (", ")))
+                   , QMessageBox::Yes | QMessageBox::No, this};
+  box.setObjectName (QStringLiteral ("nbmProfRadioNotice"));
+  box.setTextFormat (Qt::PlainText);
+  box.setInformativeText (tr ("They change only the callsign and the grid locator. To give this radio its own profile press «%1»: "
+                              "the other profiles go back to the radio they had before.").arg (tr ("Turn into a profile for one radio…")));
+  box.button (QMessageBox::Yes)->setText (tr ("Turn into a profile for one radio…"));
+  box.button (QMessageBox::No)->setText (tr ("Leave as it is"));
+  box.setDefaultButton (QMessageBox::No);
+  if (QMessageBox::Yes == box.exec () && !nbmProfToRadio (before))
+    {
+      // «Annulla» sul nome, o una TX partita intanto: si richiede, se no la radio di prima andrebbe persa senza dirlo
+      m_nbmRadioBefore = before;
+      QTimer::singleShot (0, this, &MainWindow::nbmProfRadioAsk);
+      return;
+    }
+  m_settings->setValue (kRadioTold, true);
+}
+
 // una finestra sola per tutto: nuovo (copia di quello in uso), rinomina, elimina, passa a
-void MainWindow::nbmFullDialog ()
+// create_now = si apre subito «Nuovo», con questo nome (voce 825)
+void MainWindow::nbmFullDialog (bool create_now, QString const& proposed)
 {
   using nbm::fullprof::shown;
   if (!m_multi_settings) return;
@@ -530,10 +698,11 @@ void MainWindow::nbmFullDialog ()
   connect (close, &QPushButton::clicked, &d, &QDialog::reject);
   connect (go, &QPushButton::clicked, &d, &QDialog::accept);
   connect (list, &QTreeWidget::itemDoubleClicked, &d, [&d, go] {if (go->isEnabled ()) d.accept ();});
-  QString target;
+  QString target, first {proposed};
   connect (create, &QPushButton::clicked, &d, [&] {
       bool now {false};
-      auto const name = askFullName (&d, *m_multi_settings, {}, &now);
+      auto const name = askFullName (&d, *m_multi_settings, {}, &now, first);
+      first.clear ();
       if (name.isEmpty ()) return;
       writeSettings ();   // la copia parte da com'e' il programma adesso, non dall'ultima chiusura
       if (!m_multi_settings->copy_configuration (name)) {failed (); return;}
@@ -577,6 +746,7 @@ void MainWindow::nbmFullDialog ()
     });
   fill (inUse ());
   d.resize (qMax (640, d.sizeHint ().width ()), qMax (300, d.sizeHint ().height ()));
+  if (create_now) QTimer::singleShot (0, create, &QPushButton::click);
   bool const accepted = d.exec () == QDialog::Accepted;
   if (accepted && target.isEmpty ()) target = chosen ();
   nbmProfRebuild ();
@@ -597,6 +767,7 @@ void MainWindow::nbmFullTake ()
   // col Fox il riquadro di sinistra e' l'elenco degli Hound che chiamano, non le decodifiche: non passa all'altro profilo
   h.band = "FT8" == m_mode && SpecOp::FOX == m_specOp ? nullptr : ui->decodedTextBrowser->nbmTakeLines (kKeptRows);
   h.rx = ui->decodedTextBrowser2->nbmTakeLines (kKeptRows);
+  nbm::fullprof::holdRadio (*m_settings, nbm::fullprof::currentName (*m_settings), m_nbmRadioBack);   // voce 845
   // gli spot in attesa sono di questo nominativo (come nel cambio dei leggeri)
   if (m_config.psk_reporter_open ()) m_psk_Reporter.sendReport (true);
   // QSO ancora in coda per Wavelog, QRZ e Club Log
@@ -615,6 +786,9 @@ void MainWindow::nbmFullTake ()
 
 void MainWindow::nbmFullOpen ()
 {
+  // voce 845: la chiusura ha appena scritto nel profilo lasciato la radio nuova, che e' di questo: li' torna la sua
+  if (auto const back = nbm::fullprof::returnRadio (*m_settings); !back.isEmpty ())
+    LOG_INFO ("PROFILO COMPLETO: a " << nbm::fullprof::shown (back).toStdString () << " torna la radio di prima");
   // aperto con --config, o ripartito da solo con un altro profilo: in coda possono esserci i QSO di quello dell'ultima volta
   auto const full = m_multi_settings ? m_multi_settings->configuration_name () : QString {};
   auto const last = m_settings->value (kLastFull).toString ();
@@ -737,6 +911,7 @@ void MainWindow::nbmProfRefresh ()
             lb->setObjectName (QStringLiteral ("nbmProfLegendBtn"));
             lb->setPopupMode (QToolButton::InstantPopup);
             lb->setMenu (m_nbmProfBtn->menu ());   // il menu e' del pulsante principale, si ricostruisce sul posto
+            menuOnRightClick (lb, lb->menu ());
             lb->setFocusPolicy (Qt::NoFocus);
             lb->setStyleSheet (QStringLiteral ("QToolButton#nbmProfLegendBtn {color: #e8edf5; background: transparent; border: 1px solid #5a6b85;"
                                                " border-radius: 4px; padding: 1px 8px; font-weight: bold;}"
@@ -763,6 +938,7 @@ void MainWindow::nbmProfRefresh ()
             rb->setObjectName (QStringLiteral ("nbmProfRxBtn"));
             rb->setPopupMode (QToolButton::InstantPopup);
             rb->setMenu (m_nbmProfBtn->menu ());
+            menuOnRightClick (rb, rb->menu ());
             rb->setFocusPolicy (Qt::NoFocus);
             rb->setAutoRaise (true);
             rb->setStyleSheet (m_nbmProfBtn->styleSheet ());
@@ -787,6 +963,7 @@ void MainWindow::nbmProfRefresh ()
               fb->setObjectName (QStringLiteral ("nbmProfFootBtn"));
               fb->setPopupMode (QToolButton::InstantPopup);
               fb->setMenu (m_nbmProfBtn->menu ());   // il menu e' del pulsante principale, si ricostruisce sul posto
+              menuOnRightClick (fb, fb->menu ());
               fb->setAutoRaise (true);
               fb->setFocusPolicy (Qt::NoFocus);
               fb->setStyleSheet (m_nbmProfBtn->styleSheet ());
@@ -814,7 +991,28 @@ void MainWindow::nbmProfFillMenu (QMenu * menu)
       f.setBold (true);
       a->setFont (f);
     };
-  head (tr ("Callsign and grid locator"), "nbmActProfHeadLight");
+  auto const fulls = m_multi_settings ? m_multi_settings->configurations () : QStringList {};
+  auto addFulls = [&] {
+      head (tr ("Radio, audio and settings"), "nbmActProfHeadFull");
+      auto const full = m_multi_settings->configuration_name ();
+      for (auto const& name : fulls)
+        {
+          auto * a = nbm::named (menu->addAction (fullText (*m_multi_settings, name).replace ('&', "&&")), "nbmActConfigSwitch");
+          a->setData (name);
+          a->setCheckable (true);
+          a->setChecked (name == full);
+          connect (a, &QAction::triggered, this, [this, name] {
+              if (name == m_multi_settings->configuration_name ()) nbmProfRebuild ();   // resta spuntato
+              else nbmFullSwitch (name);
+            });
+        }
+      menu->addSeparator ();
+      connect (nbm::named (menu->addAction (tr ("New, rename, delete…")), "nbmActProfManage"), &QAction::triggered, this,
+               [this] {nbmFullDialog ();});
+    };
+  // voce 845: chi ha un profilo per ogni radio cerca quelli
+  if (fulls.size () > 1) {addFulls (); menu->addSeparator ();}
+  head (tr ("%1 (same radio)").arg (tr ("Callsign and grid locator")), "nbmActProfHeadLight");
   for (int i = 0; i < list.size (); ++i)
     {
       auto * a = menu->addAction (QString {list[i].call.isEmpty () ? list[i].name : QString {"%1 · %2"}.arg (list[i].name, list[i].call)}
@@ -831,26 +1029,12 @@ void MainWindow::nbmProfFillMenu (QMenu * menu)
   auto * edit = menu->addAction (tr ("Edit this profile…"));
   edit->setObjectName (QStringLiteral ("nbmActProfEdit"));
   connect (edit, &QAction::triggered, this, [this, active] {nbmProfEdit (active);});
+  if (m_multi_settings)   // voce 845
+    connect (nbm::named (menu->addAction (tr ("Turn into a profile for one radio…")), "nbmActProfToRadio"), &QAction::triggered, this,
+             [this] {nbmProfToRadio ();});
   if (list.size () > 1)
     connect (nbm::named (menu->addAction (tr ("Delete this profile…")), "nbmActProfDelete"), &QAction::triggered, this, [this, active] {nbmProfRemove (active);});
-  if (!m_multi_settings) return;
-  menu->addSeparator ();
-  head (tr ("Radio, audio and settings"), "nbmActProfHeadFull");
-  auto const full = m_multi_settings->configuration_name ();
-  for (auto const& name : m_multi_settings->configurations ())
-    {
-      auto * a = nbm::named (menu->addAction (nbm::fullprof::shown (name).replace ('&', "&&")), "nbmActConfigSwitch");
-      a->setData (name);
-      a->setCheckable (true);
-      a->setChecked (name == full);
-      connect (a, &QAction::triggered, this, [this, name] {
-          if (name == m_multi_settings->configuration_name ()) nbmProfRebuild ();   // resta spuntato
-          else nbmFullSwitch (name);
-        });
-    }
-  menu->addSeparator ();
-  connect (nbm::named (menu->addAction (tr ("New, rename, delete…")), "nbmActProfManage"), &QAction::triggered, this,
-           [this] {nbmFullDialog ();});
+  if (1 == fulls.size ()) {menu->addSeparator (); addFulls ();}
 }
 
 void MainWindow::nbmProfRebuild ()
@@ -863,21 +1047,33 @@ void MainWindow::nbmProfRebuild ()
     {
       QSignalBlocker b {combo.data ()};
       combo->clear ();
-      // nella fascia compatta (piccola) solo il nome
-      for (auto const& p : list) combo->addItem (p.name);
-      combo->setCurrentIndex (active);
-      combo->insertSeparator (list.size ());
+      auto head = [&combo] (QString const& text) {
+          combo->addItem (text, -5);
+          if (auto * m = qobject_cast<QStandardItemModel *> (combo->model ()))
+            if (auto * item = m->item (combo->count () - 1)) item->setEnabled (false);
+        };
+      // voce 650: anche qui i profili completi. Voce 845: con la loro radio, e per primi se sono piu' d'uno
+      auto addFulls = [&] {
+          head (tr ("Radio, audio and settings"));
+          for (auto const& name : fulls)
+            combo->addItem ((name == full ? QStringLiteral ("✓ ") : QString {}) + fullText (*m_multi_settings, name), QString {kFullItem + name});
+          combo->addItem (tr ("New, rename, delete…"), -4);
+        };
+      if (fulls.size () > 1) {addFulls (); combo->insertSeparator (combo->count ());}
+      head (tr ("%1 (same radio)").arg (tr ("Callsign and grid locator")));
+      // nella fascia compatta (piccola) solo il nome; il nominativo davanti se il nome puo' sembrare quello di un'altra radio
+      for (int i = 0; i < list.size (); ++i)
+        {
+          auto const label = nbm::subprof::label (list, i, fulls.size ());
+          combo->addItem (label == list[i].name ? label : QStringLiteral ("%1 · %2").arg (label, list[i].name), QString {kLightItem + QString::number (i)});
+        }
+      combo->setCurrentIndex (combo->findData (QString {kLightItem + QString::number (active)}));
+      combo->insertSeparator (combo->count ());
       combo->addItem (tr ("New profile…"), -1);
       combo->addItem (tr ("Edit this profile…"), -2);
+      if (m_multi_settings) combo->addItem (tr ("Turn into a profile for one radio…"), -6);
       if (list.size () > 1) combo->addItem (tr ("Delete this profile…"), -3);   // l'ultimo non si elimina
-      // voce 650: anche qui i profili completi
-      combo->insertSeparator (combo->count ());
-      combo->addItem (tr ("Radio, audio and settings"), -5);
-      if (auto * m = qobject_cast<QStandardItemModel *> (combo->model ()))
-        if (auto * head = m->item (combo->count () - 1)) head->setEnabled (false);
-      for (auto const& name : fulls)
-        combo->addItem ((name == full ? QStringLiteral ("✓ ") : QString {}) + nbm::fullprof::shown (name), QString {kFullItem + name});
-      combo->addItem (tr ("New, rename, delete…"), -4);
+      if (1 == fulls.size ()) {combo->insertSeparator (combo->count ()); addFulls ();}
       combo->view ()->setMinimumWidth (combo->view ()->sizeHintForColumn (0) + 24);   // la tendina e' stretta, l'elenco no
     }
   if (m_nbmProfBtn)   // viste senza la riga dei profili: pulsante col nome e «▾» nella barra di stato, col menu dei profili
@@ -885,7 +1081,7 @@ void MainWindow::nbmProfRebuild ()
       if (active >= 0 && active < list.size ())
         {
           // un nome lungo non allarga la barra (voce 650: con piu' profili completi si legge anche quello)
-          auto shown = nbm::fullprof::buttonText (list[active].name, nbm::fullprof::shown (full), fulls.size ());
+          auto shown = nbm::fullprof::buttonText (nbm::subprof::label (list, active, fulls.size ()), nbm::fullprof::shown (full), fulls.size ());
           m_nbmProfBtn->setText (shown.replace ('&', "&&") + QStringLiteral (" ▾"));
         }
       nbmProfFillMenu (m_nbmProfBtn->menu ());
@@ -893,7 +1089,7 @@ void MainWindow::nbmProfRebuild ()
         {
           auto tip = tr ("Profile: %1").arg (list[active].call.isEmpty () ? list[active].name
                                              : QString {"%1 · %2"}.arg (list[active].name, list[active].call));
-          if (fulls.size () > 1) tip += '\n' + tr ("Radio, audio and settings: %1").arg (nbm::fullprof::shown (full));
+          if (fulls.size () > 1) tip += '\n' + tr ("Radio, audio and settings: %1").arg (fullText (*m_multi_settings, full));
           m_nbmProfBtn->setToolTip (tip);
         }
     }
@@ -954,11 +1150,12 @@ void MainWindow::nbmProfSetup ()
           auto const active = loadActive (m_settings, loadList (m_settings).size ());
           auto const full = c->itemData (i).toString ();
           if (full.startsWith (kFullItem)) nbmFullSwitch (full.mid (kFullItem.size ()));   // voce 650
+          else if (full.startsWith (kLightItem)) nbmProfSwitch (full.mid (kLightItem.size ()).toInt ());
           else if (what == -4) nbmFullDialog ();
+          else if (what == -6) nbmProfToRadio ();
           else if (what == -1) nbmProfEdit (-1);
           else if (what == -2) nbmProfEdit (active);
           else if (what == -3) nbmProfRemove (active);
-          else nbmProfSwitch (i);
           nbmProfRebuild ();
         });
       return c;
@@ -974,6 +1171,8 @@ void MainWindow::nbmProfSetup ()
   config_label.hide ();   // voce 650: il nome del profilo completo sta gia' nel pulsante
   m_nbmProfBtn->setPopupMode (QToolButton::InstantPopup);
   m_nbmProfBtn->setMenu (new QMenu {m_nbmProfBtn});
+  menuOnRightClick (m_nbmProfBtn, m_nbmProfBtn->menu ());
+  menuOnRightClick (m_nbmProfCombo, m_nbmProfBtn->menu ());
   m_nbmProfBtn->setFocusPolicy (Qt::NoFocus);
   m_nbmProfBtn->setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Fixed);
   // voce 478 (IC8TEM 17/12: «la pillola profilo la metterei nel fascione blu»): pillola col nome del profilo e «+» nella barra
@@ -988,6 +1187,7 @@ void MainWindow::nbmProfSetup ()
       pill->setFocusPolicy (Qt::NoFocus);
       pill->setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Fixed);
       pill->setMenu (m_nbmProfBtn->menu ());   // il menu e' del pulsante della barra di stato, si ricostruisce sul posto
+      menuOnRightClick (pill, pill->menu ());
       hl->addWidget (pill);
       auto * plus = new QPushButton {QStringLiteral ("+"), slot};
       plus->setObjectName (QStringLiteral ("nbmProfHeaderPlus"));

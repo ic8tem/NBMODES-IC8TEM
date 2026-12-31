@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Felhasználói kézikönyv"
-subtitle: "1.11.0-s verzió · 2026. december"
+subtitle: "1.18.0-s verzió · 2026. december"
 lang: hu
 toc-title: "Tartalom"
 ---
@@ -25,6 +25,52 @@ Röviden, a WSJT-X-hez képest ezt kapod:
 Ez a kézikönyv a programon belül is megnyílik: a **Súgó › NBMODES kézikönyv…** egy ablakot mutat kattintható tartalomjegyzékkel, kereséssel (Ctrl+F) és a nyomtatáshoz **PDF megnyitása** gombbal.
 
 > **A nevekről.** Ebben a kézikönyvben a parancsok úgy szerepelnek, ahogy magyarul megjelennek: *Menü › Almenü › Menüpont*. Más nyelven a nevek változnak, de a helyük ugyanaz marad. Az 1.11.0 óta minden nézetben egyetlen menü van, a **☰** (**Ctrl+Shift+M**-mel is): a *Fájl › …* jelentése *☰ › Fájl › …*.
+
+# Újdonságok az 1.18.0-s verzióban
+
+## QSO-k és dekódolás
+
+- **Multi Answer, kikapcsolva maradó TX** (IZ0BTV, Simone): három esetben az NBMODES most magától visszatér a CQ-hoz. A napló leírja, miért kapcsolt ki a TX.
+- **Multi Answer több slottal** (IW0QOX, Andrea): azok az állomások, amelyek már lezárták a QSO-t, 73-at kapnak, nem újabb RR73-at.
+- **Kétes lokátor:** FT8 és FT4 módban egy «⚠» jel mutatja azt a lokátort, amely messze van a hívójel országától. A sor megmarad, de nem számít új négyzetnek.
+- **MSK144:** még egy próbálkozás azoknál a pingeknél, ahol a jel fázisa elmozdul. A korábbi dekódert egészíti ki, anélkül hogy megváltoztatná.
+- **FT8, kevesebb hibás riport:** eltűntek azok, amelyeket a dekóder az előző periódusból hozott át.
+- **Hound figyelmeztetés:** üzenet szól, ha a Hound vagy a SuperHound be van kapcsolva a szokásos FT8 hívófrekvencián.
+- **Hívójel és lokátor CQ nélkül** (IZ7NLJ, Fabio): az «IZ0DZX JN61» már nem Japánként jelenik meg; az ország a hívójelé.
+
+## Ablakok
+
+- **Jobban alkalmazkodó ablakok:** azonos méretnél mindig ugyanaz a kinézet, és a gombok összébb húzódnak, ahelyett hogy kilógnának a szélen.
+- **Ugyanazok a parancsok minden nézetben.** Az egyetlen üzemmódhoz tartozók csak abban az üzemmódban látszanak.
+- **QSO- és négyzetszámláló** a használt üzemmódhoz.
+- **A Log ablak dátum és idő szerint rendezve** (IC8FAX).
+- **Szín minden sorban** (IK3BNO, Emiliano): alapból bekapcsolva, és egyszer a frissítőknél is.
+- **Vízesés felül lévő skálával** (IC8AIK, Mario): választható, a spektrum vonalak és idő gombjában.
+- **Sötét témák:** a «már dolgozott» zöldje sötétebb, a szöveg olvasható.
+
+## Rádió és SDR
+
+- **Kattintás az üzemmódra** (IK0NHT, Pierluigi): visszaállítja a rádiót adat üzemmódba, ha egy másik program LSB-ben vagy CW-ben hagyta.
+- **IC-7610 SDR-ként** (IK0XBX): egyetlen bejegyzés, az «IC-7610 (automatikus)», magától megtalálja a megfelelő utat.
+- **KiwiSDR és hálózati SDR-ek:** illeszd be a weboldal címét; a legutóbb használt és a kedvenc vevők megmaradnak.
+- **MAP65 és QMAP több vevővel:** RTL-SDR, Airspy, HackRF, SoapySDR és HPSDR, két antennával is. A Linrad a korábbiak szerint működik. Akkor is követik a rádiót, ha az SDR annak KF kimenetén van.
+- **Széles sáv füleken** (IK0NHT): HF és 50 MHz, VHF transzverterrel, MAP65 és QMAP, mindegyik a saját csatornáival.
+- **MSKMAP, kísérleti:** külön program, amely az SDR teljes szélességében dekódolja az MSK144-et.
+- **Profilok** (DK5EW): a hívójel és a lokátor már ki van töltve, és egy gomb elkészíti a profilt egy másik rádióhoz.
+
+## Hálózat és napló
+
+- **N6NU LiveCQ-ja:** elküldheted a saját dekódolásaidat, és olvashatod másokét. Alapból kikapcsolva.
+- **DX cluster** (IC8FAX): választható betűtípus, beállítások ugyanabban az ablakban, minden QSO automatikus spotja (alapból kikapcsolva).
+- **LoTW** (DD0VF, Steffen): tetszőleges záródátum, és a lehetőségek a Szűrőkből is megnyílnak.
+- **QRZ és Club Log** (IU8MHG, Gianni): a kulccsal együtt másolt szóközök törlődnek, és a kulcs a menüből újra beírható.
+- **QSO-k importálása Log4OM-ból és CQRLOG-ból:** a frekvencia, a nap és az idő helyes. Ha már importált CQRLOG-ból vagy más SQLite naplóból, az új importálás előtt törölje azokat a QSO-kat, különben kétszer szerepelnek.
+
+## Könnyedebb
+
+- A CALL3.TXT óránkénti mentése kb. 3,5 másodpercről 0,3 másodpercre csökkent. A parancspanelt a program már nem méri újra a TX minden elején és végén. Az FT8-on és FT4-en kívül kb. 50 MB szabadul fel.
+
+Ezeket a funkciókat PC-n teszteltük, adásban még nem. Ha használod őket, kérjük, írd meg, hogyan sikerült.
 
 # Újdonságok az 1.11.0-s verzióban
 
@@ -371,6 +417,47 @@ Az a priori dekódolások (a1…a9, q1…q3 jelöléssel) a leggyengébbek, de a
 
 50 MHz-től felfelé a szűrő alapértelmezésben ki van kapcsolva («50 MHz-től felfelé is» jelölőnégyzet). A teszt ablak statisztikát mutat, és lehetővé teszi a visszatartott sorok kézi megjelenítését (**[MAN]** jel, soha nem kerül az automatikus sorrendbe), vagy egy küldő megbízhatónak jelölését a munkamenet idejére.
 
+### Hogyan működik, lépésről lépésre
+
+Egy FT8- vagy FT4-üzenet 77 bitből áll: 29 az első hívójelé, 29 a másodiké, 19 a többié (riport, lokátor, RR73 és üzenettípus). Az adó hozzátesz 14 ellenőrző és 83 javító bitet: összesen 174. A dekóder így dolgozik:
+
+1. Először segítség nélkül próbálja. Ha sikerül, a sor jelölés nélkül jelenik meg.
+2. Ha nem sikerül, az üzenet egy részét, például a két hívójelet, ismertnek veszi, mintha tökéletesen vette volna, és csak a többit keresi.
+3. Ellenőrzi az eredményt: egyeznie kell a jellel és a 14 ellenőrző bittel. Ha nem egyezik, semmi sem jelenik meg. Az ellenőrzés azonban tévedhet: véletlenül 16 384 próbából egy átmegy, és sok a próba. Innen származnak a hamis sorok.
+4. Ha az ellenőrzés sikeres, a sor a használt segítség jelölésével jelenik meg.
+
+| AP | Feltételezett bitek | Olvasandó bitek |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | egy sem: csak azt ellenőrzi, hogy ott van-e az üzenet |
+
+A WSJT-X szerzői szerint az AP legfeljebb 4 dB nyereséget ad, valamivel több hamis dekódolással. Az **a7** és az **a8** másképp működik: a jelet teljes üzenetek listájával hasonlítja össze, és a leghasonlóbbat tartja meg.
+
+### Milyen segítségeket próbál a QSO egyes pillanataiban
+
+A kiválasztott üzenettől (Tx1…Tx6) függ, mert a dekóder ebből tudja, milyen válasz várható:
+
+| Kiválasztott üzenet | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+Az a3, a4, a5 és a6 igényli a DX hívójelét a mezőjében. Az a7, a8 és a9 saját szabályokat követ, ezek a jelölések táblázatában vannak.
+
+### Mikor nem segíthet az AP
+
+- **A DX mező üres vagy hibás.** Üres: az a3…a6 kimarad. Hibás: a dekóder rossz állomást keres, és egy hamis sor éppen azt a hívójelet viselné. A QSO végén ürítsd ki a mezőt.
+- **Távol a frekvenciádtól.** Az a3…a6 csak az RX frekvenciád közelében keres (FT8-ban a TX közelében is): ha a DX elmozdult, menj utána.
+- **AP engedélyezése kikapcsolva**, vagy összetett hívójelek: a WSJT-X dekóderével néhány segítség kimarad.
+
+### Hogyan ítélj meg egy AP sort
+
+A **kiolvasott** részt nézd, ne a feltételezettet: az «IC8TEM K1ABC R-15 a3» sorban a dekóder csak az «R-15» részt olvasta ki. Bízz benne, ha az állomás már ott volt hasonló frekvenciával és DT-vel, és ha az üzenet az, amit a QSO adott pontján vársz. Kételkedj a soha nem hallott hívójelben, az országhoz nem illő lokátorban vagy a furcsa DT-ben. Ha bizonytalan vagy, várj még egy periódust: az igazi üzenet általában ismétlődik, a hamis szinte soha.
+
 ### Mit jelentenek a jelölések
 
 A jelölés megmondja, **mit vett adottnak a dekóder**: az üzenetnek azt a részét nem a jelből olvasta ki, hanem feltételezte. A többit (a «???» részeket) valóban kiolvasta. Minél több részt vesz adottnak, annál több gyenge jel jön elő, de annál könnyebben lesz hibás a sor.
@@ -425,7 +512,7 @@ A színek a JTDX-hez igazodnak: **a szín mindig az egész sorra vonatkozik**.
 - A **szöveg** az üzenet típusát mutatja: CQ fekete, a neked szóló üzenetek pirosak és félkövérek, a DX-ed másokkal folytatott sorai szürkék.
 - A **háttér** azt mutatja, mi új: DXCC, lokátornégyzet, prefix, hívójel, «a sávon» vagy «a sávcsoportban» is.
 - **Korábbi QSO-k**: áthúzva.
-- A színek csak a megdolgozandó sorokra (CQ, 73, aki hív téged) vonatkoznak, hogy elkerüljük a «harlekin» hatást.
+- A színek minden sorra vonatkoznak, a riportokra, az RRR-re és az RR73-ra is.
 
 A prioritási sorrend és a színek a **Beállítások › Színek** alatt változtathatók, minden sávra vagy csoportonként (HF, VHF, UHF, Up).
 
@@ -758,6 +845,6 @@ Külön köszönet a **béta tesztelőknek**:
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK
 
 és minden rádióamatőrnek, aki kipróbálja a tesztverziókat és elküldi a naplóit.

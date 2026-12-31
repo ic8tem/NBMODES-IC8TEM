@@ -2728,8 +2728,8 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Második FSK441 dekóder (N), opcionális, alapértelmezés szerint ki. Az MSHV után fut ugyanazon a hangon, és csak a 4 hangon keres pingeket, a periódus legcsendesebb másodpercének zajával; a szélessávú kattogásokat elveti. CPU: kb. 20 ms 30 s-os periódusonként egy újabb PC-n, néhányszor több egy régin. A csak általa talált sorok (N) jelölést kapnak: megjelennek és naplózásra kerülnek, de nem léptetik az automatikus sorrendet, és nem számítanak a DX hallásának.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Második FSK441 dekóder (N), alapértelmezés szerint be. Az MSHV után fut ugyanazon a hangon, és csak a 4 hangon keres pingeket, a periódus legcsendesebb másodpercének zajával; a szélessávú kattogásokat elveti. CPU: kb. 20 ms 30 s-os periódusonként egy újabb PC-n, néhányszor több egy régin. A csak általa talált sorok (N) jelölést kapnak: megjelennek és naplózásra kerülnek, de nem léptetik az automatikus sorrendet, és nem számítanak a DX hallásának.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -3368,6 +3368,88 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>A QSO-kat a TQSL írja alá, és együtt mennek el, legfeljebb 30 percenként egyszer. Hiba esetén figyelmeztetés jelenik meg, és a QSO-k a sorban maradnak</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Figyelmeztetés, ha a Hound az FT8 hívófrekvencián van</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>A Hound vagy a SuperHound be van kapcsolva, és a rádió a szokásos FT8 hívófrekvencián áll (például 14.074 MHz): egy üzenet egyszer jelzi. Magától semmit sem változtat.</translation>
+    </message>
+    <message>
+        <source>until</source>
+        <translation>eddig:</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>LoTW-felhasználónak számítanak azok a hívójelek, amelyek utolsó LoTW-feltöltése nem későbbi ennél a dátumnál (a napok mezője nem számít). Jövőbeli dátummal, pl. 01/01/2030, a LoTW-lista minden hívójele számít, régi feltöltéssel is. A(z) «vagy ettől:» beállítással együtt: csak a két dátum közötti feltöltések.</translation>
+    </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>A sáv mezőből nyíló frekvencialista betűtípusa. A jobb oldali gomb visszaállítja a program betűtípusát.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Mint a program</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>A frekvencialista betűtípusa</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>A frekvencialista betűtípusa:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>A frekvencialista igazítása:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Jobbra</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Balra</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Középre</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Hová kerülnek a sorok a sáv mezőből nyíló frekvencialistában.</translation>
+    </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Sávok és TX-határok</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transzverterek és kalibráció</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Üzemmód:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Minden üzemmód</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Csak ennek a sávnak a sorait mutatja. A többi a listában marad.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Csak ennek az üzemmódnak és a minden üzemmódra érvényes sorokat mutatja. A többi a listában marad.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>A kikapcsolt sávok eltűnnek a Sáv gombsorból, a kompakt gombsor sávlistájából és az MSHV elrendezésből. A frekvenciáik a munkafrekvenciák listájában maradnak. Ugyanaz a beállítás, mint a Nézet › Üzemmód- és sávgombok.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3865,6 +3947,14 @@ Hiba: %2 - %3</translation>
     <message>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>A &lt;...&gt; lehet %1, amely teljesen bejött %2 Hz-en, ekkor: %3. Csak a frekvencia alapján adott tipp: hívásra vagy naplózásra soha nem használja a program.</translation>
+    </message>
+    <message>
+        <source>locator?</source>
+        <translation>lokátor?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ lokátor?: ez a lokátor messze van a hívójel országától, ezért a sor valószínűleg hamis dekódolás. Csak megjelöljük, soha nem töröljük: nem számít új négyzetnek, nem kerül a PSK Reporterre, és semmi sem válaszol rá automatikusan. Kattintással így is válaszolhat. Ha az állomás újra hallható ugyanazzal a lokátorral, a jelölés eltűnik.</translation>
     </message>
 </context>
 <context>
@@ -14323,33 +14413,6 @@ A forrás csak olvasásra lett megnyitva.</translation>
         <translation>Parancs (pl. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: beállítások</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port, pl. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Szerver hozzáadása…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Szerver hozzáadása</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:port</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
@@ -14364,83 +14427,10 @@ A forrás csak olvasásra lett megnyitva.</translation>
         <translation>Hívójel</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Csak a rendszer kulcstartójában tárolódik, soha nem a beállításfájlban.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Nem található rendszerkulcstartó: a jelszó csak erre a munkamenetre érvényes, és nem kerül a beállításfájlba.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>a rendszer kulcstartójában</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>csak erre a munkamenetre (nincs mentve)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>a használt profil hívójele</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>A hívójel utáni szám, pl. 2 ehhez: %1. Csak akkor kell, ha egy másik program ugyanezt a hívójelet használja ezen a clusteren.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Jelszó</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Indítási parancsok</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>automatikus újracsatlakozás</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>tartalék szerver, ha az első nem válaszol</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>DXSummit spotolás engedélyezése</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>A dekódolások jobb gombos menüjébe felveszi a &quot;Spot a DXSummitre…&quot; pontot. A spot csak az Ön megerősítése után megy el a dxsummit.fi-re.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Kapcsolat tesztelése</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>tesztelés…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 válaszol</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -21661,8 +21651,8 @@ A sporadikus meteorokhoz most legjobb: %9 oldal = HOT %10. A rotornak küldve: %
         <translation>FSK441: 2. dekóder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Második FSK441 dekóder (N), opcionális, alapértelmezés szerint ki</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Második FSK441 dekóder (N), alapértelmezés szerint be</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22693,10 +22683,6 @@ Az Önt hívó állomások, az aktuális DX, a vadászati sor, a keresettek auto
         <translation>nincs kapcsolat, az NBMODES magától újra próbálja; addig a sárga aláhúzások csak a PSK Reporterből jönnek</translation>
     </message>
     <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Az első kiszolgáló két sikertelen próbálkozása után a tartalékot használja. Az elsőt 15 percenként újra próbálja, adás közben soha.</translation>
-    </message>
-    <message>
         <source>paused below 144 MHz</source>
         <translation>szünetel 144 MHz alatt</translation>
     </message>
@@ -22717,8 +22703,8 @@ Az Önt hívó állomások, az aktuális DX, a vadászati sor, a keresettek auto
         <translation>A repülőgép-számítás 144 MHz-től felfelé működik, a QO-100-on nem: ezen a sávon nincsenek küldendő ablakok.</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP az SDR-ről…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP az SDR-ről…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -23131,6 +23117,191 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Nincs levelezőprogram: küldje el a csomagot ide: ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Figyelmeztetés, ha a Hound az FT8 hívófrekvencián van</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>A Hound vagy a SuperHound be van kapcsolva, és a rádió a szokásos FT8 hívófrekvencián áll (például 14.074 MHz): egy üzenet egyszer jelzi. Magától semmit sem változtat.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 az FT8 hívófrekvencián</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 be van kapcsolva, és a rádió itt áll: %2 MHz, a szokásos FT8 hívófrekvencia.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>A Fox/Hound módú DXpedíciók általában más frekvenciákon dolgoznak: ellenőrizd a bejelentett frekvenciát.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Ugrás: %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>%1 kikapcsolása</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Ne figyelmeztess többé</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Újra bekapcsolható a DXpedíció (Fox/Hound) menüben vagy a Beállításokban</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO- és négyzetszámláló…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 négyzet</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 négyzet</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Minden üzemmód: %1 QSO, %2 négyzet</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Kezdet: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Teljes napló</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>A négyzetek az első 4 karakter alapján számítanak: a JO32cg és a JO32 ugyanaz a négyzet.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Kattintás: kezdő dátum, be vagy ki</translation>
+    </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API kulcs…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automatikus: az NBMODES maga találja meg az illesztőprogramot; a Fájl vagy DLL üresen maradhat)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW-beállítások…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Profil másik rádióhoz…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Ez a profil csak a hívójelet és a lokátort változtatja meg: a rádió és a hang ugyanaz marad.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>A(z) %1 profilnak már ez a hívójele és ez a lokátora. Másik rádióhoz nyomja meg: «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR USB-n (sorozatszám a Fájl vagy DLL mezőben, üres = az első talált)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 és Mini USB-n (sorozatszám a Fájl vagy DLL mezőben, üres = az első talált)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ USB-n (sorozatszám a Fájl vagy DLL mezőben, üres = az első talált)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF USB-n, csak vétel (sorozatszám a Fájl vagy DLL mezőben, üres = az első talált)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF és mások; az eszköz a Fájl vagy DLL mezőben, pl. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR 1-es protokoll (Hermes-Lite 2, ANAN, Red Pitaya; IP-cím a Fájl vagy DLL mezőben, üres = automatikus keresés)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Ez a frekvencia nem érvényes</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>Az NBMODES bezárul</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>Az NBMODES ad, vagy a „TX engedélyezése” be van kapcsolva: előbb kapcsolja ki</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>Az NBMODES magától hívásra van beállítva: előbb kapcsolja ki ezt</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>Az MSK144 nem használható az NBMODES-ben kiválasztott versennyel</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>Az NBMODES most nem tud üzemmódot váltani</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>A rádió nem fogadta el a frekvenciát</translation>
+    </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (ugyanaz a rádió)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Átalakítás egy rádió profiljává…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>A most beállított rádió és hang mindezekre a profilokra érvényes: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Ezek csak a hívójelet és a lokátort váltják. Ha ennek a rádiónak saját profilt szeretne, nyomja meg: «%1». A többi profil visszatér a korábbi rádiójához.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Maradjon így</translation>
+    </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Kisebb hívójelek a &lt; &gt; között</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 nap</translation>
     </message>
 </context>
 <context>
@@ -24699,18 +24870,18 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: túl sok felhasználó, minden csatorna foglalt; új próbálkozás 30 s múlva</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: túl sok felhasználó, minden csatorna foglalt</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: a jelszó elutasítva, vagy nincs szabad csatorna jelszó nélkül (pwd= a Fájl vagy DLL mezőben); új próbálkozás 30 s múlva</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: a jelszó elutasítva, vagy nincs szabad csatorna jelszó nélkül (pwd= a Fájl vagy DLL mezőben)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: a vevő nem működik vagy frissítés alatt áll; új próbálkozás 30 s múlva</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: a vevő nem működik vagy frissítés alatt áll</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24719,8 +24890,33 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: elérte a vevő időkorlátját (%1); új próbálkozás 30 s múlva</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: elérte a vevő időkorlátját (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: a vevő adatküldés nélkül bontotta a kapcsolatot, lehet, hogy a címe ki van tiltva</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: a vevő lezárta a kapcsolatot</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: nincs kapcsolat %1 próbálkozás után</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: elérte a vevő napi korlátját (%1 perc). Az NBMODES leáll: próbálja holnap, a túl sok próbálkozás a címe kitiltásához vezethet.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>Az NBMODES magától nem próbálja újra: nyomja meg az OK gombot itt: Fájl › SDR vételi forrás.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -26568,6 +26764,10 @@ Példa: a rádió 144 MHz-en, hogy 10368 MHz látsszon -&gt; eltolás -10224 MHz
     <message>
         <source>RX and TX lines: none, no labels either</source>
         <translation>RX és TX vonalak: nincsenek, címkék sem</translation>
+    </message>
+    <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Frekvenciaskála az RX és TX jelekkel: felül</translation>
     </message>
     <message>
         <source>Time: on the left</source>
@@ -29843,6 +30043,14 @@ Kattintás, SHIFT+kattintás és CTRL+kattintás az elemek kijelöléséhez</tra
         <source>Log the dial frequency (without audio)</source>
         <translation>A hangolási frekvencia naplózása (hang nélkül)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A Q65-ben (minden sáv) és JT65-ben (50 MHz-től felfelé) dekódolt állomásokat elküldi a livecq.n6nu.org címre, az N6NU élő EME-forgalmat mutató nyilvános oldalára.&lt;/p&gt;&lt;p&gt;Minden dekódolással elküldi az Ön hívójelét és lokátorát, a vett hívójelet és lokátort, a hívott állomást, a frekvenciát, az üzemmódot, az időt, a dB és a DT értéket. Az oldalon ezeket bárki láthatja.&lt;/p&gt;&lt;p&gt;Felvételekből semmit sem küld, és addig sem, amíg a rádió nem adta meg a frekvenciáját. A küldés megvárja a dekódolás és az adás végét.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Q65 és JT65 dekódolások küldése a LiveCQ-ra (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -30067,6 +30275,18 @@ A sérült fájl ezen a néven maradt meg:
     <message>
         <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
         <translation>Ha nem látja a már megnyitott példány ablakát, várjon egy percet: lehet, hogy még indul. Ha semmi sem jelenik meg, zárja be ezt az üzenetet, zárja be a folyamatot: %1 (rendszerfigyelő vagy kill -9 %1), és indítsa el újra: %2.</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Adjon meg egy nevet.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 már meg van nyitva ezzel a névvel: válasszon másikat.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>A név nem tartalmazhat \ / , : * ? &quot; &lt; &gt; | karaktert, és nem végződhet ponttal.</translation>
     </message>
 </context>
 <context>
@@ -32026,6 +32246,14 @@ A PTT a CAT-on keresztül megy.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>ez egy «Test mode» token, semmit sem rögzít: hozzon létre egy rendeset</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>A QRZ elutasította a kulcsot (%1). A qrz.com My Logbook, Settings oldalán lévő API-kulcs kell, nem a jelszó. A QRZ csak fizetős XML-előfizetéssel fogad QSO-kat</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Ha elveszett a token vagy a kulcs, hozz létre új tokent a clublog.org oldalon, és írd be itt: «Club Log token…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32476,6 +32704,32 @@ Pirossal jelenik meg, ha nem érvényes dátum: ekkor nincs szűrés</translatio
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>A napló biztonsági másolatát nem sikerült írni (megtelt a lemez?): a napló nem változott.</translation>
+    </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Hiányzó USA-államok kitöltése…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Nincs kitölthető hiányzó USA-állam.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>USA-állam található %1 olyan QSO-hoz, amelyben nincs: beírja a naplóba?
+
+%2
+
+%3
+A naplóban már szereplő államok nem változnak. A naplóról másolat készül.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Üresen maradt: %1 (több államba eső négyzet), %2 (nincs lokátor).</translation>
     </message>
 </context>
 <context>
@@ -33463,8 +33717,8 @@ Külön: csak a saját ADIF-fájljukba kerülnek, Multi Answer munkamenetenként
         <translation>2. dekóder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Második FSK441 dekóder (N), opcionális, alapértelmezés szerint ki. Az MSHV után fut ugyanazon a hangon, és csak a 4 hangon keres pingeket, a periódus legcsendesebb másodpercének zajával; a szélessávú kattogásokat elveti. CPU: kb. 20 ms 30 s-os periódusonként egy újabb PC-n, néhányszor több egy régin. A csak általa talált sorok (N) jelölést kapnak: megjelennek és naplózásra kerülnek, de nem léptetik az automatikus sorrendet, és nem számítanak a DX hallásának.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Második FSK441 dekóder (N), alapértelmezés szerint be. Az MSHV után fut ugyanazon a hangon, és csak a 4 hangon keres pingeket, a periódus legcsendesebb másodpercének zajával; a szélessávú kattogásokat elveti. CPU: kb. 20 ms 30 s-os periódusonként egy újabb PC-n, néhányszor több egy régin. A csak általa talált sorok (N) jelölést kapnak: megjelennek és naplózásra kerülnek, de nem léptetik az automatikus sorrendet, és nem számítanak a DX hallásának.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -34192,8 +34446,20 @@ Külön: csak a saját ADIF-fájljukba kerülnek, Multi Answer munkamenetenként
         <translation>A Windows nem látja az IC-7610-et az [USB 2] porton: kapcsolja be a rádiót, és csatlakoztassa az [USB 2] portját közvetlenül a PC egyik USB 3 portjához, elosztó nélkül.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>A Windows látja az IC-7610-et az [USB 2] porton, de nincs hozzá meghajtója. Kapcsolja ki a rádiót, húzza ki az [USB 2] kábelt, telepítse az Icom USB I/Q csomagot (setup64.exe, 32 bites Windowson setup32.exe, az NBMODES drivers\icom-ic7610-usb-iq mappájában), dugja vissza a kábelt, és kapcsolja be a rádiót.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>hiányzik az IC-7610 illesztőprogramja: kapcsolja ki a rádiót, húzza ki a [USB 2] kábelt, futtassa a(z) %1 programot az NBMODES drivers\icom-ic7610-usb-iq mappájából, majd csatlakoztassa újra a kábelt.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>hiányzik az ExtIO_IC7610.dll: kapcsolja ki a rádiót, futtassa a(z) %1 programot az NBMODES drivers\icom-ic7610-usb-iq mappájából, majd kapcsolja be a rádiót.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>az IC-7610 csatlakoztatva van, de nem ad I/Q jelet: zárja be a HDSDR-t és minden más programot, amely használja, majd kapcsolja ki és be a rádiót.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>a rádió nem válaszol (CAT), és a frekvenciája nélkül az ExtIO DLL elhangolná: ellenőrizze a rádió kapcsolatát, majd nyissa meg újra az SDR-forrást.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -34258,6 +34524,226 @@ Külön: csak a saját ADIF-fájljukba kerülnek, Multi Answer munkamenetenként
     <message>
         <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
         <translation>az ExtIO DLL működése leállt (hiba: 0x%1): az újrapróbáláshoz nyissa meg újra az SDR forrást</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 nem használható ezzel a %2 bites NBMODES-szel, mert másféle programhoz készült: %2 bites példány szükséges (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 megvan, de nem működik (%2): telepítse újra (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 nem található: a vevő szoftverével érkezik (%2), az NBMODES nem tartalmazza</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>az SDR vevőt kihúzták vagy leállt: ellenőrizze az USB-kábelt, majd az újrapróbáláshoz nyissa meg újra az SDR forrást</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>ennek a vevőnek csak egy csatornája van: két polarizációhoz két, azonos órajelű bemenetes vevő kell</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>nincs csatlakoztatva %1</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>a(z) «%1» vevő nincs csatlakoztatva (talált: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 nem nyílik meg (%2): zárja be a többi programot, amely használja</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>vagy telepítse hozzá a WinUSB meghajtót a Zadig programmal</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>vagy telepítse az udev szabályait, hogy egy átlagos felhasználó is megnyithassa</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: a vevő nem indul el (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>a vevő nem tud %1 MHz-re hangolni</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatikus</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF bemenet</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Automatikus (24 MHz alatt közvetlen)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Tuner</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Közvetlen, I ág</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Közvetlen, Q ág</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Erősítés</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ki</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Be</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Csillapító</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Előerősítő</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>KF erősítés</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Alapsávi erősítés</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Antenna</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>a SoapySDR %1 verziója nem támogatott (0.7, 0.8 vagy 0.9 szükséges)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: az NBMODES soha nem táplálja az antennát: vegye ki a bias-tee beállítást innen: «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>nincs használható mintavételi frekvencia</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>A SoapySDR nem nyitja meg: «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>A SoapySDR nem talál vevőt: ellenőrizze a kábelt, és hogy a hozzá való SoapySDR modul telepítve van-e</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: a(z) «%1» cím nem értelmezhető (példa: 192.168.1.20; üres = automatikus keresés)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>a(z) %1 címen lévő HPSDR vevő a 2-es protokollt használja: az NBMODES-nek az 1-es protokollos firmware kell</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>nem található HPSDR vevő a helyi hálózaton: ellenőrizze, be van-e kapcsolva, vagy írja be az IP-címét (a tűzfal blokkolhatja a keresést)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>egyetlen HPSDR vevő sem válaszol ezen a címen: %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 csak egy antennabemenettel rendelkezik: két polarizációhoz két bemenetes vevő kell (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>a(z) %1 címen lévő HPSDR vevőt már egy másik program használja (ha nincs ilyen, kapcsolja ki és be a vevőt)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 0 és %2 MHz között vesz: transzverternél írja be a helyi oszcillátorát</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA erősítés</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: a vevő visszatért.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: a(z) %1 címen lévő vevő már nem küld semmit (kikapcsolták, vagy a hálózati kábel?). Az NBMODES tovább próbálkozik.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>a(z) %1 sorozatszámú SDRplay vevő nem található (csatlakoztatva: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>két polarizációhoz RSPduo kell: ennek az SDRplay vevőnek csak egy tunere van</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>az RSPduo két csatornája nincs összehangolva: nyissa meg újra az SDR forrást</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>A antenna</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>B antenna</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>C antenna</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Tuner 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Tuner 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>KF erősítés csökkentése</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA erősítéscsökkentés fokozata (0 = legnagyobb erősítés)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Antennabemenet</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>két polarizációhoz 4 bemeneti csatornás hangkártya kell (I1 Q1 I2 Q2): «%1» nem fogadja el őket %2 Hz-en</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q hangkártya: a 3. és 4. csatornán nincs saját jel. Két polarizációhoz 4 valódi bemenet kell</translation>
     </message>
 </context>
 <context>
@@ -35441,6 +35927,77 @@ Fájl › Beállítások › Frekvenciák lapról jön (kattintson ide a megnyit
     <message>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>A kiválasztott FT2 frekvenciát FT2 üzemmóddal a listához adja; utána nyomja meg az Alkalmaz gombot</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>A MAP65 vagy a QMAP használja a vevőt és tartja a közepét: zárja be őket, vagy vegye ki ezeket a csatornákat a listából.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>A közép a vételt követi: hangolja a közelükbe, vagy vegye ki őket a listából.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>A vevőt a MAP65 vagy a QMAP foglalja: itt nincs vétel. Ha itt szeretne figyelni, zárja be őket.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>A vevő konverter mögött van (transzverter-eltolás %1 MHz): az RH-frekvenciák hibásak lennének, ezért itt nincs vétel. RH-antennán állítsa az eltolást 0-ra itt: Fájl › SDR vételi forrás, és kapcsolja ki a QO-100-at.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Ugyanez a vevő %1 MHz transzverter-eltolással szolgál a vételre, itt %2 MHz van: itt nincs vétel. Tegye őket egyenlővé, vagy állítsa le a vételt az SDR-ről.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>Az I/Q a rádiót követi, amely %1 MHz-en áll: itt nincs vétel. Hangolja a rádiót ennek a lapnak a sávjára; a transzvertert itt adja meg: Beállítások › Frekvenciák.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>a másik laphoz: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>A rádió transzverter mögött van: írja be itt az eltolását, majd nyomja meg az Alkalmaz gombot.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>A vevő a MAP65-höz vagy a QMAP-hoz van rendelve, de semmi nem ér el hozzájuk: az okot az ablakuk mutatja.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>RH és 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF és feljebb, transzverterrel</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Csak a megnyitott lap figyel. Mindegyik megőrzi a saját csatornáit és üzemmódjait</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Csak ehhez a laphoz, például 116 MHz 144-ről 28 MHz-re. 0 = nincs transzverter. Utána nyomja meg az Alkalmaz gombot</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>A MAP65 vagy a QMAP innen vesz: %1, közép %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>A MAP65 és a QMAP nem vesz az NBMODES-ból.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Transzverter-eltolás (RF − KF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP az SDR-ről…</translation>
     </message>
 </context>
 <context>
@@ -37963,6 +38520,125 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: beállítások</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port, pl. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Szerver hozzáadása…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Szerver hozzáadása</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Szerver</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>a használt profil hívójele</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Hívójel</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Csak a rendszer kulcstartójában tárolódik, soha nem a beállításfájlban.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Nem található rendszerkulcstartó: a jelszó csak erre a munkamenetre érvényes, és nem kerül a beállításfájlba.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>a rendszer kulcstartójában</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>csak erre a munkamenetre (nincs mentve)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Jelszó</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Indítási parancsok</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>automatikus újracsatlakozás</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>tartalék szerver, ha az első nem válaszol</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Az első kiszolgáló két sikertelen próbálkozása után a tartalékot használja. Az elsőt 15 percenként újra próbálja, adás közben soha.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>minden naplózott QSO automatikus spotolása</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Amikor egy QSO a naplóba kerül, a ledolgozott állomás az Ön hívójelével megjelenik a DX clusteren: mindenki látja. Csak csatlakozott cluster mellett, és ugyanarra az állomásra és sávra csak egyszer.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>DXSummit spotolás engedélyezése</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>A dekódolások jobb gombos menüjébe felveszi a &quot;Spot a DXSummitre…&quot; pontot. A spot csak az Ön megerősítése után megy el a dxsummit.fi-re.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Kapcsolat tesztelése</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Mentés</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>nincs beállítva</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>A hívójel utáni szám, pl. 2 ehhez: %1. Csak akkor kell, ha egy másik program ugyanezt a hívójelet használja ezen a clusteren.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>tesztelés…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 válaszol</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -38015,6 +38691,18 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>Connect</source>
         <translation>Kapcsolódás</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Beállítások</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Betűtípus…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>A cluster szövegének betűtípusa</translation>
     </message>
 </context>
 <context>
@@ -40238,6 +40926,34 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>A következő indításkor visszaállítja a beállításokat, a naplót és a listákat egy teljes másolatból.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Hány QSO és különböző négyzet a használt üzemmódban, az Ön által választott dátumtól.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Kit hallanak Q65-ben és JT65-ben az Ön sávján, az N6NU LiveCQ oldaláról.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>A QRZ.com-on lévő naplód kulcsának megadása vagy cseréje.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Megnyitja a Beállításokat: ki számít LoTW-felhasználónak (napok, ettől, eddig).</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>A használt profilból saját rádióval, hanggal és beállításokkal rendelkező profilt készít. A napló, a küldésre váró QSO-k és a jelszavak megmaradnak.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>A &lt; &gt; közötti hívójeleket egy ponttal kisebben írja a dekódolt sorokban: a hosszú sorok kevesebb helyet foglalnak, és az ország könnyebben olvasható.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Beírja az USA-államot azokba a QSO-kba, amelyekben nincs, a lokátor és a CALL3 alapján. Előbb kérdez.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41409,8 +42125,8 @@ A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban;
         <translation>Lassú PC-n az utolsó ablakok kimaradnak: soha nem késleltetik a válaszát.</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Eszközök › MAP65 / QMAP az SDR-ről…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Eszközök › MAP65 / QMAP / MSKMAP az SDR-ről…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -41578,8 +42294,8 @@ Importálás: a QSO-it egyszer átmásolja az NBMODES naplóba, ismétlődések 
         <translation>I/Q WAV fájl</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 és QMAP az SDR-ről</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP az SDR-ről</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -41889,6 +42605,82 @@ Importálás: a QSO-it egyszer átmásolja az NBMODES naplóba, ismétlődések 
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Ez a vevő túl keskeny a MAP65-höz és a QMAP-hoz: válasszon másikat.</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automatikus)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP megnyitása</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>üres = az első talált</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 és Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (csak vétel)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Két antenna, polarizációnként egy</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Azonos órajelű, két bemenetes vevőkhöz: a MAP65 mindkét polarizációt dekódolja, a QMAP a megnyitáskor kiválasztottat. Módosítás után zárja be és nyissa meg újra a két programot</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Eszköz</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Sorozatszám</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64 bites DLL: az NBMODES a saját nbm-extio64.exe programjával nyitja meg.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>A vevővel telepített %1 könyvtárat használja, ugyanolyan bitszámút, mint az NBMODES. Zárja be a többi programot, amely használja.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>A SoapySDR-t (például a PothosSDR-ből) és a vevő modulját használja. Az NBMODES csak vesz.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Ezek a vevők 61 MHz-ig érnek: ehhez a sávhoz írja be alább a transzverter oszcillátorát.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>1-es protokoll a helyi hálózaton. Az NBMODES csak vesz, és soha nem kapcsolja adásra az adót. Zárja be a többi programot, amely használja.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 a vevő teljes szélességében, nem csak a hívófrekvencián</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -42135,6 +42927,220 @@ Az NBMODES most bezárul: nyissa meg újra, és ott lesznek. A jelenlegi beáll�
     <message>
         <source>the settings cannot be written</source>
         <translation>a beállítások nem írhatók</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Teljes napló</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>A négyzetek az első 4 karakter alapján számítanak: a JO32cg és a JO32 ugyanaz a négyzet.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>A számláló megjelenítése</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Kezdet (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO- és négyzetszámláló</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Mostantól</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Ettől a perctől kezd számolni, például egy verseny kezdetén</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Olvasás az oldalról percenként egyszer</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Megkérdezi a livecq.n6nu.org oldalt, kit hallottak az elmúlt órában a használt sávon. Csak amíg ez az ablak nyitva van, dekódolás vagy adás közben soha. Az Ön hívójelét nem küldi el.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Hívójel</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokátor</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mód</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Üzenet</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Hallotta</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dupla kattintás: a DX hívójele, lokátora és frekvenciája. Az üzemmód és a periódus az Öné marad, az adás soha nem indul el.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Az olvasás ki van kapcsolva.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Az oldal nem fedi le ezt a sávot.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Várakozás az oldalra…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Frissítve %1 UTC-kor, %2 MHz-es sáv: %3 jelentés az elmúlt órában.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Az oldal nem válaszol. Következő próba %1 UTC-kor.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>KF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Tükrözött spektrum</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antenna vagy transzverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>A rádió KF kimenete</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Annak a kimenetnek a középfrekvenciája a rádió kézikönyvéből: például 8.215 vagy 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Egyes rádiókban a KF spektrum tükrözött: jelölje be, ha egy felfelé mozgó állomás lefelé látszik menni</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>A vevő ide van kötve:</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Írja be a rádió KF-jét.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>A vevő a KF-en marad, a frekvencia pedig követi a rádiót. Azt, hogy hova megy a kábel, és hogy tükrözött-e a spektrum, nem lehet kiolvasni: ellenőrizze egy ismert frekvenciájú állomással.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Ez a vevő magát a rádiót hangolja, tehát nem annak KF-jén van: válassza az antennát.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>A vevő itt van: %1, és nem éri el a KF-et: %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>A rádió nem válaszol (CAT): az utolsó ismert frekvencia érvényes, amely hibás lehet.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>A rádió frekvenciája a kézzel beírt érték: hangoláskor módosítsa. Az NBMODES CAT-jével magától követi.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>A vevő nem közli a frekvenciáját: nem ellenőrizhető.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Ellenőrizve: a vevő itt van: %1, és lefedi a KF-et.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Közben az NBMODES vétele az SDR-ről ki van kapcsolva.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Az Ön adásai nem láthatók, ezért nincsenek elnémítva.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Csak az vehető, ami átjut a rádió szűrőin.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>A rádió válaszol, és a program követi.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>A rádió frekvenciája</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>A vevő címe (Fájl vagy DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Kedvenc: a lista elején marad</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Eltávolítja ezt a vevőt a listáról</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Nyilvános lista…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Megnyitja a böngészőben a KiwiSDR-vevők nyilvános listáját. Válasszon egyet, másolja ki az oldala címét, zárja be az oldalt (helyet foglal), és illessze be ide a címet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Illessze be a KiwiSDR weboldalának címét úgy, ahogy van. A frekvencia az NBMODES-é: rádió nélkül a sávot a főablakban válassza ki.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Használt és kedvenc vevők</translation>
     </message>
 </context>
 </TS>

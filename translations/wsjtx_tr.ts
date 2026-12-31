@@ -2750,8 +2750,8 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>İkinci FSK441 çözücüsü (N), isteğe bağlı, varsayılan olarak kapalı. Aynı ses üzerinde MSHV'den sonra çalışır ve periyodun en sessiz saniyesinin gürültüsüyle yalnızca 4 tonda ping arar; geniş bant tıklamalar atılır. CPU: yeni bir PC'de 30 s'lik periyot başına yaklaşık 20 ms, eski bir PC'de birkaç kat fazla. Yalnızca onun bulduğu satırlar (N) ile işaretlenir: gösterilir ve loglanır, ama otomatik sırayı ilerletmez ve duyulan DX sayılmaz.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>İkinci FSK441 çözücüsü (N), varsayılan olarak açık. Aynı ses üzerinde MSHV'den sonra çalışır ve periyodun en sessiz saniyesinin gürültüsüyle yalnızca 4 tonda ping arar; geniş bant tıklamalar atılır. CPU: yeni bir PC'de 30 s'lik periyot başına yaklaşık 20 ms, eski bir PC'de birkaç kat fazla. Yalnızca onun bulduğu satırlar (N) ile işaretlenir: gösterilir ve loglanır, ama otomatik sırayı ilerletmez ve duyulan DX sayılmaz.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -3390,6 +3390,88 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO&apos;lar TQSL tarafından imzalanır ve en fazla 30 dakikada bir toplu gönderilir. Başarısız olursa uyarı görünür ve QSO&apos;lar kuyrukta kalır</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound FT8 çağrı frekansındaysa uyar</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound veya SuperHound açık ve telsiz normal FT8 çağrı frekansında (örneğin 14.074 MHz): bir ileti bunu bir kez söyler. Kendiliğinden hiçbir şeyi değiştirmez.</translation>
+    </message>
+    <message>
+        <source>until</source>
+        <translation>şu tarihe kadar</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>LoTW&apos;a son yüklemesi bu tarihten sonra olmayan çağrı işaretleri LoTW kullanıcısı sayılır (gün alanı dikkate alınmaz). Gelecekteki bir tarihle, örn. 01/01/2030, yüklemeleri eski olsa bile LoTW listesindeki her çağrı işareti sayılır. «veya şu tarihten beri» ile birlikte: yalnızca iki tarih arasındaki yüklemeler.</translation>
+    </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Bant kutusundan açılan frekans listesinin yazı tipi. Sağdaki düğme programın yazı tipine döner.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Programla aynı</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Frekans listesinin yazı tipi</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Frekans listesinin yazı tipi:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Frekans listesinin hizası:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Sağa</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Sola</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Ortaya</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Bant kutusundan açılan frekans listesinde satırların yeri.</translation>
+    </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Bantlar ve TX sınırları</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverterler ve kalibrasyon</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Mod:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Tüm modlar</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Yalnızca bu bandın satırlarını gösterir. Diğerleri listede kalır.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Yalnızca bu modun ve tüm modlar için geçerli satırları gösterir. Diğerleri listede kalır.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Kapatılan bantlar Bant şeridinden, kompakt şeridin bant listesinden ve MSHV düzeninden kaybolur. Frekansları çalışma frekansları listesinde kalır. Görünüm › Mod ve bant düğmeleri ile aynı seçimdir.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3913,6 +3995,14 @@ Hata: %2 - %3</translation>
     <message>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; %1 olabilir; %3 saatinde %2 Hz&apos;de tamamı duyuldu. Frekanstan yalnızca bir ipucudur: çağrı yapmak veya log tutmak için asla kullanılmaz.</translation>
+    </message>
+    <message>
+        <source>locator?</source>
+        <translation>lokatör?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ lokatör?: bu lokatör çağrı işaretinin ülkesinden uzak, bu yüzden satır büyük olasılıkla yanlış bir çözümdür. Yalnızca işaretlenir, asla silinmez: yeni kare sayılmaz, PSK Reporter'a gönderilmez ve hiçbir şey otomatik yanıt vermez. Yine de bir tıklamayla yanıt verebilirsiniz. İstasyon aynı lokatörle yeniden duyulursa işaret kalkar.</translation>
     </message>
 </context>
 <context>
@@ -15293,16 +15383,6 @@ Antenninizi kontrol edin</translation>
         <translation>✓ açık · ☐ kapalı · ▮ CPU yükü: en hafif üstte, en ağır altta</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Sunucu ekle</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Sunucu ekle…</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11877"/>
         <source>Bands</source>
         <translation>Bantlar</translation>
@@ -15368,12 +15448,6 @@ Antenninizi kontrol edin</translation>
         <translation>DX cluster ayarları…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: ayarlar</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11798"/>
         <source>DX cluster…</source>
         <translation>DX cluster…</translation>
@@ -15429,45 +15503,14 @@ Antenninizi kontrol edin</translation>
         <translation>DX cluster&apos;a spot…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Başlangıç komutları</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Bağlantıyı test et</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12233"/>
         <source>add the signal (%1 dB)</source>
         <translation>sinyali ekle (%1 dB)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>otomatik yeniden bağlanma</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>ilki cevap vermezse yedek sunucu</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11868"/>
         <source>disconnected</source>
         <translation>bağlantı kesildi</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:port</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port, örn. dxspider.example:7300</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12242"/>
@@ -15482,34 +15525,6 @@ Antenninizi kontrol edin</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11900"/>
         <source>only new grids/DXCC</source>
         <translation>yalnızca yeni gridler/DXCC</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>test ediliyor…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>yalnızca bu oturum (kaydedilmez)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>kullanılan profilin çağrı işareti</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Çağrı işaretinden sonraki sayı, örn. %1 için 2. Yalnızca başka bir program bu cluster&apos;da aynı çağrı işaretini kullanıyorsa gerekir.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 cevap veriyor</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12394"/>
@@ -15683,21 +15698,6 @@ Antenninizi kontrol edin</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12369"/>
         <source>valid locator: importable</source>
         <translation>geçerli lokatör: içe aktarılabilir</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Yalnızca sistem anahtar zincirinde saklanır, asla ayarlar dosyasında değil.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Sistem anahtar zinciri bulunamadı: parola yalnızca bu oturum için kullanılır ve ayarlar dosyasına yazılmaz.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>sistem anahtar zincirinde</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9515"/>
@@ -16065,16 +16065,6 @@ Antenninizi kontrol edin</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11813"/>
         <source>Spot to DXSummit…</source>
         <translation>DXSummit&apos;e spot…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>DXSummit spotlamayı etkinleştir</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Kod çözümlerin sağ tıklama menüsüne &quot;DXSummit&apos;e spot…&quot; ekler. Spot, dxsummit.fi&apos;ye yalnızca siz onayladıktan sonra gönderilir.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -21461,8 +21451,8 @@ HOT A %5° · HOT B %6° · ofset %7° · yükseliş %8°
         <translation>FSK441: 2. çözücü (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>İkinci FSK441 çözücüsü (N), isteğe bağlı, varsayılan olarak kapalı</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>İkinci FSK441 çözücüsü (N), varsayılan olarak açık</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22493,10 +22483,6 @@ Sizi çağıran istasyonlar, geçerli DX, av kuyruğu, Wanted&apos;ın otomatik 
         <translation>bağlı değil, NBMODES kendiliğinden yeniden dener; bu arada sarı alt çizgiler yalnızca PSK Reporter&apos;dan gelir</translation>
     </message>
     <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>İlk sunucuda iki başarısız denemeden sonra yedek kullanılır. İlk sunucu 15 dakikada bir yeniden denenir, gönderim sırasında asla.</translation>
-    </message>
-    <message>
         <source>paused below 144 MHz</source>
         <translation>144 MHz altında duraklatıldı</translation>
     </message>
@@ -22517,8 +22503,8 @@ Sizi çağıran istasyonlar, geçerli DX, av kuyruğu, Wanted&apos;ın otomatik 
         <translation>Uçak hesabı 144 MHz ve üstünde çalışır, QO-100&apos;de çalışmaz: bu bantta gönderilecek pencere yok.</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>SDR&apos;den MAP65 / QMAP…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>SDR&apos;den MAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22931,6 +22917,191 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>E-posta programı yok: paketi ic8tem@gmail.com adresine gönderin</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound FT8 çağrı frekansındaysa uyar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound veya SuperHound açık ve telsiz normal FT8 çağrı frekansında (örneğin 14.074 MHz): bir ileti bunu bir kez söyler. Kendiliğinden hiçbir şeyi değiştirmez.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 FT8 çağrı frekansında</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 açık ve telsiz %2 MHz&apos;de, normal FT8 çağrı frekansında.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>Fox/Hound kipindeki DXpedition&apos;lar genellikle başka frekanslarda çalışır: duyurdukları frekansı kontrol edin.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>%1 MHz&apos;e git</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>%1 kapat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Bir daha uyarma</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>DXpedition (Fox/Hound) menüsünden veya Ayarlar&apos;dan yeniden açılır</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO ve kare sayacı…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 kare</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 kare</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Tüm modlar: %1 QSO, %2 kare</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Başlangıç: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Tüm kayıt defteri</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Kareler ilk 4 karaktere göre sayılır: JO32cg ve JO32 aynı karedir.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Tıklama: başlangıç tarihi, açık veya kapalı</translation>
+    </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API anahtarı…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (otomatik: NBMODES sürücüyü kendisi bulur; Dosya veya DLL boş kalabilir)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW seçenekleri…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Başka bir telsiz için profil…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Bu profil yalnızca çağrı işaretini ve lokatörü değiştirir: telsiz ve ses aynı kalır.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>%1 profilinde bu çağrı işareti ve bu lokatör zaten var. Başka bir telsiz için «%2» düğmesine basın.</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB&apos;de RTL-SDR (seri numarası Dosya veya DLL alanında, boş = bulunan ilki)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB&apos;de Airspy R2 ve Mini (seri numarası Dosya veya DLL alanında, boş = bulunan ilki)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB&apos;de Airspy HF+ (seri numarası Dosya veya DLL alanında, boş = bulunan ilki)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB&apos;de HackRF, yalnızca alış (seri numarası Dosya veya DLL alanında, boş = bulunan ilki)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF ve diğerleri; aygıt Dosya veya DLL alanında, örn. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR protokol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP adresi Dosya veya DLL alanında, boş = otomatik arama)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Bu frekans geçerli değil</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES kapanıyor</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES yayın yapıyor ya da TX Etkinleştir açık: önce kapatın</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES kendiliğinden çağrı yapacak şekilde ayarlı: önce bunu kapatın</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>NBMODES&apos;te seçili yarışmayla MSK144 kullanılamaz</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES şu anda mod değiştiremez</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Telsiz frekansı kabul etmedi</translation>
+    </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (aynı telsiz)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Tek telsiz için profile dönüştür…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Az önce ayarladığınız telsiz ve ses bu profillerin hepsi için geçerli: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Bunlar yalnızca çağrı işaretini ve lokatörü değiştirir. Bu telsize kendi profilini vermek için «%1» düğmesine basın: diğer profiller önceki telsizlerine döner.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Böyle bırak</translation>
+    </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>&lt; &gt; içindeki çağrı işaretleri daha küçük</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 gün</translation>
     </message>
 </context>
 <context>
@@ -24502,18 +24673,18 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: çok fazla kullanıcı, tüm kanallar dolu; 30 s sonra yeni deneme</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: çok fazla kullanıcı, tüm kanallar dolu</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: parola reddedildi veya parolasız boş kanal yok (Dosya veya DLL alanında pwd=); 30 s sonra yeni deneme</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: parola reddedildi veya parolasız boş kanal yok (Dosya veya DLL alanında pwd=)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: alıcı kapalı veya güncelleniyor; 30 s sonra yeni deneme</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: alıcı kapalı veya güncelleniyor</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24522,8 +24693,33 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: alıcının zaman sınırına ulaşıldı (%1); 30 s sonra yeni deneme</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: alıcının zaman sınırına ulaşıldı (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: alıcı veri göndermeden bağlantıyı kapattı, adresiniz engellenmiş olabilir</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: alıcı bağlantıyı kapattı</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: %1 denemeden sonra bağlantı yok</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: alıcının günlük sınırına ulaşıldı (%1 dk). NBMODES duruyor: yarın deneyin, çok fazla deneme adresinizin engellenmesine yol açabilir.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES kendiliğinden yeniden denemez: Dosya › SDR alış kaynağı penceresinde OK&apos;e basın.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -26457,6 +26653,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <source>RX and TX lines: none, no labels either</source>
         <translation>RX ve TX çizgileri: yok, etiket de yok</translation>
+    </message>
+    <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>RX ve TX işaretli frekans ölçeği: üstte</translation>
     </message>
     <message>
         <source>Time: on the left</source>
@@ -29687,6 +29887,14 @@ Ekleme ve silme seçenekleri için sağ tıklayın.</translation>
         <source>Log the dial frequency (without audio)</source>
         <translation>Ayar frekansını logla (sessiz)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Q65 (tüm bantlar) ve JT65 (50 MHz ve üstü) ile çözdüğünüz istasyonları, canlı EME etkinliğini gösteren N6NU’nun herkese açık sayfası livecq.n6nu.org adresine gönderir.&lt;/p&gt;&lt;p&gt;Her çözümle birlikte çağrı işaretiniz ve lokatörünüz, alınan çağrı işareti ve lokatör, çağrılan istasyon, frekans, mod, saat, dB ve DT gönderilir. Sitede bunları herkes görebilir.&lt;/p&gt;&lt;p&gt;Kayıtlardan hiçbir şey gönderilmez; telsiz frekansını bildirmediği sürece de gönderilmez. Gönderim, çözme ve yayının bitmesini bekler.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Q65 ve JT65 çözümlerini LiveCQ’ya (N6NU) gönder</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -29899,6 +30107,18 @@ Bozuk dosya şu adla saklandı:
     <message>
         <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
         <translation>Zaten açık kopyanın penceresini görmüyorsanız bir dakika bekleyin: hâlâ başlıyor olabilir. Bir şey görünmezse bu iletiyi kapatın, %1 işlemini kapatın (sistem izleyici veya kill -9 %1) ve %2&apos;yi yeniden başlatın.</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Bir ad girin.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 bu adla zaten açık: başka bir ad seçin.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Ad \ / , : * ? &quot; &lt; &gt; | içeremez ve nokta ile bitemez.</translation>
     </message>
 </context>
 <context>
@@ -31858,6 +32078,14 @@ PTT, CAT üzerinden yapılır.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>bu bir «Test mode» belirteci, hiçbir şey kaydedilmez: normal bir tane oluşturun</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ anahtarı reddetti (%1). Parola değil, qrz.com üzerinde My Logbook, Settings altındaki API anahtarı gerekir. QRZ, QSO&apos;ları yalnızca ücretli XML aboneliğiyle kabul eder</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Belirteci veya anahtarı kaybettiyseniz clublog.org üzerinde yeni bir belirteç oluşturup «Club Log belirteci…» içine yazın</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32308,6 +32536,32 @@ Geçerli bir tarih değilse kırmızı gösterilir: bu durumda hiçbir şey filt
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>Logun güvenlik kopyası yazılamadı (disk dolu mu?): log değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Eksik ABD eyaletlerini tamamla…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Tamamlanabilecek eksik ABD eyaleti yok.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Eyaleti olmayan %1 QSO için ABD eyaleti bulundu: kayda yazılsın mı?
+
+%2
+
+%3
+Kayıtta zaten bulunan eyaletler değişmez. Kaydın bir kopyası saklanır.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Boş bırakılan: %1 (birden çok eyalette kalan kare), %2 (lokatör yok).</translation>
     </message>
 </context>
 <context>
@@ -33295,8 +33549,8 @@ Ayrı: yalnızca kendi ADIF dosyasına gider, her Multi Answer oturumu için bir
         <translation>2. çözücü (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>İkinci FSK441 çözücüsü (N), isteğe bağlı, varsayılan olarak kapalı. Aynı ses üzerinde MSHV'den sonra çalışır ve periyodun en sessiz saniyesinin gürültüsüyle yalnızca 4 tonda ping arar; geniş bant tıklamalar atılır. CPU: yeni bir PC'de 30 s'lik periyot başına yaklaşık 20 ms, eski bir PC'de birkaç kat fazla. Yalnızca onun bulduğu satırlar (N) ile işaretlenir: gösterilir ve loglanır, ama otomatik sırayı ilerletmez ve duyulan DX sayılmaz.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>İkinci FSK441 çözücüsü (N), varsayılan olarak açık. Aynı ses üzerinde MSHV'den sonra çalışır ve periyodun en sessiz saniyesinin gürültüsüyle yalnızca 4 tonda ping arar; geniş bant tıklamalar atılır. CPU: yeni bir PC'de 30 s'lik periyot başına yaklaşık 20 ms, eski bir PC'de birkaç kat fazla. Yalnızca onun bulduğu satırlar (N) ile işaretlenir: gösterilir ve loglanır, ama otomatik sırayı ilerletmez ve duyulan DX sayılmaz.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -34024,8 +34278,20 @@ Ayrı: yalnızca kendi ADIF dosyasına gider, her Multi Answer oturumu için bir
         <translation>Windows, IC-7610&apos;u [USB 2] portunda görmüyor: telsizi açın ve [USB 2] portunu, çoklayıcı kullanmadan doğrudan PC&apos;nin bir USB 3 portuna bağlayın.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows, IC-7610&apos;u [USB 2] portunda görüyor ancak sürücüsü yok. Telsizi kapatın, [USB 2] kablosunu çıkarın, Icom USB I/Q paketini kurun (NBMODES&apos;in drivers\icom-ic7610-usb-iq klasöründeki setup64.exe veya 32 bit Windows&apos;ta setup32.exe), kabloyu yeniden takın ve telsizi açın.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>IC-7610 sürücüsü eksik: telsizi kapatın, [USB 2] kablosunu çıkarın, NBMODES&apos;in drivers\icom-ic7610-usb-iq klasöründeki %1 dosyasını çalıştırın, sonra kabloyu yeniden takın.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll eksik: telsizi kapatın, NBMODES&apos;in drivers\icom-ic7610-usb-iq klasöründeki %1 dosyasını çalıştırın, sonra telsizi açın.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 bağlı ama I/Q vermiyor: HDSDR&apos;yi ve onu kullanan diğer programları kapatın, sonra telsizi kapatıp açın.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>telsiz yanıt vermiyor (CAT) ve frekansı bilinmeden ExtIO DLL onu kaydırırdı: telsizin bağlantısını kontrol edin, sonra SDR kaynağını yeniden açın.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -34090,6 +34356,226 @@ Ayrı: yalnızca kendi ADIF dosyasına gider, her Multi Answer oturumu için bir
     <message>
         <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
         <translation>ExtIO DLL çalışmayı durdurdu (hata 0x%1): yeniden denemek için SDR kaynağını açın</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1, başka tür bir program için yapıldığından bu %2 bitlik NBMODES tarafından kullanılamaz: %2 bitlik bir kopyası gerekir (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 bulundu ama çalışmıyor (%2): yeniden kurun (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 bulunamadı: alıcının yazılımıyla gelir (%2) ve NBMODES&apos;e dahil değildir</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR alıcısı çıkarıldı ya da durdu: USB kablosunu kontrol edin, sonra yeniden denemek için SDR kaynağını tekrar açın</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>bu alıcıda yalnızca bir kanal var: iki polarizasyon için aynı saati kullanan iki girişli bir alıcı gerekir</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>%1 bağlı değil</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>«%1» alıcısı bağlı değil (bulunanlar: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 açılmıyor (%2): onu kullanan diğer programları kapatın</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>ya da Zadig programıyla WinUSB sürücüsünü atayın</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>ya da normal bir kullanıcının açabilmesi için udev kurallarını kurun</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: alıcı başlamıyor (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>alıcı %1 MHz frekansına ayarlanamıyor</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Otomatik</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF girişi</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Otomatik (24 MHz altında doğrudan)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Tuner</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Doğrudan, I kolu</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Doğrudan, Q kolu</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Kazanç</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Kapalı</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Açık</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Zayıflatıcı</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Ön yükselteç</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>IF kazancı</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Temel bant kazancı</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Anten</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR %1 sürümü desteklenmiyor (0.7, 0.8 veya 0.9 gerekir)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES antene asla güç vermez: «%1» içinden bias-tee seçeneğini kaldırın</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>kullanılabilir örnekleme hızı yok</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR «%1» aygıtını açamıyor: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR hiç alıcı bulamıyor: kablosunu ve ilgili SoapySDR modülünün kurulu olduğunu kontrol edin</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: &quot;%1&quot; adresi okunamıyor (örnek: 192.168.1.20; boş = otomatik arama)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>%1 adresindeki HPSDR alıcısı protokol 2 kullanıyor: NBMODES için protokol 1 yazılımı (firmware) gerekir</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>yerel ağda hiç HPSDR alıcısı bulunamadı: açık olduğunu kontrol edin ya da IP adresini yazın (güvenlik duvarı aramayı engelliyor olabilir)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>%1 adresinde hiçbir HPSDR alıcısı yanıt vermiyor</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 yalnızca bir anten girişine sahip: iki polarizasyon için iki girişli bir alıcı gerekir (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>%1 adresindeki HPSDR alıcısı başka bir program tarafından kullanılıyor (hiçbiri yoksa alıcıyı kapatıp yeniden açın)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1, 0 ile %2 MHz arasını alır: transverter kullanıyorsanız yerel osilatör frekansını yazın</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA kazancı</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: alıcı geri geldi.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: %1 adresindeki alıcı artık hiçbir şey göndermiyor (kapalı mı, ağ kablosu mu?). NBMODES denemeye devam ediyor.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>%1 seri numaralı SDRplay alıcısı bulunamadı (bağlı olanlar: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>iki polarizasyon için RSPduo gerekir: bu SDRplay alıcısında yalnızca bir tuner var</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>RSPduo&apos;nun iki kanalı hizalı değil: SDR kaynağını yeniden açın</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Anten A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Anten B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Anten C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Tuner 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Tuner 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>IF kazanç azaltma</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA kazanç azaltma adımı (0 = en yüksek kazanç)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Anten girişi</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>iki polarizasyon için 4 giriş kanallı (I1 Q1 I2 Q2) bir ses kartı gerekir: &quot;%1&quot; bunları %2 Hz&apos;de kabul etmiyor</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q ses kartı: 3. ve 4. kanallarda kendine ait bir sinyal yok. İki polarizasyon için 4 gerçek girişi olmalı</translation>
     </message>
 </context>
 <context>
@@ -35273,6 +35759,77 @@ Costantino IC8TEM tarafından</translation>
     <message>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>Seçilen FT2 frekansını FT2 moduyla listeye ekler; sonra Uygula&apos;ya basın</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 veya QMAP alıcıyı kullanıyor ve merkezini tutuyor: onları kapatın veya bu kanalları listeden çıkarın.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Merkez alışı izler: onu bunlara yakın ayarlayın veya bunları listeden çıkarın.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Alıcı MAP65 veya QMAP tarafından kullanılıyor: burada hiçbir şey alınmıyor. Burada dinlemek için onları kapatın.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Alıcı bir konvertörün arkasında (transverter ofseti %1 MHz): HF frekansları yanlış olurdu, bu yüzden burada hiçbir şey alınmıyor. HF anteninde ofseti Dosya › SDR alış kaynağı içinde 0 yapın ve QO-100&apos;ü kapatın.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Aynı alıcı %1 MHz transverter ofsetiyle alış için kullanılıyor, burada %2 MHz: burada hiçbir şey alınmıyor. Bunları eşitleyin veya SDR&apos;den alışı durdurun.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q, %1 MHz&apos;de olan telsizi izler: burada hiçbir şey alınmıyor. Telsizi bu sekmenin bandına ayarlayın; transverter Ayarlar › Frekanslar içinde girilir.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>diğer sekme için: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Telsiz bir transverterin arkasında: ofsetini buraya girin, sonra Uygula&apos;ya basın.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Alıcı MAP65 veya QMAP&apos;e atanmış, ama onlara hiçbir şey ulaşmıyor: nedenini kendi pencereleri söyler.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF ve 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF ve üstü, transverter ile</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Yalnızca açık sekme dinler. Her biri kendi kanallarını ve modlarını saklar</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Yalnızca bu sekme için, örneğin 144&apos;ten 28 MHz&apos;e 116 MHz. 0 = transverter yok. Sonra Uygula&apos;ya basın</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 veya QMAP %1 üzerinden alış yapıyor, merkez %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 ve QMAP, NBMODES&apos;ten alış yapmıyor.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Transverter ofseti (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>SDR&apos;den MAP65 / QMAP / MSKMAP…</translation>
     </message>
 </context>
 <context>
@@ -37796,6 +38353,125 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: ayarlar</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port, örn. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Sunucu ekle…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Sunucu ekle</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Sunucu</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>kullanılan profilin çağrı işareti</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Çağrı işareti</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Yalnızca sistem anahtar zincirinde saklanır, asla ayarlar dosyasında değil.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Sistem anahtar zinciri bulunamadı: parola yalnızca bu oturum için kullanılır ve ayarlar dosyasına yazılmaz.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>sistem anahtar zincirinde</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>yalnızca bu oturum (kaydedilmez)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Parola</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Başlangıç komutları</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>otomatik yeniden bağlanma</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>ilki cevap vermezse yedek sunucu</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>İlk sunucuda iki başarısız denemeden sonra yedek kullanılır. İlk sunucu 15 dakikada bir yeniden denenir, gönderim sırasında asla.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>kaydedilen her QSO için otomatik spot gönder</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Bir QSO kaydedildiğinde, çalışılan istasyon çağrı işaretinizle DX cluster&apos;da duyurulur: herkes görür. Yalnızca cluster bağlıyken ve aynı istasyon ve bant için yalnızca bir kez.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>DXSummit spotlamayı etkinleştir</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Kod çözümlerin sağ tıklama menüsüne &quot;DXSummit&apos;e spot…&quot; ekler. Spot, dxsummit.fi&apos;ye yalnızca siz onayladıktan sonra gönderilir.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Bağlantıyı test et</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Kaydet</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>ayarlanmadı</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Çağrı işaretinden sonraki sayı, örn. %1 için 2. Yalnızca başka bir program bu cluster&apos;da aynı çağrı işaretini kullanıyorsa gerekir.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>test ediliyor…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 cevap veriyor</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -37848,6 +38524,18 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Connect</source>
         <translation>Bağlan</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Ayarlar</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Yazı tipi…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Cluster metninin yazı tipi</translation>
     </message>
 </context>
 <context>
@@ -40071,6 +40759,34 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Bir sonraki açılışta ayarları, logu ve listeleri tam kopyadan geri yükler.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Seçtiğiniz tarihten itibaren kullanılan modda kaç QSO ve farklı kare olduğu.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>N6NU’nun LiveCQ sitesinden, bandınızda Q65 ve JT65’te kimin duyulduğu.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>QRZ.com&apos;daki günlüğünüzün anahtarını yazın veya değiştirin.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Kimin LoTW kullanıcısı sayılacağını belirleyen Ayarları açar: gün, başlangıç, bitiş.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Kullanılan profilden kendi telsizi, sesi ve ayarları olan bir profil yapar. Kayıt defteri, gönderilmeyi bekleyen QSO&apos;lar ve parolalar kalır.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Çözülen satırlarda &lt; &gt; içindeki çağrı işaretlerini bir punto küçük yazar: uzun satırlar daha az yer kaplar ve ülke daha kolay okunur.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Eyaleti olmayan QSO&apos;lara lokatör ve CALL3&apos;ten ABD eyaletini yazar. Önce sorar.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41242,8 +41958,8 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <translation>Yavaş PC&apos;de son pencereler atlanır: yanıtınızı asla geciktirmezler.</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Araçlar › SDR&apos;den MAP65 / QMAP…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Araçlar › SDR&apos;den MAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -41411,8 +42127,8 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <translation>I/Q WAV dosyası</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>SDR&apos;den MAP65 ve QMAP</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>SDR&apos;den MAP65 / QMAP / MSKMAP</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -41722,6 +42438,82 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Bu alıcı MAP65 ve QMAP için çok dar: başkasını seçin.</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (otomatik)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP&apos;i aç</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>boş = bulunan ilki</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 ve Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (yalnızca alış)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Her polarizasyon için birer tane, iki anten</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Aynı saati kullanan iki girişli alıcılar için: MAP65 her iki polarizasyonu, QMAP açılışta seçileni çözer. Değiştirdikten sonra iki programı da kapatıp yeniden açın</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Aygıt</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Seri numarası</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64 bitlik DLL: NBMODES onu kendi nbm-extio64.exe programıyla açar.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Alıcıyla birlikte kurulan %1 kütüphanesini kullanır; NBMODES ile aynı bit sayısında olmalıdır. Onu kullanan diğer programları kapatın.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>SoapySDR&apos;ı (örneğin PothosSDR&apos;dan) ve alıcınızın modülünü kullanır. NBMODES yalnızca alır.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Bu alıcılar 61 MHz&apos;e kadar çıkar: bu bant için aşağıya transverter osilatörünü yazın.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Yerel ağda protokol 1. NBMODES yalnızca alır ve vericiyi asla yayına geçirmez. Onu kullanan diğer programları kapatın.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 yalnızca çağrı frekansında değil, alıcının tüm genişliğinde</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -41968,6 +42760,220 @@ NBMODES şimdi kapanıyor: yeniden açtığınızda bunları bulacaksınız. Şi
     <message>
         <source>the settings cannot be written</source>
         <translation>ayarlar yazılamıyor</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Tüm kayıt defteri</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Kareler ilk 4 karaktere göre sayılır: JO32cg ve JO32 aynı karedir.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Sayacı göster</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Başlangıç (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO ve kare sayacı</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Şu andan itibaren</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Bu dakikadan itibaren saymaya başlar, örneğin bir yarışmanın başında</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Siteden dakikada bir oku</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>livecq.n6nu.org sitesine, kullanılan bantta son bir saatte kimin duyulduğunu sorar. Yalnızca bu pencere açıkken, kod çözme veya gönderme sırasında asla. Çağrı işaretiniz gönderilmez.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Çağrı İşareti</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokatör</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mod</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mesaj</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Duyan</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Çift tıklama: DX çağrı işareti, lokatör ve frekans. Mod ve periyot sizinki kalır, TX asla başlamaz.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Okuma kapalı.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Site bu bandı kapsamıyor.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Site bekleniyor…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>%1 UTC’de güncellendi, bant %2 MHz: son bir saatte %3 rapor.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Site yanıt vermiyor. Sonraki deneme %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Ters spektrum</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Anten veya transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Telsizin IF çıkışı</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Bu çıkışın ara frekansı, telsizin kılavuzundan: örneğin 8.215 veya 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Bazı telsizlerde IF spektrumu aynalıdır: frekansı yükselen bir istasyon alçalıyor görünüyorsa işaretleyin</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Alıcının bağlı olduğu yer</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Telsizin IF değerini yazın.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Alıcı IF üzerinde kalır, frekans telsizi izler. Kablonun nereye gittiği ve spektrumun ters olup olmadığı okunamaz: frekansını bildiğiniz bir istasyonla denetleyin.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Bu alıcı telsizin kendisini ayarlıyor, yani onun IF çıkışında değil: anteni seçin.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Alıcı %1 üzerinde ve IF değerine, %2, ulaşmıyor.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Telsiz yanıt vermiyor (CAT): bilinen son frekans kullanılıyor ve yanlış olabilir.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Telsizin frekansı elle yazılan değerdir: ayar yaptığınızda değiştirin. NBMODES CAT ile kendiliğinden izler.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Alıcı frekansını bildirmiyor: denetlenemez.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Denetlendi: alıcı %1 üzerinde ve IF değerini kapsıyor.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Bu sırada NBMODES&apos;in SDR&apos;den alımı kapalıdır.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Gönderimleriniz görülemiyor, bu yüzden susturulmuyor.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Yalnızca telsizin filtrelerinden geçen alınır.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Telsiz yanıt veriyor ve izleniyor.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Telsizin frekansı</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Alıcı adresi (Dosya veya DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Favori: listenin başında kalır</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Bu alıcıyı listeden kaldırır</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Herkese açık liste…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>KiwiSDR alıcılarının herkese açık listesini tarayıcınızda açar. Birini seçin, sayfasının adresini kopyalayın, sayfayı kapatın (bir yer kaplar) ve adresi buraya yapıştırın.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>KiwiSDR web sayfasının adresini olduğu gibi yapıştırın. Frekans NBMODES&apos;inkidir: telsiz yoksa bandı ana pencerede seçin.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Kullanılan ve favori alıcılar</translation>
     </message>
 </context>
 </TS>

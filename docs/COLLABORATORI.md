@@ -10,7 +10,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 
 | Nominativo | Nome | Ruolo | Voci |
 |---|---|---|---|
-| IK0NHT | Pierluigi (ex IU0DHV) | prove in aria, richieste sulla vista e sul doppio clic, segnalazioni del divisore, cambio di banda con la ExtIO dell'IC-7610 | 156, 405, 806 |
+| IK0NHT | Pierluigi (ex IU0DHV) | prove in aria, richieste sulla vista e sul doppio clic, segnalazioni del divisore, cambio di banda con la ExtIO dell'IC-7610, ascolto a banda larga a linguette | 156, 405, 806, 829 |
 | IK7FPV | Giuseppe | prove delle versioni di collaudo | — |
 | IW2DNI | Johan | prove con SunSDR e TCI, sorgente SDR TCI | 381 |
 | IZ7NLJ | Fabio | vista JTDX su schermi piccoli, grafica, colori delle decodifiche | 98, 335 |
@@ -28,13 +28,13 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IT9FTP | Giuseppe | QO-100 con up-converter, split libero, log del satellite | 300, 432 |
 | IZ8DSX | Luigi | registro con l'IC-9700 in split (12/12) | — |
 | IU5HIU | Simona | **prove e programmi su Linux**, parametri da riga di comando | 147 |
-| IC8FAX | Giacobbe | registri MSK144, vista MSHV che non torna a MSK144 (registro del 15/12), DX cluster col nominativo del profilo | 415, 792 |
+| IC8FAX | Giacobbe | registri MSK144, vista MSHV che non torna a MSK144 (registro del 15/12), DX cluster col nominativo del profilo, log in ordine di data e ora, carattere e impostazioni della finestra Telnet, spot automatico | 415, 792, 837, 838, 839 |
 | IU8RYQ | Claudio | QO-100 a 13 cm, offset con il segno sbagliato | 92 |
 | IU1DOF | Mario | registro sul motore sensibile e sul doppio NB, «Chi mi riceve» in tabella | 808 |
 | IK0CHU | Mauro | dimensione dei caratteri nelle finestre | — |
-| IK3BNO | Ermanno | divisore bloccato nella vista JTDX, Auto Seq in compatta | 405 |
+| IK3BNO | Emiliano | divisore bloccato nella vista JTDX, Auto Seq in compatta; «Colore su tutte le righe» acceso di serie (voce 847) | 405 |
 | IK5AEQ | Luca | MSK144 contro MSHV, chiamata split e TX CQ | 416, 420 |
-| IZ0BTV | Simone | richiesta di accendere e spegnere la radio dal programma | 413 |
+| IZ0BTV | Simone | richiesta di accendere e spegnere la radio dal programma; TX da riabilitare in Multi Answer | 413, 843 |
 | IK3JLT | Angelo | spettro sui monitor 4:3 | 426 |
 | IZ7AUH | Francesco | il CQ continua dopo la risposta con Auto Seq acceso; token e aggiornamenti automatici | 431, 454 |
 | IT9RWB | Carmelo | ritorno dei profili completi (CAT, audio e COM) per più radio, chiesto per primo il 15/12 | 437, 650 |
@@ -55,8 +55,12 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | CE3SX | Felipe | pulsante «Pulisci DX» in tutte le viste, pillole delle bande tolte che restavano (QO-100), linee e ora della cascata a scelta, Tx1 saltato che tornava dopo Esc | 655-658 |
 | IK6BFH | Paolino | elenco di chi ci riceve in tabella, con distanza, puntamento e livello di ricezione; azimut anche nel riquadro piccolo | 782, 808 |
 | IK4ICZ | — | cambio del modo accanto alla banda nella vista JTDX; Ricercati in grassetto e copiati in Frequenza RX | 793, 794 |
-| DD0VF | Steffen | filtro dei paesi: dopo il QSO si vedevano le stazioni escluse che chiamavano il DX appena lavorato | 803 |
+| DD0VF | Steffen | filtro dei paesi: dopo il QSO si vedevano le stazioni escluse che chiamavano il DX appena lavorato; data limite, anche futura, per gli utenti LoTW | 803, 827 |
 | IZ8ESX | Davide | Caccia W&P+ su stati USA e quadrati nuovi, con l'elenco di quelli cercati | 804 |
+| IK0XBX | Francesco | capitolo del manuale e scheda PDF su come collegare l'IC-7610 come SDR | 826 |
+| IW0QOX | Andrea | 73 al posto dell'RR73 in chiusura nella Multi Answer a più slot; ROS con più slot | 831 |
+| IC8AIK | Mario | scala della cascata coi segni RX e TX in alto, a scelta | 848 |
+| IK0XBX | Francesco | capitolo del manuale e scheda PDF su come collegare l'IC-7610 come SDR; scelta automatica del driver dell'IC-7610 | 826, 833 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 
@@ -65,7 +69,7 @@ Non sono tester: sono citati per il codice o per le idee prese dai loro programm
 - Base e modi digitali: K1JT, K9AN, G4WJS e il WSJT Development Group (WSJT-X); IU8LMC e 9H1SR (idee da Decodium); IV3NWV (SuperFox).
 - Programmi da cui vengono codice o idee: JTDX (UA3DJY e collaboratori), MSHV (LZ2HV), JTSkimmer (VE3NEA), WSJT-Z (SQ9FVE), F5UKW (idee della Caccia W&P+), JTDX-VU e mshv-macos-port (VU2CPL), DG2YCB, IZ6NNH, FSK441-PLUS (GW4WND), Club Log Universal Listener (IK2JUB), Linrad (SM5BSZ).
 - Filtri «ZAP» e «NB2» della riga Segnale (voce 467, solo idee, codice scritto per NBMODES): NB2 da WDSP (Warren Pratt, NR0V), con il «con e senza» di MSHV-IC8TEM (IC8TEM, su MSHV di LZ2HV) e la riparazione a predizione lineare come in UHSDR (Michael Wild, DL2FW); ZAP dallo ZAP del vecchio WSJT (K1JT e WSJT Development Group).
-- Idee per singole voci, codice scritto da capo: PA1HD (QO-100, voci 443 e 404), VU3EXH (voci 181, 185), F4NJU (voci 200-201), SQ5WBW (202), JK1VUZ (204), KF0OZX (211), WA1HCO (212), KK7GWY (153-154), F5VKV (T4), OZ9AAR (dal suo programma Q65Live: 777 fatta, 778-781 in lavorazione).
+- Idee per singole voci, codice scritto da capo: PA1HD (QO-100, voci 443, 404 e 818), VU3EXH (voci 181, 185), F4NJU (voci 200-201), SQ5WBW (202), JK1VUZ (204), KF0OZX (211), WA1HCO (212), KK7GWY (153-154), F5VKV (T4), OZ9AAR (dal suo programma Q65Live: 777 fatta, 778-781 in lavorazione).
 
 ## Non sono in questo elenco
 

@@ -8,7 +8,10 @@
 // Variabili d'ambiente: NBM_FINTA_RATE, NBM_FINTA_TIPO (tipo dei campioni), NBM_FINTA_CNT (cnt della callback, 0 = coppie),
 // NBM_FINTA_GUASTO (vedi enum), NBM_FINTA_NOME (1 = InitHW carica per nome per_nome.dll, che sta accanto), NBM_FINTA_ORDINE
 // (un ordine eseguito dal thread dei dati dopo 0,3 s: le DLL vere chiamano da thread loro), NBM_FINTA_LENTA (ms che ci mettono
-// InitHW e StopHW).
+// InitHW e StopHW). Voce 833: NBM_FINTA_NOME=2 carica per nome FTD3XX.dll, NBM_FINTA_MUTA=1 si apre ma non manda campioni.
+// Voce 813: NBM_FINTA_REGOLE (regolazioni: 1 = buone, 2 = senza fine e senza terminatore, 3 = errore a meta'),
+// NBM_FINTA_GUADAGNI (1 = attenuatore, guadagno e AGC; 2 = in piu' ogni lettura annuncia un cambio), NBM_FINTA_DICE (1 = OpenHW
+// manda come avviso quello che ha ricevuto prima di InitHW).
 // Un centro sotto i 100 Hz e' un ordine per la DLL (vedi enum) e non sposta la sintonia.
 #ifndef _WIN32_WINNT
 #define _WIN32_WINNT 0x0601
@@ -19,7 +22,7 @@
 
 #define FINTA_RF 7074000
 
-enum {GuastoInit = 1, GuastoOpen, GuastoStart, CrashInit, BloccoInit, BloccoStop, CrashStop};
+enum {GuastoInit = 1, GuastoOpen, GuastoStart, CrashInit, BloccoInit, BloccoStop, CrashStop, EsceInit};
 enum
 {
   OrdineRate = 1,            // campionamento doppio, blocco di un'altra lunghezza
@@ -31,7 +34,11 @@ enum
   OrdineFloat,               // campioni in virgola mobile da qui in poi
   OrdineScambio,             // I e Q scambiati da qui in poi, dichiarato con lo stato 116
   OrdineTimer,               // centro spostato di 5 kHz da un timer di Windows: serve il ciclo dei messaggi dell'ospite
-  OrdineBlocchi              // blocchi otto volte piu' lunghi di quelli detti in StartHW, come «Buffer Size» delle DLL SDRplay
+  OrdineBlocchi,             // blocchi otto volte piu' lunghi di quelli detti in StartHW, come «Buffer Size» delle DLL SDRplay
+  OrdineRegola,              // una regolazione cambia, dichiarata con lo stato 142
+  OrdineAtt,                 // attenuatore al massimo, stato 125
+  OrdineAgc,                 // AGC acceso, stato 140
+  OrdineMessaggi             // stati da 148 a 152, e poi una raffica
 };
 
 #define API(type) __declspec (dllexport) type __stdcall
@@ -42,7 +49,7 @@ static HANDLE thread;
 static HINSTANCE library;
 static HWND window;
 static int volatile rate = 96000, type = 3, running, lo = 7000000, dirty, swapped;
-static int guasto, cntOut, misaligned, order, slow;
+static int guasto, muta, cntOut, misaligned, order, slow;
 static int shift;                                               // Hz in piu' al prossimo StartHW, senza dirlo
 static int volatile longer = 1;                                 // blocchi piu' lunghi
 static int block;                                               // coppie per blocco nella tabella di adesso
@@ -67,6 +74,30 @@ __attribute__ ((used)) void * memset (void * to, int value, size_t n)
 #else
 #define CHECK_STACK() do {} while (0)
 #endif
+
+static int regola = 7, att = 2, agc;
+#ifndef FINTA_POVERA
+static int regole, guadagni, mgc = 1;
+#endif
+static char told[600];                                          // SDRInfo e SetSetting ricevute
+
+static void say (char const * s)
+{
+  unsigned i = 0;
+  while (told[i]) ++i;
+  while (*s && i < sizeof told - 1) told[i++] = *s++;
+}
+
+__attribute__ ((unused)) static void sayNumber (int v)
+{
+  char s[12];
+  int i = sizeof s - 1;
+  s[i] = 0;
+  if (v < 0) say ("-");
+  if (v < 0) v = -v;
+  do s[--i] = (char) ('0' + v % 10); while (v /= 10);
+  say (s + i);
+}
 
 static int number (char const * name, int other)
 {
@@ -153,6 +184,24 @@ static void obey (int hz)
     case OrdineScambio: swapped = 1; callback (-1, 116, 0, 0); break;
     case OrdineTimer: SetTimer (window, 1, 20, 0); break;
     case OrdineBlocchi: longer = 8; callback (-1, 100, 0, 0); break;
+    case OrdineRegola: ++regola; callback (-1, 142, 0, 0); break;
+    case OrdineAtt: att = 0; callback (-1, 125, 0, 0); break;
+    case OrdineAgc: agc = 1; callback (-1, 140, 0, 0); break;
+    case OrdineMessaggi:
+      {
+        char text[3] = "a";                                     // vale solo dentro la callback
+        int i;
+        for (i = 148; i <= 152; ++i)
+          {
+            text[0] = (char) ('a' + i - 148);
+            callback (-1, i, 0, text);
+          }
+        callback (-1, 150, 0, 0);
+        for (i = 0; i < 1000; ++i) callback (-1, 151, 0, text);
+        text[0] = 'z';
+        for (i = 0; i < 1000; ++i) callback (-1, 150, 0, text);
+      }
+      break;
     }
   dirty = 1;
 }
@@ -174,7 +223,7 @@ static DWORD WINAPI data (void * unused)
       n = block;
       while (running && sent + n <= (double) (t.QuadPart - t0.QuadPart) / (double) f.QuadPart * rate)
         {
-          callback (cntOut ? cntOut : n, 0, 0, table + phase * pairBytes ());
+          if (!muta) callback (cntOut ? cntOut : n, 0, 0, table + phase * pairBytes ());
           phase = (phase + n) % (rate / 1000);
           sent += n;
         }
@@ -243,6 +292,7 @@ API (unsigned char) InitHW (char * name, char * model, int * hwType)
   guasto = number ("NBM_FINTA_GUASTO", 0);
   if (guasto == GuastoInit) return 0;
   if (guasto == CrashInit) crash ();
+  if (guasto == EsceInit) ExitProcess (5);
   if (guasto == BloccoInit) Sleep (INFINITE);
   slow = number ("NBM_FINTA_LENTA", 0);
   Sleep (slow);
@@ -250,7 +300,9 @@ API (unsigned char) InitHW (char * name, char * model, int * hwType)
   type = number ("NBM_FINTA_TIPO", 3);
   cntOut = number ("NBM_FINTA_CNT", 0);
   order = number ("NBM_FINTA_ORDINE", 0);
-  if (number ("NBM_FINTA_NOME", 0) && !LoadLibraryW (L"per_nome.dll")) return 0;
+  if (number ("NBM_FINTA_NOME", 0) == 1 && !LoadLibraryW (L"per_nome.dll")) return 0;
+  if (number ("NBM_FINTA_NOME", 0) == 2 && !LoadLibraryW (L"FTD3XX.dll")) return 0;   // voce 833: la DLL di Icom
+  muta = number ("NBM_FINTA_MUTA", 0);
 #ifdef FINTA_POVERA
   if (vicina () != 32) return 0;
 #endif
@@ -266,7 +318,12 @@ API (unsigned char) InitHW (char * name, char * model, int * hwType)
   return 1;
 }
 
-API (unsigned char) OpenHW (void) {CHECK_STACK (); return guasto != GuastoOpen;}
+API (unsigned char) OpenHW (void)
+{
+  CHECK_STACK ();
+  if (number ("NBM_FINTA_DICE", 0)) callback (-1, 150, 0, told);
+  return guasto != GuastoOpen;
+}
 API (int) StartHW (long hz) {CHECK_STACK (); return start ((int) hz);}
 
 API (void) StopHW (void)
@@ -303,6 +360,97 @@ static void move (int hz)                                       // la finestra n
   dirty = 1;
   callback (-1, 101, 0, 0);
 }
+
+// voce 813
+API (void) ExtIoSDRInfo (int info, int value, void * data)
+{
+  CHECK_STACK ();
+  (void) data;
+  say (value ? "?" : "i");
+  sayNumber (info);
+  say (" ");
+}
+static char const identifier[] = "Finta 813";
+API (void) ExtIoSetSetting (int i, char const * value)
+{
+  CHECK_STACK ();
+  sayNumber (i);
+  say ("=");
+  if (i < 2) say (value);
+  else if ((unsigned char) value[0] == 0xff && !value[1]) say ("ff");
+  say (" ");
+  if (i == 1) for (regola = 0; *value >= '0' && *value <= '9'; ++value) regola = 10 * regola + *value - '0';
+}
+API (int) ExtIoGetSetting (int i, char * description, char * value)
+{
+  int k;
+  CHECK_STACK ();
+  if (!i) regole = number ("NBM_FINTA_REGOLE", 0);
+  if (!regole || (regole != 2 && i > (regole == 4 ? 4 : 3))) return 1;
+  if (regole == 3 && i == 2) crash ();
+  description[0] = 'd';
+  description[1] = 0;
+  if (regole == 2)
+    {
+      for (k = 0; k < 1500; ++k) value[k] = description[k] = 'x';   // e nessuno zero in fondo
+      return 0;
+    }
+  switch (i)
+    {
+    case 0: for (k = 0; k < (int) sizeof identifier; ++k) value[k] = identifier[k]; break;
+    case 1:
+      value[0] = (char) ('0' + regola / 10);
+      value[1] = (char) ('0' + regola % 10);
+      value[2] = 0;
+      break;
+    case 2: value[0] = (char) 0xff; value[1] = 0; break;
+    case 3: value[0] = 0; break;
+    case 4:                                                      // l'alimentazione dell'antenna, accesa
+      for (k = 0; "Bias-T enable"[k]; ++k) description[k] = "Bias-T enable"[k];
+      description[k] = 0;
+      value[0] = '1';
+      value[1] = 0;
+      break;
+    }
+  return 0;
+}
+
+static float const atts[] = {-20, -10, 0, 10}, mgcs[] = {0, 14.5f, 29.7f};
+API (int) GetAttenuators (int i, float * db)
+{
+  CHECK_STACK ();
+  if (!i) guadagni = number ("NBM_FINTA_GUADAGNI", 0);
+  if (guadagni == 2) callback (-1, 125, 0, 0);
+  if (!guadagni || i > 3) return 1;
+  *db = atts[i];
+  return 0;
+}
+API (int) GetActualAttIdx (void) {return att;}
+API (int) SetAttenuator (int i)
+{
+  if (i < 0 || i > 2) return 1;                                 // il preamplificatore lo rifiuta
+  att = i;
+  return 0;
+}
+API (int) ExtIoGetMGCs (int i, float * db)
+{
+  if (!guadagni || i > 2) return 1;
+  *db = mgcs[i];
+  return 0;
+}
+API (int) ExtIoGetActualMgcIdx (void) {return mgc;}
+API (int) ExtIoSetMGC (int i) {mgc = i; return 0;}
+API (int) ExtIoGetAGCs (int i, char * text)
+{
+  static char const names[2][8] = {"Manuale", "Lento"};
+  int k;
+  if (!guadagni || i > 1) return 1;
+  for (k = 0; k < 8; ++k) text[k] = names[i][k];
+  return 0;
+}
+API (int) ExtIoGetActualAGCidx (void) {return agc;}
+API (int) ExtIoSetAGC (int i) {agc = i; return 0;}
+API (int) ExtIoShowMGC (int i) {return !i;}
 API (void) ShowGUI (void) {move (3000);}
 API (void) HideGUI (void) {move (-3000);}
 

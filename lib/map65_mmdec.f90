@@ -9,7 +9,7 @@ module map65_mmdec_mod
 contains
 
 subroutine map65_mmdec(nutc,id2,nqd,ntrperiod, nsubmode,nfa,nfb,nfqso,   &
-     ntol,newdat,nagain,max_drift,ndepth,mycall,hiscall,hisgrid)
+     ntol,newdat,nagain,max_drift,ndepth,mycall,hiscall,hisgrid,narrow)
 
   use prog_args
   use timer_module, only: timer
@@ -24,6 +24,7 @@ subroutine map65_mmdec(nutc,id2,nqd,ntrperiod, nsubmode,nfa,nfb,nfqso,   &
     integer nutc,nqd,ntrperiod,nsubmode,nfa,nfb,nfqso,ntol
     integer newdat,nagain,max_drift,ndepth,navg0,ncontest
     integer nqsoprogress,ntr0
+    logical, intent(in), optional :: narrow   !voce 822: solo le larghezze strette (secondo giro di QMAP)
     real emedelay
 !  type(params_block) :: params
   character(len=12) :: mycall, hiscall
@@ -51,6 +52,9 @@ subroutine map65_mmdec(nutc,id2,nqd,ntrperiod, nsubmode,nfa,nfb,nfqso,   &
   emedelay=2.5
 !  ntrperiod=60
 
+  call my_q65%initialize()
+  my_q65%state%narrow_only=.false.
+  if(present(narrow)) my_q65%state%narrow_only=narrow
   call timer('dec_q65 ',0)
   call my_q65%decode(q65_decoded,id2,nqd,nutc,ntrperiod,nsubmode,nfqso,       &
        ntol,ndepth,nfa,nfb,lclearave,single_decode,lagain,max_drift,lnewdat,  &

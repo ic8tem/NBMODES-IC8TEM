@@ -7,12 +7,19 @@
 #define NBM_PING_DISPLAY_HPP
 
 #include "NbmPingDisplayKeys.hpp"   // IC8TEM-Claude (18/12, voce 491)
+#include <QSpinBox>
+#include <QPushButton>
+#include <QLabel>
 #include <functional>
+#include <QCheckBox>
 #include <QByteArray>
 #include <QElapsedTimer>
 #include <QImage>
+#include <QLabel>
 #include <QList>
 #include <QPointer>
+#include <QPushButton>
+#include <QSpinBox>
 #include <QVector>
 #include <QSize>
 #include <QWidget>
@@ -44,6 +51,7 @@ namespace nbm
     QString message;
     bool picked {false};  // trovata con il clic
     bool realTime {false};  // IC8TEM-Claude (17/12, voce 473): riga di mskrtd in tempo reale (fastSink)
+    bool mobile {false};    // IC8TEM-Claude (29/12, voce 828): riga in piu' della fase mobile: non ferma le altre letture del ping
   };
 
   struct PingPeriod
@@ -92,7 +100,7 @@ namespace nbm
     // senza aspettare il periodo dopo, che da un file non arriva; il display resta com'e'
     void finishPeriod ();
     // riga di mskrtd "(i6,i4,f5.1,i5,a4,a37)"
-    void addDecodeLine (QString const& line, bool picked = false, bool realTime = false);   // realTime: voce 473
+    void addDecodeLine (QString const& line, bool picked = false, bool realTime = false, bool mobile = false);   // realTime: voce 473; mobile: voce 828
     void addDecode (PingDecode d);
     // IC8TEM-Claude (16/12, voce 447 A3): libera i due periodi (display del secondo canale chiuso). Mai sul display
     // principale: i suoi campioni vanno a MSHV con periodCompleted anche quando non si vede
@@ -148,6 +156,22 @@ namespace nbm
     // della riga bianca, ZAP e NB2; poi la riga del modo con Decodifica tutto, Tempo reale, TX e livello audio
     void setEmbedded (bool on);
     bool embedded () const {return embedded_;}
+    // IC8TEM-Claude (29/12, voce 815): i comandi del modo nella riga «TX:», per copiarli nelle viste dove il display non sta
+    // nella finestra. Valgono adesso se il modo non li nasconde (updateFskBox, updateMskAlso), anche col display chiuso
+    static int constexpr modeCommandCount {10};
+    QWidget * modeCommand (int i) const
+    {
+      QWidget * const all[] {fskThreshold_, fskPartial_, fskEngineN_, skedBtn_, skedMin_, fskNoClicks_, sLimitSpin_, mskAlso_, decodeAll_, live_};
+      return i >= 0 && i < modeCommandCount ? all[i] : nullptr;
+    }
+    QString modeCommandLabel (int i) const {return i == 0 ? tr ("Threshold") : i == 6 && sLimitLab_ ? sLimitLab_->text () : QString {};}
+    bool modeCommandApplies (int i) const
+    {
+      auto * w = modeCommand (i);
+      for (auto * p = w; p && p != status_; p = p->parentWidget ())
+        if (p->testAttribute (Qt::WA_WState_ExplicitShowHide) && p->isHidden ()) return false;
+      return w;
+    }
     // IC8TEM-Claude (9/12, voce 95): altezza di ciascuno dei due pannelli dentro la finestra (2D; 1D = il doppio).
     // La sceglie la finestra principale dalla sua altezza (nbm::mshvMsPanelHeight)
     void setEmbeddedPanelHeight (int h);

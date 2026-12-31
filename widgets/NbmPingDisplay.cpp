@@ -2,6 +2,7 @@
 #include "widgets/NbmAddressedToMe.hpp"
 #include "NbmMenuTips.hpp"
 #include "NbmPingDisplay.hpp"
+#include "NbmMskMobile.hpp"   // voce 828
 #include "lib/nbm_pingfeatures.hpp"
 #include "NbmFsk441Rx.hpp"   // IC8TEM-Claude (11/12, voce 178): tipo del ping
 #include "NbmNetLearn.hpp"
@@ -746,7 +747,7 @@ namespace nbm
           s->setRange (0, 100);
           s->setValue (value);
           s->setToolTip (tip);
-          s->setMinimumHeight (40);   // voce 406: la colonna si abbassa sulle finestre basse
+          s->setMinimumHeight (24);   // voce 406: la colonna si abbassa sulle finestre basse (voce 819: 40 copriva i pulsanti sotto)
           connect (s, &QSlider::valueChanged, this, [this, s, key, target] (int x) {
               *target = x;
               // voce 461 (secondo giro): trascinando non si riscrive l'.ini a ogni passo, si salva al rilascio
@@ -978,13 +979,13 @@ namespace nbm
         connect (fskPartial_, &QPushButton::toggled, this, changed);
         // IC8TEM-Claude (11/12, voce 210, IC8TEM: «magari questo motore lo chiami in altro modo mettendo una lettera nelle
         // parentesi»): secondo motore FSK441 accanto a quello di MSHV; le righe trovate solo da lui portano «(N)».
-        // Solo FSK441, spento di serie finche' IC8TEM non l'ha provato in aria
+        // Solo FSK441; acceso di serie dalla voce 898 (30/12)
         // 11/12, IC8TEM: «mettimi un tickbox per secondo decoder opzionale per FSK441»: casella (non piu' il pulsante
         // «N»), stessa chiave della casella in Impostazioni › Generale (NBM/Fsk441MotoreN)
         fskEngineN_ = new QCheckBox {tr ("2nd decoder (N)"), fskBox_};
         fskEngineN_->setObjectName ("nbmFskEngineN");
         fskEngineN_->setChecked (false);
-        fskEngineN_->setToolTip (tr ("Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard."));
+        fskEngineN_->setToolTip (tr ("Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard."));
         fh->addWidget (fskEngineN_);
         connect (fskEngineN_, &QCheckBox::toggled, this, [this] (bool on) {Q_EMIT fskEngineNChanged (on);});
         // IC8TEM-Claude (11/12, voce 178, proposta 8, IC8TEM: «Sked: 1st/2nd fissati per tutto lo sked; fine sked a tempo»)
@@ -1178,7 +1179,7 @@ namespace nbm
         if (picks >= 4) break;
         p.autoZones << PingPeriod::Auto {c.seg.t0, c.seg.t1, c.cls, c.prob, c.z, false};
         bool decoded = false;
-        for (auto const& d : p.decodes) decoded = decoded || (d.t > c.seg.t0 - 0.5 && d.t < c.seg.t1 + 0.5);
+        for (auto const& d : p.decodes) decoded = decoded || (!d.mobile && d.t > c.seg.t0 - 0.5 && d.t < c.seg.t1 + 0.5);   // mobile: voce 828
         if (decoded) continue;
         p.autoZones.last ().picked = true;
         ++picks;
@@ -1201,11 +1202,11 @@ namespace nbm
   void PingDisplay::addDecode (PingDecode d)
   {
     auto & per = (current_.utc == d.utc || previous_.utc != d.utc) ? current_ : previous_;
-    for (auto const& e : per.decodes)
-      if (e.message == d.message && std::fabs (e.t - d.t) < 0.3) return;
-    d.number = per.decodes.size () + 1;
+    int const at = mskmobile::place (per.decodes, d);   // voce 828: prende il posto di una riga della fase mobile
+    if (at == -2) return;
+    d.number = at >= 0 ? per.decodes[at].number : per.decodes.size () + 1;
     if (!d.durationMs) d.durationMs = pingDurationMs (per, d.t);
-    per.decodes << d;
+    if (at >= 0) per.decodes[at] = d; else per.decodes << d;
     refreshList ();
     zoom_->update ();
     full_->update ();
@@ -1432,7 +1433,7 @@ namespace nbm
       {
         if (g.t1 > now - 0.3) continue;   // ping ancora in corso
         bool decoded = false;
-        for (auto const& d : p.decodes) decoded = decoded || (d.t > g.t0 - 0.5 && d.t < g.t1 + 0.5);
+        for (auto const& d : p.decodes) decoded = decoded || (!d.mobile && d.t > g.t0 - 0.5 && d.t < g.t1 + 0.5);   // mobile: voce 828
         if (decoded) continue;
         LiveTry * lt = nullptr;
         for (auto & l : liveTried_) if (std::fabs (l.t0 - g.t0) < 0.3) lt = &l;
@@ -1832,7 +1833,7 @@ namespace nbm
     return (b - a + 1) * 10;
   }
 
-  void PingDisplay::addDecodeLine (QString const& line, bool picked, bool realTime)
+  void PingDisplay::addDecodeLine (QString const& line, bool picked, bool realTime, bool mobile)
   {
     // (i6,i4,f5.1,i5,a4,a37): utc, dB, t, DF, simbolo, messaggio
     QString const l = QString {line}.remove (QChar {0}).replace ('\n', ' ');
@@ -1844,14 +1845,15 @@ namespace nbm
     d.df = l.mid (15, 5).trimmed ().toInt ();
     d.message = l.mid (24).trimmed ();
     d.picked = picked;
-    d.realTime = realTime;
+    d.realTime = realTime && !mobile;   // voce 828: per la regola della voce 473 contano solo le righe del decoder di oggi
+    d.mobile = mobile;
     if (d.message.isEmpty ()) return;
     auto & per = (current_.utc == d.utc || previous_.utc != d.utc) ? current_ : previous_;
-    for (auto const& e : per.decodes)
-      if (e.message == d.message && std::fabs (e.t - d.t) < 0.3) return;
-    d.number = per.decodes.size () + 1;
+    int const at = mskmobile::place (per.decodes, d);   // voce 828: una riga di oggi prende il posto di quella mobile
+    if (at == -2) return;
+    d.number = at >= 0 ? per.decodes[at].number : per.decodes.size () + 1;
     d.durationMs = pingDurationMs (per, d.t);
-    per.decodes << d;
+    if (at >= 0) per.decodes[at] = d; else per.decodes << d;
     refreshList ();
     zoom_->update ();
     full_->update ();
@@ -1976,6 +1978,9 @@ namespace nbm
     // righe della doppia passata e dei clic sono gia' arrivate)
     if (!p.autoZones.isEmpty ())
       {
+        // la rete impara da quello che legge il decoder di oggi: le righe della fase mobile non contano (voce 828)
+        times.clear ();
+        for (auto const& d : p.decodes) if (!d.mobile) times << d.t;
         QList<nbm::N1Zone> zones;
         for (auto& z : p.autoZones)
           {

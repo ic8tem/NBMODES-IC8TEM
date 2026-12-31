@@ -36,7 +36,7 @@ void MainWindow::nbmWantedCollect (DecodedText const& d)
     }
   auto const msg = d.message ().trimmed ();
   if (nbm::wantedTargetBusy (msg, m_nbmWanted.target, m_config.my_callsign ())) m_nbmWanted.targetBusy = true;
-  if (msg.startsWith (QStringLiteral ("CQ ")) && !d.isLowConfidence ()) m_nbmWantedCands.push_back (d);
+  if (msg.startsWith (QStringLiteral ("CQ ")) && !d.isLowConfidence () && !nbmGridDoubtHolds (d)) m_nbmWantedCands.push_back (d);   // voce 840
 }
 
 // IC8TEM-Claude (28/12, voce 794, IK4ICZ: «ancora meglio farli slittare nella finestra RX»): la riga resta in Attivita' di

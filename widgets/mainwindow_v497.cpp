@@ -198,6 +198,25 @@ bool MainWindow::nbmRigModeFix ()
   return true;
 }
 
+// IC8TEM-Claude (29/12, voce 842, IK0NHT): QLog aveva messo la radio a 7077 in LSB; il clic su FT8 o FT4 cambiava solo la
+// finestra. Col modo «ceduto» Configuration::request_frequency rifiuta ogni richiesta, e il cambio di modo e' una
+// richiesta automatica: non riprende il controllo come fanno i pulsanti di banda (tryRequestNominalFrequencyChange).
+// Il clic e' una scelta dell'operatore: si riprende qui, prima del cambio, cosi' passa anche la frequenza di lavoro
+void MainWindow::nbmModeClickRigMode ()
+{
+  using namespace nbm::rigmode;
+  if (jttyDrainInProgress () || !m_config.is_transceiver_online ()) return;   // mai aprire il CAT da qui
+  Situation s;
+  s.catControlsMode = m_config.rig_mode_controlled ();
+  s.transmitting = nbmRigBusy ();
+  s.observed = rigMode (m_config.radio_mode_observed ());
+  s.wanted = rigMode (m_config.radio_mode_configured ());
+  if (!clickRestores (s, m_config.radio_mode_yielded ())) return;
+  bool const sent = m_config.prepare_radio_mode ();
+  LOG_INFO ("MODO RADIO: clic su un modo con la radio in " << name (s.observed).toStdString () << ": "
+            << name (s.wanted).toStdString () << (sent ? " mandato alla radio" : " non inviato (radio non pronta)"));
+}
+
 // modo rimandato dopo una TX fermata: si aspetta il PTT abbassato (al massimo 10 s), poi un solo invio
 void MainWindow::nbmRigModeRestoreAfterTx (int tries)
 {

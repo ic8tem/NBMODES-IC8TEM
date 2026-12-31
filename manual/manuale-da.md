@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Brugervejledning"
-subtitle: "Version 1.11.0 · december 2026"
+subtitle: "Version 1.18.0 · december 2026"
 lang: da
 toc-title: "Indhold"
 ---
@@ -25,6 +25,52 @@ Kort sagt får du i forhold til WSJT-X:
 Vejledningen åbnes også inde i programmet: **Hjælp › NBMODES-manual…** viser et vindue med klikbar indholdsfortegnelse, søgning (Ctrl+F) og knappen **Åbn PDF** til udskrift.
 
 > **Om navnene.** I vejledningen er kommandoerne skrevet, som de vises på dansk: *Menu › Undermenu › Punkt*. På et andet sprog ændres navnene, men placeringen er den samme. Fra 1.11.0 er der én enkelt menu, **☰**, i alle visninger (også **Ctrl+Shift+M**): *Fil › …* betyder *☰ › Fil › …*.
+
+# Nyt i 1.18.0
+
+## QSO'er og dekodning
+
+- **Multi Answer, TX der blev ved med at være slukket** (IZ0BTV, Simone): i tre tilfælde går NBMODES nu selv tilbage til CQ. Loggen fortæller, hvorfor TX blev slukket.
+- **Multi Answer med flere slots** (IW0QOX, Andrea): stationer, der allerede har afsluttet QSO'en, får 73, ikke endnu en RR73.
+- **Tvivlsom lokator:** i FT8 og FT4 viser et «⚠»-mærke en lokator, der ligger langt fra kaldesignalets land. Linjen bliver, men den tæller ikke som et nyt felt.
+- **MSK144:** et ekstra forsøg på pings, hvor signalets fase flytter sig. Det lægges oven i den tidligere dekoder uden at ændre den.
+- **FT8, færre forkerte rapporter:** dem, dekoderen tog med fra den forrige periode, er væk.
+- **Hound-advarsel:** en besked siger til, hvis Hound eller SuperHound er slået til på den normale FT8-kaldefrekvens.
+- **Kaldesignal og lokator uden CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» vises ikke længere som Japan; landet følger kaldesignalet.
+
+## Vinduer
+
+- **Vinduer, der tilpasser sig bedre:** samme størrelse giver altid samme udseende, og knapperne bliver smallere i stedet for at gå ud over kanten.
+- **De samme kommandoer i alle visninger.** Dem, der hører til én mode, vises kun i den mode.
+- **Tæller for QSO'er og felter** for den mode, der bruges.
+- **Log-vinduet sorteret efter dato og tid** (IC8FAX).
+- **Farve på alle linjer** (IK3BNO, Emiliano): slået til som standard, og én gang også for dem der opdaterer.
+- **Vandfald med skalaen øverst** (IC8AIK, Mario): valgfrit, i knappen for linjer og tid i spektret.
+- **Mørke temaer:** den grønne farve for «allerede kørt» er mørkere, og teksten kan læses.
+
+## Radio og SDR
+
+- **Klik på moden** (IK0NHT, Pierluigi): sætter radioen tilbage i datamode, hvis et andet program har efterladt den i LSB eller CW.
+- **IC-7610 som SDR** (IK0XBX): ét punkt, «IC-7610 (automatisk)», finder selv den rigtige vej.
+- **KiwiSDR og SDR på netværk:** indsæt adressen på websiden; de senest brugte modtagere og favoritterne gemmes.
+- **MAP65 og QMAP med flere modtagere:** RTL-SDR, Airspy, HackRF, SoapySDR og HPSDR, også med to antenner. Linrad virker som før. De følger radioen, også når SDR'en sidder på dens MF-udgang.
+- **Bredbånd i faner** (IK0NHT): HF og 50 MHz, VHF med transverter, MAP65 og QMAP, hver med sine egne kanaler.
+- **MSKMAP, eksperimentelt:** et separat program, der dekoder MSK144 over hele SDR'ens bredde.
+- **Profiler** (DK5EW): kaldesignal og lokator er allerede udfyldt, og en knap laver profilen til en anden radio.
+
+## Netværk og log
+
+- **LiveCQ af N6NU:** du kan sende dine dekodninger og læse andres. Slået fra som standard.
+- **DX cluster** (IC8FAX): valgfri skrifttype, indstillinger i samme vindue, automatisk spot af hver QSO (slået fra som standard).
+- **LoTW** (DD0VF, Steffen): en slutdato efter eget valg, og valgmulighederne kan også åbnes fra Filtre.
+- **QRZ og Club Log** (IU8MHG, Gianni): mellemrum, der kopieres med nøglen, fjernes, og nøglen kan skrives igen fra menuen.
+- **Import af QSO'er fra Log4OM og CQRLOG:** frekvens, dag og tid er rigtige. Har du allerede importeret fra CQRLOG eller en anden SQLite-log, så slet de QSO'er før en ny import, ellers står de dobbelt.
+
+## Lettere
+
+- Den timelige lagring af CALL3.TXT går fra cirka 3,5 til 0,3 sekunder. Kommandopanelet måles ikke længere op igen ved hver start og slutning på TX. Uden for FT8 og FT4 frigøres der cirka 50 MB.
+
+Disse funktioner er testet på en pc, endnu ikke i luften. Hvis du bruger dem, så fortæl os, hvordan det gik.
 
 # Nyt i 1.11.0
 
@@ -371,6 +417,47 @@ A priori-dekodninger (mærket a1…a9, q1…q3) er de svageste, men også de mes
 
 Fra 50 MHz og op er filteret slået fra som standard (feltet «Også fra 50 MHz»). Benchmark-vinduet viser statistik og lader dig vise tilbageholdte linjer i hånden (mærket **[MAN]**, sendes aldrig til den automatiske sekvens) eller stole på en afsender i sessionen.
 
+### Sådan virker det, trin for trin
+
+En FT8- eller FT4-besked har 77 bit: 29 til det første kaldesignal, 29 til det andet og 19 til resten (rapport, lokator, RR73 og beskedtype). Senderen tilføjer 14 kontrolbit og 83 korrektionsbit: 174 i alt. Dekoderen arbejder sådan:
+
+1. Først prøver den uden hjælp. Lykkes det, kommer linjen uden mærke.
+2. Hvis ikke, antager den en del af beskeden, for eksempel de to kaldesignaler, som om den var modtaget perfekt, og leder kun efter resten.
+3. Den kontrollerer resultatet: det skal passe med signalet og med de 14 kontrolbit. Ellers kommer der intet. Kontrollen kan dog tage fejl: tilfældigt slipper ét af 16.384 forsøg igennem, og der er mange forsøg. Derfra kommer de falske linjer.
+4. Består den kontrollen, kommer linjen med mærket for den brugte hjælp.
+
+| AP | Antagne bit | Bit at læse |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | ingen: den kontrollerer kun, om beskeden er der |
+
+Ifølge WSJT-X' forfattere giver AP op til 4 dB, med lidt flere falske dekodninger. **a7** og **a8** arbejder anderledes: de sammenligner signalet med en liste af hele beskeder og beholder den, der ligner mest.
+
+### Hvilken hjælp den prøver på hvert tidspunkt i QSO'en
+
+Det afhænger af den valgte besked (Tx1…Tx6), for den fortæller dekoderen, hvilket svar du kan vente:
+
+| Valgt besked | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 og a6 kræver DX-kaldesignalet i sit felt. a7, a8 og a9 har egne regler, som står i tabellen over mærker.
+
+### Når AP ikke kan hjælpe
+
+- **DX-feltet er tomt eller forkert.** Tomt: a3…a6 prøves ikke. Forkert: dekoderen leder efter den forkerte station, og en falsk linje ville bære netop det kaldesignal. Ryd feltet, når QSO'en er slut.
+- **Langt fra din frekvens.** a3…a6 søges kun nær din RX-frekvens (i FT8 også TX): har DX flyttet sig, så flyt med.
+- **Aktiver AP er slået fra**, eller sammensatte kaldesignaler: med WSJT-X-dekoderen prøves noget af hjælpen ikke.
+
+### Sådan bedømmer du en AP-linje
+
+Se på den **læste** del, ikke den antagne: i «IC8TEM K1ABC R-15 a3» har dekoderen kun læst «R-15». Stol på den, hvis stationen var der i forvejen med lignende frekvens og DT, og hvis beskeden er den, du venter på det sted i QSO'en. Vær i tvivl ved et kaldesignal, du aldrig har hørt, en lokator, der ikke passer til landet, eller en mærkelig DT. Vent en periode mere, hvis du tvivler: en ægte besked gentages som regel, en falsk næsten aldrig.
+
 ### Hvad hvert mærke betyder
 
 Mærket fortæller, **hvad dekoderen har taget for givet**: den del af beskeden har den ikke læst fra signalet, den har antaget den. Resten (de «???») har den virkelig læst. Jo flere dele der tages for givet, jo flere svage signaler kommer frem, men jo lettere bliver linjen forkert.
@@ -425,7 +512,7 @@ Farverne følger JTDX: **farven gælder altid hele linjen**.
 - **Teksten** viser beskedtypen: CQ i sort, beskeder til dig i rødt og fed, linjer fra din DX med andre i gråt.
 - **Baggrunden** viser, hvad der er nyt: DXCC, locatorfelt, præfiks, kaldesignal, også «på båndet» eller «i båndgruppen».
 - **Allerede kørt**: gennemstreget.
-- Farver bruges kun til linjer, der skal køres (CQ, 73, den der kalder dig), for at undgå en «harlekin»-effekt.
+- Farver bruges på alle linjer, også rapporter, RRR og RR73.
 
 Prioriteten og farverne ændres i **Indstillinger › Farver**, for alle bånd eller pr. gruppe (HF, VHF, UHF, Up).
 
@@ -762,6 +849,6 @@ En særlig tak til **betatesterne**:
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK
 
 og til alle de radioamatører, der prøver testversionerne og sender deres logge.

@@ -90,6 +90,16 @@ namespace nbm
       return msgParts.contains (QStringLiteral ("RR73"));
     }
 
+    // voce 843: due messaggi «LUI IO ...» di fila a stazioni diverse. L'RR73 subito dopo l'RR73 a un altro (Multi Answer: chi
+    // ripete R+rapporto) e' il primo per questa stazione: non lo sembrava, il QSO non andava nel log e la MA si fermava
+    inline bool otherPartner (QStringList const& before, QStringList const& now)
+    {
+      if (before.size () < 3 || now.size () < 3) return false;
+      auto const base = [] (QString call) {return Radio::base_callsign (call.remove ('<').remove ('>'));};
+      auto const a = base (before[0]), b = base (now[0]);
+      return !a.isEmpty () && !b.isEmpty () && a != b && base (before[1]) == base (now[1]);
+    }
+
     // cosa fa guiUpdate quando parte un messaggio di fine QSO (il blocco «firstRepeat || m_sentFirst73 ||
     // (is_73 && CALLING)» di WSJT-X; i rami Upstream e CeaseTx sono quelli di prima, senza cambiamenti)
     enum class EndLog

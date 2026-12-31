@@ -17,12 +17,13 @@ name: NBMODES-IC8TEM macOS
 
 on:
   push:
-    branches: [macos-pacchetti]
+    # prova-distribuzioni (29/12, voce 816): ramo di prova dei pacchetti nuovi, con la versione 1.18.0-prova
+    branches: [macos-pacchetti, prova-distribuzioni]
   workflow_dispatch:
     inputs:
       version:
         description: "versione mostrata dal programma (es. 1.9.0)"
-        default: "1.17.0"
+        default: "1.18.0"
       hamlib_branch:
         description: "ramo/etichetta di Hamlib"
         default: "4.7.2"
@@ -32,6 +33,8 @@ permissions:
 
 jobs:
   macos:
+    # voce 816: sul ramo di prova «[salta X]» nel messaggio del commit non rifa' un flusso gia' buono
+    if: ${{ (github.ref_name != 'prova-distribuzioni' || !contains(github.event.head_commit.message, '[salta macos]')) }}
     strategy:
       fail-fast: false
       matrix:
@@ -46,7 +49,7 @@ jobs:
     # senza cache la Qt si compila da sorgente: sul runner Intel ci vuole parecchio (vedi build-macos.yml)
     timeout-minutes: 360
     env:
-      NBM_VERSION: ${{ inputs.version || '1.17.0' }}
+      NBM_VERSION: ${{ inputs.version || (github.ref_name == 'prova-distribuzioni' && '1.18.0-prova') || '1.18.0' }}
       HAMLIB_BRANCH: ${{ inputs.hamlib_branch || '4.7.2' }}
       ARCH: ${{ matrix.arch }}
       RUNNER: ${{ matrix.runner }}
@@ -334,6 +337,7 @@ jobs:
           # senza MAP65 ci si ferma; senza QMAP il pacchetto esce lo stesso (interruttore, oppure ripiego di compila-qmap.sh)
           [ -x "$APP/Contents/MacOS/map65" ] || { echo "::error::manca map65 nel bundle"; exit 1; }
           [ -x "$APP/Contents/MacOS/qmap" ] || echo "::warning::bundle senza QMAP"
+          [ -x "$APP/Contents/MacOS/mskmap" ] || { echo "::error::manca mskmap nel bundle"; exit 1; }   # voce 820
           echo "app=$APP" >> "$GITHUB_OUTPUT"
 
       - name: Librerie dentro il bundle (script di WSJT-X)
@@ -511,6 +515,37 @@ jobs:
         with:
           name: nbmodes-ic8tem-macos-${{ matrix.arch }}
           path: out/*
+          if-no-files-found: error
+
+      # IC8TEM-Claude (29/12, voce 816, IC8TEM: «per la 1.18 voglio queste distribuzioni»): la stessa app firmata anche in
+      # zip, per chi non vuole il .dmg. ditto e non zip: tiene collegamenti, permessi e firma. Si riapre e si controlla
+      # prima di caricarlo; il .dmg e' gia' al sicuro
+      - name: Zip dell'app (voce 816)
+        id: appzip
+        if: ${{ !cancelled() && steps.dmg.outcome == 'success' }}
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          Z="${RUNNER_TEMP}/zip"; E="${RUNNER_TEMP}/zip-riaperto"
+          rm -rf "$Z" "$E" && mkdir -p "$Z" "$E" zip
+          ditto "${{ steps.stage.outputs.app }}" "$Z/${APP_NAME}.app"
+          # stesse istruzioni del .dmg, che pero' parlano di un disco
+          sed -e 's/non da questo disco/non dalla cartella dello zip/' -e 's/not from this disk/not from the unzipped folder/' \
+            -e 's/il \.dmg/lo zip/' -e 's/the \.dmg/the zip/' "${RUNNER_TEMP}/dmg/LEGGIMI PRIMA - READ ME FIRST.txt" \
+            > "$Z/LEGGIMI PRIMA - READ ME FIRST.txt"
+          ZIP="zip/${APP_NAME}-${NBM_VERSION}-macos-${ARCH}-app.zip"
+          ditto -c -k --sequesterRsrc "$Z" "$ZIP"
+          ditto -x -k "$ZIP" "$E"
+          codesign --verify --deep --strict --verbose=2 "$E/${APP_NAME}.app"
+          NBM_SOLO_DECODER=1 bash .github/scripts/prova-pacchetto.sh "$E/${APP_NAME}.app/Contents/MacOS" 12
+          rm -rf "$Z" "$E"
+          ls -l zip
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.appzip.outcome == 'success' }}
+        with:
+          name: nbmodes-ic8tem-macos-${{ matrix.arch }}-app
+          path: zip/*.zip
           if-no-files-found: error
 
       # controllo dopo il caricamento: se fallisce il .dmg resta comunque negli artefatti per le prove

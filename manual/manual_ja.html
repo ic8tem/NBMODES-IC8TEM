@@ -20,236 +20,250 @@ div.indice { background-color: #f6f8fb; }
 <body>
 <a name="inizio"></a>
 <p class="titolo">NBMODES-IC8TEM — ユーザーマニュアル</p>
-<p class="sottotitolo">バージョン 1.11.0 · 2026年12月</p>
+<p class="sottotitolo">バージョン 1.18.0 · 2026年12月</p>
 <div class="indice">
 <ul>
 <li><a href="#nbmodes-" id="toc-nbmodes-"><span
 class="toc-section-number">1</span> NBMODES とは</a></li>
 <li><a href="#section" id="toc-section"><span
-class="toc-section-number">2</span> 1.11.0 の新機能</a>
+class="toc-section-number">2</span> 1.18.0 の新機能</a>
 <ul>
+<li><a href="#qso-" id="toc-qso-"><span
+class="toc-section-number">2.1</span> QSO とデコード</a></li>
 <li><a href="#section-1" id="toc-section-1"><span
-class="toc-section-number">2.1</span> 1.11.0
-への移行方法(最初に読んでください)</a></li>
+class="toc-section-number">2.2</span> ウィンドウ</a></li>
+<li><a href="#sdr" id="toc-sdr"><span
+class="toc-section-number">2.3</span> 無線機と SDR</a></li>
 <li><a href="#section-2" id="toc-section-2"><span
-class="toc-section-number">2.2</span> ☰ メニューを 1
-つに、メニューのツールチップ</a></li>
+class="toc-section-number">2.4</span> ネットワークとログ</a></li>
 <li><a href="#section-3" id="toc-section-3"><span
-class="toc-section-number">2.3</span> 表示:
+class="toc-section-number">2.5</span> 軽くなりました</a></li>
+</ul></li>
+<li><a href="#section-4" id="toc-section-4"><span
+class="toc-section-number">3</span> 1.11.0 の新機能</a>
+<ul>
+<li><a href="#section-5" id="toc-section-5"><span
+class="toc-section-number">3.1</span> 1.11.0
+への移行方法(最初に読んでください)</a></li>
+<li><a href="#section-6" id="toc-section-6"><span
+class="toc-section-number">3.2</span> ☰ メニューを 1
+つに、メニューのツールチップ</a></li>
+<li><a href="#section-7" id="toc-section-7"><span
+class="toc-section-number">3.3</span> 表示:
 どこでも同じコマンド</a></li>
 <li><a href="#foxhoundsuperfoxsuperhound"
 id="toc-foxhoundsuperfoxsuperhound"><span
-class="toc-section-number">2.4</span> どの表示でも
+class="toc-section-number">3.4</span> どの表示でも
 Fox、Hound、SuperFox、SuperHound</a></li>
 <li><a href="#bypass" id="toc-bypass"><span
-class="toc-section-number">2.5</span>
+class="toc-section-number">3.5</span>
 フィルター、Bypass、ハイライト、赤い行</a></li>
 <li><a href="#jtdx-" id="toc-jtdx-"><span
-class="toc-section-number">2.6</span> JTDX
+class="toc-section-number">3.6</span> JTDX
 からのより完全なインポート</a></li>
-<li><a href="#section-4" id="toc-section-4"><span
-class="toc-section-number">2.7</span> デコード</a></li>
+<li><a href="#section-8" id="toc-section-8"><span
+class="toc-section-number">3.7</span> デコード</a></li>
 <li><a href="#cat" id="toc-cat"><span
-class="toc-section-number">2.8</span> 無線機と CAT</a></li>
-<li><a href="#section-5" id="toc-section-5"><span
-class="toc-section-number">2.9</span> ログ</a></li>
+class="toc-section-number">3.8</span> 無線機と CAT</a></li>
+<li><a href="#section-9" id="toc-section-9"><span
+class="toc-section-number">3.9</span> ログ</a></li>
 <li><a href="#sdrcluster" id="toc-sdrcluster"><span
-class="toc-section-number">2.10</span>
+class="toc-section-number">3.10</span>
 SDR、広帯域受信、cluster、航空機</a></li>
 <li><a href="#station" id="toc-station"><span
-class="toc-section-number">2.11</span>
+class="toc-section-number">3.11</span>
 ローテーターと「Station」ウィンドウ</a></li>
 <li><a href="#mshv-" id="toc-mshv-"><span
-class="toc-section-number">2.12</span> MSHV と同じマクロ</a></li>
+class="toc-section-number">3.12</span> MSHV と同じマクロ</a></li>
 <li><a href="#ram--pc-" id="toc-ram--pc-"><span
-class="toc-section-number">2.13</span> RAM の少ない PC
+class="toc-section-number">3.13</span> RAM の少ない PC
 でのメモリー</a></li>
-<li><a href="#section-6" id="toc-section-6"><span
-class="toc-section-number">2.14</span> 終了、フリーズ、ログ</a></li>
-<li><a href="#section-7" id="toc-section-7"><span
-class="toc-section-number">2.15</span>
-より安全なアップデートと保存ファイル</a></li>
-<li><a href="#section-8" id="toc-section-8"><span
-class="toc-section-number">2.16</span> 1.11.0 の最後の追加</a></li>
-<li><a href="#section-9" id="toc-section-9"><span
-class="toc-section-number">2.17</span> 感謝</a></li>
-</ul></li>
 <li><a href="#section-10" id="toc-section-10"><span
-class="toc-section-number">3</span> 1.5.0 の新機能</a></li>
+class="toc-section-number">3.14</span> 終了、フリーズ、ログ</a></li>
 <li><a href="#section-11" id="toc-section-11"><span
-class="toc-section-number">4</span> 1.4.1 と 1.4.2 の新機能</a></li>
+class="toc-section-number">3.15</span>
+より安全なアップデートと保存ファイル</a></li>
 <li><a href="#section-12" id="toc-section-12"><span
-class="toc-section-number">5</span> インストールと初回起動</a>
-<ul>
+class="toc-section-number">3.16</span> 1.11.0 の最後の追加</a></li>
 <li><a href="#section-13" id="toc-section-13"><span
-class="toc-section-number">5.1</span> インストール</a></li>
-<li><a href="#section-14" id="toc-section-14"><span
-class="toc-section-number">5.2</span>
-起動画面と初回起動時のメインウィンドウ</a></li>
-<li><a href="#section-15" id="toc-section-15"><span
-class="toc-section-number">5.3</span> ガイド付き初回起動</a></li>
-<li><a href="#section-16" id="toc-section-16"><span
-class="toc-section-number">5.4</span> 局のプロファイル</a></li>
+class="toc-section-number">3.17</span> 感謝</a></li>
 </ul></li>
-<li><a href="#section-17" id="toc-section-17"><span
-class="toc-section-number">6</span> メインウィンドウ</a>
+<li><a href="#section-14" id="toc-section-14"><span
+class="toc-section-number">4</span> 1.5.0 の新機能</a></li>
+<li><a href="#section-15" id="toc-section-15"><span
+class="toc-section-number">5</span> 1.4.1 と 1.4.2 の新機能</a></li>
+<li><a href="#section-16" id="toc-section-16"><span
+class="toc-section-number">6</span> インストールと初回起動</a>
 <ul>
+<li><a href="#section-17" id="toc-section-17"><span
+class="toc-section-number">6.1</span> インストール</a></li>
 <li><a href="#section-18" id="toc-section-18"><span
-class="toc-section-number">6.1</span> ウィンドウの各部</a></li>
+class="toc-section-number">6.2</span>
+起動画面と初回起動時のメインウィンドウ</a></li>
 <li><a href="#section-19" id="toc-section-19"><span
-class="toc-section-number">6.2</span> 自動配置と小さい画面</a></li>
+class="toc-section-number">6.3</span> ガイド付き初回起動</a></li>
 <li><a href="#section-20" id="toc-section-20"><span
-class="toc-section-number">6.3</span> 状態カード</a></li>
+class="toc-section-number">6.4</span> 局のプロファイル</a></li>
+</ul></li>
 <li><a href="#section-21" id="toc-section-21"><span
-class="toc-section-number">6.4</span> 時計と周期</a></li>
+class="toc-section-number">7</span> メインウィンドウ</a>
+<ul>
 <li><a href="#section-22" id="toc-section-22"><span
-class="toc-section-number">6.5</span> 周波数:
+class="toc-section-number">7.1</span> ウィンドウの各部</a></li>
+<li><a href="#section-23" id="toc-section-23"><span
+class="toc-section-number">7.2</span> 自動配置と小さい画面</a></li>
+<li><a href="#section-24" id="toc-section-24"><span
+class="toc-section-number">7.3</span> 状態カード</a></li>
+<li><a href="#section-25" id="toc-section-25"><span
+class="toc-section-number">7.4</span> 時計と周期</a></li>
+<li><a href="#section-26" id="toc-section-26"><span
+class="toc-section-number">7.5</span> 周波数:
 クリックとホイール</a></li>
 </ul></li>
-<li><a href="#section-23" id="toc-section-23"><span
-class="toc-section-number">7</span> 設定</a>
+<li><a href="#section-27" id="toc-section-27"><span
+class="toc-section-number">8</span> 設定</a>
 <ul>
 <li><a href="#cat-1" id="toc-cat-1"><span
-class="toc-section-number">7.1</span> 無線機(CAT)</a></li>
-<li><a href="#section-25" id="toc-section-25"><span
-class="toc-section-number">7.2</span> 音声</a></li>
-<li><a href="#section-26" id="toc-section-26"><span
-class="toc-section-number">7.3</span> 一般: 自動シーケンス</a></li>
+class="toc-section-number">8.1</span> 無線機(CAT)</a></li>
+<li><a href="#section-29" id="toc-section-29"><span
+class="toc-section-number">8.2</span> 音声</a></li>
+<li><a href="#section-30" id="toc-section-30"><span
+class="toc-section-number">8.3</span> 一般: 自動シーケンス</a></li>
 <li><a href="#lotw" id="toc-lotw"><span
-class="toc-section-number">7.4</span> ログと LoTW</a></li>
+class="toc-section-number">8.4</span> ログと LoTW</a></li>
 </ul></li>
-<li><a href="#section-27" id="toc-section-27"><span
-class="toc-section-number">8</span> デコード</a>
+<li><a href="#section-31" id="toc-section-31"><span
+class="toc-section-number">9</span> デコード</a>
 <ul>
 <li><a href="#ft8--ft4--3-" id="toc-ft8--ft4--3-"><span
-class="toc-section-number">8.1</span> FT8 と FT4 の 3 段階</a></li>
+class="toc-section-number">9.1</span> FT8 と FT4 の 3 段階</a></li>
 <li><a href="#pc-" id="toc-pc-"><span
-class="toc-section-number">8.2</span> 遅い PC:
+class="toc-section-number">9.2</span> 遅い PC:
 候補リストの間引き</a></li>
 <li><a href="#mhz-" id="toc-mhz-"><span
-class="toc-section-number">8.3</span> ドリフト(144 MHz 以上)</a></li>
+class="toc-section-number">9.3</span> ドリフト(144 MHz 以上)</a></li>
 <li><a href="#ap" id="toc-ap"><span
-class="toc-section-number">8.4</span>
+class="toc-section-number">9.4</span>
 アプリオリ(AP)デコードとアプリオリフィルター</a></li>
-<li><a href="#section-29" id="toc-section-29"><span
-class="toc-section-number">8.5</span> 雑音と妨害</a></li>
-</ul></li>
-<li><a href="#section-30" id="toc-section-30"><span
-class="toc-section-number">9</span> 色、通知、フィルター</a>
-<ul>
-<li><a href="#section-31" id="toc-section-31"><span
-class="toc-section-number">9.1</span> 行の色</a></li>
-<li><a href="#section-33" id="toc-section-33"><span
-class="toc-section-number">9.2</span>
-バンドグループ単位の交信済み</a></li>
 <li><a href="#section-34" id="toc-section-34"><span
-class="toc-section-number">9.3</span> 通知</a></li>
-<li><a href="#section-35" id="toc-section-35"><span
-class="toc-section-number">9.4</span> フィルター</a></li>
+class="toc-section-number">9.5</span> 雑音と妨害</a></li>
 </ul></li>
-<li><a href="#qso-" id="toc-qso-"><span
-class="toc-section-number">10</span> QSO を行う</a>
+<li><a href="#section-35" id="toc-section-35"><span
+class="toc-section-number">10</span> 色、通知、フィルター</a>
 <ul>
 <li><a href="#section-36" id="toc-section-36"><span
-class="toc-section-number">10.1</span>
+class="toc-section-number">10.1</span> 行の色</a></li>
+<li><a href="#section-38" id="toc-section-38"><span
+class="toc-section-number">10.2</span>
+バンドグループ単位の交信済み</a></li>
+<li><a href="#section-39" id="toc-section-39"><span
+class="toc-section-number">10.3</span> 通知</a></li>
+<li><a href="#section-40" id="toc-section-40"><span
+class="toc-section-number">10.4</span> フィルター</a></li>
+</ul></li>
+<li><a href="#qso--2" id="toc-qso--2"><span
+class="toc-section-number">11</span> QSO を行う</a>
+<ul>
+<li><a href="#section-41" id="toc-section-41"><span
+class="toc-section-number">11.1</span>
 ダブルクリックと最初のメッセージ</a></li>
-<li><a href="#section-37" id="toc-section-37"><span
-class="toc-section-number">10.2</span> 自動シーケンス</a></li>
+<li><a href="#section-42" id="toc-section-42"><span
+class="toc-section-number">11.2</span> 自動シーケンス</a></li>
 <li><a href="#wanted--dx-" id="toc-wanted--dx-"><span
-class="toc-section-number">10.3</span> Wanted と DX
+class="toc-section-number">11.3</span> Wanted と DX
 ペディション</a></li>
 </ul></li>
 <li><a href="#multi-answer" id="toc-multi-answer"><span
-class="toc-section-number">11</span> Multi Answer</a>
+class="toc-section-number">12</span> Multi Answer</a>
 <ul>
-<li><a href="#section-38" id="toc-section-38"><span
-class="toc-section-number">11.1</span> 待ち行列</a></li>
-<li><a href="#section-39" id="toc-section-39"><span
-class="toc-section-number">11.2</span>
+<li><a href="#section-43" id="toc-section-43"><span
+class="toc-section-number">12.1</span> 待ち行列</a></li>
+<li><a href="#section-44" id="toc-section-44"><span
+class="toc-section-number">12.2</span>
 同時スロットと複合メッセージ</a></li>
-<li><a href="#section-40" id="toc-section-40"><span
-class="toc-section-number">11.3</span> 制限と解除</a></li>
+<li><a href="#section-45" id="toc-section-45"><span
+class="toc-section-number">12.3</span> 制限と解除</a></li>
 <li><a href="#multi-answer-1" id="toc-multi-answer-1"><span
-class="toc-section-number">11.4</span> 遅延フェーズと Multi
+class="toc-section-number">12.4</span> 遅延フェーズと Multi
 Answer</a></li>
 </ul></li>
 <li><a href="#hunt-wp" id="toc-hunt-wp"><span
-class="toc-section-number">12</span> Hunt W&amp;P+</a></li>
+class="toc-section-number">13</span> Hunt W&amp;P+</a></li>
 <li><a href="#ft8-activity" id="toc-ft8-activity"><span
-class="toc-section-number">13</span> 水曜日の FT8 Activity</a></li>
-<li><a href="#section-41" id="toc-section-41"><span
-class="toc-section-number">14</span> 流星散乱</a>
+class="toc-section-number">14</span> 水曜日の FT8 Activity</a></li>
+<li><a href="#section-46" id="toc-section-46"><span
+class="toc-section-number">15</span> 流星散乱</a>
 <ul>
 <li><a href="#msk144" id="toc-msk144"><span
-class="toc-section-number">14.1</span> MSK144</a></li>
+class="toc-section-number">15.1</span> MSK144</a></li>
 <li><a href="#ms-" id="toc-ms-"><span
-class="toc-section-number">14.2</span> MS ディスプレイ</a></li>
+class="toc-section-number">15.2</span> MS ディスプレイ</a></li>
 <li><a href="#fsk441jtmsiscatjt6mfsk315mskms"
 id="toc-fsk441jtmsiscatjt6mfsk315mskms"><span
-class="toc-section-number">14.3</span>
+class="toc-section-number">15.3</span>
 FSK441、JTMS、ISCAT、JT6M、FSK315、MSKMS</a></li>
-<li><a href="#section-42" id="toc-section-42"><span
-class="toc-section-number">14.4</span> ホットスポット</a></li>
+<li><a href="#section-47" id="toc-section-47"><span
+class="toc-section-number">15.4</span> ホットスポット</a></li>
 <li><a href="#mshv--1" id="toc-mshv--1"><span
-class="toc-section-number">14.5</span> MSHV と同じマクロ</a></li>
+class="toc-section-number">15.5</span> MSHV と同じマクロ</a></li>
 </ul></li>
 <li><a href="#eme" id="toc-eme"><span
-class="toc-section-number">15</span> EME</a></li>
+class="toc-section-number">16</span> EME</a></li>
 <li><a href="#vhf-tropo" id="toc-vhf-tropo"><span
-class="toc-section-number">16</span> VHF:
+class="toc-section-number">17</span> VHF:
 tropo、航空機、チャット、ローテーター</a>
 <ul>
-<li><a href="#section-43" id="toc-section-43"><span
-class="toc-section-number">16.1</span> 航空機スキャッター</a></li>
+<li><a href="#section-48" id="toc-section-48"><span
+class="toc-section-number">17.1</span> 航空機スキャッター</a></li>
 <li><a href="#kst-" id="toc-kst-"><span
-class="toc-section-number">16.2</span> KST チャット</a></li>
+class="toc-section-number">17.2</span> KST チャット</a></li>
 <li><a href="#dx-cluster" id="toc-dx-cluster"><span
-class="toc-section-number">16.3</span> DX cluster</a></li>
+class="toc-section-number">17.3</span> DX cluster</a></li>
 <li><a href="#tropoes-" id="toc-tropoes-"><span
-class="toc-section-number">16.4</span> 自局を聞いている局と tropo/Es
+class="toc-section-number">17.4</span> 自局を聞いている局と tropo/Es
 の警告</a></li>
-<li><a href="#section-44" id="toc-section-44"><span
-class="toc-section-number">16.5</span> ローテーター</a></li>
+<li><a href="#section-49" id="toc-section-49"><span
+class="toc-section-number">17.5</span> ローテーター</a></li>
 </ul></li>
-<li><a href="#section-45" id="toc-section-45"><span
-class="toc-section-number">17</span> 衛星とクロスバンド</a></li>
+<li><a href="#section-50" id="toc-section-50"><span
+class="toc-section-number">18</span> 衛星とクロスバンド</a></li>
 <li><a href="#sdr-" id="toc-sdr-"><span
-class="toc-section-number">18</span> SDR と広帯域受信</a>
+class="toc-section-number">19</span> SDR と広帯域受信</a>
 <ul>
 <li><a href="#sdr--1" id="toc-sdr--1"><span
-class="toc-section-number">18.1</span> SDR ソース</a></li>
+class="toc-section-number">19.1</span> SDR ソース</a></li>
 <li><a href="#hf-" id="toc-hf-"><span
-class="toc-section-number">18.2</span> HF 広帯域受信</a></li>
+class="toc-section-number">19.2</span> HF 広帯域受信</a></li>
 </ul></li>
-<li><a href="#section-47" id="toc-section-47"><span
-class="toc-section-number">19</span> ログとネットワークサービス</a></li>
-<li><a href="#section-48" id="toc-section-48"><span
-class="toc-section-number">20</span> 確認用ツール</a>
-<ul>
-<li><a href="#section-49" id="toc-section-49"><span
-class="toc-section-number">20.1</span> 詳細ログ</a></li>
-<li><a href="#section-50" id="toc-section-50"><span
-class="toc-section-number">20.2</span> 問題を報告</a></li>
-<li><a href="#nbmodes--1" id="toc-nbmodes--1"><span
-class="toc-section-number">20.3</span> NBMODES が応答しないとき</a></li>
-<li><a href="#section-51" id="toc-section-51"><span
-class="toc-section-number">20.4</span> リソース</a></li>
 <li><a href="#section-52" id="toc-section-52"><span
-class="toc-section-number">20.5</span> 自動アップデート</a></li>
+class="toc-section-number">20</span> ログとネットワークサービス</a></li>
 <li><a href="#section-53" id="toc-section-53"><span
-class="toc-section-number">20.6</span> 保存ファイル</a></li>
+class="toc-section-number">21</span> 確認用ツール</a>
+<ul>
+<li><a href="#section-54" id="toc-section-54"><span
+class="toc-section-number">21.1</span> 詳細ログ</a></li>
+<li><a href="#section-55" id="toc-section-55"><span
+class="toc-section-number">21.2</span> 問題を報告</a></li>
+<li><a href="#nbmodes--1" id="toc-nbmodes--1"><span
+class="toc-section-number">21.3</span> NBMODES が応答しないとき</a></li>
+<li><a href="#section-56" id="toc-section-56"><span
+class="toc-section-number">21.4</span> リソース</a></li>
+<li><a href="#section-57" id="toc-section-57"><span
+class="toc-section-number">21.5</span> 自動アップデート</a></li>
+<li><a href="#section-58" id="toc-section-58"><span
+class="toc-section-number">21.6</span> 保存ファイル</a></li>
 <li><a href="#ft8-" id="toc-ft8-"><span
-class="toc-section-number">20.7</span> FT8
+class="toc-section-number">21.7</span> FT8
 デコーダーのベンチマーク</a></li>
 <li><a href="#jtdx--1" id="toc-jtdx--1"><span
-class="toc-section-number">20.8</span> JTDX を並行実行</a></li>
+class="toc-section-number">21.8</span> JTDX を並行実行</a></li>
 </ul></li>
-<li><a href="#section-54" id="toc-section-54"><span
-class="toc-section-number">21</span> よくある問題</a></li>
-<li><a href="#section-55" id="toc-section-55"><span
-class="toc-section-number">22</span> 便利なショートカット</a></li>
-<li><a href="#section-56" id="toc-section-56"><span
-class="toc-section-number">23</span> 謝辞</a></li>
+<li><a href="#section-59" id="toc-section-59"><span
+class="toc-section-number">22</span> よくある問題</a></li>
+<li><a href="#section-60" id="toc-section-60"><span
+class="toc-section-number">23</span> 便利なショートカット</a></li>
+<li><a href="#section-61" id="toc-section-61"><span
+class="toc-section-number">24</span> 謝辞</a></li>
 </ul>
 </div>
 <h1 id="nbmodes-"><a name="nbmodes-"></a><span class="header-section-number">1</span> NBMODES
@@ -297,14 +311,103 @@ I/Q、ExtIO、rtl_tcp、SDRangel、KiwiSDR、SpyServer)と HF
 つだけです(<strong>Ctrl+Shift+M</strong> でも開きます)。<em>ファイル ›
 …</em> は <em>☰ › ファイル › …</em> のことです。</p>
 </blockquote>
-<h1 id="section"><a name="section"></a><span class="header-section-number">2</span> 1.11.0
+<h1 id="section"><a name="section"></a><span class="header-section-number">2</span> 1.18.0
+の新機能</h1>
+<h2 id="qso-"><a name="qso-"></a><span class="header-section-number">2.1</span> QSO
+とデコード</h2>
+<ul>
+<li><strong>Multi Answer、TX
+がオフのままになる問題</strong>(IZ0BTV、Simone): 3 つの場合に、NBMODES
+は自分で CQ に戻るようになりました。TX
+がオフになった理由はログに記録されます。</li>
+<li><strong>複数スロットの Multi Answer</strong>(IW0QOX、Andrea): すでに
+QSO を終えた局には、もう一度 RR73 ではなく 73 を送ります。</li>
+<li><strong>疑わしいロケーター:</strong> FT8 と FT4
+では、コールサインの国から遠いロケーターに「⚠」マークが付きます。行は残りますが、新しいグリッドには数えません。</li>
+<li><strong>MSK144:</strong> 信号の位相がずれる ping に対して、もう 1
+回デコードを試みます。これまでのデコーダーは変えずに、追加するものです。</li>
+<li><strong>FT8、誤ったレポートが減りました:</strong>
+デコーダーが前の周期から持ち越していたものはなくなりました。</li>
+<li><strong>Hound の警告:</strong> 通常の FT8 呼び出し周波数で Hound
+または SuperHound がオンになっていると、メッセージで知らせます。</li>
+<li><strong>CQ なしのコールサインとロケーター</strong> (IZ7NLJ, Fabio):
+「IZ0DZX
+JN61」が日本と表示されなくなりました。国はコールサインのものです。</li>
+</ul>
+<h2 id="section-1"><a name="section-1"></a><span class="header-section-number">2.2</span>
+ウィンドウ</h2>
+<ul>
+<li><strong>ウィンドウの収まりが良くなりました:</strong>
+同じサイズならいつも同じ見た目になり、ボタンは端からはみ出さずに縮みます。</li>
+<li><strong>どの表示でも同じコマンド。</strong>
+特定のモードのコマンドは、そのモードでだけ表示されます。</li>
+<li>使用中のモードの <strong>QSO とグリッドのカウンター</strong>。</li>
+<li><strong>ログウィンドウは日付と時刻の順に並びます</strong>(IC8FAX)。</li>
+<li><strong>すべての行に色</strong> (IK3BNO, Emiliano):
+初期設定でオン。更新した人にも一度だけオンになります。</li>
+<li><strong>目盛りを上にしたウォーターフォール</strong> (IC8AIK, Mario):
+スペクトルの線と時刻のボタンで選べます。</li>
+<li><strong>暗いテーマ:</strong>
+「交信済み」の緑が濃くなり、文字が読めます。</li>
+</ul>
+<h2 id="sdr"><a name="sdr"></a><span class="header-section-number">2.3</span> 無線機と
+SDR</h2>
+<ul>
+<li><strong>モードをクリック</strong>(IK0NHT、Pierluigi):
+別のプログラムが無線機を LSB や CW
+にしたままでも、データモードに戻します。</li>
+<li><strong>SDR としての IC-7610</strong>(IK0XBX): 項目は「IC-7610
+(自動)」1 つだけで、正しい方法を自分で見つけます。</li>
+<li><strong>KiwiSDR とネットワーク SDR:</strong> Web
+ページのアドレスを貼り付けてください。最近使った受信機とお気に入りは保存されます。</li>
+<li><strong>MAP65 と QMAP で使える受信機が増えました:</strong>
+RTL-SDR、Airspy、HackRF、SoapySDR、HPSDR。アンテナ 2
+本にも対応します。Linrad はこれまでどおり使えます。SDR を無線機の IF
+出力につないでいても、無線機に追従します。</li>
+<li><strong>タブ式の広帯域受信</strong>(IK0NHT): HF と 50
+MHz、トランスバーターを使う VHF、MAP65 と
+QMAP。それぞれに専用のチャンネルがあります。</li>
+<li><strong>MSKMAP、実験版:</strong> SDR の全帯域で MSK144
+をデコードする別プログラムです。</li>
+<li><strong>プロファイル</strong>(DK5EW):
+コールサインとロケーターは入力済みで、ボタン 1
+つで別の無線機用のプロファイルを作れます。</li>
+</ul>
+<h2 id="section-2"><a name="section-2"></a><span class="header-section-number">2.4</span>
+ネットワークとログ</h2>
+<ul>
+<li><strong>N6NU の LiveCQ:</strong>
+自分のデコードを送り、他局のデコードを読むことができます。初期状態はオフです。</li>
+<li><strong>DX cluster</strong>(IC8FAX):
+フォントの選択、同じウィンドウ内の設定、全 QSO
+の自動スポット(初期状態はオフ)。</li>
+<li><strong>LoTW</strong>(DD0VF、Steffen):
+終了日を自由に指定でき、オプションはフィルターからも開けます。</li>
+<li><strong>QRZ と Club Log</strong>(IU8MHG、Gianni):
+キーと一緒にコピーされた空白は取り除かれ、キーはメニューから入力し直せます。</li>
+<li><strong>Log4OM と CQRLOG からの QSO の取り込み:</strong>
+周波数、日付、時刻が正しくなりました。すでに CQRLOG やほかの SQLite
+ログから取り込んだ人は、再び取り込む前にその QSO
+を削除してください。削除しないと二重になります。</li>
+</ul>
+<h2 id="section-3"><a name="section-3"></a><span class="header-section-number">2.5</span>
+軽くなりました</h2>
+<ul>
+<li>1 時間ごとの CALL3.TXT の保存は、約 3.5 秒から 0.3
+秒になりました。コマンドパネルは、TX
+の開始と終了のたびに寸法を測り直さなくなりました。FT8 と FT4 以外では約
+50 MB が解放されます。</li>
+</ul>
+<p>これらの機能は PC
+でテストしたもので、まだ実際の交信では試していません。お使いになったら、結果をぜひ教えてください。</p>
+<h1 id="section-4"><a name="section-4"></a><span class="header-section-number">3</span> 1.11.0
 の新機能</h1>
 <p>1.11.0 ではインターフェースを整理しました(どの表示でも ☰ メニューは
 1 つ、どの表示でも同じコマンド、メニューにはツールチップ)。JTDX
 からはハイライトと、ずっと完全になった設定のインポートを取り入れ、自動アップデートと保存ファイルの削除を安全にし、HOT
 スポットへのローテーター、KiwiSDR と SpyServer、cluster
 と航空機のテキストウィンドウを追加しました。新しい機能がオフのときは、デコード、ファイル、画面は以前のままです。</p>
-<h2 id="section-1"><a name="section-1"></a><span class="header-section-number">2.1</span> 1.11.0
+<h2 id="section-5"><a name="section-5"></a><span class="header-section-number">3.1</span> 1.11.0
 への移行方法(最初に読んでください)</h2>
 <ul>
 <li><strong>1.9.0 または 1.10.0 を使っている場合は、1.11.0
@@ -325,7 +428,7 @@ now?</strong>」(今すぐインストールしますか?)と尋ね、局が待�
 ビット版のパッケージを受け取ってしまい、NBMODES
 が起動しなくなるおそれがありました。</li>
 </ul>
-<h2 id="section-2"><a name="section-2"></a><span class="header-section-number">2.2</span> ☰
+<h2 id="section-6"><a name="section-6"></a><span class="header-section-number">3.2</span> ☰
 メニューを 1 つに、メニューのツールチップ</h2>
 <ul>
 <li><strong>どの表示でもメニューは 1 つです。</strong> 通常表示と
@@ -345,7 +448,7 @@ Fox/Hound、ロケーターとDXCC)があり、その下にこれまでどおり
 › 表示 › Menu tooltips</strong> でオフにできます(既定はオン)。</li>
 <li>タブのあるウィンドウでは、タブの名前が途中で切れなくなりました。</li>
 </ul>
-<h2 id="section-3"><a name="section-3"></a><span class="header-section-number">2.3</span> 表示:
+<h2 id="section-7"><a name="section-7"></a><span class="header-section-number">3.3</span> 表示:
 どこでも同じコマンド</h2>
 <ul>
 <li><strong>コマンドはどの表示でも同じものです</strong>:
@@ -409,7 +512,7 @@ TX、AGC、出力は、スライダーをクリックした後でないとマウ
 </ul>
 <p><strong>メインウィンドウ</strong> の章を参照してください。</p>
 <h2 id="foxhoundsuperfoxsuperhound"><a name="foxhoundsuperfoxsuperhound"></a><span
-class="header-section-number">2.4</span> どの表示でも
+class="header-section-number">3.4</span> どの表示でも
 Fox、Hound、SuperFox、SuperHound</h2>
 <p><strong>☰ › Automation</strong> と <strong>☰ › デコード ›
 モード</strong> に <strong>DXpedition (Fox/Hound)</strong>(DX
@@ -419,7 +522,7 @@ Fox、Hound、SuperFox、SuperHound</h2>
 を認識」があり、赤いボタンで状態がわかります。Fox または SuperFox では
 Multi Answer がオフになり、通常の FT8 に戻るとまたオンになります。FT8
 から離れると、Fox と Hound は送信許可と一緒に自動でオフになります。</p>
-<h2 id="bypass"><a name="bypass"></a><span class="header-section-number">2.5</span>
+<h2 id="bypass"><a name="bypass"></a><span class="header-section-number">3.5</span>
 フィルター、Bypass、ハイライト、赤い行</h2>
 <ul>
 <li><strong>Bypass ボタン</strong>:
@@ -443,7 +546,7 @@ countries</strong>(コールサイン、グリッド、国のハイライト):
 行にも効くようになりました。</li>
 </ul>
 <p><strong>色、通知、フィルター</strong> の章を参照してください。</p>
-<h2 id="jtdx-"><a name="jtdx-"></a><span class="header-section-number">2.6</span> JTDX
+<h2 id="jtdx-"><a name="jtdx-"></a><span class="header-section-number">3.6</span> JTDX
 からのより完全なインポート</h2>
 <p><strong>☰ › ファイル › WSJT-X / JTDX /
 MSHVから設定をインポート…</strong> は、JTDX から 2
@@ -455,7 +558,7 @@ MSHVから設定をインポート…</strong> は、JTDX から 2
 transmitted messages</strong>(途中まで送信したメッセージを隠す)、FT8
 のパス数も取り込みます。パスワードとトークンは決して取り込みません。<strong>インストールと初回起動</strong>
 の章を参照してください。</p>
-<h2 id="section-4"><a name="section-4"></a><span class="header-section-number">2.7</span>
+<h2 id="section-8"><a name="section-8"></a><span class="header-section-number">3.7</span>
 デコード</h2>
 <ul>
 <li><strong>複合コールサイン</strong>: マルチスレッドの FT8
@@ -479,7 +582,7 @@ transmitted messages</strong>(途中まで送信したメッセージを隠す)�
 <li><strong>NBMODES を 2 つ開いたとき</strong>: 遅延フェーズのデコードが
 2 つのコピーの間で混ざらなくなりました。</li>
 </ul>
-<h2 id="cat"><a name="cat"></a><span class="header-section-number">2.8</span> 無線機と
+<h2 id="cat"><a name="cat"></a><span class="header-section-number">3.8</span> 無線機と
 CAT</h2>
 <ul>
 <li><strong>DX と同じ周波数での送信</strong>: 新しいチェックボックス
@@ -531,7 +634,7 @@ Hamlib の最後のメッセージを見られ、Hamlib のエラーは 1
 の時計には触れません。<strong>メインウィンドウ</strong>
 の章の「時計と周期」を参照してください。</li>
 </ul>
-<h2 id="section-5"><a name="section-5"></a><span class="header-section-number">2.9</span>
+<h2 id="section-9"><a name="section-9"></a><span class="header-section-number">3.9</span>
 ログ</h2>
 <ul>
 <li>QSO をログに記録するたびに、状態バーに「<strong>QSO with … logged
@@ -543,7 +646,7 @@ Frequency</strong>(送信周波数)欄が加わりました。QO-100 のため�
 のアイデアです。</li>
 <li>ログのウィンドウは QSO のたびに更新されます。</li>
 </ul>
-<h2 id="sdrcluster"><a name="sdrcluster"></a><span class="header-section-number">2.10</span>
+<h2 id="sdrcluster"><a name="sdrcluster"></a><span class="header-section-number">3.10</span>
 SDR、広帯域受信、cluster、航空機</h2>
 <ul>
 <li><strong>KiwiSDR</strong>(I/Q と音声)と <strong>SpyServer</strong>:
@@ -565,7 +668,7 @@ Superiori、OpenSky とのやり取りをすべて表示します。</li>
 <li>2 つ目のチャンネルと広帯域のチャンネルは別のスレッドで処理します。4
 チャンネル以上で CPU が約 4 分の 1 減ります。</li>
 </ul>
-<h2 id="station"><a name="station"></a><span class="header-section-number">2.11</span>
+<h2 id="station"><a name="station"></a><span class="header-section-number">3.11</span>
 ローテーターと「Station」ウィンドウ</h2>
 <ul>
 <li><strong>☰ › ツール › Station (rotator, power, SWR)…</strong>(局:
@@ -575,13 +678,13 @@ path)と無線機の出力計を 1 つのウィンドウにまとめました。
 スポットへのローテーター</strong>:
 スケジュールの開始時に選んだ側に向けます。</li>
 </ul>
-<h2 id="mshv-"><a name="mshv-"></a><span class="header-section-number">2.12</span> MSHV
+<h2 id="mshv-"><a name="mshv-"></a><span class="header-section-number">3.12</span> MSHV
 と同じマクロ</h2>
 <p>MSHV と同じ Tx1〜Tx7 のマクロは MSK144、FT8、FT4、Q65、JT65
 にも使え、設定の <strong>Txマクロ</strong> タブにあります。<strong>☰ ›
 ツール › MS macros (as MSHV)…</strong>(MS マクロ(MSHV
 方式))でそのタブが開きます。既定のマクロは以前と同じメッセージを作ります。</p>
-<h2 id="ram--pc-"><a name="ram--pc-"></a><span class="header-section-number">2.13</span> RAM
+<h2 id="ram--pc-"><a name="ram--pc-"></a><span class="header-section-number">3.13</span> RAM
 の少ない PC でのメモリー</h2>
 <ul>
 <li><strong>ウォーターフォールとグラフィックカード</strong>:
@@ -600,7 +703,7 @@ GB を超える RAM の 32 ビット版では 2000
 つメモリーに持たなくなり、ファイルの保存は 1 時間に 1
 回までと終了時だけになりました。</li>
 </ul>
-<h2 id="section-6"><a name="section-6"></a><span class="header-section-number">2.14</span>
+<h2 id="section-10"><a name="section-10"></a><span class="header-section-number">3.14</span>
 終了、フリーズ、ログ</h2>
 <ul>
 <li><strong>終了時に固まらなくなりました</strong>: 無線機は最大 10
@@ -619,7 +722,7 @@ list…」</strong>(コールサインのリストを準備しています…): 
 <li><strong>詳細ログ</strong>: 最後の 30
 日分を残し、それより古いものは自動で削除されます。</li>
 </ul>
-<h2 id="section-7"><a name="section-7"></a><span class="header-section-number">2.15</span>
+<h2 id="section-11"><a name="section-11"></a><span class="header-section-number">3.15</span>
 より安全なアップデートと保存ファイル</h2>
 <ul>
 <li><strong>確認付きのアップデート</strong>:
@@ -637,7 +740,7 @@ again</strong>(今後表示しない)にチェックを入れていても、新�
 1
 回だけまた表示されます。また、このチェックボックスが常にクリックを受け付けるようになりました。</li>
 </ul>
-<h2 id="section-8"><a name="section-8"></a><span class="header-section-number">2.16</span>
+<h2 id="section-12"><a name="section-12"></a><span class="header-section-number">3.16</span>
 1.11.0 の最後の追加</h2>
 <ul>
 <li><strong>処理が追いつかない PC で</strong>(項目 490):
@@ -717,7 +820,7 @@ CALL3.TXT は、エントリーを失わずに自分で整理します。手動�
 のエントリーは、スポットで変わらなくなります。</li>
 </ul>
 <h3 id="nbmodes-ic8tem--jtalert-"><a name="nbmodes-ic8tem--jtalert-"></a><span
-class="header-section-number">2.16.1</span> NBMODES-IC8TEM で JTAlert
+class="header-section-number">3.16.1</span> NBMODES-IC8TEM で JTAlert
 を使う</h3>
 <p>JTAlert はまだ NBMODES-IC8TEM を名前では知りません。起動時に
 WSJT-X(<code>wsjtx.exe</code>)を探し、その設定から UDP
@@ -748,7 +851,7 @@ QSO を受け取るようになり、JTAlert
 UDP」はオンのままにします。<code>--rig-name</code>
 を使うときは、両方に同じ名前を付けます。JTAlert 2.100 以降は Windows 7
 と 8 では動きません。</p>
-<h2 id="section-9"><a name="section-9"></a><span class="header-section-number">2.17</span>
+<h2 id="section-13"><a name="section-13"></a><span class="header-section-number">3.17</span>
 感謝</h2>
 <p><strong>NB2</strong> フィルター(NR0V、LZ2HV、DL2FW)と
 <strong>ZAP</strong>(K1JT と WSJT Development
@@ -757,7 +860,7 @@ PA1HD、そしてこのバージョンを試してくださったテスターの
 IK0LYL、IZ1DNQ、IU1MJS、IW1ACL、IV3DXW、IK3BNO、IZ0BTV、IK5AEQ、IK3JLT、IC8FAX、IZ7AUH、IT9RWB、IW1DQS、IZ0JNY
 ほかの皆さんに感謝します。テスターは <strong>謝辞</strong>
 の章にも載っています。</p>
-<h1 id="section-10"><a name="section-10"></a><span class="header-section-number">3</span> 1.5.0
+<h1 id="section-14"><a name="section-14"></a><span class="header-section-number">4</span> 1.5.0
 の新機能</h1>
 <ul>
 <li><strong>MSHV 表示</strong>(<em>表示 › メインウィンドウの配置 › MSHV
@@ -807,7 +910,7 @@ Activity」から曜日がなくなりました。「FT8 AGC
 にあります。</li>
 <li><strong>Linux</strong>: x86_64 のパッケージだけが残りました。</li>
 </ul>
-<h1 id="section-11"><a name="section-11"></a><span class="header-section-number">4</span> 1.4.1
+<h1 id="section-15"><a name="section-15"></a><span class="header-section-number">5</span> 1.4.1
 と 1.4.2 の新機能</h1>
 <ul>
 <li><strong>JTDX 風のデコード表示</strong>: 正と負の DT
@@ -845,9 +948,9 @@ MHz、実際の送信周波数を表示します。</li>
 <li><strong>Linux</strong>: Arch Linux ARM(aarch64)と
 Arch/Manjaro/EndeavourOS(x86_64)用のパッケージ。インストーラー(<code>sudo pacman -U …</code>)か、インストールせずに使うアーカイブ(<code>./nbmodes.sh</code>)です。</li>
 </ul>
-<h1 id="section-12"><a name="section-12"></a><span class="header-section-number">5</span>
+<h1 id="section-16"><a name="section-16"></a><span class="header-section-number">6</span>
 インストールと初回起動</h1>
-<h2 id="section-13"><a name="section-13"></a><span class="header-section-number">5.1</span>
+<h2 id="section-17"><a name="section-17"></a><span class="header-section-number">6.1</span>
 インストール</h2>
 <ol style="list-style-type: decimal">
 <li>インストーラー
@@ -864,7 +967,7 @@ WAV
 ファイルでのデコーダー、フォルダー、ネットワークを確認し、結果を詳細ログ(<code>COLLAUDO</code>
 行)に書き込みます。送信は一切しません。</li>
 </ol>
-<h2 id="section-14"><a name="section-14"></a><span class="header-section-number">5.2</span>
+<h2 id="section-18"><a name="section-18"></a><span class="header-section-number">6.2</span>
 起動画面と初回起動時のメインウィンドウ</h2>
 <p>NBMODES の起動中は <strong>起動画面</strong>
 が表示されます。<strong>Do not show this
@@ -872,7 +975,7 @@ again</strong>(今後表示しない)にチェックを入れると表示され�
 からは <strong>新しいバージョンごとに 1 回</strong>
 また表示されます。初回起動時、メインウィンドウは <strong>最大化</strong>
 して開きます。その後は、閉じたときの状態で開きます。</p>
-<h2 id="section-15"><a name="section-15"></a><span class="header-section-number">5.3</span>
+<h2 id="section-19"><a name="section-19"></a><span class="header-section-number">6.3</span>
 ガイド付き初回起動</h2>
 <p>初回起動時には、ウィンドウが次の作業を一歩ずつ案内します。</p>
 <ul>
@@ -896,7 +999,7 @@ messages</strong>(途中まで送信したメッセージを隠す)、FT8
 </ul>
 <p>すべてを最初からやり直すには <strong>ファイル ›
 ガイド付き再設定…</strong> を使います。同じ手順をたどります。</p>
-<h2 id="section-16"><a name="section-16"></a><span class="header-section-number">5.4</span>
+<h2 id="section-20"><a name="section-20"></a><span class="header-section-number">6.4</span>
 局のプロファイル</h2>
 <p>複数の無線機や局を使う場合、WSJT-X
 の各構成が<strong>プロファイル</strong>になります。<strong>☰ ›
@@ -915,9 +1018,9 @@ profile…</strong>(このプロファイルを削除…)があり、隣の
 ピクセル未満)は、切り替えボタンの代わりに下部にプロファイル名のボタンが現れます。コンパクト表示と
 MSHV表示では、このボタンは下部の帯にあります。送信中や QSO
 の途中では切り替えられません。</p>
-<h1 id="section-17"><a name="section-17"></a><span class="header-section-number">6</span>
+<h1 id="section-21"><a name="section-21"></a><span class="header-section-number">7</span>
 メインウィンドウ</h1>
-<h2 id="section-18"><a name="section-18"></a><span class="header-section-number">6.1</span>
+<h2 id="section-22"><a name="section-22"></a><span class="header-section-number">7.1</span>
 ウィンドウの各部</h2>
 <ul>
 <li><strong>バンドアクティビティ</strong>(左):
@@ -947,7 +1050,7 @@ shown(常に表示)/ Always hidden(常に非表示)。自動ではウィンド�
 まで行います(遅延フェーズと SDR の 2 つ目のチャンネルも同じです。下限は
 <strong>開始</strong> に従います)。</li>
 </ul>
-<h2 id="section-19"><a name="section-19"></a><span class="header-section-number">6.2</span>
+<h2 id="section-23"><a name="section-23"></a><span class="header-section-number">7.2</span>
 自動配置と小さい画面</h2>
 <p><strong>表示 › メインウィンドウの配置</strong>
 には三つの選択肢があります。</p>
@@ -969,7 +1072,7 @@ Active, not shown here:
 <p>選んだ配置がウィンドウに収まらない場合、NBMODES
 は収まる最も近い配置を使い、ログに書き込みます(「Disposizione
 finestra」行)。</p>
-<h3 id="nbmodes--2-"><a name="nbmodes--2-"></a><span class="header-section-number">6.2.1</span>
+<h3 id="nbmodes--2-"><a name="nbmodes--2-"></a><span class="header-section-number">7.2.1</span>
 コンパクト表示(NBMODES を 2 つ並べる)</h3>
 <p><strong>表示 › コンパクト表示</strong>(Ctrl+Shift+P)は、1920×1080
 の画面に NBMODES を 2 つ並べて置くためのものです。たとえば無線機ごとに 1
@@ -1001,14 +1104,14 @@ Ctrl+Shift+P を押します。</p>
 の項目があります。ボタンとフィールドが細くなり、フォントは MS Shell Dlg
 2 の 8 ポイントになります。<strong>自動</strong>
 の場合は起動時にプログラムが判断します。</p>
-<h2 id="section-20"><a name="section-20"></a><span class="header-section-number">6.3</span>
+<h2 id="section-24"><a name="section-24"></a><span class="header-section-number">7.3</span>
 状態カード</h2>
 <p><strong>状態</strong> カードは、無線機と CAT、TX、出力と
 SWR、現在の動作、最後の送信、ドップラー、ネットワーク、音声、RAM と CPU
 の使用量を格子状に表示します。無線機が応答しない、音声が 10
 秒以上ない、CAT
 が応答を失う、といった場合は、ポップアップではなくここに警告が表示されます。</p>
-<h2 id="section-21"><a name="section-21"></a><span class="header-section-number">6.4</span>
+<h2 id="section-25"><a name="section-25"></a><span class="header-section-number">7.4</span>
 時計と周期</h2>
 <ul>
 <li>大きな <strong>UTC 時計</strong>は PC の時刻を表示します。NTP
@@ -1036,7 +1139,7 @@ correction (… s)</strong>(補正を外す)、別のサーバーを選ぶ
 <li><strong>TX 15/45</strong>(または 00/30)の欄で、1
 分のどちらの半分で送信するかがわかります。</li>
 </ul>
-<h2 id="section-22"><a name="section-22"></a><span class="header-section-number">6.5</span>
+<h2 id="section-26"><a name="section-26"></a><span class="header-section-number">7.5</span>
 周波数: クリックとホイール</h2>
 <p>周波数(QRG)では次の操作ができます。</p>
 <ul>
@@ -1046,7 +1149,7 @@ correction (… s)</strong>(補正を外す)、別のサーバーを選ぶ
 ±1 kHz ずつ動きます。周波数は最後の操作から 150 ms
 後に無線機に送られます。送信中はホイールは何もしません。</li>
 </ul>
-<h1 id="section-23"><a name="section-23"></a><span class="header-section-number">7</span>
+<h1 id="section-27"><a name="section-27"></a><span class="header-section-number">8</span>
 設定</h1>
 <p><strong>ファイル › 設定…</strong> または <strong>F2</strong>
 で開きます。受信中に開くと、周期の終わりを待ってから開くので、デコードを取りこぼしません。小さい画面ではウィンドウが画面内に収まり、各ページはスクロールできます。</p>
@@ -1054,7 +1157,7 @@ correction (… s)</strong>(補正を外す)、別のサーバーを選ぶ
 <p><strong>フィールド上のホイール。</strong>
 数値欄やドロップダウンリストは、<strong>そのフィールドをクリックしてから</strong>でないとホイールで値が変わりません。クリックしていなければ、ホイールはページをスクロールします。うっかり値が変わることはありません。</p>
 </blockquote>
-<h2 id="cat-1"><a name="cat-1"></a><span class="header-section-number">7.1</span>
+<h2 id="cat-1"><a name="cat-1"></a><span class="header-section-number">8.1</span>
 無線機(CAT)</h2>
 <ul>
 <li>WSJT-X と同様に無線機、ポート、速度を選びます。SDR 無線機には
@@ -1102,7 +1205,7 @@ connection lost</strong>」(TCI
 the stuck copy and start
 normally</strong>(止まったコピーを閉じて普通に起動)ボタンで閉じられます。</li>
 </ul>
-<h3 id="section-24"><a name="section-24"></a><span class="header-section-number">7.1.1</span>
+<h3 id="section-28"><a name="section-28"></a><span class="header-section-number">8.1.1</span>
 同じ無線機で複数のプログラムを使う</h3>
 <p>NBMODES は他のプログラム向けに <strong>rigctld
 サーバー</strong>(127.0.0.1:4532)と <strong>TCI
@@ -1123,7 +1226,7 @@ NBMODES を閉じて、こちらを再起動してください。rigctld、Omni-
 Lab、HRD、FLRig
 はもともと無線機を共有するので、この動作の対象外です。同じ TCI 無線機の
 RX1 と RX2 はお互いを妨げません。</p>
-<h2 id="section-25"><a name="section-25"></a><span class="header-section-number">7.2</span>
+<h2 id="section-29"><a name="section-29"></a><span class="header-section-number">8.2</span>
 音声</h2>
 <p>WSJT-X
 と同じです。さらに、状態カードには入力レベル表示があり、音声がないことを知らせます。<strong>Vol
@@ -1131,7 +1234,7 @@ RX</strong> と <strong>Vol TX</strong>
 の音量は大きなボタンの列にあり、dB
 の値は手で入力することもできます。<strong>Vol RX</strong>、<strong>Vol
 TX</strong>、AGC、出力は、スライダーをクリックした後でないとマウスのホイールで変わりません。</p>
-<h2 id="section-26"><a name="section-26"></a><span class="header-section-number">7.3</span> 一般:
+<h2 id="section-30"><a name="section-30"></a><span class="header-section-number">8.3</span> 一般:
 自動シーケンス</h2>
 <ul>
 <li><strong>送信ウォッチドッグ</strong>:
@@ -1158,15 +1261,15 @@ FT8/FT4 で DX をその周波数で呼んでいて、DX
 と同じく送信が止まります。Fox/Hound、コンテスト、Hunt W&amp;P+、Multi
 Answer では停止が残ります。</li>
 </ul>
-<h2 id="lotw"><a name="lotw"></a><span class="header-section-number">7.4</span> ログと
+<h2 id="lotw"><a name="lotw"></a><span class="header-section-number">8.4</span> ログと
 LoTW</h2>
 <p>LoTW ユーザー: N
 日以内に<strong>または</strong>選んだ日付以降にアップロードしたコールサインを
 LoTW ユーザーとして扱います。行末の LoTW マークは <strong>表示 ›
 外観</strong> でオンにします。</p>
-<h1 id="section-27"><a name="section-27"></a><span class="header-section-number">8</span>
+<h1 id="section-31"><a name="section-31"></a><span class="header-section-number">9</span>
 デコード</h1>
-<h2 id="ft8--ft4--3-"><a name="ft8--ft4--3-"></a><span class="header-section-number">8.1</span> FT8
+<h2 id="ft8--ft4--3-"><a name="ft8--ft4--3-"></a><span class="header-section-number">9.1</span> FT8
 と FT4 の 3 段階</h2>
 <p>NBMODES は各 FT8 周期を 3 つの時点でデコードします。</p>
 <ol style="list-style-type: decimal">
@@ -1188,7 +1291,7 @@ LoTW ユーザーとして扱います。行末の LoTW マークは <strong>表
 <p>遅延の行も他の行と同じようにクリックできます。遅延の行が自分への応答で、周期の始まりから
 <strong>3 秒以内</strong>(FT4 では 1.8 秒)に届いた場合、Multi Answer
 はその周期ですぐに応答します。</p>
-<h2 id="pc-"><a name="pc-"></a><span class="header-section-number">8.2</span> 遅い PC:
+<h2 id="pc-"><a name="pc-"></a><span class="header-section-number">9.2</span> 遅い PC:
 候補リストの間引き</h2>
 <p>デコードが間に合わない場合、NBMODES
 は段階的に負荷を減らします(<strong>デコード › PC の性能</strong>)。</p>
@@ -1201,14 +1304,14 @@ LoTW ユーザーとして扱います。行末の LoTW マークは <strong>表
 にすると、すべて自動で行います。固定したりオフにしたりもできます。ログの
 <code>NBM decode load level</code>
 行で、どの段階にいるかがわかります。</p>
-<h2 id="mhz-"><a name="mhz-"></a><span class="header-section-number">8.3</span>
+<h2 id="mhz-"><a name="mhz-"></a><span class="header-section-number">9.3</span>
 ドリフト(144 MHz 以上)</h2>
 <p>VHF
 以上のバンドで、DX(または自分の受信周波数の近くの信号)がデコードできないとき、NBMODES
 は最大 ±5 Hz/s(デコードタブで ±2〜±6
 に調整可能)の<strong>直線的なドリフト</strong>を探して補正し、再試行します。こうして取り戻した行は
 <strong>d</strong> で終わります。IZ6NNH の MadModem の方法です。</p>
-<h2 id="ap"><a name="ap"></a><span class="header-section-number">8.4</span>
+<h2 id="ap"><a name="ap"></a><span class="header-section-number">9.4</span>
 アプリオリ(AP)デコードとアプリオリフィルター</h2>
 <p>アプリオリデコード(a1…a9、q1…q3
 の印)は最も弱い信号を拾いますが、誤りの危険も最も大きいものです。<strong>アプリオリフィルター</strong>(<strong>表示
@@ -1225,7 +1328,126 @@ LoTW ユーザーとして扱います。行末の LoTW マークは <strong>表
 <p>50 MHz 以上では、既定でフィルターはオフです(「50 MHz
 以上でも」のチェックボックス)。ベンチマークのウィンドウでは統計を見られるほか、保留された行を手動で表示したり(<strong>[MAN]</strong>
 の印。自動シーケンスには渡されません)、そのセッションの間ある送信者を信頼したりできます。</p>
-<h3 id="section-28"><a name="section-28"></a><span class="header-section-number">8.4.1</span>
+<h3 id="section-32"><a name="section-32"></a><span class="header-section-number">9.4.1</span>
+しくみを順番に</h3>
+<p>FT8 や FT4 のメッセージは 77 ビットです。最初のコールサインに 29、2
+番目に 29、残り(レポート、ロケーター、RR73、メッセージの種類)に 19
+を使います。送信側は確認用の 14 ビットと訂正用の 83 ビットを加え、全部で
+174 ビットになります。デコーダーは次のように働きます。</p>
+<ol style="list-style-type: decimal">
+<li>まず助けなしで試します。成功すれば印のない行が出ます。</li>
+<li>できなければ、メッセージの一部、たとえば 2
+つのコールサインを完全に受信できたものと仮定し、残りだけを探します。</li>
+<li>結果を確認します。信号とも 14
+の確認ビットとも合わなければ、何も出ません。ただし確認も間違えることがあります。偶然でも
+16,384 回に 1
+回は通り、試す回数は多いからです。誤った行はここから生まれます。</li>
+<li>確認に通れば、使った助けの印が付いた行が出ます。</li>
+</ol>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>AP</th>
+<th>仮定するビット</th>
+<th>読み取るビット</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong>, <strong>a2</strong></td>
+<td>32</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>61</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>a4</strong>, <strong>a5</strong>, <strong>a6</strong></td>
+<td>77</td>
+<td>なし: そのメッセージがあるかどうかだけを確認</td>
+</tr>
+</tbody>
+</table>
+<p>WSJT-X の作者によると、AP で最大 4 dB
+有利になり、誤デコードは少し増えます。<strong>a7</strong> と
+<strong>a8</strong>
+は別の方法で、信号を完全なメッセージの一覧と比べ、最も似たものを選びます。</p>
+<h3 id="qso--1"><a name="qso--1"></a><span class="header-section-number">9.4.2</span> QSO
+の各段階で試す助け</h3>
+<p>選んでいるメッセージ(Tx1…Tx6)で決まります。デコーダーはそこから、どんな返事が来るはずかを判断します。</p>
+<table>
+<thead>
+<tr>
+<th>選んだメッセージ</th>
+<th>FT8, multithread</th>
+<th>FT8, WSJT-X</th>
+<th>FT4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tx6 (CQ)</td>
+<td>a1, a2, a3</td>
+<td>a1, a2</td>
+<td>a1, a2</td>
+</tr>
+<tr>
+<td>Tx1, Tx2</td>
+<td>a1, a3</td>
+<td>a2, a3</td>
+<td>a2, a3</td>
+</tr>
+<tr>
+<td>Tx3</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx4</td>
+<td>a2, a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx5 (73)</td>
+<td>a1, a2</td>
+<td>a1, a2, a3</td>
+<td>a1, a2, a3</td>
+</tr>
+</tbody>
+</table>
+<p>a3、a4、a5、a6 には DX のコールサインが欄に必要です。a7、a8、a9
+には独自の規則があり、印の表に書いてあります。</p>
+<h3 id="ap-"><a name="ap-"></a><span class="header-section-number">9.4.3</span> AP
+が役に立たないとき</h3>
+<ul>
+<li><strong>DX の欄が空か、間違っている。</strong> 空なら a3…a6
+は試しません。間違っていると別の局を探し、誤った行にはまさにそのコールサインが付きます。QSO
+が終わったら欄を消してください。</li>
+<li><strong>自分の周波数から離れている。</strong> a3…a6 は自分の RX
+周波数(FT8 では TX も)の近くだけを探します。DX
+が動いたら自分も動いてください。</li>
+<li><strong>AP使用 がオフ</strong>、または複合コールサイン: WSJT-X
+のデコーダーでは試さない助けがあります。</li>
+</ul>
+<h3 id="ap--1"><a name="ap--1"></a><span class="header-section-number">9.4.4</span> AP
+の行の見分け方</h3>
+<p>仮定した部分ではなく、<strong>読み取った</strong>部分を見ます。「IC8TEM
+K1ABC R-15
+a3」で読み取ったのは「R-15」だけです。その局が前から似た周波数と DT
+で出ていて、QSO
+のその段階で来るはずのメッセージなら信用できます。聞いたことのないコールサイン、国と合わないロケーター、おかしな
+DT は疑ってください。迷ったらもう 1
+周期待ちます。本物のメッセージはたいてい繰り返され、誤ったものはほとんど繰り返されません。</p>
+<h3 id="section-33"><a name="section-33"></a><span class="header-section-number">9.4.5</span>
 それぞれの印の意味</h3>
 <p>印は、<strong>デコーダーが既知とみなしたもの</strong>を示します。メッセージのその部分は信号から読んだのではなく、推定したものです。残り(「???」の部分)は実際に読んでいます。既知とみなす部分が多いほど弱い信号が多く出ますが、その行が誤りである可能性も高くなります。</p>
 <p>FT8 では 2
@@ -1421,7 +1643,7 @@ a6 は自分の RX 周波数から 50 Hz 以内だけ、Fox/Hound では AP
 つ増えます。Hound とコンテストでは a1…a6 の内容が少し変わり(たとえば a1
 = 「CQ TEST ???」)、Hound ではマルチスレッドデコーダーが AP
 デコードの大部分に a9 を付けます。</p>
-<h2 id="section-29"><a name="section-29"></a><span class="header-section-number">8.5</span>
+<h2 id="section-34"><a name="section-34"></a><span class="header-section-number">9.5</span>
 雑音と妨害</h2>
 <ul>
 <li><strong>NB2</strong>(FT8、「あり・なし」): ノイズブランカーありで 1
@@ -1430,9 +1652,9 @@ a6 は自分の RX 周波数から 50 Hz 以内だけ、Fox/Hound では AP
 を変更できない場合、バンドごとに調整できるソフトウェアの RX
 減衰があります。</li>
 </ul>
-<h1 id="section-30"><a name="section-30"></a><span class="header-section-number">9</span>
+<h1 id="section-35"><a name="section-35"></a><span class="header-section-number">10</span>
 色、通知、フィルター</h1>
-<h2 id="section-31"><a name="section-31"></a><span class="header-section-number">9.1</span>
+<h2 id="section-36"><a name="section-36"></a><span class="header-section-number">10.1</span>
 行の色</h2>
 <p>色は JTDX
 と同じ考え方です。<strong>色は常に行全体に付きます</strong>。</p>
@@ -1442,11 +1664,11 @@ a6 は自分の RX 周波数から 50 Hz 以内だけ、Fox/Hound では AP
 と他局との行は灰色です。</li>
 <li><strong>背景の色</strong>は何が新しいかを示します。DXCC、グリッド、プレフィックス、コールサイン、さらに「バンドで」または「バンドグループで」の新しさです。</li>
 <li><strong>交信済み</strong>: 取り消し線。</li>
-<li>「まだら模様」を避けるため、色は交信対象の行(CQ、73、自分を呼んでいる局)にだけ付けます。</li>
+<li>色はレポート、RRR、RR73 を含むすべての行に付けます。</li>
 </ul>
 <p>優先順位と色は <strong>設定 › 色</strong>
 で、全バンドまたはグループ(HF、VHF、UHF、Up)ごとに変更できます。</p>
-<h3 id="section-32"><a name="section-32"></a><span class="header-section-number">9.1.1</span>
+<h3 id="section-37"><a name="section-37"></a><span class="header-section-number">10.1.1</span>
 ダークテーマ: 灰色の行と太字の行</h3>
 <p>ダークテーマでは通常の文字がほぼ白なので、灰色や太字はライトテーマより目立ちます。これは不具合ではなく、その行が何かを示しています。</p>
 <ul>
@@ -1472,7 +1694,7 @@ DXCC、グリッド、プリフィックス、コールサイン）を含む行:
 </ul>
 <p>CQ と 73
 の行は「CQ」の文字色（ダークテーマではほぼ白、ライトテーマでは黒）で、新しいものがあればその背景色になります。</p>
-<h2 id="section-33"><a name="section-33"></a><span class="header-section-number">9.2</span>
+<h2 id="section-38"><a name="section-38"></a><span class="header-section-number">10.2</span>
 バンドグループ単位の交信済み</h2>
 <p>フィルターカードの <strong>「交信済み =
 バンドグループ全体」</strong>: グループ内のひとつのバンド(HF 1.8〜28
@@ -1480,12 +1702,12 @@ MHz、または 50 MHz
 以上)で交信したコールサインは、すべてのバンドで交信済みとみなします。50
 MHz 以上では、そのバンドで新しい DXCC
 やグリッドは引き続き交信対象として残ります。</p>
-<h2 id="section-34"><a name="section-34"></a><span class="header-section-number">9.3</span>
+<h2 id="section-39"><a name="section-39"></a><span class="header-section-number">10.3</span>
 通知</h2>
 <p><strong>設定 › 通知</strong> には JTDX の 4
 つの項目があります。その他の標準メッセージ、RR73/73、反転した文字と背景、<strong>マーク</strong>(赤/青、AP
 文字を隠す)です。<strong>音による警告</strong>は意図的にオフにしてあります。</p>
-<h2 id="section-35"><a name="section-35"></a><span class="header-section-number">9.4</span>
+<h2 id="section-40"><a name="section-40"></a><span class="header-section-number">10.4</span>
 フィルター</h2>
 <ul>
 <li><strong>ツール › フィルター: DXCC、グリッド、大陸…</strong>:
@@ -1512,9 +1734,9 @@ messages</strong>(表示する行 › 途中まで送信したメッセージを
 から、JTDX と同じ): 送信が始まってから 2
 秒以内にメッセージを変えると、途中まで送ったメッセージの行が新しいものに置き換わります。</li>
 </ul>
-<h1 id="qso-"><a name="qso-"></a><span class="header-section-number">10</span> QSO
+<h1 id="qso--2"><a name="qso--2"></a><span class="header-section-number">11</span> QSO
 を行う</h1>
-<h2 id="section-36"><a name="section-36"></a><span class="header-section-number">10.1</span>
+<h2 id="section-41"><a name="section-41"></a><span class="header-section-number">11.1</span>
 ダブルクリックと最初のメッセージ</h2>
 <p>デコード行を<strong>ダブルクリック</strong>すると QSO
 の準備をします。<strong>Tx1</strong>(コールサインとロケーター)から始めるか、いきなり<strong>レポート</strong>(Tx2)から始めるかを選べます。行を<strong>右クリック</strong>すると、その
@@ -1523,7 +1745,7 @@ QSO
 <p>複合コールサインや非標準コールサインでは Tx1 が必須です。Fox/Hound
 ではダブルクリックで決まり、Multi Answer
 がオンのときはダブルクリックで局を待ち行列に入れます。</p>
-<h2 id="section-37"><a name="section-37"></a><span class="header-section-number">10.2</span>
+<h2 id="section-42"><a name="section-42"></a><span class="header-section-number">11.2</span>
 自動シーケンス</h2>
 <ul>
 <li>WSJT-X と同じように動作し、加えて JTDX
@@ -1540,7 +1762,7 @@ QSO
 <strong>Tx CQ</strong> は灰色です。1.11.0
 からは、設定を閉じたときやサブプロファイルを切り替えたときも、すぐに灰色になります。</li>
 </ul>
-<h2 id="wanted--dx-"><a name="wanted--dx-"></a><span class="header-section-number">10.3</span>
+<h2 id="wanted--dx-"><a name="wanted--dx-"></a><span class="header-section-number">11.3</span>
 Wanted と DX ペディション</h2>
 <p><strong>アクセサリ › FT8/FT4 ›
 Wanted(W&amp;P)とDXペディションのリスト…</strong>:
@@ -1551,7 +1773,7 @@ Wanted(W&amp;P)とDXペディションのリスト…</strong>:
 (Fox/Hound)</strong>(<em>デコード › モード</em>
 にもあります)で選び、赤いボタンで状態がわかります。FT8 から離れると、Fox
 と Hound は送信許可と一緒にオフになります。</p>
-<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">11</span>
+<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">12</span>
 Multi Answer</h1>
 <p><strong>Multi Answer</strong>(LZ2HV の MSHV
 から)は複数の局に応答します。一局ずつ順番に、または WSJT-X の Fox
@@ -1559,7 +1781,7 @@ Multi Answer</h1>
 › FT8/FT4 › Multi Answer</strong> または <strong>☰ › Automation › Multi
 Answer</strong> でオンにし、オプションは <strong>Multi
 Answerのオプション…</strong> にあります。</p>
-<h2 id="section-38"><a name="section-38"></a><span class="header-section-number">11.1</span>
+<h2 id="section-43"><a name="section-43"></a><span class="header-section-number">12.1</span>
 待ち行列</h2>
 <p>自分を呼んでいる局は、次の順で並ぶ待ち行列に入ります。</p>
 <ol style="list-style-type: decimal">
@@ -1573,7 +1795,7 @@ Answerのオプション…</strong> にあります。</p>
 待ち行列に入れる、Ctrl+クリック =
 取り除く。自分を呼んでいなかった局をクリックした場合、QSO は Tx1
 から始まります。</p>
-<h2 id="section-39"><a name="section-39"></a><span class="header-section-number">11.2</span>
+<h2 id="section-44"><a name="section-44"></a><span class="header-section-number">12.2</span>
 同時スロットと複合メッセージ</h2>
 <ul>
 <li>複数のスロットでは、Fox と同じように 60 Hz 間隔で信号を合成します。2
@@ -1585,14 +1807,14 @@ Answerのオプション…</strong> にあります。</p>
 を出します</strong>(MSHV と同じ)。</li>
 <li>スロットと待ち行列の印はスペクトル上に表示されます。</li>
 </ul>
-<h2 id="section-40"><a name="section-40"></a><span class="header-section-number">11.3</span>
+<h2 id="section-45"><a name="section-45"></a><span class="header-section-number">12.3</span>
 制限と解除</h2>
 <p>解除しない場合、複数スロットが使えるのは HF で、標準周波数から 4 kHz
 以上離れたところだけです。VHF(50 MHz 以上)、標準周波数の近く、FT8
 Activity では <strong>1 スロット</strong>です。<strong>解除</strong>
 チェックボックス(MSHV-IC8TEM
 と同じ)でこれらの制限を外せます。慎重に使ってください。</p>
-<h2 id="multi-answer-1"><a name="multi-answer-1"></a><span class="header-section-number">11.4</span>
+<h2 id="multi-answer-1"><a name="multi-answer-1"></a><span class="header-section-number">12.4</span>
 遅延フェーズと Multi Answer</h2>
 <ul>
 <li>遅延フェーズが 3
@@ -1602,7 +1824,7 @@ Activity では <strong>1 スロット</strong>です。<strong>解除</strong>
 が止まるのは、送信停止、ウォッチドッグ、エラーのときだけです。すべての判断はログに残ります(<code>MULTI ANSWER</code>
 行)。</li>
 </ul>
-<h1 id="hunt-wp"><a name="hunt-wp"></a><span class="header-section-number">12</span> Hunt
+<h1 id="hunt-wp"><a name="hunt-wp"></a><span class="header-section-number">13</span> Hunt
 W&amp;P+</h1>
 <p><strong>Hunt W&amp;P+</strong>(WSJT-Z
 の派生版から)は、面白い局を探して自動で呼びます。QSO カードの
@@ -1625,7 +1847,7 @@ Reporter で自分を聞いている局(📶)が優先です。</li>
 Activity も Hunt
 をオフにします。すべての判断はログに残ります(<code>CACCIA</code>
 行)。</p>
-<h1 id="ft8-activity"><a name="ft8-activity"></a><span class="header-section-number">13</span>
+<h1 id="ft8-activity"><a name="ft8-activity"></a><span class="header-section-number">14</span>
 水曜日の FT8 Activity</h1>
 <p><strong>ft8activity.it</strong> の夜のために: <strong>アクセサリ ›
 FT8/FT4 › 水曜日のFT8 Activity</strong>。</p>
@@ -1653,9 +1875,9 @@ cluster。下位の情報源は、同じスクエア内で 6
 文字のロケーターを細かくすることしかできません。比較の内容は詳細ログ(「FT8
 Activity, locatore」行)にあります。</li>
 </ul>
-<h1 id="section-41"><a name="section-41"></a><span class="header-section-number">14</span>
+<h1 id="section-46"><a name="section-46"></a><span class="header-section-number">15</span>
 流星散乱</h1>
-<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">14.1</span>
+<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">15.1</span>
 MSK144</h2>
 <ul>
 <li><strong>バンドごとの T/R 周期</strong>: 2 m で 30 秒、6 m と 4 m で
@@ -1680,7 +1902,7 @@ WAV(0.5 秒前から 1.5 秒後まで)を保存します。</li>
 をオフにする必要があります</strong>。NBMODES
 はポップアップで確認し、可能なら CAT でオフにします。</li>
 </ul>
-<h2 id="ms-"><a name="ms-"></a><span class="header-section-number">14.2</span> MS
+<h2 id="ms-"><a name="ms-"></a><span class="header-section-number">15.2</span> MS
 ディスプレイ</h2>
 <p>流星散乱モードでは、WSJT-X の Fast Graph の代わりに <strong>MS
 ディスプレイ</strong>が開きます。</p>
@@ -1700,24 +1922,24 @@ WAV(0.5 秒前から 1.5 秒後まで)を保存します。</li>
 <p>1.11.0 からは MS ディスプレイのウィンドウが 3 分の 1
 小さくなりました。文字の大きさは同じです。</p>
 <h2 id="fsk441jtmsiscatjt6mfsk315mskms"><a name="fsk441jtmsiscatjt6mfsk315mskms"></a><span
-class="header-section-number">14.3</span>
+class="header-section-number">15.3</span>
 FSK441、JTMS、ISCAT、JT6M、FSK315、MSKMS</h2>
 <p>これらのモードは、NBMODES に組み込まれた <strong>MSHV
 のデコーダーと信号発生器</strong>を受信と送信に使います。モードは MS
 ディスプレイで選びます。行はモード名付きでバンドアクティビティと ALL.TXT
 に入ります。MSHV のデコーダーはもともとすべてのピングを表示します。</p>
-<h2 id="section-42"><a name="section-42"></a><span class="header-section-number">14.4</span>
+<h2 id="section-47"><a name="section-47"></a><span class="header-section-number">15.4</span>
 ホットスポット</h2>
 <p>MS モードの行には、MSHV と同じく<strong>ホットスポットの角度</strong>
 A と B(直接方位 ± δ、AMS 表)が表示されます。</p>
-<h2 id="mshv--1"><a name="mshv--1"></a><span class="header-section-number">14.5</span> MSHV
+<h2 id="mshv--1"><a name="mshv--1"></a><span class="header-section-number">15.5</span> MSHV
 と同じマクロ</h2>
 <p>MSHV と同じ Tx1〜Tx7 のマクロ(MSK144、FT8、FT4、Q65、JT65
 にも使えます)は、設定の <strong>Txマクロ</strong>
 タブにあります。<strong>☰ › ツール › MS macros (as MSHV)…</strong>(MS
 マクロ(MSHV
 方式))でそのタブが開きます。既定のマクロは以前と同じメッセージを作ります。</p>
-<h1 id="eme"><a name="eme"></a><span class="header-section-number">15</span> EME</h1>
+<h1 id="eme"><a name="eme"></a><span class="header-section-number">16</span> EME</h1>
 <ul>
 <li><strong>Q65 Pile-up</strong>(<em>デコード › Q65 Pile-up(EME
 DXペディション)</em>): Q65 カードに呼んでいる局の一覧、クリック =
@@ -1731,9 +1953,9 @@ DX の月の方位と仰角、Dgrd、双方から月が見えるときの ✓ �
 <li><strong>EME 雑音温度…</strong>: Dgrd
 の計算に使う、バンドごとの受信機の雑音温度。</li>
 </ul>
-<h1 id="vhf-tropo"><a name="vhf-tropo"></a><span class="header-section-number">16</span> VHF:
+<h1 id="vhf-tropo"><a name="vhf-tropo"></a><span class="header-section-number">17</span> VHF:
 tropo、航空機、チャット、ローテーター</h1>
-<h2 id="section-43"><a name="section-43"></a><span class="header-section-number">16.1</span>
+<h2 id="section-48"><a name="section-48"></a><span class="header-section-number">17.1</span>
 航空機スキャッター</h2>
 <p><strong>アクセサリ › 航空機スキャッター</strong>: 144 MHz 以上で DX
 のロケーターがあると、NBMODES は航空機の位置(adsb.fi、予備に
@@ -1743,7 +1965,7 @@ KST で DX に送れます。<strong>☰ › ツール › Aircraft data (exchan
 the
 services)…</strong>(航空機データ(サービスとのやり取り))のウィンドウには、adsb.fi、VHF
 e Superiori、OpenSky とのやり取りがすべて表示されます。</p>
-<h2 id="kst-"><a name="kst-"></a><span class="header-section-number">16.2</span> KST
+<h2 id="kst-"><a name="kst-"></a><span class="header-section-number">17.2</span> KST
 チャット</h2>
 <p><strong>アクセサリ › Chat &amp; Cluster › KST チャット…</strong>: 3
 つのペイン(メッセージ、局、入力)からなる ON4KST
@@ -1752,7 +1974,7 @@ e Superiori、OpenSky とのやり取りがすべて表示されます。</p>
 で確認された局には緑の四角が表示されます。パスワードは Windows
 の資格情報ストアにだけ保存されます。160/80 m では Low Band
 の部屋を使います。</p>
-<h2 id="dx-cluster"><a name="dx-cluster"></a><span class="header-section-number">16.3</span> DX
+<h2 id="dx-cluster"><a name="dx-cluster"></a><span class="header-section-number">17.3</span> DX
 cluster</h2>
 <p><strong>アクセサリ › Chat &amp; Cluster › DX cluster…</strong>:
 バンドとモードのフィルターを備えたウィンドウです。クリック = QSY と DX
@@ -1767,7 +1989,7 @@ cluster</strong>(Telnet
 分間続きます。スポットした局が申告した 6 文字のロケーターで CALL3.TXT
 を修正します。接続は最大 60 秒待ち、再試行は 60
 秒以上の間隔で行います。</p>
-<h2 id="tropoes-"><a name="tropoes-"></a><span class="header-section-number">16.4</span>
+<h2 id="tropoes-"><a name="tropoes-"></a><span class="header-section-number">17.4</span>
 自局を聞いている局と tropo/Es の警告</h2>
 <ul>
 <li><strong>アクセサリ › ウィンドウ › 自局を聞いている局 (PSK
@@ -1776,7 +1998,7 @@ Reporter)…</strong>: 直近 30 分の国、局、距離、SNR、方位。</li>
 km、6 m なら 1500 km を超える距離が見えると、NBMODES
 が方向と局を示して知らせます。自分のデコードだけを使い、ネットワークは使いません。</li>
 </ul>
-<h2 id="section-44"><a name="section-44"></a><span class="header-section-number">16.5</span>
+<h2 id="section-49"><a name="section-49"></a><span class="header-section-number">17.5</span>
 ローテーター</h2>
 <p><strong>ツール › ローテーター (rotctld)…</strong>: Hamlib の rotctld
 サーバーがあれば、デコード行をダブルクリックするとアンテナを DX
@@ -1788,7 +2010,7 @@ PstRotator(ポート 12040)もあります。<strong>☰ › ツール › Stati
 path)と無線機の出力計を 1
 つのウィンドウにまとめます。流星散乱モードでは、ローテーターを HOT
 スポット A/B に向けられます。</p>
-<h1 id="section-45"><a name="section-45"></a><span class="header-section-number">17</span>
+<h1 id="section-50"><a name="section-50"></a><span class="header-section-number">18</span>
 衛星とクロスバンド</h1>
 <p><strong>ツール › Crossband RX/TX(衛星、スプリット)…</strong>
 は、異なるバンドで受信と送信を行うためのものです。</p>
@@ -1814,9 +2036,9 @@ TX … MHz」が表示されます(送信が拒否される場合はオレンジ
 </ol>
 <p><strong>RX 補正</strong>は QO-100 の LNB
 のドリフトを補います。ビーコンが本来の位置に来るまで調整してください。</p>
-<h1 id="sdr-"><a name="sdr-"></a><span class="header-section-number">18</span> SDR
+<h1 id="sdr-"><a name="sdr-"></a><span class="header-section-number">19</span> SDR
 と広帯域受信</h1>
-<h2 id="sdr--1"><a name="sdr--1"></a><span class="header-section-number">18.1</span> SDR
+<h2 id="sdr--1"><a name="sdr--1"></a><span class="header-section-number">19.1</span> SDR
 ソース</h2>
 <p><strong>ファイル › SDR受信ソース…</strong>
 で、無線機の音声の代わりに(または並べて)SDR を接続します。</p>
@@ -1839,13 +2061,13 @@ DLL、x86 版には 32 ビットの DLL)。</li>
 <li>REST API 経由の <strong>SDRangel</strong></li>
 </ul>
 <p>NBMODES が直接制御しない SDR は、SDRangel で制御します。</p>
-<h3 id="section-46"><a name="section-46"></a><span class="header-section-number">18.1.1</span>
+<h3 id="section-51"><a name="section-51"></a><span class="header-section-number">19.1.1</span>
 二重受信</h3>
 <p>同じ I/Q ストリームから、NBMODES は<strong>2
 つの周波数を同時に</strong>受信できます(例: 144.360 の MSK144 と 144.370
 の FSK441)。デコーダーと MS ディスプレイも 2
 つずつになります。送信は無線機からの 1 つだけです。</p>
-<h2 id="hf-"><a name="hf-"></a><span class="header-section-number">18.2</span> HF
+<h2 id="hf-"><a name="hf-"></a><span class="header-section-number">19.2</span> HF
 広帯域受信</h2>
 <p><strong>ツール › HF広帯域受信(SDR)…</strong>
 は多くのチャンネルを同時にデコードして、DX
@@ -1867,7 +2089,7 @@ GB)では最大で約 <strong>FT8 または FT4 で 8 チャンネル、FT2 で
 4、FT8+FT4 で 4</strong>。新しい PC では FT8 または FT4 で最大 20
 チャンネル。PC が追いつかない場合、状態行に「N
 周期スキップ」と表示されます。</p>
-<h1 id="section-47"><a name="section-47"></a><span class="header-section-number">19</span>
+<h1 id="section-52"><a name="section-52"></a><span class="header-section-number">20</span>
 ログとネットワークサービス</h1>
 <ul>
 <li><strong>ADIF ログ</strong>: WSJT-X と同じです。「交信済み」は ADIF
@@ -1898,9 +2120,9 @@ list…」(コールサインのリストを準備しています…)と表示�
 周期送ってきた場合、NBMODES
 はそれを更新します。小さなネットワークが実際の結果から学び、判断はより厳しくなる方向にしか変わりません。</li>
 </ul>
-<h1 id="section-48"><a name="section-48"></a><span class="header-section-number">20</span>
+<h1 id="section-53"><a name="section-53"></a><span class="header-section-number">21</span>
 確認用ツール</h1>
-<h2 id="section-49"><a name="section-49"></a><span class="header-section-number">20.1</span>
+<h2 id="section-54"><a name="section-54"></a><span class="header-section-number">21.1</span>
 詳細ログ</h2>
 <p>テスト版はすべて、詳細ログ <code>NBMODES-verbose.log</code>
 をデータフォルダー(<code>%LOCALAPPDATA%\NBMODES-IC8TEM</code>)に
@@ -1913,12 +2135,12 @@ Answer・Hunt・遅延フェーズのすべての判断、変更したすべて�
 ファイルで移ります。1.11.0
 からは、<strong>アーカイブに残す期間</strong>(既定 30
 日)より古いファイルは自動で削除されます。現在のファイルが削除されることはありません。</p>
-<h2 id="section-50"><a name="section-50"></a><span class="header-section-number">20.2</span>
+<h2 id="section-55"><a name="section-55"></a><span class="header-section-number">21.2</span>
 問題を報告</h2>
 <p><strong>ヘルプ › 問題を報告…</strong>
 で、詳細ログ、ALL.TXT、スクリーンショットをまとめた zip を作り、IC8TEM
 に送れます。</p>
-<h2 id="nbmodes--1"><a name="nbmodes--1"></a><span class="header-section-number">20.3</span>
+<h2 id="nbmodes--1"><a name="nbmodes--1"></a><span class="header-section-number">21.3</span>
 NBMODES が応答しないとき</h2>
 <p>1.11.0 から、NBMODES は自分のウィンドウを見守っています。<strong>60
 秒間</strong>
@@ -1930,13 +2152,13 @@ IC8TEM に送ってください。<strong>Wait</strong>(待つ。NBMODES
 が回復すればウィンドウは自然に消えます)か
 <strong>閉じる</strong>(NBMODES はすぐに終了します)を選びます。NBMODES
 が勝手に終了することはありません。</p>
-<h2 id="section-51"><a name="section-51"></a><span class="header-section-number">20.4</span>
+<h2 id="section-56"><a name="section-56"></a><span class="header-section-number">21.4</span>
 リソース</h2>
 <p><strong>ヘルプ › リソース(RAMとCPU)…</strong> は各プロセスの RAM と
 CPU を PC 全体に対する割合で表示します。30%(60
 秒平均)を超えると警告が出ます。同じ測定値は 5
 分ごとにログ(<code>RISORSE</code> 行)にも書き込まれます。</p>
-<h2 id="section-52"><a name="section-52"></a><span class="header-section-number">20.5</span>
+<h2 id="section-57"><a name="section-57"></a><span class="header-section-number">21.5</span>
 自動アップデート</h2>
 <p><strong>ヘルプ › 自動アップデート…</strong>: NBMODES は起動の約 90
 秒後に GitHub を確認し(<strong>1 日 1 回まで</strong>: 前回の確認から 20
@@ -1952,10 +2174,10 @@ now</strong>(今すぐインストール)を選ぶと、局が少なくとも 2
 への移行方法」を参照)。このオプションの名前は <strong>Check, download
 and verify by itself, then ask before
 installing</strong>(自分で確認、ダウンロード、検査をして、インストールの前に尋ねる)です(既定でオン)。</p>
-<h2 id="section-53"><a name="section-53"></a><span class="header-section-number">20.6</span>
+<h2 id="section-58"><a name="section-58"></a><span class="header-section-number">21.6</span>
 保存ファイル</h2>
 <p>「30日後に保存したファイルを消去」と「保存したWAVファイルの保持」は、プログラムが付けた名前のファイルだけを削除し、フォルダー内の他のファイルには決して触れません。</p>
-<h2 id="ft8-"><a name="ft8-"></a><span class="header-section-number">20.7</span> FT8
+<h2 id="ft8-"><a name="ft8-"></a><span class="header-section-number">21.7</span> FT8
 デコーダーのベンチマーク</h2>
 <p><strong>表示 › FT8 デコーダーのベンチマーク…</strong> は、FT8
 の各周期について、各デコードがどこから来たかを表示します。</p>
@@ -2012,12 +2234,12 @@ installing</strong>(自分で確認、ダウンロード、検査をして、イ
 で開けます)と詳細ログ(<code>BENCHMARK DECODER</code>
 行)にも書き込まれます。遅延フェーズのデコードはここでは数えません。それらには専用の
 <code>FASE TARDIVA</code> 行があります。</p>
-<h2 id="jtdx--1"><a name="jtdx--1"></a><span class="header-section-number">20.8</span> JTDX
+<h2 id="jtdx--1"><a name="jtdx--1"></a><span class="header-section-number">21.8</span> JTDX
 を並行実行</h2>
 <p><strong>ツール › テストと比較 › JTDXを並行実行(比較)</strong>:
 同じ音声で CAT と PTT なしの JTDX
 を開き、周期ごとにデコードを比べます。閉じるとすべて元に戻ります。</p>
-<h1 id="section-54"><a name="section-54"></a><span class="header-section-number">21</span>
+<h1 id="section-59"><a name="section-59"></a><span class="header-section-number">22</span>
 よくある問題</h1>
 <table>
 <colgroup>
@@ -2091,7 +2313,7 @@ IC8TEM に送る。それ以外は <em>ヘルプ › 問題を報告…</em> で
 </tr>
 </tbody>
 </table>
-<h1 id="section-55"><a name="section-55"></a><span class="header-section-number">22</span>
+<h1 id="section-60"><a name="section-60"></a><span class="header-section-number">23</span>
 便利なショートカット</h1>
 <table>
 <thead>
@@ -2133,7 +2355,7 @@ IC8TEM に送る。それ以外は <em>ヘルプ › 問題を報告…</em> で
 </table>
 <p>完全な一覧は <strong>ヘルプ › キーボードショートカット</strong> と
 <strong>ヘルプ › 特別なマウス操作</strong> にあります。</p>
-<h1 id="section-56"><a name="section-56"></a><span class="header-section-number">23</span>
+<h1 id="section-61"><a name="section-61"></a><span class="header-section-number">24</span>
 謝辞</h1>
 <p>NBMODES-IC8TEM は <strong>IC8TEM</strong>
 によるフリーソフトウェア(GPL-3.0)で、次のものをベースにしています。</p>
@@ -2155,13 +2377,13 @@ Answer、流星散乱モード、FT8/FT4 デコーダー)</li>
 <li>Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT ·
 Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX ·
 Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF ·
-Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV ·
+Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV ·
 Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS
 · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL ·
 Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ ·
 Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY ·
 Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide,
-IZ8ESX</li>
+IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK</li>
 </ul>
 <p>そして、テスト版を試してログを送ってくださるすべてのアマチュア無線家の皆さんに感謝します。</p>
 </body>

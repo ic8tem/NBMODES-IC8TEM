@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Kullanım kılavuzu"
-subtitle: "Sürüm 1.11.0 · Aralık 2026"
+subtitle: "Sürüm 1.18.0 · Aralık 2026"
 lang: tr
 toc-title: "İçindekiler"
 ---
@@ -25,6 +25,52 @@ Kısaca, WSJT-X ile karşılaştırıldığında şunları elde edersiniz:
 Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** tıklanabilir bir içindekiler, arama (Ctrl+F) ve yazdırmak için **PDF'yi aç** düğmesi olan bir pencere gösterir.
 
 > **Adlar hakkında.** Bu kılavuzda komutlar Türkçe göründükleri gibi yazılmıştır: *Menü › Alt menü › Öğe*. Başka bir dil kullanırsanız adlar değişir ama yerleri aynı kalır. 1.11.0'dan itibaren her görünümde tek bir menü vardır, **☰** (ayrıca **Ctrl+Shift+M**): *Dosya › …*, *☰ › Dosya › …* anlamına gelir.
+
+# 1.18.0 sürümündeki yenilikler
+
+## QSO'lar ve kod çözme
+
+- **Multi Answer, kapalı kalan TX** (IZ0BTV, Simone): üç durumda NBMODES artık kendiliğinden CQ'ya dönüyor. Log, TX'in neden kapandığını yazıyor.
+- **Birkaç slotlu Multi Answer** (IW0QOX, Andrea): QSO'yu zaten bitirmiş istasyonlara bir RR73 daha değil, 73 gönderiliyor.
+- **Şüpheli lokatör:** FT8 ve FT4'te bir «⚠» işareti, çağrı işaretinin ülkesinden uzak bir lokatörü gösterir. Satır kalır, ama yeni kare sayılmaz.
+- **MSK144:** sinyalin fazının kaydığı ping'lerde bir deneme daha yapılır. Önceki kod çözücüyü değiştirmeden ona eklenir.
+- **FT8, daha az yanlış rapor:** kod çözücünün önceki periyottan taşıdığı raporlar artık yok.
+- **Hound uyarısı:** normal FT8 çağrı frekansında Hound veya SuperHound açıksa bir mesaj bunu bildirir.
+- **CQ olmadan çağrı işareti ve lokatör** (IZ7NLJ, Fabio): «IZ0DZX JN61» artık Japonya olarak görünmez; ülke, çağrı işaretinin ülkesidir.
+
+## Pencereler
+
+- **Daha iyi uyum sağlayan pencereler:** aynı boyut her zaman aynı görünümü verir ve düğmeler kenardan taşmak yerine daralır.
+- **Her görünümde aynı komutlar.** Tek bir moda ait komutlar yalnızca o modda görünür.
+- **Kullanılan mod için QSO ve kare sayacı.**
+- **Log penceresi tarih ve saate göre sıralı** (IC8FAX).
+- **Tüm satırlarda renk** (IK3BNO, Emiliano): başlangıçta açık, güncelleyenlerde de bir kez açılır.
+- **Ölçeği üstte olan şelale** (IC8AIK, Mario): isteğe bağlı, spektrumun çizgiler ve saat düğmesinde.
+- **Koyu temalar:** «daha önce çalışıldı» yeşili daha koyu ve yazı okunuyor.
+
+## Telsiz ve SDR
+
+- **Moda tıklama** (IK0NHT, Pierluigi): başka bir program telsizi LSB veya CW'de bıraktıysa, telsizi data moduna geri alır.
+- **SDR olarak IC-7610** (IK0XBX): tek bir giriş, «IC-7610 (otomatik)», doğru yolu kendisi bulur.
+- **KiwiSDR ve ağ SDR'leri:** web sayfasının adresini yapıştırın; son kullanılan ve favori alıcılar saklanır.
+- **Daha fazla alıcıyla MAP65 ve QMAP:** RTL-SDR, Airspy, HackRF, SoapySDR ve HPSDR, iki antenle de. Linrad eskisi gibi çalışır. SDR, telsizin IF çıkışında olsa bile telsizi izlerler.
+- **Sekmelerde geniş bant** (IK0NHT): HF ve 50 MHz, transverterli VHF, MAP65 ve QMAP, her biri kendi kanallarıyla.
+- **MSKMAP, deneysel:** SDR'nin tüm genişliğinde MSK144 çözen ayrı bir program.
+- **Profiller** (DK5EW): çağrı işareti ve lokatör hazır doldurulmuştur ve bir düğme başka bir telsiz için profil oluşturur.
+
+## Ağ ve log
+
+- **N6NU'nun LiveCQ'su:** çözümlerinizi gönderebilir ve başkalarınınkini okuyabilirsiniz. Varsayılan olarak kapalıdır.
+- **DX cluster** (IC8FAX): yazı tipi seçimi, ayarlar aynı pencerede, her QSO için otomatik spot (varsayılan olarak kapalı).
+- **LoTW** (DD0VF, Steffen): istediğiniz bitiş tarihi; seçenekler Filtreler'den de açılır.
+- **QRZ ve Club Log** (IU8MHG, Gianni): anahtarla birlikte kopyalanan boşluklar silinir ve anahtar menüden yeniden yazılabilir.
+- **Log4OM ve CQRLOG'dan QSO aktarma:** frekans, gün ve saat doğru. Daha önce CQRLOG'dan veya başka bir SQLite kaydından aktardıysanız, yeniden aktarmadan önce o QSO'ları silin, yoksa iki kez görünürler.
+
+## Daha hafif
+
+- CALL3.TXT'nin saatlik kaydı yaklaşık 3,5 saniyeden 0,3 saniyeye iniyor. Komut paneli artık her TX başında ve sonunda yeniden ölçülmüyor. FT8 ve FT4 dışında yaklaşık 50 MB boşalıyor.
+
+Bu özellikler bir bilgisayarda test edildi, henüz havada değil. Kullanırsanız, nasıl gittiğini bize anlatın.
 
 # 1.11.0 sürümündeki yenilikler
 
@@ -371,6 +417,47 @@ A priori çözümler (a1…a9, q1…q3 ile işaretli) en zayıf olanlardır ama 
 
 50 MHz ve üstünde filtre varsayılan olarak kapalıdır («50 MHz ve üstünde de» kutusu). Karşılaştırma penceresi istatistikleri gösterir ve bekletilen satırları elle göstermenize (**[MAN]** işareti, asla oto sıraya geçmez) veya oturum boyunca bir göndericiye güvenmenize izin verir.
 
+### Adım adım nasıl çalışır
+
+Bir FT8 veya FT4 mesajı 77 bittir: ilk çağrı işareti için 29, ikincisi için 29, geri kalanı (rapor, lokatör, RR73 ve mesaj türü) için 19. Gönderen 14 denetim biti ve 83 düzeltme biti ekler: toplam 174. Çözücü şöyle çalışır:
+
+1. Önce yardım almadan dener. Başarırsa satır etiketsiz çıkar.
+2. Başaramazsa mesajın bir bölümünü, örneğin iki çağrı işaretini, kusursuz alınmış gibi varsayar ve yalnızca kalanını arar.
+3. Sonucu denetler: sinyale ve 14 denetim bitine uymalıdır. Uymazsa hiçbir şey çıkmaz. Denetim yine de yanılabilir: 16.384 denemeden biri rastlantıyla geçer ve deneme sayısı çoktur. Yanlış satırlar buradan gelir.
+4. Denetim geçilirse satır, kullanılan yardımın etiketiyle çıkar.
+
+| AP | Varsayılan bitler | Okunacak bitler |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | yok: yalnızca o mesajın orada olup olmadığını denetler |
+
+WSJT-X yazarlarına göre AP 4 dB'ye kadar kazandırır, yanlış çözümler biraz artar. **a7** ve **a8** başka türlü çalışır: sinyali tam mesajlardan oluşan bir listeyle karşılaştırır ve en benzerini tutar.
+
+### QSO'nun her anında denediği yardımlar
+
+Seçili mesaja (Tx1…Tx6) bağlıdır, çünkü çözücü beklenen yanıtı ondan anlar:
+
+| Seçili mesaj | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 ve a6 için DX çağrı işareti kendi kutusunda olmalıdır. a7, a8 ve a9'un kendi kuralları vardır; etiket tablosunda yazılıdır.
+
+### AP ne zaman yardım edemez
+
+- **DX kutusu boş veya yanlış.** Boşsa a3…a6 denenmez. Yanlışsa çözücü yanlış istasyonu arar ve yanlış bir satır tam o çağrı işaretini taşır. QSO bitince kutuyu temizleyin.
+- **Frekansınızdan uzakta.** a3…a6 yalnızca RX frekansınızın yakınında aranır (FT8'de TX de): DX yer değiştirdiyse siz de değiştirin.
+- **AP'yi etkinleştir kapalı** veya bileşik çağrı işaretleri: WSJT-X çözücüsünde bazı yardımlar denenmez.
+
+### Bir AP satırı nasıl değerlendirilir
+
+Varsayılan bölüme değil, **okunan** bölüme bakın: «IC8TEM K1ABC R-15 a3» satırında çözücü yalnızca «R-15» okudu. İstasyon zaten benzer frekans ve DT ile oradaysa ve mesaj QSO'nun o anında beklediğiniz mesajsa güvenin. Hiç duyulmamış bir çağrı işaretinden, ülkeye uymayan bir lokatörden veya tuhaf bir DT'den kuşkulanın. Kararsızsanız bir periyot daha bekleyin: gerçek mesaj genellikle yinelenir, yanlış olan neredeyse hiç.
+
 ### Her etiket ne anlama gelir
 
 Etiket, **kod çözücünün neyi bilinen kabul ettiğini** söyler: mesajın o kısmını sinyalden okumamış, varsaymıştır. Geri kalanını («???») gerçekten okumuştur. Ne kadar çok kısım bilinen kabul edilirse o kadar çok zayıf sinyal çıkar, ama satırın yanlış olması da o kadar kolaylaşır.
@@ -425,7 +512,7 @@ Renkler JTDX'teki gibidir: **renk her zaman satırın tamamına uygulanır**.
 - **Metin** mesaj türünü söyler: CQ siyah, size gelen mesajlar kırmızı ve kalın, DX'inizin başkalarıyla satırları gri.
 - **Arka plan** neyin yeni olduğunu söyler: DXCC, grid, önek, çağrı işareti, ayrıca «bantta» veya «bant grubunda».
 - **Daha önce çalışılanlar**: üstü çizili.
-- «Harlequin» etkisinden kaçınmak için renkler yalnızca çalışılacak satırlarda (CQ, 73, sizi çağıranlar) kullanılır.
+- Renkler, raporlar, RRR ve RR73 dahil tüm satırlarda kullanılır.
 
 Öncelik sırası ve renkler **Ayarlar › Renkler** içinde tüm bantlar için veya gruplara göre (HF, VHF, UHF, Up) değiştirilir.
 
@@ -760,6 +847,6 @@ NBMODES-IC8TEM, **IC8TEM** tarafından yazılmış özgür bir yazılımdır (GP
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK
 
 ve test sürümlerini deneyen ve loglarını gönderen tüm radyo amatörlerine.

@@ -296,8 +296,10 @@ void MainWindow::nbmV741Jtdx (std::function<QWidget * (QWidget *)> const& borrow
       g->addWidget (w, row, 1, 1, 4, Qt::AlignRight | Qt::AlignVCenter);
       // la scheda nascosta riallinea le sue scritte (130 px): qui coprirebbero azimut e km. Uscendo tornano le misure di prima
       auto * t = new QTimer {w};
-      connect (t, &QTimer::timeout, w, [this] {
-          for (auto * l : {m_frequencyToleranceLabel, m_trPeriodLabel}) if (l && l->minimumWidth () != 0) l->setMinimumWidth (0);
+      connect (t, &QTimer::timeout, w, [this, w] {
+          // voce 819: anche le caselle, che al cambio di modo riprendevano la misura della scheda (T/R 108 px) e coprivano le vicine
+          for (QWidget * l : std::initializer_list<QWidget *> {m_frequencyToleranceLabel, m_trPeriodLabel, ui->sbFtol, ui->sbTR})
+            if (l && l->minimumWidth () != 0 && w->isAncestorOf (l)) l->setMinimumWidth (0);
         });
       t->start (500);
       w->show ();
@@ -699,6 +701,9 @@ void MainWindow::nbmV741Check (QString const& file)
           QCoreApplication::exit (st->errors ? 1 : 0);
           return;
         }
+      QString counter;   // voce 818: a vista assestata il contatore sta in un posto solo e non copre niente
+      bool const clear = nbmQsoCountCheck (&counter);
+      check (QStringLiteral ("Contatore QSO, passo %1 (%2x%3): %4").arg (i).arg (width ()).arg (height ()).arg (counter), clear);
       steps->at (i) ();
       QTimer::singleShot (3000, this, [run, i] {(*run) (i + 1);});
     };

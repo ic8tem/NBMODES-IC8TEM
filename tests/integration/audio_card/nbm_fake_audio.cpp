@@ -45,6 +45,8 @@
 #include <QThread>
 #include <QTimer>
 #include <QToolButton>
+#include <QStackedWidget>
+#include <QTabWidget>
 #include <QTreeWidget>
 
 namespace
@@ -178,6 +180,23 @@ namespace
         auto * field = shown<QLineEdit> (name);
         if (field) field->setText (text);
         return field;
+      }
+    if (QLatin1String ("tendina") == what)   // voce 825: una scelta, o un testo libero se la tendina lo accetta
+      {
+        auto * box = modal ? modal->findChild<QComboBox *> (name) : nullptr;
+        if (!box) return false;
+        // la sua scheda delle Impostazioni davanti, come fa l'operatore: cosi' anche i pulsanti li' accanto sono a video
+        for (QWidget * page = box; page && page != modal; page = page->parentWidget ())
+          if (auto * pages = qobject_cast<QStackedWidget *> (page->parentWidget ()))
+            {
+              auto * tabs = qobject_cast<QTabWidget *> (pages->parentWidget ());
+              if (tabs) tabs->setCurrentWidget (page); else pages->setCurrentWidget (page);
+            }
+        int const at = box->findText (text);
+        if (at >= 0) box->setCurrentIndex (at);
+        else if (box->isEditable ()) box->setEditText (text);
+        else return false;
+        return true;
       }
     if (QLatin1String ("voce") == what)
       {
@@ -549,7 +568,7 @@ private:
             }
       }
     // voce 650
-    for (auto const * name : {"aspetta", "scrivi", "voce", "conferma", "rispondi"})
+    for (auto const * name : {"aspetta", "scrivi", "tendina", "voce", "conferma", "rispondi"})
       if (QLatin1String (name) == words.at (0))
         {
           auto const command = commands.at (done_);

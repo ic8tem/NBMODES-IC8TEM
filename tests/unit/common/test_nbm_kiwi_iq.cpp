@@ -2,9 +2,9 @@
 // IC8TEM-Claude (16/12, voce 44b S7): sorgente KiwiSDR I/Q senza ricevitore. Un finto KiwiSDR (QWebSocketServer su
 // 127.0.0.1) aspetta «SET auth», risponde con audio_rate e sample_rate e, arrivato «SET mod=iq … freq=», manda un tono
 // in I/Q a 16 bit big-endian con l'ora GPS dei frame spostata di un ritardo finto. Si controllano: indirizzo letto dal
-// campo, comandi, tono dopo IqChannel, nuova frequenza, ritardo misurato con l'ora GPS e scritto a mano, server pieno
-// (avviso e nuovo tentativo non prima del tempo), password sbagliata (nuovo tentativo ogni 30 s), limite di tempo,
-// riconnessione dopo la chiusura e che start() non blocchi quando il server non c'e'.
+// campo, comandi, tono dopo IqChannel, nuova frequenza, ritardo misurato con l'ora GPS e scritto a mano,
+// riconnessione dopo la chiusura e che start() non blocchi quando il server non c'e'. Voce 830: per ogni motivo di chiusura
+// si contano i collegamenti (rifiuto: nessun altro finche' l'operatore non conferma; rete caduta: al massimo quattro in tutto).
 #include "Audio/AudioStreamClock.hpp"
 #include "Audio/NbmKiwiIq.hpp"
 #include "lib/nbm_iqchan.hpp"
@@ -111,10 +111,12 @@ namespace
     QStringList paths;
     QList<qint64> acceptMs;
     int accepted {0};
-    bool busy {false};                 // «too_busy» e chiusura
     QString password;                  // se non vuota la si pretende
-    QString redirect;                  // se non vuoto: «redirect=» al posto dei dati
     QString limitMsg;                  // mandato dopo sample_rate (es. «inactivity_timeout=30»)
+    QString refuseWith;                // voce 830: al posto dei dati questo messaggio, e il collegamento resta aperto
+    bool closeAtAuth {false};          // chiude subito (dopo refuseWith, se c'e')
+    int dropAfterBlocks {0};           // la rete cade dopo tanti blocchi, a ogni collegamento
+    void tell (QString const& m) {if (client_) client_->sendBinaryMessage (("MSG " + m).toLatin1 ());}
     double sampleRate {12001.135};
     double delayS {0.8};               // ritardo finto della rete: l'ora GPS dei frame e' indietro di tanto
     bool gps {true};
@@ -125,17 +127,9 @@ namespace
     {
       if (t.startsWith ("SET auth"))
         {
-          if (busy)
-            {
-              client_->sendBinaryMessage ("MSG too_busy=4");
-              client_->close ();
-              return;
-            }
-          if (!redirect.isEmpty ())
-            {
-              client_->sendBinaryMessage (("MSG redirect=" + redirect).toLatin1 ());
-              return;
-            }
+          if (!refuseWith.isEmpty ()) tell (refuseWith);
+          if (closeAtAuth) client_->close ();
+          if (closeAtAuth || !refuseWith.isEmpty ()) return;
           if (!password.isEmpty () && !t.endsWith ("p=" + password))
             {
               client_->sendBinaryMessage ("MSG badp=1");
@@ -152,12 +146,14 @@ namespace
           auto const m = QRegularExpression {"freq=([0-9.]+)"}.match (t);
           if (m.hasMatch ()) freqKHz = m.captured (1).toDouble ();
           streaming_ = true;
+          blocks_ = 0;
         }
     }
 
     void sendBlock ()
     {
       if (!client_ || client_->state () != QAbstractSocket::ConnectedState || !streaming_) return;
+      if (dropAfterBlocks > 0 && ++blocks_ > dropAfterBlocks) return drop ();
       int const pairs = 240;
       std::vector<std::complex<double>> x (pairs);
       for (int i = 0; i < pairs; ++i, ++k_)
@@ -174,6 +170,7 @@ namespace
     QPointer<QWebSocket> client_;
     QTimer timer_;
     bool streaming_ {false};
+    int blocks_ {0};
     double tone_;
     qint64 k_ {0};
     quint32 seq_ {0};
@@ -197,6 +194,7 @@ namespace
     auto o = kiwi::parseDevice (QString {"127.0.0.1:%1 %2"}.arg (s.port ()).arg (extra));
     o.schemeGiven = true;                     // niente prova wss contro il finto server
     o.retryMs = 600;
+    o.reopenMs = 50;                          // di serie 3 s: qui il finto server libera il posto subito
     return o;
   }
 }
@@ -206,6 +204,8 @@ class TestNbmKiwiIq : public QObject
   Q_OBJECT
 
 private slots:
+  void init () {kiwi::operatorRetry ();}              // i tentativi valgono per host:porta: ogni prova da zero
+
   void parseDevice_data ()
   {
     QTest::addColumn<QString> ("text");
@@ -506,11 +506,62 @@ private slots:
     client.stop ();
   }
 
-  // server pieno: avviso una volta sola, un nuovo tentativo non prima di retryMs; quando si libera si riceve
-  void serverFullThenFree ()
+  // voce 830: la decisione, senza rete
+  void afterCloseTable ()
   {
+    using kiwi::Refusal;
+    for (auto r : {Refusal::TooBusy, Refusal::BadPassword, Refusal::Down, Refusal::Redirect, Refusal::TimeLimit,
+                   Refusal::DailyLimit, Refusal::Excluded, Refusal::NoNetwork, Refusal::Closed})
+      for (int n = 0; n < 10; ++n) QVERIFY (!kiwi::afterClose (r, n).retry);
+    QVERIFY (kiwi::MaxAttempts < 5);                  // al quinto rifiuto il KiwiSDR mette l'indirizzo nella lista nera
+    int const waits[] = {15000, 30000, 60000, 120000};
+    for (int n = 0; n < kiwi::MaxAttempts; ++n)
+      {
+        auto const next = kiwi::afterClose (Refusal::None, n);
+        QVERIFY (next.retry);
+        QCOMPARE (next.waitMs, waits[n]);
+      }
+    for (int n = kiwi::MaxAttempts; n < 100; ++n) QVERIFY (!kiwi::afterClose (Refusal::None, n).retry);
+
+    QCOMPARE (kiwi::refusalOf ("ip_limit", "30%2C1.2.3.4"), Refusal::DailyLimit);
+    QCOMPARE (kiwi::refusalOf ("badp", "0"), Refusal::None);
+    QCOMPARE (kiwi::refusalOf ("badp", "1"), Refusal::BadPassword);
+    QCOMPARE (kiwi::refusalOf ("badp", "5"), Refusal::Excluded);
+    QCOMPARE (kiwi::refusalOf ("password_timeout", ""), Refusal::BadPassword);
+    QCOMPARE (kiwi::refusalOf ("badp", "2"), Refusal::Down);       // voce 832: il server si sta ancora avviando
+    QCOMPARE (kiwi::refusalOf ("kiwi_kick", "1,You%20were%20kicked!"), Refusal::Closed);
+    QCOMPARE (kiwi::refusalOf ("exclusive_use", ""), Refusal::TooBusy);
+    QCOMPARE (kiwi::refusalOf ("wb_only", ""), Refusal::TooBusy);
+    QVERIFY (kiwi::refusalText (Refusal::DailyLimit, "30,1.2.3.4").contains ("30 min"));
+    QVERIFY (!kiwi::refusalText (Refusal::DailyLimit, "30,1.2.3.4").contains ("1.2.3.4"));
+  }
+
+  void refusedStaysClosed_data ()
+  {
+    QTest::addColumn<QString> ("message");            // vuoto: chiude senza dire niente; «+»: lo dice e chiude
+    QTest::addColumn<int> ("reason");
+    QTest::newRow ("server pieno, chiude lui") << "+too_busy=4" << int (kiwi::Refusal::TooBusy);
+    QTest::newRow ("spento, chiude lui") << "+reason_disabled= down=0" << int (kiwi::Refusal::Down);
+    QTest::newRow ("limite giornaliero") << "ip_limit=30%2C1.2.3.4" << int (kiwi::Refusal::DailyLimit);
+    QTest::newRow ("server pieno") << "too_busy=4" << int (kiwi::Refusal::TooBusy);
+    QTest::newRow ("password") << "badp=1" << int (kiwi::Refusal::BadPassword);
+    QTest::newRow ("tempo per la password") << "password_timeout" << int (kiwi::Refusal::BadPassword);
+    QTest::newRow ("un solo collegamento per indirizzo") << "badp=5" << int (kiwi::Refusal::Excluded);
+    QTest::newRow ("spento") << "reason_disabled= down=0" << int (kiwi::Refusal::Down);
+    QTest::newRow ("rimando") << "redirect=http%3A%2F%2Faltro.example.org%3A8073" << int (kiwi::Refusal::Redirect);
+    QTest::newRow ("cacciato dal gestore") << "kiwi_kick=1%2CYou%20were%20kicked!" << int (kiwi::Refusal::Closed);
+    QTest::newRow ("indirizzo escluso") << "" << int (kiwi::Refusal::Excluded);
+  }
+
+  // il gestore rifiuta: un collegamento solo, un avviso, e niente altro nemmeno se NBMODES riapre il motore da solo (scheda
+  // audio, cambio di modo) o la radio esce dalla gamma e ci torna. Quando l'operatore conferma, si riceve
+  void refusedStaysClosed ()
+  {
+    QFETCH (QString, message);
+    QFETCH (int, reason);
     FakeKiwi server {1000};
-    server.busy = true;
+    server.closeAtAuth = message.isEmpty () || message.startsWith ('+');
+    server.refuseWith = message.startsWith ('+') ? message.mid (1) : message;
     QVERIFY (server.listen ());
     QStringList notices;
     int samples = 0;
@@ -518,71 +569,142 @@ private slots:
     client.onSamples = [&] (std::complex<float> const *, int n) {samples += n;};
     client.onNotice = [&] (QString const& n) {notices << n;};
     auto o = local (server);
-    o.retryMs = 1000;
+    o.retryMs = 60;
     client.start (o, 14076500);
-    QTRY_VERIFY_WITH_TIMEOUT (server.accepted >= 3, 8000);
-    QCOMPARE (client.lastRefusal (), kiwi::Refusal::TooBusy);
-    QCOMPARE (notices.size (), 1);                    // non a ogni tentativo
-    QCOMPARE (notices[0], kiwi::refusalText (kiwi::Refusal::TooBusy, "4"));
-    // l'attesa parte dal tentativo del client, il server conta dall'accettazione: margine per i tempi di connessione
-    for (int i = 1; i < server.acceptMs.size (); ++i)
-      QVERIFY2 (server.acceptMs[i] - server.acceptMs[i - 1] >= 1000 - 150,
-                qPrintable (QString::number (server.acceptMs[i] - server.acceptMs[i - 1])));
+    QTRY_VERIFY_WITH_TIMEOUT (client.gaveUp (), 5000);
+    QCOMPARE (int (client.lastRefusal ()), reason);
+    QCOMPARE (notices.size (), 1);
+    QVERIFY (!client.mayReopen ());
+    QTest::qWait (700);                               // le quattro attese di prova insieme fanno 430 ms
+    QVERIFY (!client.setCenterHz (50313000));
+    QVERIFY (client.setCenterHz (14076500));
+    QTest::qWait (200);
+    client.start (o, 14076500);
+    client.start (o, 7076500);
+    QTest::qWait (300);
+    QVERIFY (client.gaveUp ());
+    QCOMPARE (server.accepted, 1);
     QCOMPARE (samples, 0);
-    server.busy = false;
+
+    server.refuseWith.clear ();
+    server.closeAtAuth = false;
+    kiwi::operatorRetry ();
+    QVERIFY (client.mayReopen ());
+    client.start (o, 14076500);
     QTRY_VERIFY_WITH_TIMEOUT (samples > 2400, 5000);
-    QCOMPARE (client.lastRefusal (), kiwi::Refusal::None);
+    QCOMPARE (server.accepted, 2);
     client.stop ();
   }
 
-  // badp=1 (password rifiutata o posti senza password occupati): avviso una volta, si chiude e si riprova non prima
-  // di retryMs; corretta la password (nuovo start) si riceve
-  void badPasswordRetriesSlowly ()
+  // il KiwiSDR dice «inactivity_timeout» quando il tempo e' finito, mentre si riceve
+  void inactivityStops ()
   {
     FakeKiwi server {1000};
-    server.password = "giusta";
     QVERIFY (server.listen ());
     QStringList notices;
     int samples = 0;
     KiwiIqClient client;
     client.onSamples = [&] (std::complex<float> const *, int n) {samples += n;};
     client.onNotice = [&] (QString const& n) {notices << n;};
-    auto o = local (server, "pwd=sbagliata");
-    o.retryMs = 1000;
+    auto o = local (server);
+    o.retryMs = 60;
     client.start (o, 14076500);
-    QTRY_VERIFY_WITH_TIMEOUT (server.accepted >= 3, 8000);
-    QCOMPARE (client.lastRefusal (), kiwi::Refusal::BadPassword);
-    QVERIFY (!client.gaveUp ());
-    QCOMPARE (notices.size (), 1);
-    QCOMPARE (notices[0], kiwi::refusalText (kiwi::Refusal::BadPassword, "1"));
+    QTRY_VERIFY_WITH_TIMEOUT (samples > 2400, 5000);
+    server.tell ("inactivity_timeout=30");
+    server.closeNicely ();
+    QTRY_VERIFY_WITH_TIMEOUT (client.gaveUp (), 3000);
+    QCOMPARE (client.lastRefusal (), kiwi::Refusal::TimeLimit);
+    QCOMPARE (notices, QStringList {kiwi::refusalText (kiwi::Refusal::TimeLimit, "inactivity_timeout=30")});
+    QTest::qWait (700);
+    QCOMPARE (server.accepted, 1);
+    client.stop ();
+  }
+
+  // la rete cade ogni volta dopo pochi dati: attese crescenti, quattro collegamenti in tutto, poi fermo con un avviso; chi
+  // riapre il motore a meta' strada non ricomincia da capo
+  void networkDropsStopBeforeBlacklist ()
+  {
+    FakeKiwi server {1000};
+    server.dropAfterBlocks = 3;
+    QVERIFY (server.listen ());
+    QStringList notices;
+    KiwiIqClient client;
+    client.onNotice = [&] (QString const& n) {notices << n;};
+    auto o = local (server);
+    o.retryMs = 300;
+    client.start (o, 14076500);
+    QTRY_COMPARE_WITH_TIMEOUT (server.accepted, 2, 5000);
+    QTRY_VERIFY_WITH_TIMEOUT (client.streaming (), 5000);
+    QTRY_VERIFY_WITH_TIMEOUT (!client.streaming (), 5000);
+    client.start (o, 14076500);                       // aspetta quello che mancava
+    QTRY_VERIFY_WITH_TIMEOUT (client.gaveUp (), 10000);
+    QCOMPARE (client.lastRefusal (), kiwi::Refusal::NoNetwork);
+    QCOMPARE (notices, QStringList {kiwi::refusalText (kiwi::Refusal::NoNetwork, "4")});
+    QCOMPARE (server.accepted, kiwi::MaxAttempts);
+    QTest::qWait (3000);
+    QCOMPARE (server.accepted, kiwi::MaxAttempts);
+    // attese 300, 600 e 1200 ms fra la caduta e il tentativo dopo
     for (int i = 1; i < server.acceptMs.size (); ++i)
-      QVERIFY (server.acceptMs[i] - server.acceptMs[i - 1] >= 1000 - 150);
-    QCOMPARE (samples, 0);
+      QVERIFY2 (server.acceptMs[i] - server.acceptMs[i - 1] >= (300 << (i - 1)) - 30,
+                qPrintable (QString {"%1: %2 ms"}.arg (i).arg (server.acceptMs[i] - server.acceptMs[i - 1])));
+    client.stop ();
+  }
+
+  // dati per il tempo stabile (di serie un minuto): i tentativi ricominciano da zero, e una caduta ogni tanto non ferma mai
+  void stableStreamStartsCountAgain ()
+  {
+    FakeKiwi server {1000};
+    QVERIFY (server.listen ());
+    KiwiIqClient client;
+    auto o = local (server);
+    o.retryMs = 60;
+    o.stableMs = 200;
+    client.start (o, 14076500);
+    for (int i = 1; i <= 7; ++i)
+      {
+        QTRY_COMPARE_WITH_TIMEOUT (server.accepted, i, 5000);
+        QTRY_VERIFY_WITH_TIMEOUT (client.streaming (), 5000);
+        QTest::qWait (500);
+        server.drop ();
+      }
+    QVERIFY (!client.gaveUp ());
+    client.stop ();
+  }
+
+  // cambi di modo ravvicinati: il motore si riapre mentre va bene, e non e' un tentativo fallito
+  void reopeningGoodStreamIsNotAFailure ()
+  {
+    FakeKiwi server {1000};
+    QVERIFY (server.listen ());
+    KiwiIqClient client;
+    for (int i = 1; i <= 7; ++i)
+      {
+        client.start (local (server), 14076500);
+        QTRY_VERIFY_WITH_TIMEOUT (client.streaming (), 5000);
+        QCOMPARE (server.accepted, i);
+      }
+    client.stop ();
+  }
+
+  // password corretta nel campo: il nuovo start dopo la conferma riceve
+  void passwordCorrected ()
+  {
+    FakeKiwi server {1000};
+    server.password = "giusta";
+    QVERIFY (server.listen ());
+    int samples = 0;
+    KiwiIqClient client;
+    client.onSamples = [&] (std::complex<float> const *, int n) {samples += n;};
+    client.start (local (server, "pwd=sbagliata"), 14076500);
+    QTRY_VERIFY_WITH_TIMEOUT (client.gaveUp (), 5000);
+    QCOMPARE (client.lastRefusal (), kiwi::Refusal::BadPassword);
+    kiwi::operatorRetry ();
     client.start (local (server, "pwd=giusta"), 14076500);
     QTRY_VERIFY_WITH_TIMEOUT (samples > 2400, 5000);
     client.stop ();
   }
 
-  // rimando a un altro indirizzo: avviso e nessun nuovo tentativo (si usano solo indirizzi scritti dall'operatore)
-  void redirectGivesUp ()
-  {
-    FakeKiwi server {1000};
-    server.redirect = "http://altro.example.org:8073";
-    QVERIFY (server.listen ());
-    QStringList notices;
-    KiwiIqClient client;
-    client.onNotice = [&] (QString const& n) {notices << n;};
-    client.start (local (server), 14076500);
-    QTRY_VERIFY_WITH_TIMEOUT (client.gaveUp (), 5000);
-    QCOMPARE (notices.size (), 1);
-    QCOMPARE (notices[0], kiwi::refusalText (kiwi::Refusal::Redirect, "http://altro.example.org:8073"));
-    QTest::qWait (2000);                              // retryMs 600: senza resa ci sarebbero altri tentativi
-    QCOMPARE (server.accepted, 1);
-    client.stop ();
-  }
-
-  // limite di tempo dichiarato e chiusura dopo la durata annunciata: avviso col limite (1 minuto meno il minuto di
-  // margine = subito)
+  // limite di tempo detto all'inizio e chiusura dopo la durata annunciata (1 minuto meno il minuto di margine = subito)
   void timeLimitClose ()
   {
     FakeKiwi server {1000};
@@ -599,8 +721,113 @@ private slots:
     server.closeNicely ();
     QTRY_COMPARE_WITH_TIMEOUT (notices.size (), 1, 3000);
     QCOMPARE (notices[0], kiwi::refusalText (kiwi::Refusal::TimeLimit, "inactivity_timeout=1"));
-    QTRY_VERIFY_WITH_TIMEOUT (server.accepted >= 2, 5000);   // e poi di nuovo
+    QTest::qWait (1500);
+    QCOMPARE (server.accepted, 1);
     client.stop ();
+  }
+
+  // voce 832: chiuso con ordine dal gestore mentre si riceve, senza dire perche': un avviso e ci si ferma
+  void cleanCloseWithoutReasonStops ()
+  {
+    FakeKiwi server {1000};
+    QVERIFY (server.listen ());
+    QStringList notices;
+    int samples = 0;
+    KiwiIqClient client;
+    client.onSamples = [&] (std::complex<float> const *, int n) {samples += n;};
+    client.onNotice = [&] (QString const& n) {notices << n;};
+    auto o = local (server);
+    o.retryMs = 60;
+    client.start (o, 14076500);
+    QTRY_VERIFY_WITH_TIMEOUT (samples > 2400, 5000);
+    server.closeNicely ();
+    QTRY_VERIFY_WITH_TIMEOUT (client.gaveUp (), 3000);
+    QCOMPARE (client.lastRefusal (), kiwi::Refusal::Closed);
+    QCOMPARE (notices, QStringList {kiwi::refusalText (kiwi::Refusal::Closed, {})});
+    QTest::qWait (700);
+    QCOMPARE (server.accepted, 1);
+    client.stop ();
+  }
+
+  // voce 832: riaperto da NBMODES (cambio di modo): si lascia al server il tempo di liberare il posto
+  void reopenWaitsForServer ()
+  {
+    FakeKiwi server {1000};
+    QVERIFY (server.listen ());
+    KiwiIqClient client;
+    auto o = local (server);
+    o.reopenMs = 700;
+    client.start (o, 14076500);
+    QTRY_VERIFY_WITH_TIMEOUT (client.streaming (), 5000);
+    qint64 const closedAt = QDateTime::currentMSecsSinceEpoch ();
+    client.start (o, 14076500);
+    QTRY_COMPARE_WITH_TIMEOUT (server.accepted, 2, 5000);
+    QVERIFY (server.acceptMs[1] - closedAt >= 650);
+    client.stop ();
+  }
+
+  // voce 832: la radio esce dalla gamma e ci torna subito: non e' una chiusura del gestore, si riprende da soli
+  void quickReturnInRangeReconnects ()
+  {
+    FakeKiwi server {1000};
+    QVERIFY (server.listen ());
+    QStringList notices;
+    KiwiIqClient client;
+    client.onNotice = [&] (QString const& n) {notices << n;};
+    client.start (local (server), 14076500);
+    QTRY_VERIFY_WITH_TIMEOUT (client.streaming (), 5000);
+    QVERIFY (!client.setCenterHz (50313000));
+    QVERIFY (client.setCenterHz (7076500));
+    QTRY_COMPARE_WITH_TIMEOUT (server.accepted, 2, 5000);
+    QTRY_VERIFY_WITH_TIMEOUT (client.streaming (), 5000);
+    QVERIFY (!client.gaveUp ());
+    QCOMPARE (notices.size (), 1);                    // solo «fuori gamma»
+    client.stop ();
+  }
+
+  // voce 832: il limite del giorno e l'indirizzo escluso valgono anche dopo aver riaperto NBMODES, per un giorno
+  void stoppedSurvivesRestart ()
+  {
+    qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+    QString const row = QString {"kiwi.example.org:8073|%1|30|%2"}.arg (int (kiwi::Refusal::DailyLimit));
+    kiwi::restoreStopped ({row.arg (now - kiwi::KeepStoppedMs - 1), row.arg (now + 60000), "rotta", "a|b|c|d",
+                           QString {"kiwi.example.org:8073|%1||%2"}.arg (int (kiwi::Refusal::TooBusy)).arg (now)}, now);
+    QVERIFY (!kiwi::isStopped ("kiwi.example.org:8073"));
+    kiwi::restoreStopped ({row.arg (now - 3600000)}, now);
+    QVERIFY (kiwi::isStopped ("http://Kiwi.example.org:8073/?f=7074usb"));
+    QCOMPARE (kiwi::stoppedReceivers (), QStringList {row.arg (now - 3600000)});
+    kiwi::operatorRetry ();
+    QVERIFY (!kiwi::isStopped ("kiwi.example.org:8073"));
+    QVERIFY (kiwi::stoppedReceivers ().isEmpty ());
+
+    FakeKiwi server {1000};
+    server.refuseWith = "ip_limit=30%2C1.2.3.4";
+    QVERIFY (server.listen ());
+    KiwiIqClient client;
+    client.start (local (server), 14076500);
+    QTRY_VERIFY_WITH_TIMEOUT (client.gaveUp (), 5000);
+    client.stop ();
+    auto const kept = kiwi::stoppedReceivers ();
+    QCOMPARE (kept.size (), 1);
+    QVERIFY (!kept[0].contains ("1.2.3.4"));          // l'indirizzo dell'operatore non si salva
+    kiwi::operatorRetry ();                           // come un NBMODES appena aperto
+    kiwi::restoreStopped (kept, QDateTime::currentMSecsSinceEpoch ());
+    client.start (local (server), 14076500);
+    QVERIFY (client.gaveUp ());
+    QTest::qWait (300);
+    QCOMPARE (server.accepted, 1);
+    client.stop ();
+  }
+
+  // voce 832: opzioni nostre scritte dopo «?», e niente password nell'errore
+  void optionsAfterPage ()
+  {
+    auto const o = kiwi::parseDevice ("http://kiwi.example.org:8073/?f=7074usb gain=40");
+    QVERIFY (o.ok);
+    QCOMPARE (o.gain, 40);
+    auto const bad = kiwi::parseDevice ("kiwi.example.org:8073 pwd=mia segreta");
+    QVERIFY (!bad.ok);
+    QVERIFY2 (!bad.error.contains ("segreta"), qPrintable (bad.error));
   }
 
   // limite lungo e chiusura presto (rete caduta, server riavviato): niente avviso di tempo finito, si riconnette
@@ -616,7 +843,7 @@ private slots:
     client.onNotice = [&] (QString const& n) {notices << n;};
     client.start (local (server), 14076500);
     QTRY_VERIFY_WITH_TIMEOUT (samples > 2400, 5000);
-    server.closeNicely ();
+    server.drop ();
     QTRY_VERIFY_WITH_TIMEOUT (server.accepted >= 2, 5000);
     QTRY_VERIFY_WITH_TIMEOUT (client.streaming (), 5000);
     QVERIFY2 (notices.isEmpty (), qPrintable (notices.join ('|')));

@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — 使用手冊"
-subtitle: "版本 1.11.0 · 2026年12月"
+subtitle: "版本 1.18.0 · 2026年12月"
 lang: zh-TW
 toc-title: "目錄"
 ---
@@ -25,6 +25,52 @@ NBMODES-IC8TEM 是一套業餘無線電數位模式軟體。它以 **WSJT-X 3.3.
 本手冊也可以在軟體內開啟:**說明 › NBMODES 手冊…** 會顯示一個視窗,附有可點選的目錄、搜尋(Ctrl+F)以及用於列印的 **開啟 PDF** 按鈕。
 
 > **關於名稱。** 本手冊中的命令依繁體中文介面的顯示書寫:*選單 › 子選單 › 項目*。若使用其他語言,名稱會改變,但位置相同。從 1.11.0 起,每個檢視都只有一個選單 **☰**(也可按 **Ctrl+Shift+M**):*檔案 › …* 表示 *☰ › 檔案 › …*。
+
+# 1.18.0 新功能
+
+## QSO 與解碼
+
+- **Multi Answer,發送一直關閉的問題**(IZ0BTV,Simone):在三種情況下,NBMODES 現在會自行回到 CQ。日誌會寫明發送為什麼關閉。
+- **多時槽的 Multi Answer**(IW0QOX,Andrea):對已經結束 QSO 的電臺發送 73,而不是再發一次 RR73。
+- **可疑的網格:** 在 FT8 與 FT4 中,「⚠」標記表示網格離呼號所屬國家很遠。該行仍然保留,但不計為新網格。
+- **MSK144:** 對訊號相位發生偏移的 ping 多做一次解碼嘗試。它是在原有解碼器之上增加的,不改變原解碼器。
+- **FT8,錯誤的訊號報告更少:** 解碼器從上一週期帶過來的那些報告沒有了。
+- **Hound 提示:** 如果在一般 FT8 呼叫頻率上開啟了 Hound 或 SuperHound,會有訊息提醒您。
+- **沒有 CQ 的呼號和網格**（IZ7NLJ, Fabio）：「IZ0DZX JN61」不再顯示為日本；國家以呼號為準。
+
+## 視窗
+
+- **視窗適應得更好:** 同樣的尺寸總是呈現同樣的外觀,按鈕會收窄,而不是超出邊緣。
+- **每個檢視中的命令相同。** 某一模式專用的命令只在該模式中顯示。
+- 目前模式的 **QSO 與網格計數器**。
+- **日誌視窗依日期與時間排序**(IC8FAX)。
+- **所有行都著色**（IK3BNO, Emiliano）：預設開啟，更新的使用者也會開啟一次。
+- **刻度在上方的瀑布圖**（IC8AIK, Mario）：可選，在頻譜的線條和時間按鈕中。
+- **深色主題：**「已通聯」的綠色更深，文字清晰可讀。
+
+## 電臺與 SDR
+
+- **點按模式**(IK0NHT,Pierluigi):如果別的程式把電臺留在 LSB 或 CW,點按即可讓電臺回到資料模式。
+- **IC-7610 作為 SDR**(IK0XBX):只有一個項目「IC-7610 (自動)」,它會自己找到正確的方式。
+- **KiwiSDR 與網路 SDR:** 貼上網頁位址即可;最近使用與收藏的接收機會保存下來。
+- **MAP65 與 QMAP 支援更多接收機:** RTL-SDR、Airspy、HackRF、SoapySDR 與 HPSDR,也支援雙天線。Linrad 與以前一樣運作。即使 SDR 接在電臺的 IF 輸出上,它們也會跟隨電臺。
+- **分頁式的寬頻接收**(IK0NHT):HF 與 50 MHz、搭配變頻器的 VHF、MAP65 與 QMAP,各有自己的頻道。
+- **MSKMAP,實驗性:** 一個獨立的程式,在 SDR 的整個頻寬上解碼 MSK144。
+- **設定檔**(DK5EW):呼號與網格已經填好,一個按鈕即可為另一臺電臺建立設定檔。
+
+## 網路與日誌
+
+- **N6NU 的 LiveCQ:** 您可以傳送自己的解碼,並查看別人的解碼。預設關閉。
+- **DX cluster**(IC8FAX):可選字型,設定在同一視窗中,每個 QSO 自動上報 spot(預設關閉)。
+- **LoTW**(DD0VF,Steffen):結束日期可自選,選項也可以從過濾器中開啟。
+- **QRZ 與 Club Log**(IU8MHG,Gianni):隨金鑰一起複製的空格會被移除,金鑰可以從選單中重新輸入。
+- **從 Log4OM 和 CQRLOG 匯入 QSO：**頻率、日期和時間都正確了。如果以前已從 CQRLOG 或其他 SQLite 日誌匯入，請先刪除那些 QSO 再重新匯入，否則會重複。
+
+## 更輕快
+
+- CALL3.TXT 每小時一次的儲存從約 3.5 秒縮短為 0.3 秒。命令面板不再於每次發送開始與結束時重新測量。在 FT8 與 FT4 之外可釋放約 50 MB。
+
+這些功能已在電腦上測試過,但尚未在實際通聯中測試。如果您使用了它們,請告訴我們效果如何。
 
 # 1.11.0 新功能
 
@@ -369,6 +415,47 @@ NBMODES 在三個時刻解碼每個 FT8 週期:
 
 50 MHz 及以上預設關閉過濾器(「50 MHz 及以上也啟用」核取方塊)。基準測試視窗會顯示統計數據,並允許手動顯示被保留的行(**[MAN]** 標記,絕不交給自動完成通聯),或在本次工作階段中信任某個發送者。
 
+### 運作原理，一步一步
+
+一則 FT8 或 FT4 訊息有 77 位元：第一個呼號 29 位元，第二個呼號 29 位元，其餘（報告、網格、RR73 和訊息類型）19 位元。發射方再加上 14 個檢查位元和 83 個糾錯位元，共 174 位元。解碼器這樣運作：
+
+1. 先不用任何幫助來嘗試。成功時，該行沒有標記。
+2. 如果不成功，就假定訊息的一部分（例如兩個呼號）已完美收到，只尋找其餘部分。
+3. 檢查結果：必須與訊號和 14 個檢查位元都相符，否則什麼也不顯示。但檢查也會出錯：16,384 次嘗試中會有一次碰巧通過，而嘗試次數很多。錯誤的行就是這樣來的。
+4. 檢查通過後，該行帶著所用幫助的標記顯示出來。
+
+| AP | 假定的位元 | 要讀取的位元 |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | 無：只檢查該訊息是否存在 |
+
+據 WSJT-X 作者介紹，AP 最多可帶來 4 dB 的增益，錯誤解碼會略為增加。**a7** 和 **a8** 的方法不同：它們把訊號與一份完整訊息的清單比較，保留最相似的一則。
+
+### QSO 每個階段嘗試哪些幫助
+
+取決於所選的訊息（Tx1…Tx6），因為解碼器由此知道應該等待什麼回答：
+
+| 所選訊息 | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3、a4、a5 和 a6 需要在 DX 欄中填有對方呼號。a7、a8 和 a9 有自己的規則，見標記表。
+
+### AP 幫不上忙的時候
+
+- **DX 欄為空或有誤。** 為空：不嘗試 a3…a6。有誤：解碼器會尋找錯誤的電台，而錯誤的行恰好會帶著那個呼號。QSO 結束後請清空該欄。
+- **離你的頻率太遠。** a3…a6 只在你的 RX 頻率附近尋找（FT8 中也包括 TX）：如果 DX 移動了，你也要跟著移動。
+- **啟用 AP 已關閉**，或使用複合呼號：用 WSJT-X 解碼器時，有些幫助不會嘗試。
+
+### 如何判斷一行 AP 解碼
+
+看**讀取**的部分，而不是假定的部分：在「IC8TEM K1ABC R-15 a3」中，解碼器只讀取了「R-15」。如果該電台之前就在那裡，頻率和 DT 相近，而且訊息正是 QSO 此時應有的內容，就可以相信。對從未聽過的呼號、與國家不符的網格或奇怪的 DT 要存疑。拿不準就再等一個週期：真實的訊息通常會重複，錯誤的幾乎不會。
+
 ### 每個標記的含義
 
 標記說明**解碼器把什麼當作已知**:訊息的這一部分不是從信號中讀出的,而是推測的。其餘部分(「???」)是真正讀出的。當作已知的部分越多,能解出的弱信號就越多,但這一行出錯的可能也越大。
@@ -423,7 +510,7 @@ Q65 標記後面的數字是平均時累加的週期數(「q32」= 2 個週期�
 - **文字顏色**表示訊息類型:CQ 為黑色,給您的訊息為紅色粗體,您的 DX 與他人的行為灰色。
 - **背景顏色**表示新在哪裡:DXCC、網格、字首、呼號,也包括「在本波段」或「在本波段群組」。
 - **已通聯**:加刪除線。
-- 為避免「花花綠綠」,顏色只用於值得通聯的行(CQ、73、呼叫您的電台)。
+- 顏色用於所有行,包括信號報告、RRR 和 RR73。
 
 優先順序與顏色在 **設定 › 顏色** 中變更,可針對所有波段或依群組(HF、VHF、UHF、Up)設定。
 
@@ -756,6 +843,6 @@ NBMODES-IC8TEM 是 **IC8TEM** 撰寫的自由軟體(GPL-3.0),以下列專案為�
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX · Mario, IC8AIK
 
 以及所有試用測試版並傳送日誌的業餘無線電愛好者。

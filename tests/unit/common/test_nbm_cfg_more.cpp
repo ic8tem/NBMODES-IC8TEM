@@ -7,9 +7,11 @@
 #include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QDateEdit>
 #include <QDialog>
 #include <QDoubleSpinBox>
 #include <QElapsedTimer>
+#include <QFile>
 #include <QFontDatabase>
 #include <QScrollArea>
 #include <QScrollBar>
@@ -24,11 +26,23 @@
 #include <QStandardPaths>
 #include <QTabWidget>
 #include <QTemporaryDir>
+#include <QAbstractItemView>
+#include <QImage>
+#include <QPainter>
+#include <QStandardItemModel>
+#include <QStyledItemDelegate>
+#include <QToolButton>
+#include <QTableView>
+#include <QItemSelectionModel>
 #include <memory>
 
 #include "Configuration.hpp"
 #include "MetaDataRegistry.hpp"
+#include "Network/LotWUsers.hpp"
 #include "widgets/NbmCfgMore.hpp"
+#include "widgets/BandComboBox.hpp"
+#include "models/FrequencyList.hpp"
+#include "models/Modes.hpp"
 #include "widgets/NbmTheme.hpp"
 #ifdef Q_OS_WIN
 #include <windows.h>
@@ -192,6 +206,92 @@ private Q_SLOTS:
       }
     dialog_->hide ();
     QVERIFY2 (wide.isEmpty (), qPrintable (language + QStringLiteral (": ") + wide.join (QStringLiteral ("; "))));
+  }
+
+  // voce 855: a 1024x768 (area utile 1008x690) la tabella delle frequenze si legge; filtri, cancellazione e ricerca
+  void frequenciesPageFitsSmallScreens ()
+  {
+    for (auto const * file : {"Inter-Regular.ttf", "Inter-SemiBold.ttf", "Inter-Bold.ttf"})
+      QVERIFY (QFontDatabase::addApplicationFont (QStringLiteral (NBM_FONTS_DIR "/") + file) >= 0);
+    struct Restore
+    {
+      QFont font; QString sheet;
+      ~Restore () {qApp->setStyleSheet (sheet); qApp->setFont (font);}
+    } const restore {qApp->font (), qApp->styleSheet ()};
+    QFont font {QStringLiteral ("Inter")};
+    font.setPointSizeF (9.75);
+    qApp->setFont (font);
+    qApp->setStyleSheet (nbm::themeStyleSheet (nbm::defaultThemeName ()));
+    loadConfiguration (false);
+    dialog_->show ();
+    auto * tabs = dialog_->findChild<QTabWidget *> ("configuration_tabs");
+    auto * inner = dialog_->findChild<QTabWidget *> ("nbmFreqTabs");
+    auto * table = dialog_->findChild<QTableView *> ("frequencies_table_view");
+    QVERIFY (tabs && inner && table);
+    QCOMPARE (inner->count (), 3);
+    configuration_->select_frequencies_tab ();
+    for (auto const& size : {QSize {1008, 690}, QSize {1350, 690}})
+      {
+        dialog_->resize (size);
+        for (int k = 0; k < 4; ++k) QCoreApplication::processEvents ();
+        int const rows = table->viewport ()->height () / std::max (1, table->rowHeight (0));
+        qInfo () << "righe della tabella a" << dialog_->size () << ":" << rows << "alte" << table->rowHeight (0);
+        QVERIFY2 (rows >= 12, qPrintable (QString::number (rows)));
+      }
+    // ogni riquadro nella sua linguetta
+    auto page = [this] (char const * name) {return dialog_->findChild<QWidget *> (QLatin1String {name});};
+    QVERIFY (inside (page ("nbmBandsShownBox"), "nbmFreqBandsPage"));
+    QVERIFY (inside (page ("nbmTxLimitsBox"), "nbmFreqBandsPage"));
+    QVERIFY (inside (page ("stations_table_view"), "nbmFreqXvtrPage"));
+    QVERIFY (inside (page ("calibration_slope_ppm_spin_box"), "nbmFreqXvtrPage"));
+
+    // filtri: solo le righe della banda e del modo (e quelle valide per tutti i modi)
+    auto * band = dialog_->findChild<QComboBox *> ("nbmFreqBandFilter");
+    auto * mode = dialog_->findChild<QComboBox *> ("nbmFreqModeFilter");
+    QVERIFY (band && mode);
+    auto * model = table->model ();
+    int const total = model->rowCount ();
+    auto shown = [&] {int n = 0; for (int r = 0; r < model->rowCount (); ++r) if (!table->isRowHidden (r)) ++n; return n;};
+    QVERIFY (total > 20);
+    QCOMPARE (shown (), total);
+    band->setCurrentIndex (band->findData ("20m"));
+    mode->setCurrentIndex (mode->findData ("FT8"));
+    QVERIFY (band->currentIndex () > 0 && mode->currentIndex () > 0);
+    int const few = shown ();
+    QVERIFY (few > 0 && few < total);
+    for (int r = 0; r < model->rowCount (); ++r)
+      if (!table->isRowHidden (r))
+        {
+          auto const f = model->index (r, FrequencyList_v2_101::frequency_column).data (Qt::EditRole).toULongLong ();
+          QVERIFY (f >= 14000000 && f <= 14350000);
+          auto const m = model->index (r, FrequencyList_v2_101::mode_column).data ().toString ();
+          QVERIFY2 (m == "FT8" || m == QLatin1String {Modes::name (Modes::ALL)}, qPrintable (m));
+        }
+    // cambiando l'ordine il filtro resta giusto
+    table->sortByColumn (FrequencyList_v2_101::frequency_column, Qt::DescendingOrder);
+    for (int k = 0; k < 4; ++k) QCoreApplication::processEvents ();
+    QCOMPARE (shown (), few);
+    // «Elimina» con tutto selezionato toglie solo le righe che si vedono
+    table->selectionModel ()->select (QItemSelection {model->index (0, 0), model->index (total - 1, 0)},
+                                      QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+    auto * del = dialog_->findChild<QToolButton *> ("nbmFreqDelete");
+    QVERIFY (del);
+    del->click ();
+    for (int k = 0; k < 4; ++k) QCoreApplication::processEvents ();
+    QCOMPARE (model->rowCount (), total - few);
+
+    // la ricerca trova anche cio' che sta in una linguetta chiusa, e la apre
+    tabs->setCurrentIndex (0);
+    inner->setCurrentIndex (0);
+    auto * search = dialog_->findChild<QLineEdit *> ("nbmSettingsSearchEdit");
+    QVERIFY (search);
+    QTest::keyClicks (search, "Frequency Calibration");
+    if (auto * list = QApplication::activePopupWidget ()) list->hide ();   // con l'elenco aperto Invio lo gestisce il QCompleter
+    QTest::keyClick (search, Qt::Key_Return);
+    for (int k = 0; k < 4; ++k) QCoreApplication::processEvents ();
+    QCOMPARE (tabs->currentWidget ()->objectName (), QString {"frequencies_tab"});
+    QCOMPARE (inner->currentIndex (), 2);
+    dialog_->hide ();
   }
 
   // tempo e memoria per costruire la finestra (a ogni avvio) e per la prima apertura (controlli della 526).
@@ -370,6 +470,96 @@ private Q_SLOTS:
     dialog_->hide ();
   }
 
+  // IC8TEM-Claude (29/12, voce 827): «fino al» spenta di serie; salvata e riletta; i giorni contano solo senza date
+  void lotwUntilIsSavedAndReloaded ()
+  {
+    auto * days = static_cast<QWidget *> (nullptr);
+    auto * on = static_cast<QCheckBox *> (nullptr);
+    auto * date = static_cast<QDateEdit *> (nullptr);
+    auto const open = [&] {
+        loadConfiguration ();
+        days = dialog_->findChild<QWidget *> ("LotW_days_since_upload_spin_box");
+        on = dialog_->findChild<QCheckBox *> ("nbmLotwUntilOn");
+        date = dialog_->findChild<QDateEdit *> ("nbmLotwUntilDate");
+      };
+    open ();
+    QVERIFY (days && on && date);
+    QVERIFY (!on->isChecked () && !date->isEnabled () && days->isEnabled ());
+    QVERIFY (date->date () > QDate::currentDate ());
+    on->setChecked (true);
+    date->setDate (QDate {2030, 1, 1});
+    QVERIFY (date->isEnabled () && !days->isEnabled ());
+    dialog_->accept ();
+    QCOMPARE (settings_->value ("NBM/LotwUntilOn").toBool (), true);
+    QCOMPARE (settings_->value ("NBM/LotwUntil").toDate (), QDate (2030, 1, 1));
+    settings_->sync ();
+    configuration_.reset ();   // prima: chiudendosi salva ancora nelle impostazioni
+    settings_.reset (new QSettings {directory_.filePath ("settings.ini"), QSettings::IniFormat});   // come al riavvio
+    open ();
+    QVERIFY (on->isChecked () && date->isEnabled () && !days->isEnabled ());
+    QCOMPARE (date->date (), QDate (2030, 1, 1));
+    on->setChecked (false);
+    QVERIFY (days->isEnabled ());
+    dialog_->accept ();
+    QCOMPARE (settings_->value ("NBM/LotwUntilOn").toBool (), false);
+    QCOMPARE (settings_->value ("NBM/LotwUntil").toDate (), QDate (2030, 1, 1));   // la data resta per la prossima volta
+  }
+
+  // voce 827, revisione: la scelta deve valere davvero anche dopo un riavvio, senza premere OK (prima «oppure dal» si perdeva)
+  void lotwDatesWorkAfterRestart ()
+  {
+    loadConfiguration (false);
+    auto const path = configuration_->writeable_data_dir ().absoluteFilePath ("lotw-user-activity.csv");
+    struct Clean {QString path; ~Clean () {QFile::remove (path);}} const clean {path};
+    auto const today = QDateTime::currentDateTimeUtc ().date ();
+    {
+      QFile f {path};
+      QVERIFY (f.open (QFile::WriteOnly));
+      for (auto const& c : {qMakePair (QByteArray {"K1NEW"}, 2), qMakePair (QByteArray {"K1MID"}, 200), qMakePair (QByteArray {"K1OLD"}, 3000)})
+        f.write (c.first + ',' + today.addDays (-c.second).toString (Qt::ISODate).toLatin1 () + ",12:00:00\n");
+    }
+    auto const counted = [&] {
+        QString out;
+        for (auto const * c : {"K1NEW", "K1MID", "K1OLD"}) if (configuration_->lotw_users ().user (c)) out += QString {c}.mid (2) + ' ';
+        return out.trimmed ();
+      };
+    auto const restart = [&] {
+        configuration_.reset ();
+        loadConfiguration (false);
+        QTRY_COMPARE (configuration_->lotw_users ().size (), 3);
+      };
+    restart ();
+    QCOMPARE (counted (), QString {"NEW MID"});   // di serie: 365 giorni
+    settings_->setValue ("NBM/LotwUntilOn", true);
+    settings_->setValue ("NBM/LotwUntil", QDate {today.year () + 4, 1, 1});
+    restart ();
+    QCOMPARE (counted (), QString {"NEW MID OLD"});
+    dialog_->show ();
+    dialog_->findChild<QCheckBox *> ("nbmLotwUntilOn")->setChecked (false);
+    dialog_->accept ();
+    QCOMPARE (counted (), QString {"NEW MID"});   // subito all'OK
+    settings_->setValue ("NBM/LotwSinceOn", true);
+    settings_->setValue ("NBM/LotwSince", today.addDays (-100));
+    restart ();
+    QCOMPARE (counted (), QString {"NEW"});
+  }
+
+  // voce 827: il rimando dai Filtri apre la linguetta «Registro e LoTW» col riquadro degli utenti LoTW in vista
+  void selectBoxShowsLotw ()
+  {
+    loadConfiguration ();
+    auto * tabs = dialog_->findChild<QTabWidget *> ("configuration_tabs");
+    auto * box = dialog_->findChild<QWidget *> ("groupBox_11");
+    QVERIFY (tabs && box);
+    tabs->setCurrentIndex (0);
+    configuration_->select_box ("groupBox_11");
+    dialog_->show ();
+    QVERIFY (inside (box, "colors_tab"));
+    QVERIFY (tabs->currentWidget ()->isAncestorOf (box));
+    QTRY_VERIFY (box->isVisible () && !box->visibleRegion ().isEmpty ());
+    dialog_->hide ();
+  }
+
   // all'OK: segnale con le sole chiavi cambiate
   void acceptEmitsChangedKeys ()
   {
@@ -447,6 +637,87 @@ private Q_SLOTS:
     QCOMPARE (lo->value (), 14.0);
     dialog_->accept ();
     QVERIFY (!settings_->contains ("NBM/TxLimits/20m"));
+  }
+
+  // voce 854 (IZ7NLJ): carattere e allineamento dell'elenco delle frequenze. Di serie non si scrive niente; il pulsante accanto torna
+  // al carattere del programma
+  void frequencyListFontAndAlignment ()
+  {
+    loadConfiguration ();
+    auto * font = dialog_->findChild<QPushButton *> ("nbmCfg_NBM_FreqList_Font");
+    auto * back = dialog_->findChild<QToolButton *> ("nbmCfgFreqListFontReset");
+    auto * align = dialog_->findChild<QComboBox *> ("nbmCfg_NBM_FreqList_Align");
+    QVERIFY (font && back && align);
+    QCOMPARE (align->currentData ().toString (), QString {"right"});
+    QVERIFY (!back->isEnabled ());
+    dialog_->accept ();
+    QVERIFY (!settings_->contains ("NBM/FreqList/Font") && !settings_->contains ("NBM/FreqList/Align"));
+    QString const wanted = QFont {"Courier New", 13}.toString ();
+    settings_->setValue ("NBM/FreqList/Font", wanted);
+    configuration_.reset ();
+    loadConfiguration ();
+    font = dialog_->findChild<QPushButton *> ("nbmCfg_NBM_FreqList_Font");
+    back = dialog_->findChild<QToolButton *> ("nbmCfgFreqListFontReset");
+    align = dialog_->findChild<QComboBox *> ("nbmCfg_NBM_FreqList_Align");
+    QCOMPARE (font->text (), QString {"Courier New, 13"});
+    align->setCurrentIndex (align->findData ("left"));
+    dialog_->accept ();
+    QCOMPARE (settings_->value ("NBM/FreqList/Font").toString (), wanted);
+    QCOMPARE (settings_->value ("NBM/FreqList/Align").toString (), QString {"left"});
+    back->click ();
+    dialog_->accept ();
+    QVERIFY (settings_->value ("NBM/FreqList/Font").toString ().isEmpty ());
+  }
+
+  void frequencyListLook ()
+  {
+    BandComboBox box;
+    // la colonna mostrata e' la frequency_mhz_column dell'elenco vero
+    int const col = FrequencyList_v2_101::frequency_mhz_column;
+    QStandardItemModel model {2, col + 1};
+    model.setData (model.index (0, col), QString::fromUtf8 ("\u2055 14,074 000 MHz (20m)"));
+    model.setData (model.index (1, col), QString {"14,090 000 MHz (20m)"});
+    box.setModel (&model);
+    box.setModelColumn (col);
+    auto * const plain = box.view ()->itemDelegate ();
+    int const width = box.view ()->sizeHintForColumn (col), height = box.view ()->sizeHintForRow (0);
+    box.setListLook ({}, "right");
+    QCOMPARE (box.view ()->itemDelegate (), plain);   // di serie non cambia niente
+    box.setListLook (QFont {"Courier New", 24}.toString (), "right");
+    QVERIFY (box.view ()->itemDelegate () != plain);
+    QVERIFY (box.view ()->sizeHintForColumn (col) > width && box.view ()->sizeHintForRow (0) > height);
+    // dove comincia l'inchiostro di ogni riga
+    auto ink = [&] (int row) {
+        QStyleOptionViewItem o;
+        o.initFrom (box.view ());
+        o.rect = QRect {0, 0, 600, 40};
+        QImage img {600, 40, QImage::Format_RGB32};
+        img.fill (Qt::white);
+        o.palette.setColor (QPalette::Text, Qt::black);
+        o.state = QStyle::State_Enabled;
+        QPainter p {&img};
+        box.view ()->itemDelegate ()->paint (&p, o, model.index (row, col));
+        p.end ();
+        int first = 600, last = -1;
+        for (int y = 0; y < 40; ++y)
+          for (int x = 0; x < 600; ++x)
+            if (qGray (img.pixel (x, y)) < 128) {first = qMin (first, x); last = qMax (last, x);}
+        return qMakePair (first, last);
+      };
+    auto const font = QFont {"Courier New", 14}.toString ();
+    box.setListLook (font, "right");
+    QVERIFY (ink (0).second > 570 && ink (1).second > 570);
+    box.setListLook (font, "left");
+    QVERIFY2 (ink (0).first < 40, qPrintable (QString::number (ink (0).first)));
+    QVERIFY (ink (1).first > ink (0).first && ink (1).first < 80);
+    QVERIFY (qAbs (ink (0).second - ink (1).second) <= 12);   // stesso testo dopo l'asterisco: finiscono insieme
+    box.setListLook (font, "center");
+    QVERIFY (ink (1).first > 100 && ink (1).second < 500);
+    box.setListLook ("non un carattere", "left");   // .ini scritto a mano
+    QVERIFY (ink (1).second > 0);
+    box.setListLook ({}, "right");
+    QCOMPARE (box.view ()->itemDelegate (), plain);
+    QCOMPARE (box.view ()->sizeHintForRow (0), height);
   }
 };
 

@@ -29,6 +29,11 @@ module ft8_decodevar
   real, parameter, private :: border_width=60.0
   type(border_decode), private, save :: border(max_border,24)
   integer, private, save :: nborder(24)=0
+! IC8TEM-Claude (29/12, voce 814): righe buone che il filtro dei nominativi scartava (nbadcrc=2). Si scrivono in fondo
+! al periodo e non toccano altro: niente sottrazione, niente memorie, niente media dei DT. Accettate subito, facevano
+! perdere altre righe (SQ3RM per tre periodi).
+  integer, parameter, private :: max_recovered=40
+  integer, save :: nft8recovered=0        ! quante nell'ultimo periodo: ft8_timing_summary le lascia fuori
 
   type :: ft8_decodervar
      procedure(ft8_decodevar_callback), pointer :: callback
@@ -154,7 +159,10 @@ contains
     type(tmpmyc_struct) tmpmyc(numdecmyc) ! 25 sigs
     type(tmpmycsig_struct) tmpmycsig(nummycsig) ! 5 sigs
     type(tmpqsosig_struct) tmpqsosig(1)
+    type(border_decode) recovered(max_recovered)
+    integer nrecovered
 
+    nrecovered=0
     codec => this%knowledge
     if(.not.associated(codec)) codec => get_ft8_codec_state()
     allocate(tmpcqsig(numcqsig))
@@ -297,6 +305,8 @@ contains
              else
                 call accept_decode()
              endif
+          else if(nbadcrc.eq.2) then
+             call keep_recovered()
           endif
        enddo !icand
        enddo !istage
@@ -387,10 +397,64 @@ contains
 !$omp single
     call ft8_publish_call_dt(numthreads)
 !$omp end single
+    call emit_recovered()
 
     return
 
   contains
+
+! Voce 814: la stessa riga torna a ogni passata; se ne tiene una, la piu' forte.
+    subroutine keep_recovered()
+      integer :: k
+
+      do k=1,nrecovered
+         if(recovered(k)%msg.ne.msg37) cycle
+         if(nsnr.gt.recovered(k)%snr) then
+            recovered(k)%snr=nsnr
+            recovered(k)%dt=xdt
+            recovered(k)%freq=f1
+            recovered(k)%qual=qual
+            recovered(k)%aptype=iaptype2
+         endif
+         return
+      enddo
+      if(nrecovered.ge.max_recovered) return
+      nrecovered=nrecovered+1
+      recovered(nrecovered)=border_decode(msg=msg37,snr=nsnr,dt=xdt,freq=f1,qual=qual,aptype=iaptype2)
+    end subroutine keep_recovered
+
+    subroutine emit_recovered()
+      integer :: iteam,nteam,k
+      logical :: lsaved_a8
+
+      nteam=1
+!$    nteam=omp_get_num_threads()
+!$omp single
+      nft8recovered=0
+!$omp end single
+!$omp do ordered schedule(static,1)
+      do iteam=1,nteam
+!$omp ordered
+!$omp critical(find_dupes)
+         call wsjt_tsan_acquire_ft8_find_dupes()
+         do k=1,nrecovered
+            if(any(allmessages(1:ndecodes).eq.recovered(k)%msg)) cycle
+            if(.not.ft8_store_decoded_message_locked(recovered(k)%msg,recovered(k)%snr,recovered(k)%freq)) cycle
+            if(.not.associated(this%callback)) cycle
+            nft8recovered=nft8recovered+1
+            nbm_last_sens=.false.
+            lsaved_a8=ltry_a8
+            call this%callback(recovered(k)%snr,recovered(k)%dt,recovered(k)%freq,recovered(k)%msg, &
+                 recovered(k)%aptype,recovered(k)%qual,recovered(k)%evidence)
+            ltry_a8=lsaved_a8
+            call nbm_src_note(NBM_SRC_LDPC)
+         enddo
+         call wsjt_tsan_release_ft8_find_dupes()
+!$omp end critical(find_dupes)
+!$omp end ordered
+      enddo
+!$omp end do
+    end subroutine emit_recovered
 
     logical function near_border(frequency) result(near)
       real, intent(in) :: frequency

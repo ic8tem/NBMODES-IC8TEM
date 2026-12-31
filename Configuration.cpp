@@ -180,6 +180,7 @@
 #include <QScrollArea>
 #include <QShowEvent>
 #include <QTabBar>
+#include <QTabWidget>
 #include <QWindow>
 #include <QFileDialog>
 #include <QDesktopServices>
@@ -244,7 +245,9 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QToolButton>
 #include <QSet>
+#include <QMap>
 #include <vector>
 #include <utility>
 #include <iostream>
@@ -1291,6 +1294,14 @@ private:
   QCheckBox * nbm_tci_on_ {nullptr};                 // voce 526: NBM/TciServer (casella in Segnalazione)
   QSpinBox * nbm_rigctld_port_ {nullptr};            // voce 526: NBM/RigctldPort
   nbm::SettingsSearch * settings_search_ {nullptr};  // voce 233
+  // voce 855: linguette interne della scheda Frequenze e filtri della tabella
+  void nbm_freq_build_tabs ();
+  void nbm_freq_filter_apply ();
+  QModelIndexList nbm_freq_selected_rows () const;   // solo le righe che si vedono
+  QTabWidget * nbm_freq_tabs_ {nullptr};
+  QVBoxLayout * nbm_freq_bands_layout_ {nullptr};
+  QComboBox * nbm_freq_band_ {nullptr};
+  QComboBox * nbm_freq_mode_ {nullptr};
   nbm::Qo100Page * qo100_page_ {nullptr};   // IC8TEM-Claude (9/12, QO-100)
   QCheckBox * log_current_call_ {nullptr};   // 1/12: filtro del log come JTDX
   QList<QCheckBox *> nbm_band_shown_;   // IC8TEM-Claude (9/12, voce 18): bande mostrate (NBM/HiddenBands), una per banda
@@ -1314,11 +1325,20 @@ private:
   QCheckBox * nbm_exp_jtty_ {nullptr};   // voce 544: JTTY sbloccato (MultiSettings/NbmModoSperimentaleJTTY)
   QCheckBox * lotw_since_on_ {nullptr};      // 1/12: utenti LoTW solo se l'ultimo caricamento e' da una data in poi
   QDateEdit * lotw_since_date_ {nullptr};
-  int nbm_lotw_days (int spinDays) const
+  // IC8TEM-Claude (29/12, voce 827, DD0VF): data limite in piu', anche futura; spenta di serie (Network/NbmLotwWindow.hpp)
+  QCheckBox * lotw_until_on_ {nullptr};
+  QDateEdit * lotw_until_date_ {nullptr};
+  nbm::LotwWindow nbm_lotw_window (int spinDays) const
   {
-    if (!settings_->value ("NBM/LotwSinceOn", false).toBool ()) return spinDays;
-    auto const d = settings_->value ("NBM/LotwSince").toDate ();
-    return d.isValid () ? qMax (0, int (d.daysTo (QDate::currentDate ()))) : spinDays;
+    return nbm::lotwWindow (spinDays, settings_->value ("NBM/LotwSinceOn", false).toBool (), settings_->value ("NBM/LotwSince").toDate (),
+                            settings_->value ("NBM/LotwUntilOn", false).toBool (), settings_->value ("NBM/LotwUntil").toDate (),
+                            QDate::currentDate ());
+  }
+  void nbm_lotw_enable ()   // i giorni contano solo senza date
+  {
+    lotw_since_date_->setEnabled (lotw_since_on_->isChecked ());
+    lotw_until_date_->setEnabled (lotw_until_on_->isChecked ());
+    ui_->LotW_days_since_upload_spin_box->setEnabled (!lotw_since_on_->isChecked () && !lotw_until_on_->isChecked ());
   }
   QLineEdit * log_filter_from_ {nullptr};
   QCheckBox * group_separate_ {nullptr};
@@ -1517,6 +1537,7 @@ private:
   bool progressBar_red_;
   bool spot_to_psk_reporter_;
   bool psk_reporter_tcpip_;
+  bool livecq_upload_ {false};   // voce 811
   bool monitor_off_at_startup_;
   bool monitor_last_used_;
   bool log_as_RTTY_;
@@ -1694,7 +1715,11 @@ void Configuration::set_ui_language_preference (QString const& language)
 
 void Configuration::select_tab (int index) {m_->ui_->configuration_tabs->setCurrentIndex (index);}
 int Configuration::advanced_tab_index () const {return m_->ui_->configuration_tabs->indexOf (m_->ui_->advanced_tab);}   // voce 619
-void Configuration::select_frequencies_tab () {m_->ui_->configuration_tabs->setCurrentWidget (m_->ui_->frequencies_tab);}
+void Configuration::select_frequencies_tab ()
+{
+  m_->ui_->configuration_tabs->setCurrentWidget (m_->ui_->frequencies_tab);
+  if (m_->nbm_freq_tabs_) m_->nbm_freq_tabs_->setCurrentIndex (0);   // voce 855
+}
 void Configuration::select_macros_tab () {m_->ui_->configuration_tabs->setCurrentWidget (m_->ui_->tx_macros_tab);}   // voce 427
 void Configuration::select_box (QString const& object_name) {m_->nbm_pending_box_ = object_name;}   // voce 679
 int Configuration::exec () {return m_->exec ();}
@@ -1772,6 +1797,7 @@ bool Configuration::psk_reporter_open () const
   return is_transceiver_online () && m_->spot_to_psk_reporter_;
 }
 bool Configuration::psk_reporter_tcpip () const {return m_->psk_reporter_tcpip_;}
+bool Configuration::livecq_upload () const {return m_->livecq_upload_;}
 bool Configuration::send_to_eqsl () const {return m_->send_to_eqsl_;}
 QString Configuration::eqsl_username () const {return m_->eqsl_username_;}
 QString Configuration::eqsl_passwd () const {return m_->eqsl_passwd_;}
@@ -3926,6 +3952,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->specOp_in_comments_check_box,
     ui_->psk_reporter_check_box,
     ui_->psk_reporter_tcpip_check_box,
+    ui_->livecq_check_box,                 // voce 811
     ui_->udp_server_line_edit,
     ui_->udp_server_port_spin_box,
     ui_->udp_interfaces_combo_box,
@@ -4171,6 +4198,9 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     PerformanceTrace::Phase settings_read {"configuration.settings_read"};
     read_settings ();
   }
+  // IC8TEM-Claude (29/12, voce 827): a gruppo «Configuration» chiuso. Dentro read_settings () le chiavi NBM/Lotw... non si trovavano:
+  // dopo ogni riavvio «oppure dal» non valeva (tornavano i giorni) finche' non si premeva OK nelle Impostazioni
+  lotw_users_.set_window (nbm_lotw_window (LotW_days_since_upload_));
   nbm::applyComboTips (this);   // IC8TEM-Claude (17/12, voce 412): fumetto per le voci delle tendine
   nbm::NotifyPage::loadRules (settings_);   // per modo / bip della scheda Notifiche
   {
@@ -4498,7 +4528,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     auto * box = new QGroupBox {tr ("Bands shown")};
     box->setObjectName (QStringLiteral ("nbmBandsShownBox"));
     box->setToolTip (tr ("Switched off bands disappear from the Band strip, from the band list of the compact strip and "
-                         "from the MSHV arrangement. Their frequencies stay in the list above. "
+                         "from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. "
                          "Same choice as View › Mode and band buttons."));
     auto * g = new QGridLayout {box};
     g->setHorizontalSpacing (12);
@@ -4524,6 +4554,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     connect (all, &QPushButton::clicked, this, [this] {for (auto * cb : nbm_band_shown_) cb->setChecked (true);});
     ui_->verticalLayout_10->insertWidget (ui_->verticalLayout_10->indexOf (ui_->groupBox_2), box);
   }
+  nbm_freq_build_tabs ();   // voce 855
 
   //
   // setup stations table model & view
@@ -4749,7 +4780,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   {
     nbm_fsk441_n_ = new QCheckBox {tr ("FSK441: 2nd decoder (N)")};
     nbm_fsk441_n_->setObjectName (QStringLiteral ("nbm_fsk441_n_check_box"));
-    nbm_fsk441_n_->setToolTip (tr ("Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard."));
+    nbm_fsk441_n_->setToolTip (tr ("Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard."));
     ui_->gridLayout_8->addWidget (nbm_fsk441_n_, ui_->gridLayout_8->rowCount (), 0, 1, -1);
   }
   // IC8TEM-Claude (11/12, voci 250-251, IC8TEM: «da 250 a 255», da JTDX 2.2.160 rc9): una riga sotto il watchdog
@@ -4831,10 +4862,21 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
         lotw_since_date_->setDate (QDate::currentDate ().addYears (-1));
         lay->addWidget (lotw_since_on_);
         lay->addWidget (lotw_since_date_);
-        connect (lotw_since_on_, &QCheckBox::toggled, this, [this] (bool on) {
-            lotw_since_date_->setEnabled (on);
-            ui_->LotW_days_since_upload_spin_box->setEnabled (!on);
-          });
+        // voce 827
+        lotw_until_on_ = new QCheckBox {tr ("until")};
+        lotw_until_on_->setObjectName (QStringLiteral ("nbmLotwUntilOn"));
+        lotw_until_on_->setToolTip (tr ("Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). "
+                                        "With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. "
+                                        "Together with «or since»: only the uploads between the two dates."));
+        lotw_until_date_ = new QDateEdit;
+        lotw_until_date_->setObjectName (QStringLiteral ("nbmLotwUntilDate"));
+        lotw_until_date_->setToolTip (lotw_until_on_->toolTip ());
+        lotw_until_date_->setDisplayFormat ("dd/MM/yyyy");
+        lotw_until_date_->setCalendarPopup (true);
+        lotw_until_date_->setDate (QDate {QDate::currentDate ().year () + 4, 1, 1});
+        lay->addWidget (lotw_until_on_);
+        lay->addWidget (lotw_until_date_);
+        for (auto * b : {lotw_since_on_, lotw_until_on_}) connect (b, &QCheckBox::toggled, this, [this] {nbm_lotw_enable ();});
       }
     // 1/12: «Filtro del log» di JTDX, sotto i dati della stazione
     {
@@ -5255,6 +5297,7 @@ void Configuration::impl::initialize_models ()
   ui_->progress_bar_check_box->setChecked (progressBar_red_);
   ui_->psk_reporter_check_box->setChecked (spot_to_psk_reporter_);
   ui_->psk_reporter_tcpip_check_box->setChecked (psk_reporter_tcpip_);
+  ui_->livecq_check_box->setChecked (livecq_upload_);
   ui_->monitor_off_check_box->setChecked (monitor_off_at_startup_);
   ui_->monitor_last_used_check_box->setChecked (monitor_last_used_);
   ui_->log_as_RTTY_check_box->setChecked (log_as_RTTY_);
@@ -5462,7 +5505,7 @@ void Configuration::impl::initialize_models ()
   if (nbm_swr_hold_) nbm_swr_hold_->setValue (qBound (0, settings_->value ("NBM/SwrHoldS", 2).toInt (), 10));
   if (nbm_tci_params_) nbm_tci_params_->setParams (nbm::tcirelay::loadParams (*settings_));   // voce 525 e seguito
   if (nbm_swr_limit_) {bool const on = ui_->check_SWR_check_box->isEnabled () && ui_->check_SWR_check_box->isChecked (); nbm_swr_limit_->setEnabled (on); nbm_swr_hold_->setEnabled (on);}
-  if (nbm_fsk441_n_) nbm_fsk441_n_->setChecked (settings_->value ("NBM/Fsk441MotoreN", false).toBool ());
+  if (nbm_fsk441_n_) nbm_fsk441_n_->setChecked (settings_->value ("NBM/Fsk441MotoreN", true).toBool ());
   if (nbm_dx_not_decoded_) nbm_dx_not_decoded_->setValue (qBound (0, settings_->value ("NBM/DxNotDecodedPeriods", 0).toInt (), 20));
   if (nbm_dx_not_decoded_wait_)
     {
@@ -5482,8 +5525,10 @@ void Configuration::impl::initialize_models ()
       auto const d = settings_->value ("NBM/LotwSince").toDate ();
       if (d.isValid ()) lotw_since_date_->setDate (d);
       lotw_since_on_->setChecked (settings_->value ("NBM/LotwSinceOn", false).toBool ());
-      lotw_since_date_->setEnabled (lotw_since_on_->isChecked ());
-      ui_->LotW_days_since_upload_spin_box->setEnabled (!lotw_since_on_->isChecked ());
+      auto const until = settings_->value ("NBM/LotwUntil").toDate ();   // voce 827
+      if (until.isValid ()) lotw_until_date_->setDate (until);
+      lotw_until_on_->setChecked (settings_->value ("NBM/LotwUntilOn", false).toBool ());
+      nbm_lotw_enable ();
     }
   ui_->cbHighlightDXcall->setChecked(highlight_DXcall_);
   ui_->cbClearDXcall->setChecked(clear_DXcall_);
@@ -5754,6 +5799,7 @@ void Configuration::impl::read_settings ()
   monitor_last_used_ = settings_->value ("MonitorLastUsed", false).toBool ();
   spot_to_psk_reporter_ = settings_->value ("PSKReporter", false).toBool ();
   psk_reporter_tcpip_ = settings_->value ("PSKReporterTCPIP", false).toBool ();
+  livecq_upload_ = settings_->value ("LiveCQN6NU", false).toBool ();
   eqsl_username_ = settings_->value ("EQSLUser", "").toString ();
   eqsl_passwd_ = settings_->value ("EQSLPasswd", "").toString ();
   eqsl_nickname_ = settings_->value ("EQSLNick", "").toString ();
@@ -5904,7 +5950,6 @@ void Configuration::impl::read_settings ()
   alternate_erase_button_ = settings_->value("AlternateEraseButtonBehavior", true).toBool ();
   show_country_names_ = settings_->value("AlwaysShowCountryNames", false).toBool ();
   LotW_days_since_upload_ = settings_->value ("LotWDaysSinceLastUpload", 365).toInt ();
-  lotw_users_.set_age_constraint (nbm_lotw_days (LotW_days_since_upload_));
 
   log_as_RTTY_ = settings_->value ("toRTTY", false).toBool ();
   report_in_comments_ = settings_->value("dBtoComments", false).toBool ();
@@ -6265,6 +6310,7 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("MonitorLastUsed", monitor_last_used_);
   settings_->setValue ("PSKReporter", spot_to_psk_reporter_);
   settings_->setValue ("PSKReporterTCPIP", psk_reporter_tcpip_);
+  settings_->setValue ("LiveCQN6NU", livecq_upload_);
   settings_->setValue ("EQSLSend", send_to_eqsl_);
   settings_->setValue ("EQSLUser", eqsl_username_);
   settings_->setValue ("EQSLPasswd", eqsl_passwd_);
@@ -6757,6 +6803,7 @@ void Configuration::impl::nbm_show_pending_box ()
     if (tabs->widget (i)->isAncestorOf (box))
       {
         tabs->setCurrentIndex (i);
+        nbm::showInnerTabs (box, tabs);   // voce 855
         break;
       }
   QPointer<QWidget> const target {box};
@@ -6913,7 +6960,7 @@ void Configuration::impl::nbm_more_build ()
                  });
       }
     show ();
-    ui_->verticalLayout_10->insertWidget (ui_->verticalLayout_10->indexOf (ui_->groupBox_2) + 1, box);
+    nbm_freq_bands_layout_->insertWidget (1, box);   // voce 855: sotto «Bande mostrate»
   }
 
   // ---- 3. Generale › Comportamento: regole TX che prima stavano solo nel .ini ----
@@ -7112,12 +7159,53 @@ void Configuration::impl::nbm_more_build ()
                                            tr ("Writes the country prefix before the country name on the decoded lines (IT9 Sicily).")));
     full_row (ui_->gridLayout_4, m->check ("NBM/MenuTips", true, tr ("Menu tooltips"),
                                            tr ("Shows these explanations when the pointer rests on a menu entry.")));
+    // IC8TEM-Claude (30/12, voce 854, IZ7NLJ): carattere e allineamento dell'elenco delle frequenze (BandComboBox::setListLook)
+    {
+      auto * row = new QWidget;
+      auto * h = new QHBoxLayout {row};
+      h->setContentsMargins (0, 0, 0, 0);
+      auto * pick = new QPushButton;
+      pick->setObjectName (QStringLiteral ("nbmCfg_NBM_FreqList_Font"));
+      pick->setToolTip (tr ("Font of the list of frequencies that opens from the band box. The button on the right goes back to the program's font."));
+      auto * back = new QToolButton;
+      back->setObjectName (QStringLiteral ("nbmCfgFreqListFontReset"));
+      back->setText (QStringLiteral ("↺"));
+      back->setToolTip (tr ("Same as the program"));
+      back->setAccessibleName (back->toolTip ());
+      h->addWidget (pick, 1);
+      h->addWidget (back);
+      auto show = [this, pick, back] (QString const& font) {
+          QFont f;
+          bool const own = !font.isEmpty () && f.fromString (font);
+          pick->setProperty ("nbmFont", own ? font : QString {});
+          pick->setText (own ? QStringLiteral ("%1, %2").arg (f.family ()).arg (f.pointSize ()) : tr ("Same as the program"));
+          back->setEnabled (own);
+        };
+      show ({});
+      connect (pick, &QPushButton::clicked, this, [this, pick, show] {
+          QFont f = next_font_;
+          f.fromString (pick->property ("nbmFont").toString ());
+          bool ok = false;
+          f = QFontDialog::getFont (&ok, f, this, tr ("Font of the frequency list"));
+          if (ok) show (f.toString ());
+        });
+      connect (back, &QToolButton::clicked, this, [show] {show ({});});
+      m->bind (QStringLiteral ("NBM/FreqList/Font"), QString {}, [pick] {return pick->property ("nbmFont");},
+               [show] (QVariant const& v) {show (v.toString ());});
+      label_row (ui_->gridLayout_4, tr ("Font of the frequency list:"), row);
+    }
+    label_row (ui_->gridLayout_4, tr ("Alignment of the frequency list:"),
+               m->combo ("NBM/FreqList/Align", QStringLiteral ("right"),
+                         {{tr ("To the right"), QStringLiteral ("right")}, {tr ("To the left"), QStringLiteral ("left")}, {tr ("Centred"), QStringLiteral ("center")}},
+                         tr ("Where the rows are placed in the list of frequencies that opens from the band box.")));
   }
 
   // ---- subito dopo: Fox/Hound in Avanzate › Attivita' operative speciali ----
   {
     full_row (ui_->gridLayout_15, m->check ("NBM/HoundAuto", true, tr ("Automatic Hound when a Fox is heard"),
                                             tr ("In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.")));
+    full_row (ui_->gridLayout_15, m->check ("NBM/HoundFreqWarn", true, tr ("Warn when Hound is on the FT8 calling frequency"),   // voce 817
+                                            tr ("Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.")));
     full_row (ui_->gridLayout_15, m->check ("NBM/SuperFoxProbe", QThread::idealThreadCount () >= 4,   // = nbm::cpuCount (), che sta fuori dalla libreria
                                             tr ("Recognize SuperFox in normal FT8"),
                                             tr ("In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.")));
@@ -7994,6 +8082,7 @@ void Configuration::impl::accept ()
 
   spot_to_psk_reporter_ = ui_->psk_reporter_check_box->isChecked ();
   psk_reporter_tcpip_ = ui_->psk_reporter_tcpip_check_box->isChecked ();
+  livecq_upload_ = ui_->livecq_check_box->isChecked ();
   eqsl_username_ = ui_->eqsluser_edit->text ();
   eqsl_passwd_ = ui_->eqslpasswd_edit->text ();
   eqsl_nickname_ = ui_->eqslnick_edit->text ();
@@ -8246,8 +8335,10 @@ void Configuration::impl::accept ()
     {
       settings_->setValue ("NBM/LotwSinceOn", lotw_since_on_->isChecked ());
       settings_->setValue ("NBM/LotwSince", lotw_since_date_->date ());
+      settings_->setValue ("NBM/LotwUntilOn", lotw_until_on_->isChecked ());   // voce 827
+      settings_->setValue ("NBM/LotwUntil", lotw_until_date_->date ());
     }
-  lotw_users_.set_age_constraint (nbm_lotw_days (LotW_days_since_upload_));
+  lotw_users_.set_window (nbm_lotw_window (LotW_days_since_upload_));
 
   if (ui_->use_dynamic_grid->isChecked() && !use_dynamic_grid_ )
   {
@@ -10006,6 +10097,170 @@ void Configuration::impl::check_multicast (QHostAddress const& ha)
   udp_server_name_edited_ = false;
 }
 
+// IC8TEM-Claude (30/12, voce 855, IZ7NLJ via IC8TEM: «fare in modo che la tabella delle frequenze sia leggibile anche su
+// monitor di piccola entità (1024x768 o 1366x768)», bozzetto approvato «Sì, falla»): calibrazione, bande mostrate, stazioni e
+// limiti TX stavano tutti sotto la tabella, che a 1024x768 si riduceva a zero righe. Ora tre linguette interne, una aperta
+// per volta: la tabella ha tutta l'altezza e sopra ci sono i filtri Banda e Modo. I riquadri sono gli stessi di prima.
+void Configuration::impl::nbm_freq_build_tabs ()
+{
+  nbm_freq_tabs_ = new QTabWidget {ui_->frequencies_tab};
+  nbm_freq_tabs_->setObjectName (QStringLiteral ("nbmFreqTabs"));
+  nbm_freq_tabs_->setDocumentMode (true);
+  auto page = [this] (char const * name, QString const& title) {
+      auto * w = new QWidget;
+      w->setObjectName (QLatin1String {name});
+      auto * v = new QVBoxLayout {w};
+      v->setContentsMargins (0, 6, 0, 0);
+      nbm_freq_tabs_->addTab (w, title);
+      return v;
+    };
+  auto * outer = ui_->verticalLayout_10;
+  auto * bands_box = ui_->frequencies_tab->findChild<QGroupBox *> (QStringLiteral ("nbmBandsShownBox"));
+  for (QWidget * w : {static_cast<QWidget *> (ui_->groupBox), static_cast<QWidget *> (ui_->groupBox_2),
+                      static_cast<QWidget *> (ui_->groupBox_3), static_cast<QWidget *> (bands_box)}) outer->removeWidget (w);
+
+  // 1. la tabella: il titolo del riquadro e' gia' il nome della linguetta, cornice e margini vanno alle righe
+  auto * work = page ("nbmFreqWorkPage", ui_->groupBox->title ());
+  ui_->groupBox->setTitle (QString {});
+  ui_->groupBox->setStyleSheet (QStringLiteral ("QGroupBox#groupBox { border: 0; margin: 0; padding: 0; }"));
+  ui_->horizontalLayout->setContentsMargins (0, 0, 0, 0);
+  work->addWidget (ui_->groupBox, 1);
+  // 2. bande e limiti TX (i limiti nascono alla prima apertura, voce 526)
+  nbm_freq_bands_layout_ = page ("nbmFreqBandsPage", tr ("Bands and TX limits"));
+  nbm_freq_bands_layout_->addWidget (bands_box);
+  nbm_freq_bands_layout_->addStretch (1);
+  // 3. transverter e calibrazione
+  auto * xvtr = page ("nbmFreqXvtrPage", tr ("Transverters and calibration"));
+  xvtr->addWidget (ui_->groupBox_2, 1);
+  xvtr->addWidget (ui_->groupBox_3);
+  outer->addWidget (nbm_freq_tabs_, 1);
+
+  // filtri e pulsanti sopra la tabella
+  auto * row = ui_->working_frequencies_actions_layout;
+  auto filter = [this, row] (int at, char const * name, QString const& label, QString const& all, QString const& tip) {
+      auto * combo = new QComboBox {ui_->groupBox};
+      combo->setObjectName (QLatin1String {name});
+      combo->setToolTip (tip);
+      combo->setSizeAdjustPolicy (QComboBox::AdjustToContents);
+      combo->addItem (all, QString {});
+      auto * l = new QLabel {label, ui_->groupBox};
+      l->setBuddy (combo);
+      row->insertWidget (at, l);
+      row->insertWidget (at + 1, combo);
+      connect (combo, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this] (int) {nbm_freq_filter_apply ();});
+      return combo;
+    };
+  nbm_freq_band_ = filter (0, "nbmFreqBandFilter", tr ("Band:"), tr ("All bands"),
+                           tr ("Shows only the rows of this band. The others stay in the list."));
+  nbm_freq_mode_ = filter (2, "nbmFreqModeFilter", tr ("Mode:"), tr ("All modes"),
+                           tr ("Shows only the rows of this mode and those valid for every mode. The others stay in the list."));
+  QList<QToolButton *> buttons;
+  for (auto * action : {frequency_insert_action_, frequency_delete_action_})
+    {
+      auto * b = new QToolButton {ui_->groupBox};
+      b->setDefaultAction (action);
+      b->setToolButtonStyle (Qt::ToolButtonTextOnly);
+      row->insertWidget (row->indexOf (ui_->frequencies_actions_tool_button), b);
+      buttons << b;
+    }
+  buttons[0]->setObjectName (QStringLiteral ("nbmFreqInsert"));
+  buttons[1]->setObjectName (QStringLiteral ("nbmFreqDelete"));
+
+  // colonne: prima la frequenza, poi modo, preferita e regione
+  auto * header = ui_->frequencies_table_view->horizontalHeader ();
+  header->moveSection (header->visualIndex (FrequencyList_v2_101::frequency_column), 0);
+  header->moveSection (header->visualIndex (FrequencyList_v2_101::mode_column), 1);
+  header->moveSection (header->visualIndex (FrequencyList_v2_101::preferred_column), 2);
+  header->moveSection (header->visualIndex (FrequencyList_v2_101::region_column), 3);
+
+  // ogni cambio dell'elenco (anche l'ordine) rifa' il filtro una volta sola, a cambi finiti
+  auto * later = new QTimer {this};
+  later->setSingleShot (true);
+  later->setInterval (0);
+  connect (later, &QTimer::timeout, this, [this] {nbm_freq_filter_apply ();});
+  auto const again = [later] {later->start ();};
+  connect (&next_frequencies_, &QAbstractItemModel::dataChanged, later, again);
+  connect (&next_frequencies_, &QAbstractItemModel::rowsInserted, later, again);
+  connect (&next_frequencies_, &QAbstractItemModel::rowsRemoved, later, again);
+  connect (&next_frequencies_, &QAbstractItemModel::modelReset, later, again);
+  connect (&next_frequencies_, &QAbstractItemModel::layoutChanged, later, again);
+  nbm_freq_filter_apply ();
+
+  // giro del tasto Tab nell'ordine in cui si vedono
+  for (auto& focus_page : settings_focus_pages_)
+    if (focus_page.page == ui_->frequencies_tab)
+      {
+        QList<QWidget *> const added {nbm_freq_tabs_->tabBar (), nbm_freq_band_, nbm_freq_mode_, buttons[0], buttons[1]};
+        for (auto * w : added)
+          {
+            w->setFocusPolicy (Qt::StrongFocus);
+            w->installEventFilter (this);
+          }
+        focus_page.tab_stops = QList<QWidget *> {nbm_freq_tabs_->tabBar (), suggestions_browse_button_, suggestions_dismiss_button_,
+          nbm_freq_band_, nbm_freq_mode_, buttons[0], buttons[1], ui_->frequencies_actions_tool_button, ui_->frequencies_table_view,
+          ui_->stations_actions_tool_button, ui_->stations_table_view,
+          ui_->calibration_slope_ppm_spin_box, ui_->calibration_intercept_spin_box};
+      }
+}
+
+// voce 855: tendine con le bande e i modi presenti nell'elenco, e righe nascoste secondo la scelta
+void Configuration::impl::nbm_freq_filter_apply ()
+{
+  if (!nbm_freq_band_ || !nbm_freq_mode_) return;
+  auto * view = ui_->frequencies_table_view;
+  int const rows = next_frequencies_.rowCount ();
+  QString const every = QString::fromLatin1 (Modes::name (Modes::ALL));
+  struct Row {QString band; QString mode;};
+  QVector<Row> list;
+  list.reserve (rows);
+  QMap<Radio::Frequency, QString> bands;   // in ordine di frequenza
+  QSet<QString> seen_bands;
+  QStringList modes;
+  for (int r = 0; r < rows; ++r)
+    {
+      auto const f = next_frequencies_.index (r, FrequencyList_v2_101::frequency_column).data (Qt::EditRole).value<Radio::Frequency> ();
+      Row const one {bands_.find (f), next_frequencies_.index (r, FrequencyList_v2_101::mode_column).data ().toString ()};
+      if (!one.band.isEmpty () && !seen_bands.contains (one.band))
+        {
+          seen_bands.insert (one.band);
+          bands.insert (f, one.band);
+        }
+      if (!one.mode.isEmpty () && one.mode != every && !modes.contains (one.mode)) modes << one.mode;
+      list << one;
+    }
+  modes.sort ();
+  auto fill = [] (QComboBox * combo, QStringList const& names) {
+      QStringList now;
+      for (int i = 1; i < combo->count (); ++i) now << combo->itemData (i).toString ();
+      if (now == names) return;
+      auto const chosen = combo->currentData ().toString ();
+      QSignalBlocker const block {combo};
+      while (combo->count () > 1) combo->removeItem (combo->count () - 1);
+      for (auto const& n : names) combo->addItem (n, n);
+      combo->setCurrentIndex (std::max (0, chosen.isEmpty () ? 0 : combo->findData (chosen)));   // sparita: di nuovo tutte
+    };
+  fill (nbm_freq_band_, bands.values ());
+  fill (nbm_freq_mode_, modes);
+  auto const band = nbm_freq_band_->currentData ().toString ();
+  auto const mode = nbm_freq_mode_->currentData ().toString ();
+  view->setUpdatesEnabled (false);
+  for (int r = 0; r < rows; ++r)
+    {
+      bool const hide = (!band.isEmpty () && list[r].band != band)
+        || (!mode.isEmpty () && list[r].mode != mode && list[r].mode != every);
+      if (view->isRowHidden (r) != hide) view->setRowHidden (r, hide);
+    }
+  view->setUpdatesEnabled (true);
+}
+
+QModelIndexList Configuration::impl::nbm_freq_selected_rows () const
+{
+  QModelIndexList shown;
+  for (auto const& index : ui_->frequencies_table_view->selectionModel ()->selectedRows ())
+    if (!ui_->frequencies_table_view->isRowHidden (index.row ())) shown << index;
+  return shown;
+}
+
 void Configuration::impl::size_frequency_table_columns()
 {
   ui_->frequencies_table_view->setVisible(false);
@@ -10017,7 +10272,7 @@ void Configuration::impl::delete_frequencies ()
 {
   auto selection_model = ui_->frequencies_table_view->selectionModel ();
   selection_model->select (selection_model->selection (), QItemSelectionModel::SelectCurrent | QItemSelectionModel::Rows);
-  next_frequencies_.removeDisjointRows (selection_model->selectedRows ());
+  next_frequencies_.removeDisjointRows (nbm_freq_selected_rows ());   // voce 855: mai le righe nascoste dal filtro
   ui_->frequencies_table_view->resizeColumnToContents (FrequencyList_v2_101::mode_column);
   size_frequency_table_columns ();
 }
@@ -10168,7 +10423,7 @@ void Configuration::impl::save_frequencies ()
       QDataStream ods {&frequencies_file};
 
       auto selection_model = ui_->frequencies_table_view->selectionModel ();
-      if (selection_model->hasSelection ()
+      if (!nbm_freq_selected_rows ().isEmpty ()
           && MessageBox::Yes == MessageBox::query_message (this
                                                            , tr ("Only Save Selected  Working Frequencies")
                                                            , tr ("Are you sure you want to save only the "
@@ -10180,10 +10435,10 @@ void Configuration::impl::save_frequencies ()
             {
               next_frequencies_.to_json_file(&frequencies_file, "0x" + QString::number(qrg_magic, 16).toUpper(),
                                                "0x" + QString::number(qrg_version, 16).toUpper(),
-                                               next_frequencies_.frequency_list(selection_model->selectedRows()));
+                                               next_frequencies_.frequency_list(nbm_freq_selected_rows ()));
             } else
             {
-              ods << qrg_magic << qrg_version << next_frequencies_.frequency_list(selection_model->selectedRows());
+              ods << qrg_magic << qrg_version << next_frequencies_.frequency_list(nbm_freq_selected_rows ());
             }
         }
       else
@@ -10274,6 +10529,9 @@ void Configuration::impl::insert_frequency ()
 {
   if (QDialog::Accepted == frequency_dialog_->exec ())
     {
+      // voce 855: la riga nuova si deve vedere anche con un filtro scelto
+      nbm_freq_band_->setCurrentIndex (0);
+      nbm_freq_mode_->setCurrentIndex (0);
       auto const index = next_frequencies_.add (frequency_dialog_->item ());
       ui_->frequencies_table_view->setCurrentIndex (index);
       ui_->frequencies_table_view->selectionModel ()->select (index, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
@@ -12428,6 +12686,7 @@ void Configuration::impl::find_tab (QWidget * target)
       if (index != -1)
         {
           ui_->configuration_tabs->setCurrentIndex (index);
+          nbm::showInnerTabs (target, ui_->configuration_tabs);   // voce 855
           break;
         }
     }

@@ -120,7 +120,13 @@ void MainWindow::nbmWaitPounceSync ()
   for (auto const& b : s_wpButtons) buttons << b.data ();
   nbm::wp::sync (a, buttons, pounce, nbm::wp::modeHasWaitPounce (m_mode), enabled);
   // voce 101: il sottomenu «CQ:» c'e' quando c'e' la tendina per il modo (anche se la vista nasconde la sua scheda)
-  if (auto * cq = findChild<QMenu *> (QStringLiteral ("nbmMenuCqResponse")))
+  // IC8TEM-Claude (30/12, voce 834): menu e voce si cercano una volta. Ogni 400 ms si scorrevano due volte tutti gli
+  // oggetti della finestra (migliaia); se spariscono, il puntatore si azzera e si cercano di nuovo
+  static QPointer<QMenu> cq;
+  static QPointer<QAction> all;
+  if (!cq) cq = findChild<QMenu *> (QStringLiteral ("nbmMenuCqResponse"));
+  if (!all) all = findChild<QAction *> (QStringLiteral ("nbmActWpAnswerAll"));
+  if (cq)
     {
       bool const want = nbm::wp::selfShown (ui->respondComboBox) && nbm::wp::modeHasWaitPounce (m_mode);
       if (cq->menuAction ()->isVisible () != want) cq->menuAction ()->setVisible (want);
@@ -133,9 +139,9 @@ void MainWindow::nbmWaitPounceSync ()
           m->setChecked (b->isChecked ());
         }
   // voce 133: la spunta «rispondi a tutti» segue l'impostazione (cambiata anche dalla finestra ⚙ di Caccia W&P+)
-  if (auto * all = findChild<QAction *> (QStringLiteral ("nbmActWpAnswerAll")); all && all->isChecked () != m_nbmHunt.answerAllCallers)
+  if (all && all->isChecked () != m_nbmHunt.answerAllCallers)
     {
-      QSignalBlocker k {all};
+      QSignalBlocker k {all.data ()};
       all->setChecked (m_nbmHunt.answerAllCallers);
     }
   auto const tip = enabled

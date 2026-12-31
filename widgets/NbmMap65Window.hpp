@@ -11,6 +11,7 @@
 #include <QStringList>
 #include <QVariantMap>
 #include <functional>
+#include "Audio/NbmIqControl.hpp"
 #include "widgets/NbmIqPrograms.hpp"
 
 class QCheckBox;
@@ -24,6 +25,8 @@ class QTimer;
 
 namespace nbm
 {
+  class IqControlsRow;
+  class IfTapRow;
   class Map65Window final : public QDialog
   {
     Q_OBJECT
@@ -41,6 +44,7 @@ namespace nbm
       // vuote = quelle di NbmIqPrograms.hpp
       std::function<bool (QString const& program, QStringList const& args)> launch;
       std::function<bool ()> map65Running;
+      QString qsyServer;                                     // voce 820: a chi MSKMAP chiede di spostarsi
       PortOwner portOwnedBy;
     };
 
@@ -58,11 +62,15 @@ namespace nbm
 
     // impostazioni salvate; reopen: ricevitore da riaprire anche se la configurazione e' la stessa di prima
     Q_SIGNAL void applyConfig (bool reopen);
+    // voce 813: una regolazione scelta nella riga del guadagno, da dare a SdrAudioInput::setControl
+    Q_SIGNAL void controlAsked (QString id, int option);
 
     // SdrAudioInput::iqOutStatus, sdrError e sdrWarning
     Q_SLOT void setIqOutStatus (int state, QString const& receiver, double rateHz, double centerRfHz, double outRfHz,
                                 double noiseDb, int packets);
     Q_SLOT void setSdrError (QString const& message);
+    Q_SLOT void setIfTap (QList<int> items);           // voce 821: SdrAudioInput::iqOutTap
+    Q_SLOT void setControls (nbm::IqControls list);   // voce 813: SdrAudioInput::controls
     Q_SLOT void setSdrWarning (QString const& message);
 
   protected:
@@ -106,11 +114,20 @@ namespace nbm
     QPushButton * browse_;
     QCheckBox * dllWindow_;
     QLabel * needs_;
+    QCheckBox * two_;              // voce 813: due antenne, due canali
+    IqControlsRow * controls_;
+    IfTapRow * tap_;               // voce 821: il ricevitore e' sull'uscita IF della radio
+    QLabel * tapInfo_;
+    QList<int> tapItems_;
     QComboBox * band_;
     QDoubleSpinBox * center_;
     QDoubleSpinBox * lo_;
     QLabel * if_;
-    Program programs_[2];
+    Program programs_[3];          // MAP65, QMAP e, voce 820, MSKMAP
+    static bool starting (Program const& p);   // ferma alla sua finestra della fonte
+    void useCentre (bool msk);     // il centro dell'MSK144 o quello dell'EME: due frequenze diverse della stessa banda
+    bool msk_ {false};
+    bool bandByHand_ {false};       // voce 851: banda scelta dall'operatore dopo aver aperto la finestra
     QCheckBox * send_;
     QCheckBox * hold_;
     QComboBox * computer_;

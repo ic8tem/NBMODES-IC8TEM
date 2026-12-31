@@ -151,6 +151,9 @@ QWidget#nbmLegend QLabel { color: @barmuted@; }
 QWidget#nbmLegend QLabel#nbmNotice { background-color: @bar@; color: @barfore@; }
 QWidget#nbmCompactFoot QLabel#nbmNotice { background-color: @back@; color: @fore@; }
 QProgressBar QLabel#nbmNotice { background: transparent; color: @fore@; }
+/* voce 818: contatore dei QSO nello spazio vuoto della barra dei menu e della riga della compatta */
+QMenuBar QLabel#nbmQsoCount { background: transparent; color: @barfore@; }
+QWidget#nbmCompactFoot QLabel#nbmQsoCount { background: transparent; color: @muted@; }
 /* IC8TEM-Claude (8/12, IC8TEM: «rimpicciolire i bottoni ... il bordo dei bottoni potrebbe essere piu' aderente al testo»; carattere Inter) */
 /* IC8TEM-Claude (19/12, voce 530, IT9SVJ: «restringere ulteriormente i bottoni, quando si usa il carattere ms shell dig. ma in
    generale dovresti restringere i bottoni in tutte le gui»): nella finestra principale pulsanti e campi alti quanto il testo
@@ -248,6 +251,9 @@ QDialog QTabBar::tab { background: transparent; color: @muted@; border: 0; borde
 QDialog QTabBar, QDialog QGroupBox QTabBar { font-weight: 600; }
 QDialog QTabBar::tab:!selected { font-weight: normal; }
 QDialog QTabBar::tab:hover { color: @fore@; }
+/* IC8TEM-Claude (31/12, foto della 1.18): le due frecce che scorrono le linguette prendevano i 22 px di margine dei QToolButton:
+   due rettangoli vuoti sopra l'ultima linguetta delle Impostazioni. Fondo pieno, freccia visibile */
+QDialog QTabBar QToolButton, QMainWindow QTabBar QToolButton { min-height: 0px; max-height: 100px; padding: 0px; margin: 0px; border: 1px solid @border@; border-radius: 3px; background-color: @back@; color: @fore@; }
 QDialog QTabBar::tab:selected { color: @fore@; border-bottom: 2px solid @accent@; font-weight: 600; }
 QDialog QListView, QMainWindow QListView, QDialog QListWidget, QMainWindow QListWidget, QDialog QTreeView, QMainWindow QTreeView, QDialog QTableView, QMainWindow QTableView { border: 1px solid @border@; border-radius: 6px; }
 QDialog QListView::item, QMainWindow QListView::item, QDialog QListWidget::item, QMainWindow QListWidget::item { min-height: 22px; padding: 1px 4px; }

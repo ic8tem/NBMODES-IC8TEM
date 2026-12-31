@@ -368,7 +368,7 @@ void MainWindow::nbmMenuTree ()
   ui->actionFast_Graph->setText (tr ("Meteor scatter display"));
   place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActMsDisplay2"), viewLines->menuAction (), act ("nbmActSpectrumControls"), viewQsy->menuAction (), SEP,   // voce 381: nbmActMsDisplay2
                         sub ("nbmMenuArrangement"), act ("nbmActCompact"), act ("nbmActInstanceColor"), ui->actionBand_Buttons, ui->actionVHF_UHF_Buttons,
-                        act ("nbmActModeBandButtons"), act ("nbmActModeBandRows"), act ("nbmActSmallMore"), act ("nbmActTightLines"), act ("nbmActMenuRow"), act ("nbmActTxCallsMe"), act ("nbmActMaCard"), SEP,   // voce 99: Chi mi chiama, prima in fondo; voce 524: scheda MA
+                        act ("nbmActModeBandButtons"), act ("nbmActModeBandRows"), act ("nbmActSmallMore"), act ("nbmActTightLines"), act ("nbmActSmallHash"), act ("nbmActMenuRow"), act ("nbmActTxCallsMe"), act ("nbmActMaCard"), SEP,   // voce 99: Chi mi chiama, prima in fondo; voce 524: scheda MA
                         viewLook->menuAction (), menuTips, ui->actionSWL_Mode});
 
   // ---- Decodifica ----
@@ -407,7 +407,7 @@ void MainWindow::nbmMenuTree ()
   auto * decRows = newSub (ui->menuDecode, "nbmMenuRows", tr ("Lines to show"));
   place (decRows, {act ("nbmActFiltersOn"), act ("nbmActFilters"), act ("nbmActHighlight"), SEP,
                    act ("nbmActBypass"), act ("nbmActCqOnly"), SEP,
-                   act ("nbmActOnlyNew"), act ("nbmActHideB4"), act ("nbmActOnlyLotw"), act ("nbmActWorkedByGroup"),
+                   act ("nbmActOnlyNew"), act ("nbmActHideB4"), act ("nbmActOnlyLotw"), act ("nbmActLotwOptions"), act ("nbmActWorkedByGroup"),
                    ui->actionHide_FT8_dupe_messages, act ("nbmActHidePartialTx")});   // voce 465: TX interrotte (JTDX)
   auto * decPc = newSub (ui->menuDecode, "nbmMenuPcPower", tr ("PC power"));
   place (decPc, {act ("nbmActFt8Light"), m_nbmAdaptLoad, act ("nbmActSensitiveAuto"), sub ("nbmMenuThinning")});   // voce 742: leggero o pieno
@@ -491,6 +491,29 @@ void MainWindow::nbmMenuTestHooks ()
           out.flush ();
           f.close ();
           QCoreApplication::exit (missing || !menus ? 1 : 0);
+        });
+    }
+  // IC8TEM-Claude (31/12, foto della 1.18): NBM_ACTION_GRAB=<objectName della voce>|<file.png> apre la finestra di una voce di
+  // menu e la fotografa, poi la chiude: per le finestre senza una prova a vista propria (MAP65/QMAP, LiveCQ, profili, chiavi)
+  auto const act = qEnvironmentVariable ("NBM_ACTION_GRAB").split (QLatin1Char ('|'));
+  if (act.size () == 2)
+    {
+      QTimer::singleShot (9500, this, [this, act] {
+          auto const before = QApplication::topLevelWidgets ();
+          QTimer::singleShot (1500, qApp, [this, act, before] {
+              for (auto * w : QApplication::topLevelWidgets ())
+                if (w != this && w != m_wideGraph.data () && w->isVisible () && w->isWindow () && w->windowType () != Qt::ToolTip && !before.contains (w))
+                  {
+                    bool const ok = w->grab ().save (act[1]);
+                    LOG_INFO ("Prova NBM_ACTION_GRAB: " << act[0] << " " << w->width () << "x" << w->height () << " (minimo "
+                              << w->minimumSizeHint ().width () << ")" << (ok ? "" : " (errore)"));
+                    if (auto * d = qobject_cast<QDialog *> (w)) d->reject ();
+                    return;
+                  }
+              LOG_INFO ("Prova NBM_ACTION_GRAB: " << act[0] << ": nessuna finestra nuova");
+            });
+          if (auto * a = findChild<QAction *> (act[0])) a->trigger ();
+          else LOG_INFO ("Prova NBM_ACTION_GRAB: voce non trovata " << act[0]);
         });
     }
   if (dump.isEmpty () && grabDir.isEmpty () && popup.isEmpty ()) return;

@@ -25,6 +25,7 @@ if (APPLE OR WIN32)
   set (fixup_exe "\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR}/${nbm_main_exe_name}${CMAKE_EXECUTABLE_SUFFIX}")
   set (fixup_exes "${fixup_exe}")
   list (APPEND fixup_exes "\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR}/map65${CMAKE_EXECUTABLE_SUFFIX}")
+  list (APPEND fixup_exes "\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR}/mskmap${CMAKE_EXECUTABLE_SUFFIX}")   # voce 820
 
   #get_filename_component (hamlib_lib_dir ${Hamlib_LIBRARIES} PATH)
 

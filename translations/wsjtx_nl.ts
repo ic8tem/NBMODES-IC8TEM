@@ -2744,8 +2744,8 @@ Nooit tijdens een uitzending, na een CAT-fout of crash, of terwijl NBMODES de ra
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Tweede FSK441-decoder (N), optioneel, standaard uit. Hij draait na MSHV op dezelfde audio en zoekt alleen pings op de 4 tonen, met de ruis van de stilste seconde van de periode; breedbandklikken worden verworpen. CPU: ongeveer 20 ms per periode van 30 s op een recente pc, een paar keer meer op een oude. Regels die alleen hij vindt zijn gemarkeerd met (N): ze worden getoond en gelogd, maar brengen de auto-sequence niet verder en tellen niet als gehoorde DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Tweede FSK441-decoder (N), standaard aan. Hij draait na MSHV op dezelfde audio en zoekt alleen pings op de 4 tonen, met de ruis van de stilste seconde van de periode; breedbandklikken worden verworpen. CPU: ongeveer 20 ms per periode van 30 s op een recente pc, een paar keer meer op een oude. Regels die alleen hij vindt zijn gemarkeerd met (N): ze worden getoond en gelogd, maar brengen de auto-sequence niet verder en tellen niet als gehoorde DX.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -3426,6 +3426,88 @@ Nooit tijdens een uitzending, na een CAT-fout of crash, of terwijl NBMODES de ra
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>De QSO&apos;s worden door TQSL ondertekend en samen verstuurd, hoogstens eens per 30 minuten. Als het mislukt verschijnt een waarschuwing en blijven de QSO&apos;s in de wachtrij</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Waarschuwen als Hound op de FT8-aanroepfrequentie staat</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound of SuperHound aan met de radio op de normale FT8-aanroepfrequentie (bijvoorbeeld 14.074 MHz): een melding zegt het, één keer. Uit zichzelf verandert die niets.</translation>
+    </message>
+    <message>
+        <source>until</source>
+        <translation>tot en met</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Als LoTW-gebruiker tellen roepnamen waarvan de laatste LoTW-upload niet na deze datum ligt (het veld met dagen wordt genegeerd). Met een datum in de toekomst, bijv. 01/01/2030, telt elke roepnaam in de LoTW-lijst, ook met oude uploads. Samen met «of sinds»: alleen uploads tussen de twee datums.</translation>
+    </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Lettertype van de frequentielijst die opent vanuit het bandvak. De knop rechts zet het lettertype van het programma terug.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Zoals het programma</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Lettertype van de frequentielijst</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Lettertype van de frequentielijst:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Uitlijning van de frequentielijst:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Rechts</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Links</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Gecentreerd</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Waar de regels staan in de frequentielijst die opent vanuit het bandvak.</translation>
+    </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Banden en TX-grenzen</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverters en kalibratie</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Mode:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Alle modes</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Toont alleen de regels van deze band. De andere blijven in de lijst.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Toont alleen de regels van deze mode en die voor alle modes gelden. De andere blijven in de lijst.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Uitgeschakelde banden verdwijnen uit de bandbalk, uit de bandlijst van de compacte balk en uit de MSHV-indeling. Hun frequenties blijven in de lijst met werkfrequenties. Dezelfde keuze als Beeld › Modus- en bandknoppen.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3895,6 +3977,14 @@ Fout: %2 - %3</translation>
     <message>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; is mogelijk %1, volledig gehoord op %2 Hz om %3. Alleen een aanwijzing op basis van de frequentie: die wordt nooit gebruikt om te roepen of te loggen.</translation>
+    </message>
+    <message>
+        <source>locator?</source>
+        <translation>locator?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ locator?: deze locator ligt ver van het land van de roepnaam, dus de regel is waarschijnlijk een valse decodering. Hij wordt alleen gemarkeerd, nooit verwijderd: hij telt niet als nieuw vak, gaat niet naar PSK Reporter en niets antwoordt er automatisch op. Met een klik kunt u toch antwoorden. Wordt het station opnieuw gehoord met dezelfde locator, dan verdwijnt de markering.</translation>
     </message>
 </context>
 <context>
@@ -15911,116 +16001,16 @@ De bron is alleen-lezen geopend.</translation>
         <translation>Commando (bijv. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX-cluster: instellingen</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:poort, bijv. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Server toevoegen…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Server toevoegen</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:poort</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Alleen opgeslagen in de systeemsleutelhanger, nooit in het instellingenbestand.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Geen systeemsleutelhanger gevonden: het wachtwoord wordt alleen voor deze sessie gebruikt en niet in het instellingenbestand geschreven.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>in de systeemsleutelhanger</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>alleen deze sessie (niet opgeslagen)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>roepnaam van het gebruikte profiel</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Nummer na de roepnaam, bijv. 2 voor %1. Alleen nodig als een ander programma dezelfde roepnaam op dit cluster gebruikt.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Wachtwoord</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Opstartcommando&apos;s</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>automatisch opnieuw verbinden</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>reserveserver als de eerste niet antwoordt</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>DXSummit-spotting inschakelen</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Voegt "Spot naar DXSummit…" toe aan het rechtsklikmenu van de decodes. Een spot wordt pas naar dxsummit.fi gestuurd nadat je het bevestigt.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Verbinding testen</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>testen…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 antwoorden</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20110,10 +20100,6 @@ Stations die jou roepen, de huidige DX, de jachtwachtrij, de automatische oproep
         <translation>niet verbonden, NBMODES probeert het vanzelf opnieuw; intussen komen de gele onderstrepingen alleen van PSK Reporter</translation>
     </message>
     <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Na twee mislukte pogingen op de eerste server wordt de reserveserver gebruikt. De eerste server wordt elke 15 minuten opnieuw geprobeerd, nooit tijdens zenden.</translation>
-    </message>
-    <message>
         <source>paused below 144 MHz</source>
         <translation>gepauzeerd onder 144 MHz</translation>
     </message>
@@ -20154,8 +20140,8 @@ Stations die jou roepen, de huidige DX, de jachtwachtrij, de automatische oproep
         <translation>Wissen wat de neurale netwerken op dit station geleerd hebben en opnieuw beginnen met de ingebouwde gewichten?</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP van de SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP van de SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22470,8 +22456,8 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <translation>FSK441: 2e decoder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default</source>
-        <translation>Tweede FSK441-decoder (N), optioneel, standaard uit</translation>
+        <source>Second FSK441 decoder (N), on by default</source>
+        <translation>Tweede FSK441-decoder (N), standaard aan</translation>
     </message>
     <message>
         <source>No clicks (FSK441)</source>
@@ -22808,6 +22794,191 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Geen e-mailprogramma: stuur het pakket naar ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Waarschuwen als Hound op de FT8-aanroepfrequentie staat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound of SuperHound aan met de radio op de normale FT8-aanroepfrequentie (bijvoorbeeld 14.074 MHz): een melding zegt het, één keer. Uit zichzelf verandert die niets.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 op de FT8-aanroepfrequentie</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 staat aan en de radio staat op %2 MHz, de normale FT8-aanroepfrequentie.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DXpedities in Fox/Hound-modus werken meestal op andere frequenties: controleer welke ze hebben aangekondigd.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Naar %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>%1 uitzetten</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Niet meer waarschuwen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Weer aan te zetten in het menu DXpeditie (Fox/Hound) of in de Instellingen</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Teller voor QSO’s en vakken…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 vak</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 vakken</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Alle modes: %1 QSO, %2 vakken</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Sinds %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Hele log</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Vakken tellen op de eerste 4 tekens: JO32cg en JO32 zijn hetzelfde vak.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Klik: begindatum, aan of uit</translation>
+    </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API-sleutel…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automatisch: NBMODES vindt zelf de driver; Bestand of DLL mag leeg blijven)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW-opties…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Profiel voor een andere radio…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Dit profiel wijzigt alleen de roepnaam en de locator: radio en audio blijven hetzelfde.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Het profiel %1 heeft deze roepnaam en deze locator al. Druk voor een andere radio op «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR op USB (serienummer in Bestand of DLL, leeg = de eerste gevonden)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 en Mini op USB (serienummer in Bestand of DLL, leeg = de eerste gevonden)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ op USB (serienummer in Bestand of DLL, leeg = de eerste gevonden)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF op USB, alleen ontvangst (serienummer in Bestand of DLL, leeg = de eerste gevonden)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF en andere; apparaat in Bestand of DLL, bv. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR-protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP-adres in Bestand of DLL, leeg = automatisch zoeken)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Deze frequentie is niet geldig</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES wordt afgesloten</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES zendt of TX inschakelen staat aan: zet dat eerst uit</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES is ingesteld om zelf aan te roepen: zet dat eerst uit</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 is niet beschikbaar met de in NBMODES gekozen contest</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES kan nu niet van mode wisselen</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>De radio heeft de frequentie niet geaccepteerd</translation>
+    </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (zelfde radio)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Omzetten in een profiel voor één radio…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>De radio en de audio die je net hebt ingesteld gelden voor al deze profielen: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Ze wijzigen alleen de roepnaam en de locator. Druk op «%1» om deze radio een eigen profiel te geven: de andere profielen gaan terug naar de radio die ze eerst hadden.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Zo laten</translation>
+    </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Kleinere roepnamen tussen &lt; &gt;</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 dag</translation>
     </message>
 </context>
 <context>
@@ -24366,18 +24537,18 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: te veel gebruikers, alle kanalen zijn bezet; nieuwe poging over 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: te veel gebruikers, alle kanalen zijn bezet</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: wachtwoord geweigerd, of geen vrij kanaal zonder wachtwoord (pwd= in Bestand of DLL); nieuwe poging over 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: wachtwoord geweigerd, of geen vrij kanaal zonder wachtwoord (pwd= in Bestand of DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: de ontvanger ligt plat of wordt bijgewerkt; nieuwe poging over 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: de ontvanger ligt plat of wordt bijgewerkt</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24386,8 +24557,33 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: tijdslimiet van de ontvanger bereikt (%1); nieuwe poging over 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: tijdslimiet van de ontvanger bereikt (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: de ontvanger sloot de verbinding zonder gegevens te sturen, uw adres is mogelijk uitgesloten</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: de ontvanger heeft de verbinding verbroken</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: geen verbinding na %1 pogingen</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: daglimiet van de ontvanger bereikt (%1 min). NBMODES stopt: probeer het morgen, te veel pogingen kunnen uw adres laten uitsluiten.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES probeert het niet vanzelf opnieuw: druk op OK in Bestand › SDR-ontvangstbron.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -26225,6 +26421,10 @@ Voorbeeld: radio op 144 MHz om 10368 MHz weer te geven -&gt; offset -10224 MHz.<
     <message>
         <source>RX and TX lines: none, no labels either</source>
         <translation>RX- en TX-lijnen: geen, ook geen labels</translation>
+    </message>
+    <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Frequentieschaal met de RX- en TX-markeringen: bovenaan</translation>
     </message>
     <message>
         <source>Time: on the left</source>
@@ -29328,6 +29528,14 @@ Rechtsklik voor opties om in te voegen en te verwijderen.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Vrije-tekstzinnen (zoals nu, menu van de Tx-regels)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stuurt de stations die u in Q65 (alle banden) en JT65 (vanaf 50 MHz) decodeert naar livecq.n6nu.org, de openbare pagina van N6NU met live EME-activiteit.&lt;/p&gt;&lt;p&gt;Bij elke decodering gaan uw roepnaam en locator, de ontvangen roepnaam en locator, het aangeroepen station, frequentie, mode, tijd, dB en DT mee. Iedereen kan ze op de site zien.&lt;/p&gt;&lt;p&gt;Uit opnamen wordt niets verstuurd, en ook niet zolang de radio zijn frequentie niet heeft doorgegeven. Het versturen wacht op het einde van het decoderen en het uitzenden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Q65- en JT65-decoderingen naar LiveCQ (N6NU) sturen</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -29551,6 +29759,18 @@ The damaged file is kept as:
 
 Het beschadigde bestand is bewaard als:
 %1</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Voer een naam in.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 is al geopend met deze naam: kies een andere.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>De naam mag geen \ / , : * ? &quot; &lt; &gt; | bevatten en niet op een punt eindigen.</translation>
     </message>
 </context>
 <context>
@@ -31529,6 +31749,14 @@ De PTT gaat via CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>dit is een «Test mode»-token, er wordt niets gelogd: maak een gewoon token</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ heeft de sleutel geweigerd (%1). Nodig is de API-sleutel op qrz.com onder My Logbook, Settings, niet het wachtwoord. QRZ neemt alleen QSO&apos;s aan met het betaalde XML-abonnement</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Als je het token of de sleutel kwijt bent, maak dan een nieuw token op clublog.org en vul het in bij «Club Log-token…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -31971,6 +32199,32 @@ Rood getoond als het geen geldige datum is: dan wordt niets gefilterd</translati
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
         <translation>De veiligheidskopie van het log kon niet worden geschreven (schijf vol?): het log is niet gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Fill in the missing US states…</source>
+        <translation>Ontbrekende Amerikaanse staten aanvullen…</translation>
+    </message>
+    <message>
+        <source>No missing US state can be filled in.</source>
+        <translation>Er kan geen ontbrekende Amerikaanse staat worden aangevuld.</translation>
+    </message>
+    <message>
+        <source>US state found for %1 QSOs that have none: write it in the log?
+
+%2
+
+%3
+States already in the log are not changed. A copy of the log is kept.</source>
+        <translation>Amerikaanse staat gevonden voor %1 QSO&apos;s zonder staat: in het log schrijven?
+
+%2
+
+%3
+Staten die al in het log staan veranderen niet. Er wordt een kopie van het log bewaard.</translation>
+    </message>
+    <message>
+        <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
+        <translation>Leeg gelaten: %1 (vak in meer dan één staat), %2 (geen locator).</translation>
     </message>
 </context>
 <context>
@@ -32961,8 +33215,8 @@ Apart: ze gaan alleen in een eigen ADIF-bestand, één per Multi Answer-sessie (
         <translation>2e decoder (N)</translation>
     </message>
     <message>
-        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>Tweede FSK441-decoder (N), optioneel, standaard uit. Hij draait na MSHV op dezelfde audio en zoekt alleen pings op de 4 tonen, met de ruis van de stilste seconde van de periode; breedbandklikken worden verworpen. CPU: ongeveer 20 ms per periode van 30 s op een recente pc, een paar keer meer op een oude. Regels die alleen hij vindt zijn gemarkeerd met (N): ze worden getoond en gelogd, maar brengen de auto-sequence niet verder en tellen niet als gehoorde DX.</translation>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Tweede FSK441-decoder (N), standaard aan. Hij draait na MSHV op dezelfde audio en zoekt alleen pings op de 4 tonen, met de ruis van de stilste seconde van de periode; breedbandklikken worden verworpen. CPU: ongeveer 20 ms per periode van 30 s op een recente pc, een paar keer meer op een oude. Regels die alleen hij vindt zijn gemarkeerd met (N): ze worden getoond en gelogd, maar brengen de auto-sequence niet verder en tellen niet als gehoorde DX.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -33735,8 +33989,20 @@ Apart: ze gaan alleen in een eigen ADIF-bestand, één per Multi Answer-sessie (
         <translation>Windows ziet de IC-7610 niet op de [USB 2]-poort: zet de radio aan en sluit zijn [USB 2]-poort rechtstreeks op een USB 3-poort van de pc aan, zonder hub.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows ziet de IC-7610 op de [USB 2]-poort maar heeft er geen stuurprogramma voor. Zet de radio uit, trek de [USB 2]-kabel los, installeer het Icom USB I/Q-pakket (setup64.exe, of setup32.exe op 32-bits Windows, in de map drivers\icom-ic7610-usb-iq van NBMODES), sluit de kabel weer aan en zet de radio aan.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>de driver van de IC-7610 ontbreekt: zet de radio uit, maak de kabel [USB 2] los, start %1 in de map drivers\icom-ic7610-usb-iq van NBMODES en sluit de kabel weer aan.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll ontbreekt: zet de radio uit, start %1 in de map drivers\icom-ic7610-usb-iq van NBMODES en zet de radio aan.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>de IC-7610 is aangesloten maar geeft geen I/Q: sluit HDSDR en elk ander programma dat hem gebruikt, zet daarna de radio uit en weer aan.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>de radio antwoordt niet (CAT) en zonder zijn frequentie zou de ExtIO-DLL hem verstellen: controleer de verbinding van de radio en open daarna de SDR-bron opnieuw.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -33761,6 +34027,226 @@ Apart: ze gaan alleen in een eigen ADIF-bestand, één per Multi Answer-sessie (
     <message>
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: de I/Q is terug.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 kan niet worden gebruikt door deze %2-bits NBMODES, omdat het voor een ander soort programma is gemaakt: er is een %2-bits versie nodig (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 is gevonden maar werkt niet (%2): installeer het opnieuw (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 niet gevonden: het wordt meegeleverd met de software van de ontvanger (%2) en zit niet in NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>de SDR-ontvanger is losgekoppeld of gestopt: controleer de USB-kabel en open de SDR-bron opnieuw</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>deze ontvanger heeft maar één kanaal: voor twee polarisaties is een ontvanger met twee ingangen op dezelfde klok nodig</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>geen %1 aangesloten</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>ontvanger «%1» is niet aangesloten (gevonden: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 gaat niet open (%2): sluit de andere programma&apos;s die hem gebruiken</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>of geef hem de WinUSB-driver met het programma Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>of installeer de bijbehorende udev-regels, zodat een gewone gebruiker hem kan openen</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: de ontvanger start niet (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>de ontvanger kan niet afstemmen op %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatisch</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF-ingang</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Automatisch (direct onder 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Tuner</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Direct, I-tak</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Direct, Q-tak</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Versterking</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Uit</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Aan</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Verzwakker</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Voorversterker</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>MF-versterking</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Basisbandversterking</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Antenne</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR versie %1 wordt niet ondersteund (0.7, 0.8 of 0.9 nodig)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES voedt de antenne nooit: verwijder de bias-tee-optie uit «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>geen bruikbare bemonsteringsfrequentie</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR opent «%1» niet: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR vindt geen ontvanger: controleer de kabel en of de bijbehorende SoapySDR-module is geïnstalleerd</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: het adres &quot;%1&quot; is niet leesbaar (voorbeeld: 192.168.1.20; leeg = automatisch zoeken)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>de HPSDR-ontvanger op %1 gebruikt protocol 2: NBMODES heeft de firmware met protocol 1 nodig</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>geen HPSDR-ontvanger gevonden in het lokale netwerk: controleer of hij aanstaat of vul zijn IP-adres in (de firewall kan het zoeken blokkeren)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>geen HPSDR-ontvanger antwoordt op %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 heeft maar één antenne-ingang: voor twee polarisaties is een ontvanger met twee nodig (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>de HPSDR-ontvanger op %1 is al in gebruik door een ander programma (als dat er niet is, zet de ontvanger uit en weer aan)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 ontvangt van 0 tot %2 MHz: vul bij een transverter zijn lokale oscillator in</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA-versterking</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: de ontvanger is terug.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: de ontvanger op %1 stuurt niets meer (uitgeschakeld, of netwerkkabel?). NBMODES blijft het proberen.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>SDRplay-ontvanger met serienummer %1 niet gevonden (aangesloten: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>voor twee polarisaties is een RSPduo nodig: deze SDRplay-ontvanger heeft maar één tuner</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>de twee kanalen van de RSPduo lopen niet gelijk: open de SDR-bron opnieuw</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Antenne A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Antenne B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Antenne C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Tuner 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Tuner 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Vermindering MF-versterking</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA-verminderingsstap (0 = hoogste versterking)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Antenne-ingang</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>voor twee polarisaties is een geluidskaart met 4 ingangskanalen nodig (I1 Q1 I2 Q2): &quot;%1&quot; accepteert die niet op %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q-geluidskaart: geen eigen signaal op kanaal 3 en 4. Voor twee polarisaties moet ze 4 echte ingangen hebben</translation>
     </message>
 </context>
 <context>
@@ -34950,6 +35436,77 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
     <message>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Met de IC-7610 is het centrum de Main-band van de radio en ligt de samplefrequentie vast: stem de radio in de buurt ervan af, of haal ze uit de lijst.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 of QMAP gebruikt de ontvanger en houdt het midden vast: sluit ze, of verwijder deze kanalen uit de lijst.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Het midden volgt de ontvangst: stem die in hun buurt af, of verwijder ze uit de lijst.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>De ontvanger is bezet door MAP65 of QMAP: hier wordt niets ontvangen. Sluit ze om hier te luisteren.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>De ontvanger zit achter een converter (transverter-offset %1 MHz): HF-frequenties zouden fout zijn, dus hier wordt niets ontvangen. Zet op de HF-antenne de offset op 0 in Bestand › SDR-ontvangstbron en schakel QO-100 uit.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Dezelfde ontvanger wordt voor de ontvangst gebruikt met een transverter-offset van %1 MHz, hier is het %2 MHz: hier wordt niets ontvangen. Maak ze gelijk, of stop met ontvangen van de SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>De I/Q volgt de radio, die op %1 MHz staat: hier wordt niets ontvangen. Stem de radio af op de band van dit tabblad; een transverter vult u in bij Instellingen › Frequenties.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>voor het andere tabblad: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>De radio zit achter een transverter: vul hier de offset in en druk op Toepassen.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>De ontvanger is toegewezen aan MAP65 of QMAP, maar er komt niets aan: hun venster zegt waarom.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF en 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF en hoger, met transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Alleen het geopende tabblad luistert. Elk tabblad bewaart zijn eigen kanalen en modes</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Alleen voor dit tabblad, bijvoorbeeld 116 MHz van 144 naar 28 MHz. 0 = geen transverter. Druk daarna op Toepassen</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 of QMAP ontvangt van %1, midden %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 en QMAP ontvangen niet van NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Transverter-offset (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP van de SDR…</translation>
     </message>
 </context>
 <context>
@@ -36756,6 +37313,34 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Zet bij de volgende start instellingen, log en lijsten uit een volledige kopie terug.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Hoeveel QSO’s en verschillende vakken in de gebruikte mode, vanaf een datum die je kiest.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Wie er in Q65 en JT65 op uw band wordt gehoord, van de LiveCQ-site van N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>De sleutel van je log op QRZ.com invullen of wijzigen.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Opent de Instellingen over wie als LoTW-gebruiker telt: dagen, sinds, tot en met.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Maakt van het gebruikte profiel een profiel met eigen radio, audio en instellingen. Het log, de QSO&apos;s die nog verzonden moeten worden en de wachtwoorden blijven.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Schrijft de roepnamen tussen &lt; &gt; één punt kleiner in de gedecodeerde regels: lange regels nemen minder ruimte in en het land is beter leesbaar.</translation>
+    </message>
+    <message>
+        <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
+        <translation>Schrijft de Amerikaanse staat in QSO&apos;s die er geen hebben, op basis van locator en CALL3. Vraagt eerst.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38352,8 +38937,8 @@ De wijziging wordt opgeslagen als je op OK drukt in de Instellingen; Annuleren l
         <translation>I/Q-uitvoer voor QMAP/MAP65</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Hulpmiddelen › MAP65 / QMAP van de SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Hulpmiddelen › MAP65 / QMAP / MSKMAP van de SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39345,8 +39930,8 @@ Scheidingscijfer + mijn achtervoegsel = %SO   Scheidingscijfer + zijn achtervoeg
         <translation>I/Q WAV-bestand</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 en QMAP van de SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP van de SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39655,6 +40240,82 @@ Scheidingscijfer + mijn achtervoegsel = %SO   Scheidingscijfer + zijn achtervoeg
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Deze ontvanger is te smal voor MAP65 en QMAP: kies een andere.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automatisch)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP openen</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>leeg = de eerste gevonden</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 en Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (alleen ontvangst)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Twee antennes, één per polarisatie</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Voor ontvangers met twee ingangen op dezelfde klok: MAP65 decodeert beide polarisaties, QMAP de polarisatie die bij het openen is gekozen. Sluit en open beide programma&apos;s na het wijzigen</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Apparaat</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Serienummer</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64-bits DLL: NBMODES opent ze met zijn programma nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Gebruikt de met de ontvanger geïnstalleerde bibliotheek %1, met hetzelfde aantal bits als NBMODES. Sluit de andere programma&apos;s die hem gebruiken.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Gebruikt SoapySDR (bijvoorbeeld uit PothosSDR) en de module van je ontvanger. NBMODES ontvangt alleen.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Deze ontvangers gaan tot 61 MHz: vul voor deze band hieronder de transverteroscillator in.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Protocol 1 op het lokale netwerk. NBMODES ontvangt alleen en schakelt de zender nooit in. Sluit de andere programma&apos;s die hem gebruiken.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 over de hele breedte van de ontvanger, niet alleen op de aanroepfrequentie</translation>
     </message>
 </context>
 <context>
@@ -41021,6 +41682,125 @@ Mijn achtervoegsel = %O   Zijn achtervoegsel = %H   Scheidingscijfer + mijn acht
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX-cluster: instellingen</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:poort, bijv. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Server toevoegen…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Server toevoegen</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:poort</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>roepnaam van het gebruikte profiel</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Roepnaam</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Alleen opgeslagen in de systeemsleutelhanger, nooit in het instellingenbestand.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Geen systeemsleutelhanger gevonden: het wachtwoord wordt alleen voor deze sessie gebruikt en niet in het instellingenbestand geschreven.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>in de systeemsleutelhanger</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>alleen deze sessie (niet opgeslagen)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Wachtwoord</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Opstartcommando&apos;s</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>automatisch opnieuw verbinden</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>reserveserver als de eerste niet antwoordt</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Na twee mislukte pogingen op de eerste server wordt de reserveserver gebruikt. De eerste server wordt elke 15 minuten opnieuw geprobeerd, nooit tijdens zenden.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>elk gelogd QSO automatisch spotten</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Als een QSO wordt gelogd, wordt het gewerkte station met uw roepnaam op het DX-cluster gespot: iedereen ziet het. Alleen als het cluster verbonden is, en slechts één keer voor hetzelfde station en dezelfde band.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>DXSummit-spotting inschakelen</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Voegt "Spot naar DXSummit…" toe aan het rechtsklikmenu van de decodes. Een spot wordt pas naar dxsummit.fi gestuurd nadat je het bevestigt.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Verbinding testen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuleren</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Opslaan</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>niet ingesteld</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Nummer na de roepnaam, bijv. 2 voor %1. Alleen nodig als een ander programma dezelfde roepnaam op dit cluster gebruikt.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>testen…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 antwoorden</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41073,6 +41853,18 @@ Mijn achtervoegsel = %O   Zijn achtervoegsel = %H   Scheidingscijfer + mijn acht
     <message>
         <source>Connect</source>
         <translation>Verbinden</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Instellingen</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Lettertype…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Lettertype van de clustertekst</translation>
     </message>
 </context>
 <context>
@@ -41628,6 +42420,220 @@ Importeren: de QSO&apos;s worden eenmaal in het NBMODES-log gekopieerd, zonder d
     <message>
         <source>the settings cannot be written</source>
         <translation>de instellingen kunnen niet worden geschreven</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Hele log</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Vakken tellen op de eerste 4 tekens: JO32cg en JO32 zijn hetzelfde vak.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Teller tonen</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Sinds (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Teller voor QSO’s en vakken</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Vanaf nu</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Begint te tellen vanaf deze minuut, bijvoorbeeld bij het begin van een contest</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Eén keer per minuut van de site lezen</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Vraagt livecq.n6nu.org wie het laatste uur is gehoord op de gebruikte band. Alleen zolang dit venster open is, nooit tijdens decoderen of zenden. Uw roepnaam wordt niet verzonden.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Call</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Modus</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Bericht</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Gehoord door</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programma</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dubbelklik: DX-call, locator en frequentie. Modus en periode blijven van u, TX start nooit.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Lezen staat uit.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>De site dekt deze band niet.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Wachten op de site…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Bijgewerkt om %1 UTC, band %2 MHz: %3 rapporten in het laatste uur.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>De site antwoordt niet. Volgende poging om %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>MF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Gespiegeld spectrum</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antenne of transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>MF-uitgang van de radio</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>De middenfrequentie van die uitgang, uit de handleiding van de radio: bijvoorbeeld 8.215 of 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Bij sommige radio&apos;s is het MF-spectrum gespiegeld: vink aan als een station dat in frequentie stijgt, zichtbaar daalt</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>De ontvanger is aangesloten op</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Vul de MF van de radio in.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>De ontvanger blijft op de MF en de frequentie volgt de radio. Waar de kabel heen gaat, en of het spectrum gespiegeld is, kan niet worden uitgelezen: controleer het met een station waarvan u de frequentie kent.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Deze ontvanger stemt de radio zelf af en zit dus niet op de MF ervan: kies de antenne.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>De ontvanger staat op %1 en bereikt de MF, %2, niet.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>De radio antwoordt niet (CAT): de laatst bekende frequentie wordt gebruikt en kan fout zijn.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>De frequentie van de radio is de met de hand ingevulde: wijzig die als u afstemt. Met de CAT van NBMODES volgt ze vanzelf.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>De ontvanger meldt zijn frequentie niet: controleren kan niet.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Gecontroleerd: de ontvanger staat op %1 en dekt de MF.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Intussen staat de ontvangst van NBMODES via de SDR uit.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Uw uitzendingen zijn niet te zien en worden dus niet gedempt.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Alleen wat door de filters van de radio komt, wordt ontvangen.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>De radio antwoordt en wordt gevolgd.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Frequentie van de radio</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Adres van de ontvanger (Bestand of DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Favoriet: blijft bovenaan de lijst</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Verwijdert deze ontvanger uit de lijst</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Openbare lijst…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Opent in je browser de openbare lijst met KiwiSDR-ontvangers. Kies er een, kopieer het adres van de pagina, sluit de pagina (die houdt een plaats bezet) en plak het adres hier.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Plak het adres van de webpagina van de KiwiSDR zoals het is. De frequentie is die van NBMODES: kies zonder radio de band in het hoofdvenster.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Gebruikte ontvangers en favorieten</translation>
     </message>
 </context>
 </TS>
