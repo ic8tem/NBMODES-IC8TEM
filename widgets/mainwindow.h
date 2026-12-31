@@ -3320,8 +3320,8 @@ private:
   qint64 m_nbmDecodeClockShiftMs {0};         // orologio della decodifica riportato al periodo finito
   bool nbmTryShortPeriodDecode ();
   qint64 nbmDecodeClockMs () const;
-  bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
-  bool    m_nbmExitByProgram=false;  // voce 584: Close via UDP arrivato col popup di uscita aperto (l'operatore non ha risposto)
+  bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata
+  bool    m_nbmExitByProgram=false;  // voce 584: Windows si spegne col popup di uscita aperto (l'operatore non ha risposto)
   bool    m_nbmExtractAtClose=false; // voce 584: estratto dell'FT8 Activity chiesto nel popup, salvato a TX ferma
   nbm::closing::ExitAtEnd m_nbmExitAtEnd;   // voce 935: «Chiudi a fine QSO»
   QStringList m_nbmExitAtEndCalls;

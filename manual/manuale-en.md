@@ -2816,6 +2816,7 @@ The **Reporting** tab tells NBMODES what to do after a QSO and which other progr
 
 1. In **Application address:** and **Port:** type where the other program listens (usually `127.0.0.1` and 2237).
 2. Tick **Accept UDP requests** if you want the other program to be able, for example, to pick a station with a click.
+   From 1.19.0 another program can no longer close NBMODES: the closing request («Close») is always ignored.
 3. Press **OK**.
 
 NBMODES options:

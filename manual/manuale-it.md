@@ -3234,6 +3234,7 @@ La scheda **Segnalazione** dice a NBMODES cosa fare dopo un QSO e con quali altr
 
 1. In **Indirizzo dell'applicazione:** e **Porta:** scrivi dove ascolta l'altro programma (di solito `127.0.0.1` e 2237).
 2. Spunta **Accetta richieste UDP** se vuoi che l'altro programma possa, per esempio, scegliere una stazione con un clic.
+   Dalla 1.19.0 un altro programma non può più chiudere NBMODES: la richiesta di chiusura («Close») si ignora sempre.
 3. Premi **OK**.
 
 Opzioni di NBMODES:

@@ -1341,15 +1341,14 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
     });
   connect (m_messageClient, &MessageClient::reply, this, &MainWindow::replyToCQ);
-  // chiusura via UDP: nessun popup. IC8TEM-Claude (20/12, voce 543, IK0LYL su macOS «si chiude ripetutamente» con RUMlog
-  // aperto): prima non restava nessuna traccia; ora una riga nel registro dice che la chiusura e' venuta da fuori
-  connect (m_messageClient, &MessageClient::close, this, [this] {
-      LOG_WARN ("UDP: chiusura chiesta da fuori (messaggio Close di un programma collegato, es. un logger, oppure server UDP "
-                "senza indirizzo nelle Impostazioni): NBMODES si chiude");
-      m_nbmExitConfirmed = true;
-      // voce 584: con la domanda di uscita gia' a video close () qui sotto non fa niente e NBMODES aspettava l'operatore
-      if (nbmAcceptExitPrompt ()) m_nbmExitByProgram = true;
-      close ();
+  // IC8TEM-Claude (1/1, voce 936, IC8TEM: «ignorato sempre»): un altro programma non chiude piu' NBMODES (voce 543, IK0LYL:
+  // «si chiude ripetutamente» con RUMlog aperto). Una riga nel registro, al massimo una al minuto. Nessuna prova ne' script
+  // nostro lo usa: vale anche in --test-mode
+  connect (m_messageClient, &MessageClient::close, this, [last = qint64 {0}] () mutable {
+      qint64 const now = nbm::power::uptimeMs ();
+      if (last > 0 && now - last < 60000) return;
+      last = now;
+      LOG_WARN ("UDP: un programma collegato (es. un logger) ha chiesto di chiudere NBMODES (messaggio Close): ignorato");
     });
   connect (m_messageClient, &MessageClient::replay, this, &MainWindow::replayDecodes);
   connect (m_messageClient, &MessageClient::location, this, &MainWindow::locationChange);
@@ -7121,14 +7120,14 @@ void MainWindow::closeEvent(QCloseEvent * e)
           // voce 569: «No» a un cambio di configurazione o a un «Azzera»: niente resta in sospeso; la chiusura vera di dopo
           // apre la sua traccia PERF shutdown
           if (m_multi_settings && m_multi_settings->cancelRestart ()) m_startup_trace_run = PerformanceTrace::current_run ();
-          m_nbmExitConfirmed = false;   // un Close via UDP a popup aperto l'aveva messo: la prossima chiusura chiede ancora
+          m_nbmExitConfirmed = false;   // la prossima chiusura chiede ancora
           e->ignore ();
           return;
         }
       m_nbmExitConfirmed = true;
       if (m_nbmExitByProgram)
         {
-          // voce 584: ha risposto un Close via UDP, non l'operatore: si esce e basta (niente altre finestre, radio accesa,
+          // voce 584: ha risposto Windows che si spegne, non l'operatore: si esce e basta (niente altre finestre, radio accesa,
           // niente cambio di configurazione rimasto in sospeso)
           if (m_multi_settings && m_multi_settings->cancelRestart ()) m_startup_trace_run = PerformanceTrace::current_run ();
         }
@@ -7195,8 +7194,8 @@ void MainWindow::closeEvent(QCloseEvent * e)
   {
     PerformanceTrace::Phase rig_shutdown {"rig.shutdown_request"};
     // voce 413 (IZ0BTV): «Spegni la radio alla chiusura» solo qui e solo per l'uscita confermata dall'utente nel
-    // popup: mai per il cambio di configurazione, il riavvio dopo l'aggiornamento, il decodificatore guasto o la
-    // chiusura via UDP; mai se NBMODES fa da server Rigctl o TCI per altri programmi
+    // popup: mai per il cambio di configurazione, il riavvio dopo l'aggiornamento, il decodificatore guasto o
+    // Windows che si spegne; mai se NBMODES fa da server Rigctl o TCI per altri programmi
     bool const nbmUserExit = m_nbmUserExit && !(m_multi_settings && m_multi_settings->restarting ());
     if (nbmUserExit)
       m_config.transceiver_power_off_and_offline (nbmTxBusyAtClose, nbmRadioSharedWithOthers ());

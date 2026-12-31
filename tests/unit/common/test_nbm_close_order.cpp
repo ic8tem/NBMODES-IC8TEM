@@ -126,7 +126,7 @@ private Q_SLOTS:
   {
     QVERIFY (closing::askOperator (false, false, true, true, true, false));
     QVERIFY (!closing::askOperator (false, false, true, true, true, true));   // Windows si spegne
-    QVERIFY (!closing::askOperator (false, true, true, true, true, false));   // UDP o aggiornamento
+    QVERIFY (!closing::askOperator (false, true, true, true, true, false));   // aggiornamento
     QVERIFY (!closing::askOperator (true, false, true, true, true, false));
     QVERIFY (closing::tellAtExit (true, false));
     QVERIFY (!closing::tellAtExit (false, false));   // nessuno alla radio
@@ -217,6 +217,19 @@ private Q_SLOTS:
     QVERIFY (stop.contains (QStringLiteral ("m_nbmExitAtEnd.waiting ()) nbmExitAtEndDrop (")));
     auto const session = body (source ("widgets/mainwindow.cpp"), QStringLiteral ("void MainWindow::nbmWindowsSessionEnds"));
     QVERIFY (session.contains (QStringLiteral ("nbmAcceptExitPrompt ()")));   // «Si'», mai «a fine QSO»
+  }
+
+  // voce 936 (IC8TEM: «ignorato sempre»): il Close via UDP di un altro programma si scrive nel registro e basta
+  void udpCloseIsIgnored ()
+  {
+    auto const window = source ("widgets/mainwindow.cpp");
+    int const at = window.indexOf (QStringLiteral ("&MessageClient::close, this,"));
+    QVERIFY (at > 0);
+    QCOMPARE (window.count (QStringLiteral ("&MessageClient::close")), 1);
+    auto const handler = window.mid (at, window.indexOf (QStringLiteral ("});"), at) - at);
+    QVERIFY (handler.contains (QStringLiteral ("LOG_WARN")));
+    for (auto const * never : {" close (", "m_nbmExitConfirmed", "nbmAcceptExitPrompt", "quit"})
+      QVERIFY2 (!handler.contains (QLatin1String (never)), never);
   }
 
   // voce 627: si dice solo se nel log non e' entrato niente
