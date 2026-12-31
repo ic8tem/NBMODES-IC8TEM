@@ -3468,6 +3468,14 @@ Aldrig under en sändning, efter ett CAT-fel eller en krasch, eller medan NBMODE
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Avstängda band försvinner från bandraden, från bandlistan i den kompakta raden och från MSHV-layouten. Deras frekvenser finns kvar i listan över arbetsfrekvenser. Samma val som Visa › Mod- och bandknappar.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: sluta anropa Fox efter:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Med Hound på stoppas Tx efter denna tid, räknat från «Aktivera Tx», om Fox inte svarar. Tryck på «Aktivera Tx» igen för att fortsätta anropa. Tx-vakthunden gäller fortfarande.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

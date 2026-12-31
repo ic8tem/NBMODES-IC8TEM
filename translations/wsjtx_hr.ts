@@ -3473,6 +3473,14 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Isključeni opsezi nestaju s trake Opseg, s popisa opsega kompaktne trake i iz MSHV rasporeda. Njihove frekvencije ostaju u popisu radnih frekvencija. Isti izbor kao Pogled › Tipke načina rada i opsega.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: prestani zvati Fox nakon:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Kad je Hound uključen, a Fox ne odgovori, TX staje nakon ovog vremena, računajući od «Omogući TX». Ponovno pritisni «Omogući TX» za nastavak pozivanja. TX nadzorni mjerač i dalje vrijedi.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

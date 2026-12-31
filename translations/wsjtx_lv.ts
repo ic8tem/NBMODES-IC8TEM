@@ -3482,6 +3482,14 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Izslēgtie diapazoni pazūd no joslas Diapazons, no kompaktās joslas diapazonu saraksta un no MSHV izkārtojuma. To frekvences paliek darba frekvenču sarakstā. Tā pati izvēle kā Skats › Režīmu un joslu pogas.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: beigt saukt Fox pēc:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Ja Hound ir ieslēgts un Fox neatbild, Tx apstājas pēc šī laika, skaitot no «Iespējot Tx». Lai turpinātu saukt, vēlreiz nospiediet «Iespējot Tx». Tx sargtaimeris joprojām ir spēkā.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

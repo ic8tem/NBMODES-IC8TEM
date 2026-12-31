@@ -3507,6 +3507,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>ย่านที่ปิดไว้จะหายไปจากแถบย่าน จากรายการย่านของแถบกะทัดรัด และจากการจัดวางแบบ MSHV ความถี่ของย่านเหล่านั้นยังคงอยู่ในรายการความถี่ใช้งาน เป็นตัวเลือกเดียวกับ มุมมอง › ปุ่มโหมดและแบนด์</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: หยุดเรียก Fox หลังจาก:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>เมื่อเปิด Hound หาก Fox ไม่ตอบ TX จะหยุดหลังเวลานี้ นับจากการกด «เปิดใช้ TX» กด «เปิดใช้ TX» อีกครั้งเพื่อเรียกต่อ ตัวจับเวลาเฝ้าระวัง TX ยังคงมีผล</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

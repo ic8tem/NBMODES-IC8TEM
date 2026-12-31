@@ -3507,6 +3507,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>꺼진 밴드는 밴드 표시줄, 컴팩트 표시줄의 밴드 목록 및 MSHV 배치에서 사라집니다. 해당 주파수는 작업 주파수 목록에 남습니다. 보기 › 모드 및 밴드 버튼과 같은 선택입니다.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: Fox 호출 중지까지의 시간:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Hound가 켜져 있을 때 Fox가 응답하지 않으면 «Enable Tx»부터 이 시간이 지난 뒤 송신이 멈춥니다. 계속 호출하려면 «Enable Tx»를 다시 누르세요. Tx 워치독은 그대로 적용됩니다.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

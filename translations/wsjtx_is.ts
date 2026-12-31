@@ -3508,6 +3508,14 @@ Aldrei meðan á sendingu stendur, eftir CAT-villu eða hrun, eða meðan NBMODE
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Bönd sem slökkt er á hverfa af bandastikunni, úr bandalista þéttu stikunnar og úr MSHV-uppröðuninni. Tíðnir þeirra eru áfram á lista vinnutíðna. Sama val og í Skoða › Hnappar fyrir hami og bönd.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: hætta að kalla á Fox eftir:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Þegar Hound er virkt og Fox svarar ekki stöðvast TX eftir þennan tíma, talið frá «Leyfa TX». Ýttu aftur á «Leyfa TX» til að halda áfram að kalla. TX-varðtíminn gildir áfram.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

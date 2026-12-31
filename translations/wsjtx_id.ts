@@ -3507,6 +3507,14 @@ Tidak pernah selama pemancaran, setelah kesalahan CAT atau crash, atau saat NBMO
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Band yang dimatikan hilang dari bilah Band, dari daftar band pada bilah ringkas, dan dari susunan MSHV. Frekuensinya tetap ada di daftar frekuensi kerja. Pilihan yang sama dengan Tampilan › Tombol mode dan band.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: berhenti memanggil Fox setelah:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Dengan Hound aktif, jika Fox tidak menjawab, Tx berhenti setelah waktu ini, dihitung dari «Aktifkan Tx». Tekan «Aktifkan Tx» lagi untuk terus memanggil. Watchdog Tx tetap berlaku.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

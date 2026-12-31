@@ -3509,6 +3509,14 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Benzile oprite dispar din bara Bandă, din lista de benzi a barei compacte și din aranjamentul MSHV. Frecvențele lor rămân în lista frecvențelor de lucru. Este aceeași alegere ca în Vizualizare › Butoane mod și bandă.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: oprește apelarea Fox după:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Cu Hound pornit, dacă Fox nu răspunde, Tx se oprește după acest timp, socotit de la «Activează Tx». Apasă din nou «Activează Tx» pentru a continua apelarea. Watchdog-ul Tx rămâne valabil.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

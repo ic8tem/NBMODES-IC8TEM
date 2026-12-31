@@ -3509,6 +3509,14 @@ Nikdy během vysílání, po chybě CAT nebo pádu, ani když NBMODES sdílí r�
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Vypnutá pásma zmizí z lišty pásem, ze seznamu pásem v kompaktní liště a z uspořádání MSHV. Jejich kmitočty zůstávají v seznamu pracovních kmitočtů. Stejná volba jako Zobrazení › Tlačítka módů a pásem.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: přestat volat Fox po:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Se zapnutým Hound se vysílání zastaví po této době od «Povolit Tx», pokud Fox neodpoví. Dalším stisknutím «Povolit Tx» voláte dál. Hlídač vysílání platí i nadále.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

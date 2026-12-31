@@ -3506,6 +3506,14 @@ TCI-client1 in TCI-client2 si zapomnita vsak svoj naslov.</translation>
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Izklopljeni pasovi izginejo iz traku pasov, s seznama pasov v strnjenem traku in iz postavitve MSHV. Njihove frekvence ostanejo na seznamu delovnih frekvenc. Enaka izbira kot Pogled › Gumbi načinov in pasov.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: prenehaj klicati Fox po:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Ko je Hound vklopljen in Fox ne odgovori, se TX ustavi po tem času, šteto od «Omogoči TX». Za nadaljevanje klicanja znova pritisnite «Omogoči TX». Nadzorni časovnik TX še vedno velja.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

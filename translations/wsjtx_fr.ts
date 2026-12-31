@@ -3476,6 +3476,14 @@ Jamais pendant une émission, après une erreur CAT ou un plantage, ni quand NBM
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Les bandes désactivées disparaissent de la barre Bande, de la liste des bandes de la barre compacte et de la disposition MSHV. Leurs fréquences restent dans la liste des fréquences de travail. Même choix que dans Affichage › Boutons de modes et de bandes.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound : arrêter d&apos;appeler la Fox après :</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Avec Hound activé, si la Fox ne répond pas, la Tx s&apos;arrête après ce délai, compté depuis «Activer Tx». Appuyez de nouveau sur «Activer Tx» pour continuer à appeler. Le chien de garde Tx reste actif.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

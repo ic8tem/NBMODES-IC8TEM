@@ -3450,6 +3450,14 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>A kikapcsolt sávok eltűnnek a Sáv gombsorból, a kompakt gombsor sávlistájából és az MSHV elrendezésből. A frekvenciáik a munkafrekvenciák listájában maradnak. Ugyanaz a beállítás, mint a Nézet › Üzemmód- és sávgombok.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: a Fox hívásának leállítása ennyi idő után:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Bekapcsolt Hound mellett, ha a Fox nem válaszol, a TX a «TX engedélyezése» gombtól számított ennyi idő után leáll. A hívás folytatásához nyomd meg újra a «TX engedélyezése» gombot. A Tx időfigyelő továbbra is érvényes.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

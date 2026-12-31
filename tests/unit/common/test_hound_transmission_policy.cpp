@@ -13,6 +13,8 @@ private slots:
   void planInitialCallingFrequency ();
   void planReplyTransmission_data ();
   void planReplyTransmission ();
+  void callTime_data ();
+  void callTime ();
 };
 
 void TestHoundTransmissionPolicy::planFoxReportReply_data ()
@@ -172,6 +174,49 @@ void TestHoundTransmissionPolicy::planReplyTransmission ()
   QCOMPARE (plan.frequencyDecision.frequency, frequency);
   QCOMPARE (int (plan.nextState.replyState), nextReplyState);
   QCOMPARE (plan.nextState.foxFrequency, foxFrequency);
+}
+
+void TestHoundTransmissionPolicy::callTime_data ()
+{
+  using namespace HoundTransmissionPolicy;
+  QTest::addColumn<int> ("seconds");
+  QTest::addColumn<int> ("minutes");
+  QTest::addColumn<int> ("expected");
+
+  auto row = [] (char const * name, int seconds, int minutes, CallTime expected) {
+      QTest::newRow (name) << seconds << minutes << int (expected);
+    };
+  // di serie come prima: scritte a 180 e 240 s, stop a 300
+  row ("5 min, 0 s", 0, defaultCallMinutes, CallTime::Running);
+  row ("5 min, 179 s", 179, defaultCallMinutes, CallTime::Running);
+  row ("5 min, 180 s", 180, defaultCallMinutes, CallTime::TwoMinutes);
+  row ("5 min, 239 s", 239, defaultCallMinutes, CallTime::TwoMinutes);
+  row ("5 min, 240 s", 240, defaultCallMinutes, CallTime::OneMinute);
+  row ("5 min, 299 s", 299, defaultCallMinutes, CallTime::OneMinute);
+  row ("5 min, 300 s", 300, defaultCallMinutes, CallTime::Over);
+  row ("5 min, 4000 s", 4000, defaultCallMinutes, CallTime::Over);
+  row ("10 min, 300 s", 300, 10, CallTime::Running);
+  row ("10 min, 480 s", 480, 10, CallTime::TwoMinutes);
+  row ("10 min, 600 s", 600, 10, CallTime::Over);
+  // valori piccoli: la scritta dice i minuti che restano davvero
+  row ("2 min, 0 s", 0, 2, CallTime::TwoMinutes);
+  row ("2 min, 60 s", 60, 2, CallTime::OneMinute);
+  row ("1 min, 0 s", 0, 1, CallTime::OneMinute);
+  row ("1 min, 60 s", 60, 1, CallTime::Over);
+  // .ini fuori intervallo: mai uno stop immediato, mai un limite tolto; orologio tornato indietro: nessuno stop
+  row ("0 in ini", 0, 0, CallTime::OneMinute);
+  row ("-5 in ini", 59, -5, CallTime::OneMinute);
+  row ("999 in ini, 1799 s", 1799, 999, CallTime::OneMinute);
+  row ("999 in ini, 1800 s", 1800, 999, CallTime::Over);
+  row ("clock back", -100, 5, CallTime::Running);
+}
+
+void TestHoundTransmissionPolicy::callTime ()
+{
+  QFETCH (int, seconds);
+  QFETCH (int, minutes);
+  QFETCH (int, expected);
+  QCOMPARE (int (HoundTransmissionPolicy::callTime (seconds, minutes)), expected);
 }
 
 QTEST_GUILESS_MAIN (TestHoundTransmissionPolicy)

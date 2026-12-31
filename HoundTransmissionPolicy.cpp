@@ -2,6 +2,14 @@
 
 namespace HoundTransmissionPolicy
 {
+  CallTime callTime (long long elapsedSeconds, int limitMinutes)
+  {
+    int const minutes = limitMinutes < minCallMinutes ? minCallMinutes
+      : limitMinutes > maxCallMinutes ? maxCallMinutes : limitMinutes;
+    long long const left = 60LL * minutes - elapsedSeconds;
+    return left <= 0 ? CallTime::Over : left <= 60 ? CallTime::OneMinute : left <= 120 ? CallTime::TwoMinutes : CallTime::Running;
+  }
+
   ReplyPlan planFoxReportReply (State const& state, ReplyInput const& input)
   {
     ReplyPlan plan;

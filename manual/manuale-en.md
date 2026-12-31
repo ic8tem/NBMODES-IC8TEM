@@ -2934,6 +2934,7 @@ The **Advanced** tab holds the WSJT-X options for experts and some NBMODES optio
 **Special operating activity.** At the bottom of the box:
 
 - **Automatic Hound when a Fox is heard** (on by default), **Warn when Hound is on the FT8 calling frequency** (on by default, since 1.18.0) and **Recognize SuperFox in normal FT8** (on by default when the PC has at least 4 processor threads): the same choices as in *☰ › Automation › DXpedition (Fox/Hound)*. See «Automatic Hound and SuperFox» in the chapter «Making a QSO».
+  There is also **Hound: stop calling the Fox after** (since 1.19.0; from 1 to 30 minutes, 5 by default, as before): if the Fox does not answer you, transmission stops after that time. The time starts from **Enable Tx**: press it again to go on calling. In the last two minutes **HWD:2m** and **HWD:1m** appear at the bottom; **HWD:0m** in red means that transmission has been stopped. The **Tx watchdog** still applies: if it is shorter, it stops first.
 
 > **Old PCs:** on a PC with 2 cores and 4 GB you can turn off **Decode › FT8/FT4 late phase** and choose a limit in **JT65: maximum decodes per period:**.
 

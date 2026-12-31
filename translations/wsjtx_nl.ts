@@ -3508,6 +3508,14 @@ Nooit tijdens een uitzending, na een CAT-fout of crash, of terwijl NBMODES de ra
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Uitgeschakelde banden verdwijnen uit de bandbalk, uit de bandlijst van de compacte balk en uit de MSHV-indeling. Hun frequenties blijven in de lijst met werkfrequenties. Dezelfde keuze als Beeld › Modus- en bandknoppen.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: stop met aanroepen van de Fox na:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Met Hound aan stopt TX na deze tijd, gerekend vanaf «TX inschakelen», als de Fox niet antwoordt. Druk opnieuw op «TX inschakelen» om te blijven roepen. De TX-watchdog blijft gelden.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

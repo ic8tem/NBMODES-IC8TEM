@@ -3448,6 +3448,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Вимкнені діапазони зникають зі смуги «Діапазон», зі списку діапазонів компактної смуги та з розкладки MSHV. Їхні частоти лишаються у списку робочих частот. Це той самий вибір, що й Вигляд › Кнопки режимів і діапазонів.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: припинити викликати Fox через:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Якщо Hound увімкнено, а Fox не відповідає, передача зупиняється через цей час, рахуючи від «Дозволити передачу». Натисніть «Дозволити передачу» ще раз, щоб викликати далі. Сторожовий таймер передачі продовжує діяти.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

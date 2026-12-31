@@ -3472,6 +3472,14 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Kapatılan bantlar Bant şeridinden, kompakt şeridin bant listesinden ve MSHV düzeninden kaybolur. Frekansları çalışma frekansları listesinde kalır. Görünüm › Mod ve bant düğmeleri ile aynı seçimdir.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: Fox&apos;u çağırmayı şu süreden sonra bırak:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Hound açıkken Fox yanıt vermezse TX, «TX Etkinleştir» düğmesinden itibaren sayılan bu süre sonunda durur. Çağırmaya devam etmek için «TX Etkinleştir» düğmesine yeniden basın. TX bekçi zamanlayıcısı yine geçerlidir.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

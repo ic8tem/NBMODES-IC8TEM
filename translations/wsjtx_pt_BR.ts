@@ -3479,6 +3479,14 @@ Nunca durante uma transmissão, após um erro de CAT ou uma falha, ou enquanto o
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>As bandas desligadas desaparecem da faixa Banda, da lista de bandas da faixa compacta e da disposição MSHV. As suas frequências ficam na lista de frequências de trabalho. Mesma escolha de Exibir › Botões de modo e de banda.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: parar de chamar a Fox após:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Com Hound ligado, se a Fox não responder, a Tx para depois deste tempo, contado a partir de «Iniciar Tx». Pressione «Iniciar Tx» de novo para continuar chamando. O watchdog de Tx continua valendo.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

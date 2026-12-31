@@ -12272,16 +12272,21 @@ void MainWindow::guiUpdate()
     if(m_mode=="FST4") chk_FST4_freq_range();
     if( SpecOp::HOUND == m_specOp ) {
       qint32 tHound=QDateTime::currentMSecsSinceEpoch()/1000 - m_tAutoOn;
-      //To keep calling Fox, Hound must reactivate Enable Tx at least once every 2 minutes
+      //To keep calling Fox, Hound must reactivate Enable Tx from time to time
       if(m_ntx==1 and m_auto) {
-        if(tHound >= 180 and tHound < 240 and !normalWatchdogWarningActive ()) {
+        // IC8TEM-Claude (1/1, voce 937): i minuti si scelgono nelle Impostazioni (erano 5 fissi)
+        using HoundTransmissionPolicy::CallTime;
+        int const limit = m_settings->value (QStringLiteral ("NBM/HoundCallMinutes"), HoundTransmissionPolicy::defaultCallMinutes).toInt ();
+        auto const left = HoundTransmissionPolicy::callTime (tHound, limit);
+        if(left == CallTime::TwoMinutes and !normalWatchdogWarningActive ()) {
           watchdog_label.setText (" HWD:2m ");
         }
-        if(tHound >= 240 and tHound < 300) {
+        if(left == CallTime::OneMinute) {
           nbmSetStyleSheet (watchdog_label, "QLabel{color: #000000; background-color: #ffff00}");
           watchdog_label.setText (" HWD:1m ");
         }
-        if(tHound >= 300) {
+        if(left == CallTime::Over) {
+          LOG_INFO ("Hound: Fox chiamato per " << tHound << " s senza risposta (limite " << limit << " min): TX fermata");
           auto_tx_mode(false);
           statusUpdate ();
           nbmSetStyleSheet (watchdog_label, "QLabel{color: #ffffff; background-color: #ff0000}");

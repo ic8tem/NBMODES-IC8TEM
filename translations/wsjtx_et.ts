@@ -3474,6 +3474,14 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Välja lülitatud sagedusalad kaovad Sagedusala ribalt, kompaktse riba sagedusalade loendist ja MSHV paigutusest. Nende sagedused jäävad töösageduste loendisse. Sama valik mis Vaade › Režiimi- ja sagedusala nupud.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: lõpeta Foxi kutsumine pärast:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Kui Hound on sees ja Fox ei vasta, peatub Tx selle aja möödudes, arvates nupust «Luba Tx». Kutsumise jätkamiseks vajuta uuesti «Luba Tx». Tx valvetaimer kehtib endiselt.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

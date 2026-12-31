@@ -3663,6 +3663,14 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Le bande spente spariscono dalla fascia Banda, dalla tendina delle bande della fascia compatta e dalla disposizione MSHV. Le loro frequenze restano nell&apos;elenco delle frequenze di lavoro. È la stessa scelta di Vista › Pulsanti dei modi e delle bande.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: smetti di chiamare la Fox dopo:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Con Hound acceso, se la Fox non risponde, la TX si ferma dopo questo tempo, contato da «Abilita TX». Premi di nuovo «Abilita TX» per continuare a chiamare. Il Tx watchdog vale comunque.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

@@ -76,6 +76,23 @@ namespace HoundTransmissionPolicy
     State nextState;
   };
 
+  // IC8TEM-Claude (1/1, voce 937): quanto un Hound chiama il Fox senza risposta prima che la TX si fermi. Prima erano 5
+  // minuti fissi; ora minuti scelti nelle Impostazioni (NBM/HoundCallMinutes), contati dall'ultimo «Abilita TX»
+  constexpr int defaultCallMinutes {5};
+  constexpr int minCallMinutes {1};
+  constexpr int maxCallMinutes {30};
+
+  enum class CallTime
+  {
+    Running,      // niente scritta
+    TwoMinutes,   // « HWD:2m »
+    OneMinute,    // « HWD:1m », gialla
+    Over          // « HWD:0m », rossa, e la TX si ferma
+  };
+
+  // un valore del .ini fuori intervallo si riporta ai limiti
+  CallTime callTime (long long elapsedSeconds, int limitMinutes);
+
   ReplyPlan planFoxReportReply (State const&, ReplyInput const&);
   TxStartPlan planClassicTxStart (State const&, ClassicTxStartInput const&);
 }

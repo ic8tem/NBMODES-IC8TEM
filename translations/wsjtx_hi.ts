@@ -3508,6 +3508,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>बंद किए गए बैंड बैंड पट्टी से, कॉम्पैक्ट पट्टी की बैंड सूची से और MSHV व्यवस्था से गायब हो जाते हैं। उनकी आवृत्तियाँ कार्य आवृत्तियों की सूची में रहती हैं। यह वही विकल्प है जो दृश्य › मोड और बैंड बटन में है।</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: Fox को पुकारना इतने समय बाद बंद करें:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Hound चालू होने पर, यदि Fox उत्तर नहीं देता, तो «Enable Tx» से गिने गए इस समय के बाद Tx रुक जाता है। पुकारना जारी रखने के लिए «Enable Tx» फिर दबाएँ। Tx वॉचडॉग फिर भी लागू रहता है।</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
