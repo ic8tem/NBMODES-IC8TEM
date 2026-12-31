@@ -19,7 +19,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[1.19, FATTA il 31/12, non provata con l'SDR vero] 883**, linguetta della banda larga cambiata in TX: avviso, e cambio da solo a fine trasmissione.
 - **[1.19, FATTA il 31/12, non provata in aria] 884**, slot ridotti con un RR73 ancora da mandare: prima l'RR73, poi scendono (il caso XFAIL di `test_nbm_multianswer_sim`).
 - **[1.19, FATTA e unita il 31/12] 885**, registro dettagliato scritto a gruppi ogni 2 secondi, errori e avvisi subito (la E1).
-- **[1.19, FATTE e unite il 31/12; A13 aspetta IC8TEM] 886**, meno righe di codice; **887**, CPU, GPU e RAM («prepara le ottimizzazioni di righe di codice, oltre alle ottimizzazioni di cpu gpu ram»): prima lo studio `docs/STUDIO-886-887-OTTIMIZZAZIONI.md`, poi un pezzo per volta, con prove e misure prima e dopo.
+- **[1.19, FATTE e unite il 31/12; A13 decisa il 31/12: «Togli quelli inutili»] 886**, meno righe di codice; **887**, CPU, GPU e RAM («prepara le ottimizzazioni di righe di codice, oltre alle ottimizzazioni di cpu gpu ram»): prima lo studio `docs/STUDIO-886-887-OTTIMIZZAZIONI.md`, poi un pezzo per volta, con prove e misure prima e dopo.
 - **[DA FARE, 1.19] 921**, avviso «ti chiama» con «CQ: nessuno» (IC8TEM, 30/12: «Sì, nella 1.19»; segnalazione di IZ0BTV: «chiamo CQ JA, mi rispondono ma lui continua a chiamare»). 1.17.0, FT8 in 30 m, 21:59:00 e 21:59:30 UTC: JG1INC chiama, la scelta è «CQ: nessuno» e il CQ riparte; il programma fa il suo dovere, ma l'avviso (`nbmCqNoneNote`, `widgets/mainwindow_v768.cpp`) dura 10 s e torna al massimo ogni 10 minuti. Da fare: l'avviso resta a video finché qualcuno mi chiama e sparisce quando rispondo, cambio la scelta, fermo la TX o non chiama più nessuno. Niente risposte automatiche in più. Da unire con la 874 (avvisi a turno, «1 di 2»).
 - **[FATTA il 31/12 per la 1.19, da guardare a video] 862**, righe alterne in Attività di banda, scelta spenta di serie. **[FATTA il 31/12 per la 1.19, da guardare a video] 863**, Ctrl e rotella cambiano la grandezza del carattere delle decodifiche, Ctrl+0 torna a quella delle Impostazioni.
 - **[FATTA il 31/12 per la 1.19, da guardare a video] 865**, Q65 EME, fine della finestra comune della Luna: «avvisi 10min 3min 1min». **[FATTA il 31/12 per la 1.19, da guardare a video] 866**, contatore dei periodi sommati accanto ad «Abilita Media», pari e dispari separati. Risposto no: riga fissa coi dati della Luna. Priorità del Q65: EME.
@@ -36,8 +36,9 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 **Decoder FT8** (IC8TEM: «fammi 16 domande per ottimizzazione e miglioramento decoder ft8»). Priorità: «Più segnali deboli», fino al 25% di CPU in più sui PC veloci, niente in più sui PC vecchi. Ogni voce entra solo con righe vere in più e nessuna falsa in più, misurate.
 
 - **[1.19, FATTA il 30/12, non provata in aria] 888**, metrica di Bessel in aggiunta alla fase tardiva, automatica sui PC veloci (dalla 762).
-- **[MISURATA il 31/12, decide IC8TEM] 889**, fase tardiva anche sull'audio ripulito: altre misure, poi decide IC8TEM (dalla 762).
-- **[1.19, FATTA il 31/12 col tempo di oggi; il tempo in più lo decide IC8TEM] 890**, segnali sovrapposti: sottrazione più precisa, studio e misure.
+- **[DA FARE, 1.19, decisa il 31/12] 925**, motori MSHV: ognuno impegna circa 390 MB e ne usa circa 70. Ridurre la memoria impegnata, conta sui PC da 4 GB («Sì, nella 1.19»). MSHV non si spegne mai e le decodifiche restano identiche.
+- **[DA FARE, 1.19, decisa il 31/12: «Sì, solo PC veloci»] 889**, fase tardiva anche sull'audio ripulito: altre misure, poi decide IC8TEM (dalla 762).
+- **[1.19, FATTA il 31/12 col tempo di oggi; il tempo in più non si fa: IC8TEM ha scelto la 889] 890**, segnali sovrapposti: sottrazione più precisa, studio e misure.
 - **[DA FARE] 763**, passaggio coerente: si comincia dal QO-100.
 - **[1.19, FATTA il 31/12, non provata in aria] 891**, nominativo mai sentito trovato dalla fase tardiva: riga con «?», se il formato e il paese sono veri, mai nelle risposte automatiche.
 - **[1.19, FATTA il 31/12, non provata in aria] 892**, risultato sempre uguale coi file WAV; in aria resta com'è (la 690).
@@ -71,7 +72,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[1.19, FATTA in FT8] 915**, nominativi letti senza dubbi negli ultimi minuti sulla stessa banda: aiuto quando richiamano CQ. Sigla «a7 (L)», al limite grigia con «?».
 - **[1.19, FATTA in FT8] 916**, messaggi al limite: più controlli insieme (distanza dal segnale, formato, paese e locatore coerenti). Righe false in più accettate: nessuna.
 - **[1.19, FATTA in FT8] 917**, passo profondo nella fase tardiva, righe con (L): prima chi chiama me e la zona della frequenza RX, poi i più forti. PC a 2 core: resta solo vicino alla frequenza RX.
-- **[1.19, FATTA il 31/12, non provata in aria] 918**, FT4: motore sensibile più leggero, solo sui segnali più promettenti, sempre automatico. Con la 861 aggiunge solo 2 righe su 1130 periodi: IC8TEM decide se tenerlo.
+- **[1.19, FATTA il 31/12, non provata in aria] 918**, FT4: motore sensibile più leggero, solo sui segnali più promettenti, sempre automatico. Con la 861 aggiunge solo 2 righe su 1130 periodi: IC8TEM: «Tienilo».
 - **[1.19, FATTA il 31/12, non provata in aria] 919**, le migliorie che funzionano in FT8 e FT4 provate anche in MSK144: entra il passo profondo di correzione in coda alla fase mobile, col controllo dei falsi. La fase seguita c'era già (828), la metrica di Bessel no (823).
 - **[1.19, FATTA il 31/12, da guardare a video] 920**, sicurezza della riga («sicura», «buona», «al limite») nel fumetto della riga.
 - Conti più veloci nella correzione: solo se le righe restano identiche.
