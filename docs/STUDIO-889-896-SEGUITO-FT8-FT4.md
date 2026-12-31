@@ -134,3 +134,23 @@ Giro breve del 31/12, 20 periodi per riga, prima di queste voci e dopo:
 | ft4-banda, tardiva | 401 | 403 | 0 | 0 |
 
 Test: `test_nbm_confronto_notturno` (serve node; dove manca non si registra).
+
+## Voce 889: fase tardiva anche sull'audio ripulito (solo misure)
+
+Oggi la beta8 della fase tardiva legge l'audio originale. Qui si misura che cosa darebbe leggere anche quello che resta dopo il decoder principale
+(`NBM_B8ADD=2`, `NBM_B8ADD_SRC=1`). Righe in più rispetto al solo decoder principale, credibili e dubbie, senza MSHV:
+
+| | 20m-4, 40 periodi | 20m-2, 40 periodi | All'incontrario, 40 |
+|---|---|---|---|
+| Fase tardiva di oggi (con la 888) | 205 e 31 | 150 e 25 | 0 e 3 |
+| Solo audio ripulito | 83 e 6 | 74 e 4 | 0 e 0 |
+| Tutte e due | 253 e 32 | 190 e 26 | 0 e 3 |
+| **In più oltre a oggi** | **47 e 2** | **39 e 2** | **0 e 0** |
+
+CPU: da 2,34 a 3,18 s a periodo (20m-4) e da 2,11 a 2,86 s (20m-2), cioè circa 0,8 s in più. La fase tardiva di oggi ne costa 5,2-5,5: sarebbe circa
+il 15% in più di quella.
+
+**Consiglio:** farla, sui PC veloci. Rende più della 890 e costa meno. Da risolvere prima: con `NBM_B8ADD` la lettura gira dentro il decoder principale e
+ritarda la decodifica finale (voce 439). Va spostata nel processo tardivo, passandogli l'audio ripulito.
+
+**Dove può essere sbagliato:** una sola banda, una sola mattina; nel totale di oggi manca MSHV, che forse ne legge già qualcuna; «credibile» non vuol dire vera.
