@@ -668,8 +668,12 @@ contains
 
     decoded0=decoded
     fdiff=freq-context_nfqso
-    if(abs(fdiff).lt.3.0) ltry_a8=.false.
-    call nbm_period_note(context_nutc,decoded,freq,dt,nap)
+    if(qual.lt.-90.) then
+       decoded0(37:37)='?'                ! IC8TEM-Claude (31/12, voce 910): riga al limite, non toglie a8 e non va in memoria
+    else
+       if(abs(fdiff).lt.3.0) ltry_a8=.false.
+       call nbm_period_note(context_nutc,decoded,freq,dt,nap)
+    endif
 
     annot='  '
     annotd=' '

@@ -54,6 +54,25 @@ inline bool notACallsign (QStringList const& w, int i)
   return !callIsThird && w[0] != QLatin1String ("TU;") && third.match (x).hasMatch ();
 }
 
+// IC8TEM-Claude (31/12, voci 910 e 916, IC8TEM: «messaggi al limite … riga grigia con «?», mai nelle risposte automatiche ne' a
+// PSK Reporter»; «righe false in piu' accettate: nessuna»): riga al limite del passaggio a fase seguita (voce 888): «?» nella
+// colonna 37 del messaggio e nessuna sigla a priori (quelle «a1 ?» ci sono da sempre e restano come sono)
+inline bool atLimit (QString const& line)
+{
+  static QRegularExpression const re {R"(^\d{6}\s+-?\d+\s+-?[\d.]+\s+\d+\s+[~+]\s+(\S.*\S)\s+\?\s*(\(L\))?\s*$)"};
+  return re.match (line.trimmed ()).hasMatch ();
+}
+
+// il messaggio al limite si mostra solo se ha la forma di tutti i giorni: due nominativi senza barra (o CQ e uno) e locatore,
+// rapporto, RR73, RRR o 73. Le parole che il rumore sceglie hanno spesso «R JL97», «/P» o il CQ direzionale. Nominativi
+// conosciuti e locatore nel paese giusto li guarda nbmLateIngest
+inline bool atLimitShape (QString const& message)
+{
+  static QRegularExpression const re {
+    R"(^(?:CQ|[A-Z0-9]*\d[A-Z0-9]*) [A-Z0-9]*\d[A-Z0-9]*[A-Z] (?:[A-R]{2}\d\d|R?[+-]\d\d|RR73|RRR|73)$)"};
+  return re.match (message.simplified ()).hasMatch ();
+}
+
 struct BatchCount
 {
   int lines {0};   // righe del periodo uscite dalla fonte tardiva
@@ -72,7 +91,7 @@ inline BatchCount countBatch (QStringList const& rawLines, QString const& utc,
   for (auto const& raw : rawLines)
     {
       auto const m = re.match (raw.trimmed ());
-      if (!m.hasMatch () || m.captured (1) != utc) continue;
+      if (!m.hasMatch () || m.captured (1) != utc || atLimit (raw)) continue;   // voce 910: quelle al limite non contano
       if (nfb > nfa)
         {
           int const f = m.captured (4).toInt ();
@@ -170,6 +189,16 @@ inline QStringList beta8Args (bool ft4, QString const& myCall, QString const& my
   if (rxFreq >= 200 && rxFreq <= 5000) args << "-f" << QString::number (rxFreq);
   args << "-r" << dataDir << "-a" << tmpDir << "-t" << tmpDir << wav;
   return args;
+}
+
+// IC8TEM-Claude (30/12, voci 888, 909 e 911, IC8TEM: «fino al 25% di CPU in piu' sui PC veloci, niente in piu' sui PC vecchi»):
+// secondi al massimo per il passaggio a fase seguita in coda alla beta8 tardiva, 0 = non si fa. Solo FT8, con almeno 4
+// thread, decodifica finale svelta e l'ultima beta8 finita in meno di 6 s (lastBeta8Ms: 0 = ancora nessuna, si aspetta).
+// La beta8 tardiva costa circa 4 s di CPU a periodo in banda affollata: 1 s al massimo e' il 25%
+inline double phaseSeconds (bool ft4, int threads, qint64 finalMs, qint64 lastBeta8Ms)
+{
+  if (ft4 || threads < 4 || finalMs > 2500 || lastBeta8Ms <= 0 || lastBeta8Ms > 6000) return 0.;
+  return 1.;
 }
 
 // IC8TEM-Claude (22/12, voce 522, dal registro di IW2DNI del 19/12): fino a quattro righe a periodo («avviata» e una per

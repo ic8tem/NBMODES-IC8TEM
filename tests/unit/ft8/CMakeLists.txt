@@ -209,3 +209,13 @@ target_compile_options (test_nbm_plaus PRIVATE
   $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
 add_test (NAME test_nbm_plaus COMMAND test_nbm_plaus ${CMAKE_SOURCE_DIR})
 set_tests_properties (test_nbm_plaus PROPERTIES TIMEOUT 60)
+
+# NBMODES-IC8TEM (voci 888, 909, 911, 30/12): passaggio a fase seguita in coda alla beta8 tardiva
+add_executable (test_nbm_ft8_phase
+  test_nbm_ft8_phase.f90)
+target_include_directories (test_nbm_ft8_phase PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft8_phase)
+target_compile_options (test_nbm_ft8_phase PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft8_phase COMMAND test_nbm_ft8_phase)
+set_tests_properties (test_nbm_ft8_phase PROPERTIES TIMEOUT 120)

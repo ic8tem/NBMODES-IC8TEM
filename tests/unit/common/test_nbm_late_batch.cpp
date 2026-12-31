@@ -282,6 +282,43 @@ private slots:
   }
 
   // voce 541: la fase tardiva passava a jt9 -x/-g ma non -f, quindi la a8 cercava il QSO a 1500 Hz
+  // voce 888: il passaggio a fase seguita gira solo sui PC veloci e solo in FT8
+  void phasePassOnlyOnFastPcs ()
+  {
+    using nbm::late::phaseSeconds;
+    QCOMPARE (phaseSeconds (false, 8, 900, 4000), 1.);
+    QCOMPARE (phaseSeconds (false, 4, 900, 4000), 1.);
+    QCOMPARE (phaseSeconds (false, 2, 900, 4000), 0.);    // PC a 2 core
+    QCOMPARE (phaseSeconds (false, 8, 3000, 4000), 0.);   // decodifica finale lenta
+    QCOMPARE (phaseSeconds (false, 8, 900, 7000), 0.);    // beta8 lenta
+    QCOMPARE (phaseSeconds (false, 8, 900, 0), 0.);       // primo periodo: non si sa ancora
+    QCOMPARE (phaseSeconds (true, 8, 900, 4000), 0.);     // FT4
+  }
+
+  // voci 910 e 916: riga al limite, «?» senza sigla a priori; si mostra solo se ha la forma di tutti i giorni
+  void atLimitLines ()
+  {
+    using namespace nbm::late;
+    auto const line = [] (QString const& msg, QString const& tail) {
+        return QStringLiteral ("084500 -25  0.1 1917 ~  ") + msg.leftJustified (36) + tail;
+      };
+    QVERIFY (atLimit (line ("JM1LIK 9A7Y RR73", "?")));
+    QVERIFY (atLimit (line ("JM1LIK 9A7Y RR73", "? (L)")));
+    QVERIFY (!atLimit (line ("JM1LIK 9A7Y RR73", "")));
+    QVERIFY (!atLimit (line ("JM1LIK 9A7Y RR73", " (L)")));
+    QVERIFY (!atLimit (line ("JM1LIK 9A7Y RR73", "? a1")));      // a priori: come prima
+    QVERIFY (!atLimit (line ("JM1LIK 9A7Y RR73", "? a1 (L)")));
+    for (auto const& m : {"JM1LIK 9A7Y RR73", "R3ICO F5AUI +03", "IN3ADG OZ3AAF R-08", "BA6CC RA6YZ LN04", "CQ M8SFC IO91", "CQ EG26XMAS IM99", "IK4PLU PE1BOL 73"})
+      QVERIFY2 (atLimitShape (m), m);
+    // le sei del banco che il rumore ha portato sopra lo zero, e altre forme rare
+    for (auto const& m : {"CZ2CWE KE5JGL R JL97", "IP5DPV OJ8YZR R QK35", "RG2TPT RR73; BL9BII <...> -16", "TU0FFW/P 3U5FMD/P R NH70",
+                          "XF1KRI 8B6BGT R NG41", "CQ DX S51B JN66", "<...> DD4DZ JO31", "CQ JMSZJ I1D73", "K31IMM TESTO", "UY6DIQ M95TIX/P OI53"})
+      QVERIFY2 (!atLimitShape (m), m);
+    // non contano per riconoscere l'audio di un altro periodo
+    auto const c = countBatch ({line ("JM1LIK 9A7Y RR73", "?"), line ("R3ICO F5AUI +03", "")}, "084500", [] (QString const&) {return true;});
+    QCOMPARE (c.lines, 1);
+  }
+
   void beta8ArgsCarryRxFrequency ()
   {
     auto const a = nbm::late::beta8Args (false, "IC8TEM", "JN70ab", " K1ABC ", "FN42xx", 1234, "D", "T", "w.wav");
