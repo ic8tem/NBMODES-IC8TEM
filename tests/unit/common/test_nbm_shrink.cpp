@@ -105,6 +105,28 @@ private Q_SLOTS:
     QVERIFY (!inked (im, im.width () - 1, im.width ()));
   }
 
+  // 31/12 (foto della 1.18): acceso il pulsante diventa grassetto e alla misura piena la scritta era tagliata dai margini
+  void checkedBoldTextIsWholeAtFullSize ()
+  {
+    auto ink = [] (QImage const& im) {
+        int first = im.width (), last = -1;
+        for (int x = 0; x < im.width (); ++x) if (inked (im, x, x + 1)) {first = std::min (first, x); last = x;}
+        return last - first + 1;
+      };
+    QPushButton b {"MonitorMonitorMonitor"};
+    b.setCheckable (true);
+    b.setChecked (true);
+    b.setStyleSheet ("QPushButton {background: #ffffff; color: #000000; border: 0; padding: 1px 7px;} QPushButton:checked {font-weight: 700;}");
+    b.ensurePolished ();
+    nbm::shrink::install (&b);
+    b.resize (300, 24);
+    int const whole = ink (b.grab ().toImage ());   // con tutto lo spazio
+    b.resize (b.sizeHint ().width (), 24);
+    int const room = b.width () - 2 * nbm::shrink::kSide, now = ink (b.grab ().toImage ());
+    QVERIFY2 (now >= std::min (whole, room) - 4, qPrintable (QString {"%1 px su %2, spazio %3"}.arg (now).arg (whole).arg (room)));
+    QVERIFY (now <= b.width () - 2);
+  }
+
   void rowsWrapOnlyWhenMinimumsDoNotFit ()
   {
     QCOMPARE (nbm::wrapRows ({50, 40, 60}, 6, 162), (QVector<int> {3}));

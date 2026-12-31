@@ -251,6 +251,9 @@ QDialog QTabBar::tab { background: transparent; color: @muted@; border: 0; borde
 QDialog QTabBar, QDialog QGroupBox QTabBar { font-weight: 600; }
 QDialog QTabBar::tab:!selected { font-weight: normal; }
 QDialog QTabBar::tab:hover { color: @fore@; }
+/* IC8TEM-Claude (31/12, foto della 1.18): le due frecce che scorrono le linguette prendevano i 22 px di margine dei QToolButton:
+   due rettangoli vuoti sopra l'ultima linguetta delle Impostazioni. Fondo pieno, freccia visibile */
+QDialog QTabBar QToolButton, QMainWindow QTabBar QToolButton { min-height: 0px; max-height: 100px; padding: 0px; margin: 0px; border: 1px solid @border@; border-radius: 3px; background-color: @back@; color: @fore@; }
 QDialog QTabBar::tab:selected { color: @fore@; border-bottom: 2px solid @accent@; font-weight: 600; }
 QDialog QListView, QMainWindow QListView, QDialog QListWidget, QMainWindow QListWidget, QDialog QTreeView, QMainWindow QTreeView, QDialog QTableView, QMainWindow QTableView { border: 1px solid @border@; border-radius: 6px; }
 QDialog QListView::item, QMainWindow QListView::item, QDialog QListWidget::item, QMainWindow QListWidget::item { min-height: 22px; padding: 1px 4px; }

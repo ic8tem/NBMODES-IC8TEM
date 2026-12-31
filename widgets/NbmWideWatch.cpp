@@ -141,7 +141,11 @@ namespace nbm
     table_ = new QTableWidget {0, 7, this};
     table_->setHorizontalHeaderLabels ({tr ("UTC"), tr ("MHz"), tr ("dB"), tr ("Audio Hz"), tr ("Message"), tr ("DXCC"), tr ("Mode")});
     table_->horizontalHeader ()->setSectionResizeMode (4, QHeaderView::Stretch);
-    table_->setColumnWidth (6, fontMetrics ().horizontalAdvance (QStringLiteral ("FT8 ")) + 16);   // revisione: non ruba spazio al messaggio a 1024x768
+    // IC8TEM-Claude (31/12, foto della 1.18): mai piu' stretta del titolo («Modo», «Modus» erano tagliati)
+    auto const titled = [] (QTableWidget * t, int c, int width) {
+        t->setColumnWidth (c, qMax (width, t->horizontalHeader ()->fontMetrics ().horizontalAdvance (t->horizontalHeaderItem (c)->text ()) + 16));
+      };
+    titled (table_, 6, fontMetrics ().horizontalAdvance (QStringLiteral ("FT8 ")) + 16);   // revisione: non ruba spazio al messaggio a 1024x768
     table_->setToolTip (tr ("Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · "
                             "red: a call to me, orange: Wanted, violet: new DXCC"));
     // IC8TEM-Claude (4/12, T2): elenco dei DX sentiti, un rigo per nominativo e banda, il piu' recente in cima
@@ -153,7 +157,7 @@ namespace nbm
       auto const fm = fontMetrics ();
       auto const w = [&fm] (QString const& t) {return fm.horizontalAdvance (t) + 16;};
       int const widths[] = {w ("WW9WWW/P"), w ("160m"), w ("FT8"), w ("28.0000"), w ("-24"), w ("000000"), w ("Count"), 0, w ("band")};
-      for (int c = 0; c < 9; ++c) if (widths[c] > 0) heard_->setColumnWidth (c, widths[c]);
+      for (int c = 0; c < 9; ++c) if (widths[c] > 0) titled (heard_, c, widths[c]);
       heard_->horizontalHeader ()->setSectionResizeMode (7, QHeaderView::Stretch);
     }
     // IC8TEM-Claude (16/12, voce 62 / T3, IC8TEM: «T3: la segnalazione DX multimodo… questo ci vorrebbe», poi «si», «solo
@@ -170,7 +174,7 @@ namespace nbm
       auto const fm = fontMetrics ();
       auto const w = [&fm] (QString const& t) {return fm.horizontalAdvance (t) + 16;};
       int const widths[] = {w (tr ("new DXCC")), w ("WW9WWW/P"), 0, w ("20m FT8, 17m FT4, 15m FT8"), w ("-24"), w ("000000"), w (tr ("CQ"))};
-      for (int c = 0; c < 7; ++c) if (widths[c] > 0) dx_->setColumnWidth (c, widths[c]);
+      for (int c = 0; c < 7; ++c) if (widths[c] > 0) titled (dx_, c, widths[c]);
       dx_->horizontalHeader ()->setSectionResizeMode (2, QHeaderView::Stretch);
     }
     dxExpire_ = new QTimer {this};

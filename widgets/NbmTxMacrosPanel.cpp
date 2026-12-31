@@ -3,6 +3,7 @@
 #include "NbmTxMacrosPanel.hpp"
 
 #include <QComboBox>
+#include <QEvent>
 #include <QGridLayout>
 #include <QGroupBox>
 #include <QHBoxLayout>
@@ -205,6 +206,22 @@ NbmTxMacrosPanel::NbmTxMacrosPanel (QWidget * parent)
   connect (mi_, &QRadioButton::clicked, this, [this] {Q_EMIT milesChosen (true);});
   connect (rsq_, &QLineEdit::textEdited, this, [this] {refresh ();});
   connect (serial_, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] {refresh ();});
+}
+
+// IC8TEM-Claude (31/12, foto della 1.18): «Macro di serie» era schiacciato a 4 px. Il foglio di stile da' ai pulsanti un'altezza
+// minima di 2 px e la disposizione usa quella al posto dell'altezza del testo: qui il minimo e' l'altezza vera. Le righe che
+// vanno a capo chiedono poi piu' altezza del minimo che vede la barra di scorrimento: il pannello la chiede a questa larghezza
+bool NbmTxMacrosPanel::event (QEvent * e)
+{
+  bool const done = QWidget::event (e);
+  if ((e->type () == QEvent::Resize || e->type () == QEvent::LayoutRequest) && layout () && layout ()->hasHeightForWidth ())
+    {
+      for (auto * b : findChildren<QPushButton *> ())
+        if (b->minimumHeight () < b->minimumSizeHint ().height ()) b->setMinimumHeight (b->minimumSizeHint ().height ());
+      int const h = layout ()->minimumHeightForWidth (width ());
+      if (h > 0 && h != minimumHeight ()) setMinimumHeight (h);
+    }
+  return done;
 }
 
 int NbmTxMacrosPanel::region () const

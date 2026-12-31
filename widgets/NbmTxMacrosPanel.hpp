@@ -41,6 +41,9 @@ public:
   Q_SIGNAL void exchangesEdited (QString const& fdExchange, QString const& ruExchange);
   Q_SIGNAL void milesChosen (bool miles);
 
+protected:
+  bool event (QEvent *) override;
+
 private:
   int region () const;
   int kind () const;

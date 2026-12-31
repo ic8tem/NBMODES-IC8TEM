@@ -493,6 +493,29 @@ void MainWindow::nbmMenuTestHooks ()
           QCoreApplication::exit (missing || !menus ? 1 : 0);
         });
     }
+  // IC8TEM-Claude (31/12, foto della 1.18): NBM_ACTION_GRAB=<objectName della voce>|<file.png> apre la finestra di una voce di
+  // menu e la fotografa, poi la chiude: per le finestre senza una prova a vista propria (MAP65/QMAP, LiveCQ, profili, chiavi)
+  auto const act = qEnvironmentVariable ("NBM_ACTION_GRAB").split (QLatin1Char ('|'));
+  if (act.size () == 2)
+    {
+      QTimer::singleShot (9500, this, [this, act] {
+          auto const before = QApplication::topLevelWidgets ();
+          QTimer::singleShot (1500, qApp, [this, act, before] {
+              for (auto * w : QApplication::topLevelWidgets ())
+                if (w != this && w != m_wideGraph.data () && w->isVisible () && w->isWindow () && w->windowType () != Qt::ToolTip && !before.contains (w))
+                  {
+                    bool const ok = w->grab ().save (act[1]);
+                    LOG_INFO ("Prova NBM_ACTION_GRAB: " << act[0] << " " << w->width () << "x" << w->height () << " (minimo "
+                              << w->minimumSizeHint ().width () << ")" << (ok ? "" : " (errore)"));
+                    if (auto * d = qobject_cast<QDialog *> (w)) d->reject ();
+                    return;
+                  }
+              LOG_INFO ("Prova NBM_ACTION_GRAB: " << act[0] << ": nessuna finestra nuova");
+            });
+          if (auto * a = findChild<QAction *> (act[0])) a->trigger ();
+          else LOG_INFO ("Prova NBM_ACTION_GRAB: voce non trovata " << act[0]);
+        });
+    }
   if (dump.isEmpty () && grabDir.isEmpty () && popup.isEmpty ()) return;
   // a fine avvio: alcune voci (modo, configurazione) cambiano visibilita' dopo il costruttore
   QTimer::singleShot (8000, this, [this, dump, grabDir, popup] {

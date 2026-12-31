@@ -472,6 +472,10 @@ class FrequencyList_v2_101::impl final
   : public QAbstractTableModel
 {
 public:
+  // IC8TEM-Claude (31/12, foto della 1.18): senza Q_OBJECT qui tr cercava le traduzioni di QAbstractTableModel e i titoli della tabella
+  // delle frequenze restavano in inglese in tutte le lingue, anche se tradotti
+  static QString tr (char const * text, char const * comment = nullptr, int n = -1) {return FrequencyList_v2_101::tr (text, comment, n);}
+
   impl (Bands const * bands, QObject * parent)
     : QAbstractTableModel {parent}
     , bands_ {bands}

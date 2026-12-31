@@ -64,8 +64,12 @@ namespace nbm
       {
         if (e->type () != QEvent::Paint) return false;
         auto * b = static_cast<QPushButton *> (o);
-        if (b->text ().isEmpty () || !b->icon ().isNull () || b->menu () || b->width () >= b->sizeHint ().width ()) return false;
+        if (b->text ().isEmpty () || !b->icon ().isNull () || b->menu ()) return false;
         int const text = textWidth (b->font (), b->text ()), room = b->width () - 2 * kSide;
+        // IC8TEM-Claude (31/12, foto della 1.18): acceso, il tema passa la scritta in grassetto ma la misura chiesta resta
+        // quella del carattere normale: «Monitor» verde era tagliato dai margini anche nel pulsante a misura piena
+        int const bold = b->isChecked () ? std::max (0, text - QFontMetrics {b->font ()}.horizontalAdvance (b->text ().remove (QLatin1Char ('&')))) : 0;
+        if (b->width () >= b->sizeHint ().width () + bold) return false;
         if (text <= 0 || room <= 0) return false;
         struct Access : QPushButton {using QPushButton::initStyleOption;};   // protetta in Qt 5
         void (QPushButton::* const init) (QStyleOptionButton *) const = &Access::initStyleOption;

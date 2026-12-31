@@ -21437,6 +21437,12 @@ void MainWindow::nbmSdrDialog ()
                                                            m_settings->value ("NBM/Sdr/Device").toString ());
   if (backend->findData (savedBackend) < 0) backend->addItem (nbm::iqsources::label (savedBackend), savedBackend);
   backend->setCurrentIndex (qMax (0, backend->findData (savedBackend)));
+  // IC8TEM-Claude (31/12, foto della 1.18): la voce piu' lunga dell'elenco dava alla finestra un minimo di 1191 px (1276 in tedesco), piu'
+  // largo di uno schermo 1024x768: ora l'elenco si stringe, la finestra si apre larga solo se lo schermo lo permette
+  int const backendWidth = backend->sizeHint ().width ();
+  backend->setSizeAdjustPolicy (QComboBox::AdjustToMinimumContentsLengthWithIcon);
+  backend->setMinimumContentsLength (30);
+  backend->view ()->setTextElideMode (Qt::ElideMiddle);
   form->addRow (tr ("Source"), backend);
   auto * device = new QLineEdit {m_settings->value ("NBM/Sdr/Device").toString ()};
   auto * browse = new QPushButton {tr ("Browse…")};
@@ -21674,6 +21680,7 @@ void MainWindow::nbmSdrDialog ()
   v->addLayout (form);
   v->addWidget (buttons);
   kiwiRows ();   // voce 832: solo ora le righe hanno la finestra; prima, mostrate, ne aprirebbero una loro
+  d.resize (qMin (backendWidth + 60, screen ()->availableGeometry ().width () - 40), d.sizeHint ().height ());
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SDR_DEMO"))
     {
       QTimer::singleShot (25000, &d, &QDialog::reject);
@@ -21682,7 +21689,7 @@ void MainWindow::nbmSdrDialog ()
         QTimer::singleShot (3000, &d, [&d] {
             auto const file = qEnvironmentVariable ("NBM_GRAB_SDR");
             bool const ok = d.grab ().save (file);
-            LOG_INFO ("Prova NBM_GRAB_SDR: finestra SDR " << d.width () << "x" << d.height () << " salvata in " << file
+            LOG_INFO ("Prova NBM_GRAB_SDR: finestra SDR " << d.width () << "x" << d.height () << " (minimo " << d.minimumSizeHint ().width () << ") salvata in " << file
                       << (ok ? "" : " (errore)"));
           });
     }

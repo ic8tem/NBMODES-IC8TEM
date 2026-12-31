@@ -284,8 +284,10 @@ namespace nbm
   {
     if (!client_) return;
     auto const srv = client_->currentServer ().isEmpty () ? client_->settings ().server : client_->currentServer ();
-    state_->setText (QString {"%1 · %2 · %3"}.arg (srv.section (':', 0, 0), client_->settings ().callsign,
-                                                   state.isEmpty () ? (client_->isConnected () ? tr ("connected") : tr ("disconnected")) : state));
+    QStringList parts {srv.section (':', 0, 0), client_->settings ().callsign,
+                       state.isEmpty () ? (client_->isConnected () ? tr ("connected") : tr ("disconnected")) : state};
+    parts.removeAll (QString {});   // 31/12: senza server scelto la riga cominciava con un punto
+    state_->setText (parts.join (QString {" · "}));
     link_->setText (client_->isConnected () ? tr ("Disconnect") : tr ("Connect"));
   }
 
