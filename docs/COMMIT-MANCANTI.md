@@ -36,6 +36,9 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 **Decoder FT8** (IC8TEM: «fammi 16 domande per ottimizzazione e miglioramento decoder ft8»). Priorità: «Più segnali deboli», fino al 25% di CPU in più sui PC veloci, niente in più sui PC vecchi. Ogni voce entra solo con righe vere in più e nessuna falsa in più, misurate.
 
 - **[1.19, FATTA il 30/12, non provata in aria] 888**, metrica di Bessel in aggiunta alla fase tardiva, automatica sui PC veloci (dalla 762).
+- **[DA FARE, 1.19, decisa il 31/12] 926**, processo guardiano minimo: se NBMODES cade in TX col PTT via CAT, toglie il PTT. Da provare con una radio vera.
+- **[DA FARE, 1.19, decisa il 31/12] 927**, TX ferma dopo N minuti senza mouse o tastiera, a QSO finito; scelta nelle Impostazioni, spenta di serie.
+- **[DA FARE, 1.19, decisa il 31/12] 928**, decoder WSPR guasto o mancante: NBMODES resta aperto, ferma la TX, avvisa e riprova al periodo dopo.
 - **[DA FARE, 1.19, decisa il 31/12] 925**, motori MSHV: ognuno impegna circa 390 MB e ne usa circa 70. Ridurre la memoria impegnata, conta sui PC da 4 GB («Sì, nella 1.19»). MSHV non si spegne mai e le decodifiche restano identiche.
 - **[DA FARE, 1.19, decisa il 31/12: «Sì, solo PC veloci»] 889**, fase tardiva anche sull'audio ripulito: altre misure, poi decide IC8TEM (dalla 762).
 - **[1.19, FATTA il 31/12 col tempo di oggi; il tempo in più non si fa: IC8TEM ha scelto la 889] 890**, segnali sovrapposti: sottrazione più precisa, studio e misure.
