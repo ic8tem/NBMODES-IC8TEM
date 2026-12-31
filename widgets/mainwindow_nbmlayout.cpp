@@ -197,6 +197,7 @@
 #include "Radio.hpp"
 #include "Network/DecodedTime.hpp"
 #include "Logger.hpp"
+#include <boost/log/core.hpp>
 #include "NbmRfPowerControl.hpp"   // voce 47: cursore Potenza via CAT
 #include "NbmPskHeard.hpp"
 #include "NbmMsPriori.hpp"   // IC8TEM-Claude (11/12, voce 178): msFamilyOf per il tipo del ping
@@ -5567,6 +5568,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         in.instance = QCoreApplication::applicationName ();
         in.testMode = QStandardPaths::isTestModeEnabled ();
         LOG_INFO ("Pacchetto per l'assistenza: finestra aperta");
+        boost::log::core::get ()->flush ();   // voce 885: il registro si scrive a gruppi
         nbm::support::showAndCreate (this, in, qEnvironmentVariable ("NBM_SUPPORT_BUNDLE_DIR"));
       });
     ui->menuHelp->addAction (bundle);

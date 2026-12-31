@@ -2,6 +2,7 @@
 #include "NbmCollaudo.hpp"
 
 #include "Logger.hpp"
+#include <boost/log/core.hpp>
 
 #include <QApplication>
 #include <QDateTime>
@@ -413,6 +414,7 @@ namespace nbm
       {
         // 1) registro dettagliato completo: file attuale e quelli vecchi ruotati
         QDir const data {dataDir_};
+        boost::log::core::get ()->flush ();   // voce 885: il registro si scrive a gruppi
         if (QFileInfo::exists (data.filePath ("NBMODES-verbose.log")))
           addFile (data.filePath ("NBMODES-verbose.log"), "NBMODES-verbose.log");
         QDir const rot {data.filePath ("verbose-logs")};
