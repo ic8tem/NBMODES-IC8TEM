@@ -149,6 +149,8 @@ public:
   void setNbmStripes (bool on) {if (on != m_nbmStripes) {m_nbmStripes = on; viewport ()->update ();}}
   static QColor nbmStripeColor (QColor const& base, QColor const& text);
   bool nbmStriped (QTextBlock const& block) const;
+  // IC8TEM-Claude (31/12, voce 863, IC8TEM: «Ctrl e rotella cambiano la grandezza del carattere»): +1 o -1 a ogni scatto
+  Q_SIGNAL void nbmZoom (int step);
   // IC8TEM-Claude (22/12, voce 650, Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB; IC8TEM: «le decodifiche a video restano»):
   // il cambio di profilo completo ricrea la finestra; il documento delle righe (testo, colori, segni) passa intero a quella nuova.
   // nbmTakeLines: al massimo maxLines righe, le piu' nuove; nullptr = pannello vuoto; il documento diventa di chi chiama.
@@ -229,9 +231,11 @@ private:
   void nbmReadableOn (QColor const& oldBase);   // voce 650
   bool m_nbmWholeLines {false};
   bool m_nbmElide {false};
+  bool m_nbmStripes {false};   // voce 862
+  int m_nbmZoomAngle {0};      // voce 863: frazioni di scatto (rotelle hi-res e touchpad)
+  void wheelEvent (QWheelEvent *) override;
   bool viewportEvent (QEvent *) override;   // voce 109: fumetto con la riga intera sopra una riga tagliata
   void paintEvent (QPaintEvent *) override;   // NBMODES: linea spessa, rombo, tratteggio delle doppie righe
-  bool m_nbmStripes {false};   // voce 862
 
   bool decodesFromTop () const;
   bool stickyScrollEnabled () const;

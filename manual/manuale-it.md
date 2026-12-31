@@ -2587,6 +2587,10 @@ subito, anche per le righe già scritte.
 **Righe alterne (dalla 1.19.0).** **☰ › Vista › Righe alterne in Attività di banda** mette una riga sì e una no su uno sfondo un po'
 diverso. I colori delle decodifiche restano sopra. È spenta di serie, vale subito e in tutte le viste.
 
+**Carattere più grande o più piccolo al volo (dalla 1.19.0).** Tieni premuto **Ctrl** e gira la **rotella** sopra le decodifiche: cambiano
+tutti e due i pannelli, da 6 a 40 punti, e la scelta resta al riavvio. **Ctrl+0** (o **☰ › Vista › Carattere delle decodifiche come nelle
+Impostazioni**) torna al carattere delle Impostazioni.
+
 **Elenco delle frequenze.** In **Impostazioni › Generale**, riquadro Display, **Carattere dell'elenco delle frequenze** cambia il
 carattere dell'elenco che si apre dalla casella della banda (il pulsante ↺ torna a quello del programma) e **Allineamento
 dell'elenco delle frequenze** mette le righe a destra (di serie), a sinistra o al centro. Vale subito dopo l'OK.

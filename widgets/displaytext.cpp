@@ -3269,6 +3269,26 @@ bool DisplayText::nbmStriped (QTextBlock const& block) const
   return m_nbmStripes && block.blockNumber () % 2 == 1;
 }
 
+// voce 863: senza questo, QTextEdit con Ctrl e rotella ingrandiva il suo carattere e non quello delle righe
+void DisplayText::wheelEvent (QWheelEvent * e)
+{
+  if (!(e->modifiers () & Qt::ControlModifier))
+    {
+      m_nbmZoomAngle = 0;
+      QTextEdit::wheelEvent (e);
+      return;
+    }
+  e->accept ();
+  int const dy = e->angleDelta ().y ();
+  if (dy && m_nbmZoomAngle && (dy > 0) != (m_nbmZoomAngle > 0)) m_nbmZoomAngle = 0;   // cambio di verso: si riparte
+  m_nbmZoomAngle += dy;
+  if (int const steps = m_nbmZoomAngle / 120)
+    {
+      m_nbmZoomAngle -= steps * 120;
+      Q_EMIT nbmZoom (steps);
+    }
+}
+
 // NBMODES: segni disegnati sopra il testo (Qt non ha sottolineature di spessore a scelta)
 void DisplayText::paintEvent (QPaintEvent * e)
 {

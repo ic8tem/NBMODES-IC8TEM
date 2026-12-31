@@ -43742,6 +43742,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
         <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
         <translation>Una riga sì e una no su uno sfondo un po&apos; diverso, per seguire con l&apos;occhio le righe lunghe. I colori delle decodifiche restano sopra.</translation>
     </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>Ctrl e rotella del mouse sulle decodifiche ingrandiscono o rimpiccioliscono il testo; questa voce riporta la grandezza scelta nelle Impostazioni.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -43819,6 +43823,14 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
     <message>
         <source>Alternate row shading in Band Activity</source>
         <translation>Righe alterne in Attività di banda</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>Carattere delle decodifiche: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>Carattere delle decodifiche come nelle Impostazioni</translation>
     </message>
 </context>
 <context>

@@ -2160,6 +2160,10 @@ lines already written too.
 **Alternate rows (since 1.19.0).** **☰ › View › Alternate row shading in Band Activity** puts one line in two on a slightly different
 background. The colours of the decodes stay on top. It is off by default, applies at once and in every view.
 
+**Larger or smaller text on the fly (since 1.19.0).** Hold **Ctrl** and turn the **wheel** over the decodes: both panels change, from 6
+to 40 points, and the choice is kept at the next start. **Ctrl+0** (or **☰ › View › Text size of the decodes as in Settings**) goes back to
+the font of the Settings.
+
 **List of frequencies.** In **Settings › General**, Display box, **Font of the frequency list** changes the font of the list that opens
 from the band box (the ↺ button goes back to the program's font) and **Alignment of the frequency list** puts the rows on the right
 (default), on the left or in the centre. It applies right after OK.

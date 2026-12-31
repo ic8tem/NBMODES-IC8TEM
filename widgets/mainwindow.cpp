@@ -1607,6 +1607,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
       set_application_font (font);
     });
   connect (&m_config, &Configuration::decoded_text_font_changed, [this] (QFont const&) {
+      m_nbmDecodeZoom = 0;   // voce 863: vale il carattere appena scelto
+      m_settings->setValue (QStringLiteral ("NBM/Layout/DecodeZoom"), 0);
       setDecodedTextFont (jttyDisplayFont ());
     });
 
@@ -3914,20 +3916,13 @@ void MainWindow::updateFrequencyToleranceRowAlignment()
 
 void MainWindow::setDecodedTextFont (QFont const& font)
 {
-  ui->decodedTextBrowser->setContentFont (font);
-  ui->decodedTextBrowser2->setContentFont (font);
-  ui->Tx_Message->setFont (font);
-  ui->houndQueueTextBrowser->setContentFont(font);
+  nbmDecodeFontOnly (font);   // voce 863: pannelli, titoli e casella del messaggio
   ui->houndQueueTextBrowser->displayHoundToBeCalled(" ");
   ui->houndQueueTextBrowser->clear();
 
-  ui->foxTxListTextBrowser->setContentFont(font);
   ui->foxTxListTextBrowser->displayHoundToBeCalled(" ");
   ui->foxTxListTextBrowser->clear();
 
-  auto style_sheet = "QLabel {" + font_as_stylesheet (font) + '}';
-  ui->lh_decodes_headings_label->setStyleSheet (ui->lh_decodes_headings_label->styleSheet () + style_sheet);
-  ui->rh_decodes_headings_label->setStyleSheet (ui->rh_decodes_headings_label->styleSheet () + style_sheet);
   if (m_msgAvgWidget) {
     m_msgAvgWidget->changeFont (font);
   }

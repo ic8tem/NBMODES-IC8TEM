@@ -2463,6 +2463,10 @@ private:
   void nbmApplySdrConfig (bool restart, bool operatorRetry = false);
   // voce 392, revisione della sera punto 9: stato di TX alla sorgente SDR appena cambia (-1 = mai mandato)
   void nbmSdrTxNotify ();
+  void nbmZoomDecodes (int step);         // voce 863: Ctrl e rotella (+1, -1), Ctrl+0 (0)
+  void nbmDecodeFontOnly (QFont const&);
+  int m_nbmDecodeZoom {0};                // punti in piu' del carattere delle Impostazioni
+  QTimer * m_nbmZoomTimer {nullptr};
   int m_nbmSdrTxSent {-1};
   double m_nbmSdrDial {0};
   double m_nbmSdrShift {0};            // voce 565: radio meno frequenza mostrata (transverter, Doppler), per l'I/Q dell'IC-7610

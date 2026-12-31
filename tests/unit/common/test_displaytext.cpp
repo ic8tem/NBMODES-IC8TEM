@@ -1134,6 +1134,37 @@ private slots:
     QCOMPARE (colourOf ("riga 2"), base);
   }
 
+  // voce 863: Ctrl e rotella chiedono un carattere piu' grande o piu' piccolo; senza Ctrl la rotella scorre
+  void controlWheelAsksForAnotherSize ()
+  {
+    createConfiguration (false);
+    DisplayText display;
+    display.resize (400, 200);
+    display.set_configuration (configuration_.get (), true);
+    display.setContentFont (QFont {"Courier New", 12});
+    display.show ();
+    populateForScrolling (display);
+    QSignalSpy zoom {&display, &DisplayText::nbmZoom};
+    auto const wheel = [&] (int dy, Qt::KeyboardModifiers m) {
+        QPointF const at {20, 20};
+        QWheelEvent e {at, display.viewport ()->mapToGlobal (at.toPoint ()), {}, {0, dy}, Qt::NoButton, m, Qt::NoScrollPhase, false};
+        QApplication::sendEvent (display.viewport (), &e);
+      };
+    int const before = display.verticalScrollBar ()->value ();
+    QFont const own = display.font ();
+    wheel (120, Qt::ControlModifier);
+    QCOMPARE (zoom.count (), 1);
+    QCOMPARE (zoom.takeFirst ().at (0).toInt (), 1);
+    for (int i = 0; i < 3; ++i) wheel (-40, Qt::ControlModifier);   // touchpad: tre terzi di scatto
+    QCOMPARE (zoom.count (), 1);
+    QCOMPARE (zoom.takeFirst ().at (0).toInt (), -1);
+    QCOMPARE (display.verticalScrollBar ()->value (), before);
+    QCOMPARE (display.font (), own);
+    wheel (120, Qt::NoModifier);
+    QCOMPARE (zoom.count (), 0);
+    QVERIFY (display.verticalScrollBar ()->value () < before);
+  }
+
   // voce 849 (IZ7NLJ, riga delle 145600 del 30/12): i due righi di un SMSG hanno un solo spazio dopo il «~», come le altre
   // righe, e si rileggono nelle colonne di WSJT-X (doppio clic)
   void compoundRowsHaveOneSpaceAfterTheMode ()

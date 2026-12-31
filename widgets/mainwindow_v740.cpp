@@ -7,6 +7,7 @@
 #include "NbmSmallMore.hpp"
 #include "NbmTheme.hpp"
 #include "displaytext.h"
+#include "qt_helpers.hpp"
 #include <QAction>
 #include <QMenu>
 #include <QSettings>
@@ -15,6 +16,51 @@
 bool MainWindow::nbmSmallMore () const
 {
   return nbm::isSmallScreen () && m_settings->value (QString::fromLatin1 (nbm::smallmore::settingsKey ()), true).toBool ();
+}
+
+// voce 863: step 0 = come nelle Impostazioni. In JTTY resta il suo ingrandimento, che c'era gia'
+void MainWindow::nbmZoomDecodes (int step)
+{
+  if (m_mode == QLatin1String ("JTTY")) return zoomJttyFont (step);
+  int const base = m_config.decoded_text_font ().pointSize ();
+  if (base <= 0) return;
+  int const zoom = nbm::smallmore::decodeZoom (base, m_nbmDecodeZoom, step);
+  if (zoom != m_nbmDecodeZoom)
+    {
+      m_nbmDecodeZoom = zoom;
+      m_settings->setValue (QStringLiteral ("NBM/Layout/DecodeZoom"), zoom);
+      // rifare migliaia di righe costa: una volta sola quando la rotella si ferma
+      if (!m_nbmZoomTimer)
+        {
+          m_nbmZoomTimer = new QTimer {this};
+          m_nbmZoomTimer->setSingleShot (true);
+          m_nbmZoomTimer->setInterval (120);
+          connect (m_nbmZoomTimer, &QTimer::timeout, this, [this] {
+              LOG_INFO ("Carattere delle decodifiche: " << jttyDisplayFont ().pointSize () << " pt (" << m_nbmDecodeZoom << " sulle Impostazioni)");
+              nbmDecodeFontOnly (jttyDisplayFont ());
+              nbmFitMainArrangementSoon ();
+            });
+        }
+      m_nbmZoomTimer->start ();
+    }
+  showStatusMessage (tr ("Text size of the decodes: %1 pt").arg (base + zoom));
+}
+
+// solo il carattere dei pannelli e dei titoli: setDecodedTextFont svuota anche le liste di Fox
+void MainWindow::nbmDecodeFontOnly (QFont const& font)
+{
+  for (auto * t : {ui->decodedTextBrowser, ui->decodedTextBrowser2, ui->houndQueueTextBrowser, ui->foxTxListTextBrowser}) t->setContentFont (font);
+  if (m_nbmQo100Comp) m_nbmQo100Comp->setContentFont (font);
+  ui->Tx_Message->setFont (font);
+  QString const css = "QLabel {" + font_as_stylesheet (font) + '}';
+  for (auto * l : {ui->lh_decodes_headings_label, ui->rh_decodes_headings_label})
+    {
+      // al posto dello stile di prima, non in coda: a ogni scatto della rotella si allungherebbe
+      QString s = l->styleSheet ();
+      if (QString const was = l->property ("nbmFontCss").toString (); !was.isEmpty ()) s.remove (was);
+      l->setStyleSheet (s + css);
+      l->setProperty ("nbmFontCss", css);
+    }
 }
 
 // chiamata da nbmModeBandRowsSetup: il posto nel menu lo da' mainwindow_nbmmenus.cpp
@@ -61,8 +107,7 @@ void MainWindow::nbmSmallMoreSetup ()
       for (auto * t : findChildren<DisplayText *> ()) t->nbmSmallHashRows ();
     });
   ui->menuView->addAction (hash);
-  QTimer::singleShot (0, this, [this] {nbmLegendPlace ();});   // a finestra costruita
-}
+
   // IC8TEM-Claude (31/12, voce 862, IC8TEM: «righe alterne in Attività di banda, scelta spenta di serie»)
   bool const stripes = m_settings->value (QStringLiteral ("NBM/Layout/BandStripes"), false).toBool ();
   ui->decodedTextBrowser->setNbmStripes (stripes);
@@ -77,3 +122,15 @@ void MainWindow::nbmSmallMoreSetup ()
     });
   ui->menuView->addAction (alt);
 
+  // IC8TEM-Claude (31/12, voce 863, IC8TEM: «Ctrl e rotella cambiano la grandezza del carattere delle decodifiche, Ctrl+0 torna a
+  // quella delle Impostazioni»): la differenza in punti si salva; un carattere nuovo scelto nelle Impostazioni la azzera
+  m_nbmDecodeZoom = m_settings->value (QStringLiteral ("NBM/Layout/DecodeZoom"), 0).toInt ();
+  for (auto * t : {ui->decodedTextBrowser, ui->decodedTextBrowser2}) connect (t, &DisplayText::nbmZoom, this, &MainWindow::nbmZoomDecodes);
+  auto * size = new QAction {tr ("Text size of the decodes as in Settings"), this};
+  size->setObjectName (QStringLiteral ("nbmActDecodeSize"));
+  size->setShortcut (QKeySequence {Qt::CTRL + Qt::Key_0});
+  connect (size, &QAction::triggered, this, [this] {nbmZoomDecodes (0);});
+  ui->menuView->addAction (size);
+  addAction (size);   // la scorciatoia vale anche col menu chiuso o nascosto
+  QTimer::singleShot (0, this, [this] {nbmLegendPlace ();});   // a finestra costruita
+}
