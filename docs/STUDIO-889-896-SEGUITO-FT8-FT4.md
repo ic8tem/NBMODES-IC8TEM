@@ -74,7 +74,7 @@ forti saranno più alti di prima. Test: `test_nbm_ft8_snr`.
    67. L'unica che garantisce «mai più di prima» è −25, il minimo mostrato. Vale solo per le righe FT8 del multithread e solo con la soglia di serie.
    **Effetto da sapere:** di serie quelle righe non aspettano più conferma, quindi anche le 31 di prima si vedono subito: 29 credibili e 2
    dubbie (`CQ R1BGR KO59`, `EA8DLW G7LFC IO92`). Per trattenere proprio quelle 31 servirebbero al filtro i dB di prima: il decoder li ha, ma al
-   programma arriva solo la riga di testo e andrebbe cambiato il suo formato. **Da decidere.** Test: `test_nbm_ap_filter`.
+   programma arriva solo la riga di testo e andrebbe cambiato il suo formato. **Deciso l'1/1/2027, IC8TEM: «No, resta così».** Test: `test_nbm_ap_filter`.
 
 ## Voce 920: sicurezza della riga nel fumetto
 
@@ -144,7 +144,7 @@ Le differenze di CPU sotto il 10% sono rumore della misura: il limite è a tempo
 
 Falsi, con 2 s: 40 periodi all'incontrario e 60 di solo rumore, nessuna riga falsa in più.
 
-**Da decidere.** Con 1 s, in banda affollata, il tempo se lo prende tutto la 888. Per avere le righe in più serve portare a 2 il numero in `phaseSeconds`
+**Deciso: resta 1 s.** Con 1 s, in banda affollata, il tempo se lo prende tutto la 888. Per avere le righe in più serve portare a 2 il numero in `phaseSeconds`
 (`widgets/NbmLateBatch.hpp`), oltre il limite del 25%. La voce 889 rende di più e costa meno: conviene decidere prima quella.
 
 ## Voce 896: confronto di notte fra due versioni
