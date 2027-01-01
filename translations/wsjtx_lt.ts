@@ -1115,14 +1115,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>Be operatoriaus sustabdyti Tx po:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>Praėjus tiek minučių be pelės ar klaviatūros veiksmų NBMODES, vykstantis QSO užbaigiamas (daugiausia per kelias minutes), tada siuntimas sustoja, kol paspausite „Įjungti Tx“. Tai taikoma ir Multi Answer, Medžioti, Wait and Pounce bei automatiniam CQ. Skaičiuojami tik NBMODES langai: kitų programų naudojimas šiame kompiuteryje ar komandos iš JTAlert ir GridTracker neskaičiuojami. WSPR ir FST4W režimuose nenaudojama. Tx sargas veikia kaip anksčiau (niekada = išjungta, numatytoji reikšmė).</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Atverkite Istorijos šaltinius pilnai skenavimo ataskaitai ir diagnostikos detalėms.</translation>
@@ -3524,6 +3516,14 @@ Niekada siuntimo metu, po CAT klaidos ar gedimo arba kol NBMODES dalijasi radiju
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>Kai Hound įjungtas ir Fox neatsako, Tx sustoja praėjus šiam laikui nuo «Įjungti Tx». Norėdami kviesti toliau, dar kartą paspauskite «Įjungti Tx». Tx sargybinis laikmatis vis tiek galioja.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Be operatoriaus sustabdyti Tx po:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Praėjus tiek minučių be pelės ar klaviatūros veiksmų NBMODES, vykstantis QSO užbaigiamas (daugiausia per kelias minutes), tada siuntimas sustoja, kol paspausite „Įjungti Tx“. Tai taikoma ir Multi Answer, Medžioti, Wait and Pounce bei automatiniam CQ. Skaičiuojami tik NBMODES langai: kitų programų naudojimas šiame kompiuteryje ar komandos iš JTAlert ir GridTracker neskaičiuojami. WSPR ir FST4W režimuose nenaudojama. Tx sargas veikia kaip anksčiau (niekada = išjungta, numatytoji reikšmė).</translation>
     </message>
 </context>
 <context>
@@ -23159,6 +23159,10 @@ Jei klaidinga versija jau internete, pirmiau ištrinkite ją svetainėje rankini
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>Kai kuriuos iš šių QSO atliko %1, bet dabar nustatytos paskyros yra %2. Vis tiek siųsti?</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Įjungti Tx</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30536,6 +30540,41 @@ Sugadintas failas saugomas kaip:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Not found on QRZ.com</source>
         <translation>QRZ.com nerasta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH prieiga…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>HamQTH.com (nemokamas) naudotojas ir slaptažodis, naudojamas, kai QRZ.com nesukonfigūruotas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH prieiga</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Vardas, adresas ir kvadratas gaunami iš HamQTH.com (nemokama paskyra), naudojama, kai QRZ.com nesukonfigūruotas. Slaptažodis saugomas sistemos raktų saugykloje, niekada nustatymų faile.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>jūsų naudotojo vardas HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH slaptažodis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Tuščias naudotojas ir „Saugoti“: HamQTH prieiga pašalinama.</translation>
     </message>
 </context>
 <context>

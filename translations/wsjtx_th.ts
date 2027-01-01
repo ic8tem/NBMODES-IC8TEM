@@ -1113,14 +1113,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>หยุด Tx เมื่อไม่มีผู้ใช้หลังจาก:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>เมื่อไม่มีการใช้เมาส์หรือแป้นพิมพ์ใน NBMODES ครบตามจำนวนนาทีนี้ QSO ที่ดำเนินอยู่จะทำจนจบ (ภายในไม่กี่นาทีเป็นอย่างมาก) จากนั้นการส่งจะหยุดจนกว่าคุณกด «เปิดใช้ TX» ใช้กับ Multi Answer, ล่า, Wait and Pounce และ CQ อัตโนมัติด้วย นับเฉพาะหน้าต่างของ NBMODES เท่านั้น การใช้โปรแกรมอื่นบนพีซีนี้ หรือคำสั่งจาก JTAlert และ GridTracker ไม่นับ ไม่ใช้ใน WSPR และ FST4W ส่วน Watchdog ของ Tx ยังทำงานเหมือนเดิม (ไม่เคย = ปิด ซึ่งเป็นค่าเริ่มต้น)</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>เปิดแหล่งประวัติเพื่อดูรายงานการสแกนเต็มและรายละเอียดการวินิจฉัย</translation>
@@ -3522,6 +3514,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>เมื่อเปิด Hound หาก Fox ไม่ตอบ TX จะหยุดหลังเวลานี้ นับจากการกด «เปิดใช้ TX» กด «เปิดใช้ TX» อีกครั้งเพื่อเรียกต่อ ตัวจับเวลาเฝ้าระวัง TX ยังคงมีผล</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>หยุด Tx เมื่อไม่มีผู้ใช้หลังจาก:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>เมื่อไม่มีการใช้เมาส์หรือแป้นพิมพ์ใน NBMODES ครบตามจำนวนนาทีนี้ QSO ที่ดำเนินอยู่จะทำจนจบ (ภายในไม่กี่นาทีเป็นอย่างมาก) จากนั้นการส่งจะหยุดจนกว่าคุณกด «เปิดใช้ TX» ใช้กับ Multi Answer, ล่า, Wait and Pounce และ CQ อัตโนมัติด้วย นับเฉพาะหน้าต่างของ NBMODES เท่านั้น การใช้โปรแกรมอื่นบนพีซีนี้ หรือคำสั่งจาก JTAlert และ GridTracker ไม่นับ ไม่ใช้ใน WSPR และ FST4W ส่วน Watchdog ของ Tx ยังทำงานเหมือนเดิม (ไม่เคย = ปิด ซึ่งเป็นค่าเริ่มต้น)</translation>
     </message>
 </context>
 <context>
@@ -23153,6 +23153,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>QSO บางรายการทำโดย %1 แต่บัญชีที่ตั้งไว้ตอนนี้เป็นของ %2 ต้องการส่งต่อไปหรือไม่?</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>เปิดใช้ TX</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30530,6 +30534,41 @@ The damaged file is kept as:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Not found on QRZ.com</source>
         <translation>ไม่พบบน QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>การเข้าถึง HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>ผู้ใช้และรหัสผ่านของ HamQTH.com (ฟรี) ใช้เมื่อไม่ได้ตั้ง QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>การเข้าถึง HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>ชื่อ ที่อยู่ และโลเคเตอร์มาจาก HamQTH.com (บัญชีฟรี) ใช้เมื่อไม่ได้ตั้ง QRZ.com รหัสผ่านเก็บใน keychain ของระบบ ไม่เก็บในไฟล์การตั้งค่า</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>ชื่อผู้ใช้ของคุณบน HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>รหัสผ่าน HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>ผู้ใช้ว่างแล้วกด บันทึก: ลบการเข้าถึง HamQTH</translation>
     </message>
 </context>
 <context>

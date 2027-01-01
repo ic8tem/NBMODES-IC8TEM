@@ -1161,14 +1161,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>オペレーター不在で送信を停止するまで:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>NBMODES でマウスもキーボードも操作しないままこの分数が経過すると、進行中の QSO を完了し（長くても数分以内）、その後は「送信許可」を押すまで送信を停止します。Multi Answer、ハント、Wait and Pounce、自動 CQ にも適用されます。対象は NBMODES のウィンドウの操作だけです。この PC の他のプログラムの操作や、JTAlert や GridTracker からのコマンドは数えません。WSPR と FST4W では使用しません。送信ウオッチドッグはこれまでどおり動作します（しない = オフ、既定値）。</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>完全なスキャン結果と診断の詳細は「履歴ソース」を開いてください。</translation>
@@ -3526,6 +3518,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>Houndがオンのとき、Foxから応答がなければ、「送信許可」からこの時間が経つと送信を停止します。呼び出しを続けるには「送信許可」をもう一度押してください。送信ウォッチドッグは引き続き有効です。</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>オペレーター不在で送信を停止するまで:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>NBMODES でマウスもキーボードも操作しないままこの分数が経過すると、進行中の QSO を完了し（長くても数分以内）、その後は「送信許可」を押すまで送信を停止します。Multi Answer、ハント、Wait and Pounce、自動 CQ にも適用されます。対象は NBMODES のウィンドウの操作だけです。この PC の他のプログラムの操作や、JTAlert や GridTracker からのコマンドは数えません。WSPR と FST4W では使用しません。送信ウオッチドッグはこれまでどおり動作します（しない = オフ、既定値）。</translation>
     </message>
 </context>
 <context>
@@ -24321,6 +24321,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>これらの QSO の一部は %1 が行ったものですが、現在設定されているアカウントは %2 のものです。それでも送信しますか？</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>送信許可</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32035,6 +32039,41 @@ The damaged file is kept as:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
         <translation>E-mail</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH へのアクセス…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>HamQTH.com(無料)のユーザーとパスワード。QRZ.com が設定されていない場合に使用</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH へのアクセス</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>名前、住所、ロケーターは HamQTH.com(無料アカウント)から取得し、QRZ.com が設定されていない場合に使います。パスワードはシステムのキーチェーンに保存され、設定ファイルには残りません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>HamQTH でのあなたのユーザー名</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH のパスワード</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>ユーザーを空にして保存: HamQTH へのアクセスが削除されます。</translation>
     </message>
 </context>
 <context>

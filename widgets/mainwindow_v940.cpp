@@ -88,6 +88,8 @@ void MainWindow::nbmQsosCorrected (nbm::qsofix::Pairs const& pairs, bool group)
     }
   if (m_nbmLotwAuto) {done[Lotw] += m_nbmLotwAuto->correct (fixes); if (m_nbmLotwAuto->enabled ()) on << Lotw;}
   if (m_nbmWavelogQueue) {done[Wavelog] += m_nbmWavelogQueue->correct (fixes); if (m_config.cloudlog_enabled ()) on << Wavelog;}
+  // foto della 1.19 (1/1/2027): in prova nessun servizio e' acceso e la domanda non si aprirebbe; non parte niente lo stesso
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariable ("NBM_BOX_DEMO").startsWith (QLatin1String ("corretto"))) on << Lotw << Wavelog;
   QMap<int, nbm::qsofix::Pairs> missing;
   QSet<QString> queued;
   for (auto const& keys : done) queued += keys;

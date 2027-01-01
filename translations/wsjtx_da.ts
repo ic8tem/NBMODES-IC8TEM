@@ -1158,14 +1158,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>Stop Tx uden operatøren efter:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>Efter så mange minutter uden mus eller tastatur på NBMODES gøres den igangværende QSO færdig (højst få minutter), og derefter stopper udsendelsen, til du trykker på Aktiver Tx. Det gælder også Multi Answer, Jagt, Wait and Pounce og automatisk CQ. Kun NBMODES&apos; vinduer tæller: brug af andre programmer på denne pc eller kommandoer fra JTAlert og GridTracker tæller ikke. Bruges ikke i WSPR og FST4W. Tx watchdog virker som før (aldrig = fra, standard).</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Åbn Historikkilder for den fulde scanningsrapport og diagnostiske detaljer.</translation>
@@ -3523,6 +3515,14 @@ Aldrig under en udsendelse, efter en CAT-fejl eller et nedbrud, eller mens NBMOD
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>Med Hound slået til stopper Tx efter denne tid, regnet fra «Aktiver Tx», hvis Fox ikke svarer. Tryk på «Aktiver Tx» igen for at blive ved med at kalde. Tx vagthunden gælder stadig.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Stop Tx uden operatøren efter:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Efter så mange minutter uden mus eller tastatur på NBMODES gøres den igangværende QSO færdig (højst få minutter), og derefter stopper udsendelsen, til du trykker på Aktiver Tx. Det gælder også Multi Answer, Jagt, Wait and Pounce og automatisk CQ. Kun NBMODES&apos; vinduer tæller: brug af andre programmer på denne pc eller kommandoer fra JTAlert og GridTracker tæller ikke. Bruges ikke i WSPR og FST4W. Tx watchdog virker som før (aldrig = fra, standard).</translation>
     </message>
 </context>
 <context>
@@ -24448,6 +24448,10 @@ Hvis den forkerte version allerede er online, så slet den først manuelt på we
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>Nogle af disse QSO&apos;er blev kørt af %1, men de konti, der er indstillet nu, tilhører %2. Send dem alligevel?</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Aktiver Tx</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32166,6 +32170,41 @@ Den beskadigede fil er gemt som:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
         <translation>E-mail</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH-adgang…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Bruger og adgangskode til HamQTH.com (gratis), bruges når QRZ.com ikke er sat op</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH-adgang</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Navn, adresse og lokator kommer fra HamQTH.com (gratis konto), bruges når QRZ.com ikke er sat op. Adgangskoden gemmes i systemets nøglering, aldrig i indstillingsfilen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>dit brugernavn på HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH-adgangskode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Tom bruger og Gem: HamQTH-adgangen fjernes.</translation>
     </message>
 </context>
 <context>

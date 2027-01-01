@@ -1121,14 +1121,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>Peata Tx ilma operaatorita pärast:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>Kui NBMODES-is pole nii mitu minutit hiirt ega klaviatuuri kasutatud, viiakse käimasolev QSO lõpule (hiljemalt mõne minuti jooksul) ja saatmine peatub, kuni vajutad Luba Tx. See kehtib ka Multi Answeri, Jahi, Wait and Pounce&apos;i ja automaatse CQ kohta. Arvesse lähevad ainult NBMODES-i aknad: teiste programmide kasutamine selles arvutis ning JTAlerti ja GridTrackeri käsud ei loe. WSPR-is ja FST4W-s ei kasutata. Tx valvetaimer töötab nagu varem (mitte kunagi = väljas, vaikimisi).</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Täieliku skannimisaruande ja diagnostika üksikasjade jaoks ava Ajaloo allikad.</translation>
@@ -3489,6 +3481,14 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>Kui Hound on sees ja Fox ei vasta, peatub Tx selle aja möödudes, arvates nupust «Luba Tx». Kutsumise jätkamiseks vajuta uuesti «Luba Tx». Tx valvetaimer kehtib endiselt.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Peata Tx ilma operaatorita pärast:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Kui NBMODES-is pole nii mitu minutit hiirt ega klaviatuuri kasutatud, viiakse käimasolev QSO lõpule (hiljemalt mõne minuti jooksul) ja saatmine peatub, kuni vajutad Luba Tx. See kehtib ka Multi Answeri, Jahi, Wait and Pounce&apos;i ja automaatse CQ kohta. Arvesse lähevad ainult NBMODES-i aknad: teiste programmide kasutamine selles arvutis ning JTAlerti ja GridTrackeri käsud ei loe. WSPR-is ja FST4W-s ei kasutata. Tx valvetaimer töötab nagu varem (mitte kunagi = väljas, vaikimisi).</translation>
     </message>
 </context>
 <context>
@@ -23285,6 +23285,10 @@ Kui vale versioon on juba veebis, kustutage see enne saidil käsitsi: muidu jä�
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>Osa neist QSO-dest pidas %1, kuid praegu seatud kontod kuuluvad kutsungile %2. Kas saata need ikkagi?</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Luba Tx</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30899,6 +30903,41 @@ Kahjustatud fail on säilitatud nimega:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
         <translation>E-post</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH ligipääs…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>HamQTH.com kasutaja ja parool (tasuta), kasutatakse siis, kui QRZ.com pole seadistatud</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH ligipääs</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Nimi, aadress ja lokaator tulevad HamQTH.com-ist (tasuta konto), kasutatakse siis, kui QRZ.com pole seadistatud. Parooli hoitakse süsteemi võtmehoidjas, mitte kunagi seadete failis.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>sinu kasutajanimi HamQTH-s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH parool</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Tühi kasutaja ja Salvesta: HamQTH ligipääs eemaldatakse.</translation>
     </message>
 </context>
 <context>

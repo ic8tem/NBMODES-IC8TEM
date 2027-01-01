@@ -1138,14 +1138,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>Atura la TX sense l&apos;operador després de:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>Després d&apos;aquests minuts sense ratolí ni teclat a NBMODES, s&apos;acaba el QSO en curs (en pocs minuts com a màxim) i la transmissió s&apos;atura fins que premeu Activa TX. També s&apos;aplica a Multi Answer, la Cacera, Wait and Pounce i el CQ automàtic. Només compten les finestres de NBMODES: fer servir altres programes en aquest PC, o les ordres de JTAlert i GridTracker, no compta. No s&apos;utilitza en WSPR ni FST4W. El temporitzador de TX continua funcionant com abans (mai = desactivat, per defecte).</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Obre Fonts de l&apos;historial per veure l&apos;informe complet de la lectura i els detalls de diagnòstic.</translation>
@@ -3490,6 +3482,14 @@ Mai durant una transmissió, després d'un error CAT o una fallada, ni mentre NB
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>Amb Hound activat, si la Fox no respon, la TX s&apos;atura passat aquest temps, comptat des d&apos;«Activa TX». Prem «Activa TX» un altre cop per continuar cridant. La seguretat de TX continua vigent.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Atura la TX sense l&apos;operador després de:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Després d&apos;aquests minuts sense ratolí ni teclat a NBMODES, s&apos;acaba el QSO en curs (en pocs minuts com a màxim) i la transmissió s&apos;atura fins que premeu Activa TX. També s&apos;aplica a Multi Answer, la Cacera, Wait and Pounce i el CQ automàtic. Només compten les finestres de NBMODES: fer servir altres programes en aquest PC, o les ordres de JTAlert i GridTracker, no compta. No s&apos;utilitza en WSPR ni FST4W. El temporitzador de TX continua funcionant com abans (mai = desactivat, per defecte).</translation>
     </message>
 </context>
 <context>
@@ -23662,6 +23662,10 @@ Si la versió incorrecta ja és en línia, primer esborreu-la a mà al lloc web:
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>Alguns d&apos;aquests QSO els va fer %1, però els comptes configurats ara són els de %2. Voleu enviar-los igualment?</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Activa TX</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31316,6 +31320,41 @@ El fitxer malmès es conserva com a:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
         <translation>Correu electrònic</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>Accés a HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Usuari i contrasenya de HamQTH.com (gratuït), usats quan QRZ.com no està configurat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>Accés a HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>El nom, l'adreça i el locator vénen de HamQTH.com (compte gratuït), usat quan QRZ.com no està configurat. La contrasenya es guarda al clauer del sistema, mai al fitxer de configuració.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>el teu nom d'usuari a HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>contrasenya de HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Usuari buit i Desa: s'elimina l'accés a HamQTH.</translation>
     </message>
 </context>
 <context>

@@ -8545,7 +8545,7 @@ void Configuration::impl::on_CTY_download_button_clicked (bool /*clicked*/)
 
 void Configuration::impl::set_CTY_DAT_version(QString const& version)
 {
-  ui_->CTY_file_label->setText(QString{"CTY File Version: %1"}.arg(version));
+  ui_->CTY_file_label->setText (QCoreApplication::translate ("configuration_dialog", "CTY File Version: ") + version);
 }
 
 void Configuration::impl::error_during_CTY_download (QString const& reason)
@@ -8559,7 +8559,7 @@ void Configuration::impl::after_CTY_downloaded ()
   ui_->CTY_download_button->setEnabled (true);
   if (logbook_) {
     logbook_->rescan ();
-    ui_->CTY_file_label->setText(QString{"CTY File Version: %1"}.arg(logbook_->cty_version()));
+    ui_->CTY_file_label->setText (QCoreApplication::translate ("configuration_dialog", "CTY File Version: ") + logbook_->cty_version ());
   }
 }
 
@@ -8651,9 +8651,9 @@ void Configuration::impl::read_CALL3_version ()
         call3file.close();
     }
   if (text.contains("// Version:")) {
-    ui_->CALL3_file_label->setText("CALL3 File Version:" + text.mid(11,30));
+    ui_->CALL3_file_label->setText (QCoreApplication::translate ("configuration_dialog", "CALL3 File Version:") + text.mid(11,30));
   } else {
-    ui_->CALL3_file_label->setText("CALL3 File Version: not available");
+    ui_->CALL3_file_label->setText (QCoreApplication::translate ("configuration_dialog", "CALL3 File Version:") + QStringLiteral (" –"));
   }
 }
 

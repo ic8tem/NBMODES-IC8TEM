@@ -1116,14 +1116,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>Ustavi TX brez operaterja po:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>Po toliko minutah brez miške ali tipkovnice v NBMODES se tekoči QSO dokonča (največ v nekaj minutah), nato se oddajanje ustavi, dokler ne pritisnete Omogoči TX. Velja tudi za Multi Answer, Lov, Wait and Pounce in samodejni CQ. Štejejo samo okna NBMODES: uporaba drugih programov na tem računalniku ali ukazi iz JTAlert in GridTracker ne štejejo. Ne uporablja se v WSPR in FST4W. Varovalni časovnik TX deluje kot prej (nikoli = izklopljen, privzeto).</translation>
-    </message>
-    <message>
         <source>native CAT</source>
         <translation>lastni CAT</translation>
     </message>
@@ -3521,6 +3513,14 @@ TCI-client1 in TCI-client2 si zapomnita vsak svoj naslov.</translation>
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>Ko je Hound vklopljen in Fox ne odgovori, se TX ustavi po tem času, šteto od «Omogoči TX». Za nadaljevanje klicanja znova pritisnite «Omogoči TX». Nadzorni časovnik TX še vedno velja.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Ustavi TX brez operaterja po:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Po toliko minutah brez miške ali tipkovnice v NBMODES se tekoči QSO dokonča (največ v nekaj minutah), nato se oddajanje ustavi, dokler ne pritisnete Omogoči TX. Velja tudi za Multi Answer, Lov, Wait and Pounce in samodejni CQ. Štejejo samo okna NBMODES: uporaba drugih programov na tem računalniku ali ukazi iz JTAlert in GridTracker ne štejejo. Ne uporablja se v WSPR in FST4W. Varovalni časovnik TX deluje kot prej (nikoli = izklopljen, privzeto).</translation>
     </message>
 </context>
 <context>
@@ -30217,6 +30217,41 @@ Poškodovana datoteka je shranjena kot:
         <source>Remove access</source>
         <translation>Odstrani dostop</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>Dostop do HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Uporabnik in geslo HamQTH.com (brezplačno), uporabi se, kadar QRZ.com ni nastavljen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>Dostop do HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Ime, naslov in lokator prihajajo s HamQTH.com (brezplačen račun), ki se uporabi, kadar QRZ.com ni nastavljen. Geslo je v sistemski shrambi ključev, nikoli v datoteki nastavitev.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>vaše uporabniško ime na HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>Geslo HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Prazen uporabnik in Shrani: dostop do HamQTH se odstrani.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ClusterClient</name>
@@ -41169,6 +41204,10 @@ NBMODES se zdaj zapre: znova ga odprite in vse bo tam.</translation>
     <message>
         <source>Settings of the past days…</source>
         <translation>Nastavitve preteklih dni…</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Omogoči TX</translation>
     </message>
 </context>
 <context>

@@ -1113,14 +1113,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>Hentikan Tx tanpa operator setelah:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>Setelah sekian menit tanpa mouse atau keyboard di NBMODES, QSO yang sedang berjalan diselesaikan (paling lama beberapa menit), lalu pancaran berhenti sampai Anda menekan Aktifkan Tx. Ini juga berlaku untuk Multi Answer, Buru, Wait and Pounce, dan CQ otomatis. Hanya jendela NBMODES yang dihitung: penggunaan program lain di PC ini, atau perintah dari JTAlert dan GridTracker, tidak dihitung. Tidak digunakan pada WSPR dan FST4W. Watchdog Tx tetap bekerja seperti sebelumnya (tidak pernah = mati, bawaan).</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Buka Sumber riwayat untuk laporan pemindaian lengkap dan detail diagnostik.</translation>
@@ -3522,6 +3514,14 @@ Tidak pernah selama pemancaran, setelah kesalahan CAT atau crash, atau saat NBMO
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>Dengan Hound aktif, jika Fox tidak menjawab, Tx berhenti setelah waktu ini, dihitung dari «Aktifkan Tx». Tekan «Aktifkan Tx» lagi untuk terus memanggil. Watchdog Tx tetap berlaku.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Hentikan Tx tanpa operator setelah:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Setelah sekian menit tanpa mouse atau keyboard di NBMODES, QSO yang sedang berjalan diselesaikan (paling lama beberapa menit), lalu pancaran berhenti sampai Anda menekan Aktifkan Tx. Ini juga berlaku untuk Multi Answer, Buru, Wait and Pounce, dan CQ otomatis. Hanya jendela NBMODES yang dihitung: penggunaan program lain di PC ini, atau perintah dari JTAlert dan GridTracker, tidak dihitung. Tidak digunakan pada WSPR dan FST4W. Watchdog Tx tetap bekerja seperti sebelumnya (tidak pernah = mati, bawaan).</translation>
     </message>
 </context>
 <context>
@@ -23153,6 +23153,10 @@ Jika versi yang salah sudah daring, hapus dulu secara manual di situsnya: jika t
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>Sebagian QSO ini dibuat oleh %1, tetapi akun yang diatur sekarang milik %2. Tetap kirim?</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Aktifkan Tx</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30530,6 +30534,41 @@ File yang rusak disimpan sebagai:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Not found on QRZ.com</source>
         <translation>Tidak ditemukan di QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>Akses HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Pengguna dan kata sandi HamQTH.com (gratis), dipakai saat QRZ.com belum diatur</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>Akses HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Nama, alamat, dan lokator berasal dari HamQTH.com (akun gratis), dipakai saat QRZ.com belum diatur. Kata sandi disimpan di keychain sistem, tidak pernah di file pengaturan.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>nama pengguna Anda di HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>Kata sandi HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Pengguna kosong lalu Simpan: akses HamQTH dihapus.</translation>
     </message>
 </context>
 <context>

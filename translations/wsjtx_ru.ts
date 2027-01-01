@@ -1141,14 +1141,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>Остановить TX без оператора через:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>Если столько минут в NBMODES не использовались мышь и клавиатура, текущая QSO завершается (не дольше нескольких минут), после чего передача останавливается, пока вы не нажмёте «Разреш. TX». Это действует и для Multi Answer, Охоты, Wait and Pounce и автоматического CQ. Учитываются только окна NBMODES: работа в других программах на этом ПК и команды от JTAlert и GridTracker не учитываются. Не используется в WSPR и FST4W. Сторожевой таймер TX работает как прежде (никогда = выключен, по умолчанию).</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Откройте «Источники истории», чтобы увидеть полный отчёт о чтении и подробности.</translation>
@@ -3493,6 +3485,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>При включённом Hound, если Fox не отвечает, передача останавливается через это время, считая от «Разреш. TX». Нажмите «Разреш. TX» ещё раз, чтобы продолжить вызов. Сторожевой таймер передачи продолжает действовать.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Остановить TX без оператора через:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Если столько минут в NBMODES не использовались мышь и клавиатура, текущая QSO завершается (не дольше нескольких минут), после чего передача останавливается, пока вы не нажмёте «Разреш. TX». Это действует и для Multi Answer, Охоты, Wait and Pounce и автоматического CQ. Учитываются только окна NBMODES: работа в других программах на этом ПК и команды от JTAlert и GridTracker не учитываются. Не используется в WSPR и FST4W. Сторожевой таймер TX работает как прежде (никогда = выключен, по умолчанию).</translation>
     </message>
 </context>
 <context>
@@ -23500,6 +23500,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>Некоторые из этих QSO проведены позывным %1, но сейчас настроены учётные записи %2. Всё равно отправить?</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Разреш. TX</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31075,6 +31079,41 @@ The damaged file is kept as:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
         <translation>E-mail</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>Доступ к HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Пользователь и пароль HamQTH.com (бесплатно), используются, когда QRZ.com не настроен</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>Доступ к HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Имя, адрес и локатор берутся из HamQTH.com (бесплатная учётная запись), когда QRZ.com не настроен. Пароль хранится в системном хранилище ключей, никогда в файле настроек.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>ваше имя пользователя на HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>пароль HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Пустой пользователь и Сохранить: доступ к HamQTH удаляется.</translation>
     </message>
 </context>
 <context>

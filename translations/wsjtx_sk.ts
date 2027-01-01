@@ -1115,14 +1115,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>Zastaviť TX bez operátora po:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>Po tomto počte minút bez myši alebo klávesnice v NBMODES sa prebiehajúce QSO dokončí (najviac do niekoľkých minút), potom sa vysielanie zastaví, kým nestlačíte Povoliť TX. Platí to aj pre Multi Answer, Hunt, Wait and Pounce a automatické CQ. Počítajú sa len okná NBMODES: používanie iných programov na tomto PC ani príkazy z JTAlert a GridTracker sa nepočítajú. Nepoužíva sa vo WSPR a FST4W. Watchdog Tx funguje ako doteraz (nikdy = vypnutý, predvolené).</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Úplnú správu o skenovaní a diagnostiku otvoríte cez Zdroje histórie.</translation>
@@ -3524,6 +3516,14 @@ Nikdy počas vysielania, po chybe CAT alebo páde, ani keď NBMODES zdieľa rád
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>So zapnutým Hound sa vysielanie zastaví po tomto čase od «Povoliť TX», ak Fox neodpovie. Ďalším stlačením «Povoliť TX» voláte ďalej. Strážca vysielania platí aj naďalej.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Zastaviť TX bez operátora po:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Po tomto počte minút bez myši alebo klávesnice v NBMODES sa prebiehajúce QSO dokončí (najviac do niekoľkých minút), potom sa vysielanie zastaví, kým nestlačíte Povoliť TX. Platí to aj pre Multi Answer, Hunt, Wait and Pounce a automatické CQ. Počítajú sa len okná NBMODES: používanie iných programov na tomto PC ani príkazy z JTAlert a GridTracker sa nepočítajú. Nepoužíva sa vo WSPR a FST4W. Watchdog Tx funguje ako doteraz (nikdy = vypnutý, predvolené).</translation>
     </message>
 </context>
 <context>
@@ -23159,6 +23159,10 @@ Ak je chybná verzia už online, najprv ju na webe ručne vymažte: inak tam zos
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>Niektoré z týchto QSO urobil %1, ale teraz nastavené účty patria %2. Napriek tomu ich odoslať?</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Povoliť TX</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30536,6 +30540,41 @@ Poškodený súbor je uložený ako:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Not found on QRZ.com</source>
         <translation>Nenájdené na QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>Prístup na HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Používateľ a heslo HamQTH.com (zadarmo), použité, keď QRZ.com nie je nastavené</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>Prístup na HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Meno, adresa a lokátor pochádzajú z HamQTH.com (bezplatný účet), použité, keď QRZ.com nie je nastavené. Heslo sa uchováva v systémovej kľúčenke, nikdy v súbore nastavení.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>vaše používateľské meno na HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>heslo HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Prázdny používateľ a Uložiť: prístup na HamQTH sa odstráni.</translation>
     </message>
 </context>
 <context>

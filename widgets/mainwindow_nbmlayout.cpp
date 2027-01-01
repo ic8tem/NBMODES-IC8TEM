@@ -6305,6 +6305,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                                                                        + me + QStringLiteral (" VE3/DL1ABCD/P -12")},
                                                           me, m_mode, m_config.DXCC (), m_logBook, m_currentBandPeriod, m_config.ppfx ());
             }
+          // foto della 1.19 (1/1/2027): righe coi segni: a priori senza elenco PSK Reporter (938), ricevitore SDR e tutti e due (771)
+          QStringList const marked {QStringLiteral ("  700 ~  %1 VE3/DL1ABCD/P -12  ? a2 [?]").arg (me), QStringLiteral ("  900 ~  CQ DX UA0ABC PO02 [S]"),
+                                    QStringLiteral (" 1100 ~  CQ 3D2AG RH91 [S]"), QStringLiteral (" 1100 ~  CQ 3D2AG RH91")};
+          for (auto const& row : marked)
+            {
+              ui->decodedTextBrowser->setNbmHeldRow (row.endsWith (QLatin1String ("[?]")) ? 1 : 0);
+              ui->decodedTextBrowser->displayDecodedText (DecodedText {QStringLiteral ("121000 -15  0.1 ") + row.mid (1)}, me, m_mode, m_config.DXCC (), m_logBook,
+                                                          m_currentBandPeriod, m_config.ppfx ());
+              ui->decodedTextBrowser->setNbmHeldRow (0);
+            }
         });
     // IC8TEM-Claude (19/12, voce 533, IK0NHT: «Attivita' di banda non scrive piu' le decodifiche», FT8 su 80 m): solo per
     // le prove (NBM_TEST_GUI + NBM_FLOOD_DEMO=<periodi>): ogni 250 ms un periodo FT8 finto da 45 righe per le stesse

@@ -1149,14 +1149,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>无人操作时停止发射，等待时间:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>如果在这么多分钟内未在 NBMODES 上使用鼠标或键盘，正在进行的 QSO 会先完成（最多几分钟内），然后停止发射，直到您按“启用发射”。这同样适用于 Multi Answer、猎取、Wait and Pounce 和自动 CQ。只计算 NBMODES 的窗口：在本机使用其他程序，或来自 JTAlert 和 GridTracker 的命令，均不计算。WSPR 和 FST4W 中不使用。发射监管计时器照常工作（从不 = 关闭，默认）。</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>打开&quot;历史来源&quot;可查看完整的扫描报告和诊断详情.</translation>
@@ -3506,6 +3498,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>Hound 开启时，如果 Fox 没有应答，从“启用发射”算起，到此时间后停止发射。再按一次“启用发射”可继续呼叫。发射监管计时器仍然有效。</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>无人操作时停止发射，等待时间:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>如果在这么多分钟内未在 NBMODES 上使用鼠标或键盘，正在进行的 QSO 会先完成（最多几分钟内），然后停止发射，直到您按“启用发射”。这同样适用于 Multi Answer、猎取、Wait and Pounce 和自动 CQ。只计算 NBMODES 的窗口：在本机使用其他程序，或来自 JTAlert 和 GridTracker 的命令，均不计算。WSPR 和 FST4W 中不使用。发射监管计时器照常工作（从不 = 关闭，默认）。</translation>
     </message>
 </context>
 <context>
@@ -24227,6 +24227,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>其中一些 QSO 由 %1 完成，但当前设置的账户属于 %2。仍要发送吗？</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>启用发射</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31894,6 +31898,41 @@ The damaged file is kept as:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
         <translation>电子邮件</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH 访问…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>HamQTH.com（免费）的用户名和密码，在未配置 QRZ.com 时使用</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH 访问</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>姓名、地址和网格来自 HamQTH.com（免费账户），在未配置 QRZ.com 时使用。密码保存在系统钥匙串中，绝不保存在设置文件中。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>您在 HamQTH 上的用户名</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH 密码</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>用户留空并保存：将删除 HamQTH 访问。</translation>
     </message>
 </context>
 <context>

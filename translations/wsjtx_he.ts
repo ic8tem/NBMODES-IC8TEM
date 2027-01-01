@@ -1114,14 +1114,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>עצור Tx ללא המפעיל לאחר:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>לאחר מספר דקות זה ללא עכבר או מקלדת ב-NBMODES, ה-QSO הנוכחי מסתיים (תוך דקות ספורות לכל היותר), ואז השידור נעצר עד שתלחץ על «אפשר Tx». זה חל גם על Multi Answer, על הציד, על Wait and Pounce ועל CQ אוטומטי. רק החלונות של NBMODES נחשבים: שימוש בתוכנות אחרות במחשב זה, או פקודות מ-JTAlert ומ-GridTracker, אינם נחשבים. לא בשימוש ב-WSPR וב-FST4W. ה-Watchdog של Tx ממשיך לפעול כמקודם (לעולם לא = כבוי, ברירת מחדל).</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>פתח את מקורות ההיסטוריה לדוח הסריקה המלא ולפרטי האבחון.</translation>
@@ -3523,6 +3515,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>כאשר Hound פועל ו-Fox אינו עונה, השידור נעצר לאחר זמן זה, הנמדד מלחיצה על «אפשר Tx». לחצו שוב על «אפשר Tx» כדי להמשיך לקרוא. טיימר ההשגחה של השידור עדיין בתוקף.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>עצור Tx ללא המפעיל לאחר:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>לאחר מספר דקות זה ללא עכבר או מקלדת ב-NBMODES, ה-QSO הנוכחי מסתיים (תוך דקות ספורות לכל היותר), ואז השידור נעצר עד שתלחץ על «אפשר Tx». זה חל גם על Multi Answer, על הציד, על Wait and Pounce ועל CQ אוטומטי. רק החלונות של NBMODES נחשבים: שימוש בתוכנות אחרות במחשב זה, או פקודות מ-JTAlert ומ-GridTracker, אינם נחשבים. לא בשימוש ב-WSPR וב-FST4W. ה-Watchdog של Tx ממשיך לפעול כמקודם (לעולם לא = כבוי, ברירת מחדל).</translation>
     </message>
 </context>
 <context>
@@ -23156,6 +23156,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>חלק מה-QSO האלה בוצעו על ידי %1, אך החשבונות המוגדרים כעת שייכים ל-%2. לשלוח אותם בכל זאת?</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>אפשר Tx</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30533,6 +30537,41 @@ The damaged file is kept as:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Not found on QRZ.com</source>
         <translation>לא נמצא ב-QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>גישה ל-HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>משתמש וסיסמה של HamQTH.com (חינם), בשימוש כאשר QRZ.com אינו מוגדר</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>גישה ל-HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>שם, כתובת ולוקטור מגיעים מ-HamQTH.com (חשבון חינם), בשימוש כאשר QRZ.com אינו מוגדר. הסיסמה נשמרת במחסן המפתחות של המערכת, לעולם לא בקובץ ההגדרות.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>שם המשתמש שלך ב-HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>סיסמת HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>משתמש ריק ושמירה: הגישה ל-HamQTH מוסרת.</translation>
     </message>
 </context>
 <context>

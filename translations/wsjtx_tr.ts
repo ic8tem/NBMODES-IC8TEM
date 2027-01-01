@@ -1119,14 +1119,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>Operatör yokken Tx&apos;i şu süreden sonra durdur:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>NBMODES üzerinde bu kadar dakika fare veya klavye kullanılmazsa, süren QSO tamamlanır (en fazla birkaç dakika içinde), ardından TX Etkinleştir&apos;e basana kadar gönderme durur. Multi Answer, Av, Wait and Pounce ve otomatik CQ için de geçerlidir. Yalnızca NBMODES pencereleri sayılır: bu bilgisayarda başka programlar kullanmak veya JTAlert ve GridTracker&apos;dan gelen komutlar sayılmaz. WSPR ve FST4W&apos;de kullanılmaz. Tx bekçi zamanlayıcısı eskisi gibi çalışır (asla = kapalı, varsayılan).</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Tam tarama raporu ve tanılama ayrıntıları için Geçmiş kaynakları&apos;nı açın.</translation>
@@ -3487,6 +3479,14 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>Hound açıkken Fox yanıt vermezse TX, «TX Etkinleştir» düğmesinden itibaren sayılan bu süre sonunda durur. Çağırmaya devam etmek için «TX Etkinleştir» düğmesine yeniden basın. TX bekçi zamanlayıcısı yine geçerlidir.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Operatör yokken Tx&apos;i şu süreden sonra durdur:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>NBMODES üzerinde bu kadar dakika fare veya klavye kullanılmazsa, süren QSO tamamlanır (en fazla birkaç dakika içinde), ardından TX Etkinleştir&apos;e basana kadar gönderme durur. Multi Answer, Av, Wait and Pounce ve otomatik CQ için de geçerlidir. Yalnızca NBMODES pencereleri sayılır: bu bilgisayarda başka programlar kullanmak veya JTAlert ve GridTracker&apos;dan gelen komutlar sayılmaz. WSPR ve FST4W&apos;de kullanılmaz. Tx bekçi zamanlayıcısı eskisi gibi çalışır (asla = kapalı, varsayılan).</translation>
     </message>
 </context>
 <context>
@@ -23279,6 +23279,10 @@ Yanlış sürüm zaten çevrimiçiyse önce sitede elle silin: yoksa orada kalı
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>Bu QSO&apos;ların bazıları %1 tarafından yapıldı, ancak şu anda ayarlı hesaplar %2 hesapları. Yine de gönderilsin mi?</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>TX Etkinleştir</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30868,6 +30872,41 @@ Bozuk dosya şu adla saklandı:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
         <translation>E-posta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH erişimi…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>HamQTH.com kullanıcı adı ve parolası (ücretsiz), QRZ.com yapılandırılmamışken kullanılır</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH erişimi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Ad, adres ve lokatör HamQTH.com'dan (ücretsiz hesap) gelir, QRZ.com yapılandırılmamışken kullanılır. Parola sistem anahtarlığında tutulur, asla ayar dosyasında değil.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>HamQTH'teki kullanıcı adınız</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH parolası</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Boş kullanıcı ve Kaydet: HamQTH erişimi kaldırılır.</translation>
     </message>
 </context>
 <context>

@@ -1122,14 +1122,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>Zaustavi TX bez operatera nakon:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>Nakon ovoliko minuta bez miša ili tipkovnice na NBMODES-u dovršava se QSO u tijeku (najviše za nekoliko minuta), a zatim se odašiljanje zaustavlja dok ne pritisnete Omogući TX. Vrijedi i za Multi Answer, Lov, Wait and Pounce i automatski CQ. Računaju se samo prozori NBMODES-a: korištenje drugih programa na ovom računalu ili naredbe iz JTAlert i GridTracker ne računaju se. Ne koristi se u WSPR i FST4W. Tx watchdog radi kao i prije (nikad = isključen, zadano).</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Otvorite Izvore povijesti za potpuno izvješće o skeniranju i dijagnostičke pojedinosti.</translation>
@@ -3488,6 +3480,14 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>Kad je Hound uključen, a Fox ne odgovori, TX staje nakon ovog vremena, računajući od «Omogući TX». Ponovno pritisni «Omogući TX» za nastavak pozivanja. TX nadzorni mjerač i dalje vrijedi.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Zaustavi TX bez operatera nakon:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Nakon ovoliko minuta bez miša ili tipkovnice na NBMODES-u dovršava se QSO u tijeku (najviše za nekoliko minuta), a zatim se odašiljanje zaustavlja dok ne pritisnete Omogući TX. Vrijedi i za Multi Answer, Lov, Wait and Pounce i automatski CQ. Računaju se samo prozori NBMODES-a: korištenje drugih programa na ovom računalu ili naredbe iz JTAlert i GridTracker ne računaju se. Ne koristi se u WSPR i FST4W. Tx watchdog radi kao i prije (nikad = isključen, zadano).</translation>
     </message>
 </context>
 <context>
@@ -23288,6 +23288,10 @@ Ako je pogrešna verzija već na mreži, najprije je ručno izbrišite na strani
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>Neke od ovih QSO-a odradio je %1, ali sada postavljeni računi pripadaju %2. Svejedno ih poslati?</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Omogući TX</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30890,6 +30894,41 @@ Oštećena datoteka sačuvana je kao:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
         <translation>E-pošta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>Pristup HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Korisnik i lozinka HamQTH.com (besplatno), koriste se kad QRZ.com nije konfiguriran</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>Pristup HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Ime, adresa i lokator dolaze s HamQTH.com (besplatan račun), koristi se kad QRZ.com nije konfiguriran. Lozinka se čuva u sistemskom spremniku ključeva, nikad u datoteci postavki.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>vaše korisničko ime na HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH lozinka</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Prazan korisnik i Spremi: pristup HamQTH se uklanja.</translation>
     </message>
 </context>
 <context>

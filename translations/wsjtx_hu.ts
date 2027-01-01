@@ -1137,14 +1137,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>TX leállítása kezelő nélkül ennyi után:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>Ha ennyi percig nem használják az egeret vagy a billentyűzetet az NBMODES-ban, a folyamatban lévő QSO befejeződik (legfeljebb néhány percen belül), majd az adás leáll, amíg meg nem nyomja a TX engedélyezése gombot. Ez a Multi Answer, a Vadászat, a Wait and Pounce és az automatikus CQ esetén is érvényes. Csak az NBMODES ablakai számítanak: más programok használata ezen a PC-n, illetve a JTAlert és a GridTracker parancsai nem. WSPR és FST4W módban nem használatos. A Tx watchdog a korábbiak szerint működik (soha = kikapcsolva, alapértelmezett).</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>A teljes beolvasási jelentésért és a hibarészletekért nyissa meg az Előzmény-források ablakot.</translation>
@@ -3465,6 +3457,14 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>Bekapcsolt Hound mellett, ha a Fox nem válaszol, a TX a «TX engedélyezése» gombtól számított ennyi idő után leáll. A hívás folytatásához nyomd meg újra a «TX engedélyezése» gombot. A Tx időfigyelő továbbra is érvényes.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>TX leállítása kezelő nélkül ennyi után:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Ha ennyi percig nem használják az egeret vagy a billentyűzetet az NBMODES-ban, a folyamatban lévő QSO befejeződik (legfeljebb néhány percen belül), majd az adás leáll, amíg meg nem nyomja a TX engedélyezése gombot. Ez a Multi Answer, a Vadászat, a Wait and Pounce és az automatikus CQ esetén is érvényes. Csak az NBMODES ablakai számítanak: más programok használata ezen a PC-n, illetve a JTAlert és a GridTracker parancsai nem. WSPR és FST4W módban nem használatos. A Tx watchdog a korábbiak szerint működik (soha = kikapcsolva, alapértelmezett).</translation>
     </message>
 </context>
 <context>
@@ -23479,6 +23479,10 @@ Ha a hibás változat már fent van, előbb törölje kézzel a webhelyen: kül�
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>E QSO-k közül néhányat %1 készített, de a most beállított fiókok %2 fiókjai. Mégis elküldi őket?</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>TX engedélyezése</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31036,6 +31040,41 @@ A sérült fájl ezen a néven maradt meg:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
         <translation>E-mail</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH hozzáférés…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>A HamQTH.com (ingyenes) felhasználóneve és jelszava, akkor használt, ha a QRZ.com nincs beállítva</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH hozzáférés</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>A név, a cím és a lokátor a HamQTH.com-ról jön (ingyenes fiók), akkor használt, ha a QRZ.com nincs beállítva. A jelszót a rendszer kulcstartója tárolja, soha nem a beállításfájl.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>az Ön felhasználóneve a HamQTH-n</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH jelszó</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Üres felhasználó és Mentés: a HamQTH hozzáférés törlődik.</translation>
     </message>
 </context>
 <context>

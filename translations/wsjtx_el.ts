@@ -1114,14 +1114,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>Διακοπή Tx χωρίς τον χειριστή μετά από:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>Μετά από τόσα λεπτά χωρίς ποντίκι ή πληκτρολόγιο στο NBMODES, ολοκληρώνεται το τρέχον QSO (το πολύ σε λίγα λεπτά) και η εκπομπή σταματά μέχρι να πατήσετε Ενεργοποίηση TX. Ισχύει και για Multi Answer, Κυνήγι, Wait and Pounce και αυτόματο CQ. Μετρούν μόνο τα παράθυρα του NBMODES: η χρήση άλλων προγραμμάτων σε αυτό το PC ή οι εντολές από JTAlert και GridTracker δεν μετρούν. Δεν χρησιμοποιείται σε WSPR και FST4W. Ο επιτηρητής Tx λειτουργεί όπως πριν (ποτέ = ανενεργός, προεπιλογή).</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Ανοίξτε τις Πηγές ιστορικού για την πλήρη αναφορά ανάγνωσης και τις διαγνωστικές λεπτομέρειες.</translation>
@@ -3523,6 +3515,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>Με ενεργό το Hound, αν η Fox δεν απαντήσει, η TX σταματά μετά από αυτόν τον χρόνο, από την «Ενεργοποίηση TX». Πατήστε ξανά «Ενεργοποίηση TX» για να συνεχίσετε να καλείτε. Ο επιτηρητής TX εξακολουθεί να ισχύει.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Διακοπή Tx χωρίς τον χειριστή μετά από:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Μετά από τόσα λεπτά χωρίς ποντίκι ή πληκτρολόγιο στο NBMODES, ολοκληρώνεται το τρέχον QSO (το πολύ σε λίγα λεπτά) και η εκπομπή σταματά μέχρι να πατήσετε Ενεργοποίηση TX. Ισχύει και για Multi Answer, Κυνήγι, Wait and Pounce και αυτόματο CQ. Μετρούν μόνο τα παράθυρα του NBMODES: η χρήση άλλων προγραμμάτων σε αυτό το PC ή οι εντολές από JTAlert και GridTracker δεν μετρούν. Δεν χρησιμοποιείται σε WSPR και FST4W. Ο επιτηρητής Tx λειτουργεί όπως πριν (ποτέ = ανενεργός, προεπιλογή).</translation>
     </message>
 </context>
 <context>
@@ -23156,6 +23156,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>Ορισμένα από αυτά τα QSO έγιναν από %1, αλλά οι λογαριασμοί που έχουν οριστεί τώρα είναι του %2. Αποστολή ούτως ή άλλως;</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Ενεργοποίηση TX</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30533,6 +30537,41 @@ The damaged file is kept as:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Not found on QRZ.com</source>
         <translation>Δεν βρέθηκε στο QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>Πρόσβαση HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Χρήστης και κωδικός του HamQTH.com (δωρεάν), χρησιμοποιείται όταν το QRZ.com δεν έχει ρυθμιστεί</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>Πρόσβαση HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Όνομα, διεύθυνση και locator προέρχονται από το HamQTH.com (δωρεάν λογαριασμός), όταν το QRZ.com δεν έχει ρυθμιστεί. Ο κωδικός φυλάσσεται στην κλειδοθήκη του συστήματος, ποτέ στο αρχείο ρυθμίσεων.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>το όνομα χρήστη σας στο HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>κωδικός HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Κενός χρήστης και Αποθήκευση: η πρόσβαση HamQTH αφαιρείται.</translation>
     </message>
 </context>
 <context>

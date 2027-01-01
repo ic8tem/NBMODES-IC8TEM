@@ -1115,14 +1115,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>Oprește Tx fără operator după:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>După atâtea minute fără mouse sau tastatură în NBMODES, QSO-ul în curs este încheiat (în cel mult câteva minute), apoi emisia se oprește până apeși Activează Tx. Se aplică și la Multi Answer, Vânează, Wait and Pounce și CQ automat. Contează doar ferestrele NBMODES: folosirea altor programe pe acest PC sau comenzile de la JTAlert și GridTracker nu contează. Nu se folosește în WSPR și FST4W. Watchdog Tx funcționează ca înainte (niciodată = oprit, implicit).</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Deschide Sursele de istoric pentru raportul complet al scanării și detalii de diagnostic.</translation>
@@ -3524,6 +3516,14 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>Cu Hound pornit, dacă Fox nu răspunde, Tx se oprește după acest timp, socotit de la «Activează Tx». Apasă din nou «Activează Tx» pentru a continua apelarea. Watchdog-ul Tx rămâne valabil.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Oprește Tx fără operator după:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>După atâtea minute fără mouse sau tastatură în NBMODES, QSO-ul în curs este încheiat (în cel mult câteva minute), apoi emisia se oprește până apeși Activează Tx. Se aplică și la Multi Answer, Vânează, Wait and Pounce și CQ automat. Contează doar ferestrele NBMODES: folosirea altor programe pe acest PC sau comenzile de la JTAlert și GridTracker nu contează. Nu se folosește în WSPR și FST4W. Watchdog Tx funcționează ca înainte (niciodată = oprit, implicit).</translation>
     </message>
 </context>
 <context>
@@ -23159,6 +23159,10 @@ Dacă versiunea greșită este deja online, ștergeți-o întâi manual pe site:
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>Unele dintre aceste QSO-uri au fost făcute de %1, dar conturile setate acum sunt ale lui %2. Le trimiteți oricum?</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Activează Tx</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30536,6 +30540,41 @@ Fișierul deteriorat este păstrat ca:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Not found on QRZ.com</source>
         <translation>Negăsit pe QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>Acces HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Utilizatorul și parola HamQTH.com (gratuit), folosite când QRZ.com nu e configurat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>Acces HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Numele, adresa și locatorul vin de la HamQTH.com (cont gratuit), folosit când QRZ.com nu e configurat. Parola se păstrează în portchei-ul sistemului, niciodată în fișierul de setări.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>numele tău de utilizator pe HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>Parola HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Utilizator gol și Salvare: accesul HamQTH este eliminat.</translation>
     </message>
 </context>
 <context>

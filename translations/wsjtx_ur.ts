@@ -1114,14 +1114,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>آپریٹر کے بغیر Tx اس کے بعد روکیں:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>NBMODES پر اتنے منٹ تک ماؤس یا کی بورڈ استعمال نہ ہو تو جاری QSO مکمل کیا جاتا ہے (زیادہ سے زیادہ چند منٹ میں)، پھر ترسیل رک جاتی ہے جب تک آپ TX فعال کریں نہ دبائیں۔ یہ Multi Answer، Hunt، Wait and Pounce اور خودکار CQ پر بھی لاگو ہوتا ہے۔ صرف NBMODES کی ونڈوز شمار ہوتی ہیں: اس PC پر دوسرے پروگرام استعمال کرنا یا JTAlert اور GridTracker کی کمانڈز شمار نہیں ہوتیں۔ WSPR اور FST4W میں استعمال نہیں ہوتا۔ Tx واچ ڈاگ پہلے کی طرح کام کرتا ہے (کبھی نہیں = بند، طے شدہ)۔</translation>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>مکمل اسکین رپورٹ اور تشخیصی تفصیلات کے لیے History sources کھولیں۔</translation>
@@ -3523,6 +3515,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>جب Hound آن ہو اور Fox جواب نہ دے تو «TX فعال کریں» سے گنے گئے اس وقت کے بعد TX رک جاتا ہے۔ پکارنا جاری رکھنے کے لیے «TX فعال کریں» دوبارہ دبائیں۔ TX واچ ڈاگ پھر بھی لاگو رہتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>آپریٹر کے بغیر Tx اس کے بعد روکیں:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>NBMODES پر اتنے منٹ تک ماؤس یا کی بورڈ استعمال نہ ہو تو جاری QSO مکمل کیا جاتا ہے (زیادہ سے زیادہ چند منٹ میں)، پھر ترسیل رک جاتی ہے جب تک آپ TX فعال کریں نہ دبائیں۔ یہ Multi Answer، Hunt، Wait and Pounce اور خودکار CQ پر بھی لاگو ہوتا ہے۔ صرف NBMODES کی ونڈوز شمار ہوتی ہیں: اس PC پر دوسرے پروگرام استعمال کرنا یا JTAlert اور GridTracker کی کمانڈز شمار نہیں ہوتیں۔ WSPR اور FST4W میں استعمال نہیں ہوتا۔ Tx واچ ڈاگ پہلے کی طرح کام کرتا ہے (کبھی نہیں = بند، طے شدہ)۔</translation>
     </message>
 </context>
 <context>
@@ -23156,6 +23156,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
         <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
         <translation>ان میں سے کچھ QSO %1 نے کیے تھے، لیکن اس وقت مقرر اکاؤنٹس %2 کے ہیں۔ پھر بھی بھیجیں؟</translation>
     </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>TX فعال کریں</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30533,6 +30537,41 @@ The damaged file is kept as:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Not found on QRZ.com</source>
         <translation>QRZ.com پر نہیں ملا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH رسائی…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>HamQTH.com (مفت) کا صارف اور پاس ورڈ، QRZ.com سیٹ نہ ہو تو استعمال</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH رسائی</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>نام، پتا اور لوکیٹر HamQTH.com (مفت اکاؤنٹ) سے آتے ہیں، QRZ.com سیٹ نہ ہو تو۔ پاس ورڈ سسٹم keychain میں رکھا جاتا ہے، ترتیبات فائل میں کبھی نہیں۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>HamQTH پر آپ کا صارف نام</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH پاس ورڈ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>صارف خالی اور محفوظ کریں: HamQTH رسائی ہٹ جاتی ہے۔</translation>
     </message>
 </context>
 <context>

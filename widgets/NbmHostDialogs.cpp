@@ -65,11 +65,9 @@ namespace nbm
     {
       auto bar = new QFrame {parent};
       bar->setObjectName ("nbmGreyBar");
-      bar->setStyleSheet ("#nbmGreyBar { background: palette(window); border-top: 1px solid palette(mid); }");
-      bar->setAutoFillBackground (true);
-      auto pal = bar->palette ();
-      pal.setColor (QPalette::Window, pal.color (QPalette::Window).darker (108));
-      bar->setPalette (pal);
+      // IC8TEM-Claude (1/1/2027, foto della 1.19): col tema nero restava chiara: la tavolozza qui e' quella di Qt, non del tema.
+      // Una velatura sopra lo sfondo della finestra va bene con tutti i temi
+      bar->setStyleSheet ("#nbmGreyBar { background: rgba(128, 128, 128, 40); border-top: 1px solid rgba(128, 128, 128, 140); }");
       auto h = new QHBoxLayout {bar};
       h->setContentsMargins (16, 10, 16, 10);
       h->setSpacing (10);

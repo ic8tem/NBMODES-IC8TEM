@@ -1174,14 +1174,6 @@
 <context>
     <name>Configuration</name>
     <message>
-        <source>Stop Tx without the operator after:</source>
-        <translation>Ferma la TX senza operatore dopo:</translation>
-    </message>
-    <message>
-        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
-        <translation>Dopo questi minuti senza mouse o tastiera su NBMODES, il QSO in corso viene concluso (entro pochi minuti al massimo), poi la trasmissione si ferma finché non premi Abilita TX. Vale anche per Multi Answer, Caccia, Wait and Pounce e CQ automatico. Contano solo le finestre di NBMODES: l&apos;uso di altri programmi su questo PC, o i comandi di JTAlert e GridTracker, non conta. Non si usa in WSPR e FST4W. Il Tx watchdog continua a funzionare come prima (mai = spento, predefinito).</translation>
-    </message>
-    <message>
         <source>native CAT</source>
         <translation>CAT nativo</translation>
     </message>
@@ -3678,6 +3670,14 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
     <message>
         <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
         <translation>Con Hound acceso, se la Fox non risponde, la TX si ferma dopo questo tempo, contato da «Abilita TX». Premi di nuovo «Abilita TX» per continuare a chiamare. Il Tx watchdog vale comunque.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Ferma la TX senza operatore dopo:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Dopo questi minuti senza mouse o tastiera su NBMODES, il QSO in corso viene concluso (entro pochi minuti al massimo), poi la trasmissione si ferma finché non premi Abilita TX. Vale anche per Multi Answer, Caccia, Wait and Pounce e CQ automatico. Contano solo le finestre di NBMODES: l&apos;uso di altri programmi su questo PC, o i comandi di JTAlert e GridTracker, non conta. Non si usa in WSPR e FST4W. Il Tx watchdog continua a funzionare come prima (mai = spento, predefinito).</translation>
     </message>
 </context>
 <context>
@@ -32959,6 +32959,41 @@ Il file rovinato è conservato come:
         <source>Remove access</source>
         <translation>Togli accesso</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>Accesso HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Utente e password di HamQTH.com (gratuito), usato quando QRZ.com non è configurato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>Accesso HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Nome, indirizzo e locatore vengono da HamQTH.com (account gratuito), usato quando QRZ.com non è configurato. La password resta nel portachiavi del sistema, mai nel file delle impostazioni.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>il tuo nome utente su HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>password di HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Utente vuoto e Salva: l&apos;accesso a HamQTH viene tolto.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ClusterClient</name>
@@ -44166,6 +44201,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
     <message>
         <source>The Moon window with %1 ends in %2 min.</source>
         <translation>La finestra della Luna con %1 finisce fra %2 min.</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Abilita TX</translation>
     </message>
 </context>
 <context>

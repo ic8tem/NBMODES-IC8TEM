@@ -333,7 +333,7 @@ void MainWindow::nbmMenuTree ()
   auto const last10 = nbmLast10Actions ();   // voce 869
   place (ui->menuFile, {ui->actionOpen, ui->actionOpen_next_in_directory, ui->actionDecode_remaining_files_in_directory,
                         ui->menuSave->menuAction (), act ("nbmActSdrSource"), SEP,
-                        last10[0], last10[1], last10[2], SEP,
+                        last10[0], last10[1], last10[2], act ("nbmActDecodeHistory"), SEP,   // 1/1/2027: lo storico finiva sotto «Esci»
                         fileLog->menuAction (), fileLists->menuAction (), fileVerbose->menuAction (), SEP,
                         act ("nbmActImportSettings"), iniDays, act ("nbmActFullCopy"), act ("nbmActFullCopyRestore"), act ("nbmActGuidedReconfig"), ui->actionSettings, SEP,
                         ui->actionExit});
@@ -457,7 +457,7 @@ void MainWindow::nbmMenuTree ()
                         helpGuides->menuAction (), helpDl->menuAction (), SEP,
                         ui->actionKeyboard_shortcuts, ui->actionSpecial_mouse_commands,
                         ui->actionShort_list_of_add_on_prefixes_and_suffixes, SEP,
-                        act ("nbmActAdaptComputer"), act ("nbmActResources"), act ("nbmActUpdates"), act ("nbmActNotices"), act ("nbmActReport"), act ("nbmActSupportBundle"), act ("nbmActSplashAgain"), SEP,
+                        act ("nbmActAdaptComputer"), act ("nbmActResources"), act ("nbmActUpdates"), act ("nbmActNotices"), act ("nbmActReport"), act ("nbmActSupportBundle"), act ("nbmActStationCheck"), act ("nbmActNetsReset"), act ("nbmActSplashAgain"), SEP,
                         act ("nbmActGithub"), act ("nbmActKofi"), SEP,
                         ui->actionCopyright_Notice, ui->actionTrademark_Policy, SEP,
                         ui->actionAbout});
@@ -527,7 +527,7 @@ void MainWindow::nbmMenuTestHooks ()
           else LOG_INFO ("Prova NBM_ACTION_GRAB: voce non trovata " << act[0]);
         });
     }
-  // IC8TEM-Claude (1/1/2027, foto della 1.19): NBM_BOX_DEMO=<esci|attesa|decoder|limite>|<file.png> mostra un riquadro che in
+  // IC8TEM-Claude (1/1/2027, foto della 1.19): NBM_BOX_DEMO=<esci|attesa|decoder|limite|corretto>|<file.png> mostra un riquadro che in
   // prova non si apre da solo (voci 935, 929 e 927) e lo fotografa; «limite» e' un avviso nella finestra principale
   auto const box = qEnvironmentVariable ("NBM_BOX_DEMO").split (QLatin1Char ('|'));
   if (box.size () == 2)
@@ -535,7 +535,7 @@ void MainWindow::nbmMenuTestHooks ()
         QTimer::singleShot (1500, this, [this, box] {
             QWidget * w = box[0] == "limite" ? this : nullptr;
             for (auto * t : QApplication::topLevelWidgets ())
-              if (!w && t->isVisible () && (t->objectName () == "nbmConfirmExit" || t->objectName () == "nbmDecoderDownBox" || t == m_nbmExitAtEndWindow)) w = t;
+              if (!w && t->isVisible () && (t->objectName () == "nbmConfirmExit" || t->objectName () == "nbmDecoderDownBox" || t->objectName () == "nbmFixBox" || t == m_nbmExitAtEndWindow)) w = t;
             LOG_INFO ("Prova NBM_BOX_DEMO: " << box[0] << (w && w->grab ().save (box[1]) ? " fotografato" : ": niente da fotografare"));
             if (auto * d = w == this ? nullptr : qobject_cast<QDialog *> (w)) d->reject ();
           });
@@ -554,6 +554,9 @@ void MainWindow::nbmMenuTestHooks ()
           }
         else if (box[0] == "decoder") nbmDecoderDownBox (QStringLiteral ("nbmodes-decoder: exit code 0xC0000005"));
         else if (box[0] == "limite") nbmAwayStop (15);
+        else if (box[0] == "corretto")   // voce 940
+          nbmQsosCorrected ({qMakePair (QStringLiteral ("<CALL:6>DL5EAG <QSO_DATE:8>20270101 <TIME_ON:6>041500 <BAND:3>20m <MODE:3>FT8 <EOR>"),
+                                        QStringLiteral ("<CALL:6>DL5EAH <QSO_DATE:8>20270101 <TIME_ON:6>041500 <BAND:3>20m <MODE:3>FT8 <EOR>"))}, false);
       });
   if (dump.isEmpty () && grabDir.isEmpty () && popup.isEmpty ()) return;
   // a fine avvio: alcune voci (modo, configurazione) cambiano visibilita' dopo il costruttore
