@@ -225,6 +225,10 @@ void MainWindow::nbmLateMaybeStart ()
     // voce 888: passaggio in piu' sull'audio ripulito, solo se il PC ha margine
     auto const phase = nbm::late::phaseSeconds (ft4, QThread::idealThreadCount (), finalMs, m_nbmLateProc->property ("ms").toLongLong ());
     env.insert ("NBM_FT8_PHASE", QString::number (phase));
+    // voce 763: segnali che scivolano in frequenza (QO-100), su tutta la banda
+    env.insert ("NBM_FT8_DRIFT", nbm::late::wideDrift (phase, m_settings->value ("NBM/DriftRecovery", false).toBool (),
+                                                       m_nbmLateFreq.isEmpty () ? 0 : m_nbmLateFreq.last ().second)
+                                 ? QStringLiteral ("1") : QString {});
     // voce 915: chi chiamava CQ negli ultimi minuti. Il file sta nella cartella di lavoro del decoder
     env.insert ("NBM_FT8_RECENT", nbmLateRecentCq (phase > 0., tmp) ? QStringLiteral ("cq-recenti.txt") : QString {});
     // voce 889: l'audio ripulito che il decoder principale ha appena lasciato, con lo stesso margine della 888. L'ora del

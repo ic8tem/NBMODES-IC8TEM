@@ -22,7 +22,7 @@ module nbm_ft8_phase_pass
   integer, public :: fp_maxunsat=37         ! voce 912: controlli di parita' ancora sbagliati (su 83) oltre cui si lascia perdere
   integer, public :: fp_ncand=0,fp_ntry=0,fp_nstop=0
   integer, public :: fp_ncall=0             ! voce 917: candidati che sembrano chiamare me
-  public :: fp_pass,fp_first
+  public :: fp_pass,fp_first,fp_solve
 contains
 
   subroutine fp_pass(dd,nfa,nfb,nfqso,known,nknown,codec,lines,nlines,deadline,mybits)
@@ -189,7 +189,6 @@ contains
 
 ! un candidato: allineamento come nella beta8 (ft8b), poi i giri fra fase e correzione d'errore
   subroutine fp_try(dd,newdat,f1,xdt,xbase,codec,pesa,r,ok,disturbi)
-    use packjt77, only: unpack77_for_state
     real, intent(in) :: dd(180000),xbase
     logical, intent(inout) :: newdat
     real, intent(inout) :: f1,xdt
@@ -198,17 +197,9 @@ contains
     logical, intent(in) :: pesa
     logical, intent(out) :: ok,disturbi
     integer, parameter :: NP2=2812
-    integer, parameter :: icos7(0:6)=(/3,1,4,0,6,5,2/)
     complex :: cd0(0:3199),ctwk(32),csymb(32),cs(0:7,79)
-    real :: a(5),twopi,dt2,fs2,smax,sync,delf,delfbest,phi,p(0:7),llr(174),pr(174),q(174),dmin,xsig,xnoi,arg
-    integer :: i0,ibest,idt,ifr,i,k,b,nsync,ip(1),ir,ntype,nhard,n3,i3,j0
-    integer*1 :: apmask(174),cw(174),m91(91),m77(77)
-    character(len=77) :: c77
-    character(len=37) :: msg
-    type(fp_signal), save :: s
-    type(fp_line) :: rl
-    logical :: good
-    ok=.false.; disturbi=.false.
+    real :: twopi,dt2,fs2,smax,sync,delf,delfbest,phi
+    integer :: i0,ibest,idt,ifr,i,k,j0
     twopi=8.0*atan(1.0); fs2=200.0; dt2=1.0/fs2
     ctwk=(1.,0.)
     call ft8_downsample(dd,newdat,f1,cd0)
@@ -247,6 +238,30 @@ contains
        call four2a(csymb,32,1,-1,1)
        cs(0:7,k)=csymb(1:8)/1e3
     enddo
+    call fp_solve(cs,xbase,codec,pesa,r,ok,disturbi)
+    r%dt=xdt; r%freq=f1
+    r%evidence%waveform_start_seconds=xdt
+  end subroutine fp_try
+
+! dai toni dei 79 simboli al messaggio: i giri fra fase e correzione d'errore. La usa anche il recupero della deriva (voce 763)
+  subroutine fp_solve(cs,xbase,codec,pesa,r,ok,disturbi)
+    use packjt77, only: unpack77_for_state
+    complex, intent(in) :: cs(0:7,79)
+    real, intent(in) :: xbase
+    type(pack77_state), pointer, intent(in) :: codec
+    logical, intent(in) :: pesa
+    type(fp_line), intent(out) :: r
+    logical, intent(out) :: ok,disturbi
+    integer, parameter :: icos7(0:6)=(/3,1,4,0,6,5,2/)
+    real :: p(0:7),llr(174),pr(174),q(174),dmin,xsig,xnoi,arg
+    integer :: i,k,b,nsync,ip(1),ir,ntype,nhard,n3,i3
+    integer*1 :: apmask(174),cw(174),m91(91),m77(77)
+    character(len=77) :: c77
+    character(len=37) :: msg
+    type(fp_signal), save :: s
+    type(fp_line) :: rl
+    logical :: good
+    ok=.false.; disturbi=.false.
     nsync=0
     do b=0,2
        do k=1,7
@@ -312,15 +327,14 @@ contains
     arg=xsig/xbase/3.0e6-1.0
     if(arg.gt.0.1) r%snr=arg
     r%snr=max(10.0*log10(r%snr)-27.0,-25.0)
-    r%dt=xdt; r%freq=f1; r%iw=s%best_w; r%nsync=nsync; r%snrs=s%snr
+    r%iw=s%best_w; r%nsync=nsync; r%snrs=s%snr
     r%evidence%tones=int(r%itone,kind(r%evidence%tones))
     r%evidence%payload_origin=engine_payload_decoded
     r%evidence%has_tones=1
     r%evidence%has_waveform_start=1
-    r%evidence%waveform_start_seconds=xdt
     r%evidence%method=0
     ok=good
-  end subroutine fp_try
+  end subroutine fp_solve
 
 ! controlli di parita' non soddisfatti, 0..83
   integer function unsat(z)

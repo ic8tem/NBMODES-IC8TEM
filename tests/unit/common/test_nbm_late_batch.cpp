@@ -295,6 +295,30 @@ private slots:
     QCOMPARE (phaseSeconds (true, 8, 900, 4000), 0.);     // FT4
   }
 
+  // voce 763: deriva su tutta la banda solo da 144 MHz, con la casella accesa e quando gira il passaggio della 888
+  void wideDriftOnlyOnVhfAndUp ()
+  {
+    using nbm::late::wideDrift;
+    QVERIFY (wideDrift (1., true, Q_INT64_C (10489540000)));
+    QVERIFY (wideDrift (1., true, 144174000));
+    QVERIFY (!wideDrift (1., true, 50313000));       // HF e 6 m: CPU come prima
+    QVERIFY (!wideDrift (1., true, 0));
+    QVERIFY (!wideDrift (1., false, 144174000));     // casella spenta
+    QVERIFY (!wideDrift (0., true, 144174000));      // PC lento
+    // le righe «d» sono sempre nuove: non devono far sembrare di un altro periodo un lotto buono
+    QStringList batch;
+    for (int i = 0; i < 3; ++i) batch << QStringLiteral ("120015 -10  0.1 %1 ~  K1ABC W9XY%2 EN37").arg (1000 + 100 * i).arg (QChar ('A' + i));
+    for (int i = 0; i < 9; ++i)
+      batch << (QStringLiteral ("120015 -18  0.3 %1 ~  ").arg (1500 + 100 * i)
+                + QStringLiteral ("DL1ABC IK0NH%1 JN61").arg (QChar ('A' + i)).leftJustified (37) + " d");
+    auto const c = nbm::late::countBatch (batch, QStringLiteral ("120015"),
+                                          [] (QString const& m) {return m.startsWith ("K1ABC");});
+    QCOMPARE (c.lines, 3);
+    QCOMPARE (c.known, 3);
+    QVERIFY (!nbm::late::foreignBatch (c));
+    QVERIFY (!nbm::late::driftRecovered ("120015 -10  0.1 1000 ~  K1ABC W9XYZ EN37"));
+  }
+
   // voce 889: l'audio ripulito serve solo dal vivo, in FT8 multithread e coi PC veloci
   void cleanAudioOnlyWhereItHelps ()
   {

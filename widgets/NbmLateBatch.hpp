@@ -75,6 +75,13 @@ inline bool dxCompared (QString const& line)
   return re.match (line).hasMatch ();
 }
 
+// voce 763: riga con la sigla «d», trovata togliendo la deriva di frequenza
+inline bool driftRecovered (QString const& line)
+{
+  static QRegularExpression const re {R"(\sd\s*(\(L\))?\s*$)"};
+  return re.match (line).hasMatch ();
+}
+
 // il messaggio al limite si mostra solo se ha la forma di tutti i giorni: due nominativi senza barra (o CQ e uno) e locatore,
 // rapporto, RR73, RRR o 73. Le parole che il rumore sceglie hanno spesso «R JL97», «/P» o il CQ direzionale. Nominativi
 // conosciuti e locatore nel paese giusto li guarda nbmLateIngest
@@ -119,6 +126,7 @@ inline BatchCount countBatch (QStringList const& rawLines, QString const& utc,
       if (raw.trimmed () == QLatin1String ("<AudioRipulito>")) break;
       auto const m = re.match (raw.trimmed ());
       if (!m.hasMatch () || m.captured (1) != utc || atLimit (raw)) continue;   // voce 910: quelle al limite non contano
+      if (driftRecovered (raw)) continue;   // voce 763: sempre nuove; se scivola il ricevitore sono tante, e il lotto e' buono
       if (nfb > nfa)
         {
           int const f = m.captured (4).toInt ();
@@ -226,6 +234,14 @@ inline double phaseSeconds (bool ft4, int threads, qint64 finalMs, qint64 lastBe
 {
   if (ft4 || threads < 4 || finalMs > 2500 || lastBeta8Ms <= 0 || lastBeta8Ms > 6000) return 0.;
   return 1.;
+}
+
+// IC8TEM-Claude (31/12, voce 763, IC8TEM: «QO-100, prima si stima e si toglie la deriva di frequenza»): vero se in coda al passaggio
+// della 888, e nel suo stesso secondo, si cercano su tutta la banda i segnali che scivolano. Come il recupero vicino alla
+// frequenza RX: casella «Recupero drift» accesa (spenta di serie) e solo da 144 MHz; in HF non costa niente
+inline bool wideDrift (double phase, bool driftRecovery, qint64 periodHz)
+{
+  return phase > 0. && driftRecovery && periodHz >= 144000000;
 }
 
 // IC8TEM-Claude (31/12, voce 889, IC8TEM: «Sì, mettila»): vero se il decoder principale deve lasciare l'audio ripulito alla

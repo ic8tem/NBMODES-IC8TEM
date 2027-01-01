@@ -220,6 +220,16 @@ target_compile_options (test_nbm_ft8_phase PRIVATE
 add_test (NAME test_nbm_ft8_phase COMMAND test_nbm_ft8_phase)
 set_tests_properties (test_nbm_ft8_phase PROPERTIES TIMEOUT 120)
 
+# NBMODES-IC8TEM (voce 763, 31/12): segnali con deriva di frequenza su tutta la banda (QO-100)
+add_executable (test_nbm_ft8_drift
+  test_nbm_ft8_drift.f90)
+target_include_directories (test_nbm_ft8_drift PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft8_drift)
+target_compile_options (test_nbm_ft8_drift PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft8_drift COMMAND test_nbm_ft8_drift)
+set_tests_properties (test_nbm_ft8_drift PROPERTIES TIMEOUT 120)
+
 # NBMODES-IC8TEM (voce 914, 31/12): DX in QSO, confronto diretto con le sue risposte possibili
 add_executable (test_nbm_ft8_dxlist
   test_nbm_ft8_dxlist.f90)
