@@ -422,7 +422,9 @@ private Q_SLOTS:
   {
     QWidget host;
     nbm::PingDisplay d {&host};
+    d.setParent (&host, Qt::Widget);   // come nella finestra principale: di suo e' una finestra a parte
     d.setEmbedded (true);
+    d.show ();
     auto * mode = d.findChild<QPushButton *> ("nbmPingMode_FSK441");
     QVERIFY (mode);
     mode->click ();
