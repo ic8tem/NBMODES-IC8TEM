@@ -428,8 +428,8 @@ private Q_SLOTS:
     auto * mode = d.findChild<QPushButton *> ("nbmPingMode_FSK441");
     QVERIFY (mode);
     mode->click ();
-    host.resize (2400, 700);
-    d.setGeometry (0, 0, 2400, 600);
+    host.resize (6000, 700);   // larga: senza caratteri installati (ctest) i testi occupano il doppio
+    d.setGeometry (0, 0, 6000, 600);
     host.show ();
     QVERIFY (QTest::qWaitForWindowExposed (&host));
     auto * row = d.findChild<QWidget *> ("nbmPingStatus");
