@@ -23138,10 +23138,11 @@ void MainWindow::nbmHuntComplete ()
   int bestScore = -1;
   int bestPath = 0;   // voce 200: tratta del migliore, per lo spareggio
   QString bestReason;
-  bool const answerCq = m_nbmHunt.autoAnswer && !(m_nbmHunt.alternate && !m_nbmHuntLastCq && m_nbmHunt.autoCq);
+  bool const closing = m_nbmExitAtEnd.waiting ();   // voce 935: si chiude a fine QSO, nessuno di nuovo
+  bool const answerCq = !closing && m_nbmHunt.autoAnswer && !(m_nbmHunt.alternate && !m_nbmHuntLastCq && m_nbmHunt.autoCq);
   if (m_logBook.countries ()) m_nbmHunt.myContinent = AD1CCty::continent (m_logBook.countries ()->lookup (m_config.my_callsign ()).continent);
   std::vector<DecodedText> cands;   // vive fino alla scelta (best punta qui)
-  bool const answerCallers = m_nbmHunt.answerCallers || m_nbmHunt.answerAllCallers;   // voce 133
+  bool const answerCallers = !closing && (m_nbmHunt.answerCallers || m_nbmHunt.answerAllCallers);   // voce 133
   if (answerCq || answerCallers)
     {
       cands = m_nbmHuntCands;

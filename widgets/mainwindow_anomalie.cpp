@@ -7,6 +7,7 @@
 #include "ui_mainwindow.h"
 #include "NbmPowerEvents.hpp"
 #include "NbmHostDialogs.hpp"   // voce 935
+#include "Radio.hpp"
 #include "Audio/NbmIcomLan.hpp"
 #include "Audio/NbmIcomLanAudio.hpp"
 #include "Audio/NbmSdrInput.hpp"
@@ -95,6 +96,10 @@ QStringList MainWindow::nbmOpenQsoCalls () const
     {
       // anche gia' registrato, finche' il mio ultimo messaggio e' in aria
       if (nbmDxQsoOpen () || (m_transmitting && !m_tune && m_QSOProgress != CALLING)) add (m_hisCall);
+      // seguito: gia' nel log ma con l'RR73 ancora da ripetere (MSK144 e Q65 fino al suo 73, voce 237 ai deboli)
+      if (m_auto && ((m_qsoCompletion && m_qsoCompletion->waiting ()
+                      && m_qsoCompletion->matches (m_hisCall, m_mode, nominalRxBand (), m_TRperiod))
+                     || m_nbmWeakRr73.left > 0)) add (m_hisCall);
       if (nbmMaServing ())
         {
           add (m_nbmMaTarget);
@@ -108,7 +113,9 @@ QStringList MainWindow::nbmOpenQsoCalls () const
 
 void MainWindow::nbmExitAtEndArm (bool extract)
 {
-  m_nbmExitAtEndCalls = nbmOpenQsoCalls ();   // vuota se e' finito mentre si rispondeva: si chiude fra pochi secondi
+  // se e' finito mentre si rispondeva restano i nomi della domanda: non sono piu' aperti e si chiude fra pochi secondi
+  auto const open = nbmOpenQsoCalls ();
+  if (!open.isEmpty ()) m_nbmExitAtEndCalls = open;
   m_nbmExitAtEndExtract = extract;
   m_nbmExitAtEnd.arm (nbm::power::uptimeMs (), m_TRperiod);
   auto const latest = QDateTime::currentDateTimeUtc ().addMSecs (nbm::closing::ExitAtEnd::capMs (m_TRperiod));
@@ -138,7 +145,10 @@ void MainWindow::nbmExitAtEndTick ()
   if (!m_nbmExitAtEndWindow) return;
   using nbm::closing::ExitAtEnd;
   ExitAtEnd::Now now;
-  for (auto const& call : nbmOpenQsoCalls ()) now.qsoOpen = now.qsoOpen || m_nbmExitAtEndCalls.contains (call);
+  // nominativi base: il DX scritto a mano senza «/P» diventa completo quando risponde
+  for (auto const& call : nbmOpenQsoCalls ())
+    for (auto const& asked : m_nbmExitAtEndCalls)
+      now.qsoOpen = now.qsoOpen || Radio::base_callsign (call) == Radio::base_callsign (asked);
   now.transmitting = m_transmitting || g_iptt == 1 || m_tx_when_ready || ptt0Timer.isActive ();
   now.enableTx = m_auto || m_tune;
   now.window = QApplication::activeModalWidget () || QApplication::activePopupWidget ();

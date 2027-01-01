@@ -217,6 +217,17 @@ private Q_SLOTS:
     QVERIFY (stop.contains (QStringLiteral ("m_nbmExitAtEnd.waiting ()) nbmExitAtEndDrop (")));
     auto const session = body (source ("widgets/mainwindow.cpp"), QStringLiteral ("void MainWindow::nbmWindowsSessionEnds"));
     QVERIFY (session.contains (QStringLiteral ("nbmAcceptExitPrompt ()")));   // «Si'», mai «a fine QSO»
+    // seguito: lo stop dell'auto-sequenza a QSO finito non annulla (Hound: la riga della Fox che chiude), «Abilita TX» tolto a mano si'
+    QVERIFY (stop.contains (QStringLiteral ("UserHalt && !m_nbmSequenceStop && m_nbmExitAtEnd.waiting ()")));
+    auto const main = source ("widgets/mainwindow.cpp");
+    QVERIFY (body (main, QStringLiteral ("bool MainWindow::nbmHoundLine")).contains (QStringLiteral ("{m_nbmSequenceStop, true}")));
+    QCOMPARE (main.count (QStringLiteral ("{m_nbmSequenceStop, true}")), 4);
+    QVERIFY (body (source ("widgets/mainwindow_slots.cpp"), QStringLiteral ("bool MainWindow::setAutoTxEnabled"))
+             .contains (QStringLiteral ("origin == TxControlOrigin::Local && wasAuto && m_nbmExitAtEnd.waiting ()) nbmExitAtEndDrop (")));
+    // in attesa non si comincia con nessuno di nuovo: coda della Fox, Multi Answer, Caccia
+    QVERIFY (main.contains (QStringLiteral ("while(!m_nbmExitAtEnd.waiting () && !m_houndQueue.isEmpty())")));
+    QCOMPARE (source ("widgets/mainwindow_multianswer.cpp").count (QStringLiteral ("!m_nbmExitAtEnd.waiting ()")), 3);
+    QVERIFY (source ("widgets/mainwindow_nbmlayout.cpp").contains (QStringLiteral ("bool const closing = m_nbmExitAtEnd.waiting ();")));
   }
 
   // voce 936 (IC8TEM: «ignorato sempre»): il Close via UDP di un altro programma si scrive nel registro e basta

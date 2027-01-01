@@ -7101,6 +7101,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
       question.state = [this, canWait] {
           nbm::ExitState s;
           s.calls = nbmOpenQsoCalls ();
+          if (!s.calls.isEmpty ()) m_nbmExitAtEndCalls = s.calls;   // i nomi per la finestrella, anche se il QSO finisce proprio ora
           s.onAir = m_transmitting || m_tune || g_iptt == 1;
           s.txOn = s.onAir || m_auto;
           s.canWait = canWait;
@@ -12880,6 +12881,7 @@ void MainWindow::stopTx2()
   if (m_mode == "JT9" && m_bFast9
       && nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ()
       && m_ntx == 5 && m_nTx73 >= 5) {
+    QScopedValueRollback<bool> qsoEnd {m_nbmSequenceStop, true};   // voce 935
     on_stopTxButton_clicked ();
     m_nTx73 = 0;
   }
@@ -13874,6 +13876,7 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
   case Effect::Kind::StopTx:
     {
       QScopedValueRollback<bool> byItself {m_nbmWpAutoStop, true};   // voce 859
+      QScopedValueRollback<bool> qsoEnd {m_nbmSequenceStop, true};   // voce 935
       on_stopTxButton_clicked();
     }
     break;
@@ -13951,7 +13954,10 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
     startWaitRetry(false, effect.intValue, m_mode == "MSK144" ? m_dateTimeSeqStart : m_activeJt9Decode.context.sequenceStart);
     break;
   case Effect::Kind::ScheduleStopTx:
-    QTimer::singleShot(effect.intValue, this, [this] {on_stopTxButton_clicked();});
+    QTimer::singleShot(effect.intValue, this, [this] {
+      QScopedValueRollback<bool> qsoEnd {m_nbmSequenceStop, true};   // voce 935
+      on_stopTxButton_clicked();
+    });
     break;
   case Effect::Kind::ScheduleNcccAutoReset:
     QTimer::singleShot(effect.intValue, this, [this] {
@@ -19511,7 +19517,10 @@ bool MainWindow::nbmHoundLine (DecodedText const& line, DecodedText const& shown
   if (h.closes && !DecodedMessageReaction::isDoubtfulForeignSignoff (line, my, dxText))
     {
       note ("ferma la TX e registra il QSO");
-      ui->stopTxButton->click ();
+      {
+        QScopedValueRollback<bool> byItself {m_nbmSequenceStop, true};   // voce 935
+        ui->stopTxButton->click ();
+      }
       scheduleLogQso ();
     }
   if (!h.report.isEmpty ())
@@ -20086,7 +20095,7 @@ bool MainWindow::foxTxSequencer()
 
     QVector<SuperFoxTxPlanner::QueuedHound> queuedHounds;
     queuedHounds.reserve(m_houndQueue.size());
-    for (auto const& line : m_houndQueue) {
+    if (!m_nbmExitAtEnd.waiting ()) for (auto const& line : m_houndQueue) {   // voce 935: si chiude a fine QSO, nessuno di nuovo
       queuedHounds.push_back(SuperFoxTxPlanner::parseQueuedHound(line));
     }
 
@@ -20330,7 +20339,7 @@ list1Done:
     }
   }
 
-  while(!m_houndQueue.isEmpty()) {
+  while(!m_nbmExitAtEnd.waiting () && !m_houndQueue.isEmpty()) {   // voce 935: si chiude a fine QSO, nessuno di nuovo
     //Start QSO with a new Hound
     if (list2.size() == (nMaxRemainingSlots - islot))
     {

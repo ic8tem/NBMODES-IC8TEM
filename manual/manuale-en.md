@@ -2115,10 +2115,12 @@ Since 1.14.0 (item 741) there is no need to go back to the normal view for these
 
 ## Closing NBMODES during a QSO
 
-From 1.19.0, if you close while transmitting or halfway through a QSO, the «Do you want to close?» question says who you are in QSO with and has two more buttons:
+From 1.19.0, if you close halfway through a QSO with **Enable Tx** on, the «Do you want to close?» question says who you are in QSO with and has two more buttons:
 
-- **Close at end of QSO** (also the **Enter** key): the window goes away and the QSO goes on. NBMODES closes by itself when the QSO is in the log and your last message has been sent, without starting another one. A small window reminds you that it is about to close and by what time: after 5 minutes (longer in modes with long periods, never more than half an hour) it stops TX and closes even if the QSO is not over. **Do not close** or **Halt Tx** cancels it.
+- **Close at end of QSO** (also the **Enter** key): the window goes away and the QSO goes on. NBMODES closes by itself when the QSO is in the log and your last message has been sent, without starting another one. A small window reminds you that it is about to close and by what time: after 5 minutes (longer in modes with long periods, never more than half an hour) it stops TX and closes even if the QSO is not over. **Do not close**, **Halt Tx** or switching **Enable Tx** off cancels it.
 - **Halt Tx**: stops the transmission at once, without having to answer the question.
+
+If you are only calling CQ there is just **Halt Tx** in addition, and **Enter** means **Yes**.
 
 **Yes** closes at once, as before. When you change configuration, «Close at end of QSO» is not offered. Windows shutdown and the restart for an update ask nothing.
 

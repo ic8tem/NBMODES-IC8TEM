@@ -26583,7 +26583,7 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
     </message>
     <message>
         <source>Halt Tx</source>
-        <translation>Arresta Tx</translation>
+        <translation>Ferma TX</translation>
     </message>
     <message>
         <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>

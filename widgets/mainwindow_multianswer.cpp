@@ -1066,6 +1066,7 @@ bool MainWindow::nbmMaComplete ()
   // MA e chi risponde va negli slot dalla coda; W2 cambiava il QSO dell'auto-sequenza normale sotto la MA
   if (m_nbmMa.followAnswer && m_auto && !m_hisCall.isEmpty () && !m_nbmMaHeardTarget && m_mode != "Q65"
       && !(m_nbmMaOn && nbmMaSlotsEffective () > 1)
+      && !m_nbmExitAtEnd.waiting ()   // voce 935: si chiude a fine QSO, nessuno di nuovo
       && !nbmMaChosenActive ()   // voce 694: chi ha scelto l'operatore non si lascia per un altro (A33AA e DJ1FH, 22/12)
       && (m_QSOProgress == REPLYING || m_QSOProgress == REPORT))
     {
@@ -1230,7 +1231,7 @@ bool MainWindow::nbmMaComplete ()
   // il prossimo della coda
   nbmMaTrendRefresh ();   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR aggiornato prima della scelta
   int const best = nbm::ma::pickNext (m_nbmMaQueue, [this] (NbmMaEntry const& q) {   // voce 694: prima chi ha scelto l'operatore
-      return !(q.call == m_hisCall && !m_nbmMaTarget.isEmpty ());
+      return !m_nbmExitAtEnd.waiting () && !(q.call == m_hisCall && !m_nbmMaTarget.isEmpty ());
     });
   if (best >= 0)
     {
@@ -1592,7 +1593,8 @@ bool MainWindow::nbmMaMultiStep ()
     }
   // revisione 4/12: chi ha gia' avuto l'RR73 e aspetta solo la chiusura (alla passata finale) non trasmette
   // piu' nulla: non occupa posto, cosi' il prossimo della coda parte gia' dalla prima passata
-  while (!draining && nbm::ma::busySlots (m_nbmMaSlots, m_nbmMaPeriod) < nmax && !m_nbmMaQueue.isEmpty ())
+  // voce 935: con «Chiudi a fine QSO» nessuno di nuovo, sarebbe lasciato a meta'
+  while (!draining && !m_nbmExitAtEnd.waiting () && nbm::ma::busySlots (m_nbmMaSlots, m_nbmMaPeriod) < nmax && !m_nbmMaQueue.isEmpty ())
     {
       int const best = nbm::ma::pickNext (m_nbmMaQueue, answerable);   // voce 694: prima chi ha scelto l'operatore
       if (best < 0) break;   // in coda resta solo chi trasmette nel mio periodo

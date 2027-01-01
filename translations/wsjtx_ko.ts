@@ -24723,7 +24723,7 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <source>Halt Tx</source>
-        <translation>송신 중지</translation>
+        <translation>Halt TX</translation>
     </message>
     <message>
         <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
