@@ -2236,36 +2236,6 @@ MainWindow::MainWindow(QDir const& temp_directory,
               });
           });
     }
-  // solo per le prove (NBM_TEST_GUI + NBM_CQ_MENU_DEMO=<png>): a 15 s sceglie «CQ: DXCC+Dist», apre il menu e lo
-  // fotografa in <png>, poi mostra il fumetto della voce e lo fotografa in <png senza .png>-fumetto.png
-  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CQ_MENU_DEMO"))
-    QTimer::singleShot (15000, this, [this] {
-        auto * c = ui->respondComboBox;
-        int const i = c->findData (static_cast<int> (AutoRespondPolicy::NewDxccThenDistance));
-        auto const tipText = c->itemData (i, Qt::ToolTipRole).toString ();
-        c->setCurrentIndex (i);
-        LOG_INFO ("Prova menu CQ: «" << c->currentText ().toStdString () << "» fumetto «" << tipText.toStdString ()
-                  << "»" << (c->isVisible () ? "" : " (menu nascosto)"));
-        c->showPopup ();
-        QTimer::singleShot (1500, this, [this, c, tipText] {
-            auto const file = qEnvironmentVariable ("NBM_CQ_MENU_DEMO");
-            bool const ok = c->view ()->window ()->grab ().save (file);
-            LOG_INFO ("Prova menu CQ: menu salvato in " << file.toStdString () << (ok ? "" : " (errore)"));
-            c->hidePopup ();
-            QToolTip::showText (c->mapToGlobal (QPoint {0, c->height ()}), tipText, c);
-            QTimer::singleShot (800, this, [file] {
-                QString tipFile = file;
-                if (tipFile.endsWith (QLatin1String (".png"))) tipFile.chop (4);
-                tipFile += QLatin1String ("-fumetto.png");
-                for (auto * w : QApplication::topLevelWidgets ())
-                  if (w->inherits ("QTipLabel") && w->isVisible ())
-                    {
-                      bool const saved = w->grab ().save (tipFile);
-                      LOG_INFO ("Prova menu CQ: fumetto salvato in " << tipFile.toStdString () << (saved ? "" : " (errore)"));
-                    }
-              });
-          });
-      });
 
   RoundRobinSelection::initialize (*ui->RoundRobin, tr ("Random"));
 
@@ -2867,45 +2837,6 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
     }
     QTimer::singleShot (0, this, &MainWindow::nbmApplyGpuWaterfall);
-
-    // IC8TEM-Claude (11/12, voce 193): solo per le prove a vista (NBM_TEST_GUI + NBM_Q65PRESET_DEMO=<id>): sceglie la
-    // preimpostazione dal menu e dopo 1 s scrive nel registro cosa e' rimasto (Tx Hz dopo il ripristino rinviato,
-    // frequenza della radio)
-    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_Q65PRESET_DEMO"))
-      QTimer::singleShot (4000, this, [this] {
-          auto const id = qEnvironmentVariable ("NBM_Q65PRESET_DEMO");
-          auto const before = m_operatingFrequency.rx ();
-          LOG_INFO ("Demo preimpostazione Q65 " << id.toStdString () << ": prima modo " << m_mode.toStdString ()
-                    << ", Tx " << ui->TxFreqSpinBox->value () << " Hz, frequenza " << before);
-          if (auto * a = findChild<QAction *> (QStringLiteral ("nbmQ65Preset_") + id)) a->trigger ();
-          QTimer::singleShot (1000, this, [this, before] {
-              LOG_INFO ("Demo preimpostazione Q65 dopo: modo " << m_mode.toStdString () << " " << m_TRperiod << " s, sottomodo "
-                        << ui->sbSubmode->value () << ", F Tol " << ui->sbFtol->value () << ", Max Drift "
-                        << ui->sbMaxDrift->value () << ", Tx " << ui->TxFreqSpinBox->value () << " Hz, EME "
-                        << (m_config.decode_at_52s () ? "si" : "no") << ", frequenza " << m_operatingFrequency.rx ()
-                        << (m_operatingFrequency.rx () == before ? " (invariata)" : " (CAMBIATA)"));
-            });
-        });
-
-    // IC8TEM-Claude (11/12, voce 192): solo per le prove a vista (NBM_TEST_GUI + NBM_EMEDT_DEMO): righe Q65 e JT65
-    // finte, una per tipo, per vedere «EME» solo sulle righe col ritardo della Luna, 2,5 s (voce 787)
-    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_EMEDT_DEMO"))
-      QTimer::singleShot (4000, this, [this] {
-          auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
-          ui->decodedTextBrowser->new_period ();
-          for (auto const * l : {"1200 -24  2.6 1000 :  CQ K1JT FN20                q3",      // ritardo della Luna: EME
-                                 "1200 -26  0.3 1000 :  IK0TST K1JT FN20            q3",      // tropo, DT 0,3: niente
-                                 "1200 -23  0.2 1000 :  CQ W3SZ FN20                q0",      // senza aiuti: niente
-                                 "1200 -27 -0.4  950 #  CQ DL7APA JO62              d5"})     // JT65 Deep Search: niente
-            {
-              DecodedText const d {QString::fromLatin1 (l)};
-              ui->decodedTextBrowser->displayDecodedText (d, m_config.my_callsign (), m_mode, m_config.DXCC (), m_logBook,
-                                                          band, m_config.ppfx ());
-              LOG_INFO ("Demo DT EME riga: " << ui->decodedTextBrowser->document ()->lastBlock ().text ().toStdString ());
-            }
-          LOG_INFO ("Demo DT EME: " << (nbm::emedt::active (m_mode, m_config.enable_VHF_features (), m_config.decode_at_52s ())
-                                         ? "attivo" : "spento"));
-        });
 
     // IC8TEM-Claude (9/12, voce 34): solo per le prove a vista (NBM_TEST_GUI + NBM_DXCC_DEMO): righe finte in
     // Attivita' di banda e notifica del desktop per i DXCC nuovi (regole accese solo in memoria, per la prova)
@@ -22980,19 +22911,6 @@ void MainWindow::nbmRamWatchdog ()
   // cascata va alla CPU fino alla chiusura del programma e, in «Auto», per 7 giorni con la stessa scheda
   // (NBM/GpuLeakCard = «scheda|data», letto da gpuWaterfallWanted; «Sempre con la GPU» dal menu lo toglie)
 
-  // solo per le prove (--test-mode con NBM_TEST_GPU e NBM_TEST_GPU_LEAK=<MB ogni 10 s>): la perdita del driver di
-  // IK0LYL simulata con memoria impegnata e scritta finche' la cascata e' su GPU; la si libera quando torna alla CPU
-  static std::vector<std::unique_ptr<char[]>> testLeak;
-  if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_GPU_LEAK"))
-    {
-      if (m_nbmGpuLeak.running ())
-        {
-          auto const mb = qBound (1, qEnvironmentVariableIntValue ("NBM_TEST_GPU_LEAK"), 200);
-          testLeak.emplace_back (new char[size_t (mb) << 20]);
-          std::memset (testLeak.back ().get (), 1, size_t (mb) << 20);
-        }
-      else testLeak.clear ();
-    }
   if (m_nbmGpuLeak.watching () && m_nbmGpuLeak.sample (nbm::monoMs (), nbm::ownCommitMB ()))
     {
       m_nbmGpuLeakSeen = true;

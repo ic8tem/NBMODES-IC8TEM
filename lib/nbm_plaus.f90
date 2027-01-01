@@ -10,7 +10,6 @@ module nbm_plaus
 ! massima delle coppie vere e' 4101 km (UA0F in QN16 dal centro della Russia asiatica); oltre 4500 km restano 16
 ! coppie, quasi tutte viste una sola volta e chiaramente false (es. DL0GYX PD23, WO5KPI KB43, 4R9GD AJ81).
 ! Sugli 81 WAV del 15/12 scarta YF8VIQ 6A7BPT AO38 (10.377 km) e CQ EZ9WHA KJ05 (5196 km).
-! NBM_B8ADD_PLAUS=0 lo spegne (per i confronti A/B).
 ! IC8TEM-Claude (17/12, voce 460, verifica 451 R2-2): la Russia asiatica (prefisso principale UA9) va dagli Urali a
 ! Chukotka e senza <lat/lon> tutti i suoi prefissi cadono sul centro 55.88N 84.08E: Kamchatka (QO93) e' a 4580 km,
 ! Chukotka (RP64-AP56) a 4590-5200 km, le Curili (QN44) a 4600 km, quindi righe vere scartate. Per questa entita' e
@@ -27,7 +26,7 @@ module nbm_plaus
   real, allocatable, save :: klat(:),klon(:)
   logical(1), allocatable, save :: kexact(:),kp5(:),kwide(:)
   integer, save :: nkey=0
-  logical, save :: loaded=.false., lenabled=.true.
+  logical, save :: loaded=.false.
 
 contains
 
@@ -48,7 +47,7 @@ contains
        endif
 !$omp end critical(nbm_plaus_load)
     endif
-    if(.not.lenabled .or. nkey.le.0) return
+    if(nkey.le.0) return
     call words(msg,w,nw)
     if(nw.lt.2) return
     do i=1,nw
@@ -189,18 +188,14 @@ contains
   subroutine load()
     use prog_args, only: data_dir, share_dir
     character(len=512) :: fname,line
-    character(len=8) :: ev
     character(len=LC), allocatable :: tk(:)
     real, allocatable :: tla(:),tlo(:)
     logical(1), allocatable :: tex(:),tp5(:),twd(:)
-    integer :: lu,ios,st,n,nmax,i,j,k,ic,ie
+    integer :: lu,ios,n,nmax,i,j,k,ic,ie
     real :: elat,elon,plat,plon
     logical :: ex,ep5,ewd
     character(len=64) :: tok
 
-    call get_environment_variable('NBM_B8ADD_PLAUS',ev,status=st)
-    if(st.eq.0) lenabled=(trim(ev).ne.'0')
-    if(.not.lenabled) return
     fname=trim(data_dir)//'/cty.dat'
     inquire(file=trim(fname),exist=ex)
     if(.not.ex) then

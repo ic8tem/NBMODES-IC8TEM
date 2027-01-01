@@ -149,15 +149,6 @@ namespace nbm
     if (auto const* w = qobject_cast<QWidget const*> (parent ()))
       if (!w->isVisible () || w->isMinimized ()) return;
     lastFetchMs = QDateTime::currentMSecsSinceEpoch ();
-    if (!demoFile_.isEmpty ())
-      {
-        QFile f {demoFile_};
-        QString error;
-        auto const list = f.open (QIODevice::ReadOnly) ? pota::parse (f.read (pota::kMaxBytes), &error) : QList<pota::Spot> {};
-        LOG_INFO ("POTA (prova senza rete): " << list.size () << " spot da " << demoFile_.toStdString ());
-        Q_EMIT spots (list);
-        return;
-      }
     if (!nam_) nam_ = new QNetworkAccessManager {this};   // al primo uso: niente rete se POTA resta spento
     QNetworkRequest req {QUrl {QString::fromLatin1 (pota::kUrl)}};
     req.setRawHeader ("User-Agent", "NBMODES-IC8TEM");

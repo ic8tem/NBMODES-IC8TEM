@@ -60,8 +60,6 @@ namespace nbm
     ~PotaFeed () override;
     void setActive (bool on);
     bool isActive () const;
-    // prove senza rete: legge questo file al posto dell'indirizzo
-    void setDemoFile (QString const& path) {demoFile_ = path;}
 
     Q_SIGNAL void spots (QList<nbm::pota::Spot> const&);
     Q_SIGNAL void problem (QString const& error);
@@ -72,7 +70,6 @@ namespace nbm
     QNetworkAccessManager * nam_ {nullptr};
     QTimer * timer_;
     QPointer<QNetworkReply> reply_;
-    QString demoFile_;
   };
 }
 

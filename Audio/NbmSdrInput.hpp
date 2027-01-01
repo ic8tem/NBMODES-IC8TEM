@@ -117,7 +117,6 @@ namespace nbm
     // voce 829: wideDials (canali a banda larga, RF) con il loro oscillatore wideLoHz; senza, loOffsetHz; wideGen (int):
     // numero dell'elenco, torna con wideBand, che esce ogni volta che cambia
     // nbSmart (bool, voce 50: noise blanker «smart» sull'I/Q, spento di serie), nbSmartDb (soglia, 14 dB);
-    // senza la chiave nbSmart vale la variabile d'ambiente NBM_SDR_NBSMART (1 = acceso, oppure la soglia in dB);
     // voce 392: ppm (correzione del quarzo dell'SDR), txPause (bool, di serie acceso: niente banda larga ne' secondo
     // canale mentre si trasmette);
     // voce 565, uscita I/Q per MAP65 e QMAP: iqOut (bool), iqOutCenterHz (RF), iqOutHost (indirizzo IP), iqOutPort,
