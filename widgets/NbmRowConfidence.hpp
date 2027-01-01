@@ -23,13 +23,14 @@ struct Result
 inline Result of (QString const& row)
 {
   static QRegularExpression const decode {R"(^\s*\d{4,6}\s+-?\d+\s+-?\d+\.\d+\s+\d+\s+[~+]\s+(\S.*)$)"};
-  static QRegularExpression const question {R"((?:\s\?|\s\[\?\])(\s|$))"};   // anche [?], voce 938
+  static QRegularExpression const question {R"(\s\?(\s|$))"};
   static QRegularExpression const priori {R"(\sa\d(\s|$))"};
   auto const m = decode.match (row);
   if (!m.hasMatch ()) return {};
   auto const text = m.captured (1);
   if (text.contains (QChar (0x26A0))) return {Level::Edge, Why::Warning};
-  if (question.match (text).hasMatch ()) return {Level::Edge, Why::Question};
+  // voce 938: nella riga vera [?] segue uno spazio unificatore o il pallino, che \s non prende
+  if (text.contains (QLatin1String ("[?]")) || question.match (text).hasMatch ()) return {Level::Edge, Why::Question};
   bool const late = text.contains (QLatin1String ("(L)"));
   if (priori.match (text).hasMatch ()) return {Level::Good, late ? Why::PrioriLate : Why::Priori};
   if (late) return {Level::Good, Why::Late};
