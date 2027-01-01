@@ -321,10 +321,13 @@ private slots:
     QVERIFY (r.inPlace ());
     QVERIFY (asked.empty ());                                    // niente per il paracadute
     r.b->close ();
+    // il ponte appena chiuso resta qualche istante nell'elenco di Windows e veniva contato al posto di quello nuovo (1/1)
+    QTRY_COMPARE_WITH_TIMEOUT (int (bridges ().size ()), 0, 10000);
     // banda cambiata mentre la DLL parte: la DLL riporta li' la radio, e il paracadute lo sa
     qputenv ("NBM_FINTA_LENTA", "1500");
     QVERIFY (r.begin (dll32, 3573000, {{"extioHoldCenter", true}}));
-    QTRY_COMPARE_WITH_TIMEOUT (int (bridges ().size ()), 1, 10000);
+    for (int i = 0; i < 500 && bridges ().empty (); ++i) QTest::qWait (20);   // a passi corti: la DLL finta parte in 1,5 s
+    QCOMPARE (int (bridges ().size ()), 1);
     radio = 14074000;
     QTRY_COMPARE_WITH_TIMEOUT (r.opened, 1, 20000);
     QCOMPARE (asked, std::vector<double> {7070000});

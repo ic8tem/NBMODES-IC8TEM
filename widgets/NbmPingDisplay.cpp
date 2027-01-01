@@ -910,6 +910,7 @@ namespace nbm
           auto * l = new QLabel {label, controls_};
           l->setObjectName ("nbmMuted");
           h->addWidget (l);
+          if (!speedLab_) speedLab_ = l;   // il primo e' «Velocita'» (fitControls)
           auto * s = new QSpinBox {controls_};
           s->setRange (lo, hi);
           s->setSingleStep (step);
@@ -954,6 +955,7 @@ namespace nbm
       h->addSpacing (8);
       h->addStretch (1);   // il livello della riga bianca, ZAP e NB2 entrano prima di qui (setEmbedded)
       controls_->hide ();
+      controls_->installEventFilter (this);
       v->addWidget (controls_);
     }
     // ---- voce 67: riga del modo (come MSHV: modo, Decodifica tutto, Tempo reale, testo TX, livello)
@@ -1686,9 +1688,46 @@ namespace nbm
     setStatusLevel (level);
   }
 
+  // IC8TEM-Claude (1/1/2027, prova completa della 1.19, vista MSHV in tedesco a 800x640 in MSK144: il cursore del livello
+  // copriva «0 dB», che usciva dalla riga): col pulsante dei ping non letti (voce 908) la riga sotto il display non ci sta
+  // piu'. Prima sparisce la scritta «Livello della riga bianca», poi «Velocita'»: il fumetto dei comandi dice cosa fanno.
+  int PingDisplay::controlsSaved (int level) const
+  {
+    int w = 0;
+    if (level >= 1) w += levelLabel_->sizeHint ().width () + std::max (0, levelW_->layout ()->spacing ());
+    if (level >= 2) w += speedLab_->sizeHint ().width () + std::max (0, controlsL_->spacing ());
+    return w;
+  }
+
+  void PingDisplay::setControlsLevel (int level)
+  {
+    if (level == controlsLevel_) return;
+    controlsLevel_ = level;
+    levelLabel_->setVisible (level < 1);
+    speedLab_->setVisible (level < 2);
+    levelW_->layout ()->invalidate ();   // la misura nuova vale subito, non al giro dopo
+    levelW_->updateGeometry ();
+  }
+
+  void PingDisplay::fitControls ()
+  {
+    if (!embedded_ || !levelLabel_ || !speedLab_) return;
+    int const have = controls_->width ();
+    int const full = controlsL_->minimumSize ().width () + controlsSaved (controlsLevel_);
+    int level = 0;
+    while (level < 2 && full - controlsSaved (level) > have) ++level;
+    if (level < controlsLevel_)   // come in fitStatus: per riallungare ci vuole un po' di spazio in piu'
+      while (level < controlsLevel_ && full - controlsSaved (level) + 12 > have) ++level;
+    setControlsLevel (level);
+  }
+
   bool PingDisplay::eventFilter (QObject * o, QEvent * e)
   {
-    if (o == status_ && (e->type () == QEvent::Resize || e->type () == QEvent::LayoutRequest || e->type () == QEvent::Show)) fitStatus ();
+    if (e->type () == QEvent::Resize || e->type () == QEvent::LayoutRequest || e->type () == QEvent::Show)
+      {
+        if (o == status_) fitStatus ();
+        else if (o == controls_) fitControls ();
+      }
     return QWidget::eventFilter (o, e);
   }
 
@@ -1697,6 +1736,7 @@ namespace nbm
     if (embedded_ == on) return;
     embedded_ = on;
     if (!on) setStatusLevel (0);   // le altre viste copiano queste scritte (voce 815)
+    if (!on) setControlsLevel (0);
     if (on) setMinimumSize (0, 0);   // voce 464: dentro la finestra principale i minimi non sono piu' della finestra a parte
     head_->setVisible (!on);
     stats_->setVisible (!on);

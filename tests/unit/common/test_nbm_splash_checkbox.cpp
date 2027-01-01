@@ -149,8 +149,8 @@ private Q_SLOTS:
     auto const list = items ();
     QCOMPARE (list.size (), 10);
     for (auto const& t : list) QVERIFY (!t.trimmed ().isEmpty ());
-    QVERIFY (text ().startsWith (QStringLiteral ("1. Satellites")));
-    QVERIFY (text ().contains (QStringLiteral ("\n10. Saved WAV files")));
+    QVERIFY (text ().startsWith (QStringLiteral ("1. MSK144")));
+    QVERIFY (text ().contains (QStringLiteral ("\n10. Closing NBMODES")));
     QVERIFY (!text ().contains (QLatin1Char {'<'}));                      // testo semplice, niente HTML
   }
 

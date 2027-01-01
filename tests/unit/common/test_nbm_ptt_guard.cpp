@@ -249,6 +249,8 @@ namespace
           }
       });
     }
+    // distruggendo server_ cadono i collegamenti aperti: «disconnected» arrivava con clients_ gia' distrutta (1/1)
+    ~FakeTci () {for (auto const s : clients_) s->disconnect (this);}
     QString address () const override {return QStringLiteral ("127.0.0.1:%1").arg (server_.serverPort ());}
     bool ptt () override {return ptt_;}
 

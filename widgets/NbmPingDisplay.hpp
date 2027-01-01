@@ -341,6 +341,12 @@ namespace nbm
     int statusSaved (int level) const;
     void setStatusLevel (int level);
     void fitStatus ();
+    // lo stesso per la riga sotto il display (Velocita', livello della riga bianca...), 0-2
+    QLabel * speedLab_ {nullptr};
+    int controlsLevel_ {0};
+    int controlsSaved (int level) const;
+    void setControlsLevel (int level);
+    void fitControls ();
     int tone_ {50};
     int contrast_ {50};
     int startHz_ {0};
