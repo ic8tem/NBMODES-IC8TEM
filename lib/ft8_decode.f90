@@ -4,6 +4,7 @@ module ft8_decode
   use nbm_plaus, only: nbm_plaus_ok     ! IC8TEM-Claude (16/12): righe false di b8 in aggiunta
   use nbm_ft8_phase_pass, only: fp_pass,fp_line,FP_MAXNEW   ! voce 888
   use nbm_ft8_clean, only: clean_signals   ! voce 890
+  use nbm_ft8_drift_pass, only: dp_pass,DP_MAXNEW   ! voce 763
   use nbm_ft8_dxlist, only: dx_pass,dx_result               ! voce 914
   use nbm_ft8_recent_cq, only: rq_from_env,rq_pass,rq_near,rq_entry,rq_line,RQ_MAX   ! voce 915
   use nbm_blank, only: nbm_blank_real   ! voce 370: impulsi azzerati o riparati, comune a FT8, FT4 e Q65
@@ -192,6 +193,9 @@ contains
     integer, parameter :: NCLEAN=120       ! voce 890
     character(len=37), allocatable :: shown(:),sure(:),apmsg(:)   ! gia' a video: al limite, sicure, a7 e a8
     logical :: lclean
+    type(fp_line), allocatable :: dpl(:)   ! voce 763
+    real, allocatable :: dprate(:)
+    integer :: ndpl
     integer(kind=8) :: kck0,kck1,krate
     real :: tleft
     real, allocatable :: dd_p2(:)          ! IC8TEM-Claude (9/12, voce 1): residuo all'inizio della passata 2
@@ -551,6 +555,7 @@ contains
       ! capo da tutti i segnali letti, stimati di nuovo uno senza gli altri (nbm_ft8_clean), e li' si rifanno un giro normale e la
       ! fase seguita. Escono solo righe nuove: quelle di sopra sono gia' uscite. Il tempo e' quello che resta dei secondi concessi
       ! alla voce 888; oltre NCLEAN segnali (0,6 MB l'uno) non si fa.
+      lclean=.true.
       call system_clock(kck1)
       if(nbm_phase_seconds()-real(kck1-kck0)/real(krate).gt.0.5 .and. ndecodes+nfpl.le.NCLEAN .and. associated(this%callback)) then
          call timer('ft8clean',0)
@@ -619,6 +624,24 @@ contains
             enddo
          endif
       endif
+      ! IC8TEM-Claude (31/12, voce 763, QO-100): per ultimo, i segnali che scivolano in frequenza, su tutta la banda. Solo se la
+      ! finestra lo chiede (da 144 MHz, casella «Recupero drift») e solo nel tempo che resta dei secondi della voce 888. Righe
+      ! nuove con la sigla «d», come il recupero vicino alla frequenza RX; non entrano nella memoria della a7
+      call system_clock(kck1)
+      tleft=nbm_phase_seconds()-real(kck1-kck0)/real(krate)
+      if(nbm_drift_wanted() .and. lclean .and. tleft.gt.0.1 .and. associated(this%callback)) then
+         allocate(dpl(DP_MAXNEW),dprate(DP_MAXNEW))
+         shown=[character(len=37) :: allmessages(1:ndecodes),pack(fpl(1:nfpl)%msg,.not.fpl(1:nfpl)%limite),               &
+              pack([dxr%msg],[ndx.eq.2]),pack(rql(1:nrql)%msg,.not.rql(1:nrql)%limite),apmsg]
+         call timer('ft8drftw',0)
+         call dp_pass(dd,nfa,nfb,shown,size(shown),codec,dpl,dprate,ndpl,tleft)
+         call timer('ft8drftw',1)
+         do i=1,ndpl
+            xdt=dpl(i)%dt-0.5
+            if(emedelay.ne.0) xdt=xdt+2.0
+            call this%callback(dpl(i)%sync,nint(dpl(i)%snr),xdt,dpl(i)%freq,dpl(i)%msg,10,1.0,dpl(i)%evidence)
+         enddo
+      endif
    endif
 
    end associate
@@ -640,6 +663,14 @@ real function nbm_phase_seconds()
   endif
   nbm_phase_seconds=sec
 end function nbm_phase_seconds
+
+! voce 763: la finestra chiede il recupero della deriva su tutta la banda (NBM_FT8_DRIFT=1), spento di serie
+logical function nbm_drift_wanted()
+  character(len=4) :: ev
+  integer :: st
+  call get_environment_variable('NBM_FT8_DRIFT',ev,status=st)
+  nbm_drift_wanted=st.eq.0 .and. ev.eq.'1'
+end function nbm_drift_wanted
 
 ! IC8TEM-Claude (16/12, voce 439, revisione 2.1/2.6/2.7): da chiamare prima dei giri di b8 in aggiunta, con le righe
 ! gia' emesse nel periodo (multithread, NB2). Ruota la tabella a7 una volta per periodo e solo se la tabella corrente
