@@ -5,6 +5,7 @@
 #include <random>
 #include "widgets/NbmFsk441N.hpp"
 #include "widgets/NbmMsOther.hpp"
+#include "widgets/NbmMshvEngine.hpp"
 
 namespace
 {
@@ -94,6 +95,33 @@ private Q_SLOTS:
     for (int i = 0; i < 3; ++i) o.add (x, "120015", nbm::PingSeg {2.0 + 3 * i, 2.8 + 3 * i, 12, 1500}, 15, "MSK144");
     QVERIFY (idle.wait (120000));
     QCOMPARE (found.size (), 0);
+  }
+
+  // voce 903, seguito (1/1): ISCAT con un tratto piu' corto di un frame (1,1 s in ISCAT-A, 0,56 in ISCAT-B) girava a vuoto
+  // per sempre: un core occupato e il motore perso, anche per un clic dell'operatore nel modo ISCAT
+  void iscat_short_ping_ends_data ()
+  {
+    QTest::addColumn<QString> ("mode");
+    QTest::addColumn<double> ("seconds");
+    QTest::newRow ("A, 0,3 s") << "ISCAT-A" << 0.3;
+    QTest::newRow ("A, 1,0 s") << "ISCAT-A" << 1.0;
+    QTest::newRow ("A, 1,3 s") << "ISCAT-A" << 1.3;
+    QTest::newRow ("B, 0,3 s") << "ISCAT-B" << 0.3;
+    QTest::newRow ("B, 0,8 s") << "ISCAT-B" << 0.8;
+  }
+
+  void iscat_short_ping_ends ()
+  {
+    QFETCH (QString, mode);
+    QFETCH (double, seconds);
+    auto const x = period ("", 0, 0, 0, 9);
+    nbm::MshvEngine e;
+    QVERIFY (e.setMode (mode));
+    QSignalSpy rows {&e, &nbm::MshvEngine::decoded}, ended {&e, &nbm::MshvEngine::finished};
+    e.decodePick (x.constData (), x.size (), 5.0, 5.0 + seconds, false, "120000");
+    QTRY_VERIFY_WITH_TIMEOUT (ended.size () == 1, 10000);
+    QTRY_VERIFY_WITH_TIMEOUT (!e.threadBusy (), 2000);
+    QCOMPARE (rows.size (), 0);
   }
 
   void queue_is_bounded ()
