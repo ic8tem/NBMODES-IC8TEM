@@ -189,7 +189,11 @@ namespace nbm
   bool MshvEngine::setMode (QString const& name)
   {
     int const id = mshvModeId (name);
-    if (id < 0 || (id == 0 && !allowMsk144_)) return false;
+    if (id < 0 || (id == 0 && !allowMsk144_))
+      {
+        LOG_WARN ("Modi MS di MSHV: modo " << name << " rifiutato, questo motore non decodifica");   // voce 943: prima taceva
+        return false;
+      }
     ensure ();
     // IC8TEM-Claude (22/12, voce 551, revisione avversaria): se il thread sta decodificando DecoderMs tiene il modo nuovo
     // in attesa (prima lo cambiava sotto il thread); lo mette startDecode, con le soglie, prima del periodo dopo

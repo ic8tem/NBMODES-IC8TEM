@@ -8469,6 +8469,10 @@ void MainWindow::nbmEnsurePingDisplay ()
       m_nbmPing->setCleaning (m_settings->value ("NBM/MsZap", false).toBool (), m_settings->value ("NBM/MsNb", false).toBool ());
       // D5: modi MS di MSHV in ricezione dal display (FSK441, JTMS, ISCAT, JT6M)
       m_nbmMshv = new nbm::MshvEngine {this};
+      // IC8TEM-Claude (1/1, voce 943; IC8TEM l'8/12: «se incontra un ping lo deve decodificare all'istante con il sistema mshv e
+      // wsjtx»): senza questo permesso il motore rifiuta MSK144 in silenzio. Dal 6/12 il registro diceva «WSJT-X + MSHV» ma
+      // lavorava solo WSJT-X, e con «solo MSHV» nessuno dei due (registri dal 7 al 30/12: mai «modo MSK144»)
+      m_nbmMshv->setAllowMsk144 (true);
       // IC8TEM-Claude (10/12, voce 110): FSK441, soglia dei ping e testo parziale dei ping corti (comandi nella riga del
       // modo del display MS, visibili solo in FSK441/FSK315)
       {
