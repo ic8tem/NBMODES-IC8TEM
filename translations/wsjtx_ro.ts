@@ -23088,6 +23088,10 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <translation>Decodorul este oprit: fără decodare și fără emisie până când repornește. Jurnalul și radioul funcționează în continuare.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Doar MSK144 continuă să decodeze și să emită.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC la limită</translation>
     </message>

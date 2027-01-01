@@ -23082,6 +23082,10 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <translation>Dekoder berhenti: tidak ada dekode dan tidak ada pancaran sampai dekoder berjalan lagi. Log dan radio tetap bekerja.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Hanya MSK144 yang tetap mendekode dan memancar.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC sudah di batasnya</translation>
     </message>

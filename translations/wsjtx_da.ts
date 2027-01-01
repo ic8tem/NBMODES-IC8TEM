@@ -24377,6 +24377,10 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <translation>Dekoderen er stoppet: ingen dekodning og ingen sending, før den starter igen. Log og radio virker stadig.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Kun MSK144 dekoder og sender fortsat.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC&apos;en er ved grænsen</translation>
     </message>

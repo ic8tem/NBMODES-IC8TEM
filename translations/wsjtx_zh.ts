@@ -24156,6 +24156,10 @@ Until the file is back, decoding does not start.</source>
         <translation>解码器已停止：在它重新启动之前，不解码也不发射。日志和电台继续工作。</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>只有 MSK144 继续解码和发射。</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>电脑已到极限</translation>
     </message>

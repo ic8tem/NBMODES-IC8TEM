@@ -24764,6 +24764,10 @@ Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elen
         <translation>Il decoder è fermo: niente decodifica e niente trasmissione finché non riparte. Log e radio continuano a funzionare.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Solo MSK144 continua a decodificare e a trasmettere.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC al limite</translation>
     </message>

@@ -23649,6 +23649,10 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <translation>Der Decoder steht: keine Dekodierung und keine Aussendung, bis er wieder startet. Log und Funkgerät arbeiten weiter.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Nur MSK144 dekodiert und sendet weiter.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC am Limit</translation>
     </message>

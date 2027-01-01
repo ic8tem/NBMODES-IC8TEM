@@ -23162,6 +23162,10 @@ Until the file is back, decoding does not start.</source>
         <translation>Декодер зупинено: ні декодування, ні передачі, доки він не запуститься знову. Журнал і радіо працюють далі.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Лише MSK144 продовжує декодувати й передавати.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>ПК на межі</translation>
     </message>

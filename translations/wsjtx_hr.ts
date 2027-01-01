@@ -23217,6 +23217,10 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <translation>Dekoder je zaustavljen: nema dekodiranja ni odašiljanja dok se ponovno ne pokrene. Dnevnik i radio rade dalje.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Samo MSK144 i dalje dekodira i odašilje.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC na granici</translation>
     </message>

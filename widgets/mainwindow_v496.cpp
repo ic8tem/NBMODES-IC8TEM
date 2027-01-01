@@ -151,7 +151,14 @@ bool MainWindow::nbmDecoderReplacementFailed (DecoderBackend::Failure const& fai
 // IC8TEM-Claude (1/1/2027, voce 929, IC8TEM: «poi NBMODES resta aperto con TX ferma e pulsante «Riprova»»): prima, finite le
 // riprove, NBMODES si chiudeva e con lui il log aperto e il collegamento con la radio. Ora si ferma solo la TX (senza decoder si
 // chiamerebbe alla cieca) e niente la riaccende finche' il decoder non torna. «Riprova» sta nel messaggio, che non blocca la
-// finestra, e nel riquadro rosso, che per questo avviso non si chiude: se no non ci sarebbe piu' modo di riprovare
+// finestra, e nel riquadro rosso, che per questo avviso non si chiude: se no non ci sarebbe piu' modo di riprovare.
+// «Sì, in MSK144 resta»: MSK144 decodifica dentro NBMODES, li' la TX non si tocca (nbm::decrestart::txBlocked)
+static QString nbmDecoderDownText ()
+{
+  return MainWindow::tr ("The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.")
+    + QLatin1Char {' '} + MainWindow::tr ("Only MSK144 keeps decoding and transmitting.");
+}
+
 void MainWindow::nbmDecoderStaysDown (DecoderBackend::Failure const& failure, bool withBox)
 {
   using Kind = DecoderBackend::Failure::Kind;
@@ -162,13 +169,13 @@ void MainWindow::nbmDecoderStaysDown (DecoderBackend::Failure const& failure, bo
   auto const detail = m_decoderBackend->failureDetail (reason).trimmed ();
   LOG_ERROR ("DECODER: fermo dopo tutte le riprove, NBMODES resta aperto senza decodifica: "
              << detail.simplified ().toStdString ());
-  nbmMessageStopTx (tr ("Decoder Error"));
+  if (nbm::decrestart::txBlocked (true, m_mode)) nbmMessageStopTx (tr ("Decoder Error"));
+  else LOG_INFO ("DECODER: in " << m_mode.toStdString () << " la TX resta permessa, la decodifica e' dentro NBMODES");
   m_nbmDecoderDown = true;
   m_nbmDecStartRetries = 0;
   nbmClearAlert (QStringLiteral ("decoder"), true);   // anche se l'operatore aveva chiuso quello delle riprove
   nbmShowAlert (QStringLiteral ("decoder"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Decoder Error"),
-                tr ("The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working."),
-                nbm::alerts::kFrontMs);
+                nbmDecoderDownText (), nbm::alerts::kFrontMs);
   if (!withBox) return;
   // fuori dal segnale del processo, che puo' arrivare dentro restart ()
   QTimer::singleShot (0, this, [this, detail] {
@@ -180,8 +187,7 @@ void MainWindow::nbmDecoderDownBox (QString const& detail)
 {
   if (m_nbmDecoderDownBox) m_nbmDecoderDownBox->close ();
   auto * box = new QMessageBox {QMessageBox::Warning, tr ("Decoder Error"),
-                                tr ("The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.")
-                                + QStringLiteral ("\n\n") + detail, QMessageBox::NoButton, this};
+                                nbmDecoderDownText () + QStringLiteral ("\n\n") + detail, QMessageBox::NoButton, this};
   m_nbmDecoderDownBox = box;
   box->setObjectName (QStringLiteral ("nbmDecoderDownBox"));
   box->setTextFormat (Qt::PlainText);   // la coda dello stderr
@@ -318,7 +324,8 @@ bool MainWindow::nbmTxOnOrStarting () const
 // la finestra senza exec (): il pedale rimetteva la portante sull'antenna guasta con l'avviso ancora aperto
 bool MainWindow::nbmTxHeldByMessage () const
 {
-  return nbm::txmsg::refused (m_nbmDecoderLost || m_nbmDecoderDown, m_nbmTxMessages + (m_swrWarning ? 1 : 0));
+  return nbm::txmsg::refused (m_nbmDecoderLost || nbm::decrestart::txBlocked (m_nbmDecoderDown, m_mode),
+                              m_nbmTxMessages + (m_swrWarning ? 1 : 0));
 }
 
 // WAV del periodo (gli ultimi m_TRperiod secondi di dec_data.d2, come «Salva tutto»), scritto fuori dalla finestra.

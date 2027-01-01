@@ -22497,6 +22497,10 @@ Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ o
         <translation>Dekoder je ustavljen: dokler se znova ne zažene, ni dekodiranja ne oddajanja. Dnevnik in radio delujeta naprej.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Samo MSK144 še naprej dekodira in oddaja.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Računalnik je na meji</translation>
     </message>

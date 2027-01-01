@@ -23088,6 +23088,10 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <translation>Dekodér je zastaven: dokud se znovu nespustí, nedekóduje se ani nevysílá. Deník a rádio fungují dál.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Jen MSK144 dál dekóduje a vysílá.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC na hranici možností</translation>
     </message>

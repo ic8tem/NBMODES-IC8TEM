@@ -23085,6 +23085,10 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <translation>Afkóðarinn er stöðvaður: engin afkóðun og engin sending fyrr en hann fer aftur í gang. Dagbók og talstöð virka áfram.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Aðeins MSK144 heldur áfram að afkóða og senda.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Tölvan er við mörkin</translation>
     </message>

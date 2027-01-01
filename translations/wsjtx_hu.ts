@@ -23408,6 +23408,10 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <translation>A dekóder leállt: amíg újra el nem indul, nincs dekódolás és nincs adás. A napló és a rádió tovább működik.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Csak az MSK144 dekódol és ad tovább.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>A PC a határán van</translation>
     </message>

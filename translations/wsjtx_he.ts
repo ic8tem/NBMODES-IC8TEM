@@ -23085,6 +23085,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>המפענח נעצר: אין פענוח ואין שידור עד שיופעל מחדש. היומן והרדיו ממשיכים לעבוד.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>רק MSK144 ממשיך לפענח ולשדר.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>המחשב בקצה גבול היכולת</translation>
     </message>

@@ -23097,6 +23097,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>توقف برنامج فك الترميز: لا فك ترميز ولا إرسال حتى يعمل من جديد. يستمر السجل والراديو في العمل.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>يستمر MSK144 وحده في فك الترميز والإرسال.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>الحاسوب عند أقصى طاقته</translation>
     </message>

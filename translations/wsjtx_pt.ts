@@ -23210,6 +23210,10 @@ Enquanto o ficheiro não voltar, a descodificação não arranca.</translation>
         <translation>O descodificador está parado: sem descodificação nem transmissão até voltar a arrancar. O log e o rádio continuam a funcionar.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Só o MSK144 continua a descodificar e a transmitir.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC no limite</translation>
     </message>

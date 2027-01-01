@@ -23082,6 +23082,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>디코더가 멈췄습니다. 다시 시작될 때까지 디코딩과 송신을 하지 않습니다. 로그와 무전기는 계속 작동합니다.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>MSK144만 디코딩과 송신을 계속합니다.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC가 한계에 도달함</translation>
     </message>

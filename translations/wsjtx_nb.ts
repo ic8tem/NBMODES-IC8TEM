@@ -23085,6 +23085,10 @@ Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner he
         <translation>Dekoderen er stoppet: ingen dekoding og ingen sending før den starter igjen. Logg og radio virker fortsatt.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Bare MSK144 fortsetter å dekode og sende.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC-en er på grensen</translation>
     </message>

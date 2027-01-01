@@ -23207,6 +23207,10 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <translation>Le décodeur est arrêté : ni décodage ni émission tant qu&apos;il n&apos;a pas redémarré. Le journal et la radio continuent de fonctionner.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Seul MSK144 continue à décoder et à émettre.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC à sa limite</translation>
     </message>

@@ -23200,6 +23200,10 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <translation>Avkodaren är stoppad: ingen avkodning och ingen sändning förrän den startar igen. Logg och radio fungerar som vanligt.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Endast MSK144 fortsätter att avkoda och sända.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Datorn är vid sin gräns</translation>
     </message>

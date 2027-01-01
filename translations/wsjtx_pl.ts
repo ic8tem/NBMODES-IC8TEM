@@ -23745,6 +23745,10 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <translation>Dekoder jest zatrzymany: brak dekodowania i nadawania, dopóki nie uruchomi się ponownie. Dziennik i radio działają dalej.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Tylko MSK144 nadal dekoduje i nadaje.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Komputer na granicy możliwości</translation>
     </message>

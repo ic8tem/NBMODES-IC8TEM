@@ -24385,6 +24385,10 @@ Hasta que el archivo vuelva, la decodificación no arranca.</translation>
         <translation>El decodificador está detenido: sin decodificación ni transmisión hasta que vuelva a arrancar. El log y la radio siguen funcionando.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Solo MSK144 sigue decodificando y transmitiendo.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC al límite</translation>
     </message>

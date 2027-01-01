@@ -24250,6 +24250,10 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <translation>デコーダーが停止しています。再び起動するまで、デコードも送信も行いません。ログと無線機は引き続き使えます。</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>MSK144 だけは、デコードと送信を続けます。</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC の性能が限界です</translation>
     </message>

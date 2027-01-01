@@ -23085,6 +23085,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>Ο αποκωδικοποιητής έχει σταματήσει: καμία αποκωδικοποίηση και καμία εκπομπή μέχρι να ξεκινήσει ξανά. Το ημερολόγιο και ο πομποδέκτης συνεχίζουν να λειτουργούν.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Μόνο το MSK144 συνεχίζει να αποκωδικοποιεί και να εκπέμπει.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Ο υπολογιστής είναι στα όριά του</translation>
     </message>

@@ -32,6 +32,18 @@ private Q_SLOTS:
     QCOMPARE (retries, kStartRetries + 1);
   }
 
+  // IC8TEM-Claude (1/1/2027, voce 929, IC8TEM: «Sì, in MSK144 resta»)
+  void decoderFermoTxSoloInMsk144 ()
+  {
+    QVERIFY (!txBlocked (true, "MSK144"));
+    for (auto mode : {"FT8", "FT4", "Q65", "JT65", "JT9", "JT4", "FST4", "FST4W", "WSPR", "JTTY", "Echo", ""})
+      {
+        QVERIFY2 (txBlocked (true, mode), mode);
+        QVERIFY2 (!txBlocked (false, mode), mode);
+      }
+    QVERIFY (!txBlocked (false, "MSK144"));
+  }
+
   // IC8TEM-Claude (22/12, voce 551, seconda revisione): quanto si aspetta il decoder nuovo e quando un avvio rifiutato si
   // riprova prima del popup «file mancante o bloccato»
   void attesaCheCresceEAvvioRifiutato ()

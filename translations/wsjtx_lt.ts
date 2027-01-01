@@ -23088,6 +23088,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>Dekoderis sustabdytas: kol jis vėl nepasileis, nebus nei dekodavimo, nei perdavimo. Žurnalas ir radijas veikia toliau.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Tik MSK144 toliau dekoduoja ir perduoda.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Kompiuteris ties riba</translation>
     </message>

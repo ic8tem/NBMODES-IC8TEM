@@ -23085,6 +23085,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>ڈیکوڈر رکا ہوا ہے: دوبارہ چلنے تک نہ ڈیکوڈنگ ہوگی نہ ٹرانسمیشن۔ لاگ اور ریڈیو کام کرتے رہیں گے۔</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>صرف MSK144 ڈیکوڈنگ اور ٹرانسمیشن جاری رکھتا ہے۔</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC اپنی حد پر ہے</translation>
     </message>

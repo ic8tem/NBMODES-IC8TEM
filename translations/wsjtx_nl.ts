@@ -23085,6 +23085,10 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <translation>De decoder staat stil: geen decodering en geen uitzending totdat hij weer start. Log en radio blijven werken.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Alleen MSK144 blijft decoderen en uitzenden.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC aan zijn limiet</translation>
     </message>

@@ -23214,6 +23214,10 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <translation>Dekooder on peatunud: kuni see uuesti käivitub, ei dekodeerita ega saadeta. Logi ja raadio töötavad edasi.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Ainult MSK144 dekodeerib ja saadab edasi.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Arvuti on piiri peal</translation>
     </message>

@@ -23846,6 +23846,10 @@ Until the file is back, decoding does not start.</source>
         <translation>解碼器已停止：在它重新啟動之前，不解碼也不發射。日誌和電台繼續運作。</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>只有 MSK144 繼續解碼和發射。</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>電腦已達極限</translation>
     </message>

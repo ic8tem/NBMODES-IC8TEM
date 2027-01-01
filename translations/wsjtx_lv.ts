@@ -23089,6 +23089,10 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <translation>Dekoders ir apturēts: kamēr tas atkal nesāk darboties, nav ne dekodēšanas, ne raidīšanas. Žurnāls un radio turpina darboties.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Tikai MSK144 turpina dekodēt un raidīt.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Dators ir pie robežas</translation>
     </message>

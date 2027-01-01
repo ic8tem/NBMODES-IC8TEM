@@ -324,6 +324,13 @@ private Q_SLOTS:
     QVERIFY (box.contains ("Qt::NonModal") && !box.contains ("exec ()") && box.contains ("nbmDecoderRetry ()"));
     // la TX resta ferma da ogni strada finche' il decoder non e' pronto
     QVERIFY (body (v496, "bool MainWindow::nbmTxHeldByMessage").contains ("m_nbmDecoderDown"));
+    // tranne in MSK144, che decodifica dentro NBMODES («Sì, in MSK144 resta»); uscendone la TX si ferma
+    QVERIFY (body (v496, "bool MainWindow::nbmTxHeldByMessage").contains ("txBlocked (m_nbmDecoderDown, m_mode)"));
+    QVERIFY (down.contains ("if (nbm::decrestart::txBlocked (true, m_mode)) nbmMessageStopTx ("));
+    auto const change = body (source ("widgets/mainwindow_modes.cpp"), "bool MainWindow::configureMode (QString");
+    int const before = change.indexOf ("txAllowed = !nbm::decrestart::txBlocked");
+    int const setup = change.indexOf ("configureModeSetup (mode)");
+    QVERIFY (before > 0 && before < setup && setup < change.indexOf ("nbmMessageStopTx ("));
     QCOMPARE (v496.count ("m_nbmDecoderDown = false;"), 1);
     QVERIFY (body (v496, "void MainWindow::nbmV496Setup").contains ("m_nbmDecoderDown = false;"));
     // «Riprova» anche nel riquadro rosso, che in questo caso non si chiude

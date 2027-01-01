@@ -118,6 +118,14 @@ namespace nbm
       return timeouts == 1 ? 2 * baseMs : 4 * baseMs;
     }
 
+    // IC8TEM-Claude (1/1/2027, voce 929, IC8TEM: «Sì, in MSK144 resta»): decoder fermo dopo le riprove, la TX resta ferma solo
+    // dove senza quel processo si chiamerebbe alla cieca. MSK144 (e i modi del display MS, che girano con m_mode MSK144)
+    // decodifica dentro NBMODES: li' si riceve e si trasmette come sempre
+    inline bool txBlocked (bool decoderDown, QString const& mode)
+    {
+      return decoderDown && mode != QLatin1String ("MSK144");
+    }
+
     // Avvio rifiutato dal sistema durante un riavvio automatico, con l'eseguibile al suo posto: con troppi processi o
     // senza memoria il sistema da' lo stesso errore di un file bloccato dall'antivirus. Prima le riprove, poi il popup del
     // file mancante. Al primo avvio o se il file manca davvero: subito il popup

@@ -23591,6 +23591,10 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <translation>El descodificador està aturat: sense descodificació ni transmissió fins que torni a arrencar. El registre i la ràdio continuen funcionant.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Només MSK144 continua descodificant i transmetent.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC al límit</translation>
     </message>

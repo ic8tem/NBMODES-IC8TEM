@@ -23208,6 +23208,10 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <translation>Kod çözücü durdu: yeniden başlayana kadar kod çözme ve gönderme yok. Kayıt defteri ve telsiz çalışmaya devam ediyor.</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Yalnızca MSK144 kod çözmeye ve göndermeye devam eder.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Bilgisayar sınırda</translation>
     </message>

@@ -23082,6 +23082,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>ตัวถอดรหัสหยุดทำงาน: จะไม่มีการถอดรหัสและไม่มีการส่งจนกว่าจะเริ่มทำงานอีกครั้ง บันทึกและวิทยุยังทำงานต่อไป</translation>
     </message>
     <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>มีเพียง MSK144 ที่ยังถอดรหัสและส่งต่อไป</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC ถึงขีดจำกัดแล้ว</translation>
     </message>
