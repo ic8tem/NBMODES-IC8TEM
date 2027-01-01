@@ -3507,6 +3507,10 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
         <translation>如果在这么多分钟内未在 NBMODES 上使用鼠标或键盘，正在进行的 QSO 会先完成（最多几分钟内），然后停止发射，直到您按“启用发射”。这同样适用于 Multi Answer、猎取、Wait and Pounce 和自动 CQ。只计算 NBMODES 的窗口：在本机使用其他程序，或来自 JTAlert 和 GridTracker 的命令，均不计算。WSPR 和 FST4W 中不使用。发射监管计时器照常工作（从不 = 关闭，默认）。</translation>
     </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>第二个 FSK441 解码器（N），默认开启。它在 MSHV 之后对同一音频运行，只在 4 个音调上搜索 ping，噪声取周期中最安静的一秒；宽带咔嗒声会被丢弃。CPU：在较新的电脑上每 30 秒周期约 20 ms，在旧电脑上要多几倍。仅由它找到的行标记为 (N)：会显示，也会写入日志。只有当这一行是 DX 发给您的完整消息，并且两个呼号都正确时，才会推进自动序列。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24243,6 +24247,62 @@ If the wrong version is already online, first delete it by hand on the site: oth
         <source>Enable Tx</source>
         <translation>启用发射</translation>
     </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>流星散射：用其他模式重试未读出的强 ping</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>默认关闭。没有任何解码器读出的强 ping，会用其他流星散射模式（MSK144、FSK441、JTMS、ISCAT、JT6M）再试一次。只显示含有两个呼号，或 CQ 加一个呼号的行；它们绝不会推动序列</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>%1 的强 ping 以 %2 读出：%3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 对本机负担过重（%2 ms 中占用 %1 ms）：F Tol 为 %3 Hz，请试试 %4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>FSK441 也使用 ZAP 和 NB2</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>默认关闭。开启后，ZAP 和 NB2（如果已开启）也会在周期结束时和点击时净化 FSK441 解码器的音频。</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>因没有波段和频率而跳过：%1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>波段活动隔行底色</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>解码文字大小：%1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>解码文字大小恢复为设置中的值</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>偶数 %1 · 奇数 %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>到目前为止为求平均而累加的 Q65 周期数，偶数和奇数序列。“清除平均”会从零重新开始。</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>与 %1 的共同月窗将在 %2 分钟后结束。</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>NBMODES-IC8TEM %1 新功能</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33874,6 +33934,50 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Not sent (%1)</source>
         <translation>未发送（%1）</translation>
     </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>各波段的美国州…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>各波段的美国州</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>已通联：%1 / 50 · 已确认：%2 / 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>C</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>W</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>已确认（LoTW 或卡片）</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>已通联，尚未确认</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>已通联 / 已确认</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>W = 已通联，C = 已由 LoTW 或卡片确认。DC 计入马里兰州，与 ARRL 的 WAS 奖状规则相同。</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>与美国电台的 QSO 中，无法确定所在州的有：%1。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -34910,6 +35014,30 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>最近 %1 个没有任何解码器读出的 ping 及其音频：选择一个，即可用当前的模式和设置重新读取。结果会显示在波段活动和这里；它绝不会推动序列。</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>未读出：%1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>什么也没读出</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441：解码所需的高于噪声的最小 ping 强度（MSHV 的 «S dB»：MSHV 用 +1 dB，NBMODES 用 -1 dB）。对弱 ping 可调低（最低 -2 dB）：可解码更多 ping，但虚假行也更多（显示为灰色并带 ? 或 ⚠，不会驱动自动序列）。如果噪声产生的行太多，请调高。自动（低于 -2 dB）：噪声平稳时为 -1 dB，在噪声忽高忽低的周期中会自行升高</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>第二个 FSK441 解码器（N），默认开启。它在 MSHV 之后对同一音频运行，只在 4 个音调上搜索 ping，噪声取周期中最安静的一秒；宽带咔嗒声会被丢弃。CPU：在较新的电脑上每 30 秒周期约 20 ms，在旧电脑上要多几倍。仅由它找到的行标记为 (N)：会显示，也会写入日志。只有当这一行是 DX 发给您的完整消息，并且两个呼号都正确时，才会推进自动序列。</translation>
     </message>
 </context>
 <context>
@@ -36592,6 +36720,42 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
     <message>
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1（NBMODES 始终以 %2 Hz 启动 MSK144）</translation>
+    </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>将配置档导入为配置文件…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>按“将配置档导入为配置文件…”进行选择</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>将 WSJT-X 配置档导入为完整的配置文件</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>勾选您想要的配置档：每一个都会成为 NBMODES 的一个完整配置文件，拥有自己的电台、音频、呼号、UDP、模式和频率。颜色、过滤器和其他所有内容都从当前使用的配置文件复制，当前配置文件不会改变。</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>配置档</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>WSJT-X 正在使用</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>创建配置文件</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>新的配置文件：%1。
+
+请在配置文件菜单（☰ › 配置文件）中选择。第一次使用时，请先在设置中检查电台和 PTT，然后再发射。</translation>
     </message>
 </context>
 <context>
@@ -42125,6 +42289,22 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
         <translation>被 QRZ、Club Log、eQSL 或 LoTW 拒绝的 QSO 及原因。您可以重新发送。</translation>
     </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>用其他流星散射模式再试一次未读出的强 ping。</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>在解码 FSK441 之前也使用 ZAP 和 NB2。</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>每隔一行使用略有不同的背景，方便眼睛跟随较长的行。解码的颜色仍显示在上面。</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>在解码上按住 Ctrl 并滚动鼠标滚轮，可放大或缩小文字；此项恢复为设置中选择的大小。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43856,44 +44036,44 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>卫星：QO-100 现在和其他波段一样，电台支持时可全双工。新增带自动多普勒的 FT4 RS-44 波段（CE3SX）。</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144：WSJT-X 和 MSHV 的解码器现在对每个 ping 一起工作，并借助两个已知的呼号。</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>两种配置文件：和以前一样的轻量型，以及同时切换电台、音频和全部设置的完整型（IZ5MMT、IU1MJS、IT9RWB）。</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 和 FT4：能解出更多弱信号。临界的行显示为灰色并带“?”，不会触发自动回复。FT8 的 dB 报告现在与 WSJT-X 一致。</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>FT8 中随时换台：您的点击立即上空中，不受 4.5 秒限制。开启 Multi Answer 时，您点击的电台优先（IU1DOF）。</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>Windows 上的 PTT 守护：如果 NBMODES 在发射时崩溃，一个独立的小程序会让电台回到接收状态。</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>日志：Multi Answer 的 QSO 可以不弹出“记录通联”窗口直接保存，也可存到单独的 ADIF 文件（DK5EW）。NBMODES 可读取其他程序的日志，以了解您已通联过谁（IW1DQS）。</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>如果在您设定的分钟数内没有人操作电脑，发射可以自动停止（默认关闭）。Multi Answer 在启动时始终关闭。</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>电台或音频无应答：监听照样开启，声卡自行重启，提示在所有视图中都能看到（IK0NHT）。</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>如果解码器无法重新启动，NBMODES 会保持打开，停止发射并再次尝试。在 MSK144 中可以继续发射。</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>所有视图中：清除 DX 按钮、跳过的 Tx1 保持跳过、瀑布图的接收和发射线随您设置（CE3SX）。F1 打开可全文搜索的 NBMODES 手册。</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>菜单始终可见（IK0NHT）。日志中已有的电台，在每条消息中都加删除线（IZ8EDJ）。</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>MAP65 和 QMAP 也支持 SDRplay、ExtIO 和 IC-7610。Q65：修正了 dB 信号报告，并可同时在多个窄窗口中接收（DK5EW）。</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>只要有人在呼叫您，“正在呼叫您”的提示就一直留在屏幕上（IZ0BTV）。新增两个高对比度主题。按住 Ctrl 并滚动鼠标滚轮可改变解码文字的大小。</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac：已修复我们发现的导致 NBMODES 自行关闭的原因（DV6YDG、IK0LYL）。如仍发生，请把 macOS 报告发给我们。</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL、QRZ 和 Club Log：没有网络时，QSO 会先等待，之后自动发送。日志窗口中的“未发送”会列出还缺哪些以及原因。</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>更轻快：MSHV 解码器在解码结果相同的情况下少用约 30% 的 CPU，Decodium 仅在需要时启动。</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>已保存的 WAV 文件：最多 5 GB，或您选择的大小。第一次会在删除任何文件的三天前提醒您。</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>保存的 WAV 文件现在会在 7 天后真正删除。要保留请选：☰ › 文件 › 保存 › 保留已保存的 WAV 文件 › 永久。</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>在 QSO 进行中关闭 NBMODES：可以选择“QSO 结束后关闭”。</translation>
     </message>
 </context>
 <context>

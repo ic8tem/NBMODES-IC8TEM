@@ -3466,6 +3466,10 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
         <translation>Ha ennyi percig nem használják az egeret vagy a billentyűzetet az NBMODES-ban, a folyamatban lévő QSO befejeződik (legfeljebb néhány percen belül), majd az adás leáll, amíg meg nem nyomja a TX engedélyezése gombot. Ez a Multi Answer, a Vadászat, a Wait and Pounce és az automatikus CQ esetén is érvényes. Csak az NBMODES ablakai számítanak: más programok használata ezen a PC-n, illetve a JTAlert és a GridTracker parancsai nem. WSPR és FST4W módban nem használatos. A Tx watchdog a korábbiak szerint működik (soha = kikapcsolva, alapértelmezett).</translation>
     </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Második FSK441 dekóder (N), alapértelmezés szerint be. Az MSHV után fut ugyanazon a hangon, és csak a 4 hangon keres pingeket, a periódus legcsendesebb másodpercének zajával; a szélessávú kattogásokat elveti. CPU: kb. 20 ms 30 s-os periódusonként egy újabb PC-n, néhányszor több egy régin. A csak általa talált sorok (N) jelet kapnak: megjelennek, és a program naplójába kerülnek. Az automatikus sorozatot csak akkor léptetik tovább, ha a sor a DX teljes, Önnek szóló üzenete, és mindkét hívójel helyes.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23495,6 +23499,62 @@ Ha a hibás változat már fent van, előbb törölje kézzel a webhelyen: kül�
         <source>Enable Tx</source>
         <translation>TX engedélyezése</translation>
     </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteorszórás: az erős, nem olvasott pingek próbája a többi üzemmódban</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>Alapból ki. Ha egy erős pinget egyik dekóder sem olvasott el, a program újra megpróbálja a többi meteorszórásos üzemmódban (MSK144, FSK441, JTMS, ISCAT, JT6M). Csak a két hívójelet, illetve CQ-t és egy hívójelet tartalmazó sorok jelennek meg; a sorozatot soha nem léptetik tovább</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>Erős ping (%1), %2 módban olvasva: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>Az MSK144 túl nehéz ennek a PC-nek (%1 ms / %2): az F Tol %3 Hz, próbálja meg a %4 Hz-et</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP és NB2 FSK441-ben is</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>Alapból ki. Ha be van kapcsolva, a ZAP és az NB2 (ha be vannak kapcsolva) az FSK441 dekóderek hangját is tisztítja, a periódus végén és kattintáskor.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>kihagyva, sáv és frekvencia nélkül: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Váltakozó sorárnyékolás a Sávaktivitásban</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>A dekódolások szövegmérete: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>A dekódolások szövegmérete a Beállítások szerint</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>páros %1 · páratlan %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>Az átlagoláshoz eddig összegzett Q65 periódusok, páros és páratlan sorozat. Az «Átl.törlés» nulláról indítja újra.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>A Hold-ablak %1 állomással %2 perc múlva véget ér.</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>Újdonságok az NBMODES-IC8TEM %1 verzióban</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33016,6 +33076,50 @@ A naplóban már szereplő államok nem változnak. A naplóról másolat kész�
         <source>Not sent (%1)</source>
         <translation>El nem küldött (%1)</translation>
     </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>USA-államok sávonként…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>USA-államok sávonként</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>Forgalmazva: %1 / 50 · visszaigazolva: %2 / 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Mind</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>V</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>F</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>Visszaigazolva (LoTW vagy QSL-lap)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>Forgalmazva, még nincs visszaigazolva</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>Forgalmazva / visszaigazolva</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>F = forgalmazva, V = visszaigazolva LoTW-n vagy QSL-lappal. A DC Marylandnek számít, mint az ARRL WAS diplománál.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>QSO-k olyan USA-állomásokkal, amelyek állama nem biztos: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -34052,6 +34156,30 @@ Külön: csak a saját ADIF-fájljukba kerülnek, Multi Answer munkamenetenként
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>Az utolsó %1 ping, amelyet egyik dekóder sem olvasott el, a hangjával együtt: válasszon egyet, hogy a mostani üzemmóddal és beállításokkal újra elolvassa. A válasz a Sávaktivitásban és itt jelenik meg; a sorozatot soha nem lépteti tovább.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>Nem olvasott: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>semmit sem olvasott</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: a ping minimális erőssége a zaj felett a dekódoláshoz (MSHV «S dB»: az MSHV +1 dB-t, az NBMODES -1 dB-t használ). Gyenge pingekhez csökkentse (-2 dB-ig): több ping dekódolódik, de több hamis sor is (szürkén, ? vagy ⚠ jellel; ezek nem vezérlik az automatikus sorozatot). Növelje, ha a zaj túl sok sort ad. Auto (-2 dB alatt): -1 dB egyenletes zajnál, és magától emelkedik azokban a periódusokban, amikor a zaj ingadozik</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Második FSK441 dekóder (N), alapértelmezés szerint be. Az MSHV után fut ugyanazon a hangon, és csak a 4 hangon keres pingeket, a periódus legcsendesebb másodpercének zajával; a szélessávú kattogásokat elveti. CPU: kb. 20 ms 30 s-os periódusonként egy újabb PC-n, néhányszor több egy régin. A csak általa talált sorok (N) jelet kapnak: megjelennek, és a program naplójába kerülnek. Az automatikus sorozatot csak akkor léptetik tovább, ha a sor a DX teljes, Önnek szóló üzenete, és mindkét hívójel helyes.</translation>
     </message>
 </context>
 <context>
@@ -35734,6 +35862,42 @@ Az OK megnyomásakor a rádió újracsatlakozik: adás előtt ellenőrizze a PTT
     <message>
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (az NBMODES mindig %2 Hz-ről indítja az MSK144-et)</translation>
+    </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>Konfigurációk profilként…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>a kiválasztásukhoz nyomja meg a «Konfigurációk profilként…» gombot</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>WSJT-X konfigurációk teljes profilként</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>Jelölje be a kívánt konfigurációkat: mindegyik az NBMODES teljes profilja lesz, saját rádióval, hanggal, hívójellel, UDP-vel, üzemmóddal és frekvenciával. A színek, a szűrők és minden más a használt profilból másolódik, amely nem változik.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>Konfiguráció</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>használatban a WSJT-X-ben</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>Profilok létrehozása</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>Új profilok: %1.
+
+Válassza ki őket a profilok menüjéből (☰ › Profilok). Első alkalommal adás előtt ellenőrizze a rádiót és a PTT-t a Beállításokban.</translation>
     </message>
 </context>
 <context>
@@ -41267,6 +41431,22 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
         <translation>A QRZ, a Club Log, az eQSL vagy a LoTW által elutasított QSO-k az okkal együtt. Újra elküldheti őket.</translation>
     </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>Az erős, nem olvasott pinget újra megpróbálja a többi meteorszórásos üzemmódban.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>A ZAP-ot és az NB2-t az FSK441 dekódolása előtt is használja.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>Minden második sor kissé eltérő háttérrel, hogy a szem könnyebben kövesse a hosszú sorokat. A dekódolások színei felül maradnak.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>A Ctrl és az egérgörgő a dekódolások fölött nagyítja vagy kicsinyíti a szöveget; ez visszaállítja a Beállításokban választott méretet.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42998,44 +43178,44 @@ Importálás: a QSO-it egyszer átmásolja az NBMODES naplóba, ismétlődések 
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>Műholdak: a QO-100 mostantól ugyanolyan sáv, mint a többi, full duplexben, ha a rádió képes rá. Új RS-44 sáv FT4-ben, automatikus Dopplerrel (CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: a WSJT-X és az MSHV dekódere most együtt dolgozik minden pingen, a két ismert hívójel segítségével.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>Kétféle profil: a könnyűek, mint eddig, és a teljesek, amelyek a rádiót, a hangot és minden beállítást is váltanak (IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 és FT4: több gyenge jel. A határeset sorok szürkék, «?» jellel, és nem indítanak automatikus választ. Az FT8 dB-riportok most olyanok, mint a WSJT-X-ben.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>Állomásváltás menet közben FT8-ban: a kattintása azonnal adásba megy, a 4,5 másodperces korlát nélkül. Bekapcsolt Multi Answer mellett a megkattintott állomás az első (IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>PTT-őr Windowson: ha az NBMODES adás közben összeomlik, egy kis külön program visszaállítja a rádiót vételre.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>Napló: a Multi Answer QSO-k a QSO naplózása ablak nélkül is menthetők, külön ADIF-fájlba is (DK5EW). Az NBMODES el tudja olvasni egy másik program naplóját, hogy tudja, kivel forgalmazott már (IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>Az adás magától leállhat, ha a megadott számú percig senki nem nyúl a PC-hez (alapból ki). A Multi Answer induláskor mindig ki van kapcsolva.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>Ha a rádió vagy a hang nem válaszol: a Monitor akkor is bekapcsol, a hangkártya magától újraindul, és az értesítések minden nézetben látszanak (IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>Ha a dekóder nem indul újra, az NBMODES nyitva marad, leállítja az adást, és újra próbálkozik. MSK144-ben tovább lehet adni.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>Minden nézetben: DX törlése gomb, a kihagyott Tx1 kihagyva marad, a vízesés RX és TX vonalai úgy, ahogy szeretné (CE3SX). Az F1 megnyitja az NBMODES kézikönyvet, szöveges kereséssel.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>A menü mindig látható (IK0NHT). A naplóban már szereplő állomások minden üzenetben át vannak húzva (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO és IC-7610 a MAP65-höz és a QMAP-hoz is. Q65: javított dB riportok és figyelés egyszerre több keskeny ablakban (DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>A «hív téged» figyelmeztetés a képernyőn marad, amíg valaki hívja Önt (IZ0BTV). Két új, nagy kontrasztú téma. A Ctrl és az egérgörgő a dekódolások méretét változtatja.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: kijavítottuk az NBMODES magától való bezáródásának megtalált okait (DV6YDG, IK0LYL). Ha még mindig előfordul, küldje el nekünk a macOS jelentését.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ és Club Log: hálózat nélkül a QSO-k várnak, majd maguktól elmennek. A Napló ablakban az «El nem küldött» megmondja, melyek hiányoznak és miért.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>Könnyebb: az MSHV dekóderek ugyanannyi dekódolás mellett mintegy 30%-kal kevesebb CPU-t használnak, és a Decodium csak akkor indul el, amikor szükség van rá.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>Mentett WAV fájlok: legfeljebb 5 GB, vagy az Ön által választott méret. Első alkalommal három nappal a törlés előtt figyelmeztetést kap.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>A mentett WAV fájlok mostantól valóban törlődnek 7 nap után. A megtartásukhoz: ☰ › Fájl › Mentés › Mentett WAV fájlok megtartása › Örökre.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>Az NBMODES bezárása QSO közben: választható a «Bezárás a QSO végén».</translation>
     </message>
 </context>
 <context>

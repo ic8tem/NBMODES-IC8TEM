@@ -44107,44 +44107,44 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>Satelliti: QO-100 è una banda come le altre, in full duplex se la radio lo permette. Nuova banda RS-44 in FT4 con il Doppler automatico (CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: i decoder di WSJT-X e di MSHV lavorano ora insieme su ogni ping, con l&apos;aiuto dei due nominativi noti.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>Due tipi di profilo: quelli leggeri, come prima, e quelli completi, che cambiano anche radio, audio e tutte le impostazioni (IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 e FT4: più segnali deboli. Le righe al limite sono in grigio con «?» e non fanno partire risposte automatiche. I rapporti in dB dell&apos;FT8 sono ora come quelli di WSJT-X.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>Cambio di stazione al volo in FT8: il tuo clic va in aria subito, senza il limite dei 4,5 secondi. Con la Multi Answer accesa la stazione che clicchi viene prima (IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>Guardiano del PTT su Windows: se NBMODES cade mentre trasmette, un piccolo programma a parte riporta la radio in ricezione.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>Log: i QSO della Multi Answer si possono salvare senza la finestra Log QSO, anche in un file ADIF a parte (DK5EW). NBMODES può leggere il log di un altro programma per sapere chi hai già lavorato (IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>La trasmissione può fermarsi da sola se nessuno tocca il PC per i minuti che scegli tu (di serie è spento). La Multi Answer è sempre spenta all&apos;avvio.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>Radio o audio che non rispondono: il Monitor si accende lo stesso, la scheda audio riparte da sola e gli avvisi si vedono in ogni vista (IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>Se il decoder non riparte, NBMODES resta aperto, smette di trasmettere e riprova. In MSK144 si può continuare a trasmettere.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>In ogni vista: pulsante Pulisci DX, Tx1 saltato che resta saltato, righe RX e TX della cascata come le vuoi tu (CE3SX). F1 apre il manuale di NBMODES, con la ricerca nel testo.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>Il menu è sempre in vista (IK0NHT). Le stazioni già nel log sono barrate in ogni messaggio (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO e IC-7610 anche per MAP65 e QMAP. Q65: rapporti in dB corretti e ascolto in più finestre strette insieme (DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>L&apos;avviso «ti chiama» resta a video finché qualcuno ti chiama (IZ0BTV). Due nuovi temi ad alto contrasto. Ctrl e rotella del mouse cambiano la grandezza delle decodifiche.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: corrette le cause che abbiamo trovato delle chiusure improvvise di NBMODES (DV6YDG, IK0LYL). Se succede ancora, mandaci il rapporto di macOS.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ e Club Log: senza rete i QSO aspettano e partono da soli. «Non inviati», nella finestra Log, dice quali mancano e perché.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>Più leggero: i decoder MSHV usano circa il 30% di CPU in meno con le stesse decodifiche, e Decodium parte solo quando serve.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>WAV salvati: al massimo 5 GB, o quanto scegli tu. La prima volta l&apos;avviso arriva tre giorni prima di cancellare.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>I WAV salvati ora si cancellano davvero dopo 7 giorni. Per tenerli: ☰ › File › Salva › Conserva i WAV salvati › Per sempre.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>Chiudere NBMODES durante un QSO: puoi scegliere «Chiudi a fine QSO».</translation>
     </message>
 </context>
 <context>

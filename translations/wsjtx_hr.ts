@@ -3489,6 +3489,10 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
         <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
         <translation>Nakon ovoliko minuta bez miša ili tipkovnice na NBMODES-u dovršava se QSO u tijeku (najviše za nekoliko minuta), a zatim se odašiljanje zaustavlja dok ne pritisnete Omogući TX. Vrijedi i za Multi Answer, Lov, Wait and Pounce i automatski CQ. Računaju se samo prozori NBMODES-a: korištenje drugih programa na ovom računalu ili naredbe iz JTAlert i GridTracker ne računaju se. Ne koristi se u WSPR i FST4W. Tx watchdog radi kao i prije (nikad = isključen, zadano).</translation>
     </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Drugi FSK441 dekoder (N), zadano uključen. Radi nakon MSHV-a na istom zvuku i traži pingove samo na 4 tona, sa šumom najtiše sekunde razdoblja; širokopojasni klikovi se odbacuju. CPU: oko 20 ms po razdoblju od 30 s na novijem računalu, nekoliko puta više na starom. Retci koje nađe samo on označeni su (N): prikazuju se i upisuju u dnevnik programa. Automatski slijed pomiču samo ako je redak cijela poruka DX-a za vas, s oba točna pozivna znaka.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23304,6 +23308,62 @@ Ako je pogrešna verzija već na mreži, najprije je ručno izbrišite na strani
         <source>Enable Tx</source>
         <translation>Omogući TX</translation>
     </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteor scatter: pokušaj jake nepročitane pingove u drugim načinima rada</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>Zadano isključeno. Jak ping koji nijedan dekoder nije pročitao ponovno se pokušava u drugim meteor scatter načinima rada (MSK144, FSK441, JTMS, ISCAT, JT6M). Prikazuju se samo retci s dva pozivna znaka, ili s CQ i jednim; nikad ne pomiču slijed</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>Jak ping u %1 pročitan kao %2: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 je pretežak za ovo računalo (%1 ms od %2): F Tol je %3 Hz, pokušajte %4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP i NB2 i u FSK441</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>Zadano isključeno. Kad je uključeno, ZAP i NB2 (ako su uključeni) čiste i zvuk FSK441 dekodera, na kraju razdoblja i pri kliku.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>preskočeno, bez opsega i frekvencije: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Naizmjenično sjenčanje redaka u Aktivnosti na opsegu</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>Veličina teksta dekodiranja: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>Veličina teksta dekodiranja kao u Postavkama</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>parni %1 · neparni %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>Dosad zbrojena Q65 razdoblja za usrednjavanje, parni i neparni slijed. «Obriši prosjek» počinje ponovno od nule.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>Prozor Mjeseca s %1 završava za %2 min.</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>Novosti u NBMODES-IC8TEM %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32870,6 +32930,50 @@ Države koje su već u dnevniku ne mijenjaju se. Čuva se kopija dnevnika.</tran
         <source>Not sent (%1)</source>
         <translation>Neposlano (%1)</translation>
     </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>Savezne države SAD-a po opsegu…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>Savezne države SAD-a po opsegu</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>Odrađeno: %1 od 50 · potvrđeno: %2 od 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Svi</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>P</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>O</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>Potvrđeno (LoTW ili kartica)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>Odrađeno, još nije potvrđeno</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>Odrađeno / potvrđeno</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>O = odrađeno, P = potvrđeno preko LoTW-a ili karticom. DC se računa kao Maryland, kao u diplomi ARRL WAS.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>QSO-i s postajama iz SAD-a bez sigurne savezne države: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33908,6 +34012,30 @@ Zasebno: idu samo u vlastitu ADIF datoteku, po jednu za svaku sesiju Multi Answe
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>Posljednjih %1 pingova koje nijedan dekoder nije pročitao, s njihovim zvukom: odaberite jedan da ga ponovno pročitate s trenutnim načinom rada i postavkama. Odgovor se pojavljuje u Aktivnosti na opsegu i ovdje; nikad ne pomiče slijed.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>Nepročitano: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>ništa nije pročitano</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: najmanja jačina pinga iznad šuma za dekodiranje («S dB» u MSHV-u: MSHV koristi +1 dB, NBMODES -1 dB). Smanjite je (do -2 dB) za slabe pingove: dekodira se više pingova, ali i više lažnih redaka (prikazani sivo s ? ili ⚠, ne upravljaju automatskim slijedom). Povećajte je ako šum daje previše redaka. Auto (ispod -2 dB): -1 dB uz stalan šum, a sama se povećava u razdobljima kad šum raste i pada</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Drugi FSK441 dekoder (N), zadano uključen. Radi nakon MSHV-a na istom zvuku i traži pingove samo na 4 tona, sa šumom najtiše sekunde razdoblja; širokopojasni klikovi se odbacuju. CPU: oko 20 ms po razdoblju od 30 s na novijem računalu, nekoliko puta više na starom. Retci koje nađe samo on označeni su (N): prikazuju se i upisuju u dnevnik programa. Automatski slijed pomiču samo ako je redak cijela poruka DX-a za vas, s oba točna pozivna znaka.</translation>
     </message>
 </context>
 <context>
@@ -35594,6 +35722,42 @@ Radio se ponovno spaja kad pritisnete OK: provjerite PTT prije odašiljanja.</tr
     <message>
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (NBMODES uvijek pokreće MSK144 s %2 Hz)</translation>
+    </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>Konfiguracije kao profili…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>pritisnite «Konfiguracije kao profili…» da ih odaberete</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>Konfiguracije WSJT-X-a kao potpuni profili</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>Označite konfiguracije koje želite: svaka postaje potpuni profil NBMODES-a, sa svojim radijem, zvukom, pozivnim znakom, UDP-om, načinom rada i frekvencijom. Boje, filtri i sve ostalo kopiraju se iz profila koji je u uporabi, a on se ne mijenja.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>Konfiguracija</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>u uporabi u WSJT-X-u</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>Stvori profile</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>Novi profili: %1.
+
+Odaberite ih u izborniku profila (☰ › Profili). Prvi put provjerite radio i PTT u Postavkama prije odašiljanja.</translation>
     </message>
 </context>
 <context>
@@ -41130,6 +41294,22 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
         <translation>QSO veze koje su odbili QRZ, Club Log, eQSL ili LoTW, s razlogom. Možete ih poslati ponovno.</translation>
     </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>Ponovno pokušava jak nepročitani ping u drugim meteor scatter načinima rada.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>Koristi ZAP i NB2 i prije dekodiranja FSK441.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>Svaki drugi redak na malo drukčijoj pozadini, da oko lakše prati duge retke. Boje dekodiranja ostaju iznad.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>Ctrl i kotačić miša iznad dekodiranja povećavaju ili smanjuju tekst; ova stavka vraća veličinu odabranu u Postavkama.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42861,44 +43041,44 @@ Uvezi ga: njegovi QSO-i kopiraju se jednom u dnevnik NBMODES-a, bez duplikata.</
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>Sateliti: QO-100 je sada opseg kao i ostali, u full duplexu ako radio to može. Novi opseg RS-44 u FT4 s automatskim Dopplerom (CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: dekoderi WSJT-X-a i MSHV-a sada rade zajedno na svakom pingu, uz pomoć dvaju poznatih pozivnih znakova.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>Dvije vrste profila: laki, kao i prije, i potpuni, koji mijenjaju i radio, audio i sve postavke (IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 i FT4: više slabih signala. Granični retci su sivi s «?» i ne pokreću automatski odgovor. FT8 raporti u dB sada su kao u WSJT-X-u.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>Promjena stanice u hodu u FT8: vaš klik odmah ide u eter, bez granice od 4,5 sekunde. Uz uključen Multi Answer, stanica na koju kliknete ima prednost (IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>Čuvar PTT-a na Windowsima: ako se NBMODES sruši tijekom odašiljanja, mali zasebni program vraća radio na prijam.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>Dnevnik: QSO-i Multi Answera mogu se spremati bez prozora Upiši QSO, i u zasebnu ADIF datoteku (DK5EW). NBMODES može čitati dnevnik drugog programa da zna koga ste već odradili (IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>Odašiljanje se može samo zaustaviti ako nitko ne dira računalo onoliko minuta koliko odaberete (zadano isključeno). Multi Answer je pri pokretanju uvijek isključen.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>Radio ili audio ne odgovaraju: Monitor se svejedno uključuje, zvučna kartica sama se ponovno pokreće, a upozorenja se vide u svakom prikazu (IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>Ako se dekoder ne pokrene ponovno, NBMODES ostaje otvoren, prestaje odašiljati i pokušava opet. U MSK144 možete nastaviti odašiljati.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>U svakom prikazu: tipka Očisti DX, preskočeni Tx1 ostaje preskočen, RX i TX crte vodopada kako vi želite (CE3SX). F1 otvara priručnik za NBMODES, s pretraživanjem teksta.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>Izbornik je uvijek vidljiv (IK0NHT). Postaje koje su već u dnevniku precrtane su u svakoj poruci (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO i IC-7610 i za MAP65 i QMAP. Q65: ispravljeni raporti signala i slušanje u više uskih prozora odjednom (DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>Upozorenje «vas zove» ostaje na zaslonu dok vas netko zove (IZ0BTV). Dvije nove teme visokog kontrasta. Ctrl i kotačić miša mijenjaju veličinu dekodiranja.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: ispravljeni uzroci koje smo našli za samostalno zatvaranje NBMODES-a (DV6YDG, IK0LYL). Ako se i dalje događa, pošaljite nam macOS izvještaj.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ i Club Log: bez mreže QSO-i čekaju i sami odlaze kad se mreža vrati. «Neposlano», u prozoru Dnevnik, kaže koji nedostaju i zašto.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>Lakši: MSHV dekoderi troše oko 30% manje CPU-a uz ista dekodiranja, a Decodium se pokreće samo kad treba.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>Spremljene WAV datoteke: najviše 5 GB, ili koliko sami odaberete. Prvi put upozorenje stiže tri dana prije nego što se išta izbriše.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>Spremljene WAV datoteke sada se stvarno brišu nakon 7 dana. Da ih zadržite: ☰ › Datoteka › Spremanje › Čuvaj spremljene WAV datoteke › Zauvijek.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>Zatvaranje NBMODES-a tijekom QSO-a: možete odabrati «Zatvori na kraju QSO-a».</translation>
     </message>
 </context>
 <context>

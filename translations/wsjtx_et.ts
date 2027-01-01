@@ -3490,6 +3490,10 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
         <translation>Kui NBMODES-is pole nii mitu minutit hiirt ega klaviatuuri kasutatud, viiakse käimasolev QSO lõpule (hiljemalt mõne minuti jooksul) ja saatmine peatub, kuni vajutad Luba Tx. See kehtib ka Multi Answeri, Jahi, Wait and Pounce&apos;i ja automaatse CQ kohta. Arvesse lähevad ainult NBMODES-i aknad: teiste programmide kasutamine selles arvutis ning JTAlerti ja GridTrackeri käsud ei loe. WSPR-is ja FST4W-s ei kasutata. Tx valvetaimer töötab nagu varem (mitte kunagi = väljas, vaikimisi).</translation>
     </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Teine FSK441 dekooder (N), vaikimisi sees. See töötab pärast MSHV-d samal helil ja otsib pinge ainult 4 toonil, perioodi vaikseima sekundi müraga; lairiba klõpsud jäetakse kõrvale. CPU: umbes 20 ms 30 s perioodi kohta uuemas arvutis, vanas mõni kord rohkem. Ainult selle leitud read märgitakse (N): neid näidatakse ja logitakse. Automaatjada viivad need edasi ainult siis, kui rida on DX-i terve teade sulle ja mõlemad kutsungid on õiged.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23301,6 +23305,62 @@ Kui vale versioon on juba veebis, kustutage see enne saidil käsitsi: muidu jä�
         <source>Enable Tx</source>
         <translation>Luba Tx</translation>
     </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteoorhajumine: proovi tugevaid lugemata pinge teistes režiimides</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>Vaikimisi väljas. Tugevat pingi, mida ükski dekooder pole lugenud, proovitakse uuesti teistes meteoorhajumise režiimides (MSK144, FSK441, JTMS, ISCAT, JT6M). Näidatakse ainult ridu, milles on kaks kutsungit või CQ ja üks kutsung; need ei vii jada kunagi edasi</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>Tugev ping (%1) loetud režiimis %2: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 on selle arvuti jaoks liiga raske (%1 ms / %2): F Tol on %3 Hz, proovi %4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP ja NB2 ka FSK441-s</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>Vaikimisi väljas. Kui see on sees, puhastavad ZAP ja NB2 (kui need on sees) ka FSK441 dekooderite heli, perioodi lõpus ja klõpsamisel.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>vahele jäetud, ilma laineala ja sageduseta: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Vahelduv reataust sagedusala tegevuses</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>Dekodeeringute teksti suurus: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>Dekodeeringute teksti suurus nagu seadetes</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>paaris %1 · paaritu %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>Keskmistamiseks seni summeeritud Q65 perioodid, paaris ja paaritu jada. «Tühjenda keskm.» alustab uuesti nullist.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>Kuu aken jaamaga %1 lõpeb %2 min pärast.</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>NBMODES-IC8TEM %1 uuendused</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32879,6 +32939,50 @@ Logis juba olevaid osariike ei muudeta. Logist säilitatakse koopia.</translatio
         <source>Not sent (%1)</source>
         <translation>Saatmata (%1)</translation>
     </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>USA osariigid lainealade kaupa…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>USA osariigid lainealade kaupa</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>Töötatud: %1 / 50 · kinnitatud: %2 / 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Kõik</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>K</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>T</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>Kinnitatud (LoTW või QSL-kaart)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>Töötatud, veel kinnitamata</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>Töötatud / kinnitatud</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>T = töötatud, K = kinnitatud LoTW või QSL-kaardiga. DC loetakse Marylandiks, nagu ARRL-i WAS-diplomis.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>QSO-d USA jaamadega, mille osariik pole kindel: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33916,6 +34020,30 @@ Eraldi: need lähevad ainult oma ADIF-faili, üks iga Multi Answeri seansi kohta
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>Viimased %1 pingi, mida ükski dekooder pole lugenud, koos heliga: vali üks, et lugeda see uuesti praeguse režiimi ja seadetega. Vastus ilmub sagedusala tegevusse ja siia; see ei vii jada kunagi edasi.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>Lugemata: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>midagi ei loetud</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: pingi minimaalne tugevus müra kohal dekodeerimiseks (MSHV «S dB»: MSHV kasutab +1 dB, NBMODES -1 dB). Nõrkade pingide jaoks langeta seda (kuni -2 dB): dekodeeritakse rohkem pinge, aga ka rohkem valeridu (hallid, märgiga ? või ⚠, need ei juhi automaatjada). Tõsta seda, kui müra annab liiga palju ridu. Auto (alla -2 dB): ühtlase müra korral -1 dB, tõuseb ise perioodidel, mil müra kõigub</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Teine FSK441 dekooder (N), vaikimisi sees. See töötab pärast MSHV-d samal helil ja otsib pinge ainult 4 toonil, perioodi vaikseima sekundi müraga; lairiba klõpsud jäetakse kõrvale. CPU: umbes 20 ms 30 s perioodi kohta uuemas arvutis, vanas mõni kord rohkem. Ainult selle leitud read märgitakse (N): neid näidatakse ja logitakse. Automaatjada viivad need edasi ainult siis, kui rida on DX-i terve teade sulle ja mõlemad kutsungid on õiged.</translation>
     </message>
 </context>
 <context>
@@ -35600,6 +35728,42 @@ Raadiojaam ühendatakse uuesti, kui vajutad OK: kontrolli PTT-d enne saatmist.</
     <message>
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (NBMODES alustab MSK144 alati %2 Hz pealt)</translation>
+    </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>Konfiguratsioonid profiilidena…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>nende valimiseks vajuta «Konfiguratsioonid profiilidena…»</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>WSJT-X-i konfiguratsioonid täisprofiilidena</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>Märgista soovitud konfiguratsioonid: igaühest saab NBMODES-i täisprofiil oma raadio, heli, kutsungi, UDP, režiimi ja sagedusega. Värvid, filtrid ja kõik muu kopeeritakse kasutusel olevast profiilist, mis ei muutu.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>Konfiguratsioon</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>WSJT-X-is kasutusel</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>Loo profiilid</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>Uusi profiile: %1.
+
+Vali need profiilide menüüst (☰ › Profiilid). Esimesel korral kontrolli enne saatmist seadetes raadiot ja PTT-d.</translation>
     </message>
 </context>
 <context>
@@ -41135,6 +41299,22 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
         <translation>QRZ, Club Logi, eQSL-i või LoTW tagasi lükatud QSO-d koos põhjusega. Saate need uuesti saata.</translation>
     </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>Proovib tugevat lugemata pingi uuesti teistes meteoorhajumise režiimides.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>Kasutab ZAP-i ja NB2 ka enne FSK441 dekodeerimist.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>Iga teine rida on veidi erineva taustaga, et silm saaks pikki ridu paremini jälgida. Dekodeeringute värvid jäävad peale.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>Ctrl ja hiireratas dekodeeringute kohal teevad teksti suuremaks või väiksemaks; see taastab seadetes valitud suuruse.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42866,44 +43046,44 @@ Impordi see: selle QSO-d kopeeritakse ühe korra NBMODES-i logisse, ilma duplika
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>Satelliidid: QO-100 on nüüd sagedusala nagu teised, täisdupleksis, kui raadio seda suudab. Uus sagedusala RS-44 FT4-s automaatse Doppleriga (CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: WSJT-X-i ja MSHV dekooderid töötavad nüüd iga pingi kallal koos, abiks kaks teadaolevat kutsungit.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>Kaht liiki profiilid: kerged, nagu varem, ja täielikud, mis vahetavad ka raadio, heli ja kõik seaded (IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 ja FT4: rohkem nõrku signaale. Piiripealsed read on hallid, märgiga «?», ega käivita automaatset vastust. FT8 raportid dB-des on nüüd nagu WSJT-X-is.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>Jaama vahetamine käigult FT8-s: sinu klõps läheb kohe eetrisse, ilma 4,5 sekundi piiranguta. Sisselülitatud Multi Answeriga on klõpsatud jaam esimene (IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>PTT valvur Windowsis: kui NBMODES saatmise ajal kokku jookseb, lülitab väike eraldi programm raadio tagasi vastuvõtule.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>Logi: Multi Answeri QSO-sid saab salvestada ilma Logi QSO aknata, ka eraldi ADIF-faili (DK5EW). NBMODES saab lugeda teise programmi logi, et teada, keda oled juba töötanud (IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>Saatmine võib ise peatuda, kui keegi pole arvutit puudutanud sinu valitud arvu minuteid (vaikimisi väljas). Multi Answer on käivitamisel alati väljas.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>Raadio või heli ei vasta: Monitor lülitub ikkagi sisse, helikaart taaskäivitub ise ja teated on näha igas vaates (IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>Kui dekooder ei käivitu uuesti, jääb NBMODES avatuks, lõpetab saatmise ja proovib uuesti. MSK144-s saab saatmist jätkata.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>Igas vaates: nupp Tühjenda DX, vahele jäetud Tx1 jääb vahele, joa RX ja TX jooned nii, nagu soovid (CE3SX). F1 avab NBMODES-i käsiraamatu tekstiotsinguga.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>Menüü on alati nähtaval (IK0NHT). Juba logis olevad jaamad on igas teates läbi kriipsutatud (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO ja IC-7610 ka MAP65 ja QMAP-i jaoks. Q65: dB-raportid parandatud ja kuulamine mitmes kitsas aknas korraga (DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>Hoiatus «kutsub sind» jääb ekraanile senikauaks, kui keegi sind kutsub (IZ0BTV). Kaks uut suure kontrastiga teemat. Ctrl ja hiireratas muudavad dekodeeringute suurust.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: parandasime leitud põhjused, miks NBMODES ise sulgus (DV6YDG, IK0LYL). Kui seda ikka juhtub, saada meile macOS-i aruanne.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ ja Club Log: ilma võrguta jäävad QSO-d ootele ja lähevad hiljem ise välja. «Saatmata» logi aknas ütleb, millised on puudu ja miks.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>Kergem: MSHV dekoodrid kasutavad samade dekodeeringute juures umbes 30% vähem CPU-d ja Decodium käivitub ainult vajadusel.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>Salvestatud WAV-failid: kõige rohkem 5 GB või sinu valitud maht. Esimesel korral hoiatatakse kolm päeva enne, kui midagi kustutatakse.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>Salvestatud WAV-failid kustutatakse nüüd tõesti 7 päeva pärast. Nende säilitamiseks: ☰ › Fail › Salvesta › Säilita salvestatud WAV-failid › Igavesti.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>NBMODES-i sulgemine QSO ajal: saad valida «Sulge QSO lõpus».</translation>
     </message>
 </context>
 <context>

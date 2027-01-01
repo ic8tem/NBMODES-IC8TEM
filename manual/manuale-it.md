@@ -290,7 +290,7 @@ Queste funzioni sono provate al PC, non ancora in aria. Se le usi, dicci com'è 
 - **Multi Answer con più slot** (IW0QOX, Andrea): a chi ha già chiuso il QSO manda 73, non un altro RR73.
 - **Locatore dubbio:** in FT8 e FT4 «⚠ locatore?» segna un locatore lontano dal paese del nominativo. La riga resta, ma non conta come quadrato nuovo.
 - **Nominativo e locatore senza CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» non è più segnato Giappone; il paese è quello del nominativo.
-- **Doppio clic sul 73 di un nominativo composto** (IZ7NLJ): su una riga come «IU5SEY/7 <E21EIC> 73» ora si chiama E21EIC. Prima restava il DX precedente, che riceveva il 73.
+- **Doppio clic sul 73 di un nominativo composto** (IZ7NLJ): su una riga come «IU5SEY/7 \<E21EIC\> 73» ora si chiama E21EIC. Prima restava il DX precedente, che riceveva il 73.
 - **MSK144:** un tentativo in più sui ping in cui la fase del segnale si sposta. Si aggiunge al decoder di prima, non lo cambia.
 - **FSK441, secondo decoder (N):** ora è acceso di serie, e si accende una volta anche a chi aggiorna. Se lo spegni resta spento.
 - **FT8, meno rapporti sbagliati:** tolti quelli che il decoder riportava dal periodo prima.
@@ -905,7 +905,7 @@ decodifiche a priori e alleggerisce il programma.
 - **Chi ha la 1.11.0** (64 o 32 bit) riceve l'aggiornamento da solo: NBMODES chiede **«Installo ora?»**, mai durante
   la trasmissione.
 - **Chi ha la 1.9.0 o la 1.10.0 a 32 bit** installa questa versione una volta a mano con l'installatore a 32 bit
-  (`NBMODES-IC8TEM-1.12.0-windows-x86-setup.exe`).
+  (`NBMODES-IC8TEM-1.19.0-windows-x86-setup.exe`).
 - Con la 1.12.0 la casella **«Abilita AP»** si accende una volta per tutti, anche per chi l'aveva spenta: ora comanda
   anche il decoder multithread. Chi la vuole spenta la rispegne e resta spenta.
 
@@ -978,9 +978,9 @@ testuali per il cluster e gli aerei. Dove una funzione nuova è spenta, decodifi
 
 ## Come passare alla 1.11.0 (da leggere prima)
 
-- **Chi ha la 1.9.0 o la 1.10.0 deve installare la 1.11.0 una volta a mano.** Quelle versioni non vedono il pacchetto di
+- **Chi ha la 1.9.0 o la 1.10.0 deve installare una volta a mano la 1.11.0 o una versione più recente.** Quelle versioni non vedono il pacchetto di
   aggiornamento nuovo (`.nbmpkg2`). Scarica l'installatore dalla pagina delle release di NBMODES-IC8TEM su GitHub:
-  **x64** (`NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe`) per Windows a 64 bit, **x86** (`…-windows-x86-setup.exe`) per
+  **x64** (`NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe`) per Windows a 64 bit, **x86** (`…-windows-x86-setup.exe`) per
   Windows a 32 bit, lo stesso tipo che avevi. Installalo sopra la versione vecchia: impostazioni e log restano.
 - **Dopo, gli aggiornamenti sono automatici con conferma**: NBMODES scarica e controlla la versione nuova da solo, poi
   chiede «Installo ora?» e installa solo a stazione ferma (vedi «Aggiornamenti automatici» nel capitolo **Strumenti di

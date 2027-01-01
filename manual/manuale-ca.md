@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Manual d'usuari"
-subtitle: "Versió 1.18.0 · desembre de 2026"
+subtitle: "Versió 1.19.0 · gener de 2027"
 lang: ca
 toc-title: "Índex"
 ---
@@ -26,17 +26,68 @@ Aquest manual també s'obre dins el programa: **Ajuda › Manual de NBMODES…**
 
 > **Sobre els noms.** En aquest manual les ordres s'escriuen tal com apareixen en català: *Menú › Submenú › Element*. En una altra llengua els noms canvien, però la posició és la mateixa. Des de la 1.11.0 hi ha un sol menú, **☰**, a totes les vistes (també **Ctrl+Maj+M**): *Fitxer › …* vol dir *☰ › Fitxer › …*.
 
+# Novetats de la 1.19.0
+
+## Descodificació
+
+- **MSK144:** el descodificador de MSHV treballa ara també en MSK144, al costat del de WSJT-X. A més: ajuda amb els dos indicatius coneguts (marca «a2»), cerca del senyal feble que hi ha sota del fort i correcció d'errors més profunda. Tot s'afegeix al que ja es descodificava.
+- **FSK441:** una línia «(N)» sencera amb els dos indicatius correctes fa avançar el QSO. Les línies sense res de recognoscible surten en gris. **No llegits: N** desa els últims 20 pings que no s'han llegit: amb un clic es torna a provar.
+- **FT8, més senyals febles:** més passades a la fase tardana, les més pesades només als PC ràpids. Els senyals al límit surten en gris amb «?»: no inicien cap resposta automàtica i no van a PSK Reporter.
+- **FT8, dB com a WSJT-X:** els reports enviats a les estacions fortes són més alts que abans.
+- **FT4:** una passada més per als senyals febles i menys feina per al PC. El motor sensible està sempre activat i no hi ha res a triar.
+- **QO-100 i satèl·lits:** amb **Recuperació de la deriva** activada es recuperen els senyals FT8 que es desplacen en freqüència, des de 144 MHz. Desactivada per defecte, només per a PC ràpids.
+- **Q65:** es veu quants períodes s'han sumat a la mitjana. En EME un avís arriba 10, 3 i 1 minut abans del final de la finestra lunar comuna.
+- **Com de segura és una línia:** deixa el ratolí quiet sobre una línia FT8 o FT4 i el text emergent diu «segura», «bona» o «al límit».
+
+## Seguretat en transmissió
+
+- **Guardià del PTT** (Windows): un petit programa a part deixa anar el PTT si NBMODES falla o es tanca a la força.
+- **TX sense l'operador:** s'atura després dels minuts que triïs. Desactivat per defecte, a Configuració › General.
+- **Descodificador que no torna a arrencar:** NBMODES es queda obert, atura la TX i ho torna a provar al cap de 5, 15 i 60 segons. En MSK144 pots continuar transmetent.
+- **Multi Answer** sempre està apagat quan arrenca NBMODES.
+- **Tancament durant un QSO:** pots triar **Tanca en acabar el QSO**.
+- **Hound:** els minuts de crida es fixen a la Configuració.
+
+## Finestres
+
+- **Menú sempre a la vista** (IK0NHT, Pierluigi): la casella que l'amagava ja no existeix.
+- **Estacions ja treballades ratllades en tots els missatges** (IZ8EDJ, Oreste), no només en CQ i 73.
+- **Avís «et crida»** (IZ0BTV, Simone): amb «CQ: cap» es queda a la pantalla mentre algú et crida. Si hi ha diversos avisos, es mostren per torns.
+- **Dos temes d'alt contrast**, negre i blanc, i temes foscos més llegibles.
+- **Ctrl i la roda del ratolí** canvien la mida de les descodificacions. Les línies alternes són al menú Visualitza.
+- **Escolta doble** (IK0NHT): «[S]» marca les línies que només ha sentit l'SDR. L'escolta de banda ampla arriba també a 160 i 80 metres.
+
+## Log, xarxa i fitxers
+
+- **eQSL, QRZ i Club Log:** sense xarxa els QSO esperen i surten sols. **No enviats**, a la finestra Log, diu quins falten i per què. Després d'una correcció NBMODES pregunta si vols tornar a enviar el QSO.
+- **Contrasenya d'eQSL** al clauer del sistema, ja no en text clar. Si tornes a una versió anterior, l'hauràs de tornar a escriure.
+- **Estats dels EUA per banda:** una taula dels estats treballats i confirmats, al menú de la finestra Log.
+- **JTAlert i GridTracker** reben també les línies amagades pels filtres. Un altre programa ja no pot tancar NBMODES.
+- **KiwiSDR:** el que sent ja no va a PSK Reporter ni a LiveCQ.
+- **Fitxers WAV desats:** com a màxim 5 GB, o la mida que triïs. La primera vegada arriba un avís tres dies abans d'esborrar res.
+- **Últims 10 minuts d'àudio** per tornar a descodificar. Desactivat per defecte.
+- **Configuració malmesa:** NBMODES recupera tot sol la còpia d'un dia anterior i t'ho diu.
+- **Configuracions de WSJT-X** que es poden importar com a perfils complets.
+
+## Més lleuger
+
+- Els motors de MSHV ocupen 71-78 MB menys de memòria, i el registre s'escriu al disc molt menys sovint.
+
+Aquestes funcions s'han provat en un PC, encara no en l'aire. Si les fas servir, explica'ns com ha anat.
+
 # Novetats de la 1.18.0
 
 ## QSO i descodificació
 
-- **Multi Answer, TX que es quedava apagada** (IZ0BTV, Simone): en tres casos ara NBMODES torna tot sol al CQ. El registre diu per què s'ha apagat la TX.
+- **Multi Answer, TX que es quedava apagada** (IZ0BTV, Simone): ara NBMODES torna tot sol al CQ, també quan l'altra estació no rep el teu RR73 i repeteix el report. El registre diu per què s'ha apagat la TX. L'RR73 es torna a enviar de seguida, també amb «CQ:» desactivat.
 - **Multi Answer amb diversos slots** (IW0QOX, Andrea): les estacions que ja han tancat el QSO reben 73, no un altre RR73.
 - **Locator dubtós:** en FT8 i FT4 una marca «⚠» assenyala un locator lluny del país de l'indicatiu. La línia es manté, però no compta com a quadrícula nova.
+- **Indicatiu i locator sense CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» ja no surt com a Japó; el país és el de l'indicatiu.
+- **Doble clic al 73 d'un indicatiu compost** (IZ7NLJ): en una línia com «IU5SEY/7 \<E21EIC\> 73» ara es crida E21EIC. Abans es mantenia el DX anterior, que rebia el 73.
 - **MSK144:** un intent més en els pings en què la fase del senyal es desplaça. S'afegeix al descodificador anterior sense canviar-lo.
+- **FSK441, segon descodificador (N):** ara està activat per defecte, i s'activa una vegada també per a qui actualitza. Si el desactives, queda desactivat.
 - **FT8, menys reportaments erronis:** han desaparegut els que el descodificador arrossegava del període anterior.
 - **Avís Hound:** un missatge t'avisa si Hound o SuperHound està activat a la freqüència de crida normal de FT8.
-- **Indicatiu i locator sense CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» ja no surt com a Japó; el país és el de l'indicatiu.
 
 ## Finestres
 
@@ -47,6 +98,9 @@ Aquest manual també s'obre dins el programa: **Ajuda › Manual de NBMODES…**
 - **Color a totes les línies** (IK3BNO, Emiliano): activat per defecte, i una vegada també per a qui actualitza.
 - **Cascada amb l'escala a dalt** (IC8AIK, Mario): opcional, al botó de línies i hora de l'espectre.
 - **Temes foscos:** el verd de «ja treballat» és més fosc i el text es llegeix.
+- **Indicatius entre < > més petits** (IZ7NLJ): una opció del menú Visualitza, desactivada per defecte. Les línies llargues ocupen menys lloc i el país es llegeix millor.
+- **Llista de freqüències** (IZ7NLJ): a Configuració › General es trien la lletra i l'alineació. La pàgina Freqüències té tres pestanyes internes i els filtres Banda i Mode, i es llegeix fins i tot a 1024x768.
+- **Vista JTDX** (IZ7NLJ): la barra entre les dues finestres de descodificacions es pot arrossegar més a la dreta.
 
 ## Ràdio i SDR
 
@@ -55,8 +109,8 @@ Aquest manual també s'obre dins el programa: **Ajuda › Manual de NBMODES…**
 - **KiwiSDR i SDR en xarxa:** enganxa l'adreça de la pàgina web; es conserven els últims receptors usats i els preferits.
 - **MAP65 i QMAP amb més receptors:** RTL-SDR, Airspy, HackRF, SoapySDR i HPSDR, també amb dues antenes. Linrad funciona com abans. Segueixen la ràdio fins i tot amb l'SDR a la seva sortida de FI.
 - **Banda ampla en pestanyes** (IK0NHT): HF i 50 MHz, VHF amb transverter, MAP65 i QMAP, cadascun amb els seus canals.
-- **MSKMAP, experimental:** un programa a part que descodifica MSK144 en tota l'amplada de l'SDR.
-- **Perfils** (DK5EW): l'indicatiu i el locator ja vénen omplerts, i un botó crea el perfil per a una altra ràdio.
+- **MSKMAP, experimental:** un programa a part que descodifica MSK144 en tota l'amplada de l'SDR. Amb un doble clic en una estació NBMODES hi va amb l'indicatiu ja posat; la TX l'actives tu.
+- **Perfils** (DK5EW): l'indicatiu i el locator ja vénen omplerts, i un botó crea el perfil per a una altra ràdio. **Converteix en perfil per a una ràdio…** dona ràdio i àudio propis a un perfil que només canviava l'indicatiu.
 
 ## Xarxa i log
 
@@ -65,6 +119,8 @@ Aquest manual també s'obre dins el programa: **Ajuda › Manual de NBMODES…**
 - **LoTW** (DD0VF, Steffen): una data final a triar, i les opcions també s'obren des dels Filtres.
 - **QRZ i Club Log** (IU8MHG, Gianni): s'eliminen els espais copiats amb la clau, i la clau es pot tornar a escriure des del menú.
 - **Importar QSO de Log4OM i CQRLOG:** freqüència, dia i hora correctes. Si ja havies importat de CQRLOG o d'un altre registre SQLite, esborra aquells QSO abans de tornar a importar; si no, sortiran duplicats.
+- **Estat dels EUA més exacte:** quan una quadrícula abasta diversos estats es fa servir el locator de CALL3, i l'estat també va al log. **Completa els estats dels EUA que falten…**, al menú de la finestra Log, completa els QSO antics: abans mostra les xifres i pregunta.
+- **Fitxers WAV desats** també durant només **1 dia**: Fitxer › Guardar › Conserva els fitxers WAV desats.
 
 ## Més lleuger
 
@@ -78,7 +134,7 @@ La 1.11.0 posa ordre a la interfície (un sol menú ☰ a totes les vistes, les 
 
 ## Com passar a la 1.11.0 (llegeix-ho primer)
 
-- **Si tens la 1.9.0 o la 1.10.0, has d'instal·lar la 1.11.0 una vegada a mà.** Aquestes versions no veuen el nou paquet d'actualització (`.nbmpkg2`). Baixa l'instal·lador de la pàgina de versions (releases) de NBMODES-IC8TEM a GitHub: **x64** (`NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe`) per a Windows de 64 bits, **x86** (`NBMODES-IC8TEM-1.11.0-windows-x86-setup.exe`) per a Windows de 32 bits, del mateix tipus que tenies. Instal·la'l per sobre de la versió antiga: la configuració i el log es conserven.
+- **Si tens la 1.9.0 o la 1.10.0, has d'instal·lar la 1.19.0 una vegada a mà.** Aquestes versions no veuen el nou paquet d'actualització (`.nbmpkg2`). Baixa l'instal·lador de la pàgina de versions (releases) de NBMODES-IC8TEM a GitHub: **x64** (`NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe`) per a Windows de 64 bits, **x86** (`NBMODES-IC8TEM-1.19.0-windows-x86-setup.exe`) per a Windows de 32 bits, del mateix tipus que tenies. Instal·la'l per sobre de la versió antiga: la configuració i el log es conserven.
 - **A partir d'aquí, les actualitzacions són automàtiques amb confirmació**: NBMODES baixa i comprova la versió nova tot sol, després pregunta «**Install now?**» (Instal·lar ara?) i només instal·la quan l'estació està en repòs (mira «Actualitzacions automàtiques» al capítol **Eines de control**).
 - El nom nou del paquet protegeix qui fa servir la versió de 32 bits: abans corria el risc d'agafar el paquet de 64 bits, i NBMODES ja no s'engegava.
 
@@ -258,7 +314,7 @@ Gràcies als autors de les idees dels filtres **NB2** (NR0V, LZ2HV, DL2FW) i **Z
 
 ## Instal·lar
 
-1. Executa l'instal·lador `NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe` (Windows de 64 bits) o `…-windows-x86-setup.exe` (Windows de 32 bits) i segueix els passos. NBMODES s'instal·la al costat de WSJT-X i JTDX sense tocar-los: carpetes, configuració i registres van separats. Si tens la 1.9.0 o la 1.10.0, llegeix «Com passar a la 1.11.0».
+1. Executa l'instal·lador `NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe` (Windows de 64 bits) o `…-windows-x86-setup.exe` (Windows de 32 bits) i segueix els passos. NBMODES s'instal·la al costat de WSJT-X i JTDX sense tocar-los: carpetes, configuració i registres van separats. Si tens la 1.9.0 o la 1.10.0, llegeix «Com passar a la 1.11.0».
 2. L'instal·lador no conté l'API de SDRplay ni la DLL d'Icom per a ExtIO: si les necessites, baixa-les dels webs dels fabricants.
 3. A la primera engegada s'executa la **prova d'acceptació automàtica**: comprova l'àudio, el CAT, el descodificador amb fitxers WAV de prova, les carpetes i la xarxa, i escriu el resultat al registre detallat (línies `COLLAUDO`). Mai no transmet.
 
@@ -492,7 +548,7 @@ La xifra després de la sigla Q65 compta els períodes sumats amb la mitjana («
 
 Altres signes a la mateixa columna:
 
-- **?** després del missatge, text gris: descodificació AP de qualitat baixa (o trobada pel motor sensible). Una a8 el porta quan la semblança amb el missatge triat és escassa. Una a7 no el porta mai.
+- **?** després del missatge, text gris: descodificació AP de qualitat baixa o senyal al límit en FT8 i FT4 (en FT4 el motor sensible està sempre activat des de la 1.19.0). Una a8 el porta quan la semblança amb el missatge triat és escassa. Una a7 no el porta mai.
 - **(L)**: la línia ve de la fase tardana; pot seguir una sigla («a7 (L)»). Tota sola no és una ajuda a priori.
 - **d**: línia recuperada amb la deriva (mira «Deriva (des de 144 MHz)»). Si s'ha trobat amb una ajuda a priori, la sigla va abans de la «d» («a3 d», mira la taula) i el filtre a priori la reté com les altres línies AP.
 
@@ -544,7 +600,7 @@ A la targeta Filtres, **«Treballat = tot el grup de bandes»**: un indicatiu tr
 - **Eines › Filtres: DXCC, quadrícules, continents…**: continents com a botons, DXCC i quadrícules per mostrar o amagar, «només nous», i el botó **amaga el meu continent** (pres del teu indicatiu, com a JTDX). Les línies filtrades es queden a ALL.TXT; **les línies per a tu passen sempre**.
 - **Filtres de missatges** (com a JTDX): amaga el text lliure, els missatges de concurs i de telemetria.
 - **Només estacions LoTW** i **Amaga les estacions que no usen LoTW**.
-- **Filtres UDP**: només els CQ i els missatges per a tu van a JTAlert, GridTracker i similars, mai les descodificacions dubtoses.
+- **Filtres UDP** (desactivats per defecte): només els CQ i els missatges per a tu van a JTAlert, GridTracker i similars, mai les descodificacions dubtoses. Des de la 1.19.0 les línies amagades pels altres filtres s'envien igualment.
 - **Bypass** (capçalera de l'Activitat de banda): ho mostra tot durant un moment; mai no està actiu alhora que Filtres i CQ/73.
 - **Highlight callsigns, grids and countries** (ressalta indicatius, quadrícules i països) com a JTDX: les línies que busques en majúscules cursives del teu color, sense amagar res.
 - Qui et crida és sempre **vermell** (fons vermell, text negre) a totes les vistes.
@@ -571,7 +627,7 @@ Amb indicatius compostos o no estàndard Tx1 és obligatori. En Fox/Hound decide
 
 # Multi Answer
 
-**Multi Answer** (del MSHV de LZ2HV) respon a diverses estacions: l'una darrere l'altra, o juntes en **slots simultanis** com el Fox de WSJT-X. Activa'l amb **Accessoris › FT8/FT4 › Multi Answer** o **☰ › Automation › Multi Answer**; les opcions són a **Opcions de Multi Answer…**.
+**Multi Answer** (del MSHV de LZ2HV) respon a diverses estacions: l'una darrere l'altra, o juntes en **slots simultanis** com el Fox de WSJT-X. Activa'l amb **Accessoris › FT8/FT4 › Multi Answer** o **☰ › Automation › Multi Answer**; les opcions són a **Opcions de Multi Answer…**. Des de la 1.19.0 sempre està apagat en arrencar NBMODES: cal activar-lo cada vegada.
 
 ## La cua
 
@@ -628,7 +684,7 @@ Per a la vetllada de **ft8activity.it**: **Accessoris › FT8/FT4 › FT8 Activi
 
 - **Període T/R per banda**: 30 s a 2 m, 15 s a 6 i 4 m (ajustable). Els missatges curts **Sh** estan apagats per defecte. **F Tol** és al màxim per defecte (500 Hz).
 - **Tots els pings**: cada ping amb el seu propi SNR, com a MSHV.
-- **Descodificadors MSK144** (*Descodificar › Descodificadors MSK144*): **Automàtic** (per defecte) fa servir WSJT-X i MSHV junts als PC ràpids i només MSHV als lents (2 nuclis o menys, o el descodificador de WSJT-X per sobre del 35 % del temps: línia «Decoder MSK144» al registre); també pots triar WSJT-X + MSHV, només WSJT-X o només MSHV. Amb tots dos, les línies es marquen **(W)**, **(M)** o **(WM)** si tots dos les troben. Els dB de MSHV es converteixen a l'escala de WSJT-X.
+- **Descodificadors MSK144** (*Descodificar › Descodificadors MSK144*): **Automàtic** (per defecte) fa servir sempre WSJT-X i MSHV junts, també als PC lents; també pots triar WSJT-X + MSHV, només WSJT-X o només MSHV. Amb tots dos, les línies es marquen **(W)**, **(M)** o **(WM)** si tots dos les troben. Els dB de MSHV es converteixen a l'escala de WSJT-X.
 - **Fitxers WAV**: amb «Desa les descodificades», un WAV curt per cada ping descodificat (0,5 s abans i 1,5 s després), no el període sencer.
 - **ZAP i NB2**: treuen les portadores fixes i els impulsos curts sense tocar els pings.
 - En els modes MS l'**AGC ha d'estar apagat**: NBMODES ho demana amb una finestra i l'apaga per CAT quan pot.
@@ -771,11 +827,11 @@ Des de la 1.11.0 NBMODES vigila la seva pròpia finestra. Si es queda congelat *
 
 ## Actualitzacions automàtiques
 
-**Ajuda › Actualitzacions automàtiques…**: NBMODES consulta GitHub uns 90 segons després d'engegar, **com a màxim una vegada al dia** (si la darrera comprovació va ser fa menys de 20 hores, no comprova; **Comprova ara** funciona sempre), i només mira les versions oficials. Baixa la versió nova tot sol, la comprova (SHA-256) i pregunta «**Install now?**» (Instal·lar ara?). Amb **Install now** (instal·la ara) la instal·la tan aviat com l'estació està en repòs (sense TX, Activa TX i Sintonitzar apagats, cap finestra de diàleg oberta) durant almenys 2 minuts, i després es reinicia amb la mateixa ràdio; amb **Més tard** torna a preguntar a la propera engegada. Abans d'instal·lar guarda una còpia de seguretat i torna a la versió anterior si alguna cosa va malament. La còpia de seguretat (carpeta `.nbm-old`) s'esborra a la primera engegada correcta de la versió nova; si la versió nova no s'engega, reinstal·la l'anterior des de la pàgina de versions. Mai no interromp una transmissió. No cal cap token de GitHub. Des de la 1.9.0 o la 1.10.0 instal·la la 1.11.0 una vegada a mà (mira «Com passar a la 1.11.0»). L'opció es diu **Check, download and verify by itself, then ask before installing** (comprova, baixa i verifica tot sol, i després pregunta abans d'instal·lar; activada per defecte).
+**Ajuda › Actualitzacions automàtiques…** (només a Windows): NBMODES consulta GitHub uns 90 segons després de **cada engegada** i després, mentre continua obert, **cada 24 hores**; si GitHub no respon, ho torna a provar al cap d'una hora. **Comprova ara** funciona sempre. Només mira les versions oficials. Baixa la versió nova tot sol, la comprova (SHA-256) i pregunta «**Install now?**» (Instal·lar ara?). Amb **Install now** (instal·la ara) NBMODES es tanca i es reinicia **de seguida** amb la mateixa ràdio, si l'estació està en repòs. Si estàs transmetent, si Activa TX està activat o si hi ha una altra finestra oberta, un avís et diu què has de fer; si no fas res, l'actualització comença sola després de 2 minuts amb l'estació, el ratolí i el teclat quiets; amb **Més tard** torna a preguntar a la propera engegada. Abans d'instal·lar guarda una còpia de seguretat i torna a la versió anterior si alguna cosa va malament. La còpia de seguretat (carpeta `.nbm-old`) s'esborra a la primera engegada correcta de la versió nova; si la versió nova no s'engega, reinstal·la l'anterior des de la pàgina de versions. Mai no interromp una transmissió. No cal cap token de GitHub. Des de la 1.9.0 o la 1.10.0 instal·la la versió actual una vegada a mà (mira «Com passar a la 1.11.0»). L'opció es diu **Check, download and verify by itself, then ask before installing** (comprova, baixa i verifica tot sol, i després pregunta abans d'instal·lar; activada per defecte).
 
 ## Fitxers desats
 
-«Elimina els arxius desats després de 30 dies» i «Conserva els fitxers WAV desats» esborren només els fitxers amb els noms que els dona el programa, mai altres fitxers de la carpeta.
+«Elimina els arxius desats després de 30 dies» i «Conserva els fitxers WAV desats» esborren només els fitxers amb els noms que els dona el programa, mai altres fitxers de la carpeta. Des de la 1.19.0 els WAV desats ocupen com a màxim 5 GB, o la mida que triïs a *Fitxer › Guardar › Espai màxim per als WAV desats*.
 
 ## Banc de proves dels descodificadors FT8
 
@@ -809,7 +865,7 @@ Les passades beta8 només existeixen amb el descodificador d'un fil; SD, BP+OSD 
 | Banda rebutjada per la ràdio | La ràdio no té aquesta banda: tria una altra freqüència o un transverter |
 | Línies AP que arriben tard | És el filtre a priori: espera la confirmació o abaixa el llindar al banc de proves |
 | La finestra no cap a la pantalla | *Visualitza › Disposició de la finestra principal › Automàtica* i, per sota de 1600×900, *Pantalla petita*; o la vista compacta o JTDX |
-| No arriben les actualitzacions (1.9.0 o 1.10.0) | Instal·la la 1.11.0 una vegada a mà amb l'instal·lador x64 o x86 de GitHub |
+| No arriben les actualitzacions (1.9.0 o 1.10.0) | Instal·la la 1.19.0 una vegada a mà amb l'instal·lador x64 o x86 de GitHub |
 | Un segon NBMODES no pot transmetre («només escolta») | Un altre NBMODES controla la mateixa ràdio: tanca'l i reinicia aquest |
 | La ràdio no respon, requadre vermell després de 45 s | Desconnecta el cable USB de la ràdio uns segons (o apaga i engega la ràdio): NBMODES es torna a connectar sol |
 | El programa es tanca o es bloqueja | Si es congela 60 s, la finestra «NBMODES is not responding» (NBMODES no respon) prepara un zip a l'Escriptori: envia'l a IC8TEM. Si no, *Ajuda › Informa d'un problema…* i envia el zip |

@@ -3524,6 +3524,10 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
         <translation>לאחר מספר דקות זה ללא עכבר או מקלדת ב-NBMODES, ה-QSO הנוכחי מסתיים (תוך דקות ספורות לכל היותר), ואז השידור נעצר עד שתלחץ על «אפשר Tx». זה חל גם על Multi Answer, על הציד, על Wait and Pounce ועל CQ אוטומטי. רק החלונות של NBMODES נחשבים: שימוש בתוכנות אחרות במחשב זה, או פקודות מ-JTAlert ומ-GridTracker, אינם נחשבים. לא בשימוש ב-WSPR וב-FST4W. ה-Watchdog של Tx ממשיך לפעול כמקודם (לעולם לא = כבוי, ברירת מחדל).</translation>
     </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>מפענח FSK441 שני (N), פעיל כברירת מחדל. הוא רץ אחרי MSHV על אותו שמע ומחפש פינגים ב-4 הטונים בלבד, עם הרעש של השנייה השקטה ביותר בתקופה; קליקים רחבי-פס נזרקים. CPU: כ-‎20 ms לתקופה של ‎30 s במחשב חדש, פי כמה במחשב ישן. שורות שנמצאו רק על ידו מסומנות (N): הן מוצגות ונרשמות. הן מקדמות את הרצף האוטומטי רק כאשר השורה היא הודעה שלמה מה-DX אליך, עם שני אותות הקריאה הנכונים.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23172,6 +23176,58 @@ If the wrong version is already online, first delete it by hand on the site: oth
         <source>Enable Tx</source>
         <translation>אפשר Tx</translation>
     </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteor scatter: נסה פינגים חזקים שלא נקראו במצבים האחרים</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>כבוי כברירת מחדל. פינג חזק ששום מפענח לא קרא נבדק שוב במצבי ה-meteor scatter האחרים (MSK144, FSK441, JTMS, ISCAT, JT6M). מוצגות רק שורות עם שני אותות קריאה, או CQ ואות קריאה אחד; הן לעולם אינן מזיזות את הרצף</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>פינג חזק ב-%1 נקרא ב-%2: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 כבד מדי למחשב הזה (‎%1 ms מתוך ‎%2): F Tol הוא ‎%3 Hz, נסה ‎%4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP ו-NB2 גם ב-FSK441</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>כבוי כברירת מחדל. כשהאפשרות פעילה, ZAP ו-NB2 (אם הם פעילים) מנקים גם את השמע של מפענחי FSK441, בסוף התקופה ובלחיצה.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>דולגו, ללא פס וללא תדר: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>הצללת שורות לסירוגין בפעילות בפס</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>גודל הטקסט של הפענוחים: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>גודל הטקסט של הפענוחים כמו בהגדרות</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>זוגי %1 · אי-זוגי %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>תקופות Q65 שסוכמו עד כה לחישוב הממוצע, ברצף הזוגי והאי-זוגי. «נקה ממוצע» מתחיל שוב מאפס.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>חלון הירח עם %1 מסתיים בעוד %2 דקות.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32511,6 +32567,50 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Not sent (%1)</source>
         <translation>לא נשלחו (%1)</translation>
     </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>מדינות ארה&quot;ב לפי פס…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>מדינות ארה&quot;ב לפי פס</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>נעבדו: %1 מתוך 50 · אושרו: %2 מתוך 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>הכול</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>א</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>נ</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>אושרה (LoTW או כרטיס QSL)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>נעבדה, עדיין לא אושרה</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>נעבדו / אושרו</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>נ = נעבדה, א = אושרה ב-LoTW או בכרטיס QSL. DC נחשבת כ-Maryland, כמו בתעודת WAS של ARRL.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>קשרים עם תחנות בארה&quot;ב ללא מדינה ודאית: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33550,6 +33650,30 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>‏%1 הפינגים האחרונים ששום מפענח לא קרא, עם השמע שלהם: בחר אחד כדי לקרוא אותו שוב עם המצב וההגדרות הנוכחיים. התשובה מופיעה בפעילות בפס וכאן; היא לעולם אינה מזיזה את הרצף.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>לא נקראו: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>לא נקרא דבר</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>אוטומטי</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: עוצמת פינג מינימלית מעל הרעש לצורך פענוח («S dB» של MSHV: MSHV משתמש ב-‎+1 dB ו-NBMODES ב-‎-1 dB). הורד אותה (עד ‎-2 dB) לפינגים חלשים: מפוענחים יותר פינגים, וגם יותר שורות שגויות (מוצגות באפור עם ? או ⚠, הן אינן מפעילות את הרצף האוטומטי). העלה אותה אם הרעש נותן יותר מדי שורות. אוטומטי (מתחת ל-‎-2 dB): ‎-1 dB כשהרעש יציב, ועולה מעצמה בתקופות שבהן הרעש עולה ויורד</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>מפענח FSK441 שני (N), פעיל כברירת מחדל. הוא רץ אחרי MSHV על אותו שמע ומחפש פינגים ב-4 הטונים בלבד, עם הרעש של השנייה השקטה ביותר בתקופה; קליקים רחבי-פס נזרקים. CPU: כ-‎20 ms לתקופה של ‎30 s במחשב חדש, פי כמה במחשב ישן. שורות שנמצאו רק על ידו מסומנות (N): הן מוצגות ונרשמות. הן מקדמות את הרצף האוטומטי רק כאשר השורה היא הודעה שלמה מה-DX אליך, עם שני אותות הקריאה הנכונים.</translation>
     </message>
 </context>
 <context>
@@ -35239,6 +35363,42 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
         <source>Message filters</source>
         <translation>מסנני הודעות</translation>
+    </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>תצורות כפרופילים…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>לחץ על «תצורות כפרופילים…» כדי לבחור אותן</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>תצורות WSJT-X כפרופילים מלאים</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>סמן את התצורות הרצויות: כל אחת הופכת לפרופיל מלא של NBMODES, עם הרדיו, השמע, אות הקריאה, ה-UDP, המצב והתדר שלה. הצבעים, המסננים וכל השאר מועתקים מהפרופיל שבשימוש, שאינו משתנה.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>תצורה</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>בשימוש ב-WSJT-X</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>צור את הפרופילים</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>פרופילים חדשים: %1.
+
+בחר אותם מתפריט הפרופילים (☰ › פרופילים). בפעם הראשונה בדוק את הרדיו ואת ה-PTT בהגדרות לפני שידור.</translation>
     </message>
 </context>
 <context>
@@ -37653,6 +37813,22 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
         <translation>רשומות QSO שנדחו על ידי QRZ,‏ Club Log,‏ eQSL או LoTW, עם הסיבה. אפשר לשלוח אותן שוב.</translation>
+    </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>מנסה שוב פינג חזק שלא נקרא במצבי ה-meteor scatter האחרים.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>משתמש ב-ZAP וב-NB2 גם לפני פענוח FSK441.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>כל שורה שנייה על רקע מעט שונה, כדי לעקוב בעין אחרי שורות ארוכות. צבעי הפענוחים נשארים מעל.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>Ctrl וגלגלת העכבר מעל הפענוחים מגדילים או מקטינים את הטקסט; אפשרות זו מחזירה את הגודל שנבחר בהגדרות.</translation>
     </message>
 </context>
 <context>
@@ -42532,44 +42708,44 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>לוויינים: QO-100 הוא עכשיו פס כמו האחרים, ב-full duplex אם הרדיו מסוגל. פס RS-44 חדש ב-FT4 עם Doppler אוטומטי (CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: המפענחים של WSJT-X ושל MSHV עובדים עכשיו יחד על כל פינג, בעזרת שני אותות הקריאה הידועים.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>שני סוגי פרופיל: הקלים, כמו קודם, והמלאים, שמשנים גם רדיו, שמע וכל ההגדרות (IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 ו-FT4: יותר אותות חלשים. שורות גבוליות מוצגות באפור עם «?» ואינן מפעילות שום מענה אוטומטי. דיווחי ה-dB ב-FT8 הם עכשיו כמו אלה של WSJT-X.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>החלפת תחנה תוך כדי ב-FT8: הלחיצה שלך עולה לאוויר מיד, בלי מגבלת 4.5 השניות. עם Multi Answer פעיל, התחנה שאתה לוחץ עליה עוברת ראשונה (IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>שומר PTT ב-Windows: אם NBMODES קורס בזמן שידור, תוכנה קטנה נפרדת מחזירה את הרדיו לקליטה.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>יומן: QSO של Multi Answer ניתנים לשמירה בלי חלון Log QSO, גם בקובץ ADIF נפרד (DK5EW). NBMODES יכול לקרוא את היומן של תוכנה אחרת כדי לדעת עם מי כבר עבדת (IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>השידור יכול להיעצר מעצמו כאשר איש לא נגע במחשב במשך מספר הדקות שתבחר (כבוי כברירת מחדל). Multi Answer תמיד כבוי בהפעלה.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>רדיו או שמע לא עונים: Monitor נדלק בכל זאת, כרטיס הקול מופעל מחדש בעצמו וההודעות נראות בכל תצוגה (IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>אם המפענח אינו עולה מחדש, NBMODES נשאר פתוח, מפסיק לשדר ומנסה שוב. ב-MSK144 אפשר להמשיך לשדר.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>בכל תצוגה: כפתור ניקוי DX, ‏Tx1 שדולג נשאר מדולג, קווי RX ו-TX של המפל כפי שאתה אוהב (CE3SX). F1 פותח את מדריך NBMODES, עם חיפוש טקסט.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>התפריט תמיד גלוי (IK0NHT). תחנות שכבר ביומן מסומנות בקו חוצה בכל הודעה (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO ו-IC-7610 גם ל-MAP65 ול-QMAP. ‏Q65: דוחות אות תוקנו, והאזנה בכמה חלונות צרים יחד (DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>האזהרה «קורא לך» נשארת על המסך כל עוד מישהו קורא לך (IZ0BTV). שתי ערכות נושא חדשות בניגודיות גבוהה. Ctrl וגלגלת העכבר משנים את גודל הפענוחים.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: תוקנו הסיבות שמצאנו לסגירה מעצמה של NBMODES ‏(DV6YDG, IK0LYL). אם זה עדיין קורה, שלח לנו את דוח macOS.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, ‏QRZ ו-Club Log: בלי רשת הקשרים ממתינים ונשלחים מעצמם. «לא נשלחו», בחלון היומן, מראה אילו חסרים ומדוע.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>קל יותר: מפענחי MSHV משתמשים בכ-30% פחות CPU עם אותם פענוחים, ו-Decodium מופעל רק כשצריך.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>קובצי WAV שמורים: לכל היותר ‎5 GB, או הגודל שתבחר. בפעם הראשונה תקבל אזהרה שלושה ימים לפני שמשהו נמחק.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>קובצי WAV שמורים נמחקים עכשיו באמת אחרי 7 ימים. כדי לשמור אותם: ☰ › קובץ › שמירה › שמור קובצי WAV שמורים › לתמיד.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>סגירת NBMODES במהלך QSO: אפשר לבחור «סגור בסיום ה-QSO».</translation>
     </message>
 </context>
 <context>

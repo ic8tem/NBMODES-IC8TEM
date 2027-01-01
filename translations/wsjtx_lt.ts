@@ -3525,6 +3525,10 @@ Niekada siuntimo metu, po CAT klaidos ar gedimo arba kol NBMODES dalijasi radiju
         <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
         <translation>Praėjus tiek minučių be pelės ar klaviatūros veiksmų NBMODES, vykstantis QSO užbaigiamas (daugiausia per kelias minutes), tada siuntimas sustoja, kol paspausite „Įjungti Tx“. Tai taikoma ir Multi Answer, Medžioti, Wait and Pounce bei automatiniam CQ. Skaičiuojami tik NBMODES langai: kitų programų naudojimas šiame kompiuteryje ar komandos iš JTAlert ir GridTracker neskaičiuojami. WSPR ir FST4W režimuose nenaudojama. Tx sargas veikia kaip anksčiau (niekada = išjungta, numatytoji reikšmė).</translation>
     </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Antrasis FSK441 dekoderis (N), pagal nutylėjimą įjungtas. Veikia po MSHV su tuo pačiu garsu ir ieško pingų tik 4 tonuose, su tyliausios periodo sekundės triukšmu; plačiajuosčiai spragtelėjimai atmetami. CPU: apie 20 ms per 30 s periodą naujame kompiuteryje, sename – kelis kartus daugiau. Tik jo rastos eilutės žymimos (N): jos rodomos ir įrašomos į programos žurnalą. Automatinę seką jos pastumia tik tada, kai eilutė yra visas DX pranešimas jums ir abu šaukiniai teisingi.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23175,6 +23179,58 @@ Jei klaidinga versija jau internete, pirmiau ištrinkite ją svetainėje rankini
         <source>Enable Tx</source>
         <translation>Įjungti Tx</translation>
     </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteoritinis ryšys: bandyti stiprius neperskaitytus pingus kitais režimais</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>Pagal nutylėjimą išjungta. Stiprus pingas, kurio neperskaitė nė vienas dekoderis, bandomas iš naujo kitais meteoritinio ryšio režimais (MSK144, FSK441, JTMS, ISCAT, JT6M). Rodomos tik eilutės su dviem šaukiniais arba su CQ ir vienu; jos niekada nepastumia sekos</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>Stiprus pingas (%1) perskaitytas režimu %2: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 šiam kompiuteriui per sunkus (%1 ms iš %2): F Tol yra %3 Hz, pabandykite %4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP ir NB2 taip pat FSK441 režimu</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>Pagal nutylėjimą išjungta. Įjungus, ZAP ir NB2 (jei jie įjungti) valo ir FSK441 dekoderių garsą, periodo pabaigoje ir spustelėjus.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>praleista, be diapazono ir dažnio: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Pakaitinis eilučių fonas Diapazono veikloje</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>Dekodavimų teksto dydis: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>Dekodavimų teksto dydis kaip Nustatymuose</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>lyginiai %1 · nelyginiai %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>Vidurkinimui iki šiol susumuoti Q65 periodai, lyginė ir nelyginė seka. «Valyti vid.» pradeda iš naujo nuo nulio.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>Mėnulio langas su %1 baigsis po %2 min.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32514,6 +32570,50 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Not sent (%1)</source>
         <translation>Neišsiųsta (%1)</translation>
     </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>JAV valstijos pagal diapazoną…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>JAV valstijos pagal diapazoną</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>Susisiekta: %1 iš 50 · patvirtinta: %2 iš 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Visi</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>P</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>S</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>Patvirtinta (LoTW arba QSL kortelė)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>Susisiekta, dar nepatvirtinta</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>Susisiekta / patvirtinta</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>S = susisiekta, P = patvirtinta per LoTW arba QSL kortele. DC laikoma Merilandu, kaip ir ARRL WAS diplome.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>QSO su JAV stotimis, kurių valstija nėra tiksliai žinoma: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33554,6 +33654,30 @@ Atskirai: jie patenka tik į atskirą ADIF failą, po vieną kiekvienam Multi An
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>Paskutiniai %1 pingai, kurių neperskaitė nė vienas dekoderis, su jų garsu: pasirinkite vieną, kad perskaitytumėte jį iš naujo dabartiniu režimu ir nustatymais. Atsakymas pasirodo Diapazono veikloje ir čia; jis niekada nepastumia sekos.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>Neperskaityta: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>nieko neperskaityta</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: mažiausias pingo stipris virš triukšmo, kad būtų dekoduojama (MSHV «S dB»: MSHV naudoja +1 dB, NBMODES -1 dB). Sumažinkite (iki -2 dB) silpniems pingams: dekoduojama daugiau pingų, bet ir daugiau klaidingų eilučių (rodomos pilkai su ? arba ⚠, jos nevaldo automatinės sekos). Padidinkite, jei triukšmas duoda per daug eilučių. Auto (žemiau -2 dB): -1 dB, kai triukšmas pastovus, ir pats padidėja tais periodais, kai triukšmas svyruoja</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Antrasis FSK441 dekoderis (N), pagal nutylėjimą įjungtas. Veikia po MSHV su tuo pačiu garsu ir ieško pingų tik 4 tonuose, su tyliausios periodo sekundės triukšmu; plačiajuosčiai spragtelėjimai atmetami. CPU: apie 20 ms per 30 s periodą naujame kompiuteryje, sename – kelis kartus daugiau. Tik jo rastos eilutės žymimos (N): jos rodomos ir įrašomos į programos žurnalą. Automatinę seką jos pastumia tik tada, kai eilutė yra visas DX pranešimas jums ir abu šaukiniai teisingi.</translation>
     </message>
 </context>
 <context>
@@ -35245,6 +35369,42 @@ Paspaudus OK radijas prijungiamas iš naujo: prieš perduodami patikrinkite PTT.
         <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
         <source>Message filters</source>
         <translation>Pranešimų filtrai</translation>
+    </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>Konfigūracijos kaip profiliai…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>norėdami jas pasirinkti, paspauskite «Konfigūracijos kaip profiliai…»</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>WSJT-X konfigūracijos kaip visaverčiai profiliai</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>Pažymėkite norimas konfigūracijas: kiekviena taps visaverčiu NBMODES profiliu su savo radiju, garsu, šaukiniu, UDP, režimu ir dažniu. Spalvos, filtrai ir visa kita nukopijuojama iš naudojamo profilio, kuris nesikeičia.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>Konfigūracija</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>naudojama WSJT-X programoje</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>Sukurti profilius</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>Nauji profiliai: %1.
+
+Pasirinkite juos profilių meniu (☰ › Profiliai). Pirmą kartą prieš perduodami patikrinkite radiją ir PTT Nustatymuose.</translation>
     </message>
 </context>
 <context>
@@ -37659,6 +37819,22 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
         <translation>QSO, kuriuos atmetė QRZ, Club Log, eQSL arba LoTW, su priežastimi. Galite juos išsiųsti dar kartą.</translation>
+    </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>Stiprų neperskaitytą pingą bando iš naujo kitais meteoritinio ryšio režimais.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>Naudoja ZAP ir NB2 ir prieš dekoduojant FSK441.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>Kas antra eilutė yra šiek tiek kitokiame fone, kad akiai būtų lengviau sekti ilgas eilutes. Dekodavimų spalvos lieka viršuje.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>Ctrl ir pelės ratukas virš dekodavimų padidina arba sumažina tekstą; šis punktas grąžina Nustatymuose pasirinktą dydį.</translation>
     </message>
 </context>
 <context>
@@ -42614,44 +42790,44 @@ Mano priesaga = %O   Jo priesaga = %H   Skiriamasis skaitmuo + mano priesaga = %
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>Palydovai: QO-100 dabar diapazonas kaip kiti, pilnas dupleksas, jei radijas gali. Naujas RS-44 diapazonas FT4 su automatiniu Dopleriu (CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: WSJT-X ir MSHV dekoderiai dabar kartu apdoroja kiekvieną pingą, padedami dviejų žinomų šaukinių.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>Dviejų rūšių profiliai: lengvieji, kaip anksčiau, ir pilnieji, keičiantys ir radiją, garsą bei visus nustatymus (IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 ir FT4: daugiau silpnų signalų. Ribinės eilutės yra pilkos su «?» ir nepaleidžia automatinio atsakymo. FT8 raportai dB dabar tokie kaip WSJT-X.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>Stoties keitimas skrendant FT8: jūsų spustelėjimas iškart eina į eterį, be 4,5 sekundės ribos. Su įjungta Multi Answer spustelėta stotis eina pirma (IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>PTT sargas sistemoje Windows: jei NBMODES nulūžta perdavimo metu, maža atskira programa grąžina radiją į priėmimą.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>Žurnalas: Multi Answer QSO galima įrašyti be „Įrašyti QSO“ lango, taip pat į atskirą ADIF failą (DK5EW). NBMODES gali skaityti kitos programos žurnalą, kad žinotų, ką jau dirbote (IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>Perdavimas gali pats sustoti, jei niekas nepalietė kompiuterio tiek minučių, kiek pasirinkote (pagal nutylėjimą išjungta). Multi Answer paleidus visada išjungtas.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>Radijas ar garsas neatsako: stebėjimas vis tiek įsijungia, garso plokštė pati pasileidžia iš naujo, o pranešimai matomi visuose rodymuose (IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>Jei dekoderis nepasileidžia iš naujo, NBMODES lieka atidarytas, nustoja perduoti ir bando dar kartą. MSK144 režimu galima perduoti toliau.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>Visuose rodymuose: mygtukas „Išvalyti DX“, praleistas Tx1 lieka praleistas, krioklio RX ir TX linijos, kaip norite (CE3SX). F1 atveria NBMODES vadovą su teksto paieška.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>Meniu visada matomas (IK0NHT). Žurnale jau esančios stotys perbraukiamos kiekviename pranešime (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO ir IC-7610 taip pat MAP65 ir QMAP. Q65: pataisyti signalų raportai ir klausymas keliais siaurais langais kartu (DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>Įspėjimas «jus šaukia» lieka ekrane, kol kas nors jus šaukia (IZ0BTV). Dvi naujos didelio kontrasto temos. Ctrl ir pelės ratukas keičia dekodavimų dydį.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: pataisytos mūsų rastos NBMODES savaiminio užsidarymo priežastys (DV6YDG, IK0LYL). Jei vis dar pasitaiko, atsiųskite mums macOS ataskaitą.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ ir Club Log: be tinklo QSO laukia ir vėliau išsiunčiami patys. «Neišsiųsta» žurnalo lange parodo, kurių trūksta ir kodėl.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>Lengvesnė: MSHV dekoderiai naudoja apie 30% mažiau CPU su tais pačiais dekodavimais, o Decodium paleidžiamas tik kai reikia.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>Įrašyti WAV failai: daugiausia 5 GB arba jūsų pasirinktas dydis. Pirmą kartą įspėjama likus trims dienoms iki bet kokio ištrynimo.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>Įrašyti WAV failai dabar tikrai ištrinami po 7 dienų. Norėdami juos laikyti: ☰ › Failas › Saugoti › Laikyti įrašytus WAV failus › Visada.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>NBMODES uždarymas QSO metu: galite pasirinkti «Uždaryti pasibaigus QSO».</translation>
     </message>
 </context>
 <context>

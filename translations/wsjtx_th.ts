@@ -3523,6 +3523,10 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
         <translation>เมื่อไม่มีการใช้เมาส์หรือแป้นพิมพ์ใน NBMODES ครบตามจำนวนนาทีนี้ QSO ที่ดำเนินอยู่จะทำจนจบ (ภายในไม่กี่นาทีเป็นอย่างมาก) จากนั้นการส่งจะหยุดจนกว่าคุณกด «เปิดใช้ TX» ใช้กับ Multi Answer, ล่า, Wait and Pounce และ CQ อัตโนมัติด้วย นับเฉพาะหน้าต่างของ NBMODES เท่านั้น การใช้โปรแกรมอื่นบนพีซีนี้ หรือคำสั่งจาก JTAlert และ GridTracker ไม่นับ ไม่ใช้ใน WSPR และ FST4W ส่วน Watchdog ของ Tx ยังทำงานเหมือนเดิม (ไม่เคย = ปิด ซึ่งเป็นค่าเริ่มต้น)</translation>
     </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>ตัวถอดรหัส FSK441 ตัวที่สอง (N) เปิดตามค่าเริ่มต้น ทำงานหลัง MSHV บนเสียงเดียวกันและหา ping บน 4 โทนเท่านั้น โดยใช้สัญญาณรบกวนของวินาทีที่เงียบที่สุดในคาบ คลิกแบบแถบกว้างถูกทิ้ง CPU: ประมาณ 20 ms ต่อคาบ 30 s บน PC รุ่นใหม่ บนรุ่นเก่ามากกว่าหลายเท่า บรรทัดที่พบเฉพาะจากตัวนี้มีเครื่องหมาย (N): แสดงและบันทึก จะเลื่อนลำดับอัตโนมัติเฉพาะเมื่อบรรทัดนั้นเป็นข้อความเต็มจาก DX ถึงคุณ และสัญญาณเรียกขานถูกต้องทั้งสอง</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23169,6 +23173,58 @@ If the wrong version is already online, first delete it by hand on the site: oth
         <source>Enable Tx</source>
         <translation>เปิดใช้ TX</translation>
     </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteor scatter: ลองอ่าน ping แรงที่ยังอ่านไม่ได้ในโหมดอื่น</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>ปิดเป็นค่าเริ่มต้น ping แรงที่ไม่มีตัวถอดรหัสใดอ่านได้จะถูกลองอีกครั้งในโหมด meteor scatter อื่น (MSK144, FSK441, JTMS, ISCAT, JT6M) แสดงเฉพาะบรรทัดที่มีสัญญาณเรียกขานสองสถานี หรือ CQ กับหนึ่งสถานี และไม่เลื่อนลำดับเลย</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>ping แรงเวลา %1 อ่านได้ใน %2: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 หนักเกินไปสำหรับ PC นี้ (%1 ms จาก %2 ms): F Tol %3 Hz ลองใช้ %4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ใช้ ZAP และ NB2 ใน FSK441 ด้วย</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>ปิดเป็นค่าเริ่มต้น เมื่อเปิด ZAP และ NB2 (ถ้าเปิดอยู่) จะทำความสะอาดเสียงของตัวถอดรหัส FSK441 ด้วย ทั้งตอนจบคาบและเมื่อคลิก</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>ข้าม เพราะไม่มีย่านและความถี่: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>แรเงาบรรทัดเว้นบรรทัดในกิจกรรมย่าน</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>ขนาดข้อความของการถอดรหัส: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>ขนาดข้อความของการถอดรหัสตามการตั้งค่า</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>คู่ %1 · คี่ %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>จำนวนคาบ Q65 ที่รวมไว้จนถึงตอนนี้เพื่อหาค่าเฉลี่ย ลำดับคู่และคี่ «ล้างค่าเฉลี่ย» เริ่มใหม่จากศูนย์</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>หน้าต่างดวงจันทร์กับ %1 จะสิ้นสุดใน %2 นาที</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30144,7 +30200,7 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
         <source>State</source>
-        <translation>รัฐ</translation>
+        <translation>สถานะ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
@@ -32508,6 +32564,50 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Not sent (%1)</source>
         <translation>ยังไม่ได้ส่ง (%1)</translation>
     </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>รัฐของสหรัฐฯ แยกตามย่าน…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>รัฐของสหรัฐฯ แยกตามย่าน</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>ติดต่อแล้ว: %1 จาก 50 · ยืนยันแล้ว: %2 จาก 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ทั้งหมด</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>ย</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>ต</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>ยืนยันแล้ว (LoTW หรือการ์ด QSL)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>ติดต่อแล้ว แต่ยังไม่ยืนยัน</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>ติดต่อแล้ว / ยืนยันแล้ว</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>ต = ติดต่อแล้ว, ย = ยืนยันแล้วด้วย LoTW หรือการ์ด QSL โดย DC นับเป็น Maryland เหมือนในรางวัล WAS ของ ARRL</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>QSO กับสถานีในสหรัฐฯ ที่ยังไม่แน่ใจว่าอยู่รัฐใด: %1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33546,6 +33646,30 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>ping ล่าสุด %1 รายการที่ไม่มีตัวถอดรหัสใดอ่านได้ พร้อมเสียง: เลือกหนึ่งรายการเพื่ออ่านอีกครั้งด้วยโหมดและการตั้งค่าปัจจุบัน คำตอบจะแสดงในกิจกรรมย่านและที่นี่ และไม่เลื่อนลำดับเลย</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>ยังไม่ได้อ่าน: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>อ่านไม่ได้เลย</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>อัตโนมัติ</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: ความแรงขั้นต่ำของ ping เหนือสัญญาณรบกวนสำหรับการถอดรหัส (MSHV «S dB»: MSHV ใช้ +1 dB, NBMODES -1 dB) ลดค่าลง (ต่ำสุด -2 dB) สำหรับ ping ที่อ่อน: ถอดรหัส ping ได้มากขึ้น และได้บรรทัดผิดพลาดมากขึ้นด้วย (แสดงเป็นสีเทาพร้อม ? หรือ ⚠ และไม่ขับเคลื่อนลำดับอัตโนมัติ) เพิ่มค่าขึ้นถ้าสัญญาณรบกวนทำให้มีบรรทัดมากเกินไป อัตโนมัติ (ต่ำกว่า -2 dB): -1 dB เมื่อสัญญาณรบกวนคงที่ และสูงขึ้นเองในคาบที่สัญญาณรบกวนขึ้นๆ ลงๆ</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>ตัวถอดรหัส FSK441 ตัวที่สอง (N) เปิดตามค่าเริ่มต้น ทำงานหลัง MSHV บนเสียงเดียวกันและหา ping บน 4 โทนเท่านั้น โดยใช้สัญญาณรบกวนของวินาทีที่เงียบที่สุดในคาบ คลิกแบบแถบกว้างถูกทิ้ง CPU: ประมาณ 20 ms ต่อคาบ 30 s บน PC รุ่นใหม่ บนรุ่นเก่ามากกว่าหลายเท่า บรรทัดที่พบเฉพาะจากตัวนี้มีเครื่องหมาย (N): แสดงและบันทึก จะเลื่อนลำดับอัตโนมัติเฉพาะเมื่อบรรทัดนั้นเป็นข้อความเต็มจาก DX ถึงคุณ และสัญญาณเรียกขานถูกต้องทั้งสอง</translation>
     </message>
 </context>
 <context>
@@ -35233,6 +35357,42 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
         <source>Message filters</source>
         <translation>ตัวกรองข้อความ</translation>
+    </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>การกำหนดค่าเป็นโปรไฟล์…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>กด «การกำหนดค่าเป็นโปรไฟล์…» เพื่อเลือก</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>การกำหนดค่า WSJT-X เป็นโปรไฟล์เต็ม</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>ติ๊กการกำหนดค่าที่คุณต้องการ: แต่ละรายการจะกลายเป็นโปรไฟล์เต็มของ NBMODES ที่มีวิทยุ เสียง สัญญาณเรียกขาน UDP โหมด และความถี่ของตัวเอง ส่วนสี ตัวกรอง และอย่างอื่นทั้งหมดคัดลอกจากโปรไฟล์ที่ใช้อยู่ ซึ่งจะไม่เปลี่ยนแปลง</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>การกำหนดค่า</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>ใช้อยู่ใน WSJT-X</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>สร้างโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>โปรไฟล์ใหม่: %1
+
+เลือกได้จากเมนูโปรไฟล์ (☰ › โปรไฟล์) ครั้งแรกให้ตรวจสอบวิทยุและ PTT ในการตั้งค่าก่อนส่ง</translation>
     </message>
 </context>
 <context>
@@ -37647,6 +37807,22 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
         <translation>QSO ที่ QRZ, Club Log, eQSL หรือ LoTW ปฏิเสธ พร้อมสาเหตุ คุณสามารถส่งอีกครั้งได้</translation>
+    </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>ลองอ่าน ping แรงที่ยังอ่านไม่ได้อีกครั้งในโหมด meteor scatter อื่น</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>ใช้ ZAP และ NB2 ก่อนถอดรหัส FSK441 ด้วย</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>บรรทัดเว้นบรรทัดมีพื้นหลังต่างกันเล็กน้อย เพื่อให้ไล่สายตาตามบรรทัดยาวได้ง่าย สีของการถอดรหัสยังอยู่ด้านบน</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>กด Ctrl แล้วหมุนล้อเมาส์เหนือการถอดรหัสจะขยายหรือย่อข้อความ รายการนี้คืนขนาดที่เลือกไว้ในการตั้งค่า</translation>
     </message>
 </context>
 <context>
@@ -42600,44 +42776,44 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>ดาวเทียม: QO-100 เป็นย่านเหมือนย่านอื่นแล้ว ฟูลดูเพล็กซ์ถ้าวิทยุทำได้ ย่าน RS-44 ใหม่ใน FT4 พร้อม Doppler อัตโนมัติ (CE3SX)</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: ตอนนี้ตัวถอดรหัสของ WSJT-X และ MSHV ทำงานร่วมกันกับทุก ping โดยใช้สัญญาณเรียกขานที่รู้แล้วทั้งสองช่วย</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>โปรไฟล์สองแบบ: แบบเบาเหมือนเดิม และแบบเต็มซึ่งเปลี่ยนวิทยุ เสียง และการตั้งค่าทั้งหมดด้วย (IZ5MMT, IU1MJS, IT9RWB)</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 และ FT4: ได้สัญญาณอ่อนมากขึ้น บรรทัดก้ำกึ่งเป็นสีเทาพร้อม «?» และไม่เริ่มการตอบอัตโนมัติ รายงาน dB ของ FT8 ตอนนี้เหมือนของ WSJT-X</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>เปลี่ยนสถานีทันทีใน FT8: การคลิกของคุณออกอากาศทันที ไม่จำกัด 4.5 วินาที เมื่อเปิด Multi Answer สถานีที่คุณคลิกมาก่อน (IU1DOF)</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>ตัวเฝ้า PTT บน Windows: ถ้า NBMODES ล่มขณะกำลังส่ง โปรแกรมเล็กๆ ที่แยกต่างหากจะนำวิทยุกลับไปรับ</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>บันทึก: บันทึก QSO ของ Multi Answer ได้โดยไม่มีหน้าต่าง Log QSO และลงไฟล์ ADIF แยกได้ (DK5EW) NBMODES อ่านบันทึกของโปรแกรมอื่นเพื่อรู้ว่าคุณเคยติดต่อใครได้ (IW1DQS)</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>การส่งหยุดเองได้เมื่อไม่มีใครแตะ PC ครบจำนวนนาทีที่คุณเลือก (ปิดเป็นค่าเริ่มต้น) Multi Answer จะปิดเสมอเมื่อเริ่มโปรแกรม</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>วิทยุหรือเสียงไม่ตอบ: Monitor ยังเปิด การ์ดเสียงเริ่มใหม่เอง และการแจ้งเห็นในทุกมุมมอง (IK0NHT)</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>ถ้าตัวถอดรหัสไม่เริ่มใหม่ NBMODES จะยังเปิดอยู่ หยุดส่ง แล้วลองอีกครั้ง ใน MSK144 คุณส่งต่อได้</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>ในทุกมุมมอง: ปุ่มล้าง DX, Tx1 ที่ข้ามยังคงข้าม, เส้น RX และ TX ของวอเตอร์ฟอลล์ตามชอบ (CE3SX) F1 เปิดคู่มือ NBMODES พร้อมค้นข้อความ</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>เมนูมองเห็นได้เสมอ (IK0NHT) สถานีที่อยู่ในบันทึกแล้วถูกขีดฆ่าในทุกข้อความ (IZ8EDJ)</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO และ IC-7610 สำหรับ MAP65 และ QMAP ด้วย Q65: แก้รายงานสัญญาณ และฟังในหน้าต่างแคบหลายอันพร้อมกัน (DK5EW)</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>คำเตือน «กำลังเรียกคุณ» จะอยู่บนหน้าจอตราบที่ยังมีคนเรียกคุณ (IZ0BTV) มีธีมคอนทราสต์สูงใหม่สองแบบ กด Ctrl แล้วหมุนล้อเมาส์เพื่อเปลี่ยนขนาดการถอดรหัส</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: แก้สาเหตุที่พบของ NBMODES ปิดเอง (DV6YDG, IK0LYL) ถ้ายังเกิด ส่งรายงาน macOS ให้เรา</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ และ Club Log: เมื่อไม่มีเครือข่าย QSO จะรอแล้วส่งออกไปเอง «ยังไม่ได้ส่ง» ในหน้าต่างบันทึก บอกว่ารายการใดขาดและเพราะอะไร</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>เบาลง: ตัวถอดรหัส MSHV ใช้ CPU น้อยลงประมาณ 30% โดยถอดรหัสได้เท่าเดิม และ Decodium เริ่มเมื่อจำเป็นเท่านั้น</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>ไฟล์ WAV ที่บันทึกไว้: ไม่เกิน 5 GB หรือขนาดที่คุณเลือก ครั้งแรกจะมีคำเตือนล่วงหน้าสามวันก่อนลบสิ่งใด</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>ไฟล์ WAV ที่บันทึกถูกลบจริงหลัง 7 วันแล้ว หากจะเก็บ: ☰ › ไฟล์ › บันทึก › เก็บไฟล์ WAV ที่บันทึก › ตลอดไป</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>ปิด NBMODES ระหว่าง QSO: คุณเลือก «ปิดเมื่อจบ QSO» ได้</translation>
     </message>
 </context>
 <context>

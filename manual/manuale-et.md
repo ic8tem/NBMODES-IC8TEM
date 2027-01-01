@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Kasutusjuhend"
-subtitle: "Versioon 1.18.0 · detsember 2026"
+subtitle: "Versioon 1.19.0 · jaanuar 2027"
 lang: et
 toc-title: "Sisukord"
 ---
@@ -26,17 +26,68 @@ See juhend avaneb ka programmis: **Abi › NBMODES-i juhend…** näitab akent k
 
 > **Nimedest.** Selles juhendis on käsud kirjutatud nii, nagu need eesti keeles paistavad: *Menüü › Alammenüü › Kirje*. Teises keeles nimed muutuvad, aga asukoht jääb samaks. Alates versioonist 1.11.0 on igas vaates üks menüü, **☰** (ka **Ctrl+Shift+M**): *Fail › …* tähendab *☰ › Fail › …*.
 
+# Mis on uut versioonis 1.19.0
+
+## Dekodeerimine
+
+- **MSK144:** MSHV dekooder töötab nüüd ka MSK144-s, WSJT-X-i dekoodri kõrval. Uus on ka abi kahest teadaolevast kutsungist (märk «a2»), nõrga signaali otsimine tugeva alt ja sügavam veaparandus. Kõik see lisandub varem dekodeeritule.
+- **FSK441:** terve «(N)» rida kahe õige kutsungiga viib QSO edasi. Read, milles pole midagi äratuntavat, on hallid. **Lugemata: N** hoiab alles viimased 20 lugemata pingi: ühe klõpsuga saab uuesti proovida.
+- **FT8, rohkem nõrku signaale:** hilises faasis on rohkem läbimisi, raskemad ainult kiiretes arvutites. Piiripealsed signaalid on hallid, märgiga «?»: need ei käivita automaatset vastust ega lähe PSK Reporterisse.
+- **FT8, dB nagu WSJT-X-is:** tugevatele jaamadele saadetavad raportid on kõrgemad kui varem.
+- **FT4:** üks läbimine rohkem nõrkade signaalide jaoks ja arvutile vähem tööd. Tundlik mootor on alati sees ja midagi pole vaja valida.
+- **QO-100 ja satelliidid:** kui **Triivi taastamine** on sees, taastatakse alates 144 MHz-st FT8 signaalid, mille sagedus libiseb. Vaikimisi väljas, ainult kiiretele arvutitele.
+- **Q65:** on näha, mitu perioodi on keskmistatud. EME-s tuleb hoiatus 10, 3 ja 1 minut enne ühise Kuu akna lõppu.
+- **Kui kindel rida on:** hoia hiirt FT8 või FT4 real ja kohtspikker ütleb «kindel», «hea» või «piiripealne».
+
+## Saatmise ohutus
+
+- **PTT valvur** (Windows): väike eraldi programm vabastab PTT, kui NBMODES kokku jookseb või jõuga suletakse.
+- **TX ilma operaatorita:** peatub sinu valitud arvu minutite järel. Vaikimisi väljas, menüüs Seaded › Üldine.
+- **Dekooder, mis ei käivitu uuesti:** NBMODES jääb avatuks, peatab TX-i ja proovib uuesti 5, 15 ja 60 sekundi pärast. MSK144-s saad saatmist jätkata.
+- **Multi Answer** on NBMODES-i käivitumisel alati väljas.
+- **Sulgemine QSO ajal:** saad valida **Sulge QSO lõpus**.
+- **Hound:** kutsumise minutid määratakse seadetes.
+
+## Aknad
+
+- **Menüü alati nähtaval** (IK0NHT, Pierluigi): märkeruutu, mis selle peitis, enam pole.
+- **Juba töötatud jaamad igas teates läbi kriipsutatud** (IZ8EDJ, Oreste), mitte ainult CQ ja 73 puhul.
+- **Hoiatus «kutsub sind»** (IZ0BTV, Simone): valikuga «CQ: None» jääb see ekraanile senikauaks, kui keegi sind kutsub. Kui hoiatusi on mitu, näidatakse neid kordamööda.
+- **Kaks suure kontrastiga teemat**, must ja valge, ning paremini loetavad tumedad teemad.
+- **Ctrl ja hiireratas** muudavad dekodeeringute suurust. Vahelduv reataust on menüüs Vaade.
+- **Topeltkuulamine** (IK0NHT): «[S]» tähistab ridu, mida kuulis ainult SDR. Lairibakuulamine katab ka 160 ja 80 meetrit.
+
+## Logi, võrk ja failid
+
+- **eQSL, QRZ ja Club Log:** ilma võrguta jäävad QSO-d ootele ja lähevad hiljem ise välja. **Saatmata** logi aknas ütleb, millised on puudu ja miks. Pärast parandust küsib NBMODES, kas saata QSO uuesti.
+- **eQSL-i parool** on süsteemi võtmehoidjas, mitte enam loetava tekstina. Kui lähed tagasi vanemale versioonile, pead selle uuesti sisestama.
+- **USA osariigid lainealade kaupa:** tabel töötatud ja kinnitatud osariikidest, logi akna menüüs.
+- **JTAlert ja GridTracker** saavad ka filtritega peidetud read. Teine programm ei saa enam NBMODES-i sulgeda.
+- **KiwiSDR:** selle kuuldu ei lähe enam PSK Reporterisse ega LiveCQ-sse.
+- **Salvestatud WAV-failid:** kõige rohkem 5 GB või sinu valitud maht. Esimesel korral tuleb hoiatus kolm päeva enne, kui midagi kustutatakse.
+- **Viimased 10 minutit heli** uuesti dekodeerimiseks. Vaikimisi väljas.
+- **Kahjustatud seaded:** NBMODES taastab ise mõne varasema päeva koopia ja annab sellest teada.
+- **WSJT-X-i konfiguratsioone** saab importida täisprofiilidena.
+
+## Kergem
+
+- MSHV mootorid võtavad 71–78 MB vähem mälu ja programmi logi kirjutatakse kettale palju harvemini.
+
+Neid funktsioone on katsetatud arvutis, mitte veel eetris. Kui sa neid kasutad, anna meile teada, kuidas läks.
+
 # Mis on uut versioonis 1.18.0
 
 ## QSO-d ja dekodeerimine
 
-- **Multi Answer, TX, mis jäi välja** (IZ0BTV, Simone): kolmel juhul naaseb NBMODES nüüd ise CQ juurde. Logi kirjutab, miks TX välja läks.
+- **Multi Answer, TX, mis jäi välja** (IZ0BTV, Simone): NBMODES naaseb nüüd ise CQ juurde, ka siis, kui teine jaam sinu RR73 kätte ei saa ja raportit kordab. Logi kirjutab, miks TX välja läks. RR73 saadetakse kohe uuesti, ka siis, kui «CQ:» on väljas.
 - **Multi Answer mitme pesaga** (IW0QOX, Andrea): jaamad, kes on QSO juba lõpetanud, saavad 73, mitte uue RR73.
 - **Kahtlane lokaator:** FT8-s ja FT4-s näitab märk «⚠» lokaatorit, mis on kutsungi riigist kaugel. Rida jääb alles, kuid ei loe uue ruuduna.
+- **Kutsung ja lokaator ilma CQ-ta** (IZ7NLJ, Fabio): «IZ0DZX JN61» ei ole enam märgitud Jaapaniks; riik on kutsungi oma.
+- **Topeltklõps liitkutsungi 73-l** (IZ7NLJ): real nagu «IU5SEY/7 \<E21EIC\> 73» kutsutakse nüüd jaama E21EIC. Varem jäi alles eelmine DX ja 73 läks sellele.
 - **MSK144:** veel üks katse pingidel, kus signaali faas nihkub. See lisandub senisele dekoodrile seda muutmata.
+- **FSK441, teine dekooder (N):** nüüd vaikimisi sees ja uuendajatel lülitatakse see ühe korra sisse. Kui sa selle välja lülitad, jääb see välja.
 - **FT8, vähem valesid raporteid:** kadunud on need, mille dekooder kandis üle eelmisest perioodist.
 - **Houndi hoiatus:** teade ütleb, kui Hound või SuperHound on sees FT8 tavalisel väljakutsesagedusel.
-- **Kutsung ja lokaator ilma CQ-ta** (IZ7NLJ, Fabio): «IZ0DZX JN61» ei ole enam märgitud Jaapaniks; riik on kutsungi oma.
 
 ## Aknad
 
@@ -47,6 +98,9 @@ See juhend avaneb ka programmis: **Abi › NBMODES-i juhend…** näitab akent k
 - **Värv kõigil ridadel** (IK3BNO, Emiliano): vaikimisi sees, üks kord ka uuendajatel.
 - **Kosk skaalaga ülal** (IC8AIK, Mario): valikuline, spektri joonte ja kellaaja nupus.
 - **Tumedad teemad:** «juba töötatud» roheline on tumedam ja tekst on loetav.
+- **Väiksemad kutsungid märkide < > vahel** (IZ7NLJ): valik menüüs Vaade, vaikimisi väljas. Pikad read võtavad vähem ruumi ja riiki on kergem lugeda.
+- **Sageduste loend** (IZ7NLJ): menüüs Seaded › Üldine saad valida selle kirjatüübi ja joonduse. Lehel Sagedused on kolm sisemist vahekaarti ning laineala ja režiimi filtrid ja see on loetav ka suurusel 1024x768.
+- **JTDX-vaade** (IZ7NLJ): kahe dekodeerimisakna vahelist riba saab lohistada kaugemale paremale.
 
 ## Raadio ja SDR
 
@@ -55,8 +109,8 @@ See juhend avaneb ka programmis: **Abi › NBMODES-i juhend…** näitab akent k
 - **KiwiSDR ja võrgu-SDR-id:** kleebi veebilehe aadress; hiljutised ja lemmikvastuvõtjad jäetakse meelde.
 - **MAP65 ja QMAP rohkemate vastuvõtjatega:** RTL-SDR, Airspy, HackRF, SoapySDR ja HPSDR, ka kahe antenniga. Linrad töötab nagu varem. Need järgivad raadiot ka siis, kui SDR on raadio IF-väljundis.
 - **Lairiba vahekaartidel** (IK0NHT): HF ja 50 MHz, VHF transverteriga, MAP65 ja QMAP, igaüks oma kanalitega.
-- **MSKMAP, katseline:** eraldi programm, mis dekodeerib MSK144 kogu SDR-i laiuses.
-- **Profiilid** (DK5EW): kutsung ja lokaator on juba täidetud ning nupp teeb profiili teise raadio jaoks.
+- **MSKMAP, katseline:** eraldi programm, mis dekodeerib MSK144 kogu SDR-i laiuses. Topeltklõpsa jaamal ja NBMODES läheb sinna, kutsung juba täidetud; TX-i lülitad sisse sina.
+- **Profiilid** (DK5EW): kutsung ja lokaator on juba täidetud ning nupp teeb profiili teise raadio jaoks. **Muuda ühe raadio profiiliks…** annab oma raadio ja heli profiilile, mis muutis ainult kutsungit.
 
 ## Võrk ja logi
 
@@ -65,6 +119,8 @@ See juhend avaneb ka programmis: **Abi › NBMODES-i juhend…** näitab akent k
 - **LoTW** (DD0VF, Steffen): lõppkuupäev sinu valikul ja suvandid avanevad ka Filtritest.
 - **QRZ ja Club Log** (IU8MHG, Gianni): võtmega kaasa kopeeritud tühikud eemaldatakse ja võtme saab menüüst uuesti sisestada.
 - **QSO-de import Log4OM-ist ja CQRLOG-ist:** sagedus, päev ja kellaaeg on õiged. Kui oled juba CQRLOG-ist või muust SQLite-logist importinud, kustuta need QSO-d enne uut importi, muidu on need topelt.
+- **Täpsem USA osariik:** kui ruut ulatub mitmesse osariiki, kasutatakse CALL3 lokaatorit ja osariik läheb ka logisse. **Täida puuduvad USA osariigid…** logi akna menüüs täiendab vanu QSO-sid: see näitab arve ja küsib enne.
+- **Salvestatud WAV-failid** ka ainult **1 päevaks**: Fail › Salvesta › Säilita salvestatud WAV-failid.
 
 ## Kergem
 
@@ -78,7 +134,7 @@ Versioon 1.11.0 korrastab kasutajaliidese (üks ☰ menüü igas vaates, igas va
 
 ## Kuidas minna üle versioonile 1.11.0 (loe seda esimesena)
 
-- **Kui sul on 1.9.0 või 1.10.0, pead 1.11.0 ühe korra käsitsi paigaldama.** Need versioonid ei näe uut uuenduspaketti (`.nbmpkg2`). Laadi paigaldusprogramm alla NBMODES-IC8TEM-i väljalasete lehelt GitHubis: **x64** (`NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe`) 64-bitise Windowsi jaoks, **x86** (`NBMODES-IC8TEM-1.11.0-windows-x86-setup.exe`) 32-bitise Windowsi jaoks, sama tüüp, mis sul oli. Paigalda see vana versiooni peale: seaded ja logi jäävad alles.
+- **Kui sul on 1.9.0 või 1.10.0, pead 1.19.0 ühe korra käsitsi paigaldama.** Need versioonid ei näe uut uuenduspaketti (`.nbmpkg2`). Laadi paigaldusprogramm alla NBMODES-IC8TEM-i väljalasete lehelt GitHubis: **x64** (`NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe`) 64-bitise Windowsi jaoks, **x86** (`NBMODES-IC8TEM-1.19.0-windows-x86-setup.exe`) 32-bitise Windowsi jaoks, sama tüüp, mis sul oli. Paigalda see vana versiooni peale: seaded ja logi jäävad alles.
 - **Pärast seda on uuendused automaatsed ja kinnitusega**: NBMODES laadib uue versiooni ise alla ja kontrollib seda, siis küsib «**Install now?**» (kas paigaldada kohe?) ja paigaldab alles siis, kui jaam on jõude (vt «Automaatsed uuendused» peatükis **Kontrollitööriistad**).
 - Uus paketinimi kaitseb 32-bitise versiooni kasutajaid: varem võisid nad saada 64-bitise paketi ja NBMODES ei käivitunud enam.
 
@@ -258,7 +314,7 @@ Täname **NB2** filtrite (NR0V, LZ2HV, DL2FW) ja **ZAP**-i (K1JT ja WSJT Develop
 
 ## Paigaldamine
 
-1. Käivita paigaldusprogramm `NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe` (64-bitine Windows) või `…-windows-x86-setup.exe` (32-bitine Windows) ja järgi samme. NBMODES paigaldub WSJT-X-i ja JTDX-i kõrvale neid puutumata: kaustad, seaded ja logid on eraldi. Kui sul on 1.9.0 või 1.10.0, loe osa «Kuidas minna üle versioonile 1.11.0».
+1. Käivita paigaldusprogramm `NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe` (64-bitine Windows) või `…-windows-x86-setup.exe` (32-bitine Windows) ja järgi samme. NBMODES paigaldub WSJT-X-i ja JTDX-i kõrvale neid puutumata: kaustad, seaded ja logid on eraldi. Kui sul on 1.9.0 või 1.10.0, loe osa «Kuidas minna üle versioonile 1.11.0».
 2. Paigaldusprogramm ei sisalda SDRplay API-t ega ExtIO jaoks vajalikku Icomi DLL-i: vajadusel laadi need alla tootjate saitidelt.
 3. Esimesel käivitamisel töötab **automaatne vastuvõtutest**: see kontrollib heli, CAT-i, dekoodrit test-WAV-failidel, kaustu ja võrku ning kirjutab tulemuse üksikasjalikku logisse (read `COLLAUDO`). See ei saada kunagi.
 
@@ -544,7 +600,7 @@ Kaardil Filtrid **«Töötatud = kogu sagedusalade rühm»**: rühma ühel saged
 - **Tööriistad › Filtrid: DXCC, ruudud, kontinendid…**: kontinendid nuppudena, näidatavad või peidetavad DXCC-d ja ruudud, «ainult uued» ning nupp **peida minu kontinent** (võetud sinu kutsungist, nagu JTDX-is). Välja filtreeritud read jäävad faili ALL.TXT; **sulle mõeldud read pääsevad alati läbi**.
 - **Sõnumifiltrid** (nagu JTDX-is): peidavad vaba teksti, võistlus- ja telemeetriasõnumid.
 - **Ainult LoTW jaamad** ja **Peida jaamad, mis ei kasuta LoTW-d**.
-- **UDP-filtrid**: JTAlertile, GridTrackerile ja sarnastele lähevad ainult CQ-d ja sõnumid sulle, mitte kunagi ebakindlad dekodeeringud.
+- **UDP-filtrid** (vaikimisi väljas): JTAlertile, GridTrackerile ja sarnastele lähevad ainult CQ-d ja sõnumid sulle, mitte kunagi ebakindlad dekodeeringud. Alates versioonist 1.19.0 saadetakse ka teiste filtritega peidetud read.
 - **Bypass** (Sagedusala tegevuse päises): näitab hetkeks kõike; pole kunagi sees koos Filtrite ja CQ/73-ga.
 - **Highlight callsigns, grids and countries** (tõsta esile kutsungid, ruudud ja riigid) nagu JTDX-is: otsitavad read kaldkirjas suurtähtedega sinu värvis, midagi peitmata.
 - Kes sind kutsub, on igas vaates alati **punane** (punane taust, must tekst).
@@ -571,7 +627,7 @@ Liit- või mittestandardsete kutsungitega on Tx1 kohustuslik. Fox/Houndis otsust
 
 # Multi Answer
 
-**Multi Answer** (LZ2HV MSHV-st) vastab mitmele jaamale: üksteise järel või koos **samaaegsetes pesades**, nagu WSJT-X-i Fox. Lülita see sisse menüüga **Lisad › FT8/FT4 › Multi Answer** või **☰ › Automation › Multi Answer**; suvandid on menüüs **Multi Answer suvandid…**.
+**Multi Answer** (LZ2HV MSHV-st) vastab mitmele jaamale: üksteise järel või koos **samaaegsetes pesades**, nagu WSJT-X-i Fox. Lülita see sisse menüüga **Lisad › FT8/FT4 › Multi Answer** või **☰ › Automation › Multi Answer**; suvandid on menüüs **Multi Answer suvandid…**. Alates versioonist 1.19.0 on see NBMODES-i käivitumisel alati väljas.
 
 ## Järjekord
 
@@ -628,7 +684,7 @@ Jaht ja Multi Answer **ei tööta koos**: ühe sisselülitamine lülitab teise v
 
 - **T/R periood sagedusala järgi**: 2 m-l 30 s, 6 ja 4 m-l 15 s (reguleeritav). Lühisõnumid **Sh** on vaikimisi väljas. **F Tol** on vaikimisi maksimumil (500 Hz).
 - **Kõik pingid**: iga ping oma SNR-iga, nagu MSHV-s.
-- **MSK144 dekooderid** (*Dekodeeri › MSK144 dekooderid*): **Automaatne** (vaikimisi) kasutab kiiretel arvutitel WSJT-X-i ja MSHV-d koos ning aeglastel ainult MSHV-d (2 tuuma või vähem või WSJT-X dekooder üle 35% ajast: logis rida «Decoder MSK144»); valida saab ka WSJT-X + MSHV, ainult WSJT-X või ainult MSHV. Mõlemaga on read märgitud **(W)**, **(M)** või **(WM)**, kui mõlemad need leiavad. MSHV dB-väärtused teisendatakse WSJT-X skaalale.
+- **MSK144 dekooderid** (*Dekodeeri › MSK144 dekooderid*): **Automaatne** (vaikimisi) kasutab alati nii WSJT-X-i kui ka MSHV-d, ka aeglastel arvutitel; valida saab ka WSJT-X + MSHV, ainult WSJT-X või ainult MSHV. Mõlemaga on read märgitud **(W)**, **(M)** või **(WM)**, kui mõlemad need leiavad. MSHV dB-väärtused teisendatakse WSJT-X skaalale.
 - **WAV-failid**: valikuga «Salvesta dekodeeritud» üks lühike WAV iga dekodeeritud pingi kohta (0,5 s enne ja 1,5 s pärast), mitte kogu periood.
 - **ZAP ja NB2**: eemaldavad püsivad kandjad ja lühikesed impulsid pinge puutumata.
 - MS-režiimides **peab AGC olema väljas**: NBMODES küsib hüpikaknaga ja lülitab selle võimaluse korral CAT-i kaudu välja.
@@ -771,11 +827,11 @@ Alates versioonist 1.11.0 jälgib NBMODES oma akent. Kui see on **60 sekundit** 
 
 ## Automaatsed uuendused
 
-**Abi › Automaatsed uuendused…**: NBMODES kontrollib GitHubi umbes 90 sekundit pärast käivitamist, **kõige rohkem kord päevas** (kui viimane kontroll oli vähem kui 20 tundi tagasi, see ei kontrolli; **Kontrolli kohe** töötab alati), vaadates ainult ametlikke versioone. See laadib uue versiooni ise alla, kontrollib seda (SHA-256) ja küsib «**Install now?**» (kas paigaldada kohe?). Valikuga **Install now** (paigalda kohe) paigaldab see niipea, kui jaam on vähemalt 2 minutit jõude (TX puudub, Luba Tx ja Häälesta väljas, ükski dialoogiaken pole avatud), ja käivitub siis sama raadioga uuesti; valikuga **Hiljem** küsib see uuesti järgmisel käivitamisel. Enne paigaldamist teeb see varukoopia ja naaseb eelmisele versioonile, kui midagi läheb valesti. Varukoopia (kaust `.nbm-old`) kustutatakse uue versiooni esimesel õnnestunud käivitamisel; kui uus versioon ei käivitu, paigalda eelmine uuesti väljalasete lehelt. Saatmist ei katkestata kunagi. GitHubi tokenit pole vaja. Versioonilt 1.9.0 või 1.10.0 paigalda 1.11.0 üks kord käsitsi (vt «Kuidas minna üle versioonile 1.11.0»). Suvandi nimi on **Check, download and verify by itself, then ask before installing** (kontrolli, laadi alla ja kinnita ise, siis küsi enne paigaldamist; vaikimisi sees).
+**Abi › Automaatsed uuendused…** (ainult Windows): NBMODES kontrollib GitHubi umbes 90 sekundit pärast **iga käivitamist** ja seejärel, kuni see on avatud, **iga 24 tunni järel**; kui GitHub ei vasta, proovib see tunni aja pärast uuesti. **Kontrolli kohe** töötab alati. Vaadatakse ainult ametlikke versioone. See laadib uue versiooni ise alla, kontrollib seda (SHA-256) ja küsib «**Install now?**» (kas paigaldada kohe?). Valikuga **Install now** (paigalda kohe) NBMODES sulgub ja käivitub **kohe** sama raadioga uuesti, kui jaam on jõude. Kui sa parajasti saadad, Luba Tx on sees või mõni muu aken on avatud, ütleb teade, mida teha; kui sa midagi ei tee, algab uuendus ise, kui jaam, hiir ja klaviatuur on olnud 2 minutit jõude. Valikuga **Hiljem** küsib see uuesti järgmisel käivitamisel. Enne paigaldamist teeb see varukoopia ja naaseb eelmisele versioonile, kui midagi läheb valesti. Varukoopia (kaust `.nbm-old`) kustutatakse uue versiooni esimesel õnnestunud käivitamisel; kui uus versioon ei käivitu, paigalda eelmine uuesti väljalasete lehelt. Saatmist ei katkestata kunagi. GitHubi tokenit pole vaja. Versioonilt 1.9.0 või 1.10.0 paigalda 1.19.0 üks kord käsitsi (vt «Kuidas minna üle versioonile 1.11.0»). Suvandi nimi on **Check, download and verify by itself, then ask before installing** (kontrolli, laadi alla ja kinnita ise, siis küsi enne paigaldamist; vaikimisi sees).
 
 ## Salvestatud failid
 
-«Eemalda salvestatud failid 30 päeva järel» ja «Säilita salvestatud WAV-failid» kustutavad ainult faile, millele programm on ise nime andnud, mitte kunagi teisi kaustas olevaid faile.
+«Eemalda salvestatud failid 30 päeva järel» ja «Säilita salvestatud WAV-failid» kustutavad ainult faile, millele programm on ise nime andnud, mitte kunagi teisi kaustas olevaid faile. Alates versioonist 1.19.0 võtavad salvestatud WAV-failid kõige rohkem 5 GB või sinu valitud mahu (**Fail › Salvesta › Salvestatud WAV-failide suurim maht**).
 
 ## FT8 dekooderite võrdlustest
 
@@ -812,7 +868,7 @@ beta8 läbimised on olemas ainult ühelõimelise dekoodriga; SD, BP+OSD ja FT8S 
 | Teine NBMODES ei saa saata («ainult kuulamine») | Teine NBMODES juhib sama raadiot: sulge see ja käivita see NBMODES uuesti |
 | Raadio ei vasta, punane kast 45 s järel | Ühenda raadio USB-kaabel mõneks sekundiks lahti (või lülita raadio välja ja sisse): NBMODES ühendub ise uuesti |
 | Programm sulgub või hangub | Kui see on 60 s külmunud, valmistab aken «NBMODES is not responding» (NBMODES ei vasta) töölauale zip-faili: saada see IC8TEM-ile. Muidu *Abi › Teata probleemist…* ja saada zip |
-| Uuendusi ei tule (1.9.0 või 1.10.0) | Paigalda 1.11.0 üks kord käsitsi GitHubist saadud x64 või x86 paigaldusprogrammiga |
+| Uuendusi ei tule (1.9.0 või 1.10.0) | Paigalda 1.19.0 üks kord käsitsi GitHubist saadud x64 või x86 paigaldusprogrammiga |
 
 # Kasulikud kiirklahvid
 

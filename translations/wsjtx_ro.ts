@@ -3525,6 +3525,10 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
         <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
         <translation>După atâtea minute fără mouse sau tastatură în NBMODES, QSO-ul în curs este încheiat (în cel mult câteva minute), apoi emisia se oprește până apeși Activează Tx. Se aplică și la Multi Answer, Vânează, Wait and Pounce și CQ automat. Contează doar ferestrele NBMODES: folosirea altor programe pe acest PC sau comenzile de la JTAlert și GridTracker nu contează. Nu se folosește în WSPR și FST4W. Watchdog Tx funcționează ca înainte (niciodată = oprit, implicit).</translation>
     </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Al doilea decodor FSK441 (N), activat implicit. Rulează după MSHV pe același audio și caută ping-uri doar pe cele 4 tonuri, cu zgomotul celei mai liniștite secunde a perioadei; clicurile de bandă largă sunt eliminate. CPU: circa 20 ms pe perioadă de 30 s pe un PC recent, de câteva ori mai mult pe unul vechi. Liniile găsite doar de el sunt marcate (N): sunt afișate și înregistrate. Ele avansează auto-secvența doar când linia este un mesaj întreg de la DX pentru tine, cu ambele indicative corecte.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23175,6 +23179,58 @@ Dacă versiunea greșită este deja online, ștergeți-o întâi manual pe site:
         <source>Enable Tx</source>
         <translation>Activează Tx</translation>
     </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteor scatter: încearcă ping-urile puternice necitite în celelalte moduri</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>Dezactivat implicit. Un ping puternic pe care niciun decodor nu l-a citit este încercat din nou în celelalte moduri meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M). Se afișează doar liniile cu două indicative, sau cu CQ și unul; ele nu avansează niciodată secvența</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>Ping puternic de la %1 citit în %2: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 este prea greu pentru acest PC (%1 ms din %2): F Tol este la %3 Hz, încearcă %4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP și NB2 și în FSK441</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>Dezactivat implicit. Când este activat, ZAP și NB2 (dacă sunt pornite) curăță și sunetul decodoarelor FSK441, la sfârșitul perioadei și la clic.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>omise, fără bandă și frecvență: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Linii alternate în Activitate pe bandă</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>Dimensiunea textului decodărilor: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>Dimensiunea textului decodărilor ca în Setări</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>pare %1 · impare %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>Perioade Q65 însumate până acum pentru mediere, secvența pară și impară. „Șterge media” reîncepe de la zero.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>Fereastra Lunii cu %1 se termină în %2 min.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30150,7 +30206,7 @@ Fișierul deteriorat este păstrat ca:
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
         <source>State</source>
-        <translation>Stat</translation>
+        <translation>Stare</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
@@ -32514,6 +32570,50 @@ Statele deja în log nu se schimbă. Se păstrează o copie a logului.</translat
         <source>Not sent (%1)</source>
         <translation>Netrimise (%1)</translation>
     </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>Statele SUA pe benzi…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>Statele SUA pe benzi</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>Lucrate: %1 din 50 · confirmate: %2 din 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Toate</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>C</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>L</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>Confirmat (LoTW sau card QSL)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>Lucrat, încă neconfirmat</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>Lucrate / confirmate</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>L = lucrat, C = confirmat prin LoTW sau card QSL. DC contează ca Maryland, ca în diploma WAS a ARRL.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>QSO-uri cu stații din SUA fără un stat sigur: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33554,6 +33654,30 @@ Separat: merg doar într-un fișier ADIF propriu, unul pe sesiune Multi Answer (
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>Ultimele %1 ping-uri pe care niciun decodor nu le-a citit, cu sunetul lor: alege unul pentru a-l citi din nou cu modul și setările de acum. Răspunsul apare în Activitate pe bandă și aici; nu avansează niciodată secvența.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>Necitite: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>nimic citit</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: puterea minimă a ping-ului peste zgomot pentru decodare („S dB” în MSHV: MSHV folosește +1 dB, NBMODES -1 dB). Scade-o (până la -2 dB) pentru ping-uri slabe: se decodează mai multe ping-uri, dar și mai multe linii false (afișate în gri cu ? sau ⚠, nu comandă auto-secvența). Crește-o dacă zgomotul dă prea multe linii. Auto (sub -2 dB): -1 dB cu zgomot constant, crește singură în perioadele în care zgomotul urcă și coboară</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Al doilea decodor FSK441 (N), activat implicit. Rulează după MSHV pe același audio și caută ping-uri doar pe cele 4 tonuri, cu zgomotul celei mai liniștite secunde a perioadei; clicurile de bandă largă sunt eliminate. CPU: circa 20 ms pe perioadă de 30 s pe un PC recent, de câteva ori mai mult pe unul vechi. Liniile găsite doar de el sunt marcate (N): sunt afișate și înregistrate. Ele avansează auto-secvența doar când linia este un mesaj întreg de la DX pentru tine, cu ambele indicative corecte.</translation>
     </message>
 </context>
 <context>
@@ -35245,6 +35369,42 @@ Radioul se reconectează când apeși OK: verifică PTT-ul înainte de a transmi
         <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
         <source>Message filters</source>
         <translation>Filtre de mesaje</translation>
+    </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>Configurații ca profiluri…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>apasă „Configurații ca profiluri…” pentru a le alege</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>Configurații WSJT-X ca profiluri complete</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>Bifează configurațiile dorite: fiecare devine un profil complet NBMODES, cu propriul radio, audio, indicativ, UDP, mod și frecvență. Culorile, filtrele și tot restul se copiază din profilul în uz, care nu se schimbă.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>Configurație</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>în uz în WSJT-X</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>Creează profilurile</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>Profiluri noi: %1.
+
+Alege-le din meniul de profiluri (☰ › Profiluri). Prima dată, verifică radioul și PTT-ul în Setări înainte de a transmite.</translation>
     </message>
 </context>
 <context>
@@ -37659,6 +37819,22 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
         <translation>QSO-urile refuzate de QRZ, Club Log, eQSL sau LoTW, cu motivul. Le puteți trimite din nou.</translation>
+    </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>Încearcă din nou un ping puternic necitit în celelalte moduri meteor scatter.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>Folosește ZAP și NB2 și înainte de decodarea FSK441.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>O linie din două pe un fundal puțin diferit, pentru a urmări cu privirea liniile lungi. Culorile decodărilor rămân deasupra.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>Ctrl și rotița mouse-ului peste decodări măresc sau micșorează textul; această opțiune readuce dimensiunea aleasă în Setări.</translation>
     </message>
 </context>
 <context>
@@ -42614,44 +42790,44 @@ Sufixul meu = %O   Sufixul lui = %H   Cifră de separare + sufixul meu = %SO   C
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>Sateliți: QO-100 este acum o bandă ca celelalte, în duplex integral dacă radioul poate. Bandă nouă RS-44 în FT4 cu Doppler automat (CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: decodoarele WSJT-X și MSHV lucrează acum împreună pe fiecare ping, cu ajutorul celor două indicative cunoscute.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>Două tipuri de profil: cele ușoare, ca înainte, și cele complete, care schimbă și radioul, audio și toate setările (IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 și FT4: mai multe semnale slabe. Liniile la limită sunt gri, cu „?”, și nu pornesc niciun răspuns automat. Rapoartele în dB din FT8 sunt acum ca în WSJT-X.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>Schimbă stația din mers în FT8: clicul tău pleacă în eter imediat, fără limita de 4,5 secunde. Cu Multi Answer activ, stația pe care dai clic vine prima (IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>Gardian PTT pe Windows: dacă NBMODES se blochează și se închide în timp ce transmite, un mic program separat readuce radioul pe recepție.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>Jurnal: QSO-urile Multi Answer pot fi salvate fără fereastra Înregistrează QSO, și într-un fișier ADIF separat (DK5EW). NBMODES poate citi jurnalul altui program ca să știe pe cine ai lucrat deja (IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>Transmisia se poate opri singură când nimeni nu a atins PC-ul timp de câte minute alegi tu (dezactivat implicit). Multi Answer este întotdeauna oprit la pornire.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>Radio sau audio fără răspuns: Monitor pornește oricum, placa de sunet repornește singură și notificările se văd în orice vizualizare (IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>Dacă decodorul nu repornește, NBMODES rămâne deschis, oprește transmisia și încearcă din nou. În MSK144 poți transmite în continuare.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>În orice vizualizare: butonul Șterge DX, Tx1 sărit rămâne sărit, liniile RX și TX ale cascadei cum îți plac (CE3SX). F1 deschide manualul NBMODES, cu căutare de text.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>Meniul este mereu la vedere (IK0NHT). Stațiile deja din jurnal sunt tăiate cu o linie în fiecare mesaj (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO și IC-7610 și pentru MAP65 și QMAP. Q65: rapoartele corectate și ascultare în mai multe ferestre înguste simultan (DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>Avertismentul „te cheamă” rămâne pe ecran cât timp te cheamă cineva (IZ0BTV). Două teme noi cu contrast ridicat. Ctrl și rotița mouse-ului schimbă dimensiunea decodărilor.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: corectate cauzele găsite pentru închiderea de la sine a NBMODES (DV6YDG, IK0LYL). Dacă se mai întâmplă, trimite-ne raportul macOS.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ și Club Log: fără rețea QSO-urile așteaptă și pleacă singure. „Netrimise”, în fereastra Jurnal, arată care lipsesc și de ce.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>Mai ușor: decodoarele MSHV folosesc cu circa 30% mai puțin CPU cu aceleași decodări, iar Decodium pornește doar când e nevoie.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>Fișiere WAV salvate: cel mult 5 GB, sau cât alegi tu. Prima dată ești avertizat cu trei zile înainte de orice ștergere.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>Fișierele WAV salvate se șterg acum cu adevărat după 7 zile. Ca să le păstrezi: ☰ › Fișier › Salvare › Păstrează fișierele WAV salvate › Mereu.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>La închiderea NBMODES în timpul unui QSO poți alege „Închide la sfârșitul QSO-ului”.</translation>
     </message>
 </context>
 <context>

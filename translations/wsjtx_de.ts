@@ -3504,6 +3504,10 @@ Nie während einer Aussendung, nach einem CAT-Fehler oder Absturz, oder wenn NBM
         <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
         <translation>Nach so vielen Minuten ohne Maus oder Tastatur in NBMODES wird das laufende QSO beendet (höchstens innerhalb weniger Minuten), danach bleibt das Senden gestoppt, bis Sie Tx aktivieren drücken. Das gilt auch für Multi Answer, Jagd, Wait and Pounce und automatisches CQ. Nur die Fenster von NBMODES zählen: die Nutzung anderer Programme auf diesem PC oder Befehle von JTAlert und GridTracker zählen nicht. Wird in WSPR und FST4W nicht verwendet. Der Tx-Watchdog arbeitet wie bisher (nie = aus, Standard).</translation>
     </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Zweiter FSK441-Decoder (N), standardmäßig ein. Er läuft nach MSHV mit demselben Audio und sucht Pings nur auf den 4 Tönen, mit dem Rauschen der ruhigsten Sekunde der Periode; Breitband-Klicks werden verworfen. CPU: etwa 20 ms pro 30-s-Periode auf einem aktuellen PC, auf einem alten einige Male mehr. Nur von ihm gefundene Zeilen sind mit (N) markiert: Sie werden angezeigt und protokolliert. Sie schalten die Auto-Sequenz nur dann weiter, wenn die Zeile eine vollständige Nachricht des DX an Sie ist und beide Rufzeichen stimmen.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23736,6 +23740,62 @@ Ist die falsche Fassung schon online, löschen Sie sie zuerst von Hand auf der W
         <source>Enable Tx</source>
         <translation>Tx aktivieren</translation>
     </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteorscatter: starke, nicht gelesene Pings in den anderen Modi versuchen</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>Standardmäßig aus. Ein starker Ping, den kein Decoder gelesen hat, wird in den anderen Meteorscatter-Modi (MSK144, FSK441, JTMS, ISCAT, JT6M) noch einmal versucht. Angezeigt werden nur Zeilen mit zwei Rufzeichen oder mit CQ und einem Rufzeichen; sie schalten die Sequenz nie weiter</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>Starker Ping um %1 in %2 gelesen: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 belastet diesen PC zu stark (%1 ms von %2): F Tol steht auf %3 Hz, versuchen Sie %4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP und NB2 auch in FSK441</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>Standardmäßig aus. Wenn eingeschaltet, reinigen ZAP und NB2 (sofern sie an sind) auch das Audio der FSK441-Decoder, am Ende der Periode und bei einem Klick.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>übersprungen, ohne Band und ohne Frequenz: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Abwechselnd getönte Zeilen in der Bandaktivität</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>Textgröße der Dekodierungen: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>Textgröße der Dekodierungen wie in den Einstellungen</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>gerade %1 · ungerade %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>Bisher für die Mittelung summierte Q65-Perioden, gerade und ungerade Sequenz. „Mittelwert löschen“ beginnt wieder bei null.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>Das Mondfenster mit %1 endet in %2 Min.</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>Neues in NBMODES-IC8TEM %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30948,7 +31008,7 @@ Die beschädigte Datei wurde aufbewahrt als:
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
         <source>State</source>
-        <translation>Zustand</translation>
+        <translation>Status</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
@@ -33321,6 +33381,50 @@ Bereits eingetragene Staaten werden nicht geändert. Eine Kopie des Logs bleibt 
         <source>Not sent (%1)</source>
         <translation>Nicht gesendet (%1)</translation>
     </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>US-Bundesstaaten nach Band…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>US-Bundesstaaten nach Band</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>Gearbeitet: %1 von 50 · bestätigt: %2 von 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>B</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>G</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>Bestätigt (LoTW oder QSL-Karte)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>Gearbeitet, noch nicht bestätigt</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>Gearbeitet / bestätigt</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>G = gearbeitet, B = bestätigt durch LoTW oder QSL-Karte. DC zählt als Maryland, wie beim WAS-Diplom der ARRL.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>QSOs mit US-Stationen ohne sicheren Bundesstaat: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -34358,6 +34462,30 @@ Getrennt: Sie gehen nur in eine eigene ADIF-Datei, eine pro Multi-Answer-Sitzung
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>Die letzten %1 Pings, die kein Decoder gelesen hat, mit ihrem Audio: Wählen Sie einen aus, um ihn mit dem jetzigen Modus und den jetzigen Einstellungen noch einmal zu lesen. Das Ergebnis erscheint in der Bandaktivität und hier; es schaltet die Sequenz nie weiter.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>Nicht gelesen: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>nichts gelesen</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: minimale Ping-Stärke über dem Rauschen für die Dekodierung (MSHV «S dB»: MSHV verwendet +1 dB, NBMODES -1 dB). Senken (bis -2 dB) für schwache Pings: Es werden mehr Pings dekodiert, aber auch mehr falsche Zeilen (grau mit ? oder ⚠ angezeigt, sie steuern die Auto-Sequenz nicht). Erhöhen, wenn das Rauschen zu viele Zeilen erzeugt. Auto (unter -2 dB): -1 dB bei gleichmäßigem Rauschen, steigt von selbst in den Perioden, in denen das Rauschen schwankt</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Zweiter FSK441-Decoder (N), standardmäßig ein. Er läuft nach MSHV mit demselben Audio und sucht Pings nur auf den 4 Tönen, mit dem Rauschen der ruhigsten Sekunde der Periode; Breitband-Klicks werden verworfen. CPU: etwa 20 ms pro 30-s-Periode auf einem aktuellen PC, auf einem alten einige Male mehr. Nur von ihm gefundene Zeilen sind mit (N) markiert: Sie werden angezeigt und protokolliert. Sie schalten die Auto-Sequenz nur dann weiter, wenn die Zeile eine vollständige Nachricht des DX an Sie ist und beide Rufzeichen stimmen.</translation>
     </message>
 </context>
 <context>
@@ -36042,6 +36170,42 @@ Das Funkgerät wird beim Drücken von OK neu verbunden: vor dem Senden die PTT p
     <message>
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (NBMODES startet MSK144 immer mit %2 Hz)</translation>
+    </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>Konfigurationen als Profile…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>zum Auswählen „Konfigurationen als Profile…“ drücken</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>WSJT-X-Konfigurationen als vollständige Profile</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>Haken Sie die gewünschten Konfigurationen an: Jede wird ein vollständiges NBMODES-Profil mit eigenem Funkgerät, Audio, Rufzeichen, UDP, Modus und eigener Frequenz. Farben, Filter und alles Übrige werden aus dem verwendeten Profil kopiert, das sich nicht ändert.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>Konfiguration</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>in WSJT-X in Gebrauch</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>Profile anlegen</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>Neue Profile: %1.
+
+Wählen Sie sie im Profilmenü (☰ › Profile). Prüfen Sie beim ersten Mal Funkgerät und PTT in den Einstellungen, bevor Sie senden.</translation>
     </message>
 </context>
 <context>
@@ -41576,6 +41740,22 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
         <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
         <translation>Die von QRZ, Club Log, eQSL oder LoTW abgelehnten QSOs mit dem Grund. Sie können sie erneut senden.</translation>
     </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>Versucht einen starken, nicht gelesenen Ping noch einmal in den anderen Meteorscatter-Modi.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>Verwendet ZAP und NB2 auch vor dem Dekodieren von FSK441.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>Jede zweite Zeile auf einem leicht anderen Hintergrund, damit das Auge langen Zeilen besser folgt. Die Farben der Dekodierungen bleiben darüber.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>Strg und Mausrad über den Dekodierungen machen den Text größer oder kleiner; dieser Eintrag stellt die in den Einstellungen gewählte Größe wieder her.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43307,44 +43487,44 @@ Importieren: Ihre QSOs werden einmalig ohne Duplikate ins NBMODES-Log kopiert.</
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>Satelliten: QO-100 ist jetzt ein Band wie die anderen, in Vollduplex, wenn das Funkgerät es kann. Neues Band RS-44 in FT4 mit automatischem Doppler (CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: Die Decoder von WSJT-X und MSHV arbeiten jetzt bei jedem Ping zusammen, mit Hilfe der beiden bekannten Rufzeichen.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>Zwei Arten von Profilen: die leichten, wie bisher, und die vollständigen, die auch Funkgerät, Audio und alle Einstellungen wechseln (IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 und FT4: mehr schwache Signale. Zeilen an der Grenze sind grau mit „?“ und lösen keine automatische Antwort aus. FT8-Rapporte in dB sind jetzt wie die von WSJT-X.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>Stationswechsel im Flug in FT8: Ihr Klick geht sofort auf Sendung, ohne die 4,5-Sekunden-Grenze. Bei eingeschaltetem Multi Answer kommt die angeklickte Station zuerst (IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>PTT-Wächter unter Windows: Stürzt NBMODES beim Senden ab, schaltet ein kleines eigenes Programm das Funkgerät zurück auf Empfang.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>Log: Multi-Answer-QSOs können ohne das Fenster QSO loggen gespeichert werden, auch in einer separaten ADIF-Datei (DK5EW). NBMODES kann das Log eines anderen Programms lesen, um zu wissen, wen Sie schon gearbeitet haben (IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>Das Senden kann von selbst stoppen, wenn so viele Minuten, wie Sie wählen, niemand den PC bedient hat (standardmäßig aus). Multi Answer ist beim Start immer aus.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>Funkgerät oder Audio antworten nicht: Monitor schaltet sich trotzdem ein, die Soundkarte startet selbst neu und die Hinweise sind in jeder Ansicht zu sehen (IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>Startet der Decoder nicht neu, bleibt NBMODES offen, beendet das Senden und versucht es erneut. In MSK144 können Sie weiter senden.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>In jeder Ansicht: Taste DX löschen, übersprungenes Tx1 bleibt übersprungen, RX- und TX-Linien des Wasserfalls wie Sie sie möchten (CE3SX). F1 öffnet das NBMODES-Handbuch mit Textsuche.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>Das Menü ist immer sichtbar (IK0NHT). Bereits geloggte Stationen sind in jeder Nachricht durchgestrichen (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO und IC-7610 auch für MAP65 und QMAP. Q65: Rapporte in dB korrigiert und Hören in mehreren schmalen Fenstern gleichzeitig (DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>Die Warnung „ruft Sie“ bleibt auf dem Bildschirm, solange Sie jemand ruft (IZ0BTV). Zwei neue Designs mit hohem Kontrast. Strg und Mausrad ändern die Größe der Dekodierungen.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: Die gefundenen Ursachen für das Selbstbeenden von NBMODES sind behoben (DV6YDG, IK0LYL). Wenn es weiterhin passiert, schicken Sie uns den macOS-Bericht.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ und Club Log: Ohne Netz warten die QSOs und gehen später von selbst hinaus. „Nicht gesendet“ im Log-Fenster sagt, welche fehlen und warum.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>Leichter: Die MSHV-Decoder brauchen bei gleichen Dekodierungen etwa 30% weniger CPU, und Decodium startet nur bei Bedarf.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>Gespeicherte WAV-Dateien: höchstens 5 GB oder so viel, wie Sie wählen. Beim ersten Mal werden Sie drei Tage vor dem Löschen gewarnt.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>Gespeicherte WAV-Dateien werden jetzt wirklich nach 7 Tagen gelöscht. Zum Behalten: ☰ › Datei › Speichern › Gespeicherte WAV-Dateien behalten › Für immer.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>NBMODES während eines QSOs schließen: Sie können „Am QSO-Ende schließen“ wählen.</translation>
     </message>
 </context>
 <context>

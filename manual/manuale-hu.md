@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Felhasználói kézikönyv"
-subtitle: "1.18.0-s verzió · 2026. december"
+subtitle: "1.19.0-s verzió · 2027. január"
 lang: hu
 toc-title: "Tartalom"
 ---
@@ -26,17 +26,68 @@ Ez a kézikönyv a programon belül is megnyílik: a **Súgó › NBMODES kézik
 
 > **A nevekről.** Ebben a kézikönyvben a parancsok úgy szerepelnek, ahogy magyarul megjelennek: *Menü › Almenü › Menüpont*. Más nyelven a nevek változnak, de a helyük ugyanaz marad. Az 1.11.0 óta minden nézetben egyetlen menü van, a **☰** (**Ctrl+Shift+M**-mel is): a *Fájl › …* jelentése *☰ › Fájl › …*.
 
+# Újdonságok az 1.19.0-s verzióban
+
+## Dekódolás
+
+- **MSK144:** az MSHV dekódere most MSK144-ben is dolgozik, a WSJT-X-é mellett. További újdonság: segítség a két ismert hívójelből («a2» jel), a gyenge jel keresése az erős alatt, és mélyebb hibajavítás. Mindez hozzáadódik ahhoz, amit a program eddig is dekódolt.
+- **FSK441:** egy teljes «(N)» sor a két helyes hívójellel továbbviszi a QSO-t. A semmi felismerhetőt nem tartalmazó sorok szürkék. A **Nem olvasott: N** megőrzi az utolsó 20 el nem olvasott pinget: egy kattintással újra próbálhatod.
+- **FT8, több gyenge jel:** több menet a késői fázisban, a nehezebbek csak gyors PC-ken. A határeset jelek szürkék, «?» jellel: nem indítanak automatikus választ, és nem mennek a PSK Reporterre.
+- **FT8, a WSJT-X-ével egyező dB:** az erős állomásoknak küldött riportok magasabbak, mint korábban.
+- **FT4:** eggyel több menet a gyenge jelekhez, és kevesebb munka a PC-nek. Az érzékeny motor mindig be van kapcsolva, nincs mit választani.
+- **QO-100 és műholdak:** bekapcsolt **Drift helyreállítás** mellett a program 144 MHz-től felfelé visszanyeri a frekvenciában elcsúszó FT8 jeleket. Alapból kikapcsolva, csak gyors PC-khez.
+- **Q65:** látszik, hány periódus átlagolódik. EME-ben figyelmeztetés jön 10, 3 és 1 perccel a közös Hold-ablak vége előtt.
+- **Mennyire biztos egy sor:** vidd az egeret egy FT8 vagy FT4 sor fölé, és a buboréksúgó kiírja: «biztos», «jó» vagy «határeset».
+
+## Az adás biztonsága
+
+- **PTT-őr** (Windows): egy kis külön program elengedi a PTT-t, ha az NBMODES összeomlik vagy erőszakkal bezárják.
+- **TX operátor nélkül:** az általad választott számú perc után leáll. Alapból kikapcsolva, a Beállítások › Általános lapon.
+- **Nem újrainduló dekóder:** az NBMODES nyitva marad, leállítja a TX-et, és 5, 15, majd 60 másodperc múlva újra próbálkozik. MSK144-ben tovább adhatsz.
+- A **Multi Answer** mindig ki van kapcsolva, amikor az NBMODES elindul.
+- **Bezárás QSO közben:** választhatod a **Bezárás a QSO végén** lehetőséget.
+- **Hound:** a hívás percei a Beállításokban adhatók meg.
+
+## Ablakok
+
+- **Mindig látható menü** (IK0NHT, Pierluigi): az a jelölőnégyzet, amely elrejtette, megszűnt.
+- **A már dolgozott állomások minden üzenetben áthúzva** (IZ8EDJ, Oreste), nem csak CQ-ban és 73-ban.
+- **«Hív téged» figyelmeztetés** (IZ0BTV, Simone): a «CQ: nincs» beállításnál a képernyőn marad, amíg valaki hív. Ha több figyelmeztetés van, felváltva látszanak.
+- **Két nagy kontrasztú téma**, fekete és fehér, és jobban olvasható sötét témák.
+- **A Ctrl és az egérgörgő** a dekódolások méretét változtatja. A váltakozó sorárnyékolás a Nézet menüben van.
+- **Kettős vétel** (IK0NHT): az «[S]» azokat a sorokat jelöli, amelyeket csak az SDR hallott. A szélessávú vétel a 160 és a 80 méterre is kiterjed.
+
+## Napló, hálózat és fájlok
+
+- **eQSL, QRZ és Club Log:** hálózat nélkül a QSO-k várnak, majd maguktól elmennek. A Napló ablakban az **El nem küldött** megmondja, melyek hiányoznak és miért. Javítás után az NBMODES megkérdezi, újraküldje-e a QSO-t.
+- **Az eQSL jelszó** a rendszer kulcstartójában van, már nem olvasható szövegként. Ha visszatérsz egy régebbi verzióra, újra be kell írnod.
+- **USA-államok sávonként:** táblázat a dolgozott és a visszaigazolt államokról, a Napló ablak menüjében.
+- **A JTAlert és a GridTracker** a szűrők által elrejtett sorokat is megkapja. Más program már nem tudja bezárni az NBMODES-t.
+- **KiwiSDR:** amit hall, az már nem megy a PSK Reporterre és a LiveCQ-ra.
+- **Mentett WAV fájlok:** legfeljebb 5 GB, vagy az általad választott méret. Első alkalommal három nappal a törlés előtt figyelmeztetés jön.
+- **Az utolsó 10 perc hangja** újra dekódolható. Alapból kikapcsolva.
+- **Sérült beállítások:** az NBMODES magától visszaállítja egy korábbi nap másolatát, és szól róla.
+- **A WSJT-X konfigurációi** teljes profilként importálhatók.
+
+## Könnyedebb
+
+- Az MSHV motorjai 71-78 MB-tal kevesebb memóriát foglalnak, és a program naplója sokkal ritkábban íródik a lemezre.
+
+Ezeket a funkciókat PC-n teszteltük, adásban még nem. Ha használod őket, kérjük, írd meg, hogyan sikerült.
+
 # Újdonságok az 1.18.0-s verzióban
 
 ## QSO-k és dekódolás
 
-- **Multi Answer, kikapcsolva maradó TX** (IZ0BTV, Simone): három esetben az NBMODES most magától visszatér a CQ-hoz. A napló leírja, miért kapcsolt ki a TX.
+- **Multi Answer, kikapcsolva maradó TX** (IZ0BTV, Simone): az NBMODES most magától visszatér a CQ-hoz, akkor is, ha a másik állomás nem veszi az RR73-adat, és megismétli a riportot. A napló leírja, miért kapcsolt ki a TX. Az RR73 azonnal újra kimegy, kikapcsolt «CQ:» mellett is.
 - **Multi Answer több slottal** (IW0QOX, Andrea): azok az állomások, amelyek már lezárták a QSO-t, 73-at kapnak, nem újabb RR73-at.
 - **Kétes lokátor:** FT8 és FT4 módban egy «⚠» jel mutatja azt a lokátort, amely messze van a hívójel országától. A sor megmarad, de nem számít új négyzetnek.
+- **Hívójel és lokátor CQ nélkül** (IZ7NLJ, Fabio): az «IZ0DZX JN61» már nem Japánként jelenik meg; az ország a hívójelé.
+- **Dupla kattintás egy összetett hívójel 73-jára** (IZ7NLJ): egy «IU5SEY/7 \<E21EIC\> 73» sornál most az E21EIC-et hívja. Korábban az előző DX maradt, és az kapta a 73-at.
 - **MSK144:** még egy próbálkozás azoknál a pingeknél, ahol a jel fázisa elmozdul. A korábbi dekódert egészíti ki, anélkül hogy megváltoztatná.
+- **FSK441, második dekóder (N):** most alapból bekapcsolva, és egyszer a frissítőknél is bekapcsol. Ha kikapcsolod, kikapcsolva marad.
 - **FT8, kevesebb hibás riport:** eltűntek azok, amelyeket a dekóder az előző periódusból hozott át.
 - **Hound figyelmeztetés:** üzenet szól, ha a Hound vagy a SuperHound be van kapcsolva a szokásos FT8 hívófrekvencián.
-- **Hívójel és lokátor CQ nélkül** (IZ7NLJ, Fabio): az «IZ0DZX JN61» már nem Japánként jelenik meg; az ország a hívójelé.
 
 ## Ablakok
 
@@ -47,6 +98,9 @@ Ez a kézikönyv a programon belül is megnyílik: a **Súgó › NBMODES kézik
 - **Szín minden sorban** (IK3BNO, Emiliano): alapból bekapcsolva, és egyszer a frissítőknél is.
 - **Vízesés felül lévő skálával** (IC8AIK, Mario): választható, a spektrum vonalak és idő gombjában.
 - **Sötét témák:** a «már dolgozott» zöldje sötétebb, a szöveg olvasható.
+- **Kisebb hívójelek a < > között** (IZ7NLJ): választható a Nézet menüben, alapból kikapcsolva. A hosszú sorok kevesebb helyet foglalnak, és az ország jobban olvasható.
+- **Frekvenciák listája** (IZ7NLJ): a Beállítások › Általános lapon megadhatod a betűtípusát és az igazítását. A Frekvenciák lapon három belső fül, valamint Sáv és Mód szűrő van, és 1024x768-on is olvasható.
+- **JTDX nézet** (IZ7NLJ): a két dekódolási ablak közötti elválasztó tovább húzható jobbra.
 
 ## Rádió és SDR
 
@@ -55,8 +109,8 @@ Ez a kézikönyv a programon belül is megnyílik: a **Súgó › NBMODES kézik
 - **KiwiSDR és hálózati SDR-ek:** illeszd be a weboldal címét; a legutóbb használt és a kedvenc vevők megmaradnak.
 - **MAP65 és QMAP több vevővel:** RTL-SDR, Airspy, HackRF, SoapySDR és HPSDR, két antennával is. A Linrad a korábbiak szerint működik. Akkor is követik a rádiót, ha az SDR annak KF kimenetén van.
 - **Széles sáv füleken** (IK0NHT): HF és 50 MHz, VHF transzverterrel, MAP65 és QMAP, mindegyik a saját csatornáival.
-- **MSKMAP, kísérleti:** külön program, amely az SDR teljes szélességében dekódolja az MSK144-et.
-- **Profilok** (DK5EW): a hívójel és a lokátor már ki van töltve, és egy gomb elkészíti a profilt egy másik rádióhoz.
+- **MSKMAP, kísérleti:** külön program, amely az SDR teljes szélességében dekódolja az MSK144-et. Kattints duplán egy állomásra, és az NBMODES odahangol, a hívójelet kitöltve; a TX-et te kapcsolod be.
+- **Profilok** (DK5EW): a hívójel és a lokátor már ki van töltve, és egy gomb elkészíti a profilt egy másik rádióhoz. Az **Átalakítás egy rádió profiljává…** saját rádiót és hangot ad annak a profilnak, amely csak a hívójelet cserélte.
 
 ## Hálózat és napló
 
@@ -64,7 +118,9 @@ Ez a kézikönyv a programon belül is megnyílik: a **Súgó › NBMODES kézik
 - **DX cluster** (IC8FAX): választható betűtípus, beállítások ugyanabban az ablakban, minden QSO automatikus spotja (alapból kikapcsolva).
 - **LoTW** (DD0VF, Steffen): tetszőleges záródátum, és a lehetőségek a Szűrőkből is megnyílnak.
 - **QRZ és Club Log** (IU8MHG, Gianni): a kulccsal együtt másolt szóközök törlődnek, és a kulcs a menüből újra beírható.
-- **QSO-k importálása Log4OM-ból és CQRLOG-ból:** a frekvencia, a nap és az idő helyes. Ha már importált CQRLOG-ból vagy más SQLite naplóból, az új importálás előtt törölje azokat a QSO-kat, különben kétszer szerepelnek.
+- **QSO-k importálása Log4OM-ból és CQRLOG-ból:** a frekvencia, a nap és az idő helyes. Ha már importáltál CQRLOG-ból vagy más SQLite naplóból, az új importálás előtt töröld azokat a QSO-kat, különben kétszer szerepelnek.
+- **Pontosabb USA-állam:** ha egy négyzet több államra is kiterjed, a program a CALL3 lokátorát használja, és az állam a naplóba is bekerül. A **Hiányzó USA-államok kitöltése…** a Napló ablak menüjében kiegészíti a régi QSO-kat: előbb megmutatja a számokat, és rákérdez.
+- **Mentett WAV fájlok** akár csak **1 napig** is: Fájl › Mentés › Mentett WAV fájlok megtartása.
 
 ## Könnyedebb
 
@@ -78,7 +134,7 @@ Az 1.11.0 rendet tesz a kezelőfelületen (egyetlen ☰ menü minden nézetben, 
 
 ## Hogyan válts az 1.11.0-ra (ezt olvasd el először)
 
-- **Ha az 1.9.0-s vagy az 1.10.0-s verzió van fent, az 1.11.0-t egyszer kézzel kell telepítened.** Ezek a verziók nem látják az új frissítési csomagot (`.nbmpkg2`). Töltsd le a telepítőt az NBMODES-IC8TEM GitHubos kiadási oldaláról: **x64** (`NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe`) 64 bites Windowshoz, **x86** (`NBMODES-IC8TEM-1.11.0-windows-x86-setup.exe`) 32 bites Windowshoz, ugyanazt a típust, amelyik eddig is volt. Telepítsd a régi verzió fölé: a beállítások és a napló megmaradnak.
+- **Ha az 1.9.0-s vagy az 1.10.0-s verzió van fent, az 1.19.0-t egyszer kézzel kell telepítened.** Ezek a verziók nem látják az új frissítési csomagot (`.nbmpkg2`). Töltsd le a telepítőt az NBMODES-IC8TEM GitHubos kiadási oldaláról: **x64** (`NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe`) 64 bites Windowshoz, **x86** (`NBMODES-IC8TEM-1.19.0-windows-x86-setup.exe`) 32 bites Windowshoz, ugyanazt a típust, amelyik eddig is volt. Telepítsd a régi verzió fölé: a beállítások és a napló megmaradnak.
 - **Ezután a frissítések automatikusak, megerősítéssel**: az NBMODES magától letölti és ellenőrzi az új verziót, majd megkérdezi: «**Install now?**» (Telepítsem most?), és csak akkor telepít, amikor az állomás tétlen (lásd az «Automatikus frissítések» részt az **Ellenőrző eszközök** fejezetben).
 - Az új csomagnév a 32 bites verzió használóit védi: korábban megtörténhetett, hogy a 64 bites csomagot kapták meg, és az NBMODES többé nem indult el.
 
@@ -258,7 +314,7 @@ Köszönet az **NB2** szűrők (NR0V, LZ2HV, DL2FW) és a **ZAP** (K1JT és a WS
 
 ## Telepítés
 
-1. Futtasd a `NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe` (64 bites Windows) vagy a `…-windows-x86-setup.exe` (32 bites Windows) telepítőt, és kövesd a lépéseket. Az NBMODES a WSJT-X és a JTDX mellé települ, azokhoz nem nyúl: a mappák, beállítások és naplók külön vannak. Ha az 1.9.0-s vagy az 1.10.0-s verzió van fent, olvasd el a «Hogyan válts az 1.11.0-ra» részt.
+1. Futtasd a `NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe` (64 bites Windows) vagy a `…-windows-x86-setup.exe` (32 bites Windows) telepítőt, és kövesd a lépéseket. Az NBMODES a WSJT-X és a JTDX mellé települ, azokhoz nem nyúl: a mappák, beállítások és naplók külön vannak. Ha az 1.9.0-s vagy az 1.10.0-s verzió van fent, olvasd el a «Hogyan válts az 1.11.0-ra» részt.
 2. A telepítő nem tartalmazza az SDRplay API-t és az ExtIO-hoz szükséges Icom DLL-t: ha kellenek, töltsd le őket a gyártók oldaláról.
 3. Az első indításkor lefut az **automatikus átvételi teszt**: ellenőrzi a hangot, a CAT-ot, a dekódert teszt WAV fájlokon, a mappákat és a hálózatot, és az eredményt a részletes naplóba írja (`COLLAUDO` sorok). Soha nem ad.
 
@@ -544,7 +600,7 @@ A **Beállítások › Értesítések** alatt a JTDX négy menüpontja találhat
 - **Eszközök › Szűrők: DXCC, lokátornégyzetek, kontinensek…**: kontinensek gombokként, megjelenítendő vagy elrejtendő DXCC-k és lokátornégyzetek, «csak újak» és a **saját kontinens elrejtése** gomb (a hívójeledből véve, mint a JTDX-ben). A kiszűrt sorok az ALL.TXT-ben maradnak; **a neked szóló sorok mindig átmennek**.
 - **Üzenetszűrők** (mint a JTDX-ben): elrejtik a szabad szöveget, a verseny- és telemetriaüzeneteket.
 - **Csak LoTW állomások** és **LoTW-t nem használó állomások elrejtése**.
-- **UDP szűrők**: a JTAlert, GridTracker és hasonlók csak a CQ-kat és a neked szóló üzeneteket kapják, bizonytalan dekódolásokat soha.
+- **UDP szűrők** (alapból kikapcsolva): a JTAlert, GridTracker és hasonlók csak a CQ-kat és a neked szóló üzeneteket kapják, bizonytalan dekódolásokat soha. Az 1.19.0-s verziótól a többi szűrő által elrejtett sorok is elmennek.
 - **Bypass** (a Sávaktivitás fejlécében): egy pillanatra mindent megmutat; soha nincs bekapcsolva együtt a Szűrőkkel és a CQ/73-mal.
 - **Highlight callsigns, grids and countries** (hívójelek, lokátorok és országok kiemelése), mint a JTDX-ben: a keresett sorok dőlt nagybetűkkel, a saját színedben jelennek meg, és semmi sem rejtődik el.
 - Aki téged hív, mindig **piros** (piros háttér, fekete szöveg) minden nézetben.
@@ -571,7 +627,7 @@ Egy dekódolásra **dupla kattintás** előkészíti a QSO-t. Választhatsz, hog
 
 # Multi Answer
 
-A **Multi Answer** (LZ2HV MSHV-jéből) több állomásnak válaszol: egymás után vagy együtt, **egyidejű időrésekben**, mint a WSJT-X Fox. A **Kiegészítők › FT8/FT4 › Multi Answer** vagy a **☰ › Automation › Multi Answer** menüponttal kapcsolható be; a beállítások a **Multi Answer beállítások…** alatt vannak.
+A **Multi Answer** (LZ2HV MSHV-jéből) több állomásnak válaszol: egymás után vagy együtt, **egyidejű időrésekben**, mint a WSJT-X Fox. A **Kiegészítők › FT8/FT4 › Multi Answer** vagy a **☰ › Automation › Multi Answer** menüponttal kapcsolható be; a beállítások a **Multi Answer beállítások…** alatt vannak. Az 1.19.0-s verziótól az NBMODES indításakor mindig ki van kapcsolva.
 
 ## A várólista
 
@@ -628,7 +684,7 @@ Az **ft8activity.it** esthez: **Kiegészítők › FT8/FT4 › Szerdai FT8 Activ
 
 - **T/R periódus sávonként**: 2 m-en 30 s, 6 és 4 m-en 15 s (állítható). Az **Sh** rövid üzenetek alapértelmezésben ki vannak kapcsolva. Az **F Tol** alapértelmezésben a maximumon van (500 Hz).
 - **Minden ping**: minden ping a saját SNR-jével, mint az MSHV-ben.
-- **MSK144 dekóderek** (*Dekódolás › MSK144 dekóderek*): az **Automatikus** (alapértelmezés) gyors PC-n együtt használja a WSJT-X-et és az MSHV-t, lassún csak az MSHV-t (2 mag vagy kevesebb, vagy a WSJT-X dekóder az idő 35%-ánál többet használ: «Decoder MSK144» sor a naplóban); választható a WSJT-X + MSHV, csak WSJT-X vagy csak MSHV is. Mindkettővel a sorok **(W)**, **(M)** vagy **(WM)** jelet kapnak, ha mindkettő megtalálja őket. Az MSHV dB értékeit a WSJT-X skálájára számolja át.
+- **MSK144 dekóderek** (*Dekódolás › MSK144 dekóderek*): az **Automatikus** (alapértelmezés) mindig mindkettőt, a WSJT-X-et és az MSHV-t is használja, lassú PC-n is; választható a WSJT-X + MSHV, csak WSJT-X vagy csak MSHV is. Mindkettővel a sorok **(W)**, **(M)** vagy **(WM)** jelet kapnak, ha mindkettő megtalálja őket. Az MSHV dB értékeit a WSJT-X skálájára számolja át.
 - **WAV fájlok**: a «Dekódoltak mentése» beállítással minden dekódolt pinghez egy rövid WAV (0,5 s előtte és 1,5 s utána), nem az egész periódus.
 - **ZAP és NB2**: eltávolítják az állandó vivőket és a rövid impulzusokat, a pingekhez nem nyúlnak.
 - MS üzemmódokban az **AGC-nek kikapcsolva kell lennie**: az NBMODES felugró ablakban kérdez, és ha tudja, CAT-on keresztül kikapcsolja.
@@ -771,11 +827,11 @@ A **Súgó › Erőforrások (RAM és CPU)…** minden folyamat RAM- és CPU-has
 
 ## Automatikus frissítések
 
-**Súgó › Automatikus frissítések…**: az NBMODES kb. 90 másodperccel az indítás után ellenőrzi a GitHubot, **legfeljebb naponta egyszer** (ha az utolsó ellenőrzés 20 óránál rövidebb ideje volt, nem ellenőriz; az **Ellenőrzés most** mindig működik), és csak a hivatalos verziókat nézi. Az új verziót magától letölti, ellenőrzi (SHA-256), és megkérdezi: «**Install now?**» (Telepítsem most?). Az **Install now** (Telepítés most) választásával akkor telepít, amikor az állomás legalább 2 percig tétlen (nincs TX, a TX engedélyezése és a hangolás ki van kapcsolva, nincs nyitott párbeszédablak), majd ugyanazzal a rádióval újraindul; a **Később** választásával a következő indításkor újra megkérdezi. Telepítés előtt biztonsági másolatot készít, és ha valami rosszul sül el, visszatér az előző verzióra. A biztonsági másolat (`.nbm-old` mappa) az új verzió első sikeres indításakor törlődik; ha az új verzió nem indul el, telepítsd újra az előzőt a kiadási oldalról. Adást soha nem szakít meg. GitHub token nem kell. Az 1.9.0-s vagy 1.10.0-s verzióról az 1.11.0-t egyszer kézzel kell telepíteni (lásd a «Hogyan válts az 1.11.0-ra» részt). A beállítás neve **Check, download and verify by itself, then ask before installing** (magától ellenőriz, letölt és hitelesít, majd telepítés előtt kérdez; alapból bekapcsolva).
+**Súgó › Automatikus frissítések…** (csak Windowson): az NBMODES kb. 90 másodperccel **minden indítás** után ellenőrzi a GitHubot, majd amíg nyitva van, **24 óránként**; ha a GitHub nem válaszol, egy óra múlva újra próbálja. Az **Ellenőrzés most** mindig működik. Csak a hivatalos verziókat nézi. Az új verziót magától letölti, ellenőrzi (SHA-256), és megkérdezi: «**Install now?**» (Telepítsem most?). Az **Install now** (Telepítés most) választásával az NBMODES bezárul, és **azonnal** újraindul ugyanazzal a rádióval, ha az állomás tétlen. Ha éppen adsz, a TX engedélyezése be van kapcsolva, vagy más ablak van nyitva, egy értesítés megmondja, mit tegyél; ha nem teszel semmit, a frissítés magától elindul, miután az állomás, az egér és a billentyűzet 2 percig tétlen volt. A **Később** választásával a következő indításkor újra megkérdezi. Telepítés előtt biztonsági másolatot készít, és ha valami rosszul sül el, visszatér az előző verzióra. A biztonsági másolat (`.nbm-old` mappa) az új verzió első sikeres indításakor törlődik; ha az új verzió nem indul el, telepítsd újra az előzőt a kiadási oldalról. Adást soha nem szakít meg. GitHub token nem kell. Az 1.9.0-s vagy 1.10.0-s verzióról az 1.19.0-t egyszer kézzel kell telepíteni (lásd a «Hogyan válts az 1.11.0-ra» részt). A beállítás neve **Check, download and verify by itself, then ask before installing** (magától ellenőriz, letölt és hitelesít, majd telepítés előtt kérdez; alapból bekapcsolva).
 
 ## Mentett fájlok
 
-A «Mentett fájlok törlése 30 nap után» és a «Mentett WAV fájlok megtartása» csak azokat a fájlokat törli, amelyeknek a nevét a program adta, a mappában lévő más fájlokat soha.
+A «Mentett fájlok törlése 30 nap után» és a «Mentett WAV fájlok megtartása» csak azokat a fájlokat törli, amelyeknek a nevét a program adta, a mappában lévő más fájlokat soha. Az 1.19.0-s verziótól a mentett WAV fájlok legfeljebb 5 GB-ot foglalnak, vagy az általad választott méretet (**Fájl › Mentés › A mentett WAV fájlok legnagyobb helye**).
 
 ## FT8 dekóderek teljesítménytesztje
 
@@ -812,7 +868,7 @@ A beta8 menetek csak az egyszálú dekóderrel léteznek; az SD, a BP+OSD és az
 | Egy második NBMODES nem tud adni («csak vétel») | Egy másik NBMODES vezérli ugyanazt a rádiót: zárd be, és indítsd újra ezt |
 | A rádió nem válaszol, piros mező 45 s után | Húzd ki néhány másodpercre a rádió USB-kábelét (vagy kapcsold ki és be a rádiót): az NBMODES magától újracsatlakozik |
 | A program bezáródik vagy lefagy | Ha 60 s-ig lefagy, az «NBMODES is not responding» (az NBMODES nem válaszol) ablak egy zipet készít az Asztalon: küldd el IC8TEM-nek. Egyébként *Súgó › Probléma bejelentése…* és küldd el a zipet |
-| Nem érkeznek frissítések (1.9.0 vagy 1.10.0) | Telepítsd az 1.11.0-t egyszer kézzel a GitHubról letöltött x64 vagy x86 telepítővel |
+| Nem érkeznek frissítések (1.9.0 vagy 1.10.0) | Telepítsd az 1.19.0-t egyszer kézzel a GitHubról letöltött x64 vagy x86 telepítővel |
 
 # Hasznos gyorsbillentyűk
 

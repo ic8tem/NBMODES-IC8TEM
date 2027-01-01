@@ -20,297 +20,314 @@ div.indice { background-color: #f6f8fb; }
 <body>
 <a name="inizio"></a>
 <p class="titolo">NBMODES-IC8TEM — Felhasználói kézikönyv</p>
-<p class="sottotitolo">1.18.0-s verzió · 2026. december</p>
+<p class="sottotitolo">1.19.0-s verzió · 2027. január</p>
 <div class="indice">
 <ul>
 <li><a href="#mi-az-nbmodes" id="toc-mi-az-nbmodes"><span
 class="toc-section-number">1</span> Mi az NBMODES</a></li>
-<li><a href="#ujdonsagok-az-1.18.0-s-verzioban"
-id="toc-ujdonsagok-az-1.18.0-s-verzioban"><span
-class="toc-section-number">2</span> Újdonságok az 1.18.0-s verzióban</a>
+<li><a href="#ujdonsagok-az-1.19.0-s-verzioban"
+id="toc-ujdonsagok-az-1.19.0-s-verzioban"><span
+class="toc-section-number">2</span> Újdonságok az 1.19.0-s verzióban</a>
 <ul>
-<li><a href="#qso-k-es-dekodolas" id="toc-qso-k-es-dekodolas"><span
-class="toc-section-number">2.1</span> QSO-k és dekódolás</a></li>
+<li><a href="#dekodolas" id="toc-dekodolas"><span
+class="toc-section-number">2.1</span> Dekódolás</a></li>
+<li><a href="#az-adas-biztonsaga" id="toc-az-adas-biztonsaga"><span
+class="toc-section-number">2.2</span> Az adás biztonsága</a></li>
 <li><a href="#ablakok" id="toc-ablakok"><span
-class="toc-section-number">2.2</span> Ablakok</a></li>
-<li><a href="#radio-es-sdr" id="toc-radio-es-sdr"><span
-class="toc-section-number">2.3</span> Rádió és SDR</a></li>
-<li><a href="#halozat-es-naplo" id="toc-halozat-es-naplo"><span
-class="toc-section-number">2.4</span> Hálózat és napló</a></li>
+class="toc-section-number">2.3</span> Ablakok</a></li>
+<li><a href="#naplo-halozat-es-fajlok"
+id="toc-naplo-halozat-es-fajlok"><span
+class="toc-section-number">2.4</span> Napló, hálózat és fájlok</a></li>
 <li><a href="#konnyedebb" id="toc-konnyedebb"><span
 class="toc-section-number">2.5</span> Könnyedebb</a></li>
 </ul></li>
+<li><a href="#ujdonsagok-az-1.18.0-s-verzioban"
+id="toc-ujdonsagok-az-1.18.0-s-verzioban"><span
+class="toc-section-number">3</span> Újdonságok az 1.18.0-s verzióban</a>
+<ul>
+<li><a href="#qso-k-es-dekodolas" id="toc-qso-k-es-dekodolas"><span
+class="toc-section-number">3.1</span> QSO-k és dekódolás</a></li>
+<li><a href="#ablakok-1" id="toc-ablakok-1"><span
+class="toc-section-number">3.2</span> Ablakok</a></li>
+<li><a href="#radio-es-sdr" id="toc-radio-es-sdr"><span
+class="toc-section-number">3.3</span> Rádió és SDR</a></li>
+<li><a href="#halozat-es-naplo" id="toc-halozat-es-naplo"><span
+class="toc-section-number">3.4</span> Hálózat és napló</a></li>
+<li><a href="#konnyedebb-1" id="toc-konnyedebb-1"><span
+class="toc-section-number">3.5</span> Könnyedebb</a></li>
+</ul></li>
 <li><a href="#ujdonsagok-az-1.11.0-s-verzioban"
 id="toc-ujdonsagok-az-1.11.0-s-verzioban"><span
-class="toc-section-number">3</span> Újdonságok az 1.11.0-s verzióban</a>
+class="toc-section-number">4</span> Újdonságok az 1.11.0-s verzióban</a>
 <ul>
 <li><a href="#hogyan-valts-az-1.11.0-ra-ezt-olvasd-el-eloszor"
 id="toc-hogyan-valts-az-1.11.0-ra-ezt-olvasd-el-eloszor"><span
-class="toc-section-number">3.1</span> Hogyan válts az 1.11.0-ra (ezt
+class="toc-section-number">4.1</span> Hogyan válts az 1.11.0-ra (ezt
 olvasd el először)</a></li>
 <li><a href="#egyetlen-menu-es-buboreksugok-a-menukben"
 id="toc-egyetlen-menu-es-buboreksugok-a-menukben"><span
-class="toc-section-number">3.2</span> Egyetlen ☰ menü és buboréksúgók a
+class="toc-section-number">4.2</span> Egyetlen ☰ menü és buboréksúgók a
 menükben</a></li>
 <li><a href="#a-nezetek-mindenhol-ugyanazok-a-parancsok"
 id="toc-a-nezetek-mindenhol-ugyanazok-a-parancsok"><span
-class="toc-section-number">3.3</span> A nézetek: mindenhol ugyanazok a
+class="toc-section-number">4.3</span> A nézetek: mindenhol ugyanazok a
 parancsok</a></li>
 <li><a href="#fox-hound-superfox-es-superhound-minden-nezetben"
 id="toc-fox-hound-superfox-es-superhound-minden-nezetben"><span
-class="toc-section-number">3.4</span> Fox, Hound, SuperFox és SuperHound
+class="toc-section-number">4.4</span> Fox, Hound, SuperFox és SuperHound
 minden nézetben</a></li>
 <li><a href="#szurok-bypass-kiemeles-es-piros-sorok"
 id="toc-szurok-bypass-kiemeles-es-piros-sorok"><span
-class="toc-section-number">3.5</span> Szűrők, Bypass, kiemelés és piros
+class="toc-section-number">4.5</span> Szűrők, Bypass, kiemelés és piros
 sorok</a></li>
 <li><a href="#teljesebb-importalas-a-jtdx-bol"
 id="toc-teljesebb-importalas-a-jtdx-bol"><span
-class="toc-section-number">3.6</span> Teljesebb importálás a
+class="toc-section-number">4.6</span> Teljesebb importálás a
 JTDX-ből</a></li>
-<li><a href="#dekodolas" id="toc-dekodolas"><span
-class="toc-section-number">3.7</span> Dekódolás</a></li>
+<li><a href="#dekodolas-1" id="toc-dekodolas-1"><span
+class="toc-section-number">4.7</span> Dekódolás</a></li>
 <li><a href="#radio-es-cat" id="toc-radio-es-cat"><span
-class="toc-section-number">3.8</span> Rádió és CAT</a></li>
+class="toc-section-number">4.8</span> Rádió és CAT</a></li>
 <li><a href="#naplo" id="toc-naplo"><span
-class="toc-section-number">3.9</span> Napló</a></li>
+class="toc-section-number">4.9</span> Napló</a></li>
 <li><a href="#sdr-szelessavu-vetel-cluster-es-repulogepek"
 id="toc-sdr-szelessavu-vetel-cluster-es-repulogepek"><span
-class="toc-section-number">3.10</span> SDR, szélessávú vétel, cluster és
+class="toc-section-number">4.10</span> SDR, szélessávú vétel, cluster és
 repülőgépek</a></li>
 <li><a href="#a-rotor-es-a-station-ablak"
 id="toc-a-rotor-es-a-station-ablak"><span
-class="toc-section-number">3.11</span> A rotor és a «Station»
+class="toc-section-number">4.11</span> A rotor és a «Station»
 ablak</a></li>
 <li><a href="#makrok-mint-az-mshv-ben"
 id="toc-makrok-mint-az-mshv-ben"><span
-class="toc-section-number">3.12</span> Makrók, mint az MSHV-ben</a></li>
+class="toc-section-number">4.12</span> Makrók, mint az MSHV-ben</a></li>
 <li><a href="#memoria-keves-ram-mal"
 id="toc-memoria-keves-ram-mal"><span
-class="toc-section-number">3.13</span> Memória kevés RAM-mal</a></li>
+class="toc-section-number">4.13</span> Memória kevés RAM-mal</a></li>
 <li><a href="#bezaras-lefagyasok-es-naplok"
 id="toc-bezaras-lefagyasok-es-naplok"><span
-class="toc-section-number">3.14</span> Bezárás, lefagyások és
+class="toc-section-number">4.14</span> Bezárás, lefagyások és
 naplók</a></li>
 <li><a href="#biztonsagosabb-frissitesek-es-mentett-fajlok"
 id="toc-biztonsagosabb-frissitesek-es-mentett-fajlok"><span
-class="toc-section-number">3.15</span> Biztonságosabb frissítések és
+class="toc-section-number">4.15</span> Biztonságosabb frissítések és
 mentett fájlok</a></li>
 <li><a href="#az-1.11.0-utolso-kiegeszitesei"
 id="toc-az-1.11.0-utolso-kiegeszitesei"><span
-class="toc-section-number">3.16</span> Az 1.11.0 utolsó
+class="toc-section-number">4.16</span> Az 1.11.0 utolsó
 kiegészítései</a></li>
 <li><a href="#koszonet" id="toc-koszonet"><span
-class="toc-section-number">3.17</span> Köszönet</a></li>
+class="toc-section-number">4.17</span> Köszönet</a></li>
 </ul></li>
 <li><a href="#ujdonsagok-az-1.5.0-s-verzioban"
 id="toc-ujdonsagok-az-1.5.0-s-verzioban"><span
-class="toc-section-number">4</span> Újdonságok az 1.5.0-s
+class="toc-section-number">5</span> Újdonságok az 1.5.0-s
 verzióban</a></li>
 <li><a href="#ujdonsagok-az-1.4.1-es-es-1.4.2-es-verzioban"
 id="toc-ujdonsagok-az-1.4.1-es-es-1.4.2-es-verzioban"><span
-class="toc-section-number">5</span> Újdonságok az 1.4.1-es és 1.4.2-es
+class="toc-section-number">6</span> Újdonságok az 1.4.1-es és 1.4.2-es
 verzióban</a></li>
 <li><a href="#telepites-es-elso-inditas"
 id="toc-telepites-es-elso-inditas"><span
-class="toc-section-number">6</span> Telepítés és első indítás</a>
+class="toc-section-number">7</span> Telepítés és első indítás</a>
 <ul>
 <li><a href="#telepites" id="toc-telepites"><span
-class="toc-section-number">6.1</span> Telepítés</a></li>
+class="toc-section-number">7.1</span> Telepítés</a></li>
 <li><a href="#a-kezdokepernyo-es-a-foablak-az-elso-inditaskor"
 id="toc-a-kezdokepernyo-es-a-foablak-az-elso-inditaskor"><span
-class="toc-section-number">6.2</span> A kezdőképernyő és a főablak az
+class="toc-section-number">7.2</span> A kezdőképernyő és a főablak az
 első indításkor</a></li>
 <li><a href="#vezetett-elso-inditas"
 id="toc-vezetett-elso-inditas"><span
-class="toc-section-number">6.3</span> Vezetett első indítás</a></li>
+class="toc-section-number">7.3</span> Vezetett első indítás</a></li>
 <li><a href="#allomasprofilok" id="toc-allomasprofilok"><span
-class="toc-section-number">6.4</span> Állomásprofilok</a></li>
+class="toc-section-number">7.4</span> Állomásprofilok</a></li>
 </ul></li>
 <li><a href="#a-foablak" id="toc-a-foablak"><span
-class="toc-section-number">7</span> A főablak</a>
+class="toc-section-number">8</span> A főablak</a>
 <ul>
 <li><a href="#az-ablak-reszei" id="toc-az-ablak-reszei"><span
-class="toc-section-number">7.1</span> Az ablak részei</a></li>
+class="toc-section-number">8.1</span> Az ablak részei</a></li>
 <li><a href="#automatikus-elrendezes-es-kis-kepernyok"
 id="toc-automatikus-elrendezes-es-kis-kepernyok"><span
-class="toc-section-number">7.2</span> Automatikus elrendezés és kis
+class="toc-section-number">8.2</span> Automatikus elrendezés és kis
 képernyők</a></li>
 <li><a href="#az-allapot-kartya" id="toc-az-allapot-kartya"><span
-class="toc-section-number">7.3</span> Az Állapot kártya</a></li>
+class="toc-section-number">8.3</span> Az Állapot kártya</a></li>
 <li><a href="#ora-es-periodus" id="toc-ora-es-periodus"><span
-class="toc-section-number">7.4</span> Óra és periódus</a></li>
+class="toc-section-number">8.4</span> Óra és periódus</a></li>
 <li><a href="#frekvencia-kattintasok-es-gorgo"
 id="toc-frekvencia-kattintasok-es-gorgo"><span
-class="toc-section-number">7.5</span> Frekvencia: kattintások és
+class="toc-section-number">8.5</span> Frekvencia: kattintások és
 görgő</a></li>
 </ul></li>
 <li><a href="#beallitasok" id="toc-beallitasok"><span
-class="toc-section-number">8</span> Beállítások</a>
+class="toc-section-number">9</span> Beállítások</a>
 <ul>
 <li><a href="#radio-cat" id="toc-radio-cat"><span
-class="toc-section-number">8.1</span> Rádió (CAT)</a></li>
+class="toc-section-number">9.1</span> Rádió (CAT)</a></li>
 <li><a href="#hang" id="toc-hang"><span
-class="toc-section-number">8.2</span> Hang</a></li>
+class="toc-section-number">9.2</span> Hang</a></li>
 <li><a href="#altalanos-automatikus-sorrend"
 id="toc-altalanos-automatikus-sorrend"><span
-class="toc-section-number">8.3</span> Általános: automatikus
+class="toc-section-number">9.3</span> Általános: automatikus
 sorrend</a></li>
 <li><a href="#naplo-es-lotw" id="toc-naplo-es-lotw"><span
-class="toc-section-number">8.4</span> Napló és LoTW</a></li>
+class="toc-section-number">9.4</span> Napló és LoTW</a></li>
 </ul></li>
-<li><a href="#dekodolas-1" id="toc-dekodolas-1"><span
-class="toc-section-number">9</span> Dekódolás</a>
+<li><a href="#dekodolas-2" id="toc-dekodolas-2"><span
+class="toc-section-number">10</span> Dekódolás</a>
 <ul>
 <li><a href="#ft8-es-ft4-harom-lepesben"
 id="toc-ft8-es-ft4-harom-lepesben"><span
-class="toc-section-number">9.1</span> FT8 és FT4 három lépésben</a></li>
+class="toc-section-number">10.1</span> FT8 és FT4 három
+lépésben</a></li>
 <li><a href="#lassu-pc-k-a-jeloltlista-ritkitasa"
 id="toc-lassu-pc-k-a-jeloltlista-ritkitasa"><span
-class="toc-section-number">9.2</span> Lassú PC-k: a jelöltlista
+class="toc-section-number">10.2</span> Lassú PC-k: a jelöltlista
 ritkítása</a></li>
 <li><a href="#elcsuszas-144-mhz-tol"
 id="toc-elcsuszas-144-mhz-tol"><span
-class="toc-section-number">9.3</span> Elcsúszás (144 MHz-től)</a></li>
+class="toc-section-number">10.3</span> Elcsúszás (144 MHz-től)</a></li>
 <li><a href="#a-priori-ap-dekodolasok-es-az-a-priori-szuro"
 id="toc-a-priori-ap-dekodolasok-es-az-a-priori-szuro"><span
-class="toc-section-number">9.4</span> A priori (AP) dekódolások és az a
+class="toc-section-number">10.4</span> A priori (AP) dekódolások és az a
 priori szűrő</a></li>
 <li><a href="#zaj-es-zavarok" id="toc-zaj-es-zavarok"><span
-class="toc-section-number">9.5</span> Zaj és zavarok</a></li>
+class="toc-section-number">10.5</span> Zaj és zavarok</a></li>
 </ul></li>
 <li><a href="#szinek-ertesitesek-es-szurok"
 id="toc-szinek-ertesitesek-es-szurok"><span
-class="toc-section-number">10</span> Színek, értesítések és szűrők</a>
+class="toc-section-number">11</span> Színek, értesítések és szűrők</a>
 <ul>
 <li><a href="#a-sorok-szinei" id="toc-a-sorok-szinei"><span
-class="toc-section-number">10.1</span> A sorok színei</a></li>
+class="toc-section-number">11.1</span> A sorok színei</a></li>
 <li><a href="#savcsoport-szerinti-qso"
 id="toc-savcsoport-szerinti-qso"><span
-class="toc-section-number">10.2</span> Sávcsoport szerinti QSO</a></li>
+class="toc-section-number">11.2</span> Sávcsoport szerinti QSO</a></li>
 <li><a href="#ertesitesek" id="toc-ertesitesek"><span
-class="toc-section-number">10.3</span> Értesítések</a></li>
+class="toc-section-number">11.3</span> Értesítések</a></li>
 <li><a href="#szurok" id="toc-szurok"><span
-class="toc-section-number">10.4</span> Szűrők</a></li>
+class="toc-section-number">11.4</span> Szűrők</a></li>
 </ul></li>
 <li><a href="#qso-lebonyolitasa" id="toc-qso-lebonyolitasa"><span
-class="toc-section-number">11</span> QSO lebonyolítása</a>
+class="toc-section-number">12</span> QSO lebonyolítása</a>
 <ul>
 <li><a href="#dupla-kattintas-es-elso-uzenet"
 id="toc-dupla-kattintas-es-elso-uzenet"><span
-class="toc-section-number">11.1</span> Dupla kattintás és első
+class="toc-section-number">12.1</span> Dupla kattintás és első
 üzenet</a></li>
 <li><a href="#automatikus-sorrend" id="toc-automatikus-sorrend"><span
-class="toc-section-number">11.2</span> Automatikus sorrend</a></li>
+class="toc-section-number">12.2</span> Automatikus sorrend</a></li>
 <li><a href="#keresettek-es-dxpediciok"
 id="toc-keresettek-es-dxpediciok"><span
-class="toc-section-number">11.3</span> Keresettek és DXpedíciók</a></li>
+class="toc-section-number">12.3</span> Keresettek és DXpedíciók</a></li>
 </ul></li>
 <li><a href="#multi-answer" id="toc-multi-answer"><span
-class="toc-section-number">12</span> Multi Answer</a>
+class="toc-section-number">13</span> Multi Answer</a>
 <ul>
 <li><a href="#a-varolista" id="toc-a-varolista"><span
-class="toc-section-number">12.1</span> A várólista</a></li>
+class="toc-section-number">13.1</span> A várólista</a></li>
 <li><a href="#egyideju-idoresek-es-osszetett-uzenetek"
 id="toc-egyideju-idoresek-es-osszetett-uzenetek"><span
-class="toc-section-number">12.2</span> Egyidejű időrések és összetett
+class="toc-section-number">13.2</span> Egyidejű időrések és összetett
 üzenetek</a></li>
 <li><a href="#korlatok-es-feloldas" id="toc-korlatok-es-feloldas"><span
-class="toc-section-number">12.3</span> Korlátok és feloldás</a></li>
+class="toc-section-number">13.3</span> Korlátok és feloldás</a></li>
 <li><a href="#kesoi-fazis-es-multi-answer"
 id="toc-kesoi-fazis-es-multi-answer"><span
-class="toc-section-number">12.4</span> Késői fázis és Multi
+class="toc-section-number">13.4</span> Késői fázis és Multi
 Answer</a></li>
 </ul></li>
 <li><a href="#vadaszat-wp" id="toc-vadaszat-wp"><span
-class="toc-section-number">13</span> Vadászat W&amp;P+</a></li>
+class="toc-section-number">14</span> Vadászat W&amp;P+</a></li>
 <li><a href="#szerdai-ft8-activity" id="toc-szerdai-ft8-activity"><span
-class="toc-section-number">14</span> Szerdai FT8 Activity</a></li>
+class="toc-section-number">15</span> Szerdai FT8 Activity</a></li>
 <li><a href="#meteorszoras" id="toc-meteorszoras"><span
-class="toc-section-number">15</span> Meteorszórás</a>
+class="toc-section-number">16</span> Meteorszórás</a>
 <ul>
 <li><a href="#msk144" id="toc-msk144"><span
-class="toc-section-number">15.1</span> MSK144</a></li>
+class="toc-section-number">16.1</span> MSK144</a></li>
 <li><a href="#ms-kijelzo" id="toc-ms-kijelzo"><span
-class="toc-section-number">15.2</span> MS kijelző</a></li>
+class="toc-section-number">16.2</span> MS kijelző</a></li>
 <li><a href="#fsk441-jtms-iscat-jt6m-fsk315-es-mskms"
 id="toc-fsk441-jtms-iscat-jt6m-fsk315-es-mskms"><span
-class="toc-section-number">15.3</span> FSK441, JTMS, ISCAT, JT6M, FSK315
+class="toc-section-number">16.3</span> FSK441, JTMS, ISCAT, JT6M, FSK315
 és MSKMS</a></li>
 <li><a href="#forro-pontok" id="toc-forro-pontok"><span
-class="toc-section-number">15.4</span> Forró pontok</a></li>
+class="toc-section-number">16.4</span> Forró pontok</a></li>
 <li><a href="#makrok-mint-az-mshv-ben-1"
 id="toc-makrok-mint-az-mshv-ben-1"><span
-class="toc-section-number">15.5</span> Makrók, mint az MSHV-ben</a></li>
+class="toc-section-number">16.5</span> Makrók, mint az MSHV-ben</a></li>
 </ul></li>
 <li><a href="#eme" id="toc-eme"><span
-class="toc-section-number">16</span> EME</a></li>
+class="toc-section-number">17</span> EME</a></li>
 <li><a href="#vhf-tropo-repulogepek-chat-es-rotor"
 id="toc-vhf-tropo-repulogepek-chat-es-rotor"><span
-class="toc-section-number">17</span> VHF: tropo, repülőgépek, chat és
+class="toc-section-number">18</span> VHF: tropo, repülőgépek, chat és
 rotor</a>
 <ul>
 <li><a href="#aircraft-scatter" id="toc-aircraft-scatter"><span
-class="toc-section-number">17.1</span> Aircraft scatter</a></li>
+class="toc-section-number">18.1</span> Aircraft scatter</a></li>
 <li><a href="#kst-chat" id="toc-kst-chat"><span
-class="toc-section-number">17.2</span> KST chat</a></li>
+class="toc-section-number">18.2</span> KST chat</a></li>
 <li><a href="#dx-cluster" id="toc-dx-cluster"><span
-class="toc-section-number">17.3</span> DX cluster</a></li>
+class="toc-section-number">18.3</span> DX cluster</a></li>
 <li><a href="#ki-hall-engem-es-tropoes-riasztas"
 id="toc-ki-hall-engem-es-tropoes-riasztas"><span
-class="toc-section-number">17.4</span> Ki hall engem és tropo/Es
+class="toc-section-number">18.4</span> Ki hall engem és tropo/Es
 riasztás</a></li>
 <li><a href="#rotor" id="toc-rotor"><span
-class="toc-section-number">17.5</span> Rotor</a></li>
+class="toc-section-number">18.5</span> Rotor</a></li>
 </ul></li>
 <li><a href="#muholdak-es-crossband"
 id="toc-muholdak-es-crossband"><span
-class="toc-section-number">18</span> Műholdak és crossband</a></li>
+class="toc-section-number">19</span> Műholdak és crossband</a></li>
 <li><a href="#sdr-es-szelessavu-vetel"
 id="toc-sdr-es-szelessavu-vetel"><span
-class="toc-section-number">19</span> SDR és szélessávú vétel</a>
+class="toc-section-number">20</span> SDR és szélessávú vétel</a>
 <ul>
 <li><a href="#sdr-forrasok" id="toc-sdr-forrasok"><span
-class="toc-section-number">19.1</span> SDR források</a></li>
+class="toc-section-number">20.1</span> SDR források</a></li>
 <li><a href="#hf-szelessavu-vetel" id="toc-hf-szelessavu-vetel"><span
-class="toc-section-number">19.2</span> HF szélessávú vétel</a></li>
+class="toc-section-number">20.2</span> HF szélessávú vétel</a></li>
 </ul></li>
 <li><a href="#naplo-es-halozati-szolgaltatasok"
 id="toc-naplo-es-halozati-szolgaltatasok"><span
-class="toc-section-number">20</span> Napló és hálózati
+class="toc-section-number">21</span> Napló és hálózati
 szolgáltatások</a></li>
 <li><a href="#ellenorzo-eszkozok" id="toc-ellenorzo-eszkozok"><span
-class="toc-section-number">21</span> Ellenőrző eszközök</a>
+class="toc-section-number">22</span> Ellenőrző eszközök</a>
 <ul>
 <li><a href="#reszletes-naplo" id="toc-reszletes-naplo"><span
-class="toc-section-number">21.1</span> Részletes napló</a></li>
+class="toc-section-number">22.1</span> Részletes napló</a></li>
 <li><a href="#problema-bejelentese" id="toc-problema-bejelentese"><span
-class="toc-section-number">21.2</span> Probléma bejelentése</a></li>
+class="toc-section-number">22.2</span> Probléma bejelentése</a></li>
 <li><a href="#ha-az-nbmodes-nem-valaszol"
 id="toc-ha-az-nbmodes-nem-valaszol"><span
-class="toc-section-number">21.3</span> Ha az NBMODES nem
+class="toc-section-number">22.3</span> Ha az NBMODES nem
 válaszol</a></li>
 <li><a href="#eroforrasok" id="toc-eroforrasok"><span
-class="toc-section-number">21.4</span> Erőforrások</a></li>
+class="toc-section-number">22.4</span> Erőforrások</a></li>
 <li><a href="#automatikus-frissitesek"
 id="toc-automatikus-frissitesek"><span
-class="toc-section-number">21.5</span> Automatikus frissítések</a></li>
+class="toc-section-number">22.5</span> Automatikus frissítések</a></li>
 <li><a href="#mentett-fajlok" id="toc-mentett-fajlok"><span
-class="toc-section-number">21.6</span> Mentett fájlok</a></li>
+class="toc-section-number">22.6</span> Mentett fájlok</a></li>
 <li><a href="#ft8-dekoderek-teljesitmenytesztje"
 id="toc-ft8-dekoderek-teljesitmenytesztje"><span
-class="toc-section-number">21.7</span> FT8 dekóderek
+class="toc-section-number">22.7</span> FT8 dekóderek
 teljesítménytesztje</a></li>
 <li><a href="#jtdx-parhuzamosan" id="toc-jtdx-parhuzamosan"><span
-class="toc-section-number">21.8</span> JTDX párhuzamosan</a></li>
+class="toc-section-number">22.8</span> JTDX párhuzamosan</a></li>
 </ul></li>
 <li><a href="#gyakori-problemak" id="toc-gyakori-problemak"><span
-class="toc-section-number">22</span> Gyakori problémák</a></li>
+class="toc-section-number">23</span> Gyakori problémák</a></li>
 <li><a href="#hasznos-gyorsbillentyuk"
 id="toc-hasznos-gyorsbillentyuk"><span
-class="toc-section-number">23</span> Hasznos gyorsbillentyűk</a></li>
+class="toc-section-number">24</span> Hasznos gyorsbillentyűk</a></li>
 <li><a href="#koszonetnyilvanitas" id="toc-koszonetnyilvanitas"><span
-class="toc-section-number">24</span> Köszönetnyilvánítás</a></li>
+class="toc-section-number">25</span> Köszönetnyilvánítás</a></li>
 </ul>
 </div>
 <h1 id="mi-az-nbmodes"><a name="mi-az-nbmodes"></a><span class="header-section-number">1</span> Mi
@@ -356,32 +373,145 @@ Az 1.11.0 óta minden nézetben egyetlen menü van, a <strong>☰</strong>
 (<strong>Ctrl+Shift+M</strong>-mel is): a <em>Fájl › …</em> jelentése
 <em>☰ › Fájl › …</em>.</p>
 </blockquote>
+<h1 id="ujdonsagok-az-1.19.0-s-verzioban"><a name="ujdonsagok-az-1.19.0-s-verzioban"></a><span
+class="header-section-number">2</span> Újdonságok az 1.19.0-s
+verzióban</h1>
+<h2 id="dekodolas"><a name="dekodolas"></a><span class="header-section-number">2.1</span>
+Dekódolás</h2>
+<ul>
+<li><strong>MSK144:</strong> az MSHV dekódere most MSK144-ben is
+dolgozik, a WSJT-X-é mellett. További újdonság: segítség a két ismert
+hívójelből («a2» jel), a gyenge jel keresése az erős alatt, és mélyebb
+hibajavítás. Mindez hozzáadódik ahhoz, amit a program eddig is
+dekódolt.</li>
+<li><strong>FSK441:</strong> egy teljes «(N)» sor a két helyes
+hívójellel továbbviszi a QSO-t. A semmi felismerhetőt nem tartalmazó
+sorok szürkék. A <strong>Nem olvasott: N</strong> megőrzi az utolsó 20
+el nem olvasott pinget: egy kattintással újra próbálhatod.</li>
+<li><strong>FT8, több gyenge jel:</strong> több menet a késői fázisban,
+a nehezebbek csak gyors PC-ken. A határeset jelek szürkék, «?» jellel:
+nem indítanak automatikus választ, és nem mennek a PSK Reporterre.</li>
+<li><strong>FT8, a WSJT-X-ével egyező dB:</strong> az erős állomásoknak
+küldött riportok magasabbak, mint korábban.</li>
+<li><strong>FT4:</strong> eggyel több menet a gyenge jelekhez, és
+kevesebb munka a PC-nek. Az érzékeny motor mindig be van kapcsolva,
+nincs mit választani.</li>
+<li><strong>QO-100 és műholdak:</strong> bekapcsolt <strong>Drift
+helyreállítás</strong> mellett a program 144 MHz-től felfelé visszanyeri
+a frekvenciában elcsúszó FT8 jeleket. Alapból kikapcsolva, csak gyors
+PC-khez.</li>
+<li><strong>Q65:</strong> látszik, hány periódus átlagolódik. EME-ben
+figyelmeztetés jön 10, 3 és 1 perccel a közös Hold-ablak vége
+előtt.</li>
+<li><strong>Mennyire biztos egy sor:</strong> vidd az egeret egy FT8
+vagy FT4 sor fölé, és a buboréksúgó kiírja: «biztos», «jó» vagy
+«határeset».</li>
+</ul>
+<h2 id="az-adas-biztonsaga"><a name="az-adas-biztonsaga"></a><span
+class="header-section-number">2.2</span> Az adás biztonsága</h2>
+<ul>
+<li><strong>PTT-őr</strong> (Windows): egy kis külön program elengedi a
+PTT-t, ha az NBMODES összeomlik vagy erőszakkal bezárják.</li>
+<li><strong>TX operátor nélkül:</strong> az általad választott számú
+perc után leáll. Alapból kikapcsolva, a Beállítások › Általános
+lapon.</li>
+<li><strong>Nem újrainduló dekóder:</strong> az NBMODES nyitva marad,
+leállítja a TX-et, és 5, 15, majd 60 másodperc múlva újra próbálkozik.
+MSK144-ben tovább adhatsz.</li>
+<li>A <strong>Multi Answer</strong> mindig ki van kapcsolva, amikor az
+NBMODES elindul.</li>
+<li><strong>Bezárás QSO közben:</strong> választhatod a <strong>Bezárás
+a QSO végén</strong> lehetőséget.</li>
+<li><strong>Hound:</strong> a hívás percei a Beállításokban adhatók
+meg.</li>
+</ul>
+<h2 id="ablakok"><a name="ablakok"></a><span class="header-section-number">2.3</span>
+Ablakok</h2>
+<ul>
+<li><strong>Mindig látható menü</strong> (IK0NHT, Pierluigi): az a
+jelölőnégyzet, amely elrejtette, megszűnt.</li>
+<li><strong>A már dolgozott állomások minden üzenetben áthúzva</strong>
+(IZ8EDJ, Oreste), nem csak CQ-ban és 73-ban.</li>
+<li><strong>«Hív téged» figyelmeztetés</strong> (IZ0BTV, Simone): a «CQ:
+nincs» beállításnál a képernyőn marad, amíg valaki hív. Ha több
+figyelmeztetés van, felváltva látszanak.</li>
+<li><strong>Két nagy kontrasztú téma</strong>, fekete és fehér, és
+jobban olvasható sötét témák.</li>
+<li><strong>A Ctrl és az egérgörgő</strong> a dekódolások méretét
+változtatja. A váltakozó sorárnyékolás a Nézet menüben van.</li>
+<li><strong>Kettős vétel</strong> (IK0NHT): az «[S]» azokat a sorokat
+jelöli, amelyeket csak az SDR hallott. A szélessávú vétel a 160 és a 80
+méterre is kiterjed.</li>
+</ul>
+<h2 id="naplo-halozat-es-fajlok"><a name="naplo-halozat-es-fajlok"></a><span
+class="header-section-number">2.4</span> Napló, hálózat és fájlok</h2>
+<ul>
+<li><strong>eQSL, QRZ és Club Log:</strong> hálózat nélkül a QSO-k
+várnak, majd maguktól elmennek. A Napló ablakban az <strong>El nem
+küldött</strong> megmondja, melyek hiányoznak és miért. Javítás után az
+NBMODES megkérdezi, újraküldje-e a QSO-t.</li>
+<li><strong>Az eQSL jelszó</strong> a rendszer kulcstartójában van, már
+nem olvasható szövegként. Ha visszatérsz egy régebbi verzióra, újra be
+kell írnod.</li>
+<li><strong>USA-államok sávonként:</strong> táblázat a dolgozott és a
+visszaigazolt államokról, a Napló ablak menüjében.</li>
+<li><strong>A JTAlert és a GridTracker</strong> a szűrők által elrejtett
+sorokat is megkapja. Más program már nem tudja bezárni az
+NBMODES-t.</li>
+<li><strong>KiwiSDR:</strong> amit hall, az már nem megy a PSK
+Reporterre és a LiveCQ-ra.</li>
+<li><strong>Mentett WAV fájlok:</strong> legfeljebb 5 GB, vagy az
+általad választott méret. Első alkalommal három nappal a törlés előtt
+figyelmeztetés jön.</li>
+<li><strong>Az utolsó 10 perc hangja</strong> újra dekódolható. Alapból
+kikapcsolva.</li>
+<li><strong>Sérült beállítások:</strong> az NBMODES magától
+visszaállítja egy korábbi nap másolatát, és szól róla.</li>
+<li><strong>A WSJT-X konfigurációi</strong> teljes profilként
+importálhatók.</li>
+</ul>
+<h2 id="konnyedebb"><a name="konnyedebb"></a><span class="header-section-number">2.5</span>
+Könnyedebb</h2>
+<ul>
+<li>Az MSHV motorjai 71-78 MB-tal kevesebb memóriát foglalnak, és a
+program naplója sokkal ritkábban íródik a lemezre.</li>
+</ul>
+<p>Ezeket a funkciókat PC-n teszteltük, adásban még nem. Ha használod
+őket, kérjük, írd meg, hogyan sikerült.</p>
 <h1 id="ujdonsagok-az-1.18.0-s-verzioban"><a name="ujdonsagok-az-1.18.0-s-verzioban"></a><span
-class="header-section-number">2</span> Újdonságok az 1.18.0-s
+class="header-section-number">3</span> Újdonságok az 1.18.0-s
 verzióban</h1>
 <h2 id="qso-k-es-dekodolas"><a name="qso-k-es-dekodolas"></a><span
-class="header-section-number">2.1</span> QSO-k és dekódolás</h2>
+class="header-section-number">3.1</span> QSO-k és dekódolás</h2>
 <ul>
 <li><strong>Multi Answer, kikapcsolva maradó TX</strong> (IZ0BTV,
-Simone): három esetben az NBMODES most magától visszatér a CQ-hoz. A
-napló leírja, miért kapcsolt ki a TX.</li>
+Simone): az NBMODES most magától visszatér a CQ-hoz, akkor is, ha a
+másik állomás nem veszi az RR73-adat, és megismétli a riportot. A napló
+leírja, miért kapcsolt ki a TX. Az RR73 azonnal újra kimegy, kikapcsolt
+«CQ:» mellett is.</li>
 <li><strong>Multi Answer több slottal</strong> (IW0QOX, Andrea): azok az
 állomások, amelyek már lezárták a QSO-t, 73-at kapnak, nem újabb
 RR73-at.</li>
 <li><strong>Kétes lokátor:</strong> FT8 és FT4 módban egy «⚠» jel
 mutatja azt a lokátort, amely messze van a hívójel országától. A sor
 megmarad, de nem számít új négyzetnek.</li>
+<li><strong>Hívójel és lokátor CQ nélkül</strong> (IZ7NLJ, Fabio): az
+«IZ0DZX JN61» már nem Japánként jelenik meg; az ország a hívójelé.</li>
+<li><strong>Dupla kattintás egy összetett hívójel 73-jára</strong>
+(IZ7NLJ): egy «IU5SEY/7 &lt;E21EIC&gt; 73» sornál most az E21EIC-et
+hívja. Korábban az előző DX maradt, és az kapta a 73-at.</li>
 <li><strong>MSK144:</strong> még egy próbálkozás azoknál a pingeknél,
 ahol a jel fázisa elmozdul. A korábbi dekódert egészíti ki, anélkül hogy
 megváltoztatná.</li>
+<li><strong>FSK441, második dekóder (N):</strong> most alapból
+bekapcsolva, és egyszer a frissítőknél is bekapcsol. Ha kikapcsolod,
+kikapcsolva marad.</li>
 <li><strong>FT8, kevesebb hibás riport:</strong> eltűntek azok,
 amelyeket a dekóder az előző periódusból hozott át.</li>
 <li><strong>Hound figyelmeztetés:</strong> üzenet szól, ha a Hound vagy
 a SuperHound be van kapcsolva a szokásos FT8 hívófrekvencián.</li>
-<li><strong>Hívójel és lokátor CQ nélkül</strong> (IZ7NLJ, Fabio): az
-«IZ0DZX JN61» már nem Japánként jelenik meg; az ország a hívójelé.</li>
 </ul>
-<h2 id="ablakok"><a name="ablakok"></a><span class="header-section-number">2.2</span>
+<h2 id="ablakok-1"><a name="ablakok-1"></a><span class="header-section-number">3.2</span>
 Ablakok</h2>
 <ul>
 <li><strong>Jobban alkalmazkodó ablakok:</strong> azonos méretnél mindig
@@ -398,8 +528,17 @@ bekapcsolva, és egyszer a frissítőknél is.</li>
 választható, a spektrum vonalak és idő gombjában.</li>
 <li><strong>Sötét témák:</strong> a «már dolgozott» zöldje sötétebb, a
 szöveg olvasható.</li>
+<li><strong>Kisebb hívójelek a &lt; &gt; között</strong> (IZ7NLJ):
+választható a Nézet menüben, alapból kikapcsolva. A hosszú sorok
+kevesebb helyet foglalnak, és az ország jobban olvasható.</li>
+<li><strong>Frekvenciák listája</strong> (IZ7NLJ): a Beállítások ›
+Általános lapon megadhatod a betűtípusát és az igazítását. A Frekvenciák
+lapon három belső fül, valamint Sáv és Mód szűrő van, és 1024x768-on is
+olvasható.</li>
+<li><strong>JTDX nézet</strong> (IZ7NLJ): a két dekódolási ablak közötti
+elválasztó tovább húzható jobbra.</li>
 </ul>
-<h2 id="radio-es-sdr"><a name="radio-es-sdr"></a><span class="header-section-number">2.3</span>
+<h2 id="radio-es-sdr"><a name="radio-es-sdr"></a><span class="header-section-number">3.3</span>
 Rádió és SDR</h2>
 <ul>
 <li><strong>Kattintás az üzemmódra</strong> (IK0NHT, Pierluigi):
@@ -416,11 +555,15 @@ van.</li>
 <li><strong>Széles sáv füleken</strong> (IK0NHT): HF és 50 MHz, VHF
 transzverterrel, MAP65 és QMAP, mindegyik a saját csatornáival.</li>
 <li><strong>MSKMAP, kísérleti:</strong> külön program, amely az SDR
-teljes szélességében dekódolja az MSK144-et.</li>
+teljes szélességében dekódolja az MSK144-et. Kattints duplán egy
+állomásra, és az NBMODES odahangol, a hívójelet kitöltve; a TX-et te
+kapcsolod be.</li>
 <li><strong>Profilok</strong> (DK5EW): a hívójel és a lokátor már ki van
-töltve, és egy gomb elkészíti a profilt egy másik rádióhoz.</li>
+töltve, és egy gomb elkészíti a profilt egy másik rádióhoz. Az
+<strong>Átalakítás egy rádió profiljává…</strong> saját rádiót és hangot
+ad annak a profilnak, amely csak a hívójelet cserélte.</li>
 </ul>
-<h2 id="halozat-es-naplo"><a name="halozat-es-naplo"></a><span class="header-section-number">2.4</span>
+<h2 id="halozat-es-naplo"><a name="halozat-es-naplo"></a><span class="header-section-number">3.4</span>
 Hálózat és napló</h2>
 <ul>
 <li><strong>N6NU LiveCQ-ja:</strong> elküldheted a saját dekódolásaidat,
@@ -433,11 +576,18 @@ lehetőségek a Szűrőkből is megnyílnak.</li>
 <li><strong>QRZ és Club Log</strong> (IU8MHG, Gianni): a kulccsal együtt
 másolt szóközök törlődnek, és a kulcs a menüből újra beírható.</li>
 <li><strong>QSO-k importálása Log4OM-ból és CQRLOG-ból:</strong> a
-frekvencia, a nap és az idő helyes. Ha már importált CQRLOG-ból vagy más
-SQLite naplóból, az új importálás előtt törölje azokat a QSO-kat,
+frekvencia, a nap és az idő helyes. Ha már importáltál CQRLOG-ból vagy
+más SQLite naplóból, az új importálás előtt töröld azokat a QSO-kat,
 különben kétszer szerepelnek.</li>
+<li><strong>Pontosabb USA-állam:</strong> ha egy négyzet több államra is
+kiterjed, a program a CALL3 lokátorát használja, és az állam a naplóba
+is bekerül. A <strong>Hiányzó USA-államok kitöltése…</strong> a Napló
+ablak menüjében kiegészíti a régi QSO-kat: előbb megmutatja a számokat,
+és rákérdez.</li>
+<li><strong>Mentett WAV fájlok</strong> akár csak <strong>1
+napig</strong> is: Fájl › Mentés › Mentett WAV fájlok megtartása.</li>
 </ul>
-<h2 id="konnyedebb"><a name="konnyedebb"></a><span class="header-section-number">2.5</span>
+<h2 id="konnyedebb-1"><a name="konnyedebb-1"></a><span class="header-section-number">3.5</span>
 Könnyedebb</h2>
 <ul>
 <li>A CALL3.TXT óránkénti mentése kb. 3,5 másodpercről 0,3 másodpercre
@@ -447,7 +597,7 @@ csökkent. A parancspanelt a program már nem méri újra a TX minden elején
 <p>Ezeket a funkciókat PC-n teszteltük, adásban még nem. Ha használod
 őket, kérjük, írd meg, hogyan sikerült.</p>
 <h1 id="ujdonsagok-az-1.11.0-s-verzioban"><a name="ujdonsagok-az-1.11.0-s-verzioban"></a><span
-class="header-section-number">3</span> Újdonságok az 1.11.0-s
+class="header-section-number">4</span> Újdonságok az 1.11.0-s
 verzióban</h1>
 <p>Az 1.11.0 rendet tesz a kezelőfelületen (egyetlen ☰ menü minden
 nézetben, minden nézetben ugyanazok a parancsok, buboréksúgók a
@@ -458,16 +608,16 @@ a KiwiSDR-t és a SpyServert, valamint szöveges ablakokat a clusterhez és
 a repülőgépekhez. Ahol egy új funkció ki van kapcsolva, a dekódolások, a
 fájlok és a képernyő ugyanolyanok maradnak, mint korábban.</p>
 <h2 id="hogyan-valts-az-1.11.0-ra-ezt-olvasd-el-eloszor"><a name="hogyan-valts-az-1.11.0-ra-ezt-olvasd-el-eloszor"></a><span
-class="header-section-number">3.1</span> Hogyan válts az 1.11.0-ra (ezt
+class="header-section-number">4.1</span> Hogyan válts az 1.11.0-ra (ezt
 olvasd el először)</h2>
 <ul>
-<li><strong>Ha az 1.9.0-s vagy az 1.10.0-s verzió van fent, az 1.11.0-t
+<li><strong>Ha az 1.9.0-s vagy az 1.10.0-s verzió van fent, az 1.19.0-t
 egyszer kézzel kell telepítened.</strong> Ezek a verziók nem látják az
 új frissítési csomagot (<code>.nbmpkg2</code>). Töltsd le a telepítőt az
 NBMODES-IC8TEM GitHubos kiadási oldaláról: <strong>x64</strong>
-(<code>NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe</code>) 64 bites
+(<code>NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe</code>) 64 bites
 Windowshoz, <strong>x86</strong>
-(<code>NBMODES-IC8TEM-1.11.0-windows-x86-setup.exe</code>) 32 bites
+(<code>NBMODES-IC8TEM-1.19.0-windows-x86-setup.exe</code>) 32 bites
 Windowshoz, ugyanazt a típust, amelyik eddig is volt. Telepítsd a régi
 verzió fölé: a beállítások és a napló megmaradnak.</li>
 <li><strong>Ezután a frissítések automatikusak, megerősítéssel</strong>:
@@ -480,7 +630,7 @@ megtörténhetett, hogy a 64 bites csomagot kapták meg, és az NBMODES
 többé nem indult el.</li>
 </ul>
 <h2 id="egyetlen-menu-es-buboreksugok-a-menukben"><a name="egyetlen-menu-es-buboreksugok-a-menukben"></a><span
-class="header-section-number">3.2</span> Egyetlen ☰ menü és
+class="header-section-number">4.2</span> Egyetlen ☰ menü és
 buboréksúgók a menükben</h2>
 <ul>
 <li><strong>Egyetlen menü minden nézetben.</strong> A normál és a JTDX
@@ -502,7 +652,7 @@ kapcsolva).</li>
 <li>A lapokkal ellátott ablakokban a lapok neve már nem csonkul.</li>
 </ul>
 <h2 id="a-nezetek-mindenhol-ugyanazok-a-parancsok"><a name="a-nezetek-mindenhol-ugyanazok-a-parancsok"></a><span
-class="header-section-number">3.3</span> A nézetek: mindenhol ugyanazok
+class="header-section-number">4.3</span> A nézetek: mindenhol ugyanazok
 a parancsok</h2>
 <ul>
 <li><strong>Egy parancs minden nézetben ugyanaz</strong>: az Auto-Vál.,
@@ -567,7 +717,7 @@ fölöttük.</li>
 </ul>
 <p>Lásd <strong>A főablak</strong> fejezetet.</p>
 <h2 id="fox-hound-superfox-es-superhound-minden-nezetben"><a name="fox-hound-superfox-es-superhound-minden-nezetben"></a><span
-class="header-section-number">3.4</span> Fox, Hound, SuperFox és
+class="header-section-number">4.4</span> Fox, Hound, SuperFox és
 SuperHound minden nézetben</h2>
 <p><strong>DXpedition (Fox/Hound)</strong> (DXpedíció) almenü a
 <strong>☰ › Automation</strong> és a <strong>☰ › Dekódolás ›
@@ -578,7 +728,7 @@ mutatja az állapotot. Fox vagy SuperFox esetén a Multi Answer kikapcsol,
 és a normál FT8-cal visszajön. Ha elhagyod az FT8-at, a Fox és a Hound
 magától kikapcsol, a TX engedélyezésével együtt.</p>
 <h2 id="szurok-bypass-kiemeles-es-piros-sorok"><a name="szurok-bypass-kiemeles-es-piros-sorok"></a><span
-class="header-section-number">3.5</span> Szűrők, Bypass, kiemelés és
+class="header-section-number">4.5</span> Szűrők, Bypass, kiemelés és
 piros sorok</h2>
 <ul>
 <li><strong>Bypass gomb</strong> a Sávaktivitás fejlécében, minden
@@ -604,7 +754,7 @@ szűr.</li>
 </ul>
 <p>Lásd a <strong>Színek, értesítések és szűrők</strong> fejezetet.</p>
 <h2 id="teljesebb-importalas-a-jtdx-bol"><a name="teljesebb-importalas-a-jtdx-bol"></a><span
-class="header-section-number">3.6</span> Teljesebb importálás a
+class="header-section-number">4.6</span> Teljesebb importálás a
 JTDX-ből</h2>
 <p>A <strong>☰ › Fájl › Beállítások importálása WSJT-X / JTDX / MSHV
 programból…</strong> most a JTDX-ből átveszi a két színkészletet
@@ -617,7 +767,7 @@ országokat rejtenek el (ha a JTDX-ben be voltak kapcsolva), a
 üzenetek elrejtése) beállítást és az FT8 menetek számát. Jelszavakat és
 tokeneket soha nem vesz át. Lásd a <strong>Telepítés és első
 indítás</strong> fejezetet.</p>
-<h2 id="dekodolas"><a name="dekodolas"></a><span class="header-section-number">3.7</span>
+<h2 id="dekodolas-1"><a name="dekodolas-1"></a><span class="header-section-number">4.7</span>
 Dekódolás</h2>
 <ul>
 <li><strong>Összetett hívójelek</strong>: a többszálú FT8 dekóder egy
@@ -640,7 +790,7 @@ be.</li>
 <li><strong>Két nyitott NBMODES</strong>: a késői fázis dekódolásai már
 nem keverednek a két példány között.</li>
 </ul>
-<h2 id="radio-es-cat"><a name="radio-es-cat"></a><span class="header-section-number">3.8</span>
+<h2 id="radio-es-cat"><a name="radio-es-cat"></a><span class="header-section-number">4.8</span>
 Rádió és CAT</h2>
 <ul>
 <li><strong>TX a DX frekvenciáján</strong>: az új <strong>Allow TX on
@@ -695,7 +845,7 @@ válaszol, a dekódolások átlagos DT-jével) méri, és vételhez és adáshoz
 legfeljebb 3 másodpercet javít, a Windows órájához nem nyúlva. Lásd az
 «Óra és periódus» részt <strong>A főablak</strong> fejezetben.</li>
 </ul>
-<h2 id="naplo"><a name="naplo"></a><span class="header-section-number">3.9</span> Napló</h2>
+<h2 id="naplo"><a name="naplo"></a><span class="header-section-number">4.9</span> Napló</h2>
 <ul>
 <li>Minden naplózott QSO után az állapotsor kiírja, hogy a QSO bekerült
 a naplóba (hívójel, sáv és üzemmód).</li>
@@ -705,7 +855,7 @@ QO-100-hoz.</li>
 <li>A naplóablak minden QSO után frissül.</li>
 </ul>
 <h2 id="sdr-szelessavu-vetel-cluster-es-repulogepek"><a name="sdr-szelessavu-vetel-cluster-es-repulogepek"></a><span
-class="header-section-number">3.10</span> SDR, szélessávú vétel, cluster
+class="header-section-number">4.10</span> SDR, szélessávú vétel, cluster
 és repülőgépek</h2>
 <ul>
 <li><strong>KiwiSDR</strong> (I/Q és hang) és
@@ -728,7 +878,7 @@ felé.</li>
 vagy több csatornánál kb. negyedével kevesebb CPU.</li>
 </ul>
 <h2 id="a-rotor-es-a-station-ablak"><a name="a-rotor-es-a-station-ablak"></a><span
-class="header-section-number">3.11</span> A rotor és a «Station»
+class="header-section-number">4.11</span> A rotor és a «Station»
 ablak</h2>
 <ul>
 <li><strong>☰ › Eszközök › Station (rotator, power, SWR)…</strong>
@@ -738,14 +888,14 @@ path) és a rádió teljesítménymérője egy ablakban.</li>
 üzemmódokban, a sked elején választott oldallal.</li>
 </ul>
 <h2 id="makrok-mint-az-mshv-ben"><a name="makrok-mint-az-mshv-ben"></a><span
-class="header-section-number">3.12</span> Makrók, mint az MSHV-ben</h2>
+class="header-section-number">4.12</span> Makrók, mint az MSHV-ben</h2>
 <p>A Tx1–Tx7 makrók az MSHV mintájára, MSK144-hez, FT8-hoz, FT4-hez,
 Q65-höz és JT65-höz is, a Beállítások <strong>Tx Makrók</strong> lapján
 vannak; a <strong>☰ › Eszközök › MS macros (as MSHV)…</strong> (MS
 makrók, mint az MSHV-ben) megnyitja ezt a lapot. Az alapértelmezett
 makrók ugyanazokat az üzeneteket adják, mint korábban.</p>
 <h2 id="memoria-keves-ram-mal"><a name="memoria-keves-ram-mal"></a><span
-class="header-section-number">3.13</span> Memória kevés RAM-mal</h2>
+class="header-section-number">4.13</span> Memória kevés RAM-mal</h2>
 <ul>
 <li><strong>Vízesés és grafikus kártya</strong>: egyes grafikus
 kártyákkal a GPU által rajzolt vízesés egyre több memóriát foglalt. Most
@@ -763,7 +913,7 @@ beolvassa, a késői fázis nem tart belőle második példányt a memóriában,
 és a fájlt legfeljebb óránként egyszer és bezáráskor menti.</li>
 </ul>
 <h2 id="bezaras-lefagyasok-es-naplok"><a name="bezaras-lefagyasok-es-naplok"></a><span
-class="header-section-number">3.14</span> Bezárás, lefagyások és
+class="header-section-number">4.14</span> Bezárás, lefagyások és
 naplók</h2>
 <ul>
 <li><strong>Nincs több lefagyás bezáráskor</strong>: a rádióra
@@ -782,7 +932,7 @@ előkészítése…): ez a sor jelenik meg az állapotsorban, amíg az NBMODES
 régebbiek maguktól törlődnek.</li>
 </ul>
 <h2 id="biztonsagosabb-frissitesek-es-mentett-fajlok"><a name="biztonsagosabb-frissitesek-es-mentett-fajlok"></a><span
-class="header-section-number">3.15</span> Biztonságosabb frissítések és
+class="header-section-number">4.15</span> Biztonságosabb frissítések és
 mentett fájlok</h2>
 <ul>
 <li><strong>Frissítések megerősítéssel</strong>: csak hivatalos verziók,
@@ -802,7 +952,7 @@ egyszer újra megjelenik; a négyzet most mindig fogadja a
 kattintást.</li>
 </ul>
 <h2 id="az-1.11.0-utolso-kiegeszitesei"><a name="az-1.11.0-utolso-kiegeszitesei"></a><span
-class="header-section-number">3.16</span> Az 1.11.0 utolsó
+class="header-section-number">4.16</span> Az 1.11.0 utolsó
 kiegészítései</h2>
 <ul>
 <li><strong>Azokon a PC-ken, amelyek nem bírják</strong> (490. tétel):
@@ -887,7 +1037,7 @@ bejegyzések elvesztése nélkül magától megtisztul; a kézi, rögzített és
 cluster-bejegyzések már nem változnak a spotokkal.</li>
 </ul>
 <h3 id="a-jtalert-hasznalata-az-nbmodes-ic8tem-mel"><a name="a-jtalert-hasznalata-az-nbmodes-ic8tem-mel"></a><span
-class="header-section-number">3.16.1</span> A JTAlert használata az
+class="header-section-number">4.16.1</span> A JTAlert használata az
 NBMODES-IC8TEM-mel</h3>
 <p>A JTAlert még nem ismeri név szerint az NBMODES-IC8TEM-et: induláskor
 a WSJT-X-et (<code>wsjtx.exe</code>) keresi, és annak beállításaiból
@@ -916,7 +1066,7 @@ JTAlertet, ismételd meg a 3-5. lépést. Az «Azonosítás WSJT-X-ként UDP-n»
 maradjon bekapcsolva. A <code>--rig-name</code> használatakor
 mindkettőnél ugyanazt a nevet add meg. A JTAlert 2.100 és újabb verziói
 nem futnak Windows 7-en és 8-on.</p>
-<h2 id="koszonet"><a name="koszonet"></a><span class="header-section-number">3.17</span>
+<h2 id="koszonet"><a name="koszonet"></a><span class="header-section-number">4.17</span>
 Köszönet</h2>
 <p>Köszönet az <strong>NB2</strong> szűrők (NR0V, LZ2HV, DL2FW) és a
 <strong>ZAP</strong> (K1JT és a WSJT Development Group) ötleteinek
@@ -926,7 +1076,7 @@ IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY
 és a többieknek. A tesztelők a <strong>Köszönetnyilvánítás</strong>
 fejezetben is szerepelnek.</p>
 <h1 id="ujdonsagok-az-1.5.0-s-verzioban"><a name="ujdonsagok-az-1.5.0-s-verzioban"></a><span
-class="header-section-number">4</span> Újdonságok az 1.5.0-s
+class="header-section-number">5</span> Újdonságok az 1.5.0-s
 verzióban</h1>
 <ul>
 <li><strong>MSHV nézet</strong> (<em>Nézet › A főablak elrendezése ›
@@ -976,7 +1126,7 @@ LDPC(128,90) és az LDPC(174,91) összehasonlítása a
 <li><strong>Linux</strong>: csak az x86_64 csomag maradt.</li>
 </ul>
 <h1 id="ujdonsagok-az-1.4.1-es-es-1.4.2-es-verzioban"><a name="ujdonsagok-az-1.4.1-es-es-1.4.2-es-verzioban"></a><span
-class="header-section-number">5</span> Újdonságok az 1.4.1-es és
+class="header-section-number">6</span> Újdonságok az 1.4.1-es és
 1.4.2-es verzióban</h1>
 <ul>
 <li><strong>JTDX-stílusú dekódolások</strong>: a pozitív és negatív DT
@@ -1019,11 +1169,11 @@ Arch/Manjaro/EndeavourOS-hez (x86_64), telepítő
 archívum (<code>./nbmodes.sh</code>).</li>
 </ul>
 <h1 id="telepites-es-elso-inditas"><a name="telepites-es-elso-inditas"></a><span
-class="header-section-number">6</span> Telepítés és első indítás</h1>
-<h2 id="telepites"><a name="telepites"></a><span class="header-section-number">6.1</span>
+class="header-section-number">7</span> Telepítés és első indítás</h1>
+<h2 id="telepites"><a name="telepites"></a><span class="header-section-number">7.1</span>
 Telepítés</h2>
 <ol style="list-style-type: decimal">
-<li>Futtasd a <code>NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe</code>
+<li>Futtasd a <code>NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe</code>
 (64 bites Windows) vagy a <code>…-windows-x86-setup.exe</code> (32 bites
 Windows) telepítőt, és kövesd a lépéseket. Az NBMODES a WSJT-X és a JTDX
 mellé települ, azokhoz nem nyúl: a mappák, beállítások és naplók külön
@@ -1038,7 +1188,7 @@ fájlokon, a mappákat és a hálózatot, és az eredményt a részletes naplób
 írja (<code>COLLAUDO</code> sorok). Soha nem ad.</li>
 </ol>
 <h2 id="a-kezdokepernyo-es-a-foablak-az-elso-inditaskor"><a name="a-kezdokepernyo-es-a-foablak-az-elso-inditaskor"></a><span
-class="header-section-number">6.2</span> A kezdőképernyő és a főablak az
+class="header-section-number">7.2</span> A kezdőképernyő és a főablak az
 első indításkor</h2>
 <p>Amíg az NBMODES indul, megjelenik a <strong>kezdőképernyő</strong>.
 Ha bejelölöd a <strong>Do not show this again</strong> (ne mutassa
@@ -1047,7 +1197,7 @@ verzióval egyszer</strong> újra megjelenik. Az első indításkor a főablak
 <strong>teljes képernyőre nagyítva</strong> nyílik meg; utána úgy nyílik
 meg, ahogy bezártad.</p>
 <h2 id="vezetett-elso-inditas"><a name="vezetett-elso-inditas"></a><span
-class="header-section-number">6.3</span> Vezetett első indítás</h2>
+class="header-section-number">7.3</span> Vezetett első indítás</h2>
 <p>Az első indításkor egy ablak lépésről lépésre felajánlja:</p>
 <ul>
 <li>a <strong>beállítások importálását</strong> a WSJT-X-ből, JTDX-ből
@@ -1072,7 +1222,7 @@ Ha hiányzik a hangkártya, egy figyelmeztetés azonnal jelzi.</li>
 <p>Ha mindent elölről akarsz kezdeni, használd a <strong>Fájl › Vezetett
 újrakonfigurálás…</strong> menüpontot, amely ugyanazokon a lépéseken
 megy végig.</p>
-<h2 id="allomasprofilok"><a name="allomasprofilok"></a><span class="header-section-number">6.4</span>
+<h2 id="allomasprofilok"><a name="allomasprofilok"></a><span class="header-section-number">7.4</span>
 Állomásprofilok</h2>
 <p>Ha több rádiót vagy állomást használsz, minden WSJT-X konfiguráció
 egy <strong>profil</strong>. A <strong>☰ › Profilok</strong> menü
@@ -1092,9 +1242,9 @@ túl keskeny (kb. 900 pixelnél keskenyebb ablak), a profilválasztó
 helyett alul egy gomb jelenik meg a profil nevével; a kompakt és az MSHV
 nézetben ez a gomb az alsó sávban van. Adás közben vagy félbehagyott QSO
 alatt a váltást elutasítja.</p>
-<h1 id="a-foablak"><a name="a-foablak"></a><span class="header-section-number">7</span> A
+<h1 id="a-foablak"><a name="a-foablak"></a><span class="header-section-number">8</span> A
 főablak</h1>
-<h2 id="az-ablak-reszei"><a name="az-ablak-reszei"></a><span class="header-section-number">7.1</span>
+<h2 id="az-ablak-reszei"><a name="az-ablak-reszei"></a><span class="header-section-number">8.1</span>
 Az ablak részei</h2>
 <ul>
 <li><strong>Sávaktivitás</strong> (bal oldalt): a periódus összes
@@ -1125,7 +1275,7 @@ csatorna is; az alsó határ a <strong>Kezdő</strong> értéket
 követi).</li>
 </ul>
 <h2 id="automatikus-elrendezes-es-kis-kepernyok"><a name="automatikus-elrendezes-es-kis-kepernyok"></a><span
-class="header-section-number">7.2</span> Automatikus elrendezés és kis
+class="header-section-number">8.2</span> Automatikus elrendezés és kis
 képernyők</h2>
 <p>A <strong>Nézet › A főablak elrendezése</strong> három lehetőséget
 kínál:</p>
@@ -1150,7 +1300,7 @@ forma.</p>
 legközelebbi elférőt használja, és ezt a naplóba írja («Disposizione
 finestra» sor).</p>
 <h3 id="kompakt-nezet-ket-nbmodes-egymas-mellett"><a name="kompakt-nezet-ket-nbmodes-egymas-mellett"></a><span
-class="header-section-number">7.2.1</span> Kompakt nézet (két NBMODES
+class="header-section-number">8.2.1</span> Kompakt nézet (két NBMODES
 egymás mellett)</h3>
 <p>A <strong>Nézet › Kompakt nézet</strong> (Ctrl+Shift+P) arra való,
 hogy két NBMODES egymás mellett legyen egy 1920×1080-as képernyőn,
@@ -1183,13 +1333,13 @@ menüpont: vékonyabb gombok és mezők, valamint 8 pontos MS Shell Dlg 2
 betűtípus. <strong>Automatikus</strong> esetén a program induláskor
 dönt.</p>
 <h2 id="az-allapot-kartya"><a name="az-allapot-kartya"></a><span
-class="header-section-number">7.3</span> Az Állapot kártya</h2>
+class="header-section-number">8.3</span> Az Állapot kártya</h2>
 <p>Az <strong>Állapot</strong> kártya rácsban mutatja: rádió és CAT, TX,
 teljesítmény és SWR, aktuális tevékenység, utolsó adás, Doppler,
 hálózat, hang, RAM- és CPU-használat. Ha a rádió nem válaszol, ha a hang
 10 másodpercnél tovább hiányzik, vagy a CAT válaszokat veszít, a
 figyelmeztetés itt jelenik meg, nem felugró ablakban.</p>
-<h2 id="ora-es-periodus"><a name="ora-es-periodus"></a><span class="header-section-number">7.4</span>
+<h2 id="ora-es-periodus"><a name="ora-es-periodus"></a><span class="header-section-number">8.4</span>
 Óra és periódus</h2>
 <ul>
 <li>A nagy <strong>UTC óra</strong> a PC idejét mutatja. Az NTP
@@ -1221,7 +1371,7 @@ közben szürke, adás közben piros.</li>
 melyik felében adsz.</li>
 </ul>
 <h2 id="frekvencia-kattintasok-es-gorgo"><a name="frekvencia-kattintasok-es-gorgo"></a><span
-class="header-section-number">7.5</span> Frekvencia: kattintások és
+class="header-section-number">8.5</span> Frekvencia: kattintások és
 görgő</h2>
 <p>A frekvencián (QRG) a következőket teheted:</p>
 <ul>
@@ -1232,7 +1382,7 @@ számjegy fölött azt a számjegyet változtatja, máshol ±1 kHz-cel léptet.
 A frekvencia az utolsó lépés után 150 ms-mal megy a rádióra. Adás közben
 a görgő nem csinál semmit.</li>
 </ul>
-<h1 id="beallitasok"><a name="beallitasok"></a><span class="header-section-number">8</span>
+<h1 id="beallitasok"><a name="beallitasok"></a><span class="header-section-number">9</span>
 Beállítások</h1>
 <p>A <strong>Fájl › Beállítások…</strong> menüponttal vagy az
 <strong>F2</strong> billentyűvel nyílnak meg. Ha vétel közben nyitod
@@ -1245,7 +1395,7 @@ görgővel <strong>csak a mezőre kattintás után</strong> változtat
 értéket. Kattintás nélkül a görgő az oldalt görgeti: semmi sem változik
 véletlenül.</p>
 </blockquote>
-<h2 id="radio-cat"><a name="radio-cat"></a><span class="header-section-number">8.1</span> Rádió
+<h2 id="radio-cat"><a name="radio-cat"></a><span class="header-section-number">9.1</span> Rádió
 (CAT)</h2>
 <ul>
 <li>Válaszd ki a rádiót, a portot és a sebességet, mint a WSJT-X-ben.
@@ -1296,7 +1446,7 @@ start normally</strong> (az elakadt példány bezárása és normál indítás)
 gomb bezárja.</li>
 </ul>
 <h3 id="tobb-program-ugyanazon-a-radion"><a name="tobb-program-ugyanazon-a-radion"></a><span
-class="header-section-number">8.1.1</span> Több program ugyanazon a
+class="header-section-number">9.1.1</span> Több program ugyanazon a
 rádión</h3>
 <p>Az NBMODES <strong>rigctld kiszolgálót</strong> (127.0.0.1:4532) és
 <strong>TCI kiszolgálót</strong> (ws://127.0.0.1:41001) kínál más
@@ -1315,7 +1465,7 @@ ha onnan akarod vezérelni a rádiót, zárd be a másik NBMODES-t, és
 indítsd újra ezt. Nem vonatkozik a rigctld, az Omni-Rig, a DX Lab, a HRD
 és az FLRig esetére, amelyek már megosztják a rádiót; ugyanannak a TCI
 rádiónak az RX1 és RX2 vevője nem akadályozza egymást.</p>
-<h2 id="hang"><a name="hang"></a><span class="header-section-number">8.2</span> Hang</h2>
+<h2 id="hang"><a name="hang"></a><span class="header-section-number">9.2</span> Hang</h2>
 <p>Mint a WSJT-X-ben. Ezen felül az Állapot kártyán van egy bemeneti
 szintjelző, és jelzi a hang hiányát. A <strong>Vol RX</strong> és
 <strong>Vol TX</strong> hangerő a nagy gombok sorában van; a dB érték
@@ -1323,7 +1473,7 @@ kézzel is beírható. A <strong>Vol RX</strong>, a <strong>Vol
 TX</strong>, az AGC és a teljesítmény csak a csúszkára kattintás után
 változik az egér görgőjével.</p>
 <h2 id="altalanos-automatikus-sorrend"><a name="altalanos-automatikus-sorrend"></a><span
-class="header-section-number">8.3</span> Általános: automatikus
+class="header-section-number">9.3</span> Általános: automatikus
 sorrend</h2>
 <ul>
 <li><strong>TX felügyelet</strong>: beavatkozás nélküli adási percek,
@@ -1352,16 +1502,16 @@ jelenlegi hívójel használata» és «Napló szűrése dátumtól/időtől». 
 biztosítják, hogy csak a megfelelő QSO-k számítsanak «korábbi
 QSO»-nak.</li>
 </ul>
-<h2 id="naplo-es-lotw"><a name="naplo-es-lotw"></a><span class="header-section-number">8.4</span>
+<h2 id="naplo-es-lotw"><a name="naplo-es-lotw"></a><span class="header-section-number">9.4</span>
 Napló és LoTW</h2>
 <p>LoTW felhasználók: egy hívójel akkor számít LoTW felhasználónak, ha N
 napnál rövidebb ideje <strong>vagy</strong> egy választott dátum után
 töltött fel. A sor végi LoTW jelet a <strong>Nézet › Megjelenés</strong>
 alatt lehet bekapcsolni.</p>
-<h1 id="dekodolas-1"><a name="dekodolas-1"></a><span class="header-section-number">9</span>
+<h1 id="dekodolas-2"><a name="dekodolas-2"></a><span class="header-section-number">10</span>
 Dekódolás</h1>
 <h2 id="ft8-es-ft4-harom-lepesben"><a name="ft8-es-ft4-harom-lepesben"></a><span
-class="header-section-number">9.1</span> FT8 és FT4 három lépésben</h2>
+class="header-section-number">10.1</span> FT8 és FT4 három lépésben</h2>
 <p>Az NBMODES minden FT8 periódust három időpontban dekódol:</p>
 <ol style="list-style-type: decimal">
 <li><strong>korai dekódolások</strong> kb. 11,8 és 13,5 s-nál, hogy az
@@ -1385,7 +1535,7 @@ késői sor neked szóló válasz, és a periódus kezdetétől számított
 <strong>3 másodpercen belül</strong> érkezik (FT4-ben 1,8 s), a Multi
 Answer azonnal válaszol ebben a periódusban.</p>
 <h2 id="lassu-pc-k-a-jeloltlista-ritkitasa"><a name="lassu-pc-k-a-jeloltlista-ritkitasa"></a><span
-class="header-section-number">9.2</span> Lassú PC-k: a jelöltlista
+class="header-section-number">10.2</span> Lassú PC-k: a jelöltlista
 ritkítása</h2>
 <p>Ha a dekódolás nem győzi, az NBMODES lépésenként könnyít rajta
 (<strong>Dekódolás › A PC teljesítménye</strong>):</p>
@@ -1400,15 +1550,15 @@ beállítással mindent maga végez; rögzítheted vagy ki is kapcsolhatod. A
 naplóban lévő <code>NBM decode load level</code> sorok megmondják,
 melyik lépésnél tartasz.</p>
 <h2 id="elcsuszas-144-mhz-tol"><a name="elcsuszas-144-mhz-tol"></a><span
-class="header-section-number">9.3</span> Elcsúszás (144 MHz-től)</h2>
+class="header-section-number">10.3</span> Elcsúszás (144 MHz-től)</h2>
 <p>VHF-en és magasabb sávokon, ha a DX (vagy az RX frekvenciádhoz közeli
 jel) nincs dekódolva, az NBMODES ±5 Hz/s-ig terjedő <strong>lineáris
 elcsúszást</strong> keres (a Dekódolás lapon ±2 és ±6 között állítható),
 korrigálja és újrapróbálja. Az így visszanyert sorok <strong>d</strong>
 betűvel végződnek. IZ6NNH MadModem módszere.</p>
 <h2 id="a-priori-ap-dekodolasok-es-az-a-priori-szuro"><a name="a-priori-ap-dekodolasok-es-az-a-priori-szuro"></a><span
-class="header-section-number">9.4</span> A priori (AP) dekódolások és az
-a priori szűrő</h2>
+class="header-section-number">10.4</span> A priori (AP) dekódolások és
+az a priori szűrő</h2>
 <p>Az a priori dekódolások (a1…a9, q1…q3 jelöléssel) a leggyengébbek, de
 a legnagyobb a hibakockázatuk is. Az <strong>a priori szűrő</strong>
 (<strong>Nézet › A priori teljesítményteszt</strong>):</p>
@@ -1427,7 +1577,7 @@ lehetővé teszi a visszatartott sorok kézi megjelenítését
 (<strong>[MAN]</strong> jel, soha nem kerül az automatikus sorrendbe),
 vagy egy küldő megbízhatónak jelölését a munkamenet idejére.</p>
 <h3 id="hogyan-mukodik-lepesrol-lepesre"><a name="hogyan-mukodik-lepesrol-lepesre"></a><span
-class="header-section-number">9.4.1</span> Hogyan működik, lépésről
+class="header-section-number">10.4.1</span> Hogyan működik, lépésről
 lépésre</h3>
 <p>Egy FT8- vagy FT4-üzenet 77 bitből áll: 29 az első hívójelé, 29 a
 másodiké, 19 a többié (riport, lokátor, RR73 és üzenettípus). Az adó
@@ -1482,7 +1632,7 @@ valamivel több hamis dekódolással. Az <strong>a7</strong> és az
 <strong>a8</strong> másképp működik: a jelet teljes üzenetek listájával
 hasonlítja össze, és a leghasonlóbbat tartja meg.</p>
 <h3 id="milyen-segitsegeket-probal-a-qso-egyes-pillanataiban"><a name="milyen-segitsegeket-probal-a-qso-egyes-pillanataiban"></a><span
-class="header-section-number">9.4.2</span> Milyen segítségeket próbál a
+class="header-section-number">10.4.2</span> Milyen segítségeket próbál a
 QSO egyes pillanataiban</h3>
 <p>A kiválasztott üzenettől (Tx1…Tx6) függ, mert a dekóder ebből tudja,
 milyen válasz várható:</p>
@@ -1531,7 +1681,8 @@ milyen válasz várható:</p>
 <p>Az a3, a4, a5 és a6 igényli a DX hívójelét a mezőjében. Az a7, a8 és
 a9 saját szabályokat követ, ezek a jelölések táblázatában vannak.</p>
 <h3 id="mikor-nem-segithet-az-ap"><a name="mikor-nem-segithet-az-ap"></a><span
-class="header-section-number">9.4.3</span> Mikor nem segíthet az AP</h3>
+class="header-section-number">10.4.3</span> Mikor nem segíthet az
+AP</h3>
 <ul>
 <li><strong>A DX mező üres vagy hibás.</strong> Üres: az a3…a6 kimarad.
 Hibás: a dekóder rossz állomást keres, és egy hamis sor éppen azt a
@@ -1543,7 +1694,7 @@ elmozdult, menj utána.</li>
 hívójelek: a WSJT-X dekóderével néhány segítség kimarad.</li>
 </ul>
 <h3 id="hogyan-itelj-meg-egy-ap-sort"><a name="hogyan-itelj-meg-egy-ap-sort"></a><span
-class="header-section-number">9.4.4</span> Hogyan ítélj meg egy AP
+class="header-section-number">10.4.4</span> Hogyan ítélj meg egy AP
 sort</h3>
 <p>A <strong>kiolvasott</strong> részt nézd, ne a feltételezettet: az
 «IC8TEM K1ABC R-15 a3» sorban a dekóder csak az «R-15» részt olvasta ki.
@@ -1553,7 +1704,7 @@ hallott hívójelben, az országhoz nem illő lokátorban vagy a furcsa
 DT-ben. Ha bizonytalan vagy, várj még egy periódust: az igazi üzenet
 általában ismétlődik, a hamis szinte soha.</p>
 <h3 id="mit-jelentenek-a-jelolesek"><a name="mit-jelentenek-a-jelolesek"></a><span
-class="header-section-number">9.4.5</span> Mit jelentenek a
+class="header-section-number">10.4.5</span> Mit jelentenek a
 jelölések</h3>
 <p>A jelölés megmondja, <strong>mit vett adottnak a dekóder</strong>: az
 üzenetnek azt a részét nem a jelből olvasta ki, hanem feltételezte. A
@@ -1753,7 +1904,7 @@ számjeggyel, ha átlagolást használ. Hound módban és versenyekben az
 a1…a6 tartalma kicsit változik (például a1 = «CQ TEST ???»), és Hound
 módban a többszálú dekóder az AP dekódolásai nagy részét a9-cel
 jelöli.</p>
-<h2 id="zaj-es-zavarok"><a name="zaj-es-zavarok"></a><span class="header-section-number">9.5</span>
+<h2 id="zaj-es-zavarok"><a name="zaj-es-zavarok"></a><span class="header-section-number">10.5</span>
 Zaj és zavarok</h2>
 <ul>
 <li><strong>NB2</strong> (FT8, «vele és nélküle»): egy menet zajzárral
@@ -1763,9 +1914,9 @@ keresztüli módosítását, van sávonként állítható szoftveres RX
 csillapítás.</li>
 </ul>
 <h1 id="szinek-ertesitesek-es-szurok"><a name="szinek-ertesitesek-es-szurok"></a><span
-class="header-section-number">10</span> Színek, értesítések és
+class="header-section-number">11</span> Színek, értesítések és
 szűrők</h1>
-<h2 id="a-sorok-szinei"><a name="a-sorok-szinei"></a><span class="header-section-number">10.1</span>
+<h2 id="a-sorok-szinei"><a name="a-sorok-szinei"></a><span class="header-section-number">11.1</span>
 A sorok színei</h2>
 <p>A színek a JTDX-hez igazodnak: <strong>a szín mindig az egész sorra
 vonatkozik</strong>.</p>
@@ -1783,7 +1934,7 @@ RR73-ra is.</li>
 Színek</strong> alatt változtathatók, minden sávra vagy csoportonként
 (HF, VHF, UHF, Up).</p>
 <h3 id="sotet-tema-szurke-es-felkover-sorok"><a name="sotet-tema-szurke-es-felkover-sorok"></a><span
-class="header-section-number">10.1.1</span> Sötét téma: szürke és
+class="header-section-number">11.1.1</span> Sötét téma: szürke és
 félkövér sorok</h3>
 <p>A sötét témákban a normál szöveg majdnem fehér, ezért a szürke és a
 félkövér jobban feltűnik, mint a világos témában. Ezek nem hibák: azt
@@ -1814,20 +1965,20 @@ háttérnek.</li>
 <p>A CQ és 73 soroknak «CQ» szövegszíne van (sötét témában majdnem
 fehér, világosban fekete), és ha van, az újdonság háttere.</p>
 <h2 id="savcsoport-szerinti-qso"><a name="savcsoport-szerinti-qso"></a><span
-class="header-section-number">10.2</span> Sávcsoport szerinti QSO</h2>
+class="header-section-number">11.2</span> Sávcsoport szerinti QSO</h2>
 <p>A Szűrők kártyán <strong>«QSO = az egész sávcsoport»</strong>: a
 csoport egyik sávján (HF 1,8–28 MHz vagy 50 MHz-től felfelé)
 megdolgozott hívójel mindegyiken megdolgozottnak számít. 50 MHz-től
 felfelé egy új DXCC vagy lokátornégyzet a sávon továbbra is
 megdolgozandó marad.</p>
-<h2 id="ertesitesek"><a name="ertesitesek"></a><span class="header-section-number">10.3</span>
+<h2 id="ertesitesek"><a name="ertesitesek"></a><span class="header-section-number">11.3</span>
 Értesítések</h2>
 <p>A <strong>Beállítások › Értesítések</strong> alatt a JTDX négy
 menüpontja található: egyéb szabványos üzenetek, RR73/73, fordított
 szöveg és háttér, valamint a <strong>jelek</strong> (piros/kék, az AP
 karakter elrejtése). A <strong>hangriasztások</strong> szándékosan ki
 vannak kapcsolva.</p>
-<h2 id="szurok"><a name="szurok"></a><span class="header-section-number">10.4</span>
+<h2 id="szurok"><a name="szurok"></a><span class="header-section-number">11.4</span>
 Szűrők</h2>
 <ul>
 <li><strong>Eszközök › Szűrők: DXCC, lokátornégyzetek,
@@ -1840,9 +1991,10 @@ szóló sorok mindig átmennek</strong>.</li>
 szöveget, a verseny- és telemetriaüzeneteket.</li>
 <li><strong>Csak LoTW állomások</strong> és <strong>LoTW-t nem használó
 állomások elrejtése</strong>.</li>
-<li><strong>UDP szűrők</strong>: a JTAlert, GridTracker és hasonlók csak
-a CQ-kat és a neked szóló üzeneteket kapják, bizonytalan dekódolásokat
-soha.</li>
+<li><strong>UDP szűrők</strong> (alapból kikapcsolva): a JTAlert,
+GridTracker és hasonlók csak a CQ-kat és a neked szóló üzeneteket
+kapják, bizonytalan dekódolásokat soha. Az 1.19.0-s verziótól a többi
+szűrő által elrejtett sorok is elmennek.</li>
 <li><strong>Bypass</strong> (a Sávaktivitás fejlécében): egy pillanatra
 mindent megmutat; soha nincs bekapcsolva együtt a Szűrőkkel és a
 CQ/73-mal.</li>
@@ -1858,10 +2010,10 @@ elrejtése; az 1.11.0 óta, mint a JTDX-ben): ha az adás kezdetétől
 számított 2 másodpercen belül üzenetet váltasz, a félig elküldött üzenet
 sorát az új sor váltja fel.</li>
 </ul>
-<h1 id="qso-lebonyolitasa"><a name="qso-lebonyolitasa"></a><span class="header-section-number">11</span>
+<h1 id="qso-lebonyolitasa"><a name="qso-lebonyolitasa"></a><span class="header-section-number">12</span>
 QSO lebonyolítása</h1>
 <h2 id="dupla-kattintas-es-elso-uzenet"><a name="dupla-kattintas-es-elso-uzenet"></a><span
-class="header-section-number">11.1</span> Dupla kattintás és első
+class="header-section-number">12.1</span> Dupla kattintás és első
 üzenet</h2>
 <p>Egy dekódolásra <strong>dupla kattintás</strong> előkészíti a QSO-t.
 Választhatsz, hogy <strong>Tx1</strong>-gyel (hívójelek és lokátor) vagy
@@ -1872,7 +2024,7 @@ rögtön a <strong>riporttal</strong> (Tx2) kezdesz. Egy sorra
 módban a dupla kattintás dönt; bekapcsolt Multi Answer mellett a dupla
 kattintás várólistára teszi az állomást.</p>
 <h2 id="automatikus-sorrend"><a name="automatikus-sorrend"></a><span
-class="header-section-number">11.2</span> Automatikus sorrend</h2>
+class="header-section-number">12.2</span> Automatikus sorrend</h2>
 <ul>
 <li>Úgy működik, mint a WSJT-X-ben, plusz a JTDX szabálya: ha a hívott
 állomás nem válaszol, de válaszol egy állomás, amelyet az utolsó 2
@@ -1891,7 +2043,7 @@ kívüli összetett hívójellel a <strong>Tx CQ</strong> szürke; az 1.11.0
 alprofil-váltáskor is.</li>
 </ul>
 <h2 id="keresettek-es-dxpediciok"><a name="keresettek-es-dxpediciok"></a><span
-class="header-section-number">11.3</span> Keresettek és DXpedíciók</h2>
+class="header-section-number">12.3</span> Keresettek és DXpedíciók</h2>
 <p><strong>Kiegészítők › FT8/FT4 › Keresett (W&amp;P) és DXpedíció
 listák…</strong>: hívójelek, prefixek (<code>*</code>-gal), DXCC
 entitások és lokátorok. Az illeszkedő sorok saját színt kapnak. Ha egy
@@ -1900,15 +2052,16 @@ Hound, SuperFox és SuperHound a <strong>☰ › Automation › DXpedition
 (Fox/Hound)</strong> alatt választható (a <em>Dekódolás › Üzemmód</em>
 alatt is); egy piros gomb mutatja az állapotot. Ha elhagyod az FT8-at, a
 Fox és a Hound a TX engedélyezésével együtt kikapcsol.</p>
-<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">12</span>
+<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">13</span>
 Multi Answer</h1>
 <p>A <strong>Multi Answer</strong> (LZ2HV MSHV-jéből) több állomásnak
 válaszol: egymás után vagy együtt, <strong>egyidejű
 időrésekben</strong>, mint a WSJT-X Fox. A <strong>Kiegészítők › FT8/FT4
 › Multi Answer</strong> vagy a <strong>☰ › Automation › Multi
 Answer</strong> menüponttal kapcsolható be; a beállítások a
-<strong>Multi Answer beállítások…</strong> alatt vannak.</p>
-<h2 id="a-varolista"><a name="a-varolista"></a><span class="header-section-number">12.1</span> A
+<strong>Multi Answer beállítások…</strong> alatt vannak. Az 1.19.0-s
+verziótól az NBMODES indításakor mindig ki van kapcsolva.</p>
+<h2 id="a-varolista"><a name="a-varolista"></a><span class="header-section-number">13.1</span> A
 várólista</h2>
 <p>A téged hívó állomások várólistára kerülnek, ebben a sorrendben:</p>
 <ol style="list-style-type: decimal">
@@ -1923,7 +2076,7 @@ legtávolabbiak, a legerősebbek vagy az érkezési sorrend.</li>
 várólistára; Ctrl+kattintás = eltávolítás. Ha olyan állomásra
 kattintasz, amely nem hívott téged, a QSO a Tx1-gyel kezdődik.</p>
 <h2 id="egyideju-idoresek-es-osszetett-uzenetek"><a name="egyideju-idoresek-es-osszetett-uzenetek"></a><span
-class="header-section-number">12.2</span> Egyidejű időrések és összetett
+class="header-section-number">13.2</span> Egyidejű időrések és összetett
 üzenetek</h2>
 <ul>
 <li>Több időrés esetén a jelek 60 Hz távolságra összeadódnak, mint a
@@ -1937,14 +2090,14 @@ hív</strong> (mint az MSHV-ben).</li>
 <li>Az időrések és a várólista jelei a spektrumon láthatók.</li>
 </ul>
 <h2 id="korlatok-es-feloldas"><a name="korlatok-es-feloldas"></a><span
-class="header-section-number">12.3</span> Korlátok és feloldás</h2>
+class="header-section-number">13.3</span> Korlátok és feloldás</h2>
 <p>Feloldás nélkül több időrés csak HF-en, a szabványos frekvenciáktól 4
 kHz-nél távolabb engedélyezett. VHF-en (≥ 50 MHz), a szabványos
 frekvenciák közelében és FT8 Activityvel <strong>1 időrés</strong> van.
 A <strong>Feloldás</strong> jelölőnégyzet (mint az MSHV-IC8TEM-ben)
 megszünteti ezeket a korlátokat: körültekintően használd.</p>
 <h2 id="kesoi-fazis-es-multi-answer"><a name="kesoi-fazis-es-multi-answer"></a><span
-class="header-section-number">12.4</span> Késői fázis és Multi
+class="header-section-number">13.4</span> Késői fázis és Multi
 Answer</h2>
 <ul>
 <li>A késői fázis által 3 s-on belül talált hívásra, üres várólista
@@ -1955,7 +2108,7 @@ kerülnek</strong> a következő periódusra.</li>
 miatt áll le. Minden döntés a naplóban van (<code>MULTI ANSWER</code>
 sorok).</li>
 </ul>
-<h1 id="vadaszat-wp"><a name="vadaszat-wp"></a><span class="header-section-number">13</span>
+<h1 id="vadaszat-wp"><a name="vadaszat-wp"></a><span class="header-section-number">14</span>
 Vadászat W&amp;P+</h1>
 <p>A <strong>Vadászat W&amp;P+</strong> (a WSJT-Z elágazásaiból) érdekes
 állomásokat keres, és magától hívja őket. A QSO kártya <strong>Vadászat
@@ -1979,7 +2132,7 @@ egyik bekapcsolása kikapcsolja a másikat. Az FT8 Activity is kikapcsolja
 a Vadászatot. Minden döntés a naplóban van (<code>CACCIA</code>
 sorok).</p>
 <h1 id="szerdai-ft8-activity"><a name="szerdai-ft8-activity"></a><span
-class="header-section-number">14</span> Szerdai FT8 Activity</h1>
+class="header-section-number">15</span> Szerdai FT8 Activity</h1>
 <p>Az <strong>ft8activity.it</strong> esthez: <strong>Kiegészítők ›
 FT8/FT4 › Szerdai FT8 Activity</strong>.</p>
 <ul>
@@ -2010,9 +2163,9 @@ Reporter, DM4X cluster. Egy alacsonyabb rendű forrás csak finomíthatja a
 6 karakteres lokátort ugyanazon a négyzeten belül. Az összevetés a
 részletes naplóban van («FT8 Activity, locatore» sorok).</li>
 </ul>
-<h1 id="meteorszoras"><a name="meteorszoras"></a><span class="header-section-number">15</span>
+<h1 id="meteorszoras"><a name="meteorszoras"></a><span class="header-section-number">16</span>
 Meteorszórás</h1>
-<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">15.1</span>
+<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">16.1</span>
 MSK144</h2>
 <ul>
 <li><strong>T/R periódus sávonként</strong>: 2 m-en 30 s, 6 és 4 m-en 15
@@ -2022,14 +2175,12 @@ maximumon van (500 Hz).</li>
 <li><strong>Minden ping</strong>: minden ping a saját SNR-jével, mint az
 MSHV-ben.</li>
 <li><strong>MSK144 dekóderek</strong> (<em>Dekódolás › MSK144
-dekóderek</em>): az <strong>Automatikus</strong> (alapértelmezés) gyors
-PC-n együtt használja a WSJT-X-et és az MSHV-t, lassún csak az MSHV-t (2
-mag vagy kevesebb, vagy a WSJT-X dekóder az idő 35%-ánál többet használ:
-«Decoder MSK144» sor a naplóban); választható a WSJT-X + MSHV, csak
-WSJT-X vagy csak MSHV is. Mindkettővel a sorok <strong>(W)</strong>,
-<strong>(M)</strong> vagy <strong>(WM)</strong> jelet kapnak, ha
-mindkettő megtalálja őket. Az MSHV dB értékeit a WSJT-X skálájára
-számolja át.</li>
+dekóderek</em>): az <strong>Automatikus</strong> (alapértelmezés) mindig
+mindkettőt, a WSJT-X-et és az MSHV-t is használja, lassú PC-n is;
+választható a WSJT-X + MSHV, csak WSJT-X vagy csak MSHV is. Mindkettővel
+a sorok <strong>(W)</strong>, <strong>(M)</strong> vagy
+<strong>(WM)</strong> jelet kapnak, ha mindkettő megtalálja őket. Az
+MSHV dB értékeit a WSJT-X skálájára számolja át.</li>
 <li><strong>WAV fájlok</strong>: a «Dekódoltak mentése» beállítással
 minden dekódolt pinghez egy rövid WAV (0,5 s előtte és 1,5 s utána), nem
 az egész periódus.</li>
@@ -2039,7 +2190,7 @@ rövid impulzusokat, a pingekhez nem nyúlnak.</li>
 az NBMODES felugró ablakban kérdez, és ha tudja, CAT-on keresztül
 kikapcsolja.</li>
 </ul>
-<h2 id="ms-kijelzo"><a name="ms-kijelzo"></a><span class="header-section-number">15.2</span> MS
+<h2 id="ms-kijelzo"><a name="ms-kijelzo"></a><span class="header-section-number">16.2</span> MS
 kijelző</h2>
 <p>Meteorszórásos üzemmódokban megnyílik az <strong>MS kijelző</strong>
 (a WSJT-X Fast Graph helyett):</p>
@@ -2064,26 +2215,26 @@ töredékével.</li>
 <p>Az 1.11.0 óta az MS kijelző ablaka egyharmaddal kisebb, ugyanakkora
 betűmérettel.</p>
 <h2 id="fsk441-jtms-iscat-jt6m-fsk315-es-mskms"><a name="fsk441-jtms-iscat-jt6m-fsk315-es-mskms"></a><span
-class="header-section-number">15.3</span> FSK441, JTMS, ISCAT, JT6M,
+class="header-section-number">16.3</span> FSK441, JTMS, ISCAT, JT6M,
 FSK315 és MSKMS</h2>
 <p>Ezek az üzemmódok az NBMODES-en belüli <strong>MSHV dekódereket és
 generátorokat</strong> használják vételben és adásban. Az üzemmódot az
 MS kijelzőn kell kiválasztani. A sorok az üzemmód nevével a
 Sávaktivitásba és az ALL.TXT-be kerülnek. Az MSHV dekóder már minden
 pinget mutat.</p>
-<h2 id="forro-pontok"><a name="forro-pontok"></a><span class="header-section-number">15.4</span>
+<h2 id="forro-pontok"><a name="forro-pontok"></a><span class="header-section-number">16.4</span>
 Forró pontok</h2>
 <p>Az MS üzemmódú sorokon megjelennek a <strong>forró pontok
 szögei</strong> A és B (közvetlen azimut ± δ, AMS táblázat), mint az
 MSHV-ben.</p>
 <h2 id="makrok-mint-az-mshv-ben-1"><a name="makrok-mint-az-mshv-ben-1"></a><span
-class="header-section-number">15.5</span> Makrók, mint az MSHV-ben</h2>
+class="header-section-number">16.5</span> Makrók, mint az MSHV-ben</h2>
 <p>A Tx1–Tx7 makrók az MSHV mintájára (MSK144-hez, FT8-hoz, FT4-hez,
 Q65-höz és JT65-höz is) a Beállítások <strong>Tx Makrók</strong> lapján
 vannak; a <strong>☰ › Eszközök › MS macros (as MSHV)…</strong> (MS
 makrók, mint az MSHV-ben) megnyitja ezt a lapot. Az alapértelmezett
 makrók ugyanazokat az üzeneteket adják, mint korábban.</p>
-<h1 id="eme"><a name="eme"></a><span class="header-section-number">16</span> EME</h1>
+<h1 id="eme"><a name="eme"></a><span class="header-section-number">17</span> EME</h1>
 <ul>
 <li><strong>Q65 Pile-up</strong> (<em>Dekódolás › Q65 Pile-up (EME
 DXpedíció)</em>): a hívók listája a Q65 kártyán, kattintás = hívás, # =
@@ -2099,10 +2250,10 @@ használd az <strong>Edge / WebView2 javítása…</strong> menüpontot.</li>
 zajhőmérséklete, a Dgrd számításához.</li>
 </ul>
 <h1 id="vhf-tropo-repulogepek-chat-es-rotor"><a name="vhf-tropo-repulogepek-chat-es-rotor"></a><span
-class="header-section-number">17</span> VHF: tropo, repülőgépek, chat és
+class="header-section-number">18</span> VHF: tropo, repülőgépek, chat és
 rotor</h1>
 <h2 id="aircraft-scatter"><a name="aircraft-scatter"></a><span
-class="header-section-number">17.1</span> Aircraft scatter</h2>
+class="header-section-number">18.1</span> Aircraft scatter</h2>
 <p><strong>Kiegészítők › Aircraft scatter</strong>: 144 MHz-től felfelé,
 a DX lokátorával az NBMODES beolvassa a repülőgépek helyzetét (adsb.fi,
 tartalékként OpenSky), és figyelmeztet, amikor egy repülőgép keresztezi
@@ -2113,7 +2264,7 @@ repülőgépeket; az ablakokat KST-n át elküldheted a DX-nek. A <strong>☰
 › Eszközök › Aircraft data (exchange with the services)…</strong>
 (repülőgépadatok: adatcsere a szolgáltatásokkal) ablak minden adatcserét
 mutat az adsb.fi, a VHF e Superiori és az OpenSky felé.</p>
-<h2 id="kst-chat"><a name="kst-chat"></a><span class="header-section-number">17.2</span> KST
+<h2 id="kst-chat"><a name="kst-chat"></a><span class="header-section-number">18.2</span> KST
 chat</h2>
 <p><strong>Kiegészítők › Chat &amp; Cluster › KST chat…</strong>: ON4KST
 kliens három panelen (üzenetek, állomások, gépelés), minden állomás
@@ -2121,7 +2272,7 @@ távolságával és azimutjával, repülőgép-ponttal (lila = most, piros = 3
 percen belül) és zöld négyzettel, ha az állomás meg van erősítve a PSK
 Reporteren. A jelszó csak a Windows kulcstartójában marad. 160/80 m-en a
 Low Band szobát használja.</p>
-<h2 id="dx-cluster"><a name="dx-cluster"></a><span class="header-section-number">17.3</span> DX
+<h2 id="dx-cluster"><a name="dx-cluster"></a><span class="header-section-number">18.3</span> DX
 cluster</h2>
 <p><strong>Kiegészítők › Chat &amp; Cluster › DX cluster…</strong>:
 ablak sáv- és üzemmódszűrőkkel; kattintás = QSY és DX hívás, dupla
@@ -2135,7 +2286,7 @@ sárga aláhúzást kap 30 percre; a spotoló által megadott 6 karakteres
 lokátor kijavítja a CALL3.TXT-t. A kapcsolódásra legfeljebb 60 s-ot vár,
 új próbálkozások 60 s-tól felfelé.</p>
 <h2 id="ki-hall-engem-es-tropoes-riasztas"><a name="ki-hall-engem-es-tropoes-riasztas"></a><span
-class="header-section-number">17.4</span> Ki hall engem és tropo/Es
+class="header-section-number">18.4</span> Ki hall engem és tropo/Es
 riasztás</h2>
 <ul>
 <li><strong>Kiegészítők › Ablakok › Ki hall engem (PSK
@@ -2146,7 +2297,7 @@ km-nél, 6 m-en 1500 km-nél nagyobb távolságokat mutatnak, az NBMODES
 iránnyal és állomásokkal figyelmeztet. Csak a saját dekódolásaidat
 használja, hálózatot nem.</li>
 </ul>
-<h2 id="rotor"><a name="rotor"></a><span class="header-section-number">17.5</span>
+<h2 id="rotor"><a name="rotor"></a><span class="header-section-number">18.5</span>
 Rotor</h2>
 <p><strong>Eszközök › Rotor (rotctld)…</strong>: a Hamlib rotctld
 kiszolgálójával egy dekódolásra dupla kattintás a DX felé fordítja az
@@ -2157,7 +2308,7 @@ A <strong>☰ › Eszközök › Station (rotator, power, SWR)…</strong>
 Stop, To DX, Long path) és a rádió teljesítménymérőjét. Meteorszórásos
 üzemmódokban a rotor a forró pontokra (A/B) is fordítható.</p>
 <h1 id="muholdak-es-crossband"><a name="muholdak-es-crossband"></a><span
-class="header-section-number">18</span> Műholdak és crossband</h1>
+class="header-section-number">19</span> Műholdak és crossband</h1>
 <p>Az <strong>Eszközök › Crossband RX/TX (műholdak, split)…</strong>
 különböző sávokon való vételre és adásra szolgál:</p>
 <ul>
@@ -2186,8 +2337,8 @@ SAT_NAME.</li>
 <p>Az <strong>RX korrekció</strong> a QO-100 LNB elcsúszását
 kompenzálja: állítsd addig, amíg a jeladó oda nem esik, ahová kell.</p>
 <h1 id="sdr-es-szelessavu-vetel"><a name="sdr-es-szelessavu-vetel"></a><span
-class="header-section-number">19</span> SDR és szélessávú vétel</h1>
-<h2 id="sdr-forrasok"><a name="sdr-forrasok"></a><span class="header-section-number">19.1</span>
+class="header-section-number">20</span> SDR és szélessávú vétel</h1>
+<h2 id="sdr-forrasok"><a name="sdr-forrasok"></a><span class="header-section-number">20.1</span>
 SDR források</h2>
 <p>A <strong>Fájl › SDR vételi forrás…</strong> egy SDR-t csatlakoztat a
 rádió hangja helyett (vagy mellett):</p>
@@ -2211,14 +2362,14 @@ vételre;</li>
 </ul>
 <p>Azokat az SDR-eket, amelyeket az NBMODES nem vezérel közvetlenül, az
 SDRangellel lehet vezérelni.</p>
-<h3 id="kettos-vetel"><a name="kettos-vetel"></a><span class="header-section-number">19.1.1</span>
+<h3 id="kettos-vetel"><a name="kettos-vetel"></a><span class="header-section-number">20.1.1</span>
 Kettős vétel</h3>
 <p>Ugyanabból az I/Q folyamból az NBMODES <strong>két frekvenciát
 hallgathat egyszerre</strong> (például MSK144-et 144,360-on és FSK441-et
 144,370-en), két dekóderrel és két MS kijelzővel. Az adás továbbra is
 egy, a rádióból.</p>
 <h2 id="hf-szelessavu-vetel"><a name="hf-szelessavu-vetel"></a><span
-class="header-section-number">19.2</span> HF szélessávú vétel</h2>
+class="header-section-number">20.2</span> HF szélessávú vétel</h2>
 <p>Az <strong>Eszközök › HF szélessávú vétel (SDR)…</strong> sok
 csatornát dekódol egyszerre, hogy megtalálja, hol dolgoznak a
 DXpedíciók:</p>
@@ -2243,7 +2394,7 @@ kb. <strong>8 FT8 vagy FT4 csatorna, vagy 4 FT2, vagy 4
 FT8+FT4</strong>. Új PC-n: legfeljebb 20 FT8 vagy FT4 csatorna. Ha a PC
 nem bírja, az állapotsor «N periódus kihagyva» üzenetet ír.</p>
 <h1 id="naplo-es-halozati-szolgaltatasok"><a name="naplo-es-halozati-szolgaltatasok"></a><span
-class="header-section-number">20</span> Napló és hálózati
+class="header-section-number">21</span> Napló és hálózati
 szolgáltatások</h1>
 <ul>
 <li><strong>ADIF napló</strong>: mint a WSJT-X-ben. A «korábbi QSO»
@@ -2275,8 +2426,8 @@ NBMODES frissíti. Egy kis hálózat a valós eredményekből tanul, és csak
 szigorúbbá válhat.</li>
 </ul>
 <h1 id="ellenorzo-eszkozok"><a name="ellenorzo-eszkozok"></a><span
-class="header-section-number">21</span> Ellenőrző eszközök</h1>
-<h2 id="reszletes-naplo"><a name="reszletes-naplo"></a><span class="header-section-number">21.1</span>
+class="header-section-number">22</span> Ellenőrző eszközök</h1>
+<h2 id="reszletes-naplo"><a name="reszletes-naplo"></a><span class="header-section-number">22.1</span>
 Részletes napló</h2>
 <p>Minden tesztverzió a <code>NBMODES-verbose.log</code> részletes
 naplót írja az adatmappába (<code>%LOCALAPPDATA%\NBMODES-IC8TEM</code>),
@@ -2290,12 +2441,12 @@ egy fájlba; az 1.11.0 óta a <strong>Megtartás az archívumban</strong>
 értéknél (alapból 30 nap) régebbi fájlok maguktól törlődnek. Az aktuális
 fájl soha nem törlődik.</p>
 <h2 id="problema-bejelentese"><a name="problema-bejelentese"></a><span
-class="header-section-number">21.2</span> Probléma bejelentése</h2>
+class="header-section-number">22.2</span> Probléma bejelentése</h2>
 <p>A <strong>Súgó › Probléma bejelentése…</strong> elkészít egy zipet a
 részletes naplóval, az ALL.TXT-vel és képernyőképekkel, hogy elküldd
 IC8TEM-nek.</p>
 <h2 id="ha-az-nbmodes-nem-valaszol"><a name="ha-az-nbmodes-nem-valaszol"></a><span
-class="header-section-number">21.3</span> Ha az NBMODES nem
+class="header-section-number">22.3</span> Ha az NBMODES nem
 válaszol</h2>
 <p>Az 1.11.0 óta az NBMODES figyeli a saját ablakát. Ha <strong>60
 másodpercig</strong> lefagyva marad (közvetlenül indítás után, nyitott
@@ -2308,42 +2459,48 @@ arról, mit csináltál. Válaszd a <strong>Wait</strong> (Várakozás) gombot
 (ha az NBMODES magához tér, az ablak magától eltűnik) vagy a
 <strong>Bezárás</strong> gombot (az NBMODES azonnal bezáródik). Az
 NBMODES soha nem záródik be magától.</p>
-<h2 id="eroforrasok"><a name="eroforrasok"></a><span class="header-section-number">21.4</span>
+<h2 id="eroforrasok"><a name="eroforrasok"></a><span class="header-section-number">22.4</span>
 Erőforrások</h2>
 <p>A <strong>Súgó › Erőforrások (RAM és CPU)…</strong> minden folyamat
 RAM- és CPU-használatát a PC százalékában mutatja. 30% felett (60 s
 átlag) figyelmeztetés indul. Ugyanezek a mérések 5 percenként a naplóban
 is szerepelnek (<code>RISORSE</code> sorok).</p>
 <h2 id="automatikus-frissitesek"><a name="automatikus-frissitesek"></a><span
-class="header-section-number">21.5</span> Automatikus frissítések</h2>
-<p><strong>Súgó › Automatikus frissítések…</strong>: az NBMODES kb. 90
-másodperccel az indítás után ellenőrzi a GitHubot, <strong>legfeljebb
-naponta egyszer</strong> (ha az utolsó ellenőrzés 20 óránál rövidebb
-ideje volt, nem ellenőriz; az <strong>Ellenőrzés most</strong> mindig
-működik), és csak a hivatalos verziókat nézi. Az új verziót magától
-letölti, ellenőrzi (SHA-256), és megkérdezi: «<strong>Install
-now?</strong>» (Telepítsem most?). Az <strong>Install now</strong>
-(Telepítés most) választásával akkor telepít, amikor az állomás legalább
-2 percig tétlen (nincs TX, a TX engedélyezése és a hangolás ki van
-kapcsolva, nincs nyitott párbeszédablak), majd ugyanazzal a rádióval
-újraindul; a <strong>Később</strong> választásával a következő
-indításkor újra megkérdezi. Telepítés előtt biztonsági másolatot készít,
-és ha valami rosszul sül el, visszatér az előző verzióra. A biztonsági
-másolat (<code>.nbm-old</code> mappa) az új verzió első sikeres
-indításakor törlődik; ha az új verzió nem indul el, telepítsd újra az
-előzőt a kiadási oldalról. Adást soha nem szakít meg. GitHub token nem
-kell. Az 1.9.0-s vagy 1.10.0-s verzióról az 1.11.0-t egyszer kézzel kell
+class="header-section-number">22.5</span> Automatikus frissítések</h2>
+<p><strong>Súgó › Automatikus frissítések…</strong> (csak Windowson): az
+NBMODES kb. 90 másodperccel <strong>minden indítás</strong> után
+ellenőrzi a GitHubot, majd amíg nyitva van, <strong>24
+óránként</strong>; ha a GitHub nem válaszol, egy óra múlva újra
+próbálja. Az <strong>Ellenőrzés most</strong> mindig működik. Csak a
+hivatalos verziókat nézi. Az új verziót magától letölti, ellenőrzi
+(SHA-256), és megkérdezi: «<strong>Install now?</strong>» (Telepítsem
+most?). Az <strong>Install now</strong> (Telepítés most) választásával
+az NBMODES bezárul, és <strong>azonnal</strong> újraindul ugyanazzal a
+rádióval, ha az állomás tétlen. Ha éppen adsz, a TX engedélyezése be van
+kapcsolva, vagy más ablak van nyitva, egy értesítés megmondja, mit
+tegyél; ha nem teszel semmit, a frissítés magától elindul, miután az
+állomás, az egér és a billentyűzet 2 percig tétlen volt. A
+<strong>Később</strong> választásával a következő indításkor újra
+megkérdezi. Telepítés előtt biztonsági másolatot készít, és ha valami
+rosszul sül el, visszatér az előző verzióra. A biztonsági másolat
+(<code>.nbm-old</code> mappa) az új verzió első sikeres indításakor
+törlődik; ha az új verzió nem indul el, telepítsd újra az előzőt a
+kiadási oldalról. Adást soha nem szakít meg. GitHub token nem kell. Az
+1.9.0-s vagy 1.10.0-s verzióról az 1.19.0-t egyszer kézzel kell
 telepíteni (lásd a «Hogyan válts az 1.11.0-ra» részt). A beállítás neve
 <strong>Check, download and verify by itself, then ask before
 installing</strong> (magától ellenőriz, letölt és hitelesít, majd
 telepítés előtt kérdez; alapból bekapcsolva).</p>
-<h2 id="mentett-fajlok"><a name="mentett-fajlok"></a><span class="header-section-number">21.6</span>
+<h2 id="mentett-fajlok"><a name="mentett-fajlok"></a><span class="header-section-number">22.6</span>
 Mentett fájlok</h2>
 <p>A «Mentett fájlok törlése 30 nap után» és a «Mentett WAV fájlok
 megtartása» csak azokat a fájlokat törli, amelyeknek a nevét a program
-adta, a mappában lévő más fájlokat soha.</p>
+adta, a mappában lévő más fájlokat soha. Az 1.19.0-s verziótól a mentett
+WAV fájlok legfeljebb 5 GB-ot foglalnak, vagy az általad választott
+méretet (<strong>Fájl › Mentés › A mentett WAV fájlok legnagyobb
+helye</strong>).</p>
 <h2 id="ft8-dekoderek-teljesitmenytesztje"><a name="ft8-dekoderek-teljesitmenytesztje"></a><span
-class="header-section-number">21.7</span> FT8 dekóderek
+class="header-section-number">22.7</span> FT8 dekóderek
 teljesítménytesztje</h2>
 <p>A <strong>Nézet › FT8 dekóderek teljesítménytesztje…</strong> minden
 FT8 periódusra megmutatja, honnan származik az egyes dekódolás:</p>
@@ -2401,12 +2558,12 @@ a részletes naplóba (<code>BENCHMARK DECODER</code> sorok) is kerülnek.
 A késői fázis dekódolásait itt nem számolja: azoknak saját
 <code>FASE TARDIVA</code> soraik vannak.</p>
 <h2 id="jtdx-parhuzamosan"><a name="jtdx-parhuzamosan"></a><span
-class="header-section-number">21.8</span> JTDX párhuzamosan</h2>
+class="header-section-number">22.8</span> JTDX párhuzamosan</h2>
 <p><strong>Eszközök › Tesztek és összehasonlítások › JTDX párhuzamosan
 (összehasonlítás)</strong>: CAT és PTT nélkül megnyitja a JTDX-et
 ugyanazon a hangon, és periódusonként összehasonlítja a dekódolásokat.
 Bezáráskor minden visszaáll a korábbi állapotra.</p>
-<h1 id="gyakori-problemak"><a name="gyakori-problemak"></a><span class="header-section-number">22</span>
+<h1 id="gyakori-problemak"><a name="gyakori-problemak"></a><span class="header-section-number">23</span>
 Gyakori problémák</h1>
 <table>
 <colgroup>
@@ -2474,13 +2631,13 @@ Egyébként <em>Súgó › Probléma bejelentése…</em> és küldd el a zipet<
 </tr>
 <tr>
 <td>Nem érkeznek frissítések (1.9.0 vagy 1.10.0)</td>
-<td>Telepítsd az 1.11.0-t egyszer kézzel a GitHubról letöltött x64 vagy
+<td>Telepítsd az 1.19.0-t egyszer kézzel a GitHubról letöltött x64 vagy
 x86 telepítővel</td>
 </tr>
 </tbody>
 </table>
 <h1 id="hasznos-gyorsbillentyuk"><a name="hasznos-gyorsbillentyuk"></a><span
-class="header-section-number">23</span> Hasznos gyorsbillentyűk</h1>
+class="header-section-number">24</span> Hasznos gyorsbillentyűk</h1>
 <table>
 <thead>
 <tr>
@@ -2522,7 +2679,7 @@ class="header-section-number">23</span> Hasznos gyorsbillentyűk</h1>
 <p>A teljes lista a <strong>Súgó › Gyorsbillentyűk</strong> és a
 <strong>Súgó › Speciális egérparancsok</strong> alatt található.</p>
 <h1 id="koszonetnyilvanitas"><a name="koszonetnyilvanitas"></a><span
-class="header-section-number">24</span> Köszönetnyilvánítás</h1>
+class="header-section-number">25</span> Köszönetnyilvánítás</h1>
 <p>Az NBMODES-IC8TEM <strong>IC8TEM</strong> szabad szoftvere (GPL-3.0),
 amely a következőkre épül:</p>
 <ul>

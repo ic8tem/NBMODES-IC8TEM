@@ -3527,6 +3527,10 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
         <translation>NBMODES でマウスもキーボードも操作しないままこの分数が経過すると、進行中の QSO を完了し（長くても数分以内）、その後は「送信許可」を押すまで送信を停止します。Multi Answer、ハント、Wait and Pounce、自動 CQ にも適用されます。対象は NBMODES のウィンドウの操作だけです。この PC の他のプログラムの操作や、JTAlert や GridTracker からのコマンドは数えません。WSPR と FST4W では使用しません。送信ウオッチドッグはこれまでどおり動作します（しない = オフ、既定値）。</translation>
     </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>第2の FSK441 デコーダ(N)、既定はオン。同じ音声で MSHV の後に動作し、周期中で最も静かな1秒の雑音を基準に、4つのトーンだけでピングを探します。広帯域のクリックは捨てられます。CPU: 最近の PC で 30 秒周期あたり約 20 ms、古い PC ではその数倍。これだけが見つけた行には (N) の印が付きます: 表示され、ログにも記録されます。自動シーケンスを進めるのは、DX からあなた宛ての完全なメッセージで、両方のコールサインが正しい行だけです。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24337,6 +24341,62 @@ If the wrong version is already online, first delete it by hand on the site: oth
         <source>Enable Tx</source>
         <translation>送信許可</translation>
     </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>流星散乱: 読めなかった強いピングを他のモードでも試す</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>既定はオフ。どのデコーダも読めなかった強いピングを、他の流星散乱モード (MSK144、FSK441、JTMS、ISCAT、JT6M) でもう一度試します。表示するのは、コールサインが2つある行か、CQ とコールサイン1つの行だけです。シーケンスを動かすことはありません</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>%1 の強いピングを %2 で解読: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 はこの PC には重すぎます (%2 ms のうち %1 ms): F Tol は %3 Hz です。%4 Hz を試してください</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP と NB2 を FSK441 でも使う</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>既定はオフ。オンにすると、ZAP と NB2 (オンの場合) が、周期の終わりとクリック時に FSK441 デコーダの音声もきれいにします。</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>バンドも周波数もないためスキップ: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>バンドアクティビティの行を1行おきに色分け</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>デコードの文字サイズ: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>デコードの文字サイズを設定どおりに戻す</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>偶数 %1 · 奇数 %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>平均のためにこれまでに加算した Q65 の周期数 (偶数シーケンスと奇数シーケンス)。「平均をクリア」でゼロからやり直します。</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>%1 との月ウィンドウは %2 分後に終わります。</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>NBMODES-IC8TEM %1 の新機能</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -34015,6 +34075,50 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Not sent (%1)</source>
         <translation>未送信 (%1)</translation>
     </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>バンド別の米国の州…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>バンド別の米国の州</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>交信済み: 50 州中 %1 · 確認済み: 50 州中 %2</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>すべて</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>C</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>W</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>確認済み (LoTW またはカード)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>交信済み、未確認</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>交信済み / 確認済み</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>W = 交信済み、C = LoTW またはカードで確認済み。DC は ARRL の WAS アワードと同じく、メリーランド州として数えます。</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>州がはっきりしない米国局との QSO: %1。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -35051,6 +35155,30 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>どのデコーダも読めなかった最近の %1 個のピングと、その音声です: 1つ選ぶと、今のモードと設定でもう一度読み直します。結果はバンドアクティビティとここに表示されます。シーケンスを動かすことはありません。</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>未解読: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>何も読めませんでした</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: デコードに必要な、雑音を上回るピングの最小強度 (MSHV の «S dB»: MSHV は +1 dB、NBMODES は -1 dB)。弱いピングには下げてください (-2 dB まで): デコードされるピングが増えますが、誤った行も増えます (? または ⚠ 付きのグレー表示で、自動シーケンスは動かしません)。雑音で行が多すぎる場合は上げてください。自動 (-2 dB より下): 雑音が安定していれば -1 dB、雑音が上下する周期では自動で高くなります</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>第2の FSK441 デコーダ(N)、既定はオン。同じ音声で MSHV の後に動作し、周期中で最も静かな1秒の雑音を基準に、4つのトーンだけでピングを探します。広帯域のクリックは捨てられます。CPU: 最近の PC で 30 秒周期あたり約 20 ms、古い PC ではその数倍。これだけが見つけた行には (N) の印が付きます: 表示され、ログにも記録されます。自動シーケンスを進めるのは、DX からあなた宛ての完全なメッセージで、両方のコールサインが正しい行だけです。</translation>
     </message>
 </context>
 <context>
@@ -36733,6 +36861,42 @@ OK を押すと無線機が再接続されます: 送信前に PTT を確認し�
     <message>
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (NBMODES は MSK144 を常に %2 Hz で開始します)</translation>
+    </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>コンフィグレーションをプロファイルに…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>「コンフィグレーションをプロファイルに…」を押して選んでください</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>WSJT-X のコンフィグレーションを完全プロファイルとして取り込む</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>取り込みたいコンフィグレーションにチェックを付けてください: それぞれが NBMODES の完全プロファイルになり、専用の無線機、音声、コールサイン、UDP、モード、周波数を持ちます。色、フィルタ、その他はすべて使用中のプロファイルからコピーします。使用中のプロファイルは変わりません。</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>コンフィグレーション</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>WSJT-X で使用中</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>プロファイルを作成</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>新しいプロファイル: %1。
+
+プロファイルメニュー (☰ › プロファイル) から選んでください。初めて使うときは、送信する前に設定で無線機と PTT を確認してください。</translation>
     </message>
 </context>
 <context>
@@ -42266,6 +42430,22 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
         <translation>QRZ、Club Log、eQSL、LoTW に拒否された QSO と、その理由です。再送信できます。</translation>
     </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>読めなかった強いピングを、他の流星散乱モードでもう一度試します。</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>FSK441 をデコードする前にも ZAP と NB2 を使います。</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>1行おきに背景を少し変えて、長い行を目で追いやすくします。デコードの色はその上にそのまま表示されます。</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>デコードの上で Ctrl とマウスホイールを使うと、文字の大きさが変わります。この項目で、設定で選んだ大きさに戻します。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43997,44 +44177,44 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>衛星: QO-100は他と同じ1つのバンドになり、無線機が対応していれば全二重で使えます。自動ドップラー付きのFT4用RS-44バンドを新設 (CE3SX)。</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: WSJT-X と MSHV のデコーダが、どのピングでも協力して動作するようになりました。わかっている2つのコールサインも手がかりに使います。</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>プロファイルは2種類: これまでどおりの軽いものと、無線機・音声・すべての設定も切り替える完全なもの (IZ5MMT、IU1MJS、IT9RWB)。</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 と FT4: より弱い信号もデコードします。きわどい行は「?」付きのグレーで表示し、自動応答は始めません。FT8 の dB レポートは WSJT-X と同じようになりました。</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>FT8で相手局をその場で変更: クリックは4.5秒の制限なしですぐに送信されます。Multi Answerがオンなら、クリックした局が最優先です (IU1DOF)。</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>Windows の PTT 監視: 送信中に NBMODES がクラッシュしても、別の小さなプログラムが無線機を受信に戻します。</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>ログ: Multi AnswerのQSOはQSOログ画面なしで保存でき、別のADIFファイルにもできます (DK5EW)。NBMODESは他のプログラムのログを読んで、交信済みの局を把握できます (IW1DQS)。</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>選んだ分数のあいだ誰も PC に触れなければ、送信を自動で止められます (既定はオフ)。Multi Answer は起動時にはいつもオフです。</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>無線機や音声が応答しない場合: モニターはそのままオンになり、サウンドカードは自動で再起動し、警告はどの表示でも見えます (IK0NHT)。</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>デコーダが再起動しないときも NBMODES は開いたままで、送信を止めて再試行します。MSK144 では送信を続けられます。</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>どの表示でも: DXクリアボタン、省略したTx1は省略のまま、ウォーターフォールのRX・TX線は好みどおりに (CE3SX)。F1で本文検索できるNBMODESマニュアルを開きます。</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>メニューはいつも見えています (IK0NHT)。すでにログにある局は、どのメッセージでも取り消し線付きで表示されます (IZ8EDJ)。</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay、ExtIO、IC-7610がMAP65とQMAPでも使えます。Q65: dBレポートを修正し、複数の狭いウィンドウで同時に受信 (DK5EW)。</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>「あなたを呼んでいます」の警告は、誰かが呼んでいる間ずっと画面に残ります (IZ0BTV)。ハイコントラストの新しいテーマが2つ。Ctrl とマウスホイールでデコードの文字の大きさが変わります。</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: NBMODESが勝手に終了する原因として見つかったものを修正しました (DV6YDG、IK0LYL)。まだ起きる場合はmacOSのレポートを送ってください。</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL、QRZ、Club Log: ネットワークがないとき QSO は待機し、後で自動的に送られます。ログウィンドウの「未送信」で、まだ送られていない QSO とその理由がわかります。</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>軽量化: MSHVデコーダーは同じデコード数でCPUを約30%少なく使い、Decodiumは必要なときだけ起動します。</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>保存した WAV ファイル: 最大 5 GB、または選んだ容量まで。初回は、削除の3日前に警告が出ます。</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>保存したWAVファイルは7日後に本当に削除されるようになりました。残すには: ☰ › ファイル › 保存 › 保存したWAVファイルの保持 › 無期限。</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>QSO 中に NBMODES を閉じるとき: 「QSO 終了時に閉じる」を選べます。</translation>
     </message>
 </context>
 <context>

@@ -3488,6 +3488,10 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
         <translation>NBMODES üzerinde bu kadar dakika fare veya klavye kullanılmazsa, süren QSO tamamlanır (en fazla birkaç dakika içinde), ardından TX Etkinleştir&apos;e basana kadar gönderme durur. Multi Answer, Av, Wait and Pounce ve otomatik CQ için de geçerlidir. Yalnızca NBMODES pencereleri sayılır: bu bilgisayarda başka programlar kullanmak veya JTAlert ve GridTracker&apos;dan gelen komutlar sayılmaz. WSPR ve FST4W&apos;de kullanılmaz. Tx bekçi zamanlayıcısı eskisi gibi çalışır (asla = kapalı, varsayılan).</translation>
     </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>İkinci FSK441 çözücüsü (N), varsayılan olarak açık. Aynı ses üzerinde MSHV&apos;den sonra çalışır ve periyodun en sessiz saniyesinin gürültüsüyle yalnızca 4 tonda ping arar; geniş bant tıklamalar atılır. CPU: yeni bir PC&apos;de 30 s&apos;lik periyot başına yaklaşık 20 ms, eski bir PC&apos;de birkaç kat fazla. Yalnızca onun bulduğu satırlar (N) ile işaretlenir: gösterilir ve loglanır. Otomatik sırayı ancak satır DX&apos;ten size gelen tam bir mesajsa ve iki çağrı işareti de doğruysa ilerletirler.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23295,6 +23299,62 @@ Yanlış sürüm zaten çevrimiçiyse önce sitede elle silin: yoksa orada kalı
         <source>Enable Tx</source>
         <translation>TX Etkinleştir</translation>
     </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteor scatter: okunamayan güçlü pingleri diğer modlarda dene</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>Varsayılan olarak kapalı. Hiçbir kod çözücünün okuyamadığı güçlü bir ping, diğer meteor scatter modlarında (MSK144, FSK441, JTMS, ISCAT, JT6M) yeniden denenir. Yalnızca iki çağrı işareti ya da CQ ve bir çağrı işareti içeren satırlar gösterilir; bunlar sırayı asla ilerletmez</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>%1 saatindeki güçlü ping %2 ile okundu: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 bu PC için ağır (%2 ms içinde %1 ms): F Tol %3 Hz, %4 Hz deneyin</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP ve NB2 FSK441&apos;de de</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>Varsayılan olarak kapalı. Açıkken ZAP ve NB2 (açıklarsa) periyot sonunda ve tıklamada FSK441 kod çözücülerinin sesini de temizler.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>bant ve frekans olmadığı için atlandı: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Bant Aktivitesi&apos;nde satırlar dönüşümlü gölgeli</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>Çözümlerin yazı boyutu: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>Çözümlerin yazı boyutu Ayarlar&apos;daki gibi</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>çift %1 · tek %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>Ortalama için şimdiye kadar toplanan Q65 periyotları, çift ve tek sıra. «Ort. Temizle» sıfırdan yeniden başlatır.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>%1 ile ortak Ay penceresi %2 dk sonra bitiyor.</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>NBMODES-IC8TEM %1 sürümündeki yenilikler</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32848,6 +32908,50 @@ Kayıtta zaten bulunan eyaletler değişmez. Kaydın bir kopyası saklanır.</tr
         <source>Not sent (%1)</source>
         <translation>Gönderilmeyen (%1)</translation>
     </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>Bantlara göre ABD eyaletleri…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>Bantlara göre ABD eyaletleri</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>Çalışılan: %1 / 50 · onaylanan: %2 / 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tümü</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>O</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>Ç</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>Onaylandı (LoTW veya kart)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>Çalışıldı, henüz onaylanmadı</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>Çalışılan / onaylanan</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>Ç = çalışıldı, O = LoTW veya kart ile onaylandı. DC, ARRL&apos;nin WAS ödülünde olduğu gibi Maryland sayılır.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>ABD istasyonlarıyla yapılan, eyaleti kesin olmayan QSO&apos;lar: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33884,6 +33988,30 @@ Ayrı: yalnızca kendi ADIF dosyasına gider, her Multi Answer oturumu için bir
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>Hiçbir kod çözücünün okuyamadığı son %1 ping, sesleriyle birlikte: birini seçin, şimdiki mod ve ayarlarla yeniden okunsun. Sonuç Bant Aktivitesi&apos;nde ve burada görünür; sırayı asla ilerletmez.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>Okunmayan: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>hiçbir şey okunamadı</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Otomatik</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: kod çözme için ping&apos;in gürültü üzerindeki asgari gücü (MSHV «S dB»: MSHV +1 dB, NBMODES -1 dB kullanır). Zayıf pingler için düşürün (-2 dB&apos;e kadar): daha çok ping çözülür, ama daha çok yanlış satır da çıkar (? veya ⚠ ile gri gösterilir, otomatik sırayı yönlendirmezler). Gürültü çok fazla satır veriyorsa yükseltin. Otomatik (-2 dB&apos;in altı): gürültü sabitken -1 dB, gürültünün inip çıktığı periyotlarda kendiliğinden yükselir</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>İkinci FSK441 çözücüsü (N), varsayılan olarak açık. Aynı ses üzerinde MSHV&apos;den sonra çalışır ve periyodun en sessiz saniyesinin gürültüsüyle yalnızca 4 tonda ping arar; geniş bant tıklamalar atılır. CPU: yeni bir PC&apos;de 30 s&apos;lik periyot başına yaklaşık 20 ms, eski bir PC&apos;de birkaç kat fazla. Yalnızca onun bulduğu satırlar (N) ile işaretlenir: gösterilir ve loglanır. Otomatik sırayı ancak satır DX&apos;ten size gelen tam bir mesajsa ve iki çağrı işareti de doğruysa ilerletirler.</translation>
     </message>
 </context>
 <context>
@@ -35566,6 +35694,42 @@ Tamam&apos;a bastığınızda telsiz yeniden bağlanır: göndermeden önce PTT&
     <message>
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (NBMODES, MSK144&apos;ü her zaman %2 Hz ile başlatır)</translation>
+    </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>Yapılandırmaları profil olarak al…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>seçmek için «Yapılandırmaları profil olarak al…» düğmesine basın</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>WSJT-X yapılandırmaları tam profil olarak</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>İstediğiniz yapılandırmaları işaretleyin: her biri kendi telsizi, sesi, çağrı işareti, UDP&apos;si, modu ve frekansıyla NBMODES&apos;in tam bir profili olur. Renkler, filtreler ve geri kalan her şey kullanılan profilden kopyalanır; o profil değişmez.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>Yapılandırma</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>WSJT-X&apos;te kullanılıyor</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>Profilleri oluştur</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>Yeni profiller: %1.
+
+Onları profiller menüsünden seçin (☰ › Profiller). İlk seferde, gönderime geçmeden önce Ayarlar&apos;da telsizi ve PTT&apos;yi kontrol edin.</translation>
     </message>
 </context>
 <context>
@@ -41100,6 +41264,22 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
         <translation>QRZ, Club Log, eQSL veya LoTW tarafından reddedilen QSO&apos;lar ve nedeni. Yeniden gönderebilirsiniz.</translation>
     </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>Okunamayan güçlü bir pingi diğer meteor scatter modlarında yeniden dener.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>ZAP ve NB2&apos;yi FSK441 çözülmeden önce de kullanır.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>Uzun satırları gözle izlemek için her iki satırdan biri biraz farklı bir arka planda. Çözümlerin renkleri üstte kalır.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>Çözümlerin üzerinde Ctrl ve fare tekerleği yazıyı büyütür veya küçültür; bu öğe Ayarlar&apos;da seçilen boyuta geri döndürür.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42831,44 +43011,44 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>Uydular: QO-100 artık diğerleri gibi bir bant, telsiz izin veriyorsa tam çift yönlü. FT4&apos;te otomatik Doppler&apos;li yeni RS-44 bandı (CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: WSJT-X ve MSHV kod çözücüleri artık her pingde birlikte çalışıyor ve bilinen iki çağrı işaretinden yararlanıyor.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>İki tür profil: eskisi gibi hafif olanlar ve telsizi, sesi ve tüm ayarları da değiştiren tam olanlar (IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 ve FT4: daha çok zayıf sinyal. Sınırdaki satırlar «?» ile gri gösterilir ve otomatik yanıt başlatmaz. FT8&apos;in dB raporları artık WSJT-X&apos;inkiler gibi.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>FT8&apos;de anında istasyon değiştirme: tıklamanız 4,5 saniye sınırı olmadan hemen havaya çıkar. Multi Answer açıkken tıkladığınız istasyon önce gelir (IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>Windows&apos;ta PTT bekçisi: NBMODES gönderim sırasında çökerse, ayrı küçük bir program telsizi yeniden almaya geçirir.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>Log: Multi Answer QSO&apos;ları QSO Logla penceresi olmadan, ayrı bir ADIF dosyasına da kaydedilebilir (DK5EW). NBMODES kimlerle zaten çalıştığınızı bilmek için başka bir programın logunu okuyabilir (IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>Seçtiğiniz dakika boyunca kimse PC&apos;ye dokunmazsa gönderim kendiliğinden durabilir (varsayılan olarak kapalı). Multi Answer başlangıçta her zaman kapalıdır.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>Telsiz veya ses yanıt vermiyor: Monitör yine de açılır, ses kartı kendiliğinden yeniden başlar ve uyarılar her görünümde görülür (IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>Kod çözücü yeniden başlamazsa NBMODES açık kalır, gönderimi durdurur ve yeniden dener. MSK144&apos;te göndermeye devam edebilirsiniz.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>Her görünümde: DX temizleme düğmesi, atlanan Tx1 atlanmış kalır, şelaledeki RX ve TX çizgileri istediğiniz gibi (CE3SX). F1, metin aramalı NBMODES kılavuzunu açar.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>Menü her zaman görünür (IK0NHT). Logda zaten bulunan istasyonların her mesajda üstü çizilidir (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO ve IC-7610 artık MAP65 ve QMAP için de. Q65: dB raporları düzeltildi ve birkaç dar pencerede birden dinleme (DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>«Sizi çağırıyor» uyarısı, biri sizi çağırdığı sürece ekranda kalır (IZ0BTV). İki yeni yüksek karşıtlıklı tema. Ctrl ve fare tekerleği çözümlerin yazı boyutunu değiştirir.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: NBMODES&apos;in kendiliğinden kapanmasının bulduğumuz nedenleri giderildi (DV6YDG, IK0LYL). Yine olursa macOS raporunu bize gönderin.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ ve Club Log: ağ yokken QSO&apos;lar bekler ve sonra kendiliğinden gönderilir. Log penceresindeki «Gönderilmeyen» hangilerinin eksik olduğunu ve nedenini gösterir.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>Daha hafif: MSHV çözücüleri aynı çözümlerle yaklaşık yüzde 30 daha az CPU kullanır, Decodium ise yalnızca gerektiğinde başlar.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>Kaydedilen WAV dosyaları: en fazla 5 GB ya da sizin seçtiğiniz boyut. İlk seferinde, herhangi bir şey silinmeden üç gün önce uyarılırsınız.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>Kaydedilen WAV dosyaları artık 7 gün sonra gerçekten siliniyor. Saklamak için: ☰ › Dosya › Kaydet › Kaydedilen WAV dosyalarını sakla › Süresiz.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>Bir QSO sırasında NBMODES&apos;i kapatırken «QSO bitince kapat» seçilebilir.</translation>
     </message>
 </context>
 <context>

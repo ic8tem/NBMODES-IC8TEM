@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Kullanım kılavuzu"
-subtitle: "Sürüm 1.18.0 · Aralık 2026"
+subtitle: "Sürüm 1.19.0 · Ocak 2027"
 lang: tr
 toc-title: "İçindekiler"
 ---
@@ -26,27 +26,81 @@ Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** t
 
 > **Adlar hakkında.** Bu kılavuzda komutlar Türkçe göründükleri gibi yazılmıştır: *Menü › Alt menü › Öğe*. Başka bir dil kullanırsanız adlar değişir ama yerleri aynı kalır. 1.11.0'dan itibaren her görünümde tek bir menü vardır, **☰** (ayrıca **Ctrl+Shift+M**): *Dosya › …*, *☰ › Dosya › …* anlamına gelir.
 
+# 1.19.0 sürümündeki yenilikler
+
+## Kod çözme
+
+- **MSK144:** MSHV kod çözücüsü artık MSK144'te de, WSJT-X'inkinin yanında çalışıyor. Ayrıca yeni olanlar: bilinen iki çağrı işaretinden yararlanma («a2» işareti), güçlü sinyalin altındaki zayıf sinyali arama ve daha derin hata düzeltme. Hepsi, daha önce çözülenlere eklenir.
+- **FSK441:** iki çağrı işareti de doğru olan tam bir «(N)» satırı QSO'yu ilerletir. Tanınabilir hiçbir şey içermeyen satırlar gridir. **Okunmayan: N**, okunamayan son 20 pingi saklar: bir tıklamayla yeniden denenir.
+- **FT8, daha çok zayıf sinyal:** geç aşamada daha çok geçiş var; ağır olanlar yalnızca hızlı PC'lerde çalışır. Sınırdaki sinyaller «?» ile gri gösterilir: otomatik yanıt başlatmaz ve PSK Reporter'a gitmezler.
+- **FT8, dB'ler WSJT-X gibi:** güçlü istasyonlara gönderilen raporlar eskisinden yüksek.
+- **FT4:** zayıf sinyaller için bir geçiş daha ve PC için daha az iş. Hassas motor her zaman açıktır, seçilecek bir şey yoktur.
+- **QO-100 ve uydular:** **Kayma kurtarma** açıkken, 144 MHz ve üstünde frekansı kayan FT8 sinyalleri kurtarılır. Varsayılan olarak kapalıdır, yalnızca hızlı PC'ler içindir.
+- **Q65:** kaç periyodun ortalamasının alındığı görünür. EME'de, ortak Ay penceresinin bitmesine 10, 3 ve 1 dakika kala bir uyarı gelir.
+- **Bir satır ne kadar güvenilir:** fareyi bir FT8 veya FT4 satırının üzerinde bekletin; ipucu «kesin», «iyi» veya «sınırda» der.
+
+## Gönderim güvenliği
+
+- **PTT bekçisi** (Windows): NBMODES çökerse veya zorla kapatılırsa, ayrı küçük bir program PTT'yi bırakır.
+- **Operatörsüz TX:** seçtiğiniz dakikadan sonra durur. Varsayılan olarak kapalıdır, Ayarlar › Genel içindedir.
+- **Yeniden başlamayan kod çözücü:** NBMODES açık kalır, TX'i durdurur ve 5, 15 ve 60 saniye sonra yeniden dener. MSK144'te göndermeye devam edebilirsiniz.
+- **Multi Answer**, NBMODES başladığında her zaman kapalıdır.
+- **QSO sırasında kapatma:** **QSO bitince kapat** seçilebilir.
+- **Hound:** kaç dakika çağrılacağı Ayarlar'dan belirlenir.
+
+## Pencereler
+
+- **Her zaman görünen menü** (IK0NHT, Pierluigi): menüyü gizleyen kutu artık yok.
+- **Çalışılan istasyonların üstü her mesajda çizili** (IZ8EDJ, Oreste), yalnızca CQ ve 73'te değil.
+- **«Sizi çağırıyor» uyarısı** (IZ0BTV, Simone): «CQ: None» ile, biri sizi çağırdığı sürece ekranda kalır. Birkaç uyarı varsa sırayla görünürler.
+- **İki yüksek karşıtlıklı tema**, siyah ve beyaz; koyu temalar da daha kolay okunuyor.
+- **Ctrl ve fare tekerleği** çözümlerin yazı boyutunu değiştirir. Dönüşümlü satır gölgesi Görünüm menüsündedir.
+- **Çift dinleme** (IK0NHT): «[S]», yalnızca SDR'nin duyduğu satırları işaretler. Geniş bant dinleme 160 ve 80 metreyi de kapsar.
+
+## Log, ağ ve dosyalar
+
+- **eQSL, QRZ ve Club Log:** ağ yokken QSO'lar bekler ve sonra kendiliğinden gönderilir. Log penceresindeki **Gönderilmeyen**, hangilerinin eksik olduğunu ve nedenini gösterir. Bir düzeltmeden sonra NBMODES, QSO'nun yeniden gönderilip gönderilmeyeceğini sorar.
+- **eQSL parolası** artık açık metin olarak değil, sistem anahtar zincirinde durur. Daha eski bir sürüme dönerseniz yeniden yazmanız gerekir.
+- **Bantlara göre ABD eyaletleri:** çalışılan ve onaylanan eyaletlerin tablosu, Log penceresinin menüsünde.
+- **JTAlert ve GridTracker**, filtrelerin gizlediği satırları da alır. Başka bir program artık NBMODES'i kapatamaz.
+- **KiwiSDR:** duydukları artık PSK Reporter'a veya LiveCQ'ya gitmez.
+- **Kaydedilen WAV dosyaları:** en fazla 5 GB ya da sizin seçtiğiniz boyut. İlk seferinde, herhangi bir şey silinmeden üç gün önce bir uyarı gelir.
+- **Son 10 dakikanın sesi** yeniden çözülebilir. Varsayılan olarak kapalıdır.
+- **Bozulan ayarlar:** NBMODES önceki bir günün kopyasını kendiliğinden geri koyar ve bunu size bildirir.
+- **WSJT-X yapılandırmaları** tam profil olarak içe aktarılabilir.
+
+## Daha hafif
+
+- MSHV motorları 71-78 MB daha az bellek ayırıyor ve log diske çok daha seyrek yazılıyor.
+
+Bu özellikler bir bilgisayarda test edildi, henüz havada değil. Kullanırsanız, nasıl gittiğini bize anlatın.
+
 # 1.18.0 sürümündeki yenilikler
 
 ## QSO'lar ve kod çözme
 
-- **Multi Answer, kapalı kalan TX** (IZ0BTV, Simone): üç durumda NBMODES artık kendiliğinden CQ'ya dönüyor. Log, TX'in neden kapandığını yazıyor.
+- **Multi Answer, kapalı kalan TX** (IZ0BTV, Simone): NBMODES artık kendiliğinden CQ'ya dönüyor; karşı istasyon RR73'ünüzü kaçırıp raporu tekrarladığında da. Log, TX'in neden kapandığını yazıyor. RR73, «CQ:» kapalıyken de hemen yeniden gönderilir.
 - **Birkaç slotlu Multi Answer** (IW0QOX, Andrea): QSO'yu zaten bitirmiş istasyonlara bir RR73 daha değil, 73 gönderiliyor.
 - **Şüpheli lokatör:** FT8 ve FT4'te bir «⚠» işareti, çağrı işaretinin ülkesinden uzak bir lokatörü gösterir. Satır kalır, ama yeni kare sayılmaz.
-- **MSK144:** sinyalin fazının kaydığı ping'lerde bir deneme daha yapılır. Önceki kod çözücüyü değiştirmeden ona eklenir.
+- **CQ olmadan çağrı işareti ve lokatör** (IZ7NLJ, Fabio): «IZ0DZX JN61» artık Japonya olarak görünmez; ülke, çağrı işaretinin ülkesidir.
+- **Birleşik çağrı işaretinin 73'üne çift tıklama** (IZ7NLJ): «IU5SEY/7 \<E21EIC\> 73» gibi bir satırda artık E21EIC çağrılır. Eskiden önceki DX kalırdı ve 73 ona giderdi.
+- **MSK144:** sinyalin fazının kaydığı pinglerde bir deneme daha yapılır. Önceki kod çözücüyü değiştirmeden ona eklenir.
+- **FSK441, ikinci kod çözücü (N):** artık varsayılan olarak açık, güncelleyenlerde de bir kez açılır. Kapatırsanız kapalı kalır.
 - **FT8, daha az yanlış rapor:** kod çözücünün önceki periyottan taşıdığı raporlar artık yok.
 - **Hound uyarısı:** normal FT8 çağrı frekansında Hound veya SuperHound açıksa bir mesaj bunu bildirir.
-- **CQ olmadan çağrı işareti ve lokatör** (IZ7NLJ, Fabio): «IZ0DZX JN61» artık Japonya olarak görünmez; ülke, çağrı işaretinin ülkesidir.
 
 ## Pencereler
 
 - **Daha iyi uyum sağlayan pencereler:** aynı boyut her zaman aynı görünümü verir ve düğmeler kenardan taşmak yerine daralır.
 - **Her görünümde aynı komutlar.** Tek bir moda ait komutlar yalnızca o modda görünür.
-- **Kullanılan mod için QSO ve kare sayacı.**
+- **QSO ve kare sayacı**, kullanılan mod için.
 - **Log penceresi tarih ve saate göre sıralı** (IC8FAX).
 - **Tüm satırlarda renk** (IK3BNO, Emiliano): başlangıçta açık, güncelleyenlerde de bir kez açılır.
 - **Ölçeği üstte olan şelale** (IC8AIK, Mario): isteğe bağlı, spektrumun çizgiler ve saat düğmesinde.
 - **Koyu temalar:** «daha önce çalışıldı» yeşili daha koyu ve yazı okunuyor.
+- **< > içindeki çağrı işaretleri daha küçük** (IZ7NLJ): Görünüm menüsünde bir seçenek, varsayılan olarak kapalı. Uzun satırlar daha az yer kaplar ve ülke daha kolay okunur.
+- **Frekans listesi** (IZ7NLJ): yazı tipini ve hizalamasını Ayarlar › Genel içinden seçersiniz. Frekanslar sayfasında üç iç sekme ile Bant ve Mod filtreleri var; 1024x768'de bile okunuyor.
+- **JTDX görünümü** (IZ7NLJ): iki çözüm penceresi arasındaki çubuk daha sağa sürüklenebilir.
 
 ## Telsiz ve SDR
 
@@ -55,8 +109,8 @@ Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** t
 - **KiwiSDR ve ağ SDR'leri:** web sayfasının adresini yapıştırın; son kullanılan ve favori alıcılar saklanır.
 - **Daha fazla alıcıyla MAP65 ve QMAP:** RTL-SDR, Airspy, HackRF, SoapySDR ve HPSDR, iki antenle de. Linrad eskisi gibi çalışır. SDR, telsizin IF çıkışında olsa bile telsizi izlerler.
 - **Sekmelerde geniş bant** (IK0NHT): HF ve 50 MHz, transverterli VHF, MAP65 ve QMAP, her biri kendi kanallarıyla.
-- **MSKMAP, deneysel:** SDR'nin tüm genişliğinde MSK144 çözen ayrı bir program.
-- **Profiller** (DK5EW): çağrı işareti ve lokatör hazır doldurulmuştur ve bir düğme başka bir telsiz için profil oluşturur.
+- **MSKMAP, deneysel:** SDR'nin tüm genişliğinde MSK144 çözen ayrı bir program. Bir istasyona çift tıklayın: NBMODES çağrı işaretini doldurup oraya gider; TX'i siz açarsınız.
+- **Profiller** (DK5EW): çağrı işareti ve lokatör hazır doldurulmuştur ve bir düğme başka bir telsiz için profil oluşturur. **Tek telsiz için profile dönüştür…**, yalnızca çağrı işaretini değiştiren bir profile kendi telsizini ve sesini verir.
 
 ## Ağ ve log
 
@@ -64,7 +118,9 @@ Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** t
 - **DX cluster** (IC8FAX): yazı tipi seçimi, ayarlar aynı pencerede, her QSO için otomatik spot (varsayılan olarak kapalı).
 - **LoTW** (DD0VF, Steffen): istediğiniz bitiş tarihi; seçenekler Filtreler'den de açılır.
 - **QRZ ve Club Log** (IU8MHG, Gianni): anahtarla birlikte kopyalanan boşluklar silinir ve anahtar menüden yeniden yazılabilir.
-- **Log4OM ve CQRLOG'dan QSO aktarma:** frekans, gün ve saat doğru. Daha önce CQRLOG'dan veya başka bir SQLite kaydından aktardıysanız, yeniden aktarmadan önce o QSO'ları silin, yoksa iki kez görünürler.
+- **Log4OM ve CQRLOG'dan QSO aktarma:** frekans, gün ve saat doğru. Daha önce CQRLOG'dan veya başka bir SQLite logundan aktardıysanız, yeniden aktarmadan önce o QSO'ları silin, yoksa iki kez görünürler.
+- **Daha doğru ABD eyaleti:** bir kare birden çok eyalete yayılıyorsa CALL3'teki lokatör kullanılır ve eyalet loga da yazılır. Log penceresinin menüsündeki **Eksik ABD eyaletlerini tamamla…** eski QSO'ları tamamlar: önce sayıları gösterir ve onay ister.
+- **Kaydedilen WAV dosyaları** yalnızca **1 gün** de saklanabilir: Dosya › Kaydet › Kaydedilen WAV dosyalarını sakla.
 
 ## Daha hafif
 
@@ -78,7 +134,7 @@ Bu özellikler bir bilgisayarda test edildi, henüz havada değil. Kullanırsan�
 
 ## 1.11.0'a nasıl geçilir (önce bunu okuyun)
 
-- **1.9.0 veya 1.10.0 kullanıyorsanız 1.11.0'ı bir kez elle kurmanız gerekir.** Bu sürümler yeni güncelleme paketini (`.nbmpkg2`) görmez. Kurulum programını GitHub'daki NBMODES-IC8TEM sürümler (releases) sayfasından indirin: 64 bit Windows için **x64** (`NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe`), 32 bit Windows için **x86** (`NBMODES-IC8TEM-1.11.0-windows-x86-setup.exe`); yani sizde olanla aynı türü. Eski sürümün üzerine kurun: ayarlar ve log korunur.
+- **1.9.0 veya 1.10.0 kullanıyorsanız 1.19.0'ı bir kez elle kurmanız gerekir.** Bu sürümler yeni güncelleme paketini (`.nbmpkg2`) görmez. Kurulum programını GitHub'daki NBMODES-IC8TEM sürümler (releases) sayfasından indirin: 64 bit Windows için **x64** (`NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe`), 32 bit Windows için **x86** (`NBMODES-IC8TEM-1.19.0-windows-x86-setup.exe`); yani sizde olanla aynı türü. Eski sürümün üzerine kurun: ayarlar ve log korunur.
 - **Bundan sonra güncellemeler onaylı ve otomatiktir**: NBMODES yeni sürümü kendisi indirir ve kontrol eder, sonra **«Install now?»** («Şimdi kurulsun mu?») diye sorar ve yalnızca istasyon boştayken kurar (**Kontrol araçları** bölümünde «Otomatik güncellemeler»e bakın).
 - Yeni paket adı 32 bit sürümü kullananları korur: eskiden 64 bit paketi alma riskleri vardı ve bu durumda NBMODES artık başlamıyordu.
 
@@ -258,7 +314,7 @@ WSJT-X ile NBMODES'u asla aynı UDP portunda veya aynı telsizle birlikte çalı
 
 ## Kurulum
 
-1. `NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe` (64 bit Windows) veya `…-windows-x86-setup.exe` (32 bit Windows) kurulum programını çalıştırın ve adımları izleyin. NBMODES, WSJT-X ve JTDX'in yanına onlara dokunmadan kurulur: klasörler, ayarlar ve loglar ayrıdır. 1.9.0 veya 1.10.0 kullanıyorsanız «1.11.0'a nasıl geçilir» bölümünü okuyun.
+1. `NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe` (64 bit Windows) veya `…-windows-x86-setup.exe` (32 bit Windows) kurulum programını çalıştırın ve adımları izleyin. NBMODES, WSJT-X ve JTDX'in yanına onlara dokunmadan kurulur: klasörler, ayarlar ve loglar ayrıdır. 1.9.0 veya 1.10.0 kullanıyorsanız «1.11.0'a nasıl geçilir» bölümünü okuyun.
 2. Kurulum programı SDRplay API'sini ve ExtIO için Icom DLL'ini içermez: gerekiyorsa üreticilerin sitelerinden indirin.
 3. İlk başlatmada **otomatik kabul testi** çalışır: sesi, CAT'i, test WAV dosyalarında kod çözücüyü, klasörleri ve ağı kontrol eder ve sonucu ayrıntılı loga yazar (`COLLAUDO` satırları). Asla yayın yapmaz.
 
@@ -544,7 +600,7 @@ Filtreler kartında **«Çalışılan = tüm bant grubu»**: grubun bir bandınd
 - **Araçlar › Filtreler: DXCC, gridler, kıtalar…**: düğme olarak kıtalar, gösterilecek veya gizlenecek DXCC'ler ve gridler, «yalnızca yeniler» ve **kıtamı gizle** düğmesi (JTDX'teki gibi çağrı işaretinizden alınır). Filtrelenen satırlar ALL.TXT'de kalır; **size gelen satırlar her zaman geçer**.
 - **Mesaj filtreleri** (JTDX'teki gibi): serbest metni, yarışma ve telemetri mesajlarını gizler.
 - **Yalnızca LoTW istasyonları** ve **LoTW kullanmayan istasyonları gizle**.
-- **UDP filtreleri**: JTAlert, GridTracker ve benzerlerine yalnızca CQ'lar ve size gelen mesajlar gider, belirsiz çözümler asla gitmez.
+- **UDP filtreleri**: JTAlert, GridTracker ve benzerlerine daha az satır gönderebilirsiniz. *Ayarlar › Raporlama* içinde iki kutu vardır («?» taşıyan belirsiz çözümleri gönderme; yalnızca CQ'ları ve size gelen mesajları gönder), ikisi de varsayılan olarak kapalıdır. 1.19.0'dan beri filtrelerin gizlediği satırlar da gönderilir.
 - **Bypass** (Bant Aktivitesi başlığı): bir anlığına her şeyi gösterir; Filtreler ve CQ/73 ile asla aynı anda açık olmaz.
 - JTDX'teki gibi **Highlight callsigns, grids and countries** (çağrı işaretlerini, gridleri ve ülkeleri vurgula): aradığınız satırlar sizin renginizde italik büyük harflerle gösterilir, hiçbir şey gizlenmez.
 - Sizi çağıran her görünümde her zaman **kırmızıdır** (kırmızı arka plan, siyah metin).
@@ -571,7 +627,7 @@ Birleşik veya standart dışı çağrı işaretlerinde Tx1 gereklidir. Fox/Houn
 
 # Multi Answer
 
-**Multi Answer** (LZ2HV'nin MSHV'sinden) birden fazla istasyona yanıt verir: birbiri ardına veya WSJT-X Fox'u gibi **eşzamanlı slotlarda** birlikte. **Aksesuarlar › FT8/FT4 › Multi Answer** veya **☰ › Automation › Multi Answer** ile açılır; seçenekler **Multi Answer seçenekleri…** içindedir.
+**Multi Answer** (LZ2HV'nin MSHV'sinden) birden fazla istasyona yanıt verir: birbiri ardına veya WSJT-X Fox'u gibi **eşzamanlı slotlarda** birlikte. **Aksesuarlar › FT8/FT4 › Multi Answer** veya **☰ › Automation › Multi Answer** ile açılır; seçenekler **Multi Answer seçenekleri…** içindedir. 1.19.0'dan beri NBMODES başladığında her zaman kapalıdır.
 
 ## Kuyruk
 
@@ -628,7 +684,7 @@ Av ve Multi Answer **birlikte çalışmaz**: birini açmak diğerini kapatır. F
 
 - **Banda göre T/R periyodu**: 2 m'de 30 s, 6 ve 4 m'de 15 s (ayarlanabilir). **Sh** kısa mesajları varsayılan olarak kapalıdır. **F Tol** varsayılan olarak en yüksektedir (500 Hz).
 - **Tüm pingler**: MSHV'deki gibi her ping kendi SNR'siyle.
-- **MSK144 çözücüleri** (*Kod Çöz › MSK144 çözücüleri*): **Otomatik** (varsayılan) hızlı PC'lerde WSJT-X ve MSHV'yi birlikte, yavaşlarda yalnızca MSHV'yi kullanır (2 çekirdek veya daha az ya da WSJT-X çözücüsü zamanın %35'inden fazlası: logda «Decoder MSK144» satırı); WSJT-X + MSHV, yalnızca WSJT-X veya yalnızca MSHV de seçilebilir. İkisiyle birlikte, her ikisi de bulursa satırlar **(W)**, **(M)** veya **(WM)** ile işaretlenir. MSHV dB değerleri WSJT-X ölçeğine çevrilir.
+- **MSK144 çözücüleri** (*Kod Çöz › MSK144 çözücüleri*): **Otomatik** (varsayılan), yavaş PC'lerde de her zaman WSJT-X ve MSHV'yi birlikte kullanır; WSJT-X + MSHV, yalnızca WSJT-X veya yalnızca MSHV de seçilebilir. İkisiyle birlikte, her ikisi de bulursa satırlar **(W)**, **(M)** veya **(WM)** ile işaretlenir. MSHV dB değerleri WSJT-X ölçeğine çevrilir.
 - **WAV dosyaları**: «Çözülenleri kaydet» ile tüm periyot değil, çözülen her ping için kısa bir WAV (0,5 s önce ve 1,5 s sonra).
 - **ZAP ve NB2**: pinglere dokunmadan sabit taşıyıcıları ve kısa darbeleri kaldırır.
 - MS modlarında **AGC kapalı olmalıdır**: NBMODES bir pencereyle sorar ve mümkünse CAT ile kapatır.
@@ -647,7 +703,7 @@ Meteor scatter modlarında (WSJT-X Fast Graph yerine) **MS ekranı** açılır:
 
 ## FSK441, JTMS, ISCAT, JT6M, FSK315 ve MSKMS
 
-Bu modlar alışta ve yayında NBMODES içindeki **MSHV çözücülerini ve üreteçlerini** kullanır. Mod MS ekranında seçilir. Satırlar mod adıyla Bant Aktivitesi'ne ve ALL.TXT'ye gider. MSHV çözücüsü zaten tüm pingleri gösterir.
+Bu modlar alışta ve yayında NBMODES içindeki **MSHV çözücülerini ve üreteçlerini** kullanır. Mod MS ekranında seçilir. Satırlar mod adıyla Bant Aktivitesi'ne ve ALL.TXT'ye gider. MSHV çözücüsü zaten tüm pingleri gösterir. FSK441'de ikinci çözücü **(N)** de çalışır (1.18.0'dan beri varsayılan olarak açık); 1.19.0'dan beri, onun bulduğu ve size gelen tam bir satır, iki çağrı işareti de doğruysa QSO'yu ilerletir.
 
 ## Sıcak noktalar
 
@@ -773,11 +829,11 @@ Eski satırlar her gün için bir dosya olarak `verbose-archive` klasörüne gid
 
 ## Otomatik güncellemeler
 
-**Yardım › Otomatik güncellemeler…**: NBMODES GitHub'ı başlatmadan yaklaşık 90 saniye sonra, **en fazla günde bir kez** kontrol eder (son kontrol 20 saatten daha yeni ise kontrol etmez; **Şimdi denetle** her zaman çalışır) ve yalnızca resmî sürümlere bakar. Yeni sürümü kendisi indirir, kontrol eder (SHA-256) ve **«Install now?»** («Şimdi kurulsun mu?») diye sorar. **Install now** (şimdi kur) ile istasyon en az 2 dakika boşta kalır kalmaz (TX yok, TX Etkinleştir ve Tune kapalı, açık iletişim penceresi yok) kurar, ardından aynı telsizle yeniden başlar; **Sonra** ile bir sonraki başlatmada yeniden sorar. Kurmadan önce bir yedek kopya alır ve bir şey ters giderse önceki sürüme döner. Yedek kopya (`.nbm-old` klasörü) yeni sürümün ilk başarılı başlatılışında silinir; yeni sürüm başlamazsa önceki sürümü sürümler sayfasından yeniden kurun. Bir yayını asla kesmez. GitHub token'ı gerekmez. 1.9.0 veya 1.10.0'dan 1.11.0'ı bir kez elle kurun («1.11.0'a nasıl geçilir» bölümüne bakın). Seçeneğin adı **Check, download and verify by itself, then ask before installing**'dir (kendiliğinden kontrol et, indir ve doğrula, sonra kurmadan önce sor; varsayılan olarak açık).
+**Yardım › Otomatik güncellemeler…** (yalnızca Windows): NBMODES GitHub'ı **her başlatmadan** yaklaşık 90 saniye sonra ve ardından **her 24 saatte bir** kontrol eder; GitHub yanıt vermezse bir saat sonra yeniden dener. **Şimdi denetle** her zaman kullanılabilir. Yalnızca resmî sürümlere bakar. Yeni sürümü kendisi indirir, kontrol eder (SHA-256) ve **«Şimdi kurulsun mu?»** diye sorar. **Şimdi kur** seçilince, istasyon boştaysa NBMODES **hemen** kapanır ve aynı telsizle yeniden başlar. Yayındaysanız, TX Etkinleştir açıksa veya başka bir pencere açıksa, bir uyarı ne yapılacağını söyler; hiçbir şey yapmazsanız güncelleme, istasyon, fare ve klavye 2 dakika hareketsiz kalınca kendiliğinden başlar. **Sonra** ile bir sonraki başlatmada yeniden sorar. Kurmadan önce bir yedek kopya alır ve bir şey ters giderse önceki sürüme döner. Yedek kopya (`.nbm-old` klasörü) yeni sürümün ilk başarılı başlatılışında silinir; yeni sürüm başlamazsa önceki sürümü sürümler sayfasından yeniden kurun. Bir yayını asla kesmez. GitHub token'ı gerekmez. 1.9.0 veya 1.10.0 kullanıyorsanız en son sürümü bir kez elle kurun («1.11.0'a nasıl geçilir» bölümüne bakın). Seçeneğin adı **Check, download and verify by itself, then ask before installing**'dir (kendiliğinden kontrol et, indir ve doğrula, sonra kurmadan önce sor; varsayılan olarak açık).
 
 ## Kaydedilen dosyalar
 
-«Kaydedilen dosyaları 30 gün sonra kaldır» ve «Kaydedilen WAV dosyalarını sakla» yalnızca programın verdiği adları taşıyan dosyaları siler, klasördeki başka dosyaları asla silmez.
+«Kaydedilen dosyaları 30 gün sonra kaldır» ve «Kaydedilen WAV dosyalarını sakla» yalnızca programın verdiği adları taşıyan dosyaları siler, klasördeki başka dosyaları asla silmez. 1.19.0'dan beri kaydedilen WAV dosyaları en fazla 5 GB yer kaplar (başka bir boyut da seçebilirsiniz).
 
 ## FT8 kod çözücü karşılaştırması
 
@@ -811,7 +867,7 @@ beta8 geçişleri yalnızca tek iş parçacıklı kod çözücüde vardır; SD, 
 | Bant telsiz tarafından reddedildi | Telsizde o bant yok: başka bir frekans veya transverter seçin |
 | AP satırları geç görünüyor | A priori filtresidir: onayı bekleyin veya karşılaştırmada eşiği düşürün |
 | Pencere ekrana sığmıyor | *Görünüm › Ana pencere düzeni › Otomatik* ve 1600×900'ün altında *Küçük ekran*; ya da kompakt veya JTDX görünümü |
-| Güncellemeler gelmiyor (1.9.0 veya 1.10.0) | 1.11.0'ı GitHub'daki x64 veya x86 kurulum programıyla bir kez elle kurun |
+| Güncellemeler gelmiyor (1.9.0 veya 1.10.0) | En son sürümü GitHub'daki x64 veya x86 kurulum programıyla bir kez elle kurun |
 | İkinci bir NBMODES yayın yapamıyor («yalnızca dinleme») | Başka bir NBMODES aynı telsizi kontrol ediyor: onu kapatın ve bunu yeniden başlatın |
 | Telsiz yanıt vermiyor, 45 s sonra kırmızı kutu | Telsizin USB kablosunu birkaç saniye çıkarın (veya telsizi kapatıp açın): NBMODES kendiliğinden yeniden bağlanır |
 | Program kapanıyor veya donuyor | 60 s donarsa «NBMODES is not responding» («NBMODES yanıt vermiyor») penceresi Masaüstü'nde bir zip hazırlar: onu IC8TEM'e gönderin. Aksi hâlde *Yardım › Sorun bildir…* ve zip'i gönderin |

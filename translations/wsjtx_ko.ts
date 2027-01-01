@@ -3523,6 +3523,10 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
         <translation>NBMODES에서 이 시간(분) 동안 마우스나 키보드 입력이 없으면 진행 중인 QSO를 마친 뒤(길어야 몇 분 이내), Enable Tx를 누를 때까지 송신을 중지합니다. Multi Answer, Hunt, Wait and Pounce, 자동 CQ에도 적용됩니다. NBMODES 창의 입력만 인정됩니다. 이 PC의 다른 프로그램 사용이나 JTAlert, GridTracker의 명령은 인정되지 않습니다. WSPR과 FST4W에서는 사용하지 않습니다. Tx 워치독은 이전과 같이 작동합니다(안 함 = 꺼짐, 기본값).</translation>
     </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>두 번째 FSK441 디코더(N), 기본값은 켜짐. 같은 오디오에 대해 MSHV 다음에 실행되며, 주기에서 가장 조용한 1초의 잡음을 기준으로 4개 톤에서만 핑을 찾습니다; 광대역 클릭은 버립니다. CPU: 최신 PC에서 30 s 주기당 약 20 ms, 오래된 PC에서는 몇 배 더 걸립니다. 이 디코더만 찾은 줄에는 (N)이 표시됩니다: 화면에 표시되고 로그에도 기록됩니다. DX가 나에게 보낸 완전한 메시지이고 두 호출부호가 모두 맞을 때만 자동 시퀀스를 진행시킵니다.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23169,6 +23173,58 @@ If the wrong version is already online, first delete it by hand on the site: oth
         <source>Enable Tx</source>
         <translation>Enable Tx</translation>
     </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>유성 산란: 읽지 못한 강한 핑을 다른 모드로 다시 시도</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>기본값은 꺼짐. 어떤 디코더도 읽지 못한 강한 핑을 다른 유성 산란 모드(MSK144, FSK441, JTMS, ISCAT, JT6M)로 다시 시도합니다. 호출부호가 두 개 있거나 CQ와 호출부호 하나가 있는 줄만 표시하며, 이 줄들은 시퀀스를 절대 움직이지 않습니다</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>%1의 강한 핑을 %2로 읽음: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144가 이 PC에는 무겁습니다 (%2 ms 중 %1 ms): F Tol이 %3 Hz입니다. %4 Hz로 해 보십시오</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>FSK441에서도 ZAP과 NB2 사용</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>기본값은 꺼짐. 켜면 ZAP과 NB2(켜져 있을 때)가 주기 끝과 클릭할 때 FSK441 디코더의 오디오도 정리합니다.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>밴드와 주파수가 없어 건너뜀: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Band Activity 줄을 번갈아 음영 표시</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>디코딩 글자 크기: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>디코딩 글자 크기를 설정대로</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>짝수 %1 · 홀수 %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>평균을 위해 지금까지 더한 Q65 주기 수, 짝수와 홀수 시퀀스. «평균 지우기»를 누르면 0부터 다시 시작합니다.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>%1과(와)의 공통 달 창이 %2분 후에 끝납니다.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30144,7 +30200,7 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
         <source>State</source>
-        <translation>주(State)</translation>
+        <translation>상태</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
@@ -32508,6 +32564,50 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Not sent (%1)</source>
         <translation>미전송 (%1)</translation>
     </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>밴드별 미국 주…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>밴드별 미국 주</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>교신: 50개 중 %1 · 확인: 50개 중 %2</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>모두</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>C</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>W</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>확인됨 (LoTW 또는 카드)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>교신함, 아직 확인되지 않음</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>교신 / 확인</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>W = 교신함, C = LoTW 또는 카드로 확인됨. DC는 ARRL의 WAS 어워드와 마찬가지로 메릴랜드로 계산합니다.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>주가 확실하지 않은 미국 국과의 QSO: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33546,6 +33646,30 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>어떤 디코더도 읽지 못한 최근 핑 %1개와 그 오디오입니다: 하나를 선택하면 지금의 모드와 설정으로 다시 읽습니다. 결과는 Band Activity와 여기에 표시되며, 시퀀스를 절대 움직이지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>읽지 못함: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>읽은 것 없음</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>자동</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: 디코딩에 필요한 잡음 대비 최소 핑 세기 (MSHV «S dB»: MSHV는 +1 dB, NBMODES는 -1 dB 사용). 약한 핑에는 낮추십시오 (-2 dB까지): 더 많은 핑이 디코딩되지만 잘못된 줄도 늘어납니다 (? 또는 ⚠와 함께 회색으로 표시되며 자동 시퀀스를 움직이지 않음). 잡음으로 줄이 너무 많으면 높이십시오. 자동 (-2 dB 아래): 잡음이 일정하면 -1 dB, 잡음이 오르내리는 주기에는 저절로 높아집니다</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>두 번째 FSK441 디코더(N), 기본값은 켜짐. 같은 오디오에 대해 MSHV 다음에 실행되며, 주기에서 가장 조용한 1초의 잡음을 기준으로 4개 톤에서만 핑을 찾습니다; 광대역 클릭은 버립니다. CPU: 최신 PC에서 30 s 주기당 약 20 ms, 오래된 PC에서는 몇 배 더 걸립니다. 이 디코더만 찾은 줄에는 (N)이 표시됩니다: 화면에 표시되고 로그에도 기록됩니다. DX가 나에게 보낸 완전한 메시지이고 두 호출부호가 모두 맞을 때만 자동 시퀀스를 진행시킵니다.</translation>
     </message>
 </context>
 <context>
@@ -35233,6 +35357,42 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
         <source>Message filters</source>
         <translation>메시지 필터</translation>
+    </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>구성을 프로필로 가져오기…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>«구성을 프로필로 가져오기…»를 눌러 선택하십시오</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>WSJT-X 구성을 전체 프로필로 가져오기</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>원하는 구성을 선택하십시오: 각 구성은 자체 무전기, 오디오, 호출부호, UDP, 모드, 주파수를 가진 NBMODES의 전체 프로필이 됩니다. 색상, 필터와 그 밖의 모든 것은 사용 중인 프로필에서 복사하며, 사용 중인 프로필은 바뀌지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>구성</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>WSJT-X에서 사용 중</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>프로필 만들기</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>새 프로필: %1.
+
+프로필 메뉴(☰ › 프로필)에서 선택하십시오. 처음에는 송신하기 전에 설정에서 무전기와 PTT를 확인하십시오.</translation>
     </message>
 </context>
 <context>
@@ -37647,6 +37807,22 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
         <translation>QRZ, Club Log, eQSL 또는 LoTW에서 거부한 QSO와 그 이유입니다. 다시 보낼 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>읽지 못한 강한 핑을 다른 유성 산란 모드로 다시 시도합니다.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>FSK441을 디코딩하기 전에도 ZAP과 NB2를 사용합니다.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>긴 줄을 눈으로 따라가기 쉽도록 한 줄 걸러 배경을 조금 다르게 표시합니다. 디코딩의 색상은 그 위에 그대로 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>디코딩 위에서 Ctrl을 누르고 마우스 휠을 돌리면 글자가 커지거나 작아집니다. 이 항목은 설정에서 선택한 크기로 되돌립니다.</translation>
     </message>
 </context>
 <context>
@@ -42525,44 +42701,44 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>위성: QO-100은 이제 다른 밴드와 같은 밴드이며, 무전기가 지원하면 풀 듀플렉스입니다. 자동 도플러의 FT4 RS-44 새 밴드(CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: 이제 WSJT-X와 MSHV의 디코더가 모든 핑에서 함께 작동하며, 이미 아는 두 호출부호의 도움을 받습니다.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>두 가지 프로필: 이전처럼 가벼운 것과, 무전기, 오디오, 모든 설정도 바꾸는 전체 프로필(IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8과 FT4: 약한 신호를 더 많이 디코딩합니다. 한계에 있는 줄은 «?»와 함께 회색으로 표시되며 자동 응답을 시작하지 않습니다. FT8의 dB 리포트는 이제 WSJT-X와 같습니다.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>FT8에서 국을 즉시 변경: 클릭이 4.5초 제한 없이 바로 전파됩니다. Multi Answer가 켜져 있으면 클릭한 국이 먼저입니다(IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>Windows의 PTT 감시: 송신 중에 NBMODES가 비정상 종료되면 별도의 작은 프로그램이 무전기를 수신으로 되돌립니다.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>로그: Multi Answer QSO를 QSO 기록 창 없이 별도 ADIF 파일에도 저장할 수 있습니다(DK5EW). NBMODES가 다른 프로그램의 로그를 읽어 이미 교신한 국을 알 수 있습니다(IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>선택한 시간(분) 동안 아무도 PC를 만지지 않으면 송신이 저절로 멈추게 할 수 있습니다 (기본값은 꺼짐). Multi Answer는 시작할 때 항상 꺼져 있습니다.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>무전기나 오디오가 응답하지 않아도: 모니터는 켜지고 사운드 카드는 스스로 다시 시작하며 알림은 모든 보기에서 보입니다(IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>디코더가 다시 시작되지 않으면 NBMODES는 열린 채로 송신을 멈추고 다시 시도합니다. MSK144에서는 송신을 계속할 수 있습니다.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>모든 보기에서: DX 지우기 버튼, 생략한 Tx1은 생략 유지, 워터폴의 RX/TX 선을 원하는 대로(CE3SX). F1은 텍스트 검색이 있는 NBMODES 설명서를 엽니다.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>메뉴가 항상 보입니다 (IK0NHT). 이미 로그에 있는 국은 모든 메시지에서 취소선으로 표시됩니다 (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>MAP65와 QMAP에도 SDRplay, ExtIO, IC-7610. Q65: 신호 리포트를 보정했고 여러 좁은 창을 함께 수신(DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>누군가 나를 호출하는 동안 «나를 호출함» 알림이 화면에 계속 남습니다 (IZ0BTV). 새로운 고대비 테마 두 가지. Ctrl과 마우스 휠로 디코딩 글자 크기를 바꿉니다.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: NBMODES가 스스로 닫히는 원인 중 찾은 것을 고쳤습니다(DV6YDG, IK0LYL). 계속되면 macOS 보고서를 보내 주십시오.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ, Club Log: 네트워크가 없으면 QSO가 기다렸다가 나중에 저절로 전송됩니다. 로그 창의 «미전송»에서 어떤 QSO가 왜 빠졌는지 볼 수 있습니다.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>더 가벼움: MSHV 디코더는 같은 디코딩에 CPU를 약 30% 덜 쓰며 Decodium은 필요할 때만 시작합니다.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>저장된 WAV 파일: 최대 5 GB 또는 직접 선택한 크기. 처음에는 파일을 삭제하기 3일 전에 알려 줍니다.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>저장한 WAV 파일이 이제 7일 후 실제로 삭제됩니다. 보관하려면: ☰ › 파일 › 저장 › 저장한 WAV 파일 보관 › 영구.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>QSO 중에 NBMODES를 닫을 때: «QSO가 끝나면 닫기»를 선택할 수 있습니다.</translation>
     </message>
 </context>
 <context>

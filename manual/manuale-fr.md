@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Manuel d'utilisation"
-subtitle: "Version 1.18.0 · décembre 2026"
+subtitle: "Version 1.19.0 · janvier 2027"
 lang: fr
 toc-title: "Sommaire"
 ---
@@ -26,17 +26,68 @@ Ce manuel s'ouvre aussi dans le programme : **Aide › Manuel de NBMODES…** af
 
 > **À propos des noms.** Dans ce manuel les commandes sont écrites comme elles apparaissent en français : *Menu › Sous-menu › Élément*. Dans une autre langue les noms changent, mais la position reste la même. Depuis la 1.11.0 il y a un seul menu, **☰**, dans toutes les vues (aussi **Ctrl+Maj+M**) : *Fichier › …* veut dire *☰ › Fichier › …*.
 
+# Nouveautés de la 1.19.0
+
+## Décodage
+
+- **MSK144 :** le décodeur de MSHV travaille maintenant aussi en MSK144, à côté de celui de WSJT-X. En plus : l'aide des deux indicatifs connus (marque «a2»), la recherche du signal faible sous le signal fort et une correction d'erreurs plus poussée. Tout s'ajoute à ce qui était déjà décodé.
+- **FSK441 :** une ligne «(N)» entière avec les deux bons indicatifs fait avancer le QSO. Les lignes sans rien de reconnaissable sont en gris. **Non lus : N** garde les 20 derniers pings qui n'ont pas été lus : un clic suffit pour réessayer.
+- **FT8, plus de signaux faibles :** davantage de passes dans la phase tardive, les plus lourdes seulement sur les PC rapides. Les signaux à la limite sont en gris avec «?» : ils ne lancent aucune réponse automatique et ne vont pas vers PSK Reporter.
+- **FT8, dB comme WSJT-X :** les reports envoyés aux stations fortes sont plus élevés qu'avant.
+- **FT4 :** une passe de plus pour les signaux faibles et moins de travail pour le PC. Le moteur sensible est toujours activé et il n'y a rien à choisir.
+- **QO-100 et satellites :** avec **Récupération de la dérive** activée, les signaux FT8 qui glissent en fréquence sont récupérés, à partir de 144 MHz. Désactivée par défaut, réservée aux PC rapides.
+- **Q65 :** on voit combien de périodes sont additionnées dans la moyenne. En EME, un avertissement arrive 10, 3 et 1 minute avant la fin de la fenêtre Lune commune.
+- **Fiabilité d'une ligne :** laissez la souris sur une ligne FT8 ou FT4 et l'info-bulle indique «sûre», «bonne» ou «à la limite».
+
+## Sécurité en émission
+
+- **Gardien du PTT** (Windows) : un petit programme séparé relâche le PTT si NBMODES plante ou s'il est fermé de force.
+- **TX sans l'opérateur :** elle s'arrête après le nombre de minutes que vous choisissez. Désactivé par défaut, dans Paramètres › Général.
+- **Décodeur qui ne redémarre pas :** NBMODES reste ouvert, coupe la TX et réessaie après 5, 15 et 60 secondes. En MSK144 vous pouvez continuer à émettre.
+- **Multi Answer** est toujours désactivé au démarrage de NBMODES.
+- **Fermeture pendant un QSO :** vous pouvez choisir **Fermer à la fin du QSO**.
+- **Hound :** les minutes d'appel se règlent dans les Paramètres.
+
+## Fenêtres
+
+- **Menu toujours visible** (IK0NHT, Pierluigi) : la case qui le masquait n'existe plus.
+- **Stations déjà contactées barrées dans tous les messages** (IZ8EDJ, Oreste), et pas seulement dans les CQ et les 73.
+- **Avertissement «vous appelle»** (IZ0BTV, Simone) : avec «CQ: Aucun», il reste à l'écran tant que quelqu'un vous appelle. S'il y a plusieurs avertissements, ils s'affichent à tour de rôle.
+- **Deux thèmes à contraste élevé**, noir et blanc, et des thèmes sombres plus lisibles.
+- **Ctrl et la molette de la souris** changent la taille des décodages. Les lignes alternées sont dans le menu Affichage.
+- **Double écoute** (IK0NHT) : «[S]» marque les lignes entendues seulement par le SDR. L'écoute large bande couvre aussi 160 et 80 mètres.
+
+## Log, réseau et fichiers
+
+- **eQSL, QRZ et Club Log :** sans réseau, les QSO attendent et partent tout seuls. **Non envoyés**, dans la fenêtre Log, dit lesquels manquent et pourquoi. Après une correction, NBMODES demande s'il faut renvoyer le QSO.
+- **Mot de passe eQSL** dans le trousseau du système, et non plus en clair. Si vous revenez à une version plus ancienne, vous devrez le saisir à nouveau.
+- **États US par bande :** un tableau des États contactés et confirmés, dans le menu de la fenêtre Log.
+- **JTAlert et GridTracker** reçoivent aussi les lignes masquées par les filtres. Un autre programme ne peut plus fermer NBMODES.
+- **KiwiSDR :** ce qu'il entend ne va plus ni vers PSK Reporter ni vers LiveCQ.
+- **Fichiers WAV enregistrés :** 5 Go au maximum, ou la taille que vous choisissez. La première fois, un avertissement arrive trois jours avant toute suppression.
+- **10 dernières minutes d'audio** à décoder de nouveau. Désactivé par défaut.
+- **Paramètres endommagés :** NBMODES rétablit tout seul la copie d'un jour précédent et vous le dit.
+- **Configurations de WSJT-X** importables en profils complets.
+
+## Plus léger
+
+- Les moteurs de MSHV réservent 71 à 78 Mo de mémoire en moins, et le journal est écrit beaucoup moins souvent sur le disque.
+
+Ces fonctions ont été testées sur un PC, pas encore sur l'air. Si vous les utilisez, dites-nous comment cela s'est passé.
+
 # Nouveautés de la 1.18.0
 
 ## QSO et décodage
 
-- **Multi Answer, TX qui restait coupée** (IZ0BTV, Simone) : dans trois cas, NBMODES revient maintenant de lui-même au CQ. Le journal indique pourquoi la TX s'est coupée.
+- **Multi Answer, TX qui restait coupée** (IZ0BTV, Simone) : NBMODES revient maintenant de lui-même au CQ, même quand l'autre station ne reçoit pas votre RR73 et répète le report. Le journal indique pourquoi la TX s'est coupée. Le RR73 repart aussitôt, même avec «CQ:» désactivé.
 - **Multi Answer avec plusieurs slots** (IW0QOX, Andrea) : les stations qui ont déjà clos le QSO reçoivent 73, et non un autre RR73.
 - **Locator douteux :** en FT8 et FT4, une marque «⚠» signale un locator loin du pays de l'indicatif. La ligne reste, mais elle ne compte pas comme nouveau carré.
+- **Indicatif et locator sans CQ** (IZ7NLJ, Fabio) : «IZ0DZX JN61» n'est plus affiché comme Japon ; le pays est celui de l'indicatif.
+- **Double clic sur le 73 d'un indicatif composé** (IZ7NLJ) : sur une ligne comme «IU5SEY/7 \<E21EIC\> 73», c'est maintenant E21EIC qui est appelé. Avant, le DX précédent était conservé et recevait le 73.
 - **MSK144 :** un essai de plus sur les pings où la phase du signal se déplace. Il s'ajoute au décodeur précédent sans le modifier.
+- **FSK441, second décodeur (N) :** il est maintenant activé par défaut, et une fois aussi pour ceux qui mettent à jour. Si vous le désactivez, il reste désactivé.
 - **FT8, moins de reports erronés :** ceux que le décodeur reprenait de la période précédente ont disparu.
 - **Avertissement Hound :** un message vous prévient si Hound ou SuperHound est activé sur la fréquence d'appel FT8 habituelle.
-- **Indicatif et locator sans CQ** (IZ7NLJ, Fabio) : «IZ0DZX JN61» n'est plus affiché comme Japon ; le pays est celui de l'indicatif.
 
 ## Fenêtres
 
@@ -47,6 +98,9 @@ Ce manuel s'ouvre aussi dans le programme : **Aide › Manuel de NBMODES…** af
 - **Couleur sur toutes les lignes** (IK3BNO, Emiliano) : activée d'origine, et une fois aussi pour ceux qui mettent à jour.
 - **Cascade avec l'échelle en haut** (IC8AIK, Mario) : au choix, dans le bouton des lignes et de l'heure du spectre.
 - **Thèmes sombres :** le vert «déjà contacté» est plus foncé et le texte est lisible.
+- **Indicatifs entre < > plus petits** (IZ7NLJ) : un choix du menu Affichage, désactivé par défaut. Les longues lignes prennent moins de place et le pays se lit mieux.
+- **Liste des fréquences** (IZ7NLJ) : dans Paramètres › Général, vous choisissez sa police et son alignement. La page Fréquences a trois onglets internes et les filtres Bande et Mode, et reste lisible même en 1024x768.
+- **Vue JTDX** (IZ7NLJ) : la barre entre les deux fenêtres de décodages peut être tirée plus à droite.
 
 ## Radio et SDR
 
@@ -55,8 +109,8 @@ Ce manuel s'ouvre aussi dans le programme : **Aide › Manuel de NBMODES…** af
 - **KiwiSDR et SDR en réseau :** collez l'adresse de la page web ; les derniers récepteurs utilisés et les favoris sont conservés.
 - **MAP65 et QMAP avec plus de récepteurs :** RTL-SDR, Airspy, HackRF, SoapySDR et HPSDR, aussi avec deux antennes. Linrad fonctionne comme avant. Ils suivent la radio même avec le SDR sur sa sortie FI.
 - **Large bande en onglets** (IK0NHT) : HF et 50 MHz, VHF avec transverter, MAP65 et QMAP, chacun avec ses propres canaux.
-- **MSKMAP, expérimental :** un programme séparé qui décode le MSK144 sur toute la largeur du SDR.
-- **Profils** (DK5EW) : l'indicatif et le locator sont déjà remplis, et un bouton crée le profil pour une autre radio.
+- **MSKMAP, expérimental :** un programme séparé qui décode le MSK144 sur toute la largeur du SDR. Un double clic sur une station et NBMODES y va, avec l'indicatif déjà rempli ; c'est vous qui activez la TX.
+- **Profils** (DK5EW) : l'indicatif et le locator sont déjà remplis, et un bouton crée le profil pour une autre radio. **Transformer en profil pour une radio…** donne sa propre radio et son propre audio à un profil qui ne changeait que l'indicatif.
 
 ## Réseau et log
 
@@ -65,6 +119,8 @@ Ce manuel s'ouvre aussi dans le programme : **Aide › Manuel de NBMODES…** af
 - **LoTW** (DD0VF, Steffen) : une date de fin au choix, et les options s'ouvrent aussi depuis les Filtres.
 - **QRZ et Club Log** (IU8MHG, Gianni) : les espaces copiés avec la clé sont supprimés, et la clé peut être ressaisie depuis le menu.
 - **Importer des QSO de Log4OM et CQRLOG :** fréquence, jour et heure sont justes. Si vous aviez déjà importé depuis CQRLOG ou un autre journal SQLite, supprimez ces QSO avant de réimporter, sinon ils seront en double.
+- **État US plus exact :** quand un carré couvre plusieurs États, le locator de CALL3 est utilisé, et l'État va aussi dans le log. **Compléter les États américains manquants…**, dans le menu de la fenêtre Log, complète les anciens QSO : il montre d'abord les chiffres et demande confirmation.
+- **Fichiers WAV enregistrés** gardés aussi **1 jour** seulement : Fichier › Enregistrer › Conserver les fichiers WAV enregistrés.
 
 ## Plus léger
 
@@ -78,7 +134,7 @@ La 1.11.0 met de l'ordre dans l'interface (un seul menu ☰ dans toutes les vues
 
 ## Comment passer à la 1.11.0 (à lire d'abord)
 
-- **Si vous avez la 1.9.0 ou la 1.10.0, vous devez installer la 1.11.0 une fois à la main.** Ces versions ne voient pas le nouveau paquet de mise à jour (`.nbmpkg2`). Téléchargez l'installateur sur la page des versions (releases) de NBMODES-IC8TEM sur GitHub : **x64** (`NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe`) pour Windows 64 bits, **x86** (`NBMODES-IC8TEM-1.11.0-windows-x86-setup.exe`) pour Windows 32 bits, du même type que celui que vous aviez. Installez-le par-dessus l'ancienne version : les paramètres et le journal sont conservés.
+- **Si vous avez la 1.9.0 ou la 1.10.0, vous devez installer la 1.19.0 une fois à la main.** Ces versions ne voient pas le nouveau paquet de mise à jour (`.nbmpkg2`). Téléchargez l'installateur sur la page des versions (releases) de NBMODES-IC8TEM sur GitHub : **x64** (`NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe`) pour Windows 64 bits, **x86** (`NBMODES-IC8TEM-1.19.0-windows-x86-setup.exe`) pour Windows 32 bits, du même type que celui que vous aviez. Installez-le par-dessus l'ancienne version : les paramètres et le journal sont conservés.
 - **Ensuite, les mises à jour sont automatiques, avec confirmation** : NBMODES télécharge et vérifie la nouvelle version tout seul, puis demande «**Install now?**» (Installer maintenant ?) et n'installe que quand la station est au repos (voir «Mises à jour automatiques» dans le chapitre **Outils de contrôle**).
 - Le nouveau nom du paquet protège ceux qui utilisent la version 32 bits : avant, ils risquaient de prendre le paquet 64 bits, et NBMODES ne démarrait plus.
 
@@ -258,7 +314,7 @@ Merci aux auteurs des idées des filtres **NB2** (NR0V, LZ2HV, DL2FW) et **ZAP**
 
 ## Installer
 
-1. Lancez l'installateur `NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe` (Windows 64 bits) ou `…-windows-x86-setup.exe` (Windows 32 bits) et suivez les étapes. NBMODES s'installe à côté de WSJT-X et de JTDX sans les toucher : dossiers, paramètres et journaux sont séparés. Si vous avez la 1.9.0 ou la 1.10.0, lisez «Comment passer à la 1.11.0».
+1. Lancez l'installateur `NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe` (Windows 64 bits) ou `…-windows-x86-setup.exe` (Windows 32 bits) et suivez les étapes. NBMODES s'installe à côté de WSJT-X et de JTDX sans les toucher : dossiers, paramètres et journaux sont séparés. Si vous avez la 1.9.0 ou la 1.10.0, lisez «Comment passer à la 1.11.0».
 2. L'installateur ne contient pas l'API SDRplay ni la DLL Icom pour ExtIO : si vous en avez besoin, téléchargez-les sur les sites des fabricants.
 3. Au premier démarrage s'exécute le **test de réception automatique** : il vérifie l'audio, le CAT, le décodeur sur des fichiers WAV de test, les dossiers et le réseau, et écrit le résultat dans le journal détaillé (lignes `COLLAUDO`). Il n'émet jamais.
 
@@ -492,7 +548,7 @@ Le chiffre après le code Q65 compte les périodes additionnées par la moyenne 
 
 Autres signes dans la même colonne :
 
-- **?** après le message, texte gris : décodage AP de faible qualité (ou trouvé par le moteur sensible). Un a8 le reçoit quand la ressemblance avec le message choisi est faible. Un a7 ne l'a jamais.
+- **?** après le message, texte gris : décodage AP de faible qualité ou signal à la limite en FT8 et FT4 (en FT4, le moteur sensible est toujours activé depuis la 1.19.0). Un a8 le reçoit quand la ressemblance avec le message choisi est faible. Un a7 ne l'a jamais.
 - **(L)** : la ligne vient de la phase tardive ; il peut suivre un code («a7 (L)»). Seul, ce n'est pas une aide a priori.
 - **d** : ligne récupérée avec la dérive (voir «Dérive (à partir de 144 MHz)»). Si elle a été trouvée avec une aide a priori, le sigle précède le «d» («a3 d», voir le tableau) et le filtre a priori la retient comme les autres lignes AP.
 
@@ -544,7 +600,7 @@ Dans la carte Filtres, **«Contacté = groupe de bandes entier»** : un indicati
 - **Outils › Filtres : DXCC, carrés, continents…** : continents en pastilles, DXCC et carrés à montrer ou masquer, «seulement nouveaux», et la pastille **masquer mon continent** (pris de votre indicatif, comme dans JTDX). Les lignes filtrées restent dans ALL.TXT ; **les lignes pour vous passent toujours**.
 - **Filtres de messages** (comme dans JTDX) : masquer le texte libre, les messages de contest et de télémétrie.
 - **Stations LoTW uniquement** et **Masquer les stations qui n'utilisent pas LoTW**.
-- **Filtres UDP** : seuls les CQ et les messages pour vous vont vers JTAlert, GridTracker et similaires, jamais les décodages incertains.
+- **Filtres UDP** (désactivés par défaut) : seuls les CQ et les messages pour vous vont vers JTAlert, GridTracker et similaires, jamais les décodages incertains. Depuis la 1.19.0, les lignes masquées par les autres filtres sont envoyées quand même.
 - **Bypass** (en-tête de l'Activité de la bande) : montre tout pendant un moment ; jamais actif en même temps que Filtres et CQ/73.
 - **Highlight callsigns, grids and countries** (mettre en évidence indicatifs, carrés et pays) comme dans JTDX : les lignes que vous cherchez en capitales italiques dans votre couleur, sans rien masquer.
 - Qui vous appelle est toujours en **rouge** (fond rouge, texte noir) dans toutes les vues.
@@ -571,7 +627,7 @@ Avec des indicatifs composés ou non standard, Tx1 est obligatoire. En Fox/Hound
 
 # Multi Answer
 
-**Multi Answer** (du MSHV de LZ2HV) répond à plusieurs stations : l'une après l'autre, ou ensemble dans des **slots simultanés** comme le Fox de WSJT-X. Activez-le avec **Accessoires › FT8/FT4 › Multi Answer** ou **☰ › Automation › Multi Answer** ; les options sont dans **Options Multi Answer…**.
+**Multi Answer** (du MSHV de LZ2HV) répond à plusieurs stations : l'une après l'autre, ou ensemble dans des **slots simultanés** comme le Fox de WSJT-X. Activez-le avec **Accessoires › FT8/FT4 › Multi Answer** ou **☰ › Automation › Multi Answer** ; les options sont dans **Options Multi Answer…**. Depuis la 1.19.0, il est toujours désactivé au démarrage de NBMODES : il faut l'activer à chaque fois.
 
 ## La file
 
@@ -628,7 +684,7 @@ Pour la soirée **ft8activity.it** : **Accessoires › FT8/FT4 › Wednesday FT8
 
 - **Période T/R par bande** : 30 s sur 2 m, 15 s sur 6 et 4 m (réglable). Les messages courts **Sh** sont désactivés par défaut. **F Tol** est au maximum par défaut (500 Hz).
 - **Tous les pings** : chaque ping avec son propre SNR, comme dans MSHV.
-- **Décodeurs MSK144** (*Décodage › Décodeurs MSK144*) : **Automatique** (par défaut) utilise WSJT-X et MSHV ensemble sur les PC rapides et MSHV seul sur les lents (2 cœurs ou moins, ou décodeur WSJT-X au-delà de 35 % du temps : ligne «Decoder MSK144» dans le journal) ; vous pouvez aussi choisir WSJT-X + MSHV, WSJT-X seul ou MSHV seul. Avec les deux, les lignes sont marquées **(W)**, **(M)** ou **(WM)** si les deux les trouvent. Les dB de MSHV sont ramenés à l'échelle de WSJT-X.
+- **Décodeurs MSK144** (*Décodage › Décodeurs MSK144*) : **Automatique** (par défaut) utilise toujours WSJT-X et MSHV ensemble, même sur les PC lents ; vous pouvez aussi choisir WSJT-X + MSHV, WSJT-X seul ou MSHV seul. Avec les deux, les lignes sont marquées **(W)**, **(M)** ou **(WM)** si les deux les trouvent. Les dB de MSHV sont ramenés à l'échelle de WSJT-X.
 - **Fichiers WAV** : avec «Enregistrer les décodés», un WAV court pour chaque ping décodé (0,5 s avant et 1,5 s après), pas la période entière.
 - **ZAP et NB2** : ils enlèvent les porteuses fixes et les impulsions courtes sans toucher aux pings.
 - Dans les modes MS l'**AGC doit être désactivé** : NBMODES le demande par une fenêtre et le désactive par CAT quand il le peut.
@@ -771,11 +827,11 @@ Depuis la 1.11.0 NBMODES surveille sa propre fenêtre. S'il reste figé pendant 
 
 ## Mises à jour automatiques
 
-**Aide › Mises à jour automatiques…** : NBMODES consulte GitHub environ 90 secondes après le démarrage, **une fois par jour au plus** (si la dernière vérification date de moins de 20 heures, il ne vérifie pas ; **Vérifier maintenant** fonctionne toujours), en ne regardant que les versions officielles. Il télécharge la nouvelle version tout seul, la vérifie (SHA-256) et demande «**Install now?**» (Installer maintenant ?). Avec **Install now** (installer maintenant) il l'installe dès que la station est au repos (pas d'émission, Activer Tx et Accord éteints, aucune fenêtre de dialogue ouverte) depuis au moins 2 minutes, puis redémarre avec la même radio ; avec **Plus tard** il redemande au démarrage suivant. Avant d'installer il garde une copie de sauvegarde et revient à la version précédente si quelque chose se passe mal. La copie de sauvegarde (dossier `.nbm-old`) est effacée au premier démarrage réussi de la nouvelle version ; si la nouvelle version ne démarre pas, réinstallez la précédente depuis la page des versions. Il n'interrompt jamais une émission. Aucun jeton GitHub n'est nécessaire. Depuis la 1.9.0 ou la 1.10.0, installez la 1.11.0 une fois à la main (voir «Comment passer à la 1.11.0»). L'option s'appelle **Check, download and verify by itself, then ask before installing** (vérifier, télécharger et contrôler tout seul, puis demander avant d'installer ; activée par défaut).
+**Aide › Mises à jour automatiques…** (Windows seulement) : NBMODES consulte GitHub environ 90 secondes après **chaque démarrage** puis, tant qu'il reste ouvert, **toutes les 24 heures** ; si GitHub ne répond pas, il réessaie au bout d'une heure. **Vérifier maintenant** fonctionne toujours. Il ne regarde que les versions officielles. Il télécharge la nouvelle version tout seul, la vérifie (SHA-256) et demande «**Install now?**» (Installer maintenant ?). Avec **Install now** (installer maintenant) NBMODES se ferme et redémarre **aussitôt** avec la même radio, si la station est au repos. Si vous êtes en émission, si Activer Tx est activé ou si une autre fenêtre est ouverte, un avertissement vous dit quoi faire ; si vous ne faites rien, la mise à jour démarre toute seule après 2 minutes sans activité de la station, de la souris ni du clavier ; avec **Plus tard** il redemande au démarrage suivant. Avant d'installer il garde une copie de sauvegarde et revient à la version précédente si quelque chose se passe mal. La copie de sauvegarde (dossier `.nbm-old`) est effacée au premier démarrage réussi de la nouvelle version ; si la nouvelle version ne démarre pas, réinstallez la précédente depuis la page des versions. Il n'interrompt jamais une émission. Aucun jeton GitHub n'est nécessaire. Depuis la 1.9.0 ou la 1.10.0, installez la version actuelle une fois à la main (voir «Comment passer à la 1.11.0»). L'option s'appelle **Check, download and verify by itself, then ask before installing** (vérifier, télécharger et contrôler tout seul, puis demander avant d'installer ; activée par défaut).
 
 ## Fichiers enregistrés
 
-«Supprimer les fichiers enregistrés après 30 jours» et «Conserver les fichiers WAV enregistrés» n'effacent que les fichiers qui portent les noms que leur donne le programme, jamais d'autres fichiers du dossier.
+«Supprimer les fichiers enregistrés après 30 jours» et «Conserver les fichiers WAV enregistrés» n'effacent que les fichiers qui portent les noms que leur donne le programme, jamais d'autres fichiers du dossier. Depuis la 1.19.0, les WAV enregistrés occupent au maximum 5 Go, ou la taille que vous choisissez dans *Fichier › Enregistrer › Espace maximal pour les WAV enregistrés*.
 
 ## Banc d'essai des décodeurs FT8
 
@@ -809,7 +865,7 @@ Les passes beta8 n'existent qu'avec le décodeur à un thread ; SD, BP+OSD et FT
 | Bande refusée par la radio | La radio n'a pas cette bande : choisissez une autre fréquence ou un transverter |
 | Lignes AP qui arrivent en retard | C'est le filtre a priori : attendez la confirmation ou baissez le seuil dans le benchmark |
 | La fenêtre n'entre pas dans l'écran | *Voir › Disposition de la fenêtre principale › Automatique* et, sous 1600×900, *Petit écran* ; ou la vue compacte ou JTDX |
-| Les mises à jour n'arrivent pas (1.9.0 ou 1.10.0) | Installez la 1.11.0 une fois à la main avec l'installateur x64 ou x86 de GitHub |
+| Les mises à jour n'arrivent pas (1.9.0 ou 1.10.0) | Installez la 1.19.0 une fois à la main avec l'installateur x64 ou x86 de GitHub |
 | Un deuxième NBMODES ne peut pas émettre («écoute seulement») | Un autre NBMODES pilote la même radio : fermez-le et redémarrez celui-ci |
 | La radio ne répond pas, cadre rouge après 45 s | Débranchez le câble USB de la radio quelques secondes (ou éteignez et rallumez la radio) : NBMODES se reconnecte tout seul |
 | Le programme se ferme ou se bloque | S'il reste figé 60 s, la fenêtre «NBMODES is not responding» (NBMODES ne répond pas) prépare un zip sur le Bureau : envoyez-le à IC8TEM. Sinon *Aide › Signaler un problème…* et envoyez le zip |

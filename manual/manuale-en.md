@@ -288,7 +288,7 @@ These features have been tested on a PC, not yet on the air. If you use them, pl
 - **Multi Answer with several slots** (IW0QOX, Andrea): stations that have already closed the QSO get 73, not another RR73.
 - **Doubtful locator:** in FT8 and FT4 a «⚠» mark shows a locator far from the country of the callsign. The line stays, but it does not count as a new grid.
 - **Callsign and locator without CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» is no longer shown as Japan; the country is that of the callsign.
-- **Double click on the 73 of a compound call** (IZ7NLJ): on a line like «IU5SEY/7 <E21EIC> 73» E21EIC is now called. Before, the previous DX was kept and received the 73.
+- **Double click on the 73 of a compound call** (IZ7NLJ): on a line like «IU5SEY/7 \<E21EIC\> 73» E21EIC is now called. Before, the previous DX was kept and received the 73.
 - **MSK144:** one more attempt on pings where the phase of the signal moves. It adds to the previous decoder without changing it.
 - **FSK441, second decoder (N):** now on by default, and switched on once for those who update. If you turn it off, it stays off.
 - **FT8, fewer wrong reports:** those the decoder carried over from the previous period are gone.
@@ -641,7 +641,7 @@ Thanks to the testers, especially IK0NHT, IK7FPV, IW2DNI and IZ7NLJ, and to CE3S
 ## How to move to 1.12.0 (read this first)
 
 - **If you have 1.11.0** (64 or 32 bit), the update arrives by itself: NBMODES asks «Install now?», never while transmitting.
-- **If you have 1.9.0 or 1.10.0 32-bit**, install this version once by hand with the 32-bit installer (`NBMODES-IC8TEM-1.12.0-windows-x86-setup.exe`).
+- **If you have 1.9.0 or 1.10.0 32-bit**, install this version once by hand with the 32-bit installer (`NBMODES-IC8TEM-1.19.0-windows-x86-setup.exe`).
 - With 1.12.0 the **Enable AP** box is turned on once for everybody, also for those who had it off: it now controls the multithreaded decoder too. If you want it off, turn it off again and it stays off.
 
 ## Views and window
@@ -704,7 +704,7 @@ Thanks to the testers, especially IK0NHT, IK7FPV, IW2DNI and IZ7NLJ, and to DK5E
 
 ## How to move to 1.11.0 (read this first)
 
-- **If you have 1.9.0 or 1.10.0 you must install 1.11.0 once by hand.** Those versions do not see the new update package (`.nbmpkg2`). Download the installer from the NBMODES-IC8TEM releases page on GitHub: **x64** (`NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe`) for 64-bit Windows, **x86** (`…-windows-x86-setup.exe`) for 32-bit Windows, the same type you had. Install it over the old version: settings and log stay.
+- **If you have 1.9.0 or 1.10.0 you must install 1.11.0 or a later version once by hand.** Those versions do not see the new update package (`.nbmpkg2`). Download the installer from the NBMODES-IC8TEM releases page on GitHub: **x64** (`NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe`) for 64-bit Windows, **x86** (`…-windows-x86-setup.exe`) for 32-bit Windows, the same type you had. Install it over the old version: settings and log stay.
 - **After that, updates are automatic with confirmation**: NBMODES downloads and checks the new version by itself, then asks «Install now?» and installs only when the station is idle (see «Automatic updates» in the **Checking tools** chapter).
 - The new package name protects those who use the 32-bit version: before, they risked taking the 64-bit package and no longer starting.
 

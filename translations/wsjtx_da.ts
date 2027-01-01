@@ -3524,6 +3524,10 @@ Aldrig under en udsendelse, efter en CAT-fejl eller et nedbrud, eller mens NBMOD
         <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
         <translation>Efter så mange minutter uden mus eller tastatur på NBMODES gøres den igangværende QSO færdig (højst få minutter), og derefter stopper udsendelsen, til du trykker på Aktiver Tx. Det gælder også Multi Answer, Jagt, Wait and Pounce og automatisk CQ. Kun NBMODES&apos; vinduer tæller: brug af andre programmer på denne pc eller kommandoer fra JTAlert og GridTracker tæller ikke. Bruges ikke i WSPR og FST4W. Tx watchdog virker som før (aldrig = fra, standard).</translation>
     </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Anden FSK441-dekoder (N), slået til som standard. Den kører efter MSHV på samme lyd og leder kun efter pings på de 4 toner, med støjen fra periodens roligste sekund; bredbåndsklik kasseres. CPU: ca. 20 ms pr. 30 s-periode på en nyere pc, nogle gange mere på en gammel. Linjer fundet kun af den markeres (N): de vises og logges. De fører kun auto-sekvensen videre, når linjen er en hel besked fra DX til dig, og begge kaldesignaler er rigtige.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24464,6 +24468,62 @@ Hvis den forkerte version allerede er online, så slet den først manuelt på we
         <source>Enable Tx</source>
         <translation>Aktiver Tx</translation>
     </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteorscatter: prøv kraftige ulæste pings i de andre modes</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>Slået fra som standard. Et kraftigt ping, som ingen dekoder har læst, prøves igen i de andre meteorscatter-modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Kun linjer med to kaldesignaler, eller CQ og ét, vises; de fører aldrig sekvensen videre</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>Kraftigt ping kl. %1 læst i %2: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 er for tung for denne pc (%1 ms ud af %2): F Tol er %3 Hz, prøv %4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP og NB2 også i FSK441</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>Slået fra som standard. Når den er slået til, renser ZAP og NB2 (hvis de er slået til) også lyden til FSK441-dekoderne, ved periodens slutning og ved et klik.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>sprunget over, uden bånd og uden frekvens: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Skiftende linjebaggrund i Båndaktivitet</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>Dekodningernes tekststørrelse: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>Dekodningernes tekststørrelse som i Indstillinger</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>lige %1 · ulige %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>Q65-perioder lagt sammen til gennemsnittet indtil nu, lige og ulige sekvens. «Slet AVG» begynder forfra fra nul.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>Månevinduet med %1 slutter om %2 min.</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>Nyt i NBMODES-IC8TEM %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31773,7 +31833,7 @@ Den beskadigede fil er gemt som:
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
         <source>State</source>
-        <translation>Tilstand</translation>
+        <translation>Status</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
@@ -34146,6 +34206,50 @@ Stater, der allerede er i loggen, ændres ikke. En kopi af loggen gemmes.</trans
         <source>Not sent (%1)</source>
         <translation>Ikke sendt (%1)</translation>
     </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>Amerikanske stater pr. bånd…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>Amerikanske stater pr. bånd</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>Kørt: %1 af 50 · bekræftet: %2 af 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>B</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>K</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>Bekræftet (LoTW eller QSL-kort)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>Kørt, endnu ikke bekræftet</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>Kørt / bekræftet</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>K = kørt, B = bekræftet via LoTW eller QSL-kort. DC tæller som Maryland, som i ARRL&apos;s WAS-diplom.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>QSO&apos;er med amerikanske stationer uden en sikker stat: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -35183,6 +35287,30 @@ Separat: de går kun i deres egen ADIF-fil, én pr. Multi Answer-session (mappen
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>De sidste %1 pings, som ingen dekoder har læst, med deres lyd: vælg et for at læse det igen med den nuværende mode og de nuværende indstillinger. Svaret vises i Båndaktivitet og her; det fører aldrig sekvensen videre.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>Ulæste: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>intet læst</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: mindste ping-styrke over støjen for dekodning (MSHV «S dB»: MSHV bruger +1 dB, NBMODES -1 dB). Sænk den (ned til -2 dB) for svage pings: flere pings dekodes, men også flere falske linjer (vist grå med ? eller ⚠, de styrer ikke auto-sekvensen). Hæv den, hvis støjen giver for mange linjer. Auto (under -2 dB): -1 dB ved jævn støj, går selv op i de perioder, hvor støjen svinger</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Anden FSK441-dekoder (N), slået til som standard. Den kører efter MSHV på samme lyd og leder kun efter pings på de 4 toner, med støjen fra periodens roligste sekund; bredbåndsklik kasseres. CPU: ca. 20 ms pr. 30 s-periode på en nyere pc, nogle gange mere på en gammel. Linjer fundet kun af den markeres (N): de vises og logges. De fører kun auto-sekvensen videre, når linjen er en hel besked fra DX til dig, og begge kaldesignaler er rigtige.</translation>
     </message>
 </context>
 <context>
@@ -36867,6 +36995,42 @@ Radioen forbindes igen, når du trykker OK: kontroller PTT før du sender.</tran
     <message>
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (NBMODES starter altid MSK144 med %2 Hz)</translation>
+    </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>Konfigurationer som profiler…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>tryk på «Konfigurationer som profiler…» for at vælge dem</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>WSJT-X-konfigurationer som fulde profiler</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>Markér de konfigurationer, du vil have: hver af dem bliver en fuld NBMODES-profil med sin egen radio, lyd, kaldesignal, UDP, mode og frekvens. Farver, filtre og alt andet kopieres fra den profil, der er i brug, og som ikke ændres.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>Konfiguration</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>i brug i WSJT-X</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>Opret profilerne</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>Nye profiler: %1.
+
+Vælg dem i profilmenuen (☰ › Profiler). Kontrollér første gang radio og PTT i Indstillinger, før du sender.</translation>
     </message>
 </context>
 <context>
@@ -42401,6 +42565,22 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
         <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
         <translation>QSO&apos;er afvist af QRZ, Club Log, eQSL eller LoTW, med årsagen. Du kan sende dem igen.</translation>
     </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>Prøver et kraftigt ulæst ping igen i de andre meteorscatter-modes.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>Bruger ZAP og NB2 også før dekodning af FSK441.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>Hver anden linje på en lidt anden baggrund, så øjet lettere kan følge lange linjer. Dekodningernes farver ligger stadig øverst.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>Ctrl og musehjulet over dekodningerne gør teksten større eller mindre; dette punkt vender tilbage til den størrelse, der er valgt i Indstillinger.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -44132,44 +44312,44 @@ Importér den: dens QSO&apos;er kopieres én gang til NBMODES-loggen uden dublet
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>Satellitter: QO-100 er nu et bånd som de andre, i fuld dupleks, hvis radioen kan det. Nyt bånd RS-44 i FT4 med automatisk Doppler (CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: dekoderne fra WSJT-X og MSHV arbejder nu sammen på hvert ping, med hjælp fra de to kendte kaldesignaler.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>To slags profiler: de lette, som før, og de fulde, der også skifter radio, lyd og alle indstillinger (IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 og FT4: flere svage signaler. Linjer på grænsen er grå med «?» og starter intet automatisk svar. FT8-rapporter i dB er nu som dem i WSJT-X.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>Skift station i farten i FT8: dit klik går i luften med det samme, uden grænsen på 4,5 sekunder. Med Multi Answer slået til kommer den station, du klikker på, først (IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>PTT-vagt på Windows: går NBMODES ned under en udsendelse, sætter et lille separat program radioen tilbage til modtagelse.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>Log: Multi Answer-QSO&apos;er kan gemmes uden vinduet Log QSO, også i en separat ADIF-fil (DK5EW). NBMODES kan læse et andet programs log for at vide, hvem du allerede har kørt (IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>Udsendelsen kan stoppe af sig selv, når ingen har rørt pc&apos;en i det antal minutter, du vælger (slået fra som standard). Multi Answer er altid slået fra ved start.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>Radio eller lyd svarer ikke: Monitor tændes alligevel, lydkortet genstarter selv, og advarslerne ses i alle visninger (IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>Hvis dekoderen ikke genstarter, bliver NBMODES åbent, stopper udsendelsen og prøver igen. I MSK144 kan du fortsætte med at sende.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>I alle visninger: knappen Ryd DX, oversprunget Tx1 forbliver sprunget over, vandfaldets RX- og TX-linjer, som du vil have dem (CE3SX). F1 åbner NBMODES-manualen med tekstsøgning.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>Menuen er altid synlig (IK0NHT). Stationer, der allerede er i loggen, er overstreget i alle beskeder (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO og IC-7610 også til MAP65 og QMAP. Q65: rapporter i dB rettet og lytning i flere smalle vinduer på én gang (DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>Advarslen «kalder dig» bliver på skærmen, så længe nogen kalder dig (IZ0BTV). To nye temaer med høj kontrast. Ctrl og musehjulet ændrer dekodningernes størrelse.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: rettet de årsager, vi fandt, til at NBMODES lukker af sig selv (DV6YDG, IK0LYL). Sker det stadig, så send os macOS-rapporten.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ og Club Log: uden netværk venter QSO&apos;erne og sendes af sig selv senere. «Ikke sendt» i Log-vinduet fortæller, hvilke der mangler og hvorfor.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>Lettere: MSHV-dekoderne bruger omkring 30% mindre CPU med samme dekodninger, og Decodium starter kun, når der er brug for den.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>Gemte WAV-filer: højst 5 GB, eller den størrelse du vælger. Første gang får du en advarsel tre dage før, noget slettes.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>Gemte WAV-filer slettes nu virkelig efter 7 dage. For at beholde dem: ☰ › Fil › Gem › Behold gemte WAV-filer › For altid.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>Hvis du lukker NBMODES under en QSO, kan du vælge «Luk når QSO er slut».</translation>
     </message>
 </context>
 <context>
