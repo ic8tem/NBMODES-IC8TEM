@@ -435,6 +435,7 @@ void DecoderMs::iscat(double complex*cdat0,int npts0,double t2,bool pick,int Min
             last=true; //qDebug()<<"LLLLLLLLLLL";
         }
         int npts=nframes*24*nsps;
+        if (npts<=0) break; // NBMODES voce 903, seguito: tratto piu' corto di un frame, il ciclo qui sotto non avanzava mai
         //int move_ib = 0;
         for (int ia = 0; ia<(npts0-npts); ia+=npts)//npts   (nsps*24)
         {    //do ia=1,npts0-npts,nsps*24        //!Loop over start times stepped by 1 frame
