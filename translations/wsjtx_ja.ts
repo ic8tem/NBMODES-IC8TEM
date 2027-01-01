@@ -1161,6 +1161,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>オペレーター不在で送信を停止するまで:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>NBMODES でマウスもキーボードも操作しないままこの分数が経過すると、進行中の QSO を完了し（長くても数分以内）、その後は「送信許可」を押すまで送信を停止します。Multi Answer、ハント、Wait and Pounce、自動 CQ にも適用されます。対象は NBMODES のウィンドウの操作だけです。この PC の他のプログラムの操作や、JTAlert や GridTracker からのコマンドは数えません。WSPR と FST4W では使用しません。送信ウオッチドッグはこれまでどおり動作します（しない = オフ、既定値）。</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>完全なスキャン結果と診断の詳細は「履歴ソース」を開いてください。</translation>
@@ -7332,6 +7340,34 @@ Error(%2): %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR デコーダが動作していません</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>デコーダのファイルがないか、ブロックされています: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES は各ピリオドで再試行します。</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>送信は停止しています。再開するには「送信許可」を押してください。</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR デコーダが再び動作しています。送信は停止しています。再開するには「送信許可」を押してください。</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>NBMODES で %1 分間マウスもキーボードも操作されていません。再び送信するには「送信許可」を押してください。</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>「送信許可」を押すまで送信はオフのままです: オペレーター不在の時間制限で停止していました</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>スケジュール周波数 (MHz)。ドップラーは NBMODES が加えます(例 144.125):</translation>

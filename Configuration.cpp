@@ -4,6 +4,7 @@
 #include "widgets/NbmSafeResult.hpp"      // IC8TEM-Claude (22/12, voce 551)
 #include "widgets/NbmNotifyPage.hpp"
 #include "widgets/NbmMenuTips.hpp"
+#include "widgets/NbmAwayLimit.hpp"      // voce 927
 #include "widgets/NbmExtrasPage.hpp"      // voci 230-237 (idee da Decodium 4): scheda «Varie»
 #include "widgets/NbmCpuLoadPage.hpp"     // voce 531: linguetta «CPU LOAD»
 #include "widgets/NbmCfgMore.hpp"        // voce 526: impostazioni NBMODES nelle linguette di WSJT-X
@@ -1279,6 +1280,7 @@ private:
   bool nbm_tci_server_port_ok (bool show);
   QSpinBox * nbm_swr_hold_ {nullptr};          // IC8TEM-Claude (10/12, voce 184): secondi sopra soglia (NBM/SwrHoldS)
   QCheckBox * nbm_fsk441_n_ {nullptr};   // IC8TEM-Claude (11/12, voce 210): secondo decoder FSK441 «N» (NBM/Fsk441MotoreN)
+  QSpinBox * nbm_away_limit_ {nullptr};   // IC8TEM-Claude (31/12, voce 927): TX ferma dopo N minuti senza operatore (NBM/AwayLimitMin)
   QSpinBox * nbm_ms_giveup_ {nullptr};   // IC8TEM-Claude (6/12, voce 9b): QSO random MS, minuti senza ping poi CQ (NBM/MsGiveUpMin)
   QSpinBox * nbm_dx_not_decoded_ {nullptr};        // IC8TEM-Claude (11/12, voce 250): NBM/DxNotDecodedPeriods
   QCheckBox * nbm_ft4_reply_late_ {nullptr};       // IC8TEM-Claude (24/12, voce 747): NBM/Ft4ReplyLate
@@ -4379,6 +4381,25 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     grid->addLayout (nbm_watchdog_row2, grid->rowCount (), 1, 1, 3);   // come la riga «Ferma la TX se il DX...» sotto
   else
     ui_->TxWatchdog_Layout->addLayout (nbm_watchdog_row2);
+  // IC8TEM-Claude (31/12, voce 927, IC8TEM: «Sì, spento di serie»): su una riga sua, per il limite dei 1024 px di qui sopra
+  {
+    nbm_away_limit_ = new QSpinBox;
+    nbm_away_limit_->setObjectName (QStringLiteral ("nbmAwayLimit"));
+    nbm_away_limit_->setRange (0, nbm::away::kMaxMinutes);
+    nbm_away_limit_->setSuffix (tr (" min"));
+    nbm_away_limit_->setSpecialValueText (tr ("never"));
+    nbm_away_limit_->setToolTip (tr ("After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default)."));
+    auto * lbl = new QLabel {tr ("Stop Tx without the operator after:")};
+    lbl->setBuddy (nbm_away_limit_);
+    auto * row = new QHBoxLayout;
+    row->addWidget (lbl);
+    row->addWidget (nbm_away_limit_);
+    row->addStretch (1);
+    if (auto * grid = qobject_cast<QGridLayout *> (ui_->TxWatchdog_Layout->parent ()))
+      grid->addLayout (row, grid->rowCount (), 1, 1, 3);
+    else
+      ui_->TxWatchdog_Layout->addLayout (row);
+  }
   // IC8TEM-Claude (10/12, voce 184, IC8TEM: «ok apri sessione e compila»): protezione SWR come l'idea di VU3EXH
   // (firmware sBITX: SWR sopra soglia per 2 s di fila -> TX fermata). La casella «Ferma la TX» c'era gia' (spenta
   // di serie); accanto ora la soglia (la stessa di Strumenti › Potenza TX e ROS) e i secondi sopra la soglia.
@@ -5163,6 +5184,7 @@ void Configuration::impl::initialize_models ()
       nbm_autoseq_repeats_cq_->setChecked (settings_->value ("NBM/AutoSeqRepeatsCq", false).toBool ());
       nbm_autoseq_repeats_cq_->setEnabled (!nbm_autoseq_repeats_ || nbm_autoseq_repeats_->value () > 0);
     }
+  if (nbm_away_limit_) nbm_away_limit_->setValue (qBound (0, settings_->value ("NBM/AwayLimitMin", 0).toInt (), nbm::away::kMaxMinutes));   // voce 927
   if (nbm_ms_giveup_) nbm_ms_giveup_->setValue (qBound (0, settings_->value ("NBM/MsGiveUpMin", 10).toInt (), 60));
   if (nbm_swr_limit_) nbm_swr_limit_->setValue (qBound (120u, settings_->value ("NBM/SwrLimit", 250).toUInt (), 500u) / 100.);   // voce 184
   if (nbm_swr_hold_) nbm_swr_hold_->setValue (qBound (0, settings_->value ("NBM/SwrHoldS", 2).toInt (), 10));
@@ -7851,6 +7873,7 @@ void Configuration::impl::accept ()
   LotW_days_since_upload_ = ui_->LotW_days_since_upload_spin_box->value ();
   if (nbm_autoseq_repeats_) settings_->setValue ("NBM/AutoSeqRepeats", nbm_autoseq_repeats_->value ());
   if (nbm_autoseq_repeats_cq_) settings_->setValue ("NBM/AutoSeqRepeatsCq", nbm_autoseq_repeats_cq_->isChecked ());
+  if (nbm_away_limit_) settings_->setValue ("NBM/AwayLimitMin", nbm_away_limit_->value ());   // voce 927
   if (nbm_ms_giveup_) settings_->setValue ("NBM/MsGiveUpMin", nbm_ms_giveup_->value ());
   if (nbm_swr_limit_) settings_->setValue ("NBM/SwrLimit", unsigned (nbm_swr_limit_->value () * 100. + 0.5));   // voce 184
   if (nbm_swr_hold_) settings_->setValue ("NBM/SwrHoldS", nbm_swr_hold_->value ());

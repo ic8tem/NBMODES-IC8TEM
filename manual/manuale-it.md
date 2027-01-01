@@ -3191,6 +3191,7 @@ Nel riquadro **Comportamento**, sulla riga del watchdog, ci sono le regole che f
 | **Ripetizioni senza risposta:** | dopo quante trasmissioni dello stesso messaggio senza risposta l'auto-sequenza si arrende («mai» = 0) | 4 |
 | **poi CQ** | spenta: finite le ripetizioni la TX si ferma (Abilita TX spento, il nominativo DX resta). Accesa: il DX si cancella e si torna al CQ | spenta |
 | **MS: rinuncia dopo:** | nei QSO random in meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M), con Auto acceso, dopo quanti minuti senza un ping della stazione chiamata si torna al CQ | 10 min |
+| **Ferma la TX senza operatore dopo:** | dopo tanti minuti senza mouse né tastiera su NBMODES finisce il QSO in corso, poi la TX si ferma e la riabiliti solo tu (dalla 1.19.0, vedi sotto) | mai |
 | **Ferma la TX se il DX non è decodificato per:** | ferma la TX (il nominativo DX resta) quando la stazione che chiami non si decodifica proprio, nemmeno mentre parla con altri, per tanti periodi di fila. Valori: «mai», poi da 2 in su | mai |
 | **poi attendi il DX e richiamalo appena è decodificato** | quando scatta lo stop di sopra, NBMODES si mette in attesa di quel DX (cornice arancione, come col tasto destro su Abilita TX) e lo richiama appena torna. La stessa regola vale a ogni richiamo: se sparisce di nuovo per tanti periodi, la TX si ferma e si torna in attesa (dalla 1.14; prima il richiamo durava quanto il Tx watchdog). Al massimo 3 richiami lunghi quanto il watchdog, o le TX equivalenti | spenta |
 | **Pausa mentre il DX lavora un'altra stazione** | mentre chiami il DX (Tx1/Tx2) e lui lavora un altro, NBMODES non trasmette (Abilita TX resta acceso) e riprende quando quel QSO finisce, o dopo 4 periodi senza sentirlo | spenta |
@@ -3202,6 +3203,14 @@ Le ripetizioni e lo stop per DX non decodificato valgono in FT8, FT4 e FT2 con *
 **Esempio.** Chiami K1ABC con Ripetizioni senza risposta 4 e **poi CQ** spento. Dopo 4 chiamate intere senza risposta la TX si ferma, senza accendere la radio per la quinta, e K1ABC resta nel Nominativo DX: se lo senti di nuovo, premi Abilita TX. Se invece K1ABC sparisce del tutto dal waterfall (QSB, QRT), con **Ferma la TX se il DX non è decodificato per: 3** la TX si ferma già dopo 3 periodi in cui non lo decodifichi; con **poi attendi il DX…** spuntata NBMODES lo richiama da solo appena ricompare.
 
 > **Ripetizioni o DX non decodificato?** «Ripetizioni senza risposta» conta le tue chiamate senza risposta, anche se il DX si sente benissimo. Le chiamate (Tx1 e Tx2) fatte mentre il DX lavora un'altra stazione non contano: riprendi il conto quando è libero, e il limite resta il watchdog. Contano invece se il watchdog è spento o se il DX lavora più stazioni insieme (Multi Answer, Fox). «Ferma la TX se il DX non è decodificato» si accorge invece di un DX che non si sente più.
+
+**Ferma la TX senza operatore (dalla 1.19.0).** Il Tx watchdog riparte a ogni stazione nuova: con Multi Answer, Caccia W&P+, Wait and Pounce o CQ automatico la radio può trasmettere per ore senza nessuno davanti. Questa casella conta i minuti dall'ultima volta che hai toccato mouse o tastiera su NBMODES. Scaduto il tempo:
+
+1. non parte nessun QSO nuovo e quello in corso si chiude: al massimo 8 periodi, mai meno di 3 minuti né più di 15, anche se l'altra stazione continua a ripetere;
+2. la TX si ferma e un riquadro rosso dice perché;
+3. la riaccendi solo tu, con **Abilita TX**.
+
+Contano solo le finestre di NBMODES: usare altri programmi sullo stesso PC, o i comandi di JTAlert e GridTracker, non conta. Il Tx watchdog continua a funzionare come prima. In WSPR e FST4W il limite non vale.
 
 Altre caselle utili del riquadro **Comportamento**:
 
@@ -7256,6 +7265,9 @@ l'elenco, con le voci dei lavori fra parentesi.
 - **Antivirus** (voce 496). Se l'antivirus mette in quarantena il decoder o una sua DLL, NBMODES non si chiude: un avviso
   dice quale file manca, come ripristinarlo (o reinstallare) e c'è **Riprova**. Finché il file manca, una scritta rossa
   fissa lo ricorda e cliccandola si riapre l'avviso. Sul Mac e su Linux l'avviso dice di installare di nuovo NBMODES.
+- **Decoder WSPR guasto o mancante** (voce 928, dalla 1.19.0). NBMODES resta aperto: ferma TX e beacon, lo dice una volta sola in
+  un riquadro rosso (se manca un file spiega come rimetterlo) e riprova a ogni periodo. Quando il decoder funziona di nuovo il
+  riquadro lo dice; la TX la riaccendi tu con **Abilita TX**. Gli altri modi continuano.
 - **Messaggi di guasto e trasmissione** (voce 651, dopo la 1.12.0). Se il decoder manca o non riesce a partire, se la scheda
   audio di trasmissione va in errore, o se la radio cade con le Impostazioni aperte, prima di aprire il messaggio NBMODES
   ferma trasmissione, Tune, Multi Answer, Caccia e aggancio. Finché il messaggio è aperto niente li riaccende, nemmeno

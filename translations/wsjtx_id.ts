@@ -1113,6 +1113,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Hentikan Tx tanpa operator setelah:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Setelah sekian menit tanpa mouse atau keyboard di NBMODES, QSO yang sedang berjalan diselesaikan (paling lama beberapa menit), lalu pancaran berhenti sampai Anda menekan Aktifkan Tx. Ini juga berlaku untuk Multi Answer, Buru, Wait and Pounce, dan CQ otomatis. Hanya jendela NBMODES yang dihitung: penggunaan program lain di PC ini, atau perintah dari JTAlert dan GridTracker, tidak dihitung. Tidak digunakan pada WSPR dan FST4W. Watchdog Tx tetap bekerja seperti sebelumnya (tidak pernah = mati, bawaan).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Buka Sumber riwayat untuk laporan pemindaian lengkap dan detail diagnostik.</translation>
@@ -7192,6 +7200,34 @@ Kesalahan: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>Dekoder WSPR tidak berfungsi</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>File dekoder tidak ada atau diblokir: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES mencoba lagi pada setiap periode.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Pancaran dihentikan: tekan Aktifkan Tx untuk memulainya lagi.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekoder WSPR berfungsi kembali. Pancaran dihentikan: tekan Aktifkan Tx untuk memulainya lagi.</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>Tidak ada mouse atau keyboard di NBMODES selama %1 menit. Tekan Aktifkan Tx untuk memancar lagi.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX tetap mati sampai Anda menekan Aktifkan Tx: batas waktu tanpa operator telah menghentikannya</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Frekuensi sked dalam MHz, NBMODES menambahkan Doppler (mis. 144.125):</translation>

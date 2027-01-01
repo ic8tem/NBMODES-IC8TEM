@@ -8340,6 +8340,8 @@ void MainWindow::nbmReconnectTick ()
   nbmCqNoneTick ();      // voce 921
   nbmRefreshAlerts ();   // voce 594: scaduto il tempo di quello davanti, o il minuto di uno chiuso a mano
   nbmTxCardWatchTick (now);   // voce 699
+  nbmAwayTick (now);          // voce 927
+  nbmWsprdTick (now);         // voce 928
 
   // CAT: niente radio scelta -> niente da riconnettere; con le Impostazioni aperte si aspetta (le riapplica lei)
   if (m_nbmCatReconnect.retrying ())

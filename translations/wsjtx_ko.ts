@@ -1113,6 +1113,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>운용자 부재 시 Tx 정지까지:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>NBMODES에서 이 시간(분) 동안 마우스나 키보드 입력이 없으면 진행 중인 QSO를 마친 뒤(길어야 몇 분 이내), Enable Tx를 누를 때까지 송신을 중지합니다. Multi Answer, Hunt, Wait and Pounce, 자동 CQ에도 적용됩니다. NBMODES 창의 입력만 인정됩니다. 이 PC의 다른 프로그램 사용이나 JTAlert, GridTracker의 명령은 인정되지 않습니다. WSPR과 FST4W에서는 사용하지 않습니다. Tx 워치독은 이전과 같이 작동합니다(안 함 = 꺼짐, 기본값).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>전체 검사 보고서와 진단 세부 정보는 이력 소스를 여십시오.</translation>
@@ -7192,6 +7200,34 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR 디코더가 작동하지 않음</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>디코더 파일이 없거나 차단되었습니다: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES는 매 주기마다 다시 시도합니다.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>송신이 중지되었습니다. 다시 시작하려면 Enable Tx를 누르십시오.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR 디코더가 다시 작동합니다. 송신이 중지되었습니다. 다시 시작하려면 Enable Tx를 누르십시오.</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>%1분 동안 NBMODES에서 마우스나 키보드 입력이 없었습니다. 다시 송신하려면 Enable Tx를 누르십시오.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>Enable Tx를 누를 때까지 TX는 꺼진 상태: 운용자 부재 시간 제한이 중지시켰습니다</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>스케줄 주파수(MHz), 도플러는 NBMODES가 더합니다(예: 144.125):</translation>

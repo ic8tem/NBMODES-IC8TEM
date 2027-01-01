@@ -1121,6 +1121,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Parar TX sem o operador após:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Após este número de minutos sem rato nem teclado no NBMODES, o QSO em curso é terminado (no máximo em poucos minutos) e a transmissão para até premir Ativar TX. Aplica-se também a Multi Answer, Caça, Wait and Pounce e CQ automático. Só contam as janelas do NBMODES: usar outros programas neste PC, ou comandos do JTAlert e do GridTracker, não conta. Não é usado em WSPR e FST4W. O watchdog Tx continua a funcionar como antes (nunca = desligado, predefinição).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Abra Fontes do histórico para ver o relatório completo da leitura e os detalhes de diagnóstico.</translation>
@@ -7279,6 +7287,34 @@ Erro: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>O descodificador WSPR não funciona</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Falta um ficheiro do descodificador ou está bloqueado: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>O NBMODES tenta novamente em cada período.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>A transmissão está parada: prima Ativar TX para a retomar.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>O descodificador WSPR voltou a funcionar. A transmissão está parada: prima Ativar TX para a retomar.</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>Sem rato nem teclado no NBMODES há %1 minutos. Prima Ativar TX para voltar a transmitir.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>A TX fica desligada até premir Ativar TX: o limite de tempo sem operador tinha-a parado</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Frequência do sked em MHz, o NBMODES soma o Doppler (ex. 144.125):</translation>

@@ -294,13 +294,13 @@ private Q_SLOTS:
              .contains ("if (jtty) nbmClearAlert (QStringLiteral (\"txheld\"));"));
   }
 
-  // wsprd: il messaggio e poi la chiusura, con la TX gia' ferma. Lo script della stazione: solo il riquadro rosso
+  // wsprd (voce 928, test_nbm_wsprd_fault) e lo script della stazione non passano dai messaggi che chiudono NBMODES
   void iProcessiDiWspr ()
   {
     auto const text = source ("widgets/mainwindow.cpp");
-    int const failed = text.indexOf ("subProcessFailed (&p1");
-    QVERIFY (failed > 0);
-    QVERIFY2 (text.mid (failed - 400, 400).contains ("nbmDecoderLostStopTx ()"), "wsprd: TX ferma prima del messaggio");
+    QVERIFY (!text.isEmpty ());
+    QVERIFY2 (!text.contains ("subProcessFailed (&p1"), "wsprd: un suo guasto non chiude NBMODES");
+    QVERIFY2 (!text.contains ("subProcessError (&p1"), "wsprd: un suo guasto non chiude NBMODES");
     QVERIFY2 (!text.contains ("subProcessFailed (&p3"), "user_hardware: nessuna finestra davanti a Halt TX");
     QVERIFY2 (!text.contains ("subProcessError (&p3"), "user_hardware: un suo guasto non chiude NBMODES");
     // dopo l'OK NBMODES si chiude: ora lo dice il messaggio, come quelli del decoder

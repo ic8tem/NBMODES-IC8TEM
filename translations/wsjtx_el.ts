@@ -1114,6 +1114,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Διακοπή Tx χωρίς τον χειριστή μετά από:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Μετά από τόσα λεπτά χωρίς ποντίκι ή πληκτρολόγιο στο NBMODES, ολοκληρώνεται το τρέχον QSO (το πολύ σε λίγα λεπτά) και η εκπομπή σταματά μέχρι να πατήσετε Ενεργοποίηση TX. Ισχύει και για Multi Answer, Κυνήγι, Wait and Pounce και αυτόματο CQ. Μετρούν μόνο τα παράθυρα του NBMODES: η χρήση άλλων προγραμμάτων σε αυτό το PC ή οι εντολές από JTAlert και GridTracker δεν μετρούν. Δεν χρησιμοποιείται σε WSPR και FST4W. Ο επιτηρητής Tx λειτουργεί όπως πριν (ποτέ = ανενεργός, προεπιλογή).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Ανοίξτε τις Πηγές ιστορικού για την πλήρη αναφορά ανάγνωσης και τις διαγνωστικές λεπτομέρειες.</translation>
@@ -7193,6 +7201,34 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>Ο αποκωδικοποιητής WSPR δεν λειτουργεί</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Ένα αρχείο του αποκωδικοποιητή λείπει ή είναι μπλοκαρισμένο: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>Το NBMODES δοκιμάζει ξανά σε κάθε περίοδο.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Η εκπομπή έχει σταματήσει: πατήστε Ενεργοποίηση TX για να ξεκινήσει ξανά.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Ο αποκωδικοποιητής WSPR λειτουργεί ξανά. Η εκπομπή έχει σταματήσει: πατήστε Ενεργοποίηση TX για να ξεκινήσει ξανά.</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>Κανένα ποντίκι ή πληκτρολόγιο στο NBMODES για %1 λεπτά. Πατήστε Ενεργοποίηση TX για να εκπέμψετε ξανά.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>Η TX μένει κλειστή μέχρι να πατήσετε Ενεργοποίηση TX: την είχε σταματήσει το χρονικό όριο χωρίς χειριστή</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Συχνότητα του sked σε MHz, το NBMODES προσθέτει το Doppler (π.χ. 144.125):</translation>

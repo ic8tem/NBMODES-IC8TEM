@@ -1113,6 +1113,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>หยุด Tx เมื่อไม่มีผู้ใช้หลังจาก:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>เมื่อไม่มีการใช้เมาส์หรือแป้นพิมพ์ใน NBMODES ครบตามจำนวนนาทีนี้ QSO ที่ดำเนินอยู่จะทำจนจบ (ภายในไม่กี่นาทีเป็นอย่างมาก) จากนั้นการส่งจะหยุดจนกว่าคุณกด «เปิดใช้ TX» ใช้กับ Multi Answer, ล่า, Wait and Pounce และ CQ อัตโนมัติด้วย นับเฉพาะหน้าต่างของ NBMODES เท่านั้น การใช้โปรแกรมอื่นบนพีซีนี้ หรือคำสั่งจาก JTAlert และ GridTracker ไม่นับ ไม่ใช้ใน WSPR และ FST4W ส่วน Watchdog ของ Tx ยังทำงานเหมือนเดิม (ไม่เคย = ปิด ซึ่งเป็นค่าเริ่มต้น)</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>เปิดแหล่งประวัติเพื่อดูรายงานการสแกนเต็มและรายละเอียดการวินิจฉัย</translation>
@@ -7192,6 +7200,34 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>ตัวถอดรหัส WSPR ไม่ทำงาน</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>ไฟล์ตัวถอดรหัสหายหรือถูกบล็อก: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES จะลองใหม่ทุกช่วงเวลา</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>การส่งหยุดแล้ว: กด «เปิดใช้ TX» เพื่อเริ่มใหม่</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>ตัวถอดรหัส WSPR กลับมาทำงานแล้ว การส่งหยุดอยู่: กด «เปิดใช้ TX» เพื่อเริ่มใหม่</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>ไม่มีการใช้เมาส์หรือแป้นพิมพ์ใน NBMODES นาน %1 นาที กด «เปิดใช้ TX» เพื่อส่งอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX ปิดจนกว่าคุณกด «เปิดใช้ TX»: หยุดเพราะครบเวลาจำกัดเมื่อไม่มีผู้ใช้</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>ความถี่ sked เป็น MHz โดย NBMODES จะบวกดอปเปลอร์ให้ (เช่น 144.125):</translation>

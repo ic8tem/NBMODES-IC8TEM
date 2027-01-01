@@ -67,6 +67,8 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[1.19, FATTA l'1/1, provata solo con un server finto; la domanda a video è da vedere] 940**, QSO corretto nella finestra Log: chiede se rimandarlo ai servizi accesi; quello sbagliato già online si toglie a mano.
 - **[1.19, FATTA l'1/1, provata con server e TQSL finti; la finestra a video è da vedere] 941**, finestra Log: vista «Non inviati» coi QSO rifiutati, il motivo e «Rimanda».
 - **[1.19, FATTA l'1/1, provata con portachiavi finto e con voci di prova; le Impostazioni a video sono da vedere] 942**, password di eQSL nel portachiavi e non più in chiaro nel .ini.
+- **[1.19, FATTA l'1/1/2027, non provata in aria] 927**, TX ferma dopo N minuti senza mouse o tastiera su NBMODES, a QSO finito; Impostazioni › Generale, spenta di serie.
+- **[1.19, FATTA l'1/1/2027, non provata in aria] 928**, decoder WSPR guasto o mancante: NBMODES resta aperto, ferma TX e beacon, avvisa una volta e riprova al periodo dopo.
 - **[DA FARE, 1.19, decisa il 31/12] 925**, motori MSHV: ognuno impegna circa 390 MB e ne usa circa 70. Ridurre la memoria impegnata, conta sui PC da 4 GB («Sì, nella 1.19»). MSHV non si spegne mai e le decodifiche restano identiche.
 - **[1.19, FATTA il 31/12, non provata in aria] 889**, fase tardiva anche sull'audio ripulito (dalla 762); IC8TEM: «Sì, mettila», «Sì, solo PC veloci».
 - **[1.19, FATTA il 31/12 col tempo di oggi; il tempo in più non si fa: IC8TEM ha scelto la 889] 890**, segnali sovrapposti: sottrazione più precisa, studio e misure.

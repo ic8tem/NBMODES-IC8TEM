@@ -1235,6 +1235,12 @@ bool MainWindow::nbmMaComplete ()
       nbmMaRefresh ();
       return false;
     }
+  // voce 927: tempo senza operatore scaduto, si chiude il QSO in corso e basta
+  if (m_nbmAway.finishing ())
+    {
+      nbmMaRefresh ();
+      return false;
+    }
   // il prossimo della coda
   nbmMaTrendRefresh ();   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR aggiornato prima della scelta
   int const best = nbm::ma::pickNext (m_nbmMaQueue, [this] (NbmMaEntry const& q) {   // voce 694: prima chi ha scelto l'operatore
@@ -1588,7 +1594,8 @@ bool MainWindow::nbmMaMultiStep ()
     };
   nbmMaTrendRefresh ();   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR aggiornato prima della scelta
   // voce 693: anche quando il prossimo e' una stazione cliccata, se no la prima TX andava a chi chiama
-  int const best = m_nbmMaSlots.isEmpty () ? nbm::ma::pickNext (m_nbmMaQueue, [this] (NbmMaEntry const& q) {return nbmExitAtEndAllows (q.call);}) : -1;
+  bool const finishing = m_nbmAway.finishing ();   // voce 927: gli slot aperti si chiudono, dalla coda non si prende nessuno
+  int const best = !finishing && m_nbmMaSlots.isEmpty () ? nbm::ma::pickNext (m_nbmMaQueue, [this] (NbmMaEntry const& q) {return nbmExitAtEndAllows (q.call);}) : -1;   // voce 935
   if (best >= 0 && !answerable (m_nbmMaQueue[best])
       && (m_nbmMaQueue[best].clicked || std::none_of (m_nbmMaQueue.cbegin (), m_nbmMaQueue.cend (), answerable)))
     {
@@ -1600,7 +1607,7 @@ bool MainWindow::nbmMaMultiStep ()
     }
   // revisione 4/12: chi ha gia' avuto l'RR73 e aspetta solo la chiusura (alla passata finale) non trasmette
   // piu' nulla: non occupa posto, cosi' il prossimo della coda parte gia' dalla prima passata
-  while (!draining && nbm::ma::busySlots (m_nbmMaSlots, m_nbmMaPeriod) < nmax && !m_nbmMaQueue.isEmpty ())
+  while (!draining && !finishing && nbm::ma::busySlots (m_nbmMaSlots, m_nbmMaPeriod) < nmax && !m_nbmMaQueue.isEmpty ())
     {
       int const best = nbm::ma::pickNext (m_nbmMaQueue, answerable);   // voce 694: prima chi ha scelto l'operatore
       if (best < 0) break;   // in coda resta solo chi trasmette nel mio periodo
@@ -1729,7 +1736,7 @@ bool MainWindow::nbmMaMultiStep ()
   // con almeno un QSO in corso e uno slot libero, un CQ va nell'onda sulla frequenza dello slot libero
   // (uno solo, in coda agli altri). Senza QSO in corso resta il CQ normale qui sotto.
   // revisione: si contano gli slot (con SMSG due QSO stanno in un messaggio solo)
-  if (m_nbmMa.cqFreeSlot && !m_nbmExitAtEnd.waiting () && nmax > 1 && !m_nbmMaTxMsgs.isEmpty () && m_nbmMaSlots.size () < nmax)
+  if (m_nbmMa.cqFreeSlot && !m_nbmExitAtEnd.waiting () && !finishing && nmax > 1 && !m_nbmMaTxMsgs.isEmpty () && m_nbmMaSlots.size () < nmax)
     {
       auto cq = ui->tx6->text ().simplified ();
       if (!cq.startsWith (QLatin1String ("CQ ")))
@@ -1748,6 +1755,13 @@ bool MainWindow::nbmMaMultiStep ()
     }
   if (m_nbmMaTxMsgs.isEmpty ())
     {
+      // voce 927: tempo scaduto e QSO chiusi: niente CQ, a cui poi nessuno risponderebbe. Se il DX ripete, la riaccende il passo dopo
+      if (wasDriving && finishing)
+        {
+          if (m_auto && !m_transmitting) auto_tx_mode (false);
+          nbmMaRefresh ();
+          return false;
+        }
       // niente QSO in corso: si torna al CQ normale; solo se trasmetteva la MA (4/12, revisione): un QSO
       // avviato a mano dall'operatore (Ctrl+doppio clic, Tx1) a coda vuota non va cancellato a ogni periodo
       if (m_ntx != 6 && wasDriving)

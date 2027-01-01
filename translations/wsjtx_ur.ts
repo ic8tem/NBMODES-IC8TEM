@@ -1114,6 +1114,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>آپریٹر کے بغیر Tx اس کے بعد روکیں:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>NBMODES پر اتنے منٹ تک ماؤس یا کی بورڈ استعمال نہ ہو تو جاری QSO مکمل کیا جاتا ہے (زیادہ سے زیادہ چند منٹ میں)، پھر ترسیل رک جاتی ہے جب تک آپ TX فعال کریں نہ دبائیں۔ یہ Multi Answer، Hunt، Wait and Pounce اور خودکار CQ پر بھی لاگو ہوتا ہے۔ صرف NBMODES کی ونڈوز شمار ہوتی ہیں: اس PC پر دوسرے پروگرام استعمال کرنا یا JTAlert اور GridTracker کی کمانڈز شمار نہیں ہوتیں۔ WSPR اور FST4W میں استعمال نہیں ہوتا۔ Tx واچ ڈاگ پہلے کی طرح کام کرتا ہے (کبھی نہیں = بند، طے شدہ)۔</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>مکمل اسکین رپورٹ اور تشخیصی تفصیلات کے لیے History sources کھولیں۔</translation>
@@ -7193,6 +7201,34 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR ڈیکوڈر کام نہیں کر رہا</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>ڈیکوڈر کی ایک فائل غائب یا بلاک ہے: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES ہر پیریڈ میں دوبارہ کوشش کرتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>ترسیل رکی ہوئی ہے: دوبارہ شروع کرنے کے لیے TX فعال کریں دبائیں۔</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR ڈیکوڈر دوبارہ کام کر رہا ہے۔ ترسیل رکی ہوئی ہے: دوبارہ شروع کرنے کے لیے TX فعال کریں دبائیں۔</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>%1 منٹ سے NBMODES پر ماؤس یا کی بورڈ استعمال نہیں ہوا۔ دوبارہ ترسیل کے لیے TX فعال کریں دبائیں۔</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX اس وقت تک آف ہے جب تک آپ TX فعال کریں نہ دبائیں: آپریٹر کے بغیر وقت کی حد نے اسے روکا تھا</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>sked کی فریکوئنسی MHz میں، ڈاپلر NBMODES شامل کرتا ہے (مثلاً 144.125):</translation>

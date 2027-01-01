@@ -1119,6 +1119,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Operatör yokken Tx&apos;i şu süreden sonra durdur:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>NBMODES üzerinde bu kadar dakika fare veya klavye kullanılmazsa, süren QSO tamamlanır (en fazla birkaç dakika içinde), ardından TX Etkinleştir&apos;e basana kadar gönderme durur. Multi Answer, Av, Wait and Pounce ve otomatik CQ için de geçerlidir. Yalnızca NBMODES pencereleri sayılır: bu bilgisayarda başka programlar kullanmak veya JTAlert ve GridTracker&apos;dan gelen komutlar sayılmaz. WSPR ve FST4W&apos;de kullanılmaz. Tx bekçi zamanlayıcısı eskisi gibi çalışır (asla = kapalı, varsayılan).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Tam tarama raporu ve tanılama ayrıntıları için Geçmiş kaynakları&apos;nı açın.</translation>
@@ -7276,6 +7284,34 @@ Hata: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR çözücüsü çalışmıyor</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Bir çözücü dosyası eksik veya engellenmiş: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES her periyotta yeniden dener.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Gönderme durduruldu: yeniden başlatmak için TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR çözücüsü yeniden çalışıyor. Gönderme durduruldu: yeniden başlatmak için TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>NBMODES üzerinde %1 dakikadır fare veya klavye kullanılmadı. Yeniden göndermek için TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX Etkinleştir&apos;e basana kadar TX kapalı kalır: operatörsüz süre sınırı durdurmuştu</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Sked frekansı MHz olarak, Doppler&apos;i NBMODES ekler (örn. 144.125):</translation>

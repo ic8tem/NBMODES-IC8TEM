@@ -1116,6 +1116,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Ustavi TX brez operaterja po:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Po toliko minutah brez miške ali tipkovnice v NBMODES se tekoči QSO dokonča (največ v nekaj minutah), nato se oddajanje ustavi, dokler ne pritisnete Omogoči TX. Velja tudi za Multi Answer, Lov, Wait and Pounce in samodejni CQ. Štejejo samo okna NBMODES: uporaba drugih programov na tem računalniku ali ukazi iz JTAlert in GridTracker ne štejejo. Ne uporablja se v WSPR in FST4W. Varovalni časovnik TX deluje kot prej (nikoli = izklopljen, privzeto).</translation>
+    </message>
+    <message>
         <source>native CAT</source>
         <translation>lastni CAT</translation>
     </message>
@@ -7210,6 +7218,34 @@ Napaka: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>Dekodirnik WSPR ne deluje</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Datoteka dekodirnika manjka ali je blokirana: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES poskusi znova v vsaki periodi.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Oddajanje je ustavljeno: za ponovni zagon pritisnite Omogoči TX.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekodirnik WSPR spet deluje. Oddajanje je ustavljeno: za ponovni zagon pritisnite Omogoči TX.</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>V NBMODES %1 minut ni bilo uporabe miške ali tipkovnice. Za ponovno oddajanje pritisnite Omogoči TX.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX ostane izklopljen, dokler ne pritisnete Omogoči TX: ustavila ga je časovna omejitev brez operaterja</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Frekvenca skeda v MHz, Doppler doda NBMODES (npr. 144.125):</translation>

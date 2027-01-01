@@ -1115,6 +1115,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Oprește Tx fără operator după:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>După atâtea minute fără mouse sau tastatură în NBMODES, QSO-ul în curs este încheiat (în cel mult câteva minute), apoi emisia se oprește până apeși Activează Tx. Se aplică și la Multi Answer, Vânează, Wait and Pounce și CQ automat. Contează doar ferestrele NBMODES: folosirea altor programe pe acest PC sau comenzile de la JTAlert și GridTracker nu contează. Nu se folosește în WSPR și FST4W. Watchdog Tx funcționează ca înainte (niciodată = oprit, implicit).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Deschide Sursele de istoric pentru raportul complet al scanării și detalii de diagnostic.</translation>
@@ -7194,6 +7202,34 @@ Eroare: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>Decodorul WSPR nu funcționează</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Un fișier al decodorului lipsește sau este blocat: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES încearcă din nou la fiecare perioadă.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Emisia este oprită: apasă Activează Tx pentru a o reporni.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Decodorul WSPR funcționează din nou. Emisia este oprită: apasă Activează Tx pentru a o reporni.</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>Niciun mouse sau tastatură în NBMODES de %1 minute. Apasă Activează Tx pentru a emite din nou.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX rămâne oprit până apeși Activează Tx: l-a oprit limita de timp fără operator</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Frecvența sked-ului în MHz, NBMODES adaugă Doppler (ex. 144.125):</translation>

@@ -1115,6 +1115,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Be operatoriaus sustabdyti Tx po:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Praėjus tiek minučių be pelės ar klaviatūros veiksmų NBMODES, vykstantis QSO užbaigiamas (daugiausia per kelias minutes), tada siuntimas sustoja, kol paspausite „Įjungti Tx“. Tai taikoma ir Multi Answer, Medžioti, Wait and Pounce bei automatiniam CQ. Skaičiuojami tik NBMODES langai: kitų programų naudojimas šiame kompiuteryje ar komandos iš JTAlert ir GridTracker neskaičiuojami. WSPR ir FST4W režimuose nenaudojama. Tx sargas veikia kaip anksčiau (niekada = išjungta, numatytoji reikšmė).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Atverkite Istorijos šaltinius pilnai skenavimo ataskaitai ir diagnostikos detalėms.</translation>
@@ -7194,6 +7202,34 @@ Klaida: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR dekoderis neveikia</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Dekoderio failo trūksta arba jis užblokuotas: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES bando iš naujo kiekvieną periodą.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Siuntimas sustabdytas: norėdami vėl pradėti, paspauskite „Įjungti Tx“.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR dekoderis vėl veikia. Siuntimas sustabdytas: norėdami vėl pradėti, paspauskite „Įjungti Tx“.</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>NBMODES %1 min. nebuvo pelės ar klaviatūros veiksmų. Norėdami vėl siųsti, paspauskite „Įjungti Tx“.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX lieka išjungtas, kol paspausite „Įjungti Tx“: jį sustabdė laiko be operatoriaus riba</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Sked dažnis MHz, Doplerį prideda NBMODES (pvz., 144.125):</translation>
