@@ -7621,8 +7621,8 @@ void DecoderFt8::ft8_Write_evt_odt_var(QString msg37,int i3,bool f_eve0_odd1,dou
 void DecoderFt8::ft8_decodevar(double *dd,int c_dd,double nfa,double nfb,double nfqso,bool &have_dec,
                                double nfawide,double nfbwide,bool nagainfil,bool lqsothread,bool f_eve0_odd1)
 {
-    if (!dd8) dd8 = new double[190000]();//voce 925
-    if (!dd8m) dd8m = new double[190000]();
+    if (!dd8) dd8 = new double[193000]();//voce 925
+    if (!dd8m) dd8m = new double[193000]();
     if (!cxx_ft8) cxx_ft8 = new double complex[193000]();
     int cont_type = 0; //qDebug()<<"IN="<<decid<<"nagain="<<nagainfil<<"qsothread="<<lqsothread<<"try_a8="<<s_ltry_a8;
     int cont_id   = 0; //printf("DEC=%d F0=%04d FQSO=%04d F1=%04d\n",decid,(int)nfa,(int)nfqso,(int)nfb);

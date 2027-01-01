@@ -249,7 +249,7 @@ private:
     int itone_save[ALL_MSG_SNR+50][100];
     bool lsubtracted[ALL_MSG_SNR+50];
     int s_cou_dd1;
-    std::vector<double> dd1;//182600; IC8TEM-Claude (31/12, voce 925): solo per la decodifica FT8 in tre tempi (mai in NBMODES)
+    std::vector<double> dd1;//193000 (era 182600, ma si copiano fino a 192000 campioni); IC8TEM-Claude (31/12, voce 925): solo per la decodifica FT8 in tre tempi (mai in NBMODES)
 
     bool first_sync8d;
     double complex csync_ft8_2[7][32];
@@ -392,8 +392,8 @@ private:
 
     // IC8TEM-Claude (31/12, voce 925): dd8, dd8m e cxx_ft8 (5,8 MB) servono solo al decoder variante, che NBMODES non accende:
     // nascono alla prima ft8_decodevar
-    double *dd8m = nullptr;//190000
-    double *dd8 = nullptr;//190000
+    double *dd8m = nullptr;//193000
+    double *dd8 = nullptr;//193000
 
     double windowx[220];
     double windowc1[80];
@@ -1499,7 +1499,7 @@ protected:
     bool fromBufFt;
     int id3decFt;
     int c_stat_ftb[2];
-    bool is_stat_ftb[2];
+    std::atomic<bool> is_stat_ftb[2];//atomico: lo legge il thread che finisce (voce 925, seguito)
     int s_mousebftb[2];
     QString s_timeftb[2];
     bool s_fopenftb[2];

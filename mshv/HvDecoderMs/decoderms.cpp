@@ -2900,22 +2900,22 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
             if (count_q > 186000) count_q = 186000;
             if (!is_stat_ftb[0] && mousebutton==5)
             {
-                is_stat_ftb[0]=true;
                 c_stat_ftb[0] = count_q;
                 s_mousebftb[0] = mousebutton;
                 s_fopenftb[0] = ffopen;
                 s_timeftb[0] = time;
-                stat_1ftb.assign(raw,raw+count_q);//voce 925
+                stat_1ftb.assign(raw,raw+count_q);//voce 925: prima i campioni, il segno per ultimo
+                is_stat_ftb[0]=true;
                 //qDebug()<<"1 SAVE----"<<(mousebutton-3);
             }
             else if (!is_stat_ftb[1] && mousebutton==6)
             {
-                is_stat_ftb[1]=true;
                 c_stat_ftb[1] = count_q;
                 s_mousebftb[1] = mousebutton;
                 s_fopenftb[1] = ffopen;
                 s_timeftb[1] = time;
-                stat_2ftb.assign(raw,raw+count_q);//voce 925
+                stat_2ftb.assign(raw,raw+count_q);//voce 925: prima i campioni, il segno per ultimo
+                is_stat_ftb[1]=true;
                 if (!is_thrTime) CreateStartTimerthr();
                 //qDebug()<<"2 SAVE----"<<(mousebutton-3);
             }
