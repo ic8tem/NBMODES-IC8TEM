@@ -528,8 +528,8 @@ namespace nbm
         auto * b = new QToolButton {this};
         b->setText (call);
         b->setToolTip (tr ("Click to remove %1 from the queue").arg (call));
-        b->setStyleSheet (i == 0 ? "QToolButton {font-family: 'Courier New'; border: 1px solid #d6c500; border-radius: 10px; padding: 1px 8px; background: #ffef3a;}"
-                                 : "QToolButton {font-family: 'Courier New'; border: 1px solid #D5DCEA; border-radius: 10px; padding: 1px 8px; background: #fff;}");
+        b->setStyleSheet (i == 0 ? "QToolButton {font-family: 'Courier New'; border: 1px solid #d6c500; border-radius: 10px; padding: 1px 8px; background: #ffef3a; color: #000;}"
+                                 : "QToolButton {font-family: 'Courier New'; border: 1px solid #D5DCEA; border-radius: 10px; padding: 1px 8px; background: #fff; color: #000;}");
         connect (b, &QToolButton::clicked, this, [this, call] {s_->queue.removeAll (call); refreshQueue (); Q_EMIT changed ();});
         chips_->addWidget (b);
         ++i;

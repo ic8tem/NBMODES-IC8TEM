@@ -307,6 +307,9 @@ QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; border: 0; bac
 QScrollBar::up-arrow, QScrollBar::down-arrow, QScrollBar::left-arrow, QScrollBar::right-arrow { width: 0; height: 0; background: none; }
 QScrollBar::add-page, QScrollBar::sub-page { background: none; }
 QAbstractScrollArea::corner { background: @back@; border: 0; }
+/* foto della 1.19 (1/1/2027): le frecce degli alberi (indice del manuale) erano nere sul fondo scuro */
+QTreeView::branch:has-children:closed { image: url(:/nbm/style/chevron-light-right.png); }
+QTreeView::branch:has-children:open { image: url(:/nbm/style/chevron-light.png); }
 /* IC8TEM-Claude (19/12, voce 534, IK0NHT): sui temi scuri la barra di avanzamento della barra di stato ha il verde scuro, cosi' la
    scritta chiara (5/15) si legge anche sopra la parte piena */
 QStatusBar QProgressBar::chunk { background-color: #1E7A4A; }

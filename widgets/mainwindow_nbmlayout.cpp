@@ -20319,6 +20319,8 @@ void MainWindow::nbmResourcesWindow ()
   table->verticalHeader ()->hide ();
   table->setEditTriggers (QAbstractItemView::NoEditTriggers);
   table->horizontalHeader ()->setSectionResizeMode (0, QHeaderView::Stretch);
+  for (int c = 1; c < table->columnCount (); ++c)   // «CPU ora (1 nucleo)» era tagliata
+    table->setColumnWidth (c, qMax (table->columnWidth (c), table->fontMetrics ().horizontalAdvance (table->horizontalHeaderItem (c)->text ()) + 24));
   v->addWidget (table, 1);
   double const totalRam = nbm::totalRamMB ();
   auto * note = new QLabel {tr ("RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together "

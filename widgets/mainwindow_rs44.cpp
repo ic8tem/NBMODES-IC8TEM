@@ -446,6 +446,7 @@ void MainWindow::nbmRs44OpenDialog ()
   table->setHorizontalHeaderLabels ({tr ("Start (UTC)"), tr ("End"), tr ("Max elevation"), tr ("Azimuth")});
   table->verticalHeader ()->hide ();
   table->horizontalHeader ()->setSectionResizeMode (QHeaderView::Stretch);
+  table->horizontalHeader ()->setSectionResizeMode (2, QHeaderView::ResizeToContents);   // «Elevazione massima» era tagliata
   table->setEditTriggers (QAbstractItemView::NoEditTriggers);
   table->setSelectionMode (QAbstractItemView::NoSelection);
   table->setFocusPolicy (Qt::NoFocus);
