@@ -239,7 +239,13 @@ namespace nbm
                                        "QTableWidget::item {padding: 0 8px;}"
                                        "QHeaderView::section {background: %3; color: %4; font-weight: 600; border: 0; padding: 5px 8px;}")
                          .arg (tone ("border", "#D5DCEA"), tone ("panel", "#FFFFFF"), tone ("head", "#E6E8F0"), tone ("fore2", "#1B2430"));
-    if (table_->styleSheet () != style) table_->setStyleSheet (style);
+    if (table_->styleSheet () != style)
+      {
+        table_->setStyleSheet (style);
+        // l'intestazione e' piu' alta dei 30 px previsti: la riga «Tot.» usciva tagliata in basso
+        table_->ensurePolished ();
+        table_->setFixedHeight (24 * (kRows + 1) + qMax (30, table_->horizontalHeader ()->sizeHint ().height () + 4));
+      }
     AD1CCty::Record rec {};
     if (!call_.isEmpty () && log_.countries ()) rec = log_.countries ()->lookup (call_);
     auto const dxcc = rec.identity (AD1CCty::EntityView::DXCC).name;
