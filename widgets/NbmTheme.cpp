@@ -119,6 +119,7 @@ QPushButton[nbmPill="true"][nbmLocked="true"] { background: transparent; color: 
 QLabel#nbmStripHint, QLabel#nbmSpectrumHint { color: @muted@; }
 QPushButton[nbmPill="true"][nbmHop="true"] { border-bottom: 3px solid #e8820c; }
 QProgressBar#nbmCycleBar { background: @pill@; border: 0; border-radius: 3px; }
+QWidget#nbmStationWindow QProgressBar { background: @pill@; border: 1px solid @muted@; }
 QProgressBar#nbmCycleBar::chunk { background: @accent@; border-radius: 3px; }
 QLabel#nbmCycleSlot { background: @pill@; border: 1px solid @pillborder@; border-radius: 5px; padding: 2px 3px; color: @fore@; font-size: 8pt; }
 QLabel#nbmCycleSlot[nbmTx="true"] { background: #f0e800; color: #202000; border-color: #c8c000; }

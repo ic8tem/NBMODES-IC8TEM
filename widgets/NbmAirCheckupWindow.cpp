@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NBMODES-IC8TEM, voce 135: finestra del collaudo in aria RX/TX guidato. Vedi NbmAirCheckupWindow.hpp.
 #include "NbmAirCheckupWindow.hpp"
+#include "NbmTheme.hpp"
 #include "NbmAllTxtFiles.hpp"   // voce 497: anche ALL-AAAA-MM.TXT
 
 #include <QApplication>
@@ -64,6 +65,12 @@ namespace
     return f.readAll ();
   }
 
+  // foto della 1.19 (1/1/2027): i colori fissi erano per il fondo chiaro, nei temi scuri serve la tinta chiara
+  QString tint (char const * light, char const * dark)
+  {
+    return QLatin1String (nbm::isDarkTheme (qApp->property ("nbmTheme").toString ()) ? dark : light);
+  }
+
   class Window final : public QWidget, public nbm::AirCheckup
   {
   public:
@@ -75,6 +82,8 @@ namespace
       , ev_ (steps_.size ())
     {
       setObjectName (QStringLiteral ("nbmAirCheckup"));
+      setProperty ("nbmWindow", true);   // sfondo del tema
+      setAttribute (Qt::WA_StyledBackground);
       setWindowTitle (QStringLiteral ("Collaudo in aria RX/TX — IC-7300 + microHAM"));
       resize (980, 660);
       buildUi ();
@@ -150,7 +159,7 @@ namespace
       v->addWidget (safe);
       session_ = new QLabel {this};
       session_->setWordWrap (true);
-      session_->setStyleSheet (QStringLiteral ("color: #555;"));
+      session_->setStyleSheet (QStringLiteral ("color: %1;").arg (tint ("#555555", "#B8B8B8")));
       v->addWidget (session_);
 
       auto * body = new QHBoxLayout;
@@ -189,7 +198,7 @@ namespace
       right->addWidget (tx_);
       blocked_ = new QLabel {this};
       blocked_->setWordWrap (true);
-      blocked_->setStyleSheet (QStringLiteral ("color: #b00020;"));
+      blocked_->setStyleSheet (QStringLiteral ("color: %1;").arg (tint ("#b00020", "#FF8A80")));
       right->addWidget (blocked_);
       measures_ = section (QStringLiteral ("Cosa vede il programma (ogni 3 secondi)"));
       measures_->setObjectName (QStringLiteral ("nbmAirMeasures"));
@@ -525,9 +534,9 @@ namespace
           it->setText (QStringLiteral ("%1 %2%3%4").arg (mark (s.outcome), s.title,
                                                          s.needsTx () ? QStringLiteral (" (TX)") : QString {},
                                                          s.optional ? QStringLiteral (" ·facolt.") : QString {}));
-          it->setForeground (s.outcome == Outcome::Passed ? QColor {0x2e, 0x7d, 0x32}
-                             : s.outcome == Outcome::Failed ? QColor {0xc6, 0x28, 0x28}
-                             : s.outcome == Outcome::Skipped ? QColor {0x77, 0x77, 0x77} : palette ().text ().color ());
+          it->setForeground (s.outcome == Outcome::Passed ? QColor {tint ("#2e7d32", "#81C784")}
+                             : s.outcome == Outcome::Failed ? QColor {tint ("#c62828", "#FF8A80")}
+                             : s.outcome == Outcome::Skipped ? QColor {tint ("#777777", "#A0A0A0")} : QColor {tint ("#000000", "#E8E8E8")});
         }
       list_->setCurrentRow (cur_);
       refreshing_ = false;
@@ -577,8 +586,8 @@ namespace
                                                        last_.ptt ? QStringLiteral (", IN TX") : QString {})
         : QStringLiteral ("Radio: nessuna lettura ancora");
       if (e.txSamples) radio += QStringLiteral ("<br>TX in questo passo: ") + txSummary (e);
-      QString color = s.autoOutcome == Outcome::Passed ? QStringLiteral ("#2e7d32")
-        : s.autoOutcome == Outcome::Failed ? QStringLiteral ("#c62828") : QStringLiteral ("#555");
+      QString color = s.autoOutcome == Outcome::Passed ? tint ("#2e7d32", "#81C784")
+        : s.autoOutcome == Outcome::Failed ? tint ("#c62828", "#FF8A80") : tint ("#555555", "#B8B8B8");
       measures_->setText (QStringLiteral ("%1<br><span style='color:%2'><b>%3</b> %4</span>")
                           .arg (radio.toHtmlEscaped ().replace (QStringLiteral ("&lt;br&gt;"), QStringLiteral ("<br>")), color,
                                 s.autoOutcome == Outcome::Pending ? QStringLiteral ("In attesa:") : outcomeWord (s.autoOutcome) + QLatin1Char (':'),
