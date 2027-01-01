@@ -23209,6 +23209,42 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>Salvestatud WAV-failid võtavad %1 GB. Alates %2 kustutab NBMODES vanimad, et püsida %3 GB piires. Kõigi alleshoidmiseks: ☰ › Fail › Salvesta › Salvestatud WAV-failide suurim maht › Piiranguta.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Automaatne üleslaadimine teenusesse %1 peatati: %2.
+
+QSO-d jäävad järjekorda ja saadetakse, kui parandate eQSL-i seaded, või järgmisel käivitusel.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Parandatud ka üleslaadimise järjekorras: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO-d</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Parandatud QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Logis parandatud: %1.
+
+Saata uuesti: %2?
+
+Kui vale versioon on juba veebis, kustutage see enne saidil käsitsi: muidu jääb see sinna või peab sait õiget duplikaadiks.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Osa neist QSO-dest pidas %1, kuid praegu seatud kontod kuuluvad kutsungile %2. Kas saata need ikkagi?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32263,6 +32299,10 @@ PTT käib CAT kaudu.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Kui token või võti on kadunud, loo clublog.org lehel uus token ja sisesta see kohta «Club Logi token…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL lükkas sisselogimise tagasi (%1). Kontrollige kasutajat, parooli ja QTH nime: Seaded, Täpsemalt, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32739,6 +32779,14 @@ Logis juba olevaid osariike ei muudeta. Logist säilitatakse koopia.</translatio
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Tühjaks jäetud: %1 (ruut mitmes osariigis), %2 (lokaatorita).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Saatmata QSO-d…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Saatmata (%1)</translation>
     </message>
 </context>
 <context>
@@ -40992,6 +41040,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>Kui salvestatud WAV-failid võtavad rohkem ruumi, kustutatakse vanimad. Teie enda nimedega faile ei puututa kunagi.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QRZ, Club Logi, eQSL-i või LoTW tagasi lükatud QSO-d koos põhjusega. Saate need uuesti saata.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43254,6 +43306,49 @@ NBMODES sulgub nüüd: avage see uuesti ja leiate need eest. Praegused seaded s�
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Kasutatud ja lemmikvastuvõtjad</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Saatmata QSO-d</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Teenus</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Põhjus</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Saada uuesti</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Eemalda loendist</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Teenuste poolt tagasi lükatud või TQSL-i vahele jäetud. Midagi ei saadeta enne, kui vajutate «Saada uuesti»; QSO lahkub loendist, kui see vastu võetakse.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automaatne üleslaadimine on välja lülitatud, lülitage see esmalt sisse: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Kas eemaldada sellest loendist %1 QSO-d? Need jäävad logisse.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL jättis vahele: juba saadetud või väljaspool sertifikaadi kuupäevi</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Ootab järjekorras</translation>
     </message>
 </context>
 </TS>

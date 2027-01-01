@@ -145,6 +145,7 @@
 #include "widgets/NbmIniBackup.hpp"   // IC8TEM-Claude 18/12, voce 499: copia di sicurezza del .ini
 #include "widgets/NbmFullCopy.hpp"   // IC8TEM-Claude 28/12, voce 798: copia completa in un file
 #include "widgets/NbmUpdateRestart.hpp"   // IC8TEM-Claude 20/12, voce 546: riavvio dopo l'aggiornamento
+#include "widgets/NbmEqslSecret.hpp"   // IC8TEM-Claude (1/1/2027, voce 942): password eQSL nel portachiavi
 #include "widgets/NbmFullProfiles.hpp"   // IC8TEM-Claude 22/12, voce 650: --config e --rig-name
 #include "widgets/NbmIqPrograms.hpp"   // voce 650: riavvio se la radio di prima resta bloccata
 #include "widgets/MessageBox.hpp"       // last to avoid nasty MS macro definitions
@@ -161,15 +162,18 @@ namespace
   // IC8TEM-Claude (10/12, voce 203): segreti della Configurazione (chiave API Wavelog/Cloudlog) nel portachiavi del
   // sistema. Un posto per istanza (--rig-name: il nome dell'applicazione lo contiene); in --test-mode un posto a
   // parte, cosi' le prove non toccano mai la chiave vera dell'operatore.
-  QString secretService ()
+  // voce 942: quelli di eQSL hanno gia' l'istanza nel nome (NbmEqslSecret.hpp), e un'altra istanza puo' leggerli per copiarli
+  QString secretService (QString const& account)
   {
-    return QStringLiteral ("NBMODES-IC8TEM/wavelog") + (QStandardPaths::isTestModeEnabled () ? QStringLiteral ("-test") : QString {})
+    auto const test = QStandardPaths::isTestModeEnabled () ? QStringLiteral ("-test") : QString {};
+    if (nbm::eqslsecret::isEqsl (account)) return QStringLiteral ("NBMODES-IC8TEM/eqsl") + test;
+    return QStringLiteral ("NBMODES-IC8TEM/wavelog") + test
       + QStringLiteral ("/") + QCoreApplication::applicationName ();
   }
 
   QString secretLoad (QString const& account)
   {
-    return nbm::keychain::available () ? nbm::keychain::load (secretService (), account) : QString {};
+    return nbm::keychain::available () ? nbm::keychain::load (secretService (account), account) : QString {};
   }
 
   bool secretStore (QString const& account, QString const& secret)
@@ -177,10 +181,10 @@ namespace
     if (!nbm::keychain::available ()) return false;
     if (secret.isEmpty ())
       {
-        nbm::keychain::remove (secretService (), account);
+        nbm::keychain::remove (secretService (account), account);
         return true;
       }
-    return nbm::keychain::store (secretService (), account, secret);
+    return nbm::keychain::store (secretService (account), account, secret);
   }
 
 #if QT_VERSION < QT_VERSION_CHECK (5, 15, 0)
@@ -2327,6 +2331,12 @@ int main(int argc, char *argv[])
             }
 #endif
           Configuration::set_secret_store (&secretLoad, &secretStore);   // voce 203: prima della Configurazione
+          {
+            auto const eqsl = nbm::eqslsecret::migrate (*multi_settings.settings (), a.applicationName (), &secretLoad, &secretStore);
+            if (eqsl.moved || eqsl.kept)
+              LOG_INFO ("eQSL: password passate dal .ini al portachiavi: " << eqsl.moved << ", rimaste nel .ini: " << eqsl.kept
+                        << ", copie di sicurezza ripulite: " << eqsl.copies << ", non ripulite: " << eqsl.dirty);
+          }
           // IC8TEM-Claude (17/12, voce 481 A14, IC8TEM: «Sì, 2000 righe sui 4 GB»): storico dei pannelli piu' corto sui PC
           // con 4 GB o meno, prima di creare i pannelli
           DisplayText::setNbmMaxLines (nbm::panelMaxLines (nbm::totalRamMB ()));

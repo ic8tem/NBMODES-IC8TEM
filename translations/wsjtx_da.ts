@@ -24372,6 +24372,42 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>De gemte WAV-filer fylder %1 GB. Fra %2 sletter NBMODES de ældste for at holde sig inden for %3 GB. Behold dem alle: ☰ › Fil › Gem › Maksimal plads til gemte WAV-filer › Ingen grænse.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Automatisk upload til %1 stoppet: %2.
+
+QSO&apos;erne bliver i køen og sendes, når du retter eQSL-indstillingerne, eller ved næste start.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Også rettet i uploadkøen: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO&apos;er</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Rettet QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Rettet i loggen: %1.
+
+Send igen til %2?
+
+Hvis den forkerte version allerede er online, så slet den først manuelt på webstedet: ellers bliver den der, eller webstedet tager den rigtige for en dublet.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Nogle af disse QSO&apos;er blev kørt af %1, men de konti, der er indstillet nu, tilhører %2. Send dem alligevel?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33530,6 +33566,10 @@ PTT går via CAT.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Hvis du har mistet tokenet eller nøglen, så opret et nyt token på clublog.org og skriv det i «Club Log-token…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL afviste login (%1). Kontrollér bruger, adgangskode og QTH-navn i Indstillinger, Avanceret, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -34006,6 +34046,14 @@ Stater, der allerede er i loggen, ændres ikke. En kopi af loggen gemmes.</trans
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Ladt tomme: %1 (felt i mere end én stat), %2 (ingen lokator).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO&apos;er, der ikke er sendt…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Ikke sendt (%1)</translation>
     </message>
 </context>
 <context>
@@ -42258,6 +42306,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>Når de gemte WAV-filer fylder mere end dette, slettes de ældste. Filer med dine egne navne røres aldrig.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO&apos;er afvist af QRZ, Club Log, eQSL eller LoTW, med årsagen. Du kan sende dem igen.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -44445,6 +44497,49 @@ NBMODES lukker nu: åbn det igen, så finder du dem. De nuværende indstillinger
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Brugte modtagere og favoritter</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO&apos;er, der ikke er sendt</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Tjeneste</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Årsag</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Send igen</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Fjern fra listen</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Afvist af tjenesterne eller sprunget over af TQSL. Intet sendes, før du trykker på «Send igen»; en QSO forlader listen, når den accepteres.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automatisk upload er slået fra, slå den til først: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Fjern %1 QSO&apos;er fra denne liste? De bliver i loggen.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Sprunget over af TQSL: allerede sendt eller uden for certifikatets datoer</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Venter i køen</translation>
     </message>
 </context>
 </TS>

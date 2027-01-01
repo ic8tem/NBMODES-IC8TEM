@@ -23083,6 +23083,42 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>Uložené súbory WAV zaberajú %1 GB. Od %2 bude NBMODES mazať najstaršie, aby sa zmestil do %3 GB. Ak chcete ponechať všetky: ☰ › Súbor › Uložiť › Maximálne miesto pre uložené súbory WAV › Bez obmedzenia.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Automatické odosielanie na %1 zastavené: %2.
+
+QSO zostávajú vo fronte a odošlú sa po oprave nastavení eQSL alebo pri ďalšom spustení.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Opravené aj vo fronte odosielania: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Opravené QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Opravené v denníku: %1.
+
+Odoslať znova na %2?
+
+Ak je chybná verzia už online, najprv ju na webe ručne vymažte: inak tam zostane alebo web vezme správnu ako duplikát.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Niektoré z týchto QSO urobil %1, ale teraz nastavené účty patria %2. Napriek tomu ich odoslať?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31906,6 +31942,10 @@ PTT ide cez CAT.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Ak ste token alebo kľúč stratili, vytvorte na clublog.org nový token a zadajte ho v «Token Club Logu…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL odmietol prihlásenie (%1). Skontrolujte používateľa, heslo a názov QTH v Nastavenia, Pokročilé, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32374,6 +32414,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Ponechané prázdne: %1 (štvorec vo viacerých štátoch), %2 (bez lokátora).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Neodoslané QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Neodoslané (%1)</translation>
     </message>
 </context>
 <context>
@@ -37516,6 +37564,10 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
     <message>
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>Keď uložené súbory WAV zaberú viac miesta, zmažú sa najstaršie. Súbory s vlastnými názvami sa nikdy nemažú.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO odmietnuté službami QRZ, Club Log, eQSL alebo LoTW s dôvodom. Môžete ich odoslať znova.</translation>
     </message>
 </context>
 <context>
@@ -42811,6 +42863,49 @@ Importovať: jeho QSO sa raz skopírujú do logu NBMODES bez duplicít.</transla
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Použité a obľúbené prijímače</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Neodoslané QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Služba</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Dôvod</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Odoslať znova</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Odstrániť zo zoznamu</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Odmietnuté službami alebo preskočené TQSL. Nič sa neodošle, kým nestlačíte «Odoslať znova»; QSO zo zoznamu zmizne po prijatí.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automatické odosielanie je vypnuté, najprv ho zapnite: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Odstrániť %1 QSO z tohto zoznamu? V denníku zostanú.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Preskočené TQSL: už odoslané alebo mimo dátumov certifikátu</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Čaká vo fronte</translation>
     </message>
 </context>
 </TS>

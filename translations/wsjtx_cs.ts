@@ -23083,6 +23083,42 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>Uložené soubory WAV zabírají %1 GB. Od %2 bude NBMODES mazat nejstarší, aby se vešel do %3 GB. Chcete-li ponechat všechny: ☰ › Soubor › Uložit › Maximální místo pro uložené soubory WAV › Bez omezení.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Automatické odesílání na %1 zastaveno: %2.
+
+QSO zůstávají ve frontě a odešlou se po opravě nastavení eQSL nebo při příštím spuštění.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Opraveno i ve frontě odesílání: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Opravené QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Opraveno v deníku: %1.
+
+Odeslat znovu na %2?
+
+Je-li chybná verze už online, nejprve ji na webu ručně smažte: jinak tam zůstane, nebo web vezme správnou jako duplikát.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Některá z těchto QSO navázal %1, ale nyní nastavené účty patří %2. Přesto je odeslat?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31906,6 +31942,10 @@ PTT jde přes CAT.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Pokud jste token nebo klíč ztratili, vytvořte na clublog.org nový token a zadejte ho v «Token Club Logu…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL odmítl přihlášení (%1). Zkontrolujte uživatele, heslo a název QTH v Nastavení, Pokročilé, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32374,6 +32414,14 @@ Státy, které už v deníku jsou, se nemění. Kopie deníku se uloží.</trans
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Ponecháno prázdné: %1 (čtverec ve více státech), %2 (bez lokátoru).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Neodeslaná QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Neodesláno (%1)</translation>
     </message>
 </context>
 <context>
@@ -37516,6 +37564,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
     <message>
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>Když uložené soubory WAV zaberou více místa, smažou se nejstarší. Soubory s vlastními názvy se nikdy nemažou.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO odmítnutá službami QRZ, Club Log, eQSL nebo LoTW s důvodem. Můžete je odeslat znovu.</translation>
     </message>
 </context>
 <context>
@@ -42811,6 +42863,49 @@ Importovat: jeho QSO se jednou zkopírují do logu NBMODES, bez duplicit.</trans
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Použité a oblíbené přijímače</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Neodeslaná QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Služba</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Důvod</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Odeslat znovu</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Odebrat ze seznamu</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Odmítnutá službami nebo přeskočená TQSL. Nic se neodešle, dokud nestisknete «Odeslat znovu»; QSO ze seznamu zmizí po přijetí.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automatické odesílání je vypnuté, nejprve ho zapněte: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Odebrat %1 QSO z tohoto seznamu? V deníku zůstanou.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Přeskočeno TQSL: již odesláno nebo mimo platnost certifikátu</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Čeká ve frontě</translation>
     </message>
 </context>
 </TS>

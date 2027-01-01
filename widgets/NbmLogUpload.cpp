@@ -6,6 +6,9 @@
 #include "widgets/NbmLogUpload.hpp"
 #include "widgets/NbmKeychain.hpp"
 #include "widgets/NbmLogBatchUpload.hpp"
+#include "widgets/NbmLogBook.hpp"
+#include "widgets/NbmNotSent.hpp"
+#include "Network/eqsl.h"
 #include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QFile>
@@ -15,6 +18,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QSaveFile>
 #include <QStandardPaths>
 #include <QTextStream>
 #include <QUrl>
@@ -27,8 +31,17 @@ namespace nbm
 {
   namespace
   {
-    QString serviceName (LogUpload::Service s) {return s == LogUpload::Service::Qrz ? QStringLiteral ("QRZ") : QStringLiteral ("Club Log");}
+    using Service = LogUpload::Service;
+    constexpr Service kServices[] {Service::Qrz, Service::ClubLog, Service::Eqsl};
+    QString serviceName (Service s) {return LogUpload::name (s);}
+    // in testa a ogni riga del file di coda e di uploads-rifiutati.adi
+    QString fileTag (Service s) {return s == Service::Qrz ? QStringLiteral ("QRZ\t") : s == Service::ClubLog ? QStringLiteral ("CLUB\t") : QStringLiteral ("EQSL\t");}
     QString oneLine (QString const& text) {return text.simplified ().left (160);}
+  }
+
+  QString LogUpload::name (Service s)
+  {
+    return s == Service::Qrz ? QStringLiteral ("QRZ") : s == Service::ClubLog ? QStringLiteral ("Club Log") : QStringLiteral ("eQSL");
   }
 
   LogUpload::LogUpload (QNetworkAccessManager * nam, QString const& queueFile, QObject * parent)
@@ -38,21 +51,19 @@ namespace nbm
     if (f.open (QIODevice::ReadOnly | QIODevice::Text))
       for (auto const& l : QString::fromUtf8 (f.readAll ()).split ('\n', Qt::SkipEmptyParts))
         {
-          if (l.startsWith ("QRZ\t")) queueQrz_ << l.mid (4);
-          else if (l.startsWith ("CLUB\t")) queueClub_ << l.mid (5);
+          for (auto s : kServices) if (l.startsWith (fileTag (s))) queue (s) << l.mid (fileTag (s).size ());
         }
     clock_.start ();
     // la coda rimasta dalla volta scorsa riparte dopo 30 s, non mentre il programma si apre
-    qrz_.state.notBeforeMs = club_.state.notBeforeMs = uploadpolicy::kStartDelayMs;
-    if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_UPLOAD_NOW"))
-      qrz_.state.notBeforeMs = club_.state.notBeforeMs = 0;   // nelle prove senza i 30 s di attesa
+    bool const testNow = QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_UPLOAD_NOW");   // nelle prove senza i 30 s di attesa
+    for (auto& l : lanes_) l.state.notBeforeMs = testNow ? 0 : uploadpolicy::kStartDelayMs;
     timer_.setSingleShot (true);
     connect (&timer_, &QTimer::timeout, this, &LogUpload::pump);
   }
 
   void LogUpload::setEnabled (Service s, bool on)
   {
-    (s == Service::Qrz ? qrzOn_ : clubOn_) = on;
+    lane (s).on = on;
     if (on)
       {
         // riacceso dall'operatore (con le credenziali appena rimesse): si riparte da uno stop
@@ -66,13 +77,33 @@ namespace nbm
     pump ();
   }
 
+  void LogUpload::refresh (Service s, bool on)
+  {
+    if (on != enabled (s)) {setEnabled (s, on); return;}
+    if (on) resumeIfChanged (s);
+    pump ();
+  }
+
+  // fermo per le credenziali: riparte solo se adesso ce ne sono altre
+  void LogUpload::resumeIfChanged (Service s)
+  {
+    auto& l = lane (s);
+    if (!l.state.stopped || !l.stoppedForCredentials) return;
+    auto const c = credentials (s);
+    if (!c.complete || !uploadpolicy::resumeOnCredentials (l.state, true, l.refusedPrint, print (c))) return;
+    LOG_INFO ("INVIO LOG " << serviceName (s).toStdString () << ": credenziali cambiate, la coda riparte");
+    l.state.stopped = l.state.tooManyRejected = false;
+    l.state.rejectedInARow = 0;
+    l.stoppedForCredentials = false;
+  }
+
   void LogUpload::setMyCall (QString const& call)
   {
     if (call == myCall_) return;
     bool const first = myCall_.isEmpty ();
     myCall_ = call;
     if (first) return;
-    for (auto s : {Service::Qrz, Service::ClubLog})
+    for (auto s : kServices)
       {
         auto& st = lane (s).state;
         if (st.stopped && st.tooManyRejected)
@@ -86,7 +117,7 @@ namespace nbm
 
   bool LogUpload::credentialsRefused (Service s) const
   {
-    auto const& l = s == Service::Qrz ? qrz_ : club_;
+    auto const& l = lane (s);
     return l.state.stopped && l.stoppedForCredentials;
   }
 
@@ -119,6 +150,12 @@ namespace nbm
   // chiave API come prima
   LogUpload::Creds LogUpload::credentials (Service s) const
   {
+    if (s == Service::Eqsl)
+      {
+        auto c = eqslLogin_ ? eqslLogin_ () : Creds {};
+        c.complete = !c.a.isEmpty () && !c.b.isEmpty ();
+        return c;
+      }
     auto c = storedCredentials (s);
     if (!c.token.isEmpty () && !tokenRefused_.isEmpty () && print (c) == tokenRefused_) c.token.clear ();
     return c;
@@ -142,58 +179,118 @@ namespace nbm
           base = QStringLiteral ("http://127.0.0.1:1");
         return base;
       }
-    return s == Service::Qrz ? QStringLiteral ("https://logbook.qrz.com") : QStringLiteral ("https://clublog.org");
+    return s == Service::Qrz ? QStringLiteral ("https://logbook.qrz.com")
+      : s == Service::ClubLog ? QStringLiteral ("https://clublog.org") : QStringLiteral ("https://www.eqsl.cc");
   }
 
   QString LogUpload::url (Service s, bool batch, bool token) const
   {
     if (token) return base (s) + QStringLiteral ("/api/v1/qso");
     if (s == Service::Qrz) return base (s) + (QStandardPaths::isTestModeEnabled () ? QStringLiteral ("/qrz-api") : QStringLiteral ("/api"));
+    if (s == Service::Eqsl) return base (s) + QStringLiteral ("/qslcard/importADIF.cfm");
     return base (s) + (batch ? QStringLiteral ("/putlogs.php") : QStringLiteral ("/realtime.php"));
   }
 
   void LogUpload::saveQueue ()
   {
-    QFile f {queueFile_};
-    if (queueQrz_.isEmpty () && queueClub_.isEmpty ()) {f.remove (); return;}
-    if (!f.open (QIODevice::WriteOnly | QIODevice::Text)) return;
-    QTextStream ts {&f};
-    for (auto const& r : queueQrz_) ts << "QRZ\t" << r << '\n';
-    for (auto const& r : queueClub_) ts << "CLUB\t" << r << '\n';
+    if (std::all_of (std::begin (lanes_), std::end (lanes_), [] (Lane const& l) {return l.queue.isEmpty ();})) {QFile::remove (queueFile_); return;}
+    // una scrittura a meta' perderebbe le tre code insieme
+    QSaveFile f {queueFile_};
+    if (f.open (QIODevice::WriteOnly | QIODevice::Text))
+      {
+        // UTF-8 come si rilegge: il nome della posizione di eQSL puo' avere accenti
+        for (auto s : kServices)
+          for (int i = 0; i < queue (s).size (); ++i) f.write ((fileTag (s) + qsofix::onDisk (queue (s), lane (s).flight, i) + '\n').toUtf8 ());
+        if (f.commit ()) return;
+      }
+    LOG_ERROR ("INVIO LOG: la coda non si scrive in " << queueFile_.toStdString ());
   }
 
   // QSO che il servizio non vuole (400, RESULT=FAIL): fuori dalla coda ma non persi, accanto alla coda
-  void LogUpload::saveRejected (Service s, QString const& record, QString const& reason)
+  bool LogUpload::saveRejected (Service s, QString const& record, QString const& reason)
   {
-    QFile f {QFileInfo {queueFile_}.absolutePath () + QStringLiteral ("/uploads-rifiutati.adi")};
-    if (!f.open (QIODevice::Append | QIODevice::Text)) return;
-    QTextStream ts {&f};
-    ts << (s == Service::Qrz ? "QRZ\t" : "CLUB\t") << record << '\t' << oneLine (reason) << '\n';
+    // voce 941: li mostra la finestra «Non inviati», uno per QSO
+    if (notsent::Store {QFileInfo {queueFile_}.absolutePath ()}.add ({{notsent::Kind (int (s)), record, oneLine (reason)}})) return true;
+    LOG_ERROR ("INVIO LOG " << serviceName (s).toStdString () << ": non si scrive uploads-rifiutati.adi, il QSO resta in coda");
+    return false;
+  }
+
+  void LogUpload::enqueue (Service s, QString const& record)
+  {
+    // eQSL: la posizione (QTH nickname) e' quella di quando il QSO e' stato fatto, non di quando parte
+    // Uno rimandato da «Non inviati» ha gia' la sua
+    auto const field = QStringLiteral ("APP_EQSL_QTH_NICKNAME");
+    auto const nick = s == Service::Eqsl && eqslNickname_ && logbook::field (record, field).isEmpty () ? eqslNickname_ ().simplified () : QString {};
+    queue (s) << (nick.isEmpty () ? record : logbook::setField (record, field, nick));
+  }
+
+  void LogUpload::resend (Service s, QStringList const& records)
+  {
+    if (!enabled (s)) return;
+    auto already = qsofix::waiting (queue (s), lane (s).flight);
+    for (auto r : records)
+      {
+        r = r.replace ('\n', ' ').trimmed ();
+        if (r.isEmpty () || already.contains (qsofix::key (r))) continue;
+        already << qsofix::key (r);
+        enqueue (s, qsofix::closed (r));
+      }
+    saveQueue ();
+    setEnabled (s, true);   // lo chiede l'operatore: si prova anche dopo uno stop
+  }
+
+  QMap<int, QSet<QString>> LogUpload::correct (qsofix::Fixes const& fixes)
+  {
+    QMap<int, QSet<QString>> done;
+    for (auto s : kServices)
+      {
+        auto const keys = qsofix::replace (queue (s), lane (s).flight, fixes);
+        if (!keys.isEmpty ()) done.insert (int (s), keys);
+      }
+    saveQueue ();   // anche la correzione di un QSO in viaggio
+    return done;
+  }
+
+  // la richiesta parte coi primi «count» della coda
+  void LogUpload::leave (Service s, int count)
+  {
+    lane (s).state.busy = true;
+    lane (s).flight = {};
+    lane (s).flight.count = count;
+  }
+
+  // non e' riuscita: se intanto l'operatore ha corretto quei QSO, in coda restano corretti
+  bool LogUpload::landed (Service s)
+  {
+    if (!qsofix::land (queue (s), lane (s).flight)) return false;
+    saveQueue ();
+    return true;
+  }
+
+  // lo stesso QSO di nuovo, senza contare un errore
+  void LogUpload::again (Service s)
+  {
+    landed (s);
+    lane (s).state.busy = false;
+    lane (s).state.lastEndMs = now ();
   }
 
   void LogUpload::submit (QString const& adifRecord)
   {
     auto const rec = QString {adifRecord}.replace ('\n', ' ').trimmed ();
     if (rec.isEmpty ()) return;
-    if (qrzOn_) queueQrz_ << rec;
-    if (clubOn_) queueClub_ << rec;
+    for (auto s : kServices)
+      {
+        if (!enabled (s)) continue;
+        enqueue (s, rec);
+      }
     saveQueue ();
-    for (auto s : {Service::Qrz, Service::ClubLog})
+    for (auto s : kServices)
       {
         if (!enabled (s)) continue;
         auto& l = lane (s);
         uploadpolicy::newQso (l.state);
-        // fermo per le credenziali: riparte solo se nel portachiavi adesso ce ne sono altre
-        if (l.state.stopped && l.stoppedForCredentials)
-          {
-            auto const c = credentials (s);
-            if (c.complete && uploadpolicy::resumeOnCredentials (l.state, true, l.refusedPrint, print (c)))
-              {
-                LOG_INFO ("INVIO LOG " << serviceName (s).toStdString () << ": credenziali cambiate, la coda riparte");
-                l.state.stopped = false;
-                l.stoppedForCredentials = false;
-              }
-          }
+        resumeIfChanged (s);
       }
     pump ();
   }
@@ -205,7 +302,7 @@ namespace nbm
     qint64 wait = -1;
     // voce 796: col token un QSO alla volta (12 al minuto, il limite e' 60). Per i gruppi Club Log non descrive la risposta di ogni
     // QSO, e senza quella non si sa quale togliere dalla coda
-    for (auto s : {Service::Qrz, Service::ClubLog})
+    for (auto s : kServices)
       {
         if (!enabled (s)) continue;
         auto& l = lane (s);
@@ -224,7 +321,8 @@ namespace nbm
                   tokenInUse_ = !c.token.isEmpty ();
                   if (tokenInUse_) {sendToken (c); break;}
                 }
-              if (st.action == uploadpolicy::Action::SendBatch) sendBatch (s, c, st.count);
+              if (s == Service::Eqsl) sendEqsl (c);
+              else if (st.action == uploadpolicy::Action::SendBatch) sendBatch (s, c, st.count);
               else sendOne (s, c);
             }
             break;
@@ -265,7 +363,7 @@ namespace nbm
     req.setHeader (QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
     req.setRawHeader ("User-Agent", "NBMODES-IC8TEM");
     req.setTransferTimeout (30000);   // senza, una linea appesa lascerebbe la coda ferma per sempre
-    lane (s).state.busy = true;
+    leave (s, 1);
     auto const sent = print (c);
     auto * reply = nam_->post (req, uploadpolicy::formBody (q));
     connect (reply, &QNetworkReply::finished, this, [this, reply, s, sent] {
@@ -292,7 +390,7 @@ namespace nbm
     // il token non deve seguire un rinvio verso un altro indirizzo
     req.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
     req.setTransferTimeout (30000);
-    lane (s).state.busy = true;
+    leave (s, 1);
     auto const sent = print (c);
     bool const other = !c.a.isEmpty () && !c.b.isEmpty () && !c.c.isEmpty ();
     QJsonObject const body {{QStringLiteral ("call"), callOf (record)}, {QStringLiteral ("adif"), record}};
@@ -307,8 +405,7 @@ namespace nbm
         if (o == uploadpolicy::Outcome::CredentialsRefused && other)
           {
             tokenRefused_ = sent;
-            lane (s).state.busy = false;
-            lane (s).state.lastEndMs = now ();
+            again (s);
             LOG_WARN ("INVIO LOG Club Log: token rifiutato (HTTP " << http << ") " << oneLine (text).toStdString ()
                       << ", si usano e-mail, password e chiave API");
             Q_EMIT result (serviceName (s), false, tr ("token refused, e-mail and password are used: %1").arg (oneLine (text)));
@@ -316,6 +413,38 @@ namespace nbm
             return;
           }
         finish (s, 1, o, http, http ? text : reply->errorString (), false, sent, uploadpolicy::clubLogSlowMs (reply->rawHeader ("Retry-After")));
+      });
+  }
+
+  void LogUpload::sendEqsl (Creds const& c)
+  {
+    auto const s = Service::Eqsl;
+    leave (s, 1);
+    auto const sent = print (c);
+    auto * reply = eqsl::post (nam_, QUrl {url (s, false)}, c.a, c.b, eqsl::adif (queue (s).first ()));
+    connect (reply, &QNetworkReply::finished, this, [this, reply, s, sent, password = c.b] {
+        reply->deleteLater ();
+        auto const answer = QString::fromUtf8 (reply->readAll ());
+        int const http = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
+        auto const o = uploadpolicy::eqslOutcome (http, answer);
+        auto text = http ? uploadpolicy::eqslText (answer) : reply->errorString ();
+        if (password.size () > 3) text.replace (password, QStringLiteral ("***"));   // finisce nel registro e a video
+        // posizione corretta nelle Impostazioni dopo che il QSO era entrato in coda: si corregge nella coda e si riprova
+        if (o == uploadpolicy::Outcome::CredentialsRefused && uploadpolicy::eqslNicknameRefused (text) && !queue (s).isEmpty ())
+          {
+            auto const field = QStringLiteral ("APP_EQSL_QTH_NICKNAME");
+            auto const refused = logbook::field (queue (s).first (), field);
+            auto const nick = eqslNickname_ ? eqslNickname_ ().simplified () : QString {};
+            if (nick != refused)
+              {
+                for (auto& r : queue (s)) if (logbook::field (r, field) == refused) r = logbook::setField (r, field, nick);
+                saveQueue ();
+                again (s);
+                pump ();
+                return;
+              }
+          }
+        finish (s, 1, o, http, text, false, sent, uploadpolicy::clubLogSlowMs (reply->rawHeader ("Retry-After")));
       });
   }
 
@@ -329,7 +458,7 @@ namespace nbm
     records = records.mid (0, same);
     count = same;
     LOG_INFO ("INVIO LOG " << serviceName (s).toStdString () << ": blocco di " << records.size () << " QSO (putlogs.php)");
-    lane (s).state.busy = true;
+    leave (s, count);
     auto const sent = print (c);
     auto * reply = LogBatchUpload::postClubLog (nam_, QUrl {url (s, true)}, c.a, c.b, c.c, blockCall, records);
     connect (reply, &QNetworkReply::finished, this, [this, reply, s, sent, count] {
@@ -351,12 +480,18 @@ namespace nbm
     // nel registro non vanno chiavi o password: solo esito e risposta del servizio (senza i campi inviati)
     LOG_INFO ("INVIO LOG " << name.toStdString () << (batch ? " (blocco)" : "") << ": esito " << int (o) << " (HTTP " << http
               << ") " << oneLine (body).toStdString () << " - in coda " << q.size ());
+    bool const corrected = o != Outcome::Sent && landed (s);
+    l.flight = {};
     switch (o)
       {
       case Outcome::Sent:
         {
           // i QSO mandati sono i primi della coda: nel frattempo se ne possono essere aggiunti solo in fondo
           int const n = std::min (count, int (q.size ()));
+          // voce 941: accettati, quindi fuori dall'elenco dei non inviati
+          QList<notsent::Entry> sent;
+          for (auto const& r : q.mid (0, n)) sent << notsent::Entry {notsent::Kind (int (s)), r, {}};
+          notsent::Store {QFileInfo {queueFile_}.absolutePath ()}.remove (sent);
           q.erase (q.begin (), q.begin () + n);
           saveQueue ();
           Q_EMIT result (name, true, batch ? tr ("%1 QSOs accepted (Club Log processes them within a minute)").arg (n)
@@ -364,15 +499,27 @@ namespace nbm
         }
         break;
       case Outcome::Rejected:
-        if (!q.isEmpty ())
+        // rifiutata la versione sbagliata, corretta mentre era in viaggio: adesso si prova quella giusta
+        if (!corrected)
           {
-            saveRejected (s, q.takeFirst (), body);
-            saveQueue ();
+            if (!q.isEmpty () && !saveRejected (s, q.first (), body))
+              {
+                Q_EMIT result (name, false, oneLine (body));   // disco pieno o file bloccato: dopo tre rifiuti la coda si ferma
+                if (!l.state.tooManyRejected) break;
+                stop (s, false, {}, oneLine (body));
+                break;
+              }
+            if (!q.isEmpty ())
+              {
+                q.removeFirst ();
+                saveQueue ();
+              }
+            LOG_WARN ("INVIO LOG " << name.toStdString () << ": QSO rifiutato, tolto dalla coda (uploads-rifiutati.adi)");
+            Q_EMIT result (name, false, tr ("QSO refused, set aside in uploads-rifiutati.adi: %1").arg (oneLine (body)));
           }
-        LOG_WARN ("INVIO LOG " << name.toStdString () << ": QSO rifiutato, tolto dalla coda (uploads-rifiutati.adi)");
-        Q_EMIT result (name, false, tr ("QSO refused, set aside in uploads-rifiutati.adi: %1").arg (oneLine (body)));
         if (l.state.tooManyRejected)
-          stop (s, false, {}, tr ("%1 QSOs refused in a row, check callsign and settings (last answer: %2)")
+          // eQSL: riparte quando si correggono le Impostazioni, come dice l'avviso
+          stop (s, s == Service::Eqsl, s == Service::Eqsl ? sentPrint : QByteArray {}, tr ("%1 QSOs refused in a row, check callsign and settings (last answer: %2)")
                 .arg (uploadpolicy::kMaxRejectedInARow).arg (oneLine (body)));
         break;
       case Outcome::SlowDown:
@@ -391,12 +538,14 @@ namespace nbm
         else if (s == Service::Qrz)
           stop (s, true, sentPrint, tr ("QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. "
                                         "QRZ accepts uploads only with a paid XML subscription").arg (oneLine (uploadpolicy::qrzReason (body))));
+        else if (s == Service::Eqsl)
+          stop (s, true, sentPrint, tr ("eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc").arg (oneLine (body)));
         else
           stop (s, true, sentPrint, tr ("credentials refused (HTTP %1: %2)").arg (http).arg (oneLine (body)));
         break;
       case Outcome::Stop:
         if (l.state.stopped)
-          stop (s, false, {}, tr ("the service asked to stop (HTTP %1: %2)").arg (http).arg (oneLine (body)));
+          stop (s, s == Service::Eqsl, s == Service::Eqsl ? sentPrint : QByteArray {}, tr ("the service asked to stop (HTTP %1: %2)").arg (http).arg (oneLine (body)));
         else
           LOG_WARN ("INVIO LOG " << name.toStdString () << ": blocco non accettato, si continua uno per uno");
         break;

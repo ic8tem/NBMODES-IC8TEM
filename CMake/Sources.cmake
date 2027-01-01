@@ -336,6 +336,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmClubLogDxccFetch.cpp
   widgets/NbmDxccOnline.cpp
   widgets/NbmLogWindow.cpp
+  widgets/NbmNotSentWindow.cpp   # voce 941: QSO non inviati
   widgets/NbmLogBatchUpload.cpp
   widgets/NbmLotwAuto.cpp   # voce 797: invio automatico a LoTW
   widgets/NbmFullCopy.cpp   # voce 798: copia completa in un file
@@ -437,6 +438,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v820.cpp   # voce 820: MSKMAP chiede una frequenza
   widgets/mainwindow_v805.cpp   # voce 805: i miei QSO nuovi anche nel log dell'altro programma
   widgets/mainwindow_v796.cpp   # voci 796-798: token di Club Log, LoTW automatico, copia completa
+  widgets/mainwindow_v940.cpp   # voce 940: QSO corretto nel log, code di invio e domanda per rimandarlo
   widgets/mainwindow_v770.cpp   # voce 770: Q65, dopo il QSO si torna al CQ (a scelta)
   widgets/mainwindow_v741.cpp   # voce 741: comandi portati nelle viste compatta, 1024 e JTDX
   widgets/mainwindow_v862_check.cpp   # voci 862-872: prova nelle cinque viste

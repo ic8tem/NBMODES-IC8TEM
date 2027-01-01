@@ -23203,6 +23203,42 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>Kaydedilen WAV dosyaları %1 GB yer kaplıyor. %2 tarihinden itibaren NBMODES, %3 GB içinde kalmak için en eskileri silecek. Hepsini tutmak için: ☰ › Dosya › Kaydet › Kaydedilen WAV dosyaları için en fazla alan › Sınırsız.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>%1 için otomatik yükleme durdu: %2.
+
+QSO&apos;lar kuyrukta kalır; eQSL ayarlarını düzeltince veya bir sonraki açılışta gönderilir.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Yükleme kuyruğunda da düzeltildi: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Düzeltilen QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Kayıtta düzeltildi: %1.
+
+%2 hedefine yeniden gönderilsin mi?
+
+Yanlış sürüm zaten çevrimiçiyse önce sitede elle silin: yoksa orada kalır veya site doğru olanı yinelenen sayar.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Bu QSO&apos;ların bazıları %1 tarafından yapıldı, ancak şu anda ayarlı hesaplar %2 hesapları. Yine de gönderilsin mi?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32232,6 +32268,10 @@ PTT, CAT üzerinden yapılır.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Belirteci veya anahtarı kaybettiyseniz clublog.org üzerinde yeni bir belirteç oluşturup «Club Log belirteci…» içine yazın</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL oturum açmayı reddetti (%1). Ayarlar, Gelişmiş, eQSL.cc içinde kullanıcı, parola ve QTH adını denetleyin</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32708,6 +32748,14 @@ Kayıtta zaten bulunan eyaletler değişmez. Kaydın bir kopyası saklanır.</tr
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Boş bırakılan: %1 (birden çok eyalette kalan kare), %2 (lokatör yok).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Gönderilmeyen QSO&apos;lar…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Gönderilmeyen (%1)</translation>
     </message>
 </context>
 <context>
@@ -40957,6 +41005,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>Kaydedilen WAV dosyaları bundan fazla yer kaplayınca en eskileri silinir. Kendi adlarınızı verdiğiniz dosyalara asla dokunulmaz.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QRZ, Club Log, eQSL veya LoTW tarafından reddedilen QSO&apos;lar ve nedeni. Yeniden gönderebilirsiniz.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43144,6 +43196,49 @@ NBMODES şimdi kapanıyor: yeniden açtığınızda bunları bulacaksınız. Şi
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Kullanılan ve favori alıcılar</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Gönderilmeyen QSO&apos;lar</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Hizmet</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Neden</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Yeniden gönder</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Listeden kaldır</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Hizmetlerce reddedilen veya TQSL tarafından atlanan kayıtlar. «Yeniden gönder» düğmesine basmadıkça hiçbir şey gönderilmez; QSO kabul edilince listeden çıkar.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Otomatik yükleme kapalı, önce açın: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Bu listeden %1 QSO kaldırılsın mı? Kayıtta kalırlar.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL atladı: zaten gönderilmiş veya sertifika tarihlerinin dışında</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Kuyrukta bekliyor</translation>
     </message>
 </context>
 </TS>

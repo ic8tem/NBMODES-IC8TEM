@@ -23080,6 +23080,42 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>קובצי ה-WAV השמורים תופסים %1 GB. החל מ-%2 ימחק NBMODES את הישנים ביותר כדי להישאר בתוך %3 GB. כדי לשמור את כולם: ☰ › קובץ › שמירה › שטח מרבי לקובצי WAV שמורים › ללא הגבלה.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>ההעלאה האוטומטית אל %1 נעצרה: %2.
+
+ה-QSO נשארים בתור ונשלחים כשתתקן את הגדרות eQSL או בהפעלה הבאה.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>תוקן גם בתור ההעלאה: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO מתוקן</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>תוקן ביומן: %1.
+
+לשלוח שוב אל %2?
+
+אם הגרסה השגויה כבר מקוונת, מחק אותה תחילה ידנית באתר: אחרת היא תישאר שם, או שהאתר יחשיב את הנכונה ככפולה.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>חלק מה-QSO האלה בוצעו על ידי %1, אך החשבונות המוגדרים כעת שייכים ל-%2. לשלוח אותם בכל זאת?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31903,6 +31939,10 @@ The PTT goes through CAT.</source>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>אם איבדת את האסימון או המפתח, צור אסימון חדש ב-clublog.org והזן אותו ב-«אסימון Club Log…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL דחה את הכניסה (%1). בדוק משתמש, סיסמה ושם QTH בהגדרות, מתקדם, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32371,6 +32411,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>נשארו ריקים: %1 (ריבוע ביותר ממדינה אחת), %2 (ללא לוקייטור).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO שלא נשלחו…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>לא נשלחו (%1)</translation>
     </message>
 </context>
 <context>
@@ -37510,6 +37558,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>כאשר קובצי ה-WAV השמורים תופסים יותר מזה, הישנים ביותר נמחקים. קבצים בשמות שלך לעולם אינם נמחקים.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>רשומות QSO שנדחו על ידי QRZ,‏ Club Log,‏ eQSL או LoTW, עם הסיבה. אפשר לשלוח אותן שוב.</translation>
     </message>
 </context>
 <context>
@@ -42804,6 +42856,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>מקלטים שהיו בשימוש ומועדפים</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO שלא נשלחו</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>שירות</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>סיבה</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>שלח שוב</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>הסר מהרשימה</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>נדחו על ידי השירותים או דולגו על ידי TQSL. דבר לא נשלח עד שתלחץ על «שלח שוב»; QSO יוצא מהרשימה כשהוא מתקבל.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>ההעלאה האוטומטית כבויה, הפעל אותה תחילה: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>להסיר %1 QSO מרשימה זו? הם נשארים ביומן.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>דולג על ידי TQSL: כבר נשלח, או מחוץ לתאריכי התעודה</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>ממתין בתור</translation>
     </message>
 </context>
 </TS>

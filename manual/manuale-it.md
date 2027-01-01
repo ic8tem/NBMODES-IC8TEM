@@ -6715,7 +6715,7 @@ registro di **MSHV** (LZ2HV), adattata.
   il log non cambia. Se la data non è valida diventa rossa e non filtra niente.
 - La tabella: Data, Inizio, Fine, Nominativo, Locatore, Inv., Ric., Modo, Banda, Freq kHz, Prop, Distanza, Commento.
   Clic su un titolo per ordinare; **doppio clic** su una riga per modificarla.
-- In basso: **Modifica QSO**, **Aggiungi QSO a mano**, **Elimina selezionati**, **Ordine predefinito**, **Chiudi**.
+- In basso: **Modifica QSO**, **Aggiungi QSO a mano**, **Elimina selezionati**, **Ordine predefinito**, **Non inviati** (dalla 1.19), **Chiudi**.
 - Dalla 1.18.0 la tabella è in ordine di **data e ora insieme**, col QSO più recente in alto. Un clic su **Data**, **Inizio** o
   **Fine** ordina per data e ora e non mescola i giorni. Cambia solo la vista: il file ADIF resta com'è.
 
@@ -6810,7 +6810,7 @@ solo quel nominativo esatto.
 **Esempio.** Hai lavorato K1ABC tre volte, in FT8 su 20 e 15 m e in FT4 su 17 m. Nell'estratto vedi tre righe, premi
 **Copia** e le incolli nel modulo OQRS del QSL manager.
 
-## Invio automatico a QRZ Logbook e Club Log
+## Invio automatico a QRZ Logbook, Club Log ed eQSL
 
 ### A cosa serve
 
@@ -6859,6 +6859,28 @@ se ne accorge, si ferma e te lo dice.
 mandare QSO ma ci sono e-mail, password e chiave API, NBMODES usa quelle. Se Club Log chiede di aspettare, la coda aspetta
 tutto il tempo che dice.
 
+### eQSL
+
+**eQSL** si accende in *Impostazioni › Avanzate*, riquadro **eQSL.cc**, con utente, password e, se hai più di una posizione, il
+**QTH**. Dalla 1.19 (voce 939) passa dalla stessa coda di QRZ e Club Log: senza rete i QSO aspettano e partono da soli, anche dopo un
+riavvio. NBMODES legge la risposta di eQSL:
+
+- un QSO già presente vale come mandato;
+- se eQSL rifiuta utente, password o posizione l'invio si ferma e compare **un solo** avviso. I QSO restano in coda e partono appena
+  correggi il riquadro e premi OK;
+- ogni QSO parte con la posizione (QTH) che avevi quando lo hai fatto.
+
+Dalla 1.19 (voce 942) la **password di eQSL** sta nel **portachiavi del sistema** (su Windows, Gestione credenziali) e non più in chiaro nel
+file delle impostazioni. È una sola per l'invio automatico e per **Invia i QSO selezionati a › eQSL**; ogni profilo completo ha la sua.
+
+- Il passaggio avviene da solo al primo avvio, per tutti i profili. NBMODES toglie la password dal file solo dopo averla riletta dal
+  portachiavi. Se il portachiavi non funziona resta nel file, come prima, e NBMODES riprova il giorno dopo.
+- La stessa password viene tolta anche dalle copie di sicurezza delle impostazioni: se ne rimetti una, NBMODES la ritrova nel portachiavi.
+  Una password **diversa**, di prima, resta nelle copie dei giorni vecchi, che si cancellano da sole dopo 7 giorni d'uso.
+- Per toglierla del tutto svuota la casella in *Impostazioni › Avanzate* e premi OK.
+- Un profilo completo eliminato e poi ripreso da una copia dei giorni scorsi torna senza password: va riscritta.
+- Se torni a una versione prima della 1.19, o porti le impostazioni su un altro PC, devi riscriverla.
+
 ### LoTW da solo
 
 Con **Manda i QSO a LoTW da solo (TQSL)** (voce 797, spenta di serie; c'è anche in *Impostazioni › Registro e LoTW*) i QSO
@@ -6871,7 +6893,7 @@ nuovi partono da soli per LoTW:
   la coda resta ferma finché non spegni e riaccendi la voce, o al prossimo avvio;
 - la posizione vale per un nominativo solo: i QSO fatti con un altro (per esempio /P) non partono, e la barra di stato lo dice;
 - se il certificato ha una password TQSL la chiede ogni volta: dopo 5 minuti senza risposta NBMODES rinuncia e avvisa;
-- i QSO che TQSL salta (già mandati, o fuori dalle date del certificato) restano copiati in `lotw-saltati.adi`.
+- i QSO che TQSL salta (già mandati, o fuori dalle date del certificato) restano copiati in `lotw-saltati.adi` e li trovi in **Non inviati**.
 
 ### Come lavora la coda
 
@@ -6883,10 +6905,34 @@ Le regole vengono da **Club Log Universal Listener** di IK2JUB, riscritte:
   minuti;
 - senza rete, o con il servizio occupato, la coda riprova da sola con attese crescenti (10, 20, 40… secondi, poi ogni 5
   minuti);
-- un QSO che il servizio rifiuta per sempre va in `uploads-rifiutati.adi`, accanto alla coda;
+- un QSO che il servizio rifiuta per sempre va in `uploads-rifiutati.adi`, accanto alla coda, e lo trovi in **Non inviati**;
 - all'avvio la coda rimasta riparte dopo 30 secondi, non mentre il programma si apre.
 
 Con i **sottoprofili** ogni QSO parte col suo nominativo (STATION_CALLSIGN); vedi «Sottoprofili per nominativo».
+
+### QSO non inviati
+
+Nella finestra del log il pulsante **Non inviati** (col numero), o **☰ Menu › QSO non inviati…**, apre l'elenco dei QSO rifiutati da
+QRZ, Club Log o eQSL e di quelli saltati da TQSL, col motivo (voce 941, dalla 1.19). Ci sono anche quelli messi da parte dalle versioni
+di prima.
+
+- **Rimanda** rimette in coda i QSO scelti. Da solo non parte niente. Il servizio deve essere acceso, se no NBMODES te lo dice.
+- Un QSO esce dall'elenco quando il servizio lo accetta; se lo rifiuta di nuovo resta, col motivo nuovo. TQSL salta nello stesso modo i QSO
+  già mandati a LoTW e quelli fuori dalle date del certificato: quelli che sai già su LoTW toglili tu dall'elenco.
+- L'elenco è uno per tutti i profili completi. Se un QSO è stato fatto con un altro nominativo NBMODES chiede conferma prima di rimandarlo.
+- **Togli dall'elenco** lo toglie solo da qui: nel log resta.
+- Se il QSO è sbagliato, prima correggilo nel log: si corregge anche nell'elenco.
+
+### QSO corretto nel log
+
+Quando correggi un QSO nella finestra del log (voce 940, dalla 1.19):
+
+- se è ancora in una coda di invio si corregge anche lì, e la versione sbagliata non parte;
+- per gli altri servizi accesi NBMODES chiede una volta sola se rimandarlo. La domanda non blocca il programma;
+- NBMODES non cancella niente online: la versione sbagliata toglila **a mano** dal sito **prima** di rispondere Sì. Su LoTW i QSO non si
+  possono togliere: quello sbagliato resta senza conferma.
+
+Con **Completa gli stati USA mancanti…** la domanda è una sola per tutti i QSO, e la risposta proposta è No.
 
 ### Errori comuni
 

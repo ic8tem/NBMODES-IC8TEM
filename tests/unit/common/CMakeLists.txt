@@ -2940,6 +2940,43 @@ target_include_directories (test_nbm_signaldx_ideas PRIVATE ${CMAKE_SOURCE_DIR} 
 target_link_libraries (test_nbm_signaldx_ideas wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
 add_test (NAME test_nbm_signaldx_ideas COMMAND test_nbm_signaldx_ideas)
 set_tests_properties (test_nbm_signaldx_ideas PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 90)
+# IC8TEM-Claude (1/1/2027, voce 939): eQSL nella coda di QRZ e Club Log, con un server finto su questo PC
+add_executable (test_nbm_eqsl_queue test_nbm_eqsl_queue.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmLogUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogBatchUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKeychain.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_eqsl_queue PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_eqsl_queue wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
+add_test (NAME test_nbm_eqsl_queue COMMAND test_nbm_eqsl_queue)
+# IC8TEM-Claude (1/1/2027, voce 942): password di eQSL nel portachiavi (finto; quello vero solo con voci di prova, poi tolte)
+add_executable (test_nbm_eqsl_secret test_nbm_eqsl_secret.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmLogUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogBatchUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKeychain.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_eqsl_secret PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_compile_definitions (test_nbm_eqsl_secret PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_eqsl_secret wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
+add_test (NAME test_nbm_eqsl_secret COMMAND test_nbm_eqsl_secret)
+set_tests_properties (test_nbm_eqsl_secret PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+# IC8TEM-Claude (1/1/2027, voce 940): QSO corretto nel log mentre aspetta in coda o e' in viaggio
+add_executable (test_nbm_not_sent test_nbm_not_sent.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmNotSentWindow.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogWindow.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmImport.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmAircraft.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmResources.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmLogUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogBatchUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKeychain.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp)   # voce 941: elenco dei QSO non inviati
+target_include_directories (test_nbm_not_sent PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_not_sent wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Sql Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
+if (WIN32)
+  target_link_libraries (test_nbm_not_sent psapi)
+endif ()
+add_test (NAME test_nbm_not_sent COMMAND test_nbm_not_sent)
+set_tests_properties (test_nbm_not_sent PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+add_executable (test_nbm_qso_fix test_nbm_qso_fix.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmLogUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogBatchUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKeychain.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmLotwAuto.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_qso_fix PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_qso_fix wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
+add_test (NAME test_nbm_qso_fix COMMAND test_nbm_qso_fix)
+set_tests_properties (test_nbm_qso_fix PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+set_tests_properties (test_nbm_eqsl_queue PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
 add_executable (test_nbm_lotw_auto test_nbm_lotw_auto.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmLotwAuto.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogBatchUpload.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmKeychain.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)

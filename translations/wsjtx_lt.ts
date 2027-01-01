@@ -23083,6 +23083,42 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>Įrašyti WAV failai užima %1 GB. Nuo %2 NBMODES trins seniausius, kad neviršytų %3 GB. Norėdami palikti visus: ☰ › Failas › Saugoti › Didžiausia vieta įrašytiems WAV failams › Be apribojimo.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Automatinis siuntimas į %1 sustabdytas: %2.
+
+QSO lieka eilėje ir bus išsiųsti pataisius eQSL nustatymus arba kitą kartą paleidus programą.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Pataisyta ir siuntimo eilėje: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Pataisytas QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Pataisyta žurnale: %1.
+
+Siųsti dar kartą į %2?
+
+Jei klaidinga versija jau internete, pirmiau ištrinkite ją svetainėje rankiniu būdu: kitaip ji ten liks arba svetainė teisingąją palaikys dublikatu.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Kai kuriuos iš šių QSO atliko %1, bet dabar nustatytos paskyros yra %2. Vis tiek siųsti?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31906,6 +31942,10 @@ PTT veikia per CAT.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Jei praradote prieigos raktą ar API raktą, sukurkite naują clublog.org ir įrašykite jį į «Club Log prieigos raktas…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL atmetė prisijungimą (%1). Patikrinkite naudotoją, slaptažodį ir QTH pavadinimą: Nustatymai, Išplėstiniai, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32374,6 +32414,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Palikta tuščių: %1 (kvadratas keliose valstijose), %2 (be lokatoriaus).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Neišsiųsti QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Neišsiųsta (%1)</translation>
     </message>
 </context>
 <context>
@@ -37516,6 +37564,10 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>Kai įrašyti WAV failai užima daugiau vietos, seniausi ištrinami. Failai jūsų pačių pavadinimais niekada neliečiami.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO, kuriuos atmetė QRZ, Club Log, eQSL arba LoTW, su priežastimi. Galite juos išsiųsti dar kartą.</translation>
     </message>
 </context>
 <context>
@@ -42886,6 +42938,49 @@ Importuoti: jo QSO vieną kartą nukopijuojami į NBMODES žurnalą be pasikarto
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Naudoti ir mėgstami imtuvai</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Neišsiųsti QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Paslauga</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Priežastis</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Siųsti dar kartą</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Šalinti iš sąrašo</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Atmesti paslaugų arba praleisti TQSL. Niekas nesiunčiama, kol nepaspausite «Siųsti dar kartą»; QSO pašalinamas iš sąrašo, kai jis priimamas.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automatinis įkėlimas išjungtas, pirmiausia jį įjunkite: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Pašalinti %1 QSO iš šio sąrašo? Jie lieka žurnale.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL praleido: jau išsiųsta arba nepatenka į sertifikato datas</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Laukia eilėje</translation>
     </message>
 </context>
 </TS>

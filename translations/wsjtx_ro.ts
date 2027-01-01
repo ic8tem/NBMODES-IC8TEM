@@ -23083,6 +23083,42 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>Fișierele WAV salvate ocupă %1 GB. Din %2 NBMODES le va șterge pe cele mai vechi pentru a rămâne în %3 GB. Pentru a le păstra pe toate: ☰ › Fișier › Salvare › Spațiu maxim pentru fișierele WAV salvate › Fără limită.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Trimiterea automată către %1 s-a oprit: %2.
+
+QSO-urile rămân în coadă și pleacă după corectarea setărilor eQSL sau la următoarea pornire.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Corectate și în coada de trimitere: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO-uri</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO corectat</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Corectat în log: %1.
+
+Se trimite din nou la %2?
+
+Dacă versiunea greșită este deja online, ștergeți-o întâi manual pe site: altfel rămâne acolo sau site-ul o ia pe cea corectă drept duplicat.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Unele dintre aceste QSO-uri au fost făcute de %1, dar conturile setate acum sunt ale lui %2. Le trimiteți oricum?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31906,6 +31942,10 @@ PTT-ul trece prin CAT.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Dacă ai pierdut tokenul sau cheia, creează un token nou pe clublog.org și scrie-l în «Token Club Log…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL a refuzat autentificarea (%1). Verificați utilizatorul, parola și numele QTH în Setări, Avansat, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32374,6 +32414,14 @@ Statele deja în log nu se schimbă. Se păstrează o copie a logului.</translat
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Lăsate goale: %1 (careu în mai multe state), %2 (fără locator).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO-uri netrimise…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Netrimise (%1)</translation>
     </message>
 </context>
 <context>
@@ -37516,6 +37564,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>Când fișierele WAV salvate ocupă mai mult decât atât, cele mai vechi sunt șterse. Fișierele cu nume proprii nu sunt atinse niciodată.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO-urile refuzate de QRZ, Club Log, eQSL sau LoTW, cu motivul. Le puteți trimite din nou.</translation>
     </message>
 </context>
 <context>
@@ -42886,6 +42938,49 @@ Importă: QSO-urile lui sunt copiate o dată în jurnalul NBMODES, fără duplic
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Receptoare folosite și favorite</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO-uri netrimise</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Serviciu</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Motiv</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Trimite din nou</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Elimină din listă</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Refuzate de servicii sau omise de TQSL. Nu pleacă nimic până nu apăsați «Trimite din nou»; un QSO iese din listă când este acceptat.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Încărcarea automată este oprită, porniți-o mai întâi: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Eliminați %1 QSO-uri din această listă? Ele rămân în log.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Omis de TQSL: deja trimis sau în afara datelor certificatului</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>În așteptare în coadă</translation>
     </message>
 </context>
 </TS>

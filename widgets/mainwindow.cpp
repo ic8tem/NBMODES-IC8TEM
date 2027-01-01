@@ -247,7 +247,6 @@
 #include "widgets/QSYMessageCreator.h"
 #include "widgets/QSYMessageParser.h"
 #include "widgets/qsymonitor.h"
-#include "Network/eqsl.h"
 #include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
 #include "widgets/NbmDailyStart.hpp"   // voce 566: primo aggiornamento quotidiano a caricamenti finiti
 #include "widgets/NbmSavedFiles.hpp"   // IC8TEM-Claude (17/12, voce 458): pulizia dei file salvati
@@ -805,7 +804,6 @@ MainWindow::MainWindow(QDir const& temp_directory,
   m_first_error {true},
   tx_status_label {tr ("Receiving")},
   wsprNet {new WSPRNet {this}},
-  Eqsl {new EQSL {this}},
   m_baseCall {Radio::base_callsign (m_config.my_callsign ())},
   m_appDir {QApplication::applicationDirPath ()},
   m_cqStr {""},
@@ -5457,6 +5455,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     nbmApplyLogFilter ();     // filtro del log come JTDX (nominativo attuale, da data/ora)
     // IC8TEM-Claude (11/12, voce 210): casella «Secondo decoder FSK441 (N)» delle Impostazioni -> casella del display MS
     if (m_nbmPing) m_nbmPing->applyFskEngineN (m_settings->value ("NBM/Fsk441MotoreN", true).toBool ());
+    if (m_nbmLogUpload) m_nbmLogUpload->refresh (nbm::LogUpload::Service::Eqsl, m_config.send_to_eqsl ());   // voce 939
     nbmListenRefresh ();   // voce 410: le Impostazioni possono aver cambiato un'opzione di ascolto
     // IC8TEM-Claude (4/12, IC8TEM: «se vado nel menu impostazioni a vedere solo... perdo un passaggio»):
     // la decodifica in sospeso si annulla solo se cambia davvero qualcosa che la riguarda (vedi sotto)
@@ -15164,7 +15163,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
                                , exchange_sent, exchange_rcvd, propmode, satellite, satmode, freqRx);
   m_messageClient->logged_ADIF (ADIF);
 
-  // L7 (1.1.1): invio del QSO a QRZ Logbook e Club Log, se acceso (credenziali nel portachiavi)
+  // L7 (1.1.1): invio del QSO a QRZ Logbook e Club Log (e a eQSL, voce 939), se acceso (credenziali nel portachiavi)
   // IC8TEM-Claude (10/12, voce 152, revisione): il nominativo per Club Log si legge a ogni QSO (prima solo all'avvio:
   // dopo un cambio nelle Impostazioni Club Log rifiutava ogni QSO col nominativo vecchio)
   // IC8TEM-Claude (12/12, sottoprofili): il nominativo del QSO registrato; i QSO gia' in coda hanno il loro STATION_CALLSIGN
@@ -15186,8 +15185,6 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
     else m_cloudlog.logQso(ADIF);
   }
 
-  // Log to eqsl.cc
-  if (m_config.send_to_eqsl()) Eqsl->upload(m_config.eqsl_username(),m_config.eqsl_passwd(),m_config.eqsl_nickname(),call,mode,QSO_date_on,rpt_sent,m_config.bands ()->find (dial_freq),comments);
   // voce 805: dopo il log di NBMODES. Non i QSO della Multi Answer col log diviso, come gli altri log; e solo da qui: i QSO
   // importati, scritti a mano nella finestra Log o ricevuti via UDP non passano di qua
   nbmOtherAdifQso (ADIF, my_call.trimmed ().isEmpty () ? m_config.my_callsign () : my_call);

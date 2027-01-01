@@ -192,7 +192,9 @@ public:
   bool livecq_upload () const;   // voce 811: solo la casella; la frequenza vera la guarda chi manda
   bool send_to_eqsl () const;
   QString eqsl_username () const;
-  QString eqsl_passwd () const;
+  QString eqsl_passwd () const;   // voce 942: dal portachiavi, letta la prima volta che serve
+  // IC8TEM-Claude (1/1/2027, voce 942): utente e password scritti nell'invio a mano. Vero se la password e' nel portachiavi
+  bool set_eqsl_login (QString const& user, QString const& password);
   QString eqsl_nickname () const;
   bool monitor_off_at_startup () const;
   bool monitor_last_used () const;

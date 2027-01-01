@@ -23586,6 +23586,42 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>Els WAV desats ocupen %1 GB. A partir del %2 NBMODES esborrarà els més antics per no passar de %3 GB. Per conservar-los tots: ☰ › Fitxer › Guardar › Espai màxim per als WAV desats › Sense límit.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>La pujada automàtica a %1 s&apos;ha aturat: %2.
+
+Els QSO queden a la cua i s&apos;envien quan corregiu la configuració d&apos;eQSL o en el pròxim inici.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Corregits també a la cua d&apos;enviament: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO corregit</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Corregit al registre: %1.
+
+Tornar a enviar a %2?
+
+Si la versió incorrecta ja és en línia, primer esborreu-la a mà al lloc web: si no, s&apos;hi queda, o el lloc pren la correcta per un duplicat.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Alguns d&apos;aquests QSO els va fer %1, però els comptes configurats ara són els de %2. Voleu enviar-los igualment?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32680,6 +32716,10 @@ El PTT passa pel CAT.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Si has perdut el token o la clau, crea un token nou a clublog.org i escriu-lo a «Testimoni de Club Log…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL ha rebutjat l&apos;accés (%1). Comproveu l&apos;usuari, la contrasenya i el nom del QTH a Configuració, Avançat, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -33156,6 +33196,14 @@ Els estats que ja són al registre no canvien. Es conserva una còpia del regist
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Deixats buits: %1 (quadrat en més d&apos;un estat), %2 (sense locator).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO no enviats…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>No enviats (%1)</translation>
     </message>
 </context>
 <context>
@@ -41408,6 +41456,10 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>Quan els WAV desats ocupen més que això, s&apos;esborren els més antics. Els fitxers amb noms teus no es toquen mai.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>Els QSO rebutjats per QRZ, Club Log, eQSL o LoTW, amb el motiu. Els podeu tornar a enviar.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43595,6 +43647,49 @@ NBMODES es tanca ara: torneu-lo a obrir i la trobareu. La configuració actual e
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Receptors usats i preferits</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO no enviats</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Servei</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Motiu</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Torna a enviar</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Treu de la llista</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Rebutjats pels serveis o omesos per TQSL. No s&apos;envia res fins que premeu «Torna a enviar»; un QSO surt de la llista quan s&apos;accepta.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>La pujada automàtica està desactivada, activeu-la primer: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Treure %1 QSO d&apos;aquesta llista? Es queden al registre.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Omès per TQSL: ja enviat o fora de les dates del certificat</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>En espera a la cua</translation>
     </message>
 </context>
 </TS>

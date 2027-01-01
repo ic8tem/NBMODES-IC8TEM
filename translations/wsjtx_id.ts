@@ -23077,6 +23077,42 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>Berkas WAV tersimpan memakai %1 GB. Mulai %2 NBMODES akan menghapus yang paling lama agar tetap dalam %3 GB. Untuk menyimpan semuanya: ☰ › File › Simpan › Ruang maksimum untuk berkas WAV tersimpan › Tanpa batas.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Unggahan otomatis ke %1 dihentikan: %2.
+
+QSO tetap di antrean dan dikirim saat Anda memperbaiki pengaturan eQSL atau pada awal berikutnya.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Diperbaiki juga di antrean unggah: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO yang diperbaiki</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Diperbaiki di log: %1.
+
+Kirim lagi ke %2?
+
+Jika versi yang salah sudah daring, hapus dulu secara manual di situsnya: jika tidak, versi itu tetap ada, atau situs menganggap yang benar sebagai duplikat.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Sebagian QSO ini dibuat oleh %1, tetapi akun yang diatur sekarang milik %2. Tetap kirim?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31900,6 +31936,10 @@ PTT melalui CAT.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Jika token atau kunci hilang, buat token baru di clublog.org dan masukkan di «Token Club Log…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL menolak login (%1). Periksa pengguna, kata sandi, dan nama QTH di Pengaturan, Lanjutan, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32368,6 +32408,14 @@ Negara bagian yang sudah ada di log tidak berubah. Salinan log disimpan.</transl
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Dibiarkan kosong: %1 (kotak di lebih dari satu negara bagian), %2 (tanpa lokator).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO belum terkirim…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Belum terkirim (%1)</translation>
     </message>
 </context>
 <context>
@@ -37504,6 +37552,10 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
     <message>
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>Bila berkas WAV tersimpan memakai ruang lebih dari ini, yang paling lama dihapus. Berkas dengan nama Anda sendiri tidak pernah disentuh.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO yang ditolak QRZ, Club Log, eQSL, atau LoTW, beserta alasannya. Anda dapat mengirimnya lagi.</translation>
     </message>
 </context>
 <context>
@@ -42872,6 +42924,49 @@ Impor: QSO-nya disalin sekali ke log NBMODES, tanpa duplikat.</translation>
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Penerima yang pernah dipakai dan favorit</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO belum terkirim</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Layanan</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Alasan</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Kirim lagi</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Hapus dari daftar</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Ditolak oleh layanan, atau dilewati TQSL. Tidak ada yang dikirim sampai Anda menekan «Kirim lagi»; QSO keluar dari daftar saat diterima.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Unggah otomatis nonaktif, aktifkan dulu: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Hapus %1 QSO dari daftar ini? QSO tetap ada di log.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Dilewati TQSL: sudah dikirim, atau di luar tanggal sertifikat</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Menunggu di antrean</translation>
     </message>
 </context>
 </TS>

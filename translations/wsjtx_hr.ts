@@ -23212,6 +23212,42 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>Spremljene WAV datoteke zauzimaju %1 GB. Od %2 NBMODES će brisati najstarije kako bi ostao unutar %3 GB. Da ih sve zadržite: ☰ › Datoteka › Spremanje › Najveći prostor za spremljene WAV datoteke › Bez ograničenja.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Automatsko slanje na %1 zaustavljeno: %2.
+
+QSO-i ostaju u redu i šalju se kad ispravite postavke eQSL-a ili pri sljedećem pokretanju.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Ispravljeno i u redu za slanje: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO-a</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Ispravljeni QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Ispravljeno u dnevniku: %1.
+
+Poslati ponovno na %2?
+
+Ako je pogrešna verzija već na mreži, najprije je ručno izbrišite na stranici: inače ostaje ondje ili stranica ispravnu smatra duplikatom.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Neke od ovih QSO-a odradio je %1, ali sada postavljeni računi pripadaju %2. Svejedno ih poslati?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32254,6 +32290,10 @@ PTT ide preko CAT-a.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Ako ste izgubili token ili ključ, izradite novi token na clublog.org i upišite ga u «Token za Club Log…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL je odbio prijavu (%1). Provjerite korisnika, lozinku i naziv QTH-a u Postavke, Napredno, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32730,6 +32770,14 @@ Države koje su već u dnevniku ne mijenjaju se. Čuva se kopija dnevnika.</tran
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Ostavljeno prazno: %1 (kvadrat u više država), %2 (bez lokatora).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Neposlane QSO veze…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Neposlano (%1)</translation>
     </message>
 </context>
 <context>
@@ -40987,6 +41035,10 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>Kad spremljene WAV datoteke zauzmu više od ovoga, brišu se najstarije. Datoteke s vašim imenima nikad se ne diraju.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO veze koje su odbili QRZ, Club Log, eQSL ili LoTW, s razlogom. Možete ih poslati ponovno.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43174,6 +43226,49 @@ NBMODES se sada zatvara: ponovno ga otvorite i naći ćete ih. Trenutačne posta
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Korišteni i omiljeni prijemnici</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Neposlane QSO veze</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Usluga</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Razlog</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Pošalji ponovno</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Ukloni s popisa</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Odbili su ih servisi ili ih je TQSL preskočio. Ništa se ne šalje dok ne pritisnete «Pošalji ponovno»; QSO napušta popis kada bude prihvaćen.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automatsko slanje je isključeno, najprije ga uključite: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Ukloniti %1 QSO-a s ovog popisa? Ostaju u dnevniku.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL preskočio: već poslano ili izvan datuma certifikata</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Čeka u redu</translation>
     </message>
 </context>
 </TS>

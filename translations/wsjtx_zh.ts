@@ -24151,6 +24151,42 @@ Until the file is back, decoding does not start.</source>
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>已保存的 WAV 文件占用 %1 GB。从 %2 起，NBMODES 将删除最旧的文件，以保持在 %3 GB 以内。要全部保留请选：☰ › 文件 › 保存 › 已保存 WAV 文件的最大空间 › 无限制。</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>自动上传到 %1 已停止：%2。
+
+QSO 保留在队列中，更正 eQSL 设置后或下次启动时发送。</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>上传队列中也已更正：%1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 个 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>已更正的 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>日志中已更正：%1。
+
+重新发送到 %2？
+
+如果错误版本已在网上，请先在网站上手动删除：否则它会留在那里，或者网站会把正确的当作重复。</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>其中一些 QSO 由 %1 完成，但当前设置的账户属于 %2。仍要发送吗？</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33258,6 +33294,10 @@ PTT 通过 CAT。</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>如果令牌或密钥丢失，请在 clublog.org 创建新令牌并填入 «Club Log 令牌…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL 拒绝登录（%1）。请在 设置、高级、eQSL.cc 中检查用户、密码和 QTH 名称</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -33734,6 +33774,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>留空：%1（网格跨越多个州），%2（没有网格定位）。</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>未发送的 QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>未发送（%1）</translation>
     </message>
 </context>
 <context>
@@ -41982,6 +42030,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>当已保存的 WAV 文件占用超过此空间时，将删除最旧的文件。您自己命名的文件绝不会被改动。</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>被 QRZ、Club Log、eQSL 或 LoTW 拒绝的 QSO 及原因。您可以重新发送。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -44169,6 +44221,49 @@ NBMODES 现在将关闭：重新打开后即可看到这些设置。当前设置
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>用过的和收藏的接收机</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>未发送的 QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>服务</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>原因</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>重新发送</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>从列表中移除</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>被各服务拒绝或被 TQSL 跳过。在您按下«重新发送»之前不会发送任何内容；QSO 被接受后会从列表中移除。</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>自动上传已关闭，请先开启：%1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>从此列表中移除 %1 个 QSO？它们仍保留在日志中。</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>已被 TQSL 跳过：已发送过，或超出证书日期范围</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>正在队列中等待</translation>
     </message>
 </context>
 </TS>

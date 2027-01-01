@@ -23092,6 +23092,42 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>تشغل ملفات WAV المحفوظة %1 غ.ب. ابتداءً من %2 سيحذف NBMODES أقدمها للبقاء ضمن %3 غ.ب. للإبقاء عليها كلها: ☰ › ملف › حفظ › أقصى مساحة لملفات WAV المحفوظة › بلا حد.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>توقف الرفع التلقائي إلى %1: %2.
+
+تبقى اتصالات QSO في قائمة الانتظار وتُرسل عند تصحيح إعدادات eQSL أو عند التشغيل التالي.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>صُحّح أيضًا في قائمة انتظار الرفع: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO مصحّح</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>صُحّح في السجل: %1.
+
+هل تريد الإرسال مجددًا إلى %2؟
+
+إذا كانت النسخة الخاطئة منشورة بالفعل، فاحذفها أولًا يدويًا من الموقع: وإلا بقيت هناك، أو اعتبر الموقع النسخة الصحيحة مكررة.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>بعض هذه الـ QSO أجراها %1، لكن الحسابات المضبوطة الآن تخص %2. هل تريد إرسالها رغم ذلك؟</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31915,6 +31951,10 @@ The PTT goes through CAT.</source>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>إذا فقدت الرمز أو المفتاح، أنشئ رمزًا جديدًا على clublog.org وأدخله في «رمز Club Log…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>رفض eQSL تسجيل الدخول (%1). تحقق من المستخدم وكلمة المرور واسم موقع QTH في الإعدادات، متقدم، eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32383,6 +32423,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>تُركت فارغة: %1 (مربع يمتد على أكثر من ولاية)، %2 (بلا محدد موقع).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO غير المرسلة…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>غير المرسلة (%1)</translation>
     </message>
 </context>
 <context>
@@ -37534,6 +37582,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>عندما تشغل ملفات WAV المحفوظة مساحة أكبر من هذه، تُحذف أقدمها. لا تُمس أبدًا الملفات التي سميتها بنفسك.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>اتصالات QSO التي رفضها QRZ أو Club Log أو eQSL أو LoTW، مع السبب. يمكنك إعادة إرسالها.</translation>
     </message>
 </context>
 <context>
@@ -42832,6 +42884,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>المستقبلات المستخدمة والمفضلة</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO غير المرسلة</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>الخدمة</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>السبب</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>إعادة الإرسال</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>إزالة من القائمة</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>رفضتها الخدمات أو تخطّاها TQSL. لا يُرسل شيء حتى تضغط «إعادة الإرسال»؛ ويخرج QSO من القائمة عند قبوله.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>الرفع التلقائي متوقف، شغّله أولًا: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>هل تريد إزالة %1 QSO من هذه القائمة؟ ستبقى في السجل.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>تخطّاه TQSL: أُرسل من قبل، أو خارج تواريخ الشهادة</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>في قائمة الانتظار</translation>
     </message>
 </context>
 </TS>

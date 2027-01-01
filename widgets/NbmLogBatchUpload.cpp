@@ -2,6 +2,7 @@
 #include "widgets/NbmLogBatchUpload.hpp"
 #include "widgets/NbmKeychain.hpp"
 #include "widgets/NbmLogUpload.hpp"
+#include "widgets/NbmEqslSecret.hpp"
 #include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDir>
@@ -226,9 +227,24 @@ namespace nbm
 
   void LogBatchUpload::eqsl (QStringList const& records, QWidget * dialog)
   {
-    auto const svc = QStringLiteral ("NBMODES-IC8TEM/eqsl");
-    auto const user = secret (svc, "user", tr ("eQSL user (callsign):"), false, dialog);
-    auto const pass = user.isEmpty () ? QString {} : secret (svc, "password", tr ("eQSL password:"), true, dialog);
+    auto const stored = eqslLoad_ ? eqslLoad_ () : Login {};
+    auto login = stored;
+    // fino alla 1.18 l'invio a mano teneva le sue in «user» e «password»: si spostano la prima volta che servono
+    auto const old = QStringLiteral ("NBMODES-IC8TEM/eqsl") + (QStandardPaths::isTestModeEnabled () ? QStringLiteral ("-test") : QString {});
+    if (login.second.isEmpty ()) login = eqslsecret::adopt (login, {keychain::load (old, "user"), keychain::load (old, "password")});
+    bool const adopted = login != stored;
+    auto const ask = [dialog] (QString const& prompt, bool password) {
+        bool ok = false;
+        auto const v = QInputDialog::getText (dialog, tr ("Credentials (system keychain)"), prompt,
+                                              password ? QLineEdit::Password : QLineEdit::Normal, QString {}, &ok);
+        return ok ? v : QString {};
+      };
+    if (login.first.isEmpty ()) login.first = ask (tr ("eQSL user (callsign):"), false).trimmed ();
+    if (!login.first.isEmpty () && login.second.isEmpty ()) login.second = ask (tr ("eQSL password:"), true);
+    auto const& user = login.first;
+    auto const& pass = login.second;
+    if (!pass.isEmpty () && login != stored && eqslSave_ && eqslSave_ (login) && adopted && !eqslsecret::othersNeed (*settings_, user))
+      for (char const * account : {"user", "password"}) keychain::remove (old, account);
     if (pass.isEmpty ()) {Q_EMIT finished (name (Target::Eqsl), false, tr ("credentials missing")); return;}
     // il nome della posizione (QTH nickname) serve solo a chi ne ha piu' d'una: facoltativo
     // IC8TEM-Claude (20/12, voce 526): lo stesso «QTH Nickname» di Impostazioni › Avanzate › eQSL; la vecchia chiave
@@ -243,7 +259,7 @@ namespace nbm
           r.replace (QStringLiteral ("<EOR>"), field ("APP_EQSL_QTH_NICKNAME", nick) + QStringLiteral ("<EOR>"), Qt::CaseInsensitive);
         recs << r;
       }
-    QNetworkRequest req {QUrl {"https://www.eqsl.cc/qslcard/ImportADIF.cfm"}};
+    QNetworkRequest req {QUrl {LogUpload::base (LogUpload::Service::Eqsl) + QStringLiteral ("/qslcard/ImportADIF.cfm")}};
     req.setHeader (QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
     req.setRawHeader ("User-Agent", "NBMODES-IC8TEM");
     auto * reply = nam_->post (req, uploadpolicy::formBody ({{"ADIFData", adif (recs, field ("EQSL_USER", user) + field ("EQSL_PSWD", pass))}}));

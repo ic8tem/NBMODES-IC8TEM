@@ -1,26 +1,16 @@
 #include "eqsl.h"
 #include "logbook/AdifQso.hpp"
+#include "widgets/NbmLogBook.hpp"
 
-#include <QDateTime>
-
-#include <cmath>
-
-#include <QTimer>
-#include <QFile>
 #include <QHttpMultiPart>
 #include <QNetworkAccessManager>
-#include <QNetworkRequest>
 #include <QNetworkReply>
+#include <QNetworkRequest>
 #include <QUrl>
-#include <QDebug>
-
-#include "moc_eqsl.cpp"
+#include <QVariant>
 
 namespace
 {
-  char const * const EqslUrl = "https://www.eqsl.cc/qslcard/importADIF.cfm";
-  // char const * const wsprNetUrl = "http://127.0.0.1/post?";
-
   QHttpPart formField (char const * name, QString const& value)
   {
     QHttpPart part;
@@ -29,105 +19,58 @@ namespace
     part.setBody (value.toUtf8 ());
     return part;
   }
-};
 
-EQSL::EQSL(QObject *parent)
-  : EQSL {new QNetworkAccessManager, parent}
-{
-  networkManager->setParent (this);
+  QString tag (char const * name, QString const& value)
+  {
+    return QStringLiteral ("<%1:%2>%3").arg (QLatin1String {name}).arg (value.toUtf8 ().size ()).arg (value);
+  }
 }
 
-EQSL::EQSL(QNetworkAccessManager * networkManager, QObject * parent)
-  : QObject{parent}
-  , networkManager {networkManager}
-  , uploadTimer {new QTimer {this}}
-  , m_in_progress {false}
+QString eqsl::adif (QString const& record)
 {
-  uploadTimer->setSingleShot(true);
-  connect(networkManager, SIGNAL(finished(QNetworkReply*)), this, SLOT(networkReply(QNetworkReply*)));
-  connect( uploadTimer, SIGNAL(timeout()), this, SLOT(work()));
-}
-
-void EQSL::upload(QString const& eqsl_username, QString const& eqsl_passwd, QString const& eqsl_nickname
-                  , QString const& call, QString const& mode
-                  , QDateTime const& QSO_date_on
-                  , QString const& rpt_sent, QString const& band
-                  , QString const& eqslcomments)
-{
-
-    QString myadif="<ADIF_VER:5>3.1.8";
-    myadif+="<PROGRAMID:4>JTDX<EOH><APP_EQSL_QTH_NICKNAME:" + QString::number(eqsl_nickname.length()) + ">" + eqsl_nickname;
-    myadif+="<CALL:" + QString::number(call.length()) + ">" + call;
-    auto const adif_mode = AdifQso::base_mode (mode);
-    myadif+="<MODE:"  + QString::number(adif_mode.length()) + ">" + adif_mode;
-    if (adif_mode != mode) {
-      myadif+="<SUBMODE:" + QString::number(mode.length()) + ">" + mode;
+  auto const field = [&record] (char const * name) {return nbm::logbook::field (record, QLatin1String {name});};
+  auto mode = field ("MODE").toUpper ();
+  auto submode = field ("SUBMODE").toUpper ();
+  if (submode.isEmpty () && AdifQso::base_mode (mode) != mode)   // log di altri programmi: MODE FT4 senza SUBMODE
+    {
+      submode = mode;
+      mode = AdifQso::base_mode (mode);
     }
-    myadif+="<QSO_DATE:8>" + QSO_date_on.date().toString("yyyyMMdd");
-    myadif+="<TIME_ON:4>" + QSO_date_on.time().toString("hhmm");
-    myadif+="<RST_SENT:" + QString::number(rpt_sent.length()) + ">" + rpt_sent;
-    myadif+="<BAND:" + QString::number(band.length()) + ">" + band;
-    if(eqslcomments!="") myadif+="<QSLMSG:" + QString::number(eqslcomments.length()) + ">" + eqslcomments;
-//    myadif+="<QSLMSG:19>TNX For QSO TU 73!.";
-    myadif+="<EOR>";
-
-    queue.enqueue ({myadif, eqsl_username, eqsl_passwd});
-    next ();
+  auto const comment = field ("COMMENT");
+  return QStringLiteral ("<ADIF_VER:5>3.1.8<PROGRAMID:4>JTDX<EOH>")
+    + tag ("APP_EQSL_QTH_NICKNAME", field ("APP_EQSL_QTH_NICKNAME"))
+    + tag ("CALL", field ("CALL"))
+    + tag ("MODE", mode)
+    + (submode.isEmpty () ? QString {} : tag ("SUBMODE", submode))
+    + tag ("QSO_DATE", field ("QSO_DATE"))
+    + tag ("TIME_ON", field ("TIME_ON").left (4))
+    + tag ("RST_SENT", field ("RST_SENT"))
+    + tag ("BAND", field ("BAND"))
+    + (comment.isEmpty () ? QString {} : tag ("QSLMSG", comment))
+    + QStringLiteral ("<EOR>");
 }
 
-// il primo della fila, se non ce n'e' gia' uno in corso
-void EQSL::next ()
+QNetworkReply * eqsl::post (QNetworkAccessManager * manager, QUrl const& url, QString const& user, QString const& password, QString const& adif)
 {
-    if (!m_in_progress && !queue.isEmpty () && !uploadTimer->isActive ()) uploadTimer->start (1);
-}
-
-void EQSL::networkReply(QNetworkReply *reply)
-{
-    if (QNetworkReply::NoError != reply->error ()) {
-      
-      printf ("eqsl upload error:%d\n",reply->error ());
-    }
-    else {
-      QString serverResponse = reply->readAll();
-      
-//      printf("eqsl upload result:%s\n",serverResponse.toStdString().c_str());
-    }
-
-
-    // delete request object instance on return to the event loop otherwise it is leaked
-    reply->deleteLater ();
-    m_in_progress = false;
-    next ();
-}
-
-void EQSL::work()
-{
-    if (m_in_progress || queue.isEmpty ()) return;
-    uploadTimer->stop ();
-    auto const item = queue.dequeue ();
 #if QT_VERSION < QT_VERSION_CHECK (5, 15, 0)
-      if (QNetworkAccessManager::Accessible != networkManager->networkAccessible ()) {
-        // try and recover network access for QNAM
-        networkManager->setNetworkAccessible (QNetworkAccessManager::Accessible);
-      }
+  if (QNetworkAccessManager::Accessible != manager->networkAccessible ()) {
+    // try and recover network access for QNAM
+    manager->setNetworkAccessible (QNetworkAccessManager::Accessible);
+  }
 #endif
-    m_in_progress = true;
-    QUrl url(EqslUrl);
-//    printf ("eqsl upload request:%s\n",myadif.toStdString().c_str());
-    QNetworkRequest request(url);
-    request.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
-    auto * form = new QHttpMultiPart {QHttpMultiPart::FormDataType};
-    request.setTransferTimeout (30000);   // una linea appesa non deve fermare la fila per sempre
-    form->append (formField ("EQSL_USER", item.username));
-    form->append (formField ("EQSL_PSWD", item.password));
-    QHttpPart adif;
-    adif.setHeader (QNetworkRequest::ContentDispositionHeader,
-                    QVariant {QStringLiteral ("form-data; name=\"Filename\"; filename=\"wsjtx.adi\"")});
-    adif.setHeader (QNetworkRequest::ContentTypeHeader, QVariant {QStringLiteral ("application/octet-stream")});
-    adif.setBody (item.adif.toUtf8 ());
-    form->append (adif);
-    reply = networkManager->post(request, form);
-    form->setParent (reply);
-//    printf ("sent\n");
+  QNetworkRequest request {url};
+  request.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
+  request.setTransferTimeout (30000);   // una linea appesa non deve fermare la fila per sempre
+  auto * form = new QHttpMultiPart {QHttpMultiPart::FormDataType};
+  form->append (formField ("EQSL_USER", user));
+  form->append (formField ("EQSL_PSWD", password));
+  QHttpPart file;
+  file.setHeader (QNetworkRequest::ContentDispositionHeader,
+                  QVariant {QStringLiteral ("form-data; name=\"Filename\"; filename=\"wsjtx.adi\"")});
+  file.setHeader (QNetworkRequest::ContentTypeHeader, QVariant {QStringLiteral ("application/octet-stream")});
+  file.setBody (adif.toUtf8 ());
+  form->append (file);
+  auto * reply = manager->post (request, form);
+  form->setParent (reply);
+  return reply;
 }
-

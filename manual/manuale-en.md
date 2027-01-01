@@ -5999,7 +5999,7 @@ The log is an **ADIF** file, as in WSJT-X. «Worked before» is read directly fr
   change. If the date is not valid it turns red and filters nothing.
 - The table: Date, Start, End, Callsign, Locator, Sent, Rcvd, Mode, Band, Freq kHz, Prop, Distance, Comment. Click on a
   heading to sort; **double click** on a row to edit it.
-- At the bottom: **Edit QSO**, **Add QSO manually**, **Delete selected**, **Default sort**, **Close**.
+- At the bottom: **Edit QSO**, **Add QSO manually**, **Delete selected**, **Default sort**, **Not sent** (since 1.19), **Close**.
 - Since 1.18.0 the table is sorted by **date and time together**, with the latest QSO at the top. A click on **Date**, **Start** or
   **End** sorts by date and time and does not mix the days. Only the view changes: the ADIF file stays as it is.
 
@@ -6093,7 +6093,7 @@ only that exact callsign.
 **Example.** You worked K1ABC three times, in FT8 on 20 and 15 m and in FT4 on 17 m. In the extract you see three rows,
 press **Copy** and paste them into the QSL manager's OQRS form.
 
-## Automatic upload to QRZ Logbook and Club Log
+## Automatic upload to QRZ Logbook, Club Log and eQSL
 
 ### What it is for
 
@@ -6140,6 +6140,28 @@ It is the same token of the **Club Log DXCC status**: if you already entered it 
 that token cannot send QSOs but e-mail, password and API key are there, NBMODES uses those. If Club Log asks to wait, the
 queue waits for the whole time it says.
 
+### eQSL
+
+**eQSL** is turned on in *Settings › Advanced*, box **eQSL.cc**, with user, password and, if you have more than one location, the
+**QTH**. From 1.19 (item 939) it uses the same queue as QRZ and Club Log: without network the QSOs wait and go by themselves, even
+after a restart. NBMODES reads the answer of eQSL:
+
+- a QSO already there counts as sent;
+- if eQSL refuses user, password or location, uploading stops and **only one** warning appears. The QSOs stay in the queue and go as
+  soon as you correct the box and press OK;
+- every QSO goes with the location (QTH) you had when you made it.
+
+From 1.19 (item 942) the **eQSL password** is kept in the **system keychain** (on Windows, Credential Manager) and no longer in clear in the
+settings file. It is the same one for automatic upload and for **Send selected QSOs to › eQSL**; every full profile has its own.
+
+- It is moved by itself at the first start, for all the profiles. NBMODES removes the password from the file only after reading it back from
+  the keychain. If the keychain does not work it stays in the file, as before, and NBMODES tries again the next day.
+- The same password is removed from the safety copies of the settings too: if you restore one, NBMODES finds it in the keychain. A
+  **different**, earlier password stays in the copies of the past days, which are deleted by themselves after 7 days of use.
+- To remove it completely empty the box in *Settings › Advanced* and press OK.
+- A full profile deleted and then taken back from a copy of the past days comes back without the password: type it again.
+- If you go back to a version before 1.19, or move the settings to another PC, you must type it again.
+
 ### LoTW by itself
 
 With **Send the QSOs to LoTW by itself (TQSL)** (item 797, off by default; also in *Settings › Log and LoTW*) new QSOs go to
@@ -6152,7 +6174,7 @@ LoTW by themselves:
   the queue stays still until you turn the item off and on, or until the next start;
 - the location is for one callsign only: QSOs made with another one (for example /P) are not sent, and the status bar says so;
 - if the certificate has a password TQSL asks for it every time: after 5 minutes without an answer NBMODES gives up and warns;
-- the QSOs that TQSL skips (already sent, or outside the dates of the certificate) are kept in `lotw-saltati.adi`.
+- the QSOs that TQSL skips (already sent, or outside the dates of the certificate) are kept in `lotw-saltati.adi` and are listed in **Not sent**.
 
 ### How the queue works
 
@@ -6164,10 +6186,33 @@ The rules come from **Club Log Universal Listener** by IK2JUB, rewritten:
   most one every 5 minutes;
 - without network, or with the service busy, the queue retries by itself with growing waits (10, 20, 40… seconds, then
   every 5 minutes);
-- a QSO that the service refuses for good goes into `uploads-rifiutati.adi`, next to the queue;
+- a QSO that the service refuses for good goes into `uploads-rifiutati.adi`, next to the queue, and is listed in **Not sent**;
 - at start-up the remaining queue starts again after 30 seconds, not while the program is opening.
 
 With **sub-profiles** every QSO is sent with its own callsign (STATION_CALLSIGN); see «Sub-profiles per callsign».
+
+### QSOs not sent
+
+In the log window the **Not sent** button (with the number), or **☰ Menu › QSOs not sent…**, opens the list of the QSOs refused by QRZ,
+Club Log or eQSL and of those skipped by TQSL, with the reason (item 941, from 1.19). Those set aside by earlier versions are there too.
+
+- **Send again** puts the chosen QSOs back in the queue. Nothing goes out by itself. The service must be on, otherwise NBMODES says so.
+- A QSO leaves the list when the service accepts it; if it is refused again it stays, with the new reason. TQSL skips in the same way the QSOs
+  already sent to LoTW and those outside the dates of the certificate: remove from the list those you know are on LoTW.
+- The list is the same for all the full profiles. If a QSO was made with another callsign NBMODES asks before sending it again.
+- **Remove from the list** removes it only from here: it stays in the log.
+- If the QSO is wrong, correct it in the log first: it is corrected in the list too.
+
+### QSO corrected in the log
+
+When you correct a QSO in the log window (item 940, from 1.19):
+
+- if it is still in an upload queue it is corrected there too, and the wrong version is not sent;
+- for the other services you have on, NBMODES asks once whether to send it again. The question does not block the program;
+- NBMODES deletes nothing online: remove the wrong version **by hand** on the site **before** answering Yes. On LoTW QSOs cannot be
+  removed: the wrong one simply stays unconfirmed.
+
+With **Fill in the missing US states…** there is one question for all the QSOs, and the suggested answer is No.
 
 ### Common mistakes
 

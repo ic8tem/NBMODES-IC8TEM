@@ -23080,6 +23080,42 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>محفوظ WAV فائلیں %1 GB جگہ لے رہی ہیں۔ %2 سے NBMODES %3 GB کے اندر رہنے کے لیے سب سے پرانی فائلیں حذف کرے گا۔ سب رکھنے کے لیے: ☰ › فائل › محفوظ کریں › محفوظ WAV فائلوں کے لیے زیادہ سے زیادہ جگہ › کوئی حد نہیں۔</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>%1 پر خودکار اپ لوڈ رک گیا: %2۔
+
+QSO قطار میں رہتے ہیں اور eQSL کی ترتیبات درست کرنے پر یا اگلی بار چلانے پر بھیجے جاتے ہیں۔</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>اپ لوڈ قطار میں بھی درست کیے گئے: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>درست کیا گیا QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>لاگ میں درست کیا گیا: %1۔
+
+دوبارہ %2 کو بھیجیں؟
+
+اگر غلط نسخہ پہلے سے آن لائن ہے تو پہلے اسے سائٹ پر ہاتھ سے حذف کریں: ورنہ وہ وہیں رہے گا، یا سائٹ درست نسخے کو نقل سمجھے گی۔</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>ان میں سے کچھ QSO %1 نے کیے تھے، لیکن اس وقت مقرر اکاؤنٹس %2 کے ہیں۔ پھر بھی بھیجیں؟</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31903,6 +31939,10 @@ PTT بذریعہ CAT جاتا ہے۔</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>اگر ٹوکن یا کلید گم ہو گئی ہے تو clublog.org پر نیا ٹوکن بنائیں اور اسے «Club Log ٹوکن…» میں لکھیں</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL نے لاگ ان مسترد کر دیا (%1)۔ ترتیبات، اعلیٰ، eQSL.cc میں صارف، پاس ورڈ اور QTH نام چیک کریں</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32371,6 +32411,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>خالی چھوڑے گئے: %1 (ایک سے زیادہ ریاستوں میں مربع)، %2 (کوئی لوکیٹر نہیں)۔</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>نہ بھیجے گئے QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>نہیں بھیجے گئے (%1)</translation>
     </message>
 </context>
 <context>
@@ -37510,6 +37558,10 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
     <message>
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>جب محفوظ WAV فائلیں اس سے زیادہ جگہ لیں تو سب سے پرانی حذف ہو جاتی ہیں۔ آپ کے اپنے ناموں والی فائلوں کو کبھی نہیں چھیڑا جاتا۔</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>وہ QSO جنہیں QRZ، Club Log، eQSL یا LoTW نے رد کیا، وجہ سمیت۔ آپ انہیں دوبارہ بھیج سکتے ہیں۔</translation>
     </message>
 </context>
 <context>
@@ -42879,6 +42931,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>استعمال شدہ اور پسندیدہ ریسیور</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>نہ بھیجے گئے QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>سروس</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>وجہ</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>دوبارہ بھیجیں</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>فہرست سے ہٹائیں</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>سروسز نے رد کیے یا TQSL نے چھوڑ دیے۔ جب تک آپ «دوبارہ بھیجیں» نہ دبائیں کچھ نہیں بھیجا جاتا؛ قبول ہونے پر QSO فہرست سے نکل جاتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>خودکار اپ لوڈ بند ہے، پہلے اسے چالو کریں: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>اس فہرست سے %1 QSO ہٹائیں؟ وہ لاگ میں رہیں گے۔</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL نے چھوڑ دیا: پہلے ہی بھیجا جا چکا، یا سرٹیفکیٹ کی تاریخوں سے باہر</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>قطار میں منتظر</translation>
     </message>
 </context>
 </TS>

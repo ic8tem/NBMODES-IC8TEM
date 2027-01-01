@@ -61,6 +61,8 @@
 #include "NbmNotifyPage.hpp"
 #include "NbmLogWindow.hpp"
 #include "NbmLogBatchUpload.hpp"
+#include "NbmLogUpload.hpp"
+#include "NbmLotwAuto.hpp"
 #include "NbmDefaults.hpp"
 #include "NbmNotifyColors.hpp"
 #include "NbmBandRules.hpp"
@@ -6632,6 +6634,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               if (!m_nbmBatchUpload)
                 {
                   m_nbmBatchUpload = new nbm::LogBatchUpload {&m_network_manager, m_settings, this};
+                  // voce 942: le stesse di Impostazioni › Avanzate e dell'invio automatico
+                  m_nbmBatchUpload->setEqsl ([this] {return qMakePair (m_config.eqsl_username ().trimmed (), m_config.eqsl_passwd ());},
+                                             [this] (QPair<QString, QString> const& login) {
+                      bool const safe = m_config.set_eqsl_login (login.first, login.second);
+                      if (m_nbmLogUpload) m_nbmLogUpload->refresh (nbm::LogUpload::Service::Eqsl, m_config.send_to_eqsl ());
+                      return safe;
+                    });
                   connect (m_nbmBatchUpload.data (), &nbm::LogBatchUpload::finished, this, [this] (QString t, bool ok, QString d) {
                       auto const line = tr ("Log upload %1: %2").arg (t, ok ? tr ("ok") + " — " + d : tr ("failed — %1").arg (d));
                       if (ok) showStatusMessage (line); else showStatusRefusal (line);
@@ -6658,8 +6667,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           h.usState = [this] (QString const& call, QString const& grid) {
               return nbm::sureUsState (QStringLiteral ("K"), nbm::usState (*m_logBook.countries (), call, grid));
             };
+          h.corrected = [this] (nbm::qsofix::Pairs const& pairs, bool group) {nbmQsosCorrected (pairs, group);};   // voce 940
+          h.notSentCount = [this] {return nbmNotSentCount ();};   // voce 941
+          h.notSent = [this] {nbmNotSentWindow ();};
           m_nbmLogWindow = new nbm::LogWindow {m_config.adif_log_file_path (), m_settings, h, this};
           m_nbmLogWindow->show ();
+          // la risposta di un servizio cambia il numero e l'elenco
+          if (m_nbmLogUpload) connect (m_nbmLogUpload.data (), &nbm::LogUpload::result, m_nbmLogWindow.data (), [this] {nbmNotSentRefresh ();});
+          if (m_nbmLotwAuto) connect (m_nbmLotwAuto.data (), &nbm::LotwAuto::result, m_nbmLogWindow.data (), [this] {nbmNotSentRefresh ();});
         });
       ui->menuFile->insertAction (ui->menuFile->actions ().value (1), logAct);
       addAction (logAct);

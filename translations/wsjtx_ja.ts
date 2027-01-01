@@ -24245,6 +24245,42 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>保存した WAV ファイルが %1 GB を使っています。%2 から、%3 GB 以内に収めるため NBMODES が古いものから削除します。すべて残すには: ☰ › ファイル › 保存 › 保存した WAV ファイルの最大容量 › 制限なし。</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>%1 への自動アップロードを停止しました: %2。
+
+QSO はキューに残り、eQSL の設定を直したとき、または次回起動時に送信されます。</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>アップロードキューでも修正しました: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>修正した QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>ログで修正しました: %1。
+
+%2 に再送信しますか？
+
+誤った版がすでにオンラインにある場合は、先にサイトで手動で削除してください。そうしないと残ったままになるか、正しい版が重複とみなされます。</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>これらの QSO の一部は %1 が行ったものですが、現在設定されているアカウントは %2 のものです。それでも送信しますか？</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33399,6 +33435,10 @@ PTT は CAT 経由です。</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>トークンやキーを失くした場合は、clublog.org で新しいトークンを作成し、«Club Log トークン…» に入力してください</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL がログインを拒否しました (%1)。設定、詳細、eQSL.cc でユーザー、パスワード、QTH ニックネームを確認してください</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -33875,6 +33915,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>空欄のまま: %1(複数の州にまたがるグリッド)、%2(ロケーターなし)。</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>未送信の QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>未送信 (%1)</translation>
     </message>
 </context>
 <context>
@@ -42123,6 +42171,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>保存した WAV ファイルがこの容量を超えると、古いものから削除されます。自分で名前を付けたファイルには決して触れません。</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QRZ、Club Log、eQSL、LoTW に拒否された QSO と、その理由です。再送信できます。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -44310,6 +44362,49 @@ NBMODES は今すぐ終了します。もう一度開くと、この設定にな
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>使用した受信機とお気に入り</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>未送信の QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>サービス</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>理由</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>再送信</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>一覧から削除</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>サービスに拒否されたか、TQSL がスキップした QSO です。「再送信」を押すまで何も送信されません。受け付けられた QSO は一覧から消えます。</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>自動アップロードがオフです。先にオンにしてください: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>この一覧から %1 件の QSO を削除しますか？ログには残ります。</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL がスキップ: 送信済み、または証明書の有効期間外</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>キューで待機中</translation>
     </message>
 </context>
 </TS>

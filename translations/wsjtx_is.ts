@@ -23080,6 +23080,42 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>Vistuðu WAV-skrárnar taka %1 GB. Frá %2 eyðir NBMODES þeim elstu til að haldast innan %3 GB. Til að halda þeim öllum: ☰ › Skrá › Vista › Hámarkspláss fyrir vistaðar WAV-skrár › Engin mörk.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Sjálfvirk sending til %1 stöðvuð: %2.
+
+QSO bíða í röðinni og eru send þegar þú lagar eQSL-stillingarnar eða við næstu ræsingu.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Einnig leiðrétt í sendingarröðinni: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Leiðrétt QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Leiðrétt í dagbókinni: %1.
+
+Senda aftur til %2?
+
+Ef ranga útgáfan er þegar á netinu skaltu fyrst eyða henni handvirkt á vefnum: annars verður hún þar áfram eða vefurinn telur þá réttu tvítekna.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Sum þessara QSO voru gerð af %1, en reikningarnir sem eru stilltir núna tilheyra %2. Senda þau samt?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31903,6 +31939,10 @@ PTT fer í gegnum CAT.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Ef þú hefur týnt tákninu eða lyklinum skaltu búa til nýtt á clublog.org og slá það inn í «Club Log tóki…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL hafnaði innskráningu (%1). Athugaðu notanda, lykilorð og QTH-heiti í Stillingar, Ítarlegt, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32371,6 +32411,14 @@ Ríki sem eru þegar í logginu breytast ekki. Afrit af logginu er geymt.</trans
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Skilið eftir autt: %1 (reitur í fleiri en einu ríki), %2 (enginn lokator).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Ósend QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Ósend (%1)</translation>
     </message>
 </context>
 <context>
@@ -37510,6 +37558,10 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>Þegar vistaðar WAV-skrár taka meira pláss en þetta er þeim elstu eytt. Aldrei er átt við skrár með þínum eigin nöfnum.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO sem QRZ, Club Log, eQSL eða LoTW höfnuðu, ásamt ástæðu. Þú getur sent þau aftur.</translation>
     </message>
 </context>
 <context>
@@ -42879,6 +42931,49 @@ Flytja hana inn: QSO-in eru afrituð einu sinni í NBMODES loggið, án tvítekn
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Notuð viðtæki og uppáhald</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Ósend QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Þjónusta</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Ástæða</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Senda aftur</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Fjarlægja af listanum</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Hafnað af þjónustunum eða sleppt af TQSL. Ekkert er sent fyrr en þú ýtir á «Senda aftur»; QSO fer af listanum þegar það er samþykkt.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Sjálfvirk upphleðsla er óvirk, kveiktu fyrst á henni: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Fjarlægja %1 QSO af þessum lista? Þau verða áfram í dagbókinni.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL sleppti: þegar sent eða utan gildistíma skírteinisins</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Bíður í röðinni</translation>
     </message>
 </context>
 </TS>

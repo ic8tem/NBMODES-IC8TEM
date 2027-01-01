@@ -23403,6 +23403,42 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>A mentett WAV fájlok %1 GB helyet foglalnak. Ettől a naptól: %2 az NBMODES törli a legrégebbieket, hogy %3 GB-on belül maradjon. Az összes megtartásához: ☰ › Fájl › Mentés › A mentett WAV fájlok legnagyobb helye › Nincs korlát.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Az automatikus feltöltés ide: %1 leállt: %2.
+
+A QSO-k a sorban maradnak, és az eQSL-beállítások javításakor vagy a következő indításkor mennek el.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>A feltöltési sorban is javítva: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Javított QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Javítva a naplóban: %1.
+
+Elküldi újra ide: %2?
+
+Ha a hibás változat már fent van, előbb törölje kézzel a webhelyen: különben ott marad, vagy a webhely a helyeset ismétlődésnek veszi.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>E QSO-k közül néhányat %1 készített, de a most beállított fiókok %2 fiókjai. Mégis elküldi őket?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32400,6 +32436,10 @@ A PTT a CAT-on keresztül megy.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Ha elveszett a token vagy a kulcs, hozz létre új tokent a clublog.org oldalon, és írd be itt: «Club Log token…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>Az eQSL elutasította a bejelentkezést (%1). Ellenőrizze a felhasználót, a jelszót és a QTH nevét: Beállítások, Speciális, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32876,6 +32916,14 @@ A naplóban már szereplő államok nem változnak. A naplóról másolat kész�
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Üresen maradt: %1 (több államba eső négyzet), %2 (nincs lokátor).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>El nem küldött QSO-k…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>El nem küldött (%1)</translation>
     </message>
 </context>
 <context>
@@ -41124,6 +41172,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>Ha a mentett WAV fájlok ennél több helyet foglalnak, a legrégebbiek törlődnek. A saját nevű fájlokhoz soha nem nyúl.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>A QRZ, a Club Log, az eQSL vagy a LoTW által elutasított QSO-k az okkal együtt. Újra elküldheti őket.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43311,6 +43363,49 @@ Az NBMODES most bezárul: nyissa meg újra, és ott lesznek. A jelenlegi beáll�
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Használt és kedvenc vevők</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>El nem küldött QSO-k</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Szolgáltatás</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Ok</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Küldés újra</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Eltávolítás a listáról</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>A szolgáltatások elutasították, vagy a TQSL kihagyta. Semmi sem megy ki, amíg meg nem nyomja a «Küldés újra» gombot; a QSO elfogadáskor lekerül a listáról.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Az automatikus feltöltés ki van kapcsolva, előbb kapcsolja be: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Eltávolít %1 QSO-t erről a listáról? A naplóban megmaradnak.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>A TQSL kihagyta: már elküldve, vagy a tanúsítvány dátumain kívül esik</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Várakozik a sorban</translation>
     </message>
 </context>
 </TS>

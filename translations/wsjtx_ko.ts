@@ -23077,6 +23077,42 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>저장된 WAV 파일이 %1 GB를 차지합니다. %2부터 NBMODES가 %3 GB 이내로 유지하기 위해 가장 오래된 파일을 삭제합니다. 모두 보관하려면: ☰ › 파일 › 저장 › 저장된 WAV 파일의 최대 공간 › 제한 없음.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>%1 자동 업로드가 중지되었습니다: %2.
+
+QSO는 대기열에 남아 있으며 eQSL 설정을 고치거나 다음에 시작할 때 전송됩니다.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>업로드 대기열에서도 수정됨: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>수정된 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>로그에서 수정됨: %1.
+
+%2(으)로 다시 보낼까요?
+
+잘못된 버전이 이미 온라인에 있으면 먼저 사이트에서 직접 삭제하십시오. 그렇지 않으면 그대로 남거나 사이트가 올바른 것을 중복으로 처리합니다.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>이 QSO 중 일부는 %1 호출부호로 이루어졌지만 현재 설정된 계정은 %2의 것입니다. 그래도 보낼까요?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31900,6 +31936,10 @@ PTT는 CAT를 통해 처리됩니다.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>토큰이나 키를 잃어버렸다면 clublog.org에서 새 토큰을 만들어 «Club Log 토큰…»에 입력하세요</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL이 로그인을 거부했습니다 (%1). 설정, 고급, eQSL.cc에서 사용자, 비밀번호, QTH 별칭을 확인하십시오</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32368,6 +32408,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>비워 둠: %1(여러 주에 걸친 그리드), %2(로케이터 없음).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>전송되지 않은 QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>미전송 (%1)</translation>
     </message>
 </context>
 <context>
@@ -37504,6 +37552,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>저장된 WAV 파일이 이보다 많은 공간을 차지하면 가장 오래된 것부터 삭제됩니다. 직접 이름을 붙인 파일은 절대 건드리지 않습니다.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QRZ, Club Log, eQSL 또는 LoTW에서 거부한 QSO와 그 이유입니다. 다시 보낼 수 있습니다.</translation>
     </message>
 </context>
 <context>
@@ -42797,6 +42849,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>사용한 수신기 및 즐겨찾기</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>전송되지 않은 QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>서비스</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>이유</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>다시 보내기</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>목록에서 제거</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>서비스에서 거부했거나 TQSL이 건너뛴 항목입니다. «다시 보내기»를 누르기 전에는 아무것도 전송되지 않으며, 수락된 QSO는 목록에서 빠집니다.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>자동 업로드가 꺼져 있습니다. 먼저 켜십시오: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>이 목록에서 QSO %1개를 제거할까요? 로그에는 남습니다.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL이 건너뜀: 이미 전송되었거나 인증서 날짜 범위를 벗어남</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>대기열에서 대기 중</translation>
     </message>
 </context>
 </TS>

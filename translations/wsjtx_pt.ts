@@ -23205,6 +23205,42 @@ Enquanto o ficheiro não voltar, a descodificação não arranca.</translation>
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>Os WAV guardados ocupam %1 GB. A partir de %2 o NBMODES apagará os mais antigos para não passar de %3 GB. Para os manter todos: ☰ › Ficheiro › Guardar › Espaço máximo para os WAV guardados › Sem limite.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Envio automático para %1 parado: %2.
+
+Os QSO ficam na fila e são enviados quando corrigir as definições do eQSL ou no próximo arranque.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Corrigidos também na fila de envio: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO corrigido</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Corrigido no log: %1.
+
+Enviar de novo para %2?
+
+Se a versão errada já estiver online, apague-a primeiro à mão no site: caso contrário fica lá, ou o site toma a correta por um duplicado.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Alguns destes QSO foram feitos por %1, mas as contas definidas agora são as de %2. Enviá-los mesmo assim?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32290,6 +32326,10 @@ O PTT passa pelo CAT.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Se perdeu o token ou a chave, crie um token novo em clublog.org e introduza-o em «Token do Club Log…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>O eQSL recusou o acesso (%1). Verifique utilizador, palavra-passe e nome do QTH em Definições, Avançado, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32766,6 +32806,14 @@ Os estados já no log não mudam. É guardada uma cópia do log.</translation>
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Deixados vazios: %1 (quadrícula em mais de um estado), %2 (sem locator).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO não enviados…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Não enviados (%1)</translation>
     </message>
 </context>
 <context>
@@ -41019,6 +41067,10 @@ O meu sufixo = %O   Sufixo dele = %H   Número separador + o meu sufixo = %SO   
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>Quando os WAV guardados ocupam mais do que isto, os mais antigos são apagados. Os ficheiros com nomes seus nunca são tocados.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>Os QSO recusados por QRZ, Club Log, eQSL ou LoTW, com o motivo. Pode enviá-los de novo.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43206,6 +43258,49 @@ O NBMODES fecha agora: abra-o de novo e irá encontrá-las. As definições atua
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Recetores usados e favoritos</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO não enviados</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Serviço</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Motivo</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Enviar de novo</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Retirar da lista</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Recusados pelos serviços ou ignorados pelo TQSL. Nada é enviado até premir «Enviar de novo»; um QSO sai da lista quando é aceite.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>O envio automático está desligado, ligue-o primeiro: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Retirar %1 QSO desta lista? Permanecem no log.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Ignorado pelo TQSL: já enviado ou fora das datas do certificado</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>A aguardar na fila</translation>
     </message>
 </context>
 </TS>

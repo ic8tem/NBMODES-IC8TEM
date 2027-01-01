@@ -17,6 +17,7 @@
 #include <QString>
 #include <QStringList>
 #include "Network/Cloudlog.hpp"
+#include "widgets/NbmQsoFix.hpp"
 
 class QTimer;
 class CloudlogConfiguration;
@@ -100,7 +101,11 @@ namespace nbm
              QString const& queueFile, QObject * parent = nullptr);
 
       void submit (QByteArray const& adif);
+      // voce 940: gli stessi QSO di nuovo, lo chiede l'operatore; quelli che aspettano gia' no
+      void resend (QStringList const& records);
       void pump ();
+      // voce 940: QSO corretti nel log: quelli in coda si correggono li'; torna le loro chiavi
+      QSet<QString> correct (qsofix::Fixes const& fixes);
       int pending () const {return records_.size ();}
 
       // ok, messaggio gia' senza chiave, QSO ancora in coda
@@ -109,6 +114,7 @@ namespace nbm
     private:
       void finished (Cloudlog::UploadResult const& result);
       void scheduleRetry ();
+      void save ();
 
       Cloudlog * cloudlog_;
       CloudlogConfiguration const * config_;
@@ -116,6 +122,7 @@ namespace nbm
       QString file_;
       QStringList records_;
       bool busy_ {false};
+      qsofix::Flight flight_;    // voce 940: il QSO in viaggio e la sua correzione arrivata intanto
       qint64 busySinceMs_ {0};   // se la risposta non arriva entro 2 minuti la coda riparte comunque
       int retries_ {0};
       int oddTries_ {0};   // risposte 2xx strane per il QSO in testa

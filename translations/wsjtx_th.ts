@@ -23077,6 +23077,42 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>ไฟล์ WAV ที่บันทึกไว้ใช้พื้นที่ %1 GB ตั้งแต่ %2 NBMODES จะลบไฟล์เก่าที่สุดเพื่อให้อยู่ภายใน %3 GB หากต้องการเก็บไว้ทั้งหมด: ☰ › ไฟล์ › บันทึก › พื้นที่สูงสุดสำหรับไฟล์ WAV ที่บันทึกไว้ › ไม่จำกัด</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>หยุดการอัปโหลดอัตโนมัติไปยัง %1: %2
+
+QSO ยังอยู่ในคิวและจะถูกส่งเมื่อคุณแก้การตั้งค่า eQSL หรือเมื่อเริ่มโปรแกรมครั้งถัดไป</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>แก้ไขในคิวอัปโหลดด้วย: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO ที่แก้ไขแล้ว</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>แก้ไขในล็อกแล้ว: %1
+
+ส่งอีกครั้งไปยัง %2 หรือไม่?
+
+หากฉบับที่ผิดออนไลน์อยู่แล้ว ให้ลบด้วยตนเองบนเว็บไซต์ก่อน มิฉะนั้นจะยังอยู่ที่นั่น หรือเว็บไซต์จะถือว่าฉบับที่ถูกเป็นรายการซ้ำ</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>QSO บางรายการทำโดย %1 แต่บัญชีที่ตั้งไว้ตอนนี้เป็นของ %2 ต้องการส่งต่อไปหรือไม่?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31900,6 +31936,10 @@ PTT ผ่าน CAT</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>หากโทเค็นหรือคีย์หาย ให้สร้างโทเค็นใหม่ที่ clublog.org แล้วใส่ใน «โทเค็น Club Log…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL ปฏิเสธการเข้าสู่ระบบ (%1) ตรวจสอบผู้ใช้ รหัสผ่าน และชื่อ QTH ในการตั้งค่า, ขั้นสูง, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32368,6 +32408,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>เว้นว่างไว้: %1 (กริดคร่อมหลายรัฐ), %2 (ไม่มีโลเคเตอร์)</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO ที่ยังไม่ได้ส่ง…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>ยังไม่ได้ส่ง (%1)</translation>
     </message>
 </context>
 <context>
@@ -37504,6 +37552,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>เมื่อไฟล์ WAV ที่บันทึกไว้ใช้พื้นที่มากกว่านี้ ไฟล์เก่าที่สุดจะถูกลบ ไฟล์ที่คุณตั้งชื่อเองจะไม่ถูกแตะต้อง</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO ที่ QRZ, Club Log, eQSL หรือ LoTW ปฏิเสธ พร้อมสาเหตุ คุณสามารถส่งอีกครั้งได้</translation>
     </message>
 </context>
 <context>
@@ -42872,6 +42924,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>ตัวรับที่เคยใช้และรายการโปรด</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO ที่ยังไม่ได้ส่ง</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>บริการ</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>สาเหตุ</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>ส่งอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>นำออกจากรายการ</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>ถูกบริการปฏิเสธ หรือถูก TQSL ข้าม จะไม่มีการส่งใด ๆ จนกว่าคุณจะกด «ส่งอีกครั้ง» และ QSO จะออกจากรายการเมื่อได้รับการยอมรับ</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>การอัปโหลดอัตโนมัติปิดอยู่ กรุณาเปิดก่อน: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>นำ %1 QSO ออกจากรายการนี้หรือไม่? QSO จะยังอยู่ในล็อก</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL ข้าม: ส่งไปแล้ว หรืออยู่นอกช่วงวันที่ของใบรับรอง</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>รออยู่ในคิว</translation>
     </message>
 </context>
 </TS>

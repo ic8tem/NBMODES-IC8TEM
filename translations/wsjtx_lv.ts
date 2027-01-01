@@ -23084,6 +23084,42 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
         <translation>Saglabātie WAV faili aizņem %1 GB. No %2 NBMODES dzēsīs vecākos, lai nepārsniegtu %3 GB. Lai paturētu visus: ☰ › Fails › Saglabāt › Maksimālā vieta saglabātajiem WAV failiem › Bez ierobežojuma.</translation>
     </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Automātiskā augšupielāde uz %1 apturēta: %2.
+
+QSO paliek rindā un tiek nosūtīti, kad izlabojat eQSL iestatījumus vai nākamajā palaišanā.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Izlabots arī augšupielādes rindā: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Izlabots QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Izlabots žurnālā: %1.
+
+Sūtīt vēlreiz uz %2?
+
+Ja kļūdainā versija jau ir tiešsaistē, vispirms izdzēsiet to vietnē ar roku: citādi tā tur paliks vai vietne pareizo uzskatīs par dublikātu.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Dažus no šiem QSO veica %1, bet tagad iestatītie konti pieder %2. Vai tomēr nosūtīt?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31951,6 +31987,10 @@ PTT notiek caur CAT.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Ja esi pazaudējis marķieri vai atslēgu, izveido jaunu marķieri clublog.org un ievadi to sadaļā «Club Log pilnvara…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL noraidīja pieteikšanos (%1). Pārbaudiet lietotāju, paroli un QTH nosaukumu: Iestatījumi, Papildu, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32427,6 +32467,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
     <message>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Atstāti tukši: %1 (kvadrāts vairākos štatos), %2 (bez lokatora).</translation>
+    </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Nenosūtītie QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Nenosūtīti (%1)</translation>
     </message>
 </context>
 <context>
@@ -40684,6 +40732,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
         <translation>Kad saglabātie WAV faili aizņem vairāk vietas, vecākie tiek dzēsti. Failus ar jūsu pašu nosaukumiem nekad neaiztiek.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO, kurus noraidīja QRZ, Club Log, eQSL vai LoTW, ar iemeslu. Varat tos sūtīt vēlreiz.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42871,6 +42923,49 @@ NBMODES tagad tiks aizvērts: atveriet to vēlreiz, un tie būs atpakaļ. Pašre
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Lietotie un iecienītie uztvērēji</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Nenosūtītie QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Pakalpojums</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Iemesls</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Sūtīt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Noņemt no saraksta</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Pakalpojumi noraidīja vai TQSL izlaida. Nekas netiek sūtīts, kamēr nenospiežat «Sūtīt vēlreiz»; QSO pazūd no saraksta, kad tas ir pieņemts.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automātiskā augšupielāde ir izslēgta, vispirms ieslēdziet to: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Vai noņemt %1 QSO no šī saraksta? Tie paliek žurnālā.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL izlaida: jau nosūtīts vai ārpus sertifikāta datumiem</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Gaida rindā</translation>
     </message>
 </context>
 </TS>
