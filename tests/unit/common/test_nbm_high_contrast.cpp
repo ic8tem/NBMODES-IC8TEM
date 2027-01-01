@@ -4,6 +4,8 @@
 // su qualunque colore scelto dall'operatore
 #include <QtTest>
 #include <QApplication>
+#include <QDir>
+#include <QFile>
 #include <QPushButton>
 
 #include "widgets/NbmContrast.hpp"
@@ -75,6 +77,45 @@ private Q_SLOTS:
         return b.sizeHint ();
       };
     for (bool on : {true, false}) QCOMPARE (size (theme, on), size (QStringLiteral ("Chiaro"), on));
+  }
+
+  // foto della 1.19 (1/1/2027): in ogni tema le righe alterne delle tabelle si leggono (erano bianche su bianco)
+  void alternateRows ()
+  {
+    for (auto const& t : nbm::themeNames ())
+      {
+        auto const alt = nbm::themeColor (t, QStringLiteral ("alt"));
+        if (nbm::themeStyleSheet (t).isEmpty ()) {QVERIFY (alt.isEmpty ()); continue;}
+        QVERIFY2 (nbm::contrastRatio (QColor {nbm::themeColor (t, QStringLiteral ("fore"))}, QColor {alt}) >= 7, qPrintable (t));
+        QVERIFY2 (nbm::themeStyleSheet (t).contains (QStringLiteral ("alternate-background-color: ") + alt), qPrintable (t));
+      }
+  }
+
+  // le finestre a parte che non sono QDialog chiedono lo sfondo del tema
+  void everyWindowHasTheThemeBackground ()
+  {
+    QDir const dir {QStringLiteral (NBM_SOURCE_DIR "/widgets")};
+    int found = 0;
+    for (auto const& name : dir.entryList ({QStringLiteral ("Nbm*.cpp")}, QDir::Files))
+      {
+        QFile f {dir.filePath (name)};
+        QVERIFY (f.open (QIODevice::ReadOnly));
+        auto const text = QString::fromUtf8 (f.readAll ());
+        if (!text.contains (QLatin1String (": QWidget {parent, Qt::Window}")) && !text.contains (QLatin1String (": QWidget {parent, Qt::Tool}"))) continue;
+        if (name == QLatin1String ("NbmQo100View.cpp")) continue;   // ha i suoi colori, sempre scuri
+        ++found;
+        QVERIFY2 (text.contains (QLatin1String ("setProperty (\"nbmWindow\", true)")) && text.contains (QLatin1String ("WA_StyledBackground")), qPrintable (name));
+      }
+    QVERIFY (found >= 5);
+  }
+
+  void linksFollowTheTheme ()
+  {
+    auto const html = QStringLiteral ("<a href=\"x\">y</a>");
+    nbm::applyThemeTo ({}, QStringLiteral ("Notte"));
+    QVERIFY (nbm::themeLinks (html).contains (nbm::themeColor (QStringLiteral ("Notte"), QStringLiteral ("accent"))));
+    nbm::applyThemeTo ({}, QStringLiteral ("Chiaro"));
+    QCOMPARE (nbm::themeLinks (html), html);
   }
 
   void rowTextAlwaysReadable ()

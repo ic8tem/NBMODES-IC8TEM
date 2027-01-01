@@ -17,6 +17,8 @@ namespace nbm
     , settings_ {settings}
   {
     setObjectName (QStringLiteral ("nbmLiveCqWindow"));
+    setProperty ("nbmWindow", true);   // foto della 1.19 (1/1/2027): sfondo del tema, se no nei temi scuri restava chiara
+    setAttribute (Qt::WA_StyledBackground);
     setAttribute (Qt::WA_DeleteOnClose);
     setWindowTitle (QStringLiteral ("LiveCQ (N6NU)"));
     auto * v = new QVBoxLayout {this};

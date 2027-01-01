@@ -1115,9 +1115,7 @@ namespace
   // tema; nei temi chiari e in «WSJT-X classico» non cambia niente. Non per il riquadro rosso: ha sempre il fondo chiaro
   QString nbmThemeLinks (QString html, QString const& theme)
   {
-    if (nbm::isDarkTheme (theme))
-      html.replace (QStringLiteral ("<a href="), QStringLiteral ("<a style=\"color:%1\" href=").arg (nbm::themeColor (theme, "accent")));
-    return html;
+    return nbm::themeLinks (html, theme);
   }
 
   // il carattere a spaziatura fissa solo per le righe; il messaggio va a capo col carattere del titolo
@@ -21225,11 +21223,11 @@ void MainWindow::nbmSdrDialog ()
   c2->addWidget (ch2m);
   c2->addStretch ();
   form->addRow (tr ("Dual listening"), c2);
-  auto * note = new QLabel {tr ("SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel "
+  auto * note = new QLabel {nbm::themeLinks (tr ("SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel "
                                 "(separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) "
                                 "and ExtIO DLLs are not included: install them from "
                                 "<a href=\"https://www.sdrplay.com/api/\">sdrplay.com</a> and from the makers' sites. "
-                                "Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.")};
+                                "Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz."))};
   note->setWordWrap (true);
   note->setOpenExternalLinks (true);
   form->addRow (note);

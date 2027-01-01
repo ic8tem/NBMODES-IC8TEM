@@ -43,6 +43,8 @@ namespace nbm
     , settings_ {settings}
   {
     setObjectName (QStringLiteral ("nbmTelnetWindow"));
+    setProperty ("nbmWindow", true);   // foto della 1.19 (1/1/2027): sfondo del tema, se no nei temi scuri restava chiara
+    setAttribute (Qt::WA_StyledBackground);
     setAttribute (Qt::WA_DeleteOnClose);
     setWindowTitle (tr ("Telnet cluster"));
     auto * v = new QVBoxLayout {this};

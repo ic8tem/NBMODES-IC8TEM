@@ -328,6 +328,7 @@ namespace nbm
       {
         auto const w = drafts_.take (int (u));
         edit_->setText (w.text);
+        edit_->setCursorPosition (0);
         modeBox_->setCurrentText (w.mode);
         if (u == wide::Use::Vhf) uses_->setLoHz (w.loHz);
       }
@@ -571,6 +572,7 @@ namespace nbm
           }
       }
     edit_->setText (wide::formatDials (d, explicit_));
+    edit_->setCursorPosition (0);   // l'elenco si vede dall'inizio
     modeBox_->setCurrentText (mode_);
     jobs_.clear ();
     skipped_ = 0;

@@ -1689,6 +1689,7 @@ set_tests_properties (test_nbm_choice_pill PROPERTIES ENVIRONMENT "${_nbm_jtdx_e
 add_executable (test_nbm_high_contrast test_nbm_high_contrast.cpp)
 target_include_directories (test_nbm_high_contrast PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_high_contrast wsjt_qt Qt5::Widgets Qt5::Test)
+target_compile_definitions (test_nbm_high_contrast PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 set_target_properties (test_nbm_high_contrast PROPERTIES AUTOMOC ON)
 add_test (NAME test_nbm_high_contrast COMMAND test_nbm_high_contrast)
 set_tests_properties (test_nbm_high_contrast PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 60)

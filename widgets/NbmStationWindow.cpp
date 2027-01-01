@@ -47,6 +47,8 @@ namespace nbm
     , timer_ {new QTimer {this}}
   {
     setObjectName (QStringLiteral ("nbmStationWindow"));
+    setProperty ("nbmWindow", true);   // foto della 1.19 (1/1/2027): sfondo del tema, se no nei temi scuri restava chiara
+    setAttribute (Qt::WA_StyledBackground);
     setWindowTitle (tr ("Station"));
     timer_->setInterval (1000);
     connect (timer_, &QTimer::timeout, this, &StationWindow::refresh);

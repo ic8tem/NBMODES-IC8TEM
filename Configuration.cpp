@@ -4982,6 +4982,9 @@ void Configuration::impl::initialize_models ()
   }
   ui_->check_SWR_check_box->setChecked (check_SWR_);
   update_PWR_and_SWR_control_availability ();
+  // foto della 1.19 (1/1/2027): coi temi il fondo lo da' il tema (NbmTheme), qui restava bianco; in «WSJT-X classico» come sempre
+  if (!nbm::themeStyleSheet (settings_->value ("NBM/Theme", nbm::defaultThemeName ()).toString ()).isEmpty ())
+    for (auto * l : {ui_->save_path_display_label, ui_->azel_path_display_label}) l->setStyleSheet ({});
   ui_->save_path_display_label->setText (save_directory_.absolutePath ());
   ui_->azel_path_display_label->setText (azel_directory_.absolutePath ());
   ui_->CW_id_after_73_check_box->setChecked (id_after_73_);

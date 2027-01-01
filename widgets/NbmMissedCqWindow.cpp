@@ -23,6 +23,8 @@ namespace nbm
     , timer_ {new QTimer {this}}
   {
     setObjectName (QStringLiteral ("nbmMissedCqWindow"));
+    setProperty ("nbmWindow", true);   // foto della 1.19 (1/1/2027): sfondo del tema, se no nei temi scuri restava chiara
+    setAttribute (Qt::WA_StyledBackground);
     setWindowTitle (tr ("Missed CQs"));
     resize (440, 360);
     auto * v = new QVBoxLayout {this};

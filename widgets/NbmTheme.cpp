@@ -42,6 +42,9 @@ namespace
         auto const i = kv.indexOf (':');
         if (i > 0) v.insert (kv.left (i), kv.mid (i + 1));
       }
+    // IC8TEM-Claude (1/1/2027, foto della 1.19): righe alterne delle tabelle. Senza, Qt metteva il suo grigio chiaro anche nei temi
+    // scuri: nell'elenco delle frequenze una riga su due era bianca su bianco
+    if (!v.isEmpty ()) v.insert ("alt", QColor {v.value ("panel")}.lightness () < 128 ? v.value ("head") : QStringLiteral ("#F5F5F5"));
     return v;
   }
 
@@ -65,6 +68,8 @@ QGroupBox::title { subcontrol-origin: margin; left: 8px; padding: 0 4px; color: 
 QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox, QDateTimeEdit, QTextEdit, QPlainTextEdit, QTextBrowser, QListView, QTreeView, QTableView {
   background-color: @panel@; color: @fore@; border: 1px solid @pillborder@; border-radius: 4px;
   selection-background-color: @accent@; selection-color: @accentfore@; }
+QListView, QTreeView, QTableView { alternate-background-color: @alt@; }
+QLabel#save_path_display_label, QLabel#azel_path_display_label { background-color: @panel@; border: 1px solid @pillborder@; border-radius: 4px; padding: 0 4px; }
 QComboBox QAbstractItemView { background-color: @panel@; color: @fore@; }
 QHeaderView { background-color: @head@; }
 QHeaderView::section { background-color: @head@; color: @fore2@; border: 0; border-right: 1px solid @border@; padding: 3px 6px; }
@@ -352,6 +357,14 @@ namespace nbm
     return QColor {vars (name).value ("back")}.lightness () < 128;
   }
 
+  QString themeLinks (QString html, QString const& name)
+  {
+    auto const theme = name.isEmpty () && qApp ? qApp->property ("nbmTheme").toString () : name;
+    if (isDarkTheme (theme))
+      html.replace (QStringLiteral ("<a href="), QStringLiteral ("<a style=\"color:%1\" href=").arg (themeColor (theme, "accent")));
+    return html;
+  }
+
   bool isHighContrastTheme (QString const& name)
   {
     return name.startsWith (QLatin1String {"Alto contrasto"}) && themes ().contains (name);
@@ -428,6 +441,7 @@ QMainWindow QToolButton[popupMode="2"] { padding-right: 16px; }
         auto const e = base.indexOf (kEnd, b);
         base.remove (b, (e < 0 ? base.size () : e + int (qstrlen (kEnd))) - b);
       }
+    if (qApp) qApp->setProperty ("nbmTheme", name);   // per themeLinks
     auto const qss = themeStyleSheet (name);
     if (qss.isEmpty ()) return base;
     return base + '\n' + kBegin + qss + kEnd;

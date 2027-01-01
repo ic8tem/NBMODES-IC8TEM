@@ -471,6 +471,8 @@ void MainWindow::nbmWhoHearsMeWindow ()
       auto * table = new QTableWidget {0, 5, m_nbmWhoWin};
       table->setObjectName ("nbmWhoTable");
       table->setHorizontalHeaderLabels ({tr ("Country"), tr ("Stations"), tr ("Max distance"), tr ("Mean SNR"), tr ("Azimuth")});
+      for (int c = 0; c < table->columnCount (); ++c)   // «Distanza massima» non ci stava
+        table->setColumnWidth (c, qMax (table->columnWidth (c), table->fontMetrics ().horizontalAdvance (table->horizontalHeaderItem (c)->text ()) + 24));
       table->horizontalHeader ()->setStretchLastSection (true);
       table->setEditTriggers (QAbstractItemView::NoEditTriggers);
       v->addWidget (bandBox);
