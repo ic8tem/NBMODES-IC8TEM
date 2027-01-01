@@ -992,7 +992,6 @@ namespace nbm
         fskPartial_->setObjectName ("nbmPingToggle");
         fskPartial_->setCheckable (true);
         fskPartial_->setChecked (true);
-        fskPartial_->setMinimumWidth (QFontMetrics {fskPartial_->font ()}.horizontalAdvance (fskPartial_->text ()) + 24);
         fskPartial_->setToolTip (tr ("FSK441: short pings (up to 120 ms) also show the piece of message they carry, "
                                      "instead of being discarded"));
         fh->addWidget (l);
@@ -1034,7 +1033,6 @@ namespace nbm
         fskNoClicks_ = new BoldToggle {tr ("No clicks"), fskBox_};
         fskNoClicks_->setObjectName ("nbmPingToggle");
         fskNoClicks_->setCheckable (true);
-        fskNoClicks_->setMinimumWidth (QFontMetrics {fskNoClicks_->font ()}.horizontalAdvance (fskNoClicks_->text ()) + 24);
         fskNoClicks_->setToolTip (tr ("FSK441: pings shorter than about 25 ms with the same energy over the whole band and "
                                       "without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before "
                                       "decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is "
