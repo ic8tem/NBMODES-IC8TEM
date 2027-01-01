@@ -3329,6 +3329,7 @@ private:
   QPointer<QDialog> m_nbmExitAtEndWindow;
   bool    m_nbmSequenceStop=false;   // lo stop in corso e' la fine del QSO, non un gesto dell'operatore
   QStringList nbmOpenQsoCalls () const;
+  bool    nbmExitAtEndAllows (QString const& call) const;
   void    nbmExitAtEndArm (bool extract);
   void    nbmExitAtEndDrop (char const * why);
   void    nbmExitAtEndTick ();

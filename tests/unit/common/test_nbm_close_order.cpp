@@ -226,7 +226,14 @@ private Q_SLOTS:
              .contains (QStringLiteral ("origin == TxControlOrigin::Local && wasAuto && m_nbmExitAtEnd.waiting ()) nbmExitAtEndDrop (")));
     // in attesa non si comincia con nessuno di nuovo: coda della Fox, Multi Answer, Caccia
     QVERIFY (main.contains (QStringLiteral ("while(!m_nbmExitAtEnd.waiting () && !m_houndQueue.isEmpty())")));
-    QCOMPARE (source ("widgets/mainwindow_multianswer.cpp").count (QStringLiteral ("!m_nbmExitAtEnd.waiting ()")), 3);
+    auto const ma = source ("widgets/mainwindow_multianswer.cpp");
+    QCOMPARE (ma.count (QStringLiteral ("!m_nbmExitAtEnd.waiting ()")), 2);   // W2 e CQ nello slot libero
+    // chi si aspetta rientra dalla coda, gli altri no: clic, «rispondi subito», prossimo scelto, coda a uno e a piu' slot
+    for (auto const * name : {"void MainWindow::nbmMaClickServe", "void MainWindow::nbmMaAnswerNow", "bool MainWindow::nbmMaNextChosen",
+                              "bool MainWindow::nbmMaMultiStep"})
+      QVERIFY2 (body (ma, QLatin1String (name)).contains (QStringLiteral ("nbmExitAtEndAllows (")), name);
+    QCOMPARE (ma.count (QStringLiteral ("nbmExitAtEndAllows (")), 6);
+    QVERIFY (body (main, QStringLiteral ("bool MainWindow::tryAutomaticSelection")).contains (QStringLiteral ("if (!nbmExitAtEndAllows (call)) return false;")));
     QVERIFY (source ("widgets/mainwindow_nbmlayout.cpp").contains (QStringLiteral ("bool const closing = m_nbmExitAtEnd.waiting ();")));
   }
 

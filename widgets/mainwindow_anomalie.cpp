@@ -12,6 +12,8 @@
 #include "Audio/NbmIcomLanAudio.hpp"
 #include "Audio/NbmSdrInput.hpp"
 
+#include <algorithm>
+
 #include <QApplication>
 #include <QAudioDeviceInfo>
 #include <QDateTime>
@@ -109,6 +111,17 @@ QStringList MainWindow::nbmOpenQsoCalls () const
     }
   if (m_nbmTxSwitchPending.active ()) add (m_nbmTxSwitchPending.call);
   return calls;
+}
+
+// seguito: con «Chiudi a fine QSO» si risponde solo alle stazioni che si aspettano, anche se tornano in coda (Multi Answer: uno
+// slot tolto perche' non si sentiva piu'); una nuova resterebbe a meta'
+bool MainWindow::nbmExitAtEndAllows (QString const& call) const
+{
+  if (!m_nbmExitAtEnd.waiting ()) return true;
+  auto const base = Radio::base_callsign (call);
+  return std::any_of (m_nbmExitAtEndCalls.cbegin (), m_nbmExitAtEndCalls.cend (), [&base] (QString const& asked) {
+      return Radio::base_callsign (asked) == base;
+    });
 }
 
 void MainWindow::nbmExitAtEndArm (bool extract)

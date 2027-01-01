@@ -22356,6 +22356,12 @@ std::array<QRegularExpression, 4> const& MainWindow::nbmDxCallRegex (QString con
 bool MainWindow::tryAutomaticSelection(DecodedText const& message, bool * block_right_display)
 {
   if (nbmGridDoubtHolds (message)) return false;   // voce 840: solo il clic dell'operatore
+  if (m_nbmExitAtEnd.waiting ())   // voce 935: si chiude a fine QSO, nessuno di nuovo (W&P, risposta automatica)
+    {
+      QString call, grid;
+      message.deCallAndGrid (call, grid);
+      if (!nbmExitAtEndAllows (call)) return false;
+    }
   auto snapshot = qsoReactionSnapshot(Qt::NoModifier, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
   snapshot.doubleClicked = true;
   snapshot.quickCall = false;
