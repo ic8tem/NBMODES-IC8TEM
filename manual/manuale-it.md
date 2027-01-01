@@ -286,16 +286,15 @@ Queste funzioni sono provate al PC, non ancora in aria. Se le usi, dicci com'è 
 
 ## QSO e decodifica
 
-- **Multi Answer, TX che restava spenta** (IZ0BTV, Simone): in tre casi NBMODES ora torna da solo al CQ. Il registro scrive perché la TX si è spenta.
+- **Multi Answer, TX che restava spenta** (IZ0BTV, Simone): NBMODES ora torna da solo al CQ, anche quando l'altro non riceve il tuo RR73 e ripete il rapporto. Il registro scrive perché la TX si è spenta. L'RR73 riparte subito anche con «CQ:» spento.
 - **Multi Answer con più slot** (IW0QOX, Andrea): a chi ha già chiuso il QSO manda 73, non un altro RR73.
-- **Stato USA più giusto:** se il quadrato è a cavallo di più stati si guarda il locatore di CALL3, e lo stato va anche nel log. Vedi anche «Completa gli stati USA mancanti…» nella finestra Log.
-- **FSK441, secondo decoder (N)** acceso di serie. Vedi «Secondo decoder FSK441 (N)».
-- **WAV salvati** anche per **1 giorno** solo: File › Salva › Conserva i WAV salvati.
 - **Locatore dubbio:** in FT8 e FT4 «⚠ locatore?» segna un locatore lontano dal paese del nominativo. La riga resta, ma non conta come quadrato nuovo.
+- **Nominativo e locatore senza CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» non è più segnato Giappone; il paese è quello del nominativo.
+- **Doppio clic sul 73 di un nominativo composto** (IZ7NLJ): su una riga come «IU5SEY/7 <E21EIC> 73» ora si chiama E21EIC. Prima restava il DX precedente, che riceveva il 73.
 - **MSK144:** un tentativo in più sui ping in cui la fase del segnale si sposta. Si aggiunge al decoder di prima, non lo cambia.
+- **FSK441, secondo decoder (N):** ora è acceso di serie, e si accende una volta anche a chi aggiorna. Se lo spegni resta spento.
 - **FT8, meno rapporti sbagliati:** tolti quelli che il decoder riportava dal periodo prima.
 - **Avviso Hound:** un messaggio ti avverte se Hound o SuperHound è acceso sulla normale frequenza di chiamata FT8.
-- **Nominativo e locatore senza CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» non è più segnato Giappone; il paese è quello del nominativo.
 
 ## Finestre
 
@@ -306,6 +305,9 @@ Queste funzioni sono provate al PC, non ancora in aria. Se le usi, dicci com'è 
 - **Colore su tutte le righe** (IK3BNO, Emiliano): acceso di serie, una volta anche per chi aggiorna.
 - **Cascata con la scala in alto** (IC8AIK, Mario): a scelta, in «Linee e ora» dello Spettro.
 - **Temi scuri:** il verde del «già lavorato» è più scuro e il testo si legge.
+- **Nominativi fra < > più piccoli** (IZ7NLJ): una scelta nel menu Vista, spenta di serie. Le righe lunghe occupano meno posto e il paese si legge meglio.
+- **Elenco delle frequenze** (IZ7NLJ): in Impostazioni › Generale scegli carattere e allineamento. La scheda Frequenze ha tre linguette interne e i filtri Banda e Modo, e si legge anche a 1024x768.
+- **Vista JTDX** (IZ7NLJ): la barra fra le due finestre delle decodifiche si può tirare più a destra.
 
 ## Radio e SDR
 
@@ -314,8 +316,8 @@ Queste funzioni sono provate al PC, non ancora in aria. Se le usi, dicci com'è 
 - **KiwiSDR e SDR in rete:** si incolla l'indirizzo della pagina web; ci sono gli ultimi usati e i preferiti.
 - **MAP65 e QMAP con più ricevitori:** RTL-SDR, Airspy, HackRF, SoapySDR e HPSDR, anche con due antenne. Linrad funziona come prima. Seguono la radio anche con l'SDR sulla sua uscita IF.
 - **Banda larga a linguette** (IK0NHT): HF e 50 MHz, VHF con transverter, MAP65 e QMAP, ognuna con i suoi canali.
-- **MSKMAP, sperimentale:** un programma a parte che decodifica MSK144 su tutta la larghezza dell'SDR.
-- **Profili** (DK5EW): nominativo e locatore sono già scritti, e c'è un pulsante per il profilo di un'altra radio. **Trasforma in profilo per una radio…** dà radio e audio propri a un profilo che cambiava solo il nominativo, e gli elenchi mostrano la radio di ogni profilo.
+- **MSKMAP, sperimentale:** un programma a parte che decodifica MSK144 su tutta la larghezza dell'SDR. Con un doppio clic su una stazione NBMODES ci va, col nominativo già scritto; la TX la accendi tu.
+- **Profili** (DK5EW): nominativo e locatore sono già scritti, e c'è un pulsante per il profilo di un'altra radio. **Trasforma in profilo per una radio…** dà radio e audio propri a un profilo che cambiava solo il nominativo.
 
 ## Rete e log
 
@@ -324,12 +326,14 @@ Queste funzioni sono provate al PC, non ancora in aria. Se le usi, dicci com'è 
 - **LoTW** (DD0VF, Steffen): data finale a scelta, e le opzioni si aprono anche dai Filtri.
 - **QRZ e Club Log** (IU8MHG, Gianni): gli spazi copiati con la chiave si tolgono da soli, e la chiave si può riscrivere dal menu.
 - **Importa QSO da Log4OM e CQRLOG:** frequenza, giorno e ora giusti. Chi aveva già importato da CQRLOG o da un altro log SQLite tolga quei QSO prima di reimportare, altrimenti li trova doppi.
+- **Stato USA più giusto:** se il quadrato è a cavallo di più stati si guarda il locatore di CALL3, e lo stato va anche nel log. **Completa gli stati USA mancanti…**, nel menu della finestra Log, sistema i QSO vecchi: prima mostra i numeri e chiede.
+- **WAV salvati** anche per **1 giorno** solo: File › Salva › Conserva i WAV salvati.
 
 ## Più leggero
 
 - Il salvataggio di CALL3.TXT ogni ora passa da circa 3,5 a 0,3 secondi. La scheda dei comandi non si rimisura più a ogni inizio e fine TX. Fuori da FT8 e FT4 si liberano circa 50 MB.
 
-Le novità sono provate al PC, non ancora in aria. Chi le usa ci scriva com'è andata.
+Queste funzioni sono provate al PC, non ancora in aria. Se le usi, dicci com'è andata.
 
 # Novità della 1.13.0
 

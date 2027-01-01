@@ -56,7 +56,7 @@ NBMODES-IC8TEM è pensato anche per PC vecchi: Windows 7, 4 GB di RAM, 2 core. Q
 | 1.17.0 | Decoder della fase tardiva in FT8 (impegnata) | 101 → 60 MB |
 | 1.17.0 | Motore MSHV in FT8 (impegnata) | 166 → 158 MB |
 | 1.18.0 | Fase tardiva, 5 minuti dopo aver lasciato FT8 e FT4 (impegnata) | 243 → 190 MB |
-| 1.19.0 | Ogni motore MSHV (impegnata) | 71-78 MB in meno |
+| 1.19.0 | Motori MSHV, su tutto il programma (impegnata) | 71-78 MB in meno |
 
 **Caso studio.** PC Windows con processore a 4 core, 8 GB di RAM e grafica integrata Intel UHD Graphics, in FT8. Con la cascata disegnata dalla scheda video il driver perdeva circa 35 MB di memoria a periodo, fino a 5,8 GB impegnati. Lo stesso disegno, su un PC con Intel HD 630, resta stabile. Dalla 1.11.0 NBMODES misura quanto in fretta cresce la memoria: se cresce troppo passa la cascata al processore e, in Automatico, se lo ricorda per 7 giorni.
 

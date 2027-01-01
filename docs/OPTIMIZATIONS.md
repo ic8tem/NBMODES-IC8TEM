@@ -56,7 +56,7 @@ NBMODES-IC8TEM is designed for old PCs too: Windows 7, 4 GB of RAM, 2 cores. The
 | 1.17.0 | Late-pass decoder in FT8 (committed) | 101 → 60 MB |
 | 1.17.0 | MSHV engine in FT8 (committed) | 166 → 158 MB |
 | 1.18.0 | Late pass, 5 minutes after leaving FT8 and FT4 (committed) | 243 → 190 MB |
-| 1.19.0 | Each MSHV engine (committed) | 71-78 MB less |
+| 1.19.0 | MSHV engines, over the whole program (committed) | 71-78 MB less |
 
 **Case study.** Windows PC with a 4-core processor, 8 GB of RAM and Intel UHD Graphics, running FT8. With the waterfall drawn by the graphics card, the driver leaked about 35 MB of memory per period, up to 5.8 GB committed. The same drawing stays stable on a PC with Intel HD 630. Since 1.11.0 NBMODES measures how fast memory grows: if it grows too fast, the processor takes over the waterfall and, in Automatic, NBMODES remembers it for 7 days.
 

@@ -284,16 +284,15 @@ These features have been tested on a PC, not yet on the air. If you use them, pl
 
 ## QSOs and decoding
 
-- **Multi Answer, TX that stayed off** (IZ0BTV, Simone): in three cases NBMODES now goes back to CQ by itself. The log says why TX went off.
+- **Multi Answer, TX that stayed off** (IZ0BTV, Simone): NBMODES now goes back to CQ by itself, also when the other station misses your RR73 and repeats the report. The log says why TX went off. RR73 is sent again at once, also with «CQ:» off.
 - **Multi Answer with several slots** (IW0QOX, Andrea): stations that have already closed the QSO get 73, not another RR73.
-- **More accurate US state:** if the square spans several states the CALL3 locator is used, and the state goes into the log too. See also «Fill in the missing US states…» in the Log window.
-- **FSK441, second decoder (N)** on by default. See the paragraph on the second FSK441 decoder.
-- **Saved WAV files** also for **1 day** only: File › Save › Keep saved WAV files.
 - **Doubtful locator:** in FT8 and FT4 a «⚠» mark shows a locator far from the country of the callsign. The line stays, but it does not count as a new grid.
+- **Callsign and locator without CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» is no longer shown as Japan; the country is that of the callsign.
+- **Double click on the 73 of a compound call** (IZ7NLJ): on a line like «IU5SEY/7 <E21EIC> 73» E21EIC is now called. Before, the previous DX was kept and received the 73.
 - **MSK144:** one more attempt on pings where the phase of the signal moves. It adds to the previous decoder without changing it.
+- **FSK441, second decoder (N):** now on by default, and switched on once for those who update. If you turn it off, it stays off.
 - **FT8, fewer wrong reports:** those the decoder carried over from the previous period are gone.
 - **Hound warning:** a message tells you if Hound or SuperHound is on at the normal FT8 calling frequency.
-- **Callsign and locator without CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» is no longer shown as Japan; the country is that of the callsign.
 
 ## Windows
 
@@ -304,6 +303,9 @@ These features have been tested on a PC, not yet on the air. If you use them, pl
 - **Colour on every line** (IK3BNO, Emiliano): on by default, and switched on once for those who update.
 - **Waterfall with the scale at the top** (IC8AIK, Mario): your choice, in the lines and time button of the Wide Graph.
 - **Dark themes:** the «worked before» green is darker and the text is readable.
+- **Smaller calls between < >** (IZ7NLJ): a choice in the View menu, off by default. Long lines take less room and the country is easier to read.
+- **List of frequencies** (IZ7NLJ): in Settings › General you choose its font and alignment. The Frequencies page has three inner tabs and the Band and Mode filters, and is readable even at 1024x768.
+- **JTDX view** (IZ7NLJ): the bar between the two decode windows can be dragged further to the right.
 
 ## Radio and SDR
 
@@ -312,8 +314,8 @@ These features have been tested on a PC, not yet on the air. If you use them, pl
 - **KiwiSDR and network SDRs:** paste the address of the web page; recent and favourite receivers are kept.
 - **MAP65 and QMAP with more receivers:** RTL-SDR, Airspy, HackRF, SoapySDR and HPSDR, also with two antennas. Linrad works as before. They follow the radio even with the SDR on its IF output.
 - **Wide band in tabs** (IK0NHT): HF and 50 MHz, VHF with a transverter, MAP65 and QMAP, each with its own channels.
-- **MSKMAP, experimental:** a separate program that decodes MSK144 over the whole width of the SDR.
-- **Profiles** (DK5EW): callsign and locator are already filled in, and a button makes the profile for another radio. **Turn into a profile for one radio…** gives its own radio and audio to a profile that changed only the callsign, and the lists show the radio of each profile.
+- **MSKMAP, experimental:** a separate program that decodes MSK144 over the whole width of the SDR. Double-click a station and NBMODES goes there with the callsign filled in; you turn TX on.
+- **Profiles** (DK5EW): callsign and locator are already filled in, and a button makes the profile for another radio. **Turn into a profile for one radio…** gives its own radio and audio to a profile that changed only the callsign.
 
 ## Network and log
 
@@ -322,6 +324,8 @@ These features have been tested on a PC, not yet on the air. If you use them, pl
 - **LoTW** (DD0VF, Steffen): an end date of your choice, and the options also open from the Filters.
 - **QRZ and Club Log** (IU8MHG, Gianni): spaces copied with the key are removed, and the key can be typed again from the menu.
 - **Import QSOs from Log4OM and CQRLOG:** frequency, day and time are right. If you had already imported from CQRLOG or another SQLite log, remove those QSOs before importing again, or you will find them twice.
+- **More accurate US state:** when a grid square spans several states the CALL3 locator is used, and the state goes into the log too. **Fill in the missing US states…**, in the menu of the Log window, completes the old QSOs: it shows the numbers and asks first.
+- **Saved WAV files** also for **1 day** only: File › Save › Keep saved WAV files.
 
 ## Lighter
 
