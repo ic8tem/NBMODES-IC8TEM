@@ -189,6 +189,17 @@ namespace nbm
           return r.size () >= 3 && 0 != quint8 (r.at (2));
         }
 
+        // voce 926: lo stesso «1C 00 00» di setPtt, all'indirizzo trovato; la risposta e' FB
+        QByteArray releaseCommand () const override
+        {
+          if (!civ_) return {};
+          return QByteArray::fromHex ("FEFE").append (char (civ_)).append (char (controller)).append (QByteArray::fromHex ("1C0000FD"));
+        }
+        QByteArray releaseReply () const override
+        {
+          return QByteArray::fromHex ("FEFE").append (char (controller)).append (char (civ_)).append (QByteArray::fromHex ("FBFD"));
+        }
+
         // voce 413: 18 00 all'indirizzo trovato. La radio puo' spegnersi prima del FB: il silenzio non e' un errore
         void powerOff () override
         {
@@ -437,6 +448,8 @@ namespace nbm
           throw Error {QStringLiteral ("Kenwood: the radio did not return to receive, switch it off by hand")};
         }
 
+        QByteArray releaseCommand () const override {return "RX;";}   // voce 926: le Kenwood non rispondono
+
         bool dataModes () const override {return elecraft_ || data_command_;}   // voce 660
 
         // IF; campo P8 (0 = RX, 1 = TX) al carattere 28, uguale su TS-480/590/890/990/2000 ed Elecraft.
@@ -531,6 +544,10 @@ namespace nbm
             }
           throw Error {QStringLiteral ("Yaesu NEWCAT: the radio did not return to receive, switch it off by hand")};
         }
+
+        // voce 926: «TX0;TX;», spento e lettura insieme; «TX;» da solo sulle NEWCAT e' una lettura
+        QByteArray releaseCommand () const override {return "TX0;TX;";}
+        QByteArray releaseReply () const override {return "TX0;";}
 
         // «TX;» senza parametro sulle NEWCAT e' la lettura: TX0 ricezione, TX1/TX2 trasmissione
         bool pttOn () override

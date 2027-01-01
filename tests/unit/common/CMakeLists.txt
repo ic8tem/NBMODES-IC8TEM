@@ -2966,6 +2966,17 @@ target_link_libraries (test_nbm_wsjtx_profiles wsjt_qt wsjt_cxx wsjt_fort_common
 add_test (NAME test_nbm_wsjtx_profiles COMMAND test_nbm_wsjtx_profiles)
 set_tests_properties (test_nbm_wsjtx_profiles PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+# IC8TEM-Claude (1/1/2027, voce 926): guardiano del PTT, con programmi della radio finti su 127.0.0.1 e un finto NBMODES ucciso in TX
+if (WIN32)
+  add_executable (test_nbm_ptt_guard test_nbm_ptt_guard.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCrashReport.cpp)
+  target_include_directories (test_nbm_ptt_guard PRIVATE ${CMAKE_SOURCE_DIR})
+  target_compile_definitions (test_nbm_ptt_guard PRIVATE NBM_PTT_GUARD_EXE="$<TARGET_FILE:nbm-ptt-guard>" NBM_RIGCTLD_EXE="${RIGCTLD_EXE}")
+  target_link_libraries (test_nbm_ptt_guard wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets)
+  add_dependencies (test_nbm_ptt_guard nbm-ptt-guard)
+  add_test (NAME test_nbm_ptt_guard COMMAND test_nbm_ptt_guard)
+  set_tests_properties (test_nbm_ptt_guard PROPERTIES TIMEOUT 240)
+endif ()
+
 # IC8TEM-Claude (31/12, voce 865): fine della finestra comune della Luna (Q65 EME)
 add_executable (test_nbm_moon_end test_nbm_moon_end.cpp)
 target_include_directories (test_nbm_moon_end PRIVATE ${CMAKE_SOURCE_DIR})

@@ -247,6 +247,8 @@ public:
   unsigned model_;
   struct RIGDeleter {static void cleanup (RIG *);};
   QScopedPointer<RIG, RIGDeleter> rig_;
+  nbm::pttguard::Plan guard_ {};      // voce 926: le stesse impostazioni di questa radio, per il guardiano del PTT
+  bool guard_complete_ {true};
   bool rig_open_ {false};       // voce 727, da WSJT-X 34fead4e4: do_stop c'e' anche prima di aprire
 
   bool ptt_only_;               // we can use a dummy device for PTT
@@ -432,6 +434,8 @@ void HamlibTransceiver::impl::set_conf (char const * item, char const * value)
   if (RIG_CONF_END != token)	// only set if valid for rig model
     {
       error_check (rig_set_conf (rig_.data (), token, value), tr ("setting a configuration item"));
+      // voce 926: il guardiano non accende e non spegne radio
+      if (strncmp (item, "auto_power", 10) && !nbm::pttguard::addConf (guard_, item, value)) guard_complete_ = false;
     }
 }
 
@@ -1937,6 +1941,20 @@ void HamlibTransceiver::do_poll ()
     update_alc (0);
     // la serie di mancate NON si azzera a TX spenta: con un polling lento si somma sulle trasmissioni
   }
+}
+
+// IC8TEM-Claude (1/1/2027, voce 926): solo il PTT comandato da Hamlib con un comando alla radio o al programma in rete. Con RTS e DTR
+// la linea la lascia Windows chiudendo la porta, e riaprirla potrebbe rialzarla
+bool HamlibTransceiver::ptt_guard_plan (nbm::pttguard::Plan& plan) const
+{
+  if (m_->is_dummy_ || m_->ptt_only_ || !m_->rig_ || !m_->guard_complete_) return false;
+  auto const type = HAMLIB_PTTPORT (m_->rig_.data ())->type.ptt;
+  if (RIG_PTT_RIG != type && RIG_PTT_RIG_MICDATA != type) return false;
+  if (!rig_get_function_ptr (m_->model_, RIG_FUNCTION_SET_PTT)) return false;
+  plan = m_->guard_;
+  plan.route = nbm::pttguard::Route::hamlib;
+  plan.model = m_->model_;
+  return true;
 }
 
 void HamlibTransceiver::do_ptt (bool on)

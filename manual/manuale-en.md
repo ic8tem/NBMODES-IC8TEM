@@ -2480,6 +2480,8 @@ New things in 1.11.0:
 - **Without CAT** (radio «None») frequency, mode and band are remembered on closing, and the next start begins from there. Before, it started again from 144.174.
 - **«23 cm» pill.** In FT8 it goes to 1296.174, in FT4 to 1296.170. If after a few seconds the radio is still on the previous band, the status bar says so; with the IC-9700, IC-9100 and IC-910 it suggests swapping MAIN and SUB, because the two cannot be on the same band.
 
+**PTT guard (since 1.19.0, Windows only).** If NBMODES crashes or is force-closed while transmitting, a small separate program (`nbm-ptt-guard.exe`) releases the radio's PTT. It starts by itself with **CAT** PTT and Hamlib, native CAT, TCI, Ham Radio Deluxe and DX Lab Commander radios; it does not start with **DTR**, **RTS** or **VOX** PTT, with OmniRig or with Icom LAN. Keep the radio's own transmit time limit (TOT or Time-Out Timer menu) on anyway, if it has one.
+
 > **Common mistake:** Split «Rig» on a radio that does not handle VFO B well over CAT. Symptom: you transmit on a frequency different from the one you see. Try **Fake It**.
 
 ### SDR radios with TCI

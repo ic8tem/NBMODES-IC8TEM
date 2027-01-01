@@ -2273,6 +2273,22 @@ generate_version_info (wsjtx_app_version_VERSION_RESOURCES
 add_executable (wsjtx_app_version AppVersion/AppVersion.cpp ${wsjtx_app_version_VERSION_RESOURCES})
 target_link_libraries (wsjtx_app_version wsjt_qt)
 
+# IC8TEM-Claude (1/1/2027, voce 926, IC8TEM: «Sì, nella 1.19»): guardiano del PTT, un processo minimo che riporta la radio in
+# ricezione se NBMODES sparisce in TX. Di Hamlib usa solo i tipi: la DLL la carica quando serve
+if (WIN32)
+  generate_version_info (nbm_ptt_guard_VERSION_RESOURCES
+    NAME nbm-ptt-guard
+    BUNDLE ${PROJECT_BUNDLE_NAME}
+    ICON ${WSJTX_ICON_FILE}
+    FILE_DESCRIPTION "NBMODES-IC8TEM PTT guard"
+    )
+  add_executable (nbm-ptt-guard WIN32 Transceiver/ptt-guard/nbm-ptt-guard.cpp ${nbm_ptt_guard_VERSION_RESOURCES})
+  target_include_directories (nbm-ptt-guard PRIVATE ${CMAKE_SOURCE_DIR} ${Hamlib_INCLUDE_DIR})
+  target_compile_options (nbm-ptt-guard PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-Os -fno-exceptions -fno-rtti>)
+  target_link_libraries (nbm-ptt-guard -static-libgcc -static-libstdc++ ws2_32)
+  add_dependencies (wsjtx nbm-ptt-guard)
+endif ()
+
 generate_version_info (message_aggregator_VERSION_RESOURCES
   NAME message_aggregator
   BUNDLE ${PROJECT_BUNDLE_NAME}
@@ -2343,6 +2359,9 @@ add_dependencies (wsjtx revisiontag)
 add_dependencies (jt9 revisiontag)
 add_dependencies (wsjt-codec revisiontag)
 add_dependencies (wsprd revisiontag)
+if (WIN32)
+  add_dependencies (nbm-ptt-guard revisiontag)
+endif ()
 # IC8TEM-Claude (23/12, voce 731, da WSJT-X 5141891f1): anche questi leggono scs_version.h
 add_dependencies (udp_daemon revisiontag)
 if (TARGET ft8sim)

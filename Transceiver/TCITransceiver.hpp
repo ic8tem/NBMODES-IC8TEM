@@ -152,6 +152,8 @@ protected:
   void do_tx_frequency (Frequency, MODE, bool no_ignore) override;
   void do_mode (MODE) override;
   void do_ptt (bool on) override;
+  bool ptt_guard_plan (nbm::pttguard::Plan&) const override;   // voce 926
+  bool ptt_off_delivered () const override {return inConnected;}
   QString trx_command (bool on) const;   // voce 508: «trx:rx,true|false[,tci];»
 
   void do_poll () override;

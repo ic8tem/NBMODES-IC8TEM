@@ -529,6 +529,28 @@ void HRDTransceiver::set_dropdown (int dd, int value)
     }
 }
 
+// IC8TEM-Claude (1/1/2027, voce 926): lo stesso pulsante di do_ptt, rilasciato da una connessione nuova
+bool HRDTransceiver::ptt_guard_plan (nbm::pttguard::Plan& plan) const
+{
+  using namespace nbm::pttguard;
+  auto const button = alt_ptt_button_ >= 0 && TransceiverFactory::TX_audio_source_rear == audio_source_ ? alt_ptt_button_ : ptt_button_;
+  if (!use_for_ptt_ || button < 0 || !hrd_ || none == protocol_) return false;
+  auto const encode = [this] (QString const& text) {
+    return v4 == protocol_ ? (text + '\r').toLocal8Bit () : HRDMessage::make (text);
+  };
+  auto const hello = encode ("get context");
+  auto const command = encode (QString {"[%1] set button-select "}.arg (current_radio_) + buttons_.value (button) + " 0");
+  auto const ok = v4 == protocol_ ? QByteArray {"OK"} : QByteArray {"O\0K\0", 4};
+  auto const host = hrd_->peerAddress ().toString ().toLatin1 ();
+  plan.route = Route::tcp;
+  plan.tcpPort = hrd_->peerPort ();
+  plan.repeatFrom = 1;
+  plan.sendAtLeast = 1;
+  return !host.isEmpty () && plan.tcpPort && put (plan.host, sizeof plan.host, host.constData (), host.size ())
+    && addStep (plan, hello.constData (), hello.size (), nullptr, 0, 500, false)
+    && addStep (plan, command.constData (), command.size (), ok.constData (), ok.size (), 2000, true);
+}
+
 void HRDTransceiver::do_ptt (bool on)
 {
   CAT_TRACE (on);
