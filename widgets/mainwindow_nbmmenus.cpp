@@ -9,6 +9,7 @@
 // QAction; NBM_MENU_GRAB=<cartella> salva un png per ogni menu e sottomenu; NBM_MENU_FLAT=1 salta
 // il riordino (per confrontare prima/dopo con lo stesso eseguibile).
 #include "mainwindow.h"
+#include "NbmHostDialogs.hpp"
 #include "ui_mainwindow.h"
 #include "widegraph.h"
 #include "Logger.hpp"
@@ -526,6 +527,34 @@ void MainWindow::nbmMenuTestHooks ()
           else LOG_INFO ("Prova NBM_ACTION_GRAB: voce non trovata " << act[0]);
         });
     }
+  // IC8TEM-Claude (1/1/2027, foto della 1.19): NBM_BOX_DEMO=<esci|attesa|decoder|limite>|<file.png> mostra un riquadro che in
+  // prova non si apre da solo (voci 935, 929 e 927) e lo fotografa; «limite» e' un avviso nella finestra principale
+  auto const box = qEnvironmentVariable ("NBM_BOX_DEMO").split (QLatin1Char ('|'));
+  if (box.size () == 2)
+    QTimer::singleShot (9500, this, [this, box] {
+        QTimer::singleShot (1500, this, [this, box] {
+            QWidget * w = box[0] == "limite" ? this : nullptr;
+            for (auto * t : QApplication::topLevelWidgets ())
+              if (!w && t->isVisible () && (t->objectName () == "nbmConfirmExit" || t->objectName () == "nbmDecoderDownBox" || t == m_nbmExitAtEndWindow)) w = t;
+            LOG_INFO ("Prova NBM_BOX_DEMO: " << box[0] << (w && w->grab ().save (box[1]) ? " fotografato" : ": niente da fotografare"));
+            if (auto * d = w == this ? nullptr : qobject_cast<QDialog *> (w)) d->reject ();
+          });
+        QStringList const calls {QStringLiteral ("DL5EAG"), QStringLiteral ("IK0XYZ/P")};
+        if (box[0] == "esci")
+          {
+            nbm::ExitQuestion q;
+            q.state = [calls] {return nbm::ExitState {calls, true, true, true};};
+            q.haltTx = [] {};
+            nbm::confirmExit (this, q);
+          }
+        else if (box[0] == "attesa")
+          {
+            m_nbmExitAtEndWindow = nbm::exitPendingWindow (this, calls, QStringLiteral ("14:35"), [] {});
+            m_nbmExitAtEndWindow->show ();
+          }
+        else if (box[0] == "decoder") nbmDecoderDownBox (QStringLiteral ("nbmodes-decoder: exit code 0xC0000005"));
+        else if (box[0] == "limite") nbmAwayStop (15);
+      });
   if (dump.isEmpty () && grabDir.isEmpty () && popup.isEmpty ()) return;
   // a fine avvio: alcune voci (modo, configurazione) cambiano visibilita' dopo il costruttore
   QTimer::singleShot (8000, this, [this, dump, grabDir, popup] {
