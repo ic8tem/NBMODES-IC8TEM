@@ -241,11 +241,11 @@ private slots:
     auto const ma = source ("widgets/mainwindow_multianswer.cpp");
     QCOMPARE (ma.count ("m_nbmAway.finishing ()"), 2);
     QVERIFY (ma.contains ("while (!draining && !finishing &&"));
-    QVERIFY (ma.contains ("m_nbmMa.cqFreeSlot && !finishing &&"));
+    QVERIFY (ma.contains ("m_nbmMa.cqFreeSlot && !m_nbmExitAtEnd.waiting () && !finishing &&"));
     QVERIFY (ma.contains ("if (wasDriving && finishing)"));   // e non torna in CQ
     auto const window = source ("widgets/mainwindow.cpp");      // Fox e SuperFox: nessun Hound nuovo
-    QVERIFY (window.contains ("while (!m_nbmAway.finishing () && !m_houndQueue.isEmpty ())"));
-    QVERIFY (window.contains ("if (!m_nbmAway.finishing ())   // voce 927"));
+    QVERIFY (window.contains ("while(!m_nbmExitAtEnd.waiting () && !m_nbmAway.finishing () && !m_houndQueue.isEmpty())"));
+    QVERIFY (window.contains ("if (!m_nbmExitAtEnd.waiting () && !m_nbmAway.finishing ()) for (auto const& line : m_houndQueue)"));
     auto const own = source ("widgets/mainwindow_v927.cpp");
     int const stop = own.indexOf ("void MainWindow::nbmAwayStop");
     QVERIFY (stop > 0 && own.indexOf ("nbmFaultTxHold ();", stop) > stop && own.indexOf ("requestTxStop (", stop) > stop);

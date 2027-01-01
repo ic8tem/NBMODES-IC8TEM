@@ -225,7 +225,7 @@ private Q_SLOTS:
     QVERIFY (body (source ("widgets/mainwindow_slots.cpp"), QStringLiteral ("bool MainWindow::setAutoTxEnabled"))
              .contains (QStringLiteral ("origin == TxControlOrigin::Local && wasAuto && m_nbmExitAtEnd.waiting ()) nbmExitAtEndDrop (")));
     // in attesa non si comincia con nessuno di nuovo: coda della Fox, Multi Answer, Caccia
-    QVERIFY (main.contains (QStringLiteral ("while(!m_nbmExitAtEnd.waiting () && !m_houndQueue.isEmpty())")));
+    QVERIFY (main.contains (QStringLiteral ("while(!m_nbmExitAtEnd.waiting () && !m_nbmAway.finishing () && !m_houndQueue.isEmpty())")));
     auto const ma = source ("widgets/mainwindow_multianswer.cpp");
     QCOMPARE (ma.count (QStringLiteral ("!m_nbmExitAtEnd.waiting ()")), 2);   // W2 e CQ nello slot libero
     // chi si aspetta rientra dalla coda, gli altri no: clic, «rispondi subito», prossimo scelto, coda a uno e a piu' slot
