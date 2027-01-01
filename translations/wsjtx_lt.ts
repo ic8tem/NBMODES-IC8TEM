@@ -30127,6 +30127,10 @@ Sugadintas failas saugomas kaip:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Sulaikyti silpnus nepatvirtintus AP dekodavimus</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Neturint naujo PSKReporter sąrašo, jums skirtas sulaikytas dekodavimas iškart rodomas pilkai su žyma [?]: be automatinio atsakymo ir be įspėjimo.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

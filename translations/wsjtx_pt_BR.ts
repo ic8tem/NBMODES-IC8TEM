@@ -30521,6 +30521,10 @@ O arquivo danificado foi mantido como:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Reter decodificações AP fracas não confirmadas</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Sem uma lista recente do PSKReporter, uma decodificação retida dirigida a você aparece logo em cinza com a marca [?]: sem resposta automática nem aviso.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

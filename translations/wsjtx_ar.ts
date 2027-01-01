@@ -30136,6 +30136,10 @@ The damaged file is kept as:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>حجز فكوك ترميز AP الضعيفة غير المؤكدة</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>من دون قائمة PSKReporter حديثة، يُعرض فك الترميز المحتجز الموجَّه إليك فورًا بالرمادي مع العلامة [?]: بلا رد تلقائي وبلا تنبيه.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

@@ -22,6 +22,8 @@ class TestNbmRowConfidence final : public QObject
     add ("tardiva", "174130 -21  0.1 2868 ~  CQ DJ1SL JO42                         (L)  Germania", Level::Good, Why::Late);
     add ("tardiva a priori", "174130 -21  0.1 2868 ~  IC8TEM DJ1SL -12                      a7 (L)", Level::Good, Why::PrioriLate);
     add ("dubbia", "174130 -23  0.1 2868 ~  CQ DJ1SL JO42                       ?     Germania", Level::Edge, Why::Question);
+    add ("per me senza elenco", "174130 -24  0.1 2868 ~  IC8TEM DJ1SL JO42 [?] Germania a2", Level::Edge, Why::Question);   // voce 938
+    add ("per me senza elenco ne' sigla", "174130 -24  0.1 2868 ~  IC8TEM DJ1SL JO42 [?] Germania", Level::Edge, Why::Question);
     add ("dubbia a priori", "174130 -23  0.1 2868 ~  IC8TEM DJ1SL -12                    ? a2", Level::Edge, Why::Question);
     add ("triangolo", QString {"174130 -12  0.1 2868 ~  CQ EO35UARL  UR "} + QChar (0x26A0), Level::Edge, Why::Warning);
     add ("nominativo con a", "174130  -5  0.1 2868 ~  A71A A2NEW LG29", Level::Sure, Why::Clean);

@@ -30127,6 +30127,10 @@ Poškodený súbor je uložený ako:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Pozdržať slabé nepotvrdené AP dekódovania</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Bez čerstvého zoznamu PSKReporter sa zadržané dekódovanie určené vám zobrazí hneď sivo so značkou [?]: bez automatickej odpovede a bez upozornenia.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

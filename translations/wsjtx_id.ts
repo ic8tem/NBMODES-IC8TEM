@@ -30121,6 +30121,10 @@ File yang rusak disimpan sebagai:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Tahan dekode AP lemah yang belum dikonfirmasi</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Tanpa daftar PSKReporter terbaru, dekode tertahan yang ditujukan kepada Anda langsung ditampilkan abu-abu dengan tanda [?]: tanpa jawaban otomatis dan tanpa peringatan.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

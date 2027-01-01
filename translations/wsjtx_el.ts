@@ -30124,6 +30124,10 @@ The damaged file is kept as:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Κράτημα των ασθενών μη επιβεβαιωμένων αποκωδικοποιήσεων AP</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Χωρίς πρόσφατη λίστα του PSKReporter, μια αποκωδικοποίηση σε αναμονή που απευθύνεται σε εσάς εμφανίζεται αμέσως με γκρι και το σημάδι [?]: χωρίς αυτόματη απάντηση και χωρίς ειδοποίηση.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

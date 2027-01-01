@@ -31826,6 +31826,10 @@ El archivo dañado se conserva como:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Retener las AP débiles no confirmadas</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Sin una lista reciente de PSKReporter, una decodificación retenida dirigida a ti se muestra enseguida en gris con la marca [?]: sin respuesta automática ni aviso.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

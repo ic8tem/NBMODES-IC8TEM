@@ -30191,6 +30191,10 @@ Bojātais fails ir saglabāts kā:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Aizturēt vājus neapstiprinātus AP dekodējumus</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Bez jaunākā PSKReporter saraksta jums adresēts aizturēts dekodējums tiek uzreiz parādīts pelēkā krāsā ar atzīmi [?]: bez automātiskas atbildes un bez brīdinājuma.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

@@ -30453,6 +30453,10 @@ Den skadade filen har sparats som:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Håll kvar svaga obekräftade AP-avkodningar</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Utan en färsk PSKReporter-lista visas en kvarhållen avkodning riktad till dig genast i grått med märket [?]: inget automatiskt svar och ingen varning.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

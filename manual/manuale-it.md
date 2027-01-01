@@ -3729,7 +3729,8 @@ Le prime due scelte sono anche nel pannello **Altro…** del blocco di ascolto: 
    - **[BIS]**: lo stesso messaggio torna in un periodo successivo.
 3. I messaggi **per te** della stazione con cui sei in QSO (e, con la Multi Answer o in **Fox**, delle stazioni negli slot) si mostrano **sempre subito**.
 4. Con **Bypass** acceso si vede **subito**, in grigio con la marca **[BYP]** (dalla versione dopo la 1.12.0); se chiama te resta rossa, ma con **[BYP]**. È solo per leggerla: resta trattenuta, quindi niente auto-sequenza, Multi Answer e spot. Quando arriva la conferma, la riga trattenuta sparisce e resta solo quella confermata, con **[PSK]** o **[BIS]**. Fanno eccezione le righe a priori del secondo canale SDR, della banda larga SDR e del confronto QO-100: se non sono confermate non si vedono neanche con Bypass e non vanno nemmeno in ALL.TXT, solo nel registro dettagliato. In **Fox** la marca [BYP] non c'è: chi ti chiama è comunque nell'elenco a sinistra, e il rapporto (R-12) di chi è già in QSO con te passa sempre subito (dalla versione dopo la 1.13.0). Nell'elenco a sinistra non entrano più le righe confermate dopo né quelle tardive.
-5. Una riga mostrata dopo, con qualunque marca, si aggiunge: non toglie dalla lista la riga che la stessa stazione ha già in quel periodo.
+5. Se non c'è un elenco recente di PSK Reporter (senza rete, sito che non risponde, prima richiesta ancora in corso, banda appena cambiata), una riga trattenuta che chiama **te** si vede **subito**, in grigio con la marca **[?]** (dalla 1.19.0). È solo per leggerla: niente risposta automatica, Multi Answer, log, avvisi sonori né striscia di chi ti chiama. Se poi arriva la conferma, al suo posto compare la riga rossa con **[PSK]** o **[BIS]**; se non arriva resta grigia. In **Fox** non succede.
+6. Una riga mostrata dopo, con qualunque marca, si aggiunge: non toglie dalla lista la riga che la stessa stazione ha già in quel periodo.
 
 La stessa risposta di PSK Reporter, senza richieste in più, conferma anche le AP della banda larga SDR e le righe deboli (−20 dB o meno) della fase tardiva. È sempre e solo una conferma: un mittente assente non viene mai scartato per questo. Con `--test-mode` il programma non invia spot a PSK Reporter.
 
@@ -3746,7 +3747,7 @@ La stessa risposta di PSK Reporter, senza richieste in più, conferma anche le A
 ### Errori comuni
 
 - «Le righe AP arrivano in ritardo»: è il filtro. Se ti dà fastidio abbassa la soglia (per esempio −24 dB: ne trattiene meno) invece di spegnerlo.
-- Rispondere a una riga **[PSK]**, **[MAN]**, **[FID]**, **[OFF]** o **[BYP]** aspettandosi l'auto-sequenza: queste righe si leggono soltanto, chiama tu.
+- Rispondere a una riga **[PSK]**, **[MAN]**, **[FID]**, **[OFF]**, **[BYP]** o **[?]** aspettandosi l'auto-sequenza: queste righe si leggono soltanto, chiama tu.
 
 ## Nominativi composti e hash
 
@@ -3831,6 +3832,7 @@ Altri segni che puoi trovare sulla riga:
 | **(L)** | riga della fase tardiva |
 | **d** a fine riga | recuperata col drift |
 | **[PSK] [BIS] [MAN] [FID] [OFF]** | decodifica a priori confermata o mostrata a mano (vedi «Decodifiche a priori») |
+| **[?]**, riga grigia | decodifica a priori ancora trattenuta che chiama te, senza un elenco recente di PSK Reporter per verificarla |
 | **[BYP]**, riga grigia (rossa se chiama te) | decodifica a priori ancora trattenuta: la vedi solo perché è acceso Bypass |
 | **✓PSK** | mittente confermato attivo su PSK Reporter |
 

@@ -32561,6 +32561,10 @@ Il file rovinato è conservato come:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Trattieni le AP deboli non confermate</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Senza un elenco recente di PSKReporter una decodifica trattenuta diretta a te si vede subito in grigio con la marca [?]: niente risposta automatica e nessun avviso.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

@@ -30945,6 +30945,10 @@ Die beschädigte Datei wurde aufbewahrt als:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Schwache unbestätigte AP-Dekodierungen zurückhalten</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Ohne aktuelle PSKReporter-Liste wird eine zurückgehaltene, an dich gerichtete Dekodierung sofort grau mit der Markierung [?] angezeigt: keine automatische Antwort und kein Alarm.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

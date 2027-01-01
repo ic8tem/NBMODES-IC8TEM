@@ -31498,6 +31498,10 @@ The damaged file is kept as:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>暂留未确认的弱 AP 解码</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>没有最近的 PSKReporter 列表时，发给你的被保留的解码会立即以灰色显示并带有 [?] 标记：不自动应答，也不提醒。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

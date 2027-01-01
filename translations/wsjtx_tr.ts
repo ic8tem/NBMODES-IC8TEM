@@ -30472,6 +30472,10 @@ Bozuk dosya şu adla saklandı:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Zayıf onaylanmamış AP çözümlerini beklet</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Güncel bir PSKReporter listesi yoksa size gönderilen bekletilmiş çözümleme hemen gri renkte [?] işaretiyle gösterilir: otomatik yanıt ve uyarı yoktur.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

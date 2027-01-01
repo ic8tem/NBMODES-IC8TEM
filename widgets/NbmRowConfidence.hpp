@@ -23,7 +23,7 @@ struct Result
 inline Result of (QString const& row)
 {
   static QRegularExpression const decode {R"(^\s*\d{4,6}\s+-?\d+\s+-?\d+\.\d+\s+\d+\s+[~+]\s+(\S.*)$)"};
-  static QRegularExpression const question {R"(\s\?(\s|$))"};
+  static QRegularExpression const question {R"((?:\s\?|\s\[\?\])(\s|$))"};   // anche [?], voce 938
   static QRegularExpression const priori {R"(\sa\d(\s|$))"};
   auto const m = decode.match (row);
   if (!m.hasMatch ()) return {};

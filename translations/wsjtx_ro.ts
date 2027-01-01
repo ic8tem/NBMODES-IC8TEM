@@ -30127,6 +30127,10 @@ Fișierul deteriorat este păstrat ca:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Reține decodările AP slabe neconfirmate</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Fără o listă PSKReporter recentă, o decodare reținută care vă este adresată apare imediat cu gri și semnul [?]: fără răspuns automat și fără avertizare.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

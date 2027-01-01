@@ -30124,6 +30124,10 @@ Skemmda skráin er geymd sem:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Halda veikum óstaðfestum AP-afkóðunum</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Án nýlegs PSKReporter-lista birtist afkóðun í bið sem er stíluð á þig strax í gráu með merkinu [?]: ekkert sjálfvirkt svar og engin viðvörun.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

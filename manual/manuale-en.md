@@ -3308,7 +3308,8 @@ The first two choices are also in the **More…** panel of the listening block: 
    - **[BIS]**: the same message comes back in a later period.
 3. Messages **for you** from the station you are in QSO with (and, with Multi Answer or in **Fox**, from the stations in the slots) are **always shown at once**.
 4. With **Bypass** on it is shown **at once**, in grey with the mark **[BYP]** (from the version after 1.12.0); if it calls you it stays red, but with **[BYP]**. This is only for reading it: it stays held, so no auto-sequence, Multi Answer or spots. When the confirmation arrives, the held line goes away and only the confirmed one stays, with **[PSK]** or **[BIS]**. Exception: the a-priori lines of the second SDR channel, the SDR wide band and the QO-100 comparison: if they are not confirmed they are not shown even with Bypass, and they do not go to ALL.TXT either, only to the detailed log. In **Fox** there is no [BYP] mark: whoever calls you is in the list on the left anyway, and the report (R-12) of a station already in QSO with you always passes at once (from the version after 1.13.0). Lines confirmed later and late lines no longer enter the list on the left.
-5. A line shown later, with any mark, is added: it does not remove from the list the line that the same station already has in that period.
+5. If there is no recent PSK Reporter list (no network, site not answering, first query still in progress, band just changed), a held line that calls **you** is shown **at once**, in grey with the mark **[?]** (since 1.19.0). It is only for reading: no automatic reply, Multi Answer, log, sound alerts or strip of who calls you. If the confirmation then arrives, the red line with **[PSK]** or **[BIS]** takes its place; if it does not, the line stays grey. This does not happen in **Fox**.
+6. A line shown later, with any mark, is added: it does not remove from the list the line that the same station already has in that period.
 
 The same PSK Reporter answer, with no extra requests, also confirms the AP decodes of the SDR wide band and the weak lines (−20 dB or less) of the late phase. It is always and only a confirmation: a missing sender is never discarded for that. With `--test-mode` the program sends no spots to PSK Reporter.
 
@@ -3325,7 +3326,7 @@ The same PSK Reporter answer, with no extra requests, also confirms the AP decod
 ### Common mistakes
 
 - «AP lines arrive late»: it is the filter. If it bothers you, lower the threshold (for example −24 dB: it holds fewer lines) instead of switching it off.
-- Answering a **[PSK]**, **[MAN]**, **[FID]**, **[OFF]** or **[BYP]** line and expecting the auto-sequence: these lines are only for reading, call yourself.
+- Answering a **[PSK]**, **[MAN]**, **[FID]**, **[OFF]**, **[BYP]** or **[?]** line and expecting the auto-sequence: these lines are only for reading, call yourself.
 
 ## Compound callsigns and hashes
 
@@ -3407,6 +3408,7 @@ Other marks you may find on the line:
 | **(L)** | late phase line |
 | **d** at the end of the line | recovered with drift recovery |
 | **[PSK] [BIS] [MAN] [FID] [OFF]** | a-priori decode confirmed or shown by hand (see «A-priori decodes») |
+| **[?]**, grey line | a-priori decode still held that calls you, without a recent PSK Reporter list to check it |
 | **[BYP]**, grey line (red if it calls you) | a-priori decode still held: you see it only because Bypass is on |
 | **✓PSK** | sender confirmed active on PSK Reporter |
 

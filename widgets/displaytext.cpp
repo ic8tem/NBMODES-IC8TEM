@@ -1905,6 +1905,8 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   bool nbmGreyRow = false;   // voce 441: riga grigia (dubbia N2/N5/MS, CQ non per me): l'evidenza non la ricolora
   bool nbmDoubtRow = false;   // voce 794: solo le dubbie (N2/N5/MS/a priori non confermate), non i CQ per altri
   bool const nbmHeld = m_nbmHeldId != 0;   // voce 646: a priori non confermata, si vede solo per il Bypass
+  // voce 938: per me ma senza un elenco PSKReporter fresco: grigia col «?», mai rossa ne' nella striscia «chi mi chiama»
+  bool const nbmUnverified = nbmHeld && decodedText.string ().trimmed ().endsWith (QLatin1String ("[?]"));
   nbm::colourBand () = logBook.alert_band (currentBand);   // C5; IC8TEM-Claude (5/12, V9): banda di salita col crossband
   auto const ownClassification = classification ? DecodeClassification {}
     : classifyDecode (decodedText, mode, currentBand, logBook, &m_config->lotw_users ());
@@ -1940,7 +1942,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         {
           // IC8TEM-Claude (9/12, voce 8): con «solo CQ» la riga a me non si scrive, ma chi mi chiama resta in vista
           // nella striscia in cima
-          if (myCall.size () && high_volume_)
+          if (myCall.size () && high_volume_ && !nbmUnverified)
             {
               auto const tw = decodedText.string ().mid (mode == "FT8" || mode == "FT4" || mode == "MSK144" ? 24 : 22)
                 .split (' ', SkipEmptyParts);
@@ -2027,7 +2029,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     }
   // IC8TEM-Claude (22/12, voce 646, revisione): la marca delle a priori mostrate dopo ([PSK], [BIS], [BYP]...) va accanto al paese.
   // In fondo al messaggio finiva alla colonna 65, fuori dai 60 caratteri di serie del pannello
-  static QRegularExpression const nbmApMarkRe {R"(\s+(\[(?:PSK|BIS|MAN|FID|OFF|BYP)\])$)"};
+  static QRegularExpression const nbmApMarkRe {R"(\s+(\[(?:PSK|BIS|MAN|FID|OFF|BYP|\?)\])$)"};
   auto const nbmApMarkAt = nbmApMarkRe.match (message);
   auto const nbmApMark = nbmApMarkAt.captured (1);
   if (!nbmApMark.isEmpty ()) message = message.left (nbmApMarkAt.capturedStart ());
@@ -2293,6 +2295,12 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ") : QString {QChar::Nbsp} + ' ') + ms.text;
       if (ms.doubtful || nbmHeld)
         {
+          if (nbmUnverified)   // voce 938
+            {
+              nbmMyCallLine = false;
+              nbmCallsMePartner = false;
+              nbmMark &= ~(8 | 16);
+            }
           nbmDoubtRow = true;
           fg = QColor {0x9a, 0x9a, 0x9a};
           bg = QColor {};
@@ -2500,7 +2508,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   // «altri messaggi standard») tutte le ricevute; le righe senza colore restano come sono
   {
     auto const& is = nbm::workedStyle ();
-    if (is.inverse && !nbmTxLine && (nbmCq73Line || nbmMyCallLine || is.everyLine) && (fg.isValid () || bg.isValid ()))
+    if (is.inverse && !nbmTxLine && !nbmUnverified && (nbmCq73Line || nbmMyCallLine || is.everyLine) && (fg.isValid () || bg.isValid ()))
       {
         QColor const nbg = fg.isValid () ? fg : palette ().text ().color ();
         QColor const nfg = bg.isValid () ? bg : palette ().base ().color ();

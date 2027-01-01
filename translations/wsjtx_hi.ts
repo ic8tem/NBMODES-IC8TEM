@@ -30124,6 +30124,10 @@ The damaged file is kept as:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>कमज़ोर अपुष्ट AP डिकोड रोकें</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>हाल की PSKReporter सूची के बिना, आपके लिए भेजा गया रोका हुआ डिकोड तुरंत धूसर रंग में [?] चिह्न के साथ दिखता है: न स्वचालित उत्तर, न चेतावनी।</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

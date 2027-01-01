@@ -30124,6 +30124,10 @@ The damaged file is kept as:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>החזק פענוחי AP חלשים שלא אושרו</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>ללא רשימת PSKReporter עדכנית, פענוח מוחזק שמופנה אליך מוצג מיד באפור עם הסימון [?]: ללא תשובה אוטומטית וללא התראה.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

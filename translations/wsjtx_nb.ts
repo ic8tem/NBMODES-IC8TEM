@@ -30124,6 +30124,10 @@ Den skadde filen er beholdt som:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Hold tilbake svake ubekreftede AP-dekodinger</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Uten en fersk PSKReporter-liste vises en tilbakeholdt dekoding til deg straks i grått med merket [?]: ikke noe automatisk svar og ingen varsling.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

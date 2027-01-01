@@ -31770,6 +31770,10 @@ Den beskadigede fil er gemt som:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Hold svage ubekræftede AP-dekodninger tilbage</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Uden en ny PSKReporter-liste vises en tilbageholdt dekodning til dig straks i gråt med mærket [?]: intet automatisk svar og ingen alarm.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

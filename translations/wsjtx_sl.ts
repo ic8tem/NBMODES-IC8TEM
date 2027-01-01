@@ -29819,6 +29819,10 @@ Poškodovana datoteka je shranjena kot:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Zadrži šibka nepotrjena dekodiranja AP</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Brez svežega seznama PSKReporter se zadržano dekodiranje, namenjeno vam, takoj prikaže sivo z oznako [?]: brez samodejnega odgovora in brez opozorila.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

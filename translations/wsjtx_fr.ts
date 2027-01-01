@@ -30489,6 +30489,10 @@ Le fichier endommagé est conservé sous le nom :
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Retenir les décodages AP faibles non confirmés</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Sans liste PSKReporter récente, un décodage retenu qui vous est adressé s&apos;affiche aussitôt en gris avec la marque [?] : pas de réponse automatique ni d&apos;alerte.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

@@ -30503,6 +30503,10 @@ Kahjustatud fail on säilitatud nimega:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Hoia kinni nõrgad kinnitamata AP dekodeeringud</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Ilma värske PSKReporteri loendita näidatakse sulle suunatud kinnipeetud dekodeeringut kohe hallina märgiga [?]: automaatset vastust ega hoiatust ei ole.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

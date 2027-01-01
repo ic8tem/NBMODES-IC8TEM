@@ -30124,6 +30124,10 @@ Het beschadigde bestand is bewaard als:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Zwakke onbevestigde AP-decodes vasthouden</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Zonder recente PSKReporter-lijst wordt een vastgehouden decodering die aan jou gericht is meteen grijs getoond met het teken [?]: geen automatisch antwoord en geen waarschuwing.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

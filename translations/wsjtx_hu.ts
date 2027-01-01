@@ -30640,6 +30640,10 @@ A sérült fájl ezen a néven maradt meg:
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Gyenge, meg nem erősített AP dekódolások visszatartása</translation>
     </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Friss PSKReporter-lista nélkül a neked szóló visszatartott dekódolás azonnal megjelenik szürkén, [?] jellel: nincs automatikus válasz és nincs riasztás.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
