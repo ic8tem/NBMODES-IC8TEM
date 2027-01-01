@@ -20341,8 +20341,12 @@ Stanice, ktoré volajú vás, aktuálny DX, front lovu, automatické volanie Hľ
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Dvojitý posluch (S = SDR, R = rádio): riadky počuté oboma (S+R), len SDR (označené « S») a len rádiom, v blokoch po 15 minút (00, 15, 30, 45), počítané po skončení periódy. Podrobný log má jeden riadok na periódu a súhrn každých 15 minút.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Dvojitý posluch (S = SDR, R = rádio): riadky počuté oboma (S+R), len SDR (označené «[S]») a len rádiom, v blokoch po 15 minút (00, 15, 30, 45), počítané po skončení periódy. Podrobný log má jeden riadok na periódu a súhrn každých 15 minút.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Značky v Aktivite pásma: «[S]» = počulo len SDR; zmení sa na «[S+R]», ak rádio nájde ten istý riadok neskôr. Riadok rádia nemá značku, keď sú značky riadkov rádia vypnuté, keď perióda ešte nie je započítaná («[R]» príde asi po troch periódach), keď SDR neprijalo aspoň 80 % tej periódy alebo keď bola perióda preskočená, pretože ste vysielali.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20586,8 +20590,8 @@ Kým sa súbor nevráti, dekódovanie sa nespustí.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Pri dvojitom posluchu na tej istej frekvencii idú riadky SDR do Aktivity pásma s označením « S»: druhé zobrazenie MS nie je.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Pri dvojitom posluchu na tej istej frekvencii idú riadky SDR do Aktivity pásma s označením «[S]»: druhé zobrazenie MS nie je.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

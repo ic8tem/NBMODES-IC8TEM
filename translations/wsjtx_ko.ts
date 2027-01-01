@@ -20337,8 +20337,12 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>듀얼 수신(S = SDR, R = 무전기): 둘 다 들은 줄(S+R), SDR만 들은 줄(« S» 표시), 무전기만 들은 줄을 15분 블록(00, 15, 30, 45)으로, 주기가 끝난 뒤 셉니다. 상세 로그에는 주기마다 한 줄, 15분마다 요약이 있습니다.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>듀얼 수신(S = SDR, R = 무전기): 둘 다 들은 줄(S+R), SDR만 들은 줄(«[S]» 표시), 무전기만 들은 줄을 15분 블록(00, 15, 30, 45)으로, 주기가 끝난 뒤 셉니다. 상세 로그에는 주기마다 한 줄, 15분마다 요약이 있습니다.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>밴드 활동의 표시: «[S]» = SDR만 수신. 나중에 무전기가 같은 줄을 찾으면 «[S+R]»로 바뀝니다. 무전기 줄에 표시가 없는 경우는 무전기 줄 표시가 꺼져 있을 때, 주기가 아직 집계되지 않았을 때(«[R]»은 약 세 주기 후에 붙습니다), SDR이 그 주기의 80% 이상을 수신하지 못했을 때, 또는 송신 중이어서 주기를 건너뛰었을 때입니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20582,8 +20586,8 @@ NBMODES를 다시 설치하십시오: 패키지를 내려받거나 패키지 관
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>같은 주파수로 듀얼 수신하면 SDR 줄은 « S» 표시와 함께 Band Activity로 갑니다: 두 번째 MS 화면은 없습니다.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>같은 주파수로 듀얼 수신하면 SDR 줄은 «[S]» 표시와 함께 Band Activity로 갑니다: 두 번째 MS 화면은 없습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

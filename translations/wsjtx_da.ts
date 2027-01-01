@@ -20748,8 +20748,12 @@ Fri split: der sendes ingen TX-frekvens til radioen, indstil den manuelt (radioe
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Dobbelt lytning (S = SDR, R = radio): linjer hørt af begge (S+R), kun af SDR'en (markeret » S«) og kun af radioen, i blokke på 15 minutter (00, 15, 30, 45), talt når perioden er slut. Verbose-loggen har én linje pr. periode og en oversigt hvert 15. minut.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Dobbelt lytning (S = SDR, R = radio): linjer hørt af begge (S+R), kun af SDR'en (markeret »[S]«) og kun af radioen, i blokke på 15 minutter (00, 15, 30, 45), talt når perioden er slut. Verbose-loggen har én linje pr. periode og en oversigt hvert 15. minut.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Mærker i Båndaktivitet: »[S]« = kun hørt af SDR; det bliver til »[S+R]«, hvis radioen finder den samme linje senere. En radiolinje har intet mærke, når mærkerne på radiolinjerne er slået fra, når perioden endnu ikke er talt med (»[R]« kommer efter cirka tre perioder), når SDR ikke modtog mindst 80 % af perioden, eller når perioden blev sprunget over, fordi du sendte.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20833,8 +20837,8 @@ Fri split: der sendes ingen TX-frekvens til radioen, indstil den manuelt (radioe
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Med dobbelt lytning på samme frekvens går SDR-linjerne til Båndaktivitet, markeret » S«: der er ingen anden MS-visning.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Med dobbelt lytning på samme frekvens går SDR-linjerne til Båndaktivitet, markeret »[S]«: der er ingen anden MS-visning.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

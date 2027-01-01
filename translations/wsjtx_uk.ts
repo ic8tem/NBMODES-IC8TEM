@@ -19532,8 +19532,12 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Подвійне прослуховування (S = SDR, R = трансивер): рядки, почуті обома (S+R), лише SDR (позначені « S») і лише трансивером, блоками по 15 хвилин (00, 15, 30, 45), підраховуються після завершення періоду. Докладний журнал має один рядок на період і підсумок кожні 15 хвилин.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Подвійне прослуховування (S = SDR, R = трансивер): рядки, почуті обома (S+R), лише SDR (позначені «[S]») і лише трансивером, блоками по 15 хвилин (00, 15, 30, 45), підраховуються після завершення періоду. Докладний журнал має один рядок на період і підсумок кожні 15 хвилин.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Позначки в активності діапазону: «[S]» = прийнято лише SDR; позначка стає «[S+R]», якщо радіостанція пізніше знайде той самий рядок. Рядок радіостанції не має позначки, коли позначки рядків радіостанції вимкнені, коли період ще не підраховано («[R]» з’являється приблизно через три періоди), коли SDR прийняв менше ніж 80% цього періоду або коли період пропущено, бо ви передавали.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -19617,8 +19621,8 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>З подвійним прослуховуванням на тій самій частоті рядки SDR ідуть в «Активність на діапазоні» з позначкою « S»: другого дисплея MS немає.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>З подвійним прослуховуванням на тій самій частоті рядки SDR ідуть в «Активність на діапазоні» з позначкою «[S]»: другого дисплея MS немає.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

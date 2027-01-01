@@ -20775,7 +20775,7 @@ namespace
     if (nb >= 0) line.truncate (nb);
     int const amp = line.indexOf ('&');
     // IC8TEM-Claude (11/12, voce 178): dopo «&  » il messaggio occupa 37 colonne; quello che segue sono i segni aggiunti
-    // dalla finestra senza spazio fisso («(M)», «240 ms corto» della proposta 9, « S» del secondo canale): fuori
+    // dalla finestra senza spazio fisso («(M)», «240 ms corto» della proposta 9, «[S]» del secondo canale): fuori
     // (revisione) la finestra toglie il riempimento prima dei segni: si taglia anche al primo «(», che FSK441 non trasmette
     QString t = amp >= 0 ? line.mid (amp + 1).left (39) : line;
     int const par = amp >= 0 ? t.indexOf ('(') : -1;
@@ -21049,8 +21049,8 @@ void MainWindow::nbmRefreshSdrStatusRow ()
           break;
         }
       lines << flow.toHtmlEscaped ();
-      // IC8TEM-Claude (13/12, voce 381, punto 2): il popup 7 promette «S, R o S+R» ma a video c'era solo la « S»: qui il
-      // contatore delle righe sentite da tutte e due (S+R, resta la riga della radio) e da solo l'SDR (righe « S»)
+      // IC8TEM-Claude (13/12, voce 381, punto 2): il popup 7 promette «S, R o S+R» ma a video c'era solo la «[S]»: qui il
+      // contatore delle righe sentite da tutte e due (S+R, resta la riga della radio) e da solo l'SDR (righe «[S]»)
       if (same)
         {
           if (!nbm::sdrstatus::dualModeHandled (m_mode))
@@ -21755,7 +21755,7 @@ void MainWindow::nbmQ65WindowsView ()
 void MainWindow::nbmSdrCh2Show (QString const& utc, double t, int db, int df, QString const& msg, bool same)
 {
   auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", utc.left (6).toInt (), qBound (-99, db, 999), t, df)
-    + msg.trimmed ().left (37).leftJustified (37) + (same ? " S" : "");
+    + msg.trimmed ().left (37).leftJustified (37) + (same ? QLatin1Char (' ') + nbm::dual::sdrMark () : QString {});   // voce 771
   m_nbmFastModeLabel = m_nbmMshv2->rowMode ();   // voce 551
   m_nbmFastFreqOverride = same ? Frequency (0)
     : Frequency (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ());
@@ -21995,7 +21995,7 @@ void MainWindow::nbmOpenPing2 ()
     {
       LOG_INFO ("Display MS del secondo canale chiesto dal menu: non aperto (" << (same ? "doppio ascolto alla stessa frequenza" : "secondo canale spento") << ")");
       MessageBox::information_message (this, tr ("MS display, second channel"),
-                                       same ? tr ("With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.")
+                                       same ? tr ("With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.")
                                             : tr ("The second channel is off: turn it on in File › SDR receive source."));
       return;
     }

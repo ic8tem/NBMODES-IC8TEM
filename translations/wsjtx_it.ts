@@ -19909,8 +19909,12 @@ Chi chiama te, il DX in corso, la coda della Caccia, la chiamata automatica dei 
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Doppio ascolto (S = SDR, R = radio): righe sentite da tutti e due (S+R), solo dall&apos;SDR (segnate « S») e solo dalla radio, a blocchi di 15 minuti (00, 15, 30, 45), contate a periodo finito. Nel registro verboso c&apos;è una riga per periodo e un riassunto ogni 15 minuti.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Doppio ascolto (S = SDR, R = radio): righe sentite da tutti e due (S+R), solo dall&apos;SDR (segnate «[S]») e solo dalla radio, a blocchi di 15 minuti (00, 15, 30, 45), contate a periodo finito. Nel registro verboso c&apos;è una riga per periodo e un riassunto ogni 15 minuti.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Segni in Attività di Banda: «[S]» = sentita solo dall&apos;SDR; diventa «[S+R]» se la radio trova la stessa riga più tardi. Una riga della radio non ha segno quando i segni delle righe della radio sono spenti, quando il periodo non è ancora contato («[R]» arriva dopo circa tre periodi), quando l&apos;SDR non ha ricevuto almeno l&apos;80% di quel periodo o quando il periodo è stato saltato perché stavi trasmettendo.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20154,8 +20158,8 @@ Finché il file non torna, la decodifica non parte.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Col doppio ascolto alla stessa frequenza le righe dell&apos;SDR vanno in Attività di Banda, con « S»: non c&apos;è un secondo display MS.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Col doppio ascolto alla stessa frequenza le righe dell&apos;SDR vanno in Attività di Banda, con «[S]»: non c&apos;è un secondo display MS.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

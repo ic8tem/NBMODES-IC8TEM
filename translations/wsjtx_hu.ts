@@ -19780,8 +19780,12 @@ Szabad split: a rádió nem kap TX frekvenciát, hangolja kézzel (rádióskála
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Kettős vétel (S = SDR, R = rádió): mindkettő által hallott sorok (S+R), csak az SDR által hallottak (jelölés: „ S”) és csak a rádió által hallottak, 15 perces blokkokban (00, 15, 30, 45), a periódus végén számolva. A részletes naplóban periódusonként egy sor és 15 percenként egy összesítés van.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Kettős vétel (S = SDR, R = rádió): mindkettő által hallott sorok (S+R), csak az SDR által hallottak (jelölés: „[S]”) és csak a rádió által hallottak, 15 perces blokkokban (00, 15, 30, 45), a periódus végén számolva. A részletes naplóban periódusonként egy sor és 15 percenként egy összesítés van.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Jelek a Sávaktivitásban: „[S]” = csak az SDR hallotta; „[S+R]” lesz belőle, ha a rádió később megtalálja ugyanazt a sort. A rádió sorának nincs jele, ha a rádió sorainak jelölése ki van kapcsolva, ha a periódus még nincs megszámolva (az „[R]” körülbelül három periódus után jön), ha az SDR nem vette a periódus legalább 80%-át, vagy ha a periódus kimaradt, mert Ön adott.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -19865,8 +19869,8 @@ Szabad split: a rádió nem kap TX frekvenciát, hangolja kézzel (rádióskála
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Ugyanazon a frekvencián zajló kettős vételnél az SDR sorai a Sávaktivitásba kerülnek „ S” jelöléssel: nincs második MS kijelző.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Ugyanazon a frekvencián zajló kettős vételnél az SDR sorai a Sávaktivitásba kerülnek „[S]” jelöléssel: nincs második MS kijelző.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

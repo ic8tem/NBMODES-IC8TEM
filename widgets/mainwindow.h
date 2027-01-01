@@ -2888,6 +2888,7 @@ private:
   mutable bool m_nbmDivRemoteCached {false};
   void nbmDivBrakeLog (DecodedText const& d);
   void nbmDivSync ();
+  static QString marksHelp ();   // voce 771: che cosa vogliono dire i segni e perche' una riga puo' non averne
   void nbmDivNoteRadio (DecodedText const& d);
   void nbmDivBoth (QString const& utc, int sdrDb, QString const& msg);
   void nbmDivSdrOnly (QString const& utc, int sdrDb, QString const& msg);

@@ -20341,8 +20341,12 @@ Jus šaukiančios stotys, dabartinis DX, medžioklės eilė, automatinis Wanted 
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Dvigubas klausymas (S = SDR, R = radijas): eilutės, girdėtos abiejų (S+R), tik SDR (pažymėtos „ S“) ir tik radijo, 15 minučių blokais (00, 15, 30, 45), skaičiuojama periodui pasibaigus. Išsamiame žurnale – po eilutę periodui ir suvestinė kas 15 minučių.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Dvigubas klausymas (S = SDR, R = radijas): eilutės, girdėtos abiejų (S+R), tik SDR (pažymėtos „[S]“) ir tik radijo, 15 minučių blokais (00, 15, 30, 45), skaičiuojama periodui pasibaigus. Išsamiame žurnale – po eilutę periodui ir suvestinė kas 15 minučių.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Žymos diapazono veikloje: „[S]“ = girdėjo tik SDR; ji tampa „[S+R]“, jei radijas vėliau randa tą pačią eilutę. Radijo eilutė neturi žymos, kai radijo eilučių žymos išjungtos, kai periodas dar nesuskaičiuotas („[R]“ atsiranda maždaug po trijų periodų), kai SDR nepriėmė bent 80 % to periodo arba kai periodas praleistas, nes siuntėte.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20586,8 +20590,8 @@ Kol failo nebus, dekodavimas neprasidės.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Su dvigubu klausymu tame pačiame dažnyje SDR eilutės patenka į Diapazono veiklą, pažymėtos „ S“: antro MS ekrano nėra.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Su dvigubu klausymu tame pačiame dažnyje SDR eilutės patenka į Diapazono veiklą, pažymėtos „[S]“: antro MS ekrano nėra.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

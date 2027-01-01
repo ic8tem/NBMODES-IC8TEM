@@ -20339,8 +20339,12 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>ड्यूल लिसनिंग (S = SDR, R = रेडियो): दोनों से सुनी पंक्तियाँ (S+R), केवल SDR से (« S» चिह्नित) और केवल रेडियो से, 15 मिनट के खंडों (00, 15, 30, 45) में, अवधि खत्म होने पर गिनी जाती हैं। verbose log में प्रति अवधि एक पंक्ति और हर 15 मिनट पर सारांश होता है।</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>ड्यूल लिसनिंग (S = SDR, R = रेडियो): दोनों से सुनी पंक्तियाँ (S+R), केवल SDR से («[S]» चिह्नित) और केवल रेडियो से, 15 मिनट के खंडों (00, 15, 30, 45) में, अवधि खत्म होने पर गिनी जाती हैं। verbose log में प्रति अवधि एक पंक्ति और हर 15 मिनट पर सारांश होता है।</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>बैंड गतिविधि में चिह्न: «[S]» = केवल SDR ने सुना; यदि रेडियो वही पंक्ति बाद में पाता है तो यह «[S+R]» बन जाता है। रेडियो की पंक्ति पर चिह्न नहीं होता जब रेडियो पंक्तियों के चिह्न बंद हों, जब अवधि अभी गिनी न गई हो («[R]» लगभग तीन अवधियों बाद आता है), जब SDR को उस अवधि का कम से कम 80% न मिला हो, या जब अवधि इसलिए छोड़ी गई हो कि आप प्रसारण कर रहे थे।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20584,8 +20588,8 @@ NBMODES फिर इंस्टॉल करें: पैकेज डाउ�
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>एक ही आवृत्ति पर ड्यूल लिसनिंग में SDR पंक्तियाँ « S» चिह्न के साथ बैंड गतिविधि में जाती हैं: कोई दूसरा MS डिस्प्ले नहीं।</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>एक ही आवृत्ति पर ड्यूल लिसनिंग में SDR पंक्तियाँ «[S]» चिह्न के साथ बैंड गतिविधि में जाती हैं: कोई दूसरा MS डिस्प्ले नहीं।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

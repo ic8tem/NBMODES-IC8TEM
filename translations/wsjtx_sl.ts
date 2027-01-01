@@ -17680,8 +17680,12 @@ Postaje, ki vas kličejo, trenutni DX, vrsta lova, samodejni klic iskanih, zakle
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Dvojni sprejem (S = SDR, R = postaja): vrstice, ki sta jih slišala oba (S+R), samo SDR (oznaka » S«) in samo postaja, v blokih po 15 minut (00, 15, 30, 45), šteto po koncu obdobja. V podrobnem dnevniku je ena vrstica na obdobje in povzetek vsakih 15 minut.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Dvojni sprejem (S = SDR, R = postaja): vrstice, ki sta jih slišala oba (S+R), samo SDR (oznaka »[S]«) in samo postaja, v blokih po 15 minut (00, 15, 30, 45), šteto po koncu obdobja. V podrobnem dnevniku je ena vrstica na obdobje in povzetek vsakih 15 minut.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Oznake v Dejavnosti na pasu: »[S]« = slišal samo SDR; postane »[S+R]«, če radio pozneje najde isto vrstico. Vrstica radia nima oznake, kadar so oznake vrstic radia izklopljene, kadar obdobje še ni prešteto (»[R]« pride po približno treh obdobjih), kadar SDR ni sprejel vsaj 80 % tega obdobja ali kadar je bilo obdobje preskočeno, ker ste oddajali.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -17925,8 +17929,8 @@ Dokler datoteke ni nazaj, se dekodiranje ne začne.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Pri dvojnem sprejemu na isti frekvenci gredo vrstice SDR v okno Aktivnost na pasu, označene z » S«: drugega prikaza MS ni.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Pri dvojnem sprejemu na isti frekvenci gredo vrstice SDR v okno Aktivnost na pasu, označene z »[S]«: drugega prikaza MS ni.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

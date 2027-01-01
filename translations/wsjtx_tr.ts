@@ -19580,8 +19580,12 @@ Serbest split: telsize TX frekansı gönderilmez, onu elle ayarlayın (telsiz ka
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Çift dinleme (S = SDR, R = telsiz): ikisinin de duyduğu satırlar (S+R), yalnızca SDR'nin duyduğu (« S» ile işaretli) ve yalnızca telsizin duyduğu, 15 dakikalık bloklarda (00, 15, 30, 45), periyot bitince sayılır. Ayrıntılı logda periyot başına bir satır ve her 15 dakikada bir özet bulunur.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Çift dinleme (S = SDR, R = telsiz): ikisinin de duyduğu satırlar (S+R), yalnızca SDR'nin duyduğu («[S]» ile işaretli) ve yalnızca telsizin duyduğu, 15 dakikalık bloklarda (00, 15, 30, 45), periyot bitince sayılır. Ayrıntılı logda periyot başına bir satır ve her 15 dakikada bir özet bulunur.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Bant Etkinliği işaretleri: «[S]» = yalnızca SDR duydu; telsiz aynı satırı daha sonra bulursa «[S+R]» olur. Telsiz satırlarının işaretleri kapalıyken, periyot henüz sayılmamışken («[R]» yaklaşık üç periyot sonra gelir), SDR o periyodun en az %80’ini almamışken veya gönderme yaptığınız için periyot atlanmışken telsiz satırında işaret olmaz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -19665,8 +19669,8 @@ Serbest split: telsize TX frekansı gönderilmez, onu elle ayarlayın (telsiz ka
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Aynı frekansta çift dinlemeyle SDR satırları « S» işaretiyle Bant Aktivitesi'ne gider: ikinci bir MS ekranı yoktur.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Aynı frekansta çift dinlemeyle SDR satırları «[S]» işaretiyle Bant Aktivitesi'ne gider: ikinci bir MS ekranı yoktur.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

@@ -20020,8 +20020,12 @@ Freier Split: es wird keine TX-Frequenz an das Funkgerät gesendet, von Hand abs
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Doppelempfang (S = SDR, R = Funkgerät): Zeilen, die beide gehört haben (S+R), nur das SDR (markiert mit „ S“) und nur das Funkgerät, in Blöcken von 15 Minuten (00, 15, 30, 45), gezählt nach Ende der Periode. Das Verbose-Log hat eine Zeile pro Periode und alle 15 Minuten eine Zusammenfassung.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Doppelempfang (S = SDR, R = Funkgerät): Zeilen, die beide gehört haben (S+R), nur das SDR (markiert mit „[S]“) und nur das Funkgerät, in Blöcken von 15 Minuten (00, 15, 30, 45), gezählt nach Ende der Periode. Das Verbose-Log hat eine Zeile pro Periode und alle 15 Minuten eine Zusammenfassung.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Zeichen in der Bandaktivität: „[S]“ = nur vom SDR gehört; es wird zu „[S+R]“, wenn das Funkgerät dieselbe Zeile später findet. Eine Zeile des Funkgeräts hat kein Zeichen, wenn die Zeichen für diese Zeilen ausgeschaltet sind, wenn die Periode noch nicht gezählt ist („[R]“ kommt nach etwa drei Perioden), wenn das SDR nicht mindestens 80 % dieser Periode empfangen hat oder wenn die Periode übersprungen wurde, weil Sie gesendet haben.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20105,8 +20109,8 @@ Freier Split: es wird keine TX-Frequenz an das Funkgerät gesendet, von Hand abs
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Bei Doppelempfang auf derselben Frequenz gehen die SDR-Zeilen in die Bandaktivität, markiert mit „ S“: es gibt keine zweite MS-Anzeige.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Bei Doppelempfang auf derselben Frequenz gehen die SDR-Zeilen in die Bandaktivität, markiert mit „[S]“: es gibt keine zweite MS-Anzeige.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
