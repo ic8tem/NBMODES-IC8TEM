@@ -7338,6 +7338,26 @@ Fejl(%2): %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR-dekoderen virker ikke</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>En dekoderfil mangler eller er blokeret: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES prøver igen ved hver periode.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Udsendelsen er stoppet: tryk på Aktiver Tx for at starte den igen.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR-dekoderen virker igen. Udsendelsen er stoppet: tryk på Aktiver Tx for at starte den igen.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>Ingen mus eller tastatur på NBMODES i %1 minutter. Tryk på Aktiver Tx for at sende igen.</translation>
     </message>

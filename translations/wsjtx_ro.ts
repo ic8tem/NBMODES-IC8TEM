@@ -7195,6 +7195,26 @@ Eroare: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>Decodorul WSPR nu funcționează</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Un fișier al decodorului lipsește sau este blocat: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES încearcă din nou la fiecare perioadă.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Emisia este oprită: apasă Activează Tx pentru a o reporni.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Decodorul WSPR funcționează din nou. Emisia este oprită: apasă Activează Tx pentru a o reporni.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>Niciun mouse sau tastatură în NBMODES de %1 minute. Apasă Activează Tx pentru a emite din nou.</translation>
     </message>

@@ -7263,6 +7263,26 @@ Error(%2): %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>El descodificador WSPR no funciona</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Falta un fitxer del descodificador o està blocat: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES ho torna a provar a cada període.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>La transmissió està aturada: premeu Activa TX per tornar-la a engegar.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>El descodificador WSPR torna a funcionar. La transmissió està aturada: premeu Activa TX per tornar-la a engegar.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>Cap acció amb el ratolí o el teclat a NBMODES durant %1 minuts. Premeu Activa TX per tornar a transmetre.</translation>
     </message>

@@ -1655,26 +1655,17 @@ MainWindow::MainWindow(QDir const& temp_directory,
 #if QT_VERSION < QT_VERSION_CHECK (5, 6, 0)
   connect(&p1, static_cast<void (QProcess::*) (QProcess::ProcessError)> (&QProcess::error),
           [this] (QProcess::ProcessError error) {
-            subProcessError (&p1, error);
-          });
 #else
   connect(&p1, &QProcess::errorOccurred, [this] (QProcess::ProcessError error) {
-                                           subProcessError (&p1, error);
-                                         });
 #endif
+            // IC8TEM-Claude (31/12, voce 928, IC8TEM: «Resta aperto»): un guasto di wsprd non chiude piu' NBMODES. Solo se non
+            // parte: negli altri casi arriva anche finished
+            if (QProcess::FailedToStart == error) nbmWsprdDone (true, 0, false);
+            else LOG_WARN ("WSPR: errore del processo di decodifica: " << p1.errorString ().toStdString ());
+          });
   connect(&p1, static_cast<void (QProcess::*) (int, QProcess::ExitStatus)> (&QProcess::finished),
           [this] (int exitCode, QProcess::ExitStatus status) {
-            // IC8TEM-Claude (22/12, voce 651): il messaggio aspetta l'operatore e poi NBMODES si chiude: la TX si ferma prima,
-            // come in subProcessError. In WSPR non c'e' il watchdog: il beacon continuava nei suoi periodi, e wsprd ne apriva
-            // un altro ogni due minuti sopra il primo
-            if (m_nbmDecoderLost) return;
-            if (m_valid && (exitCode || QProcess::NormalExit != status)) nbmDecoderLostStopTx ();
-            if (subProcessFailed (&p1, exitCode, status))
-              {
-                m_valid = false;          // ensures exit if still
-                                          // constructing
-                QTimer::singleShot (0, this, SLOT (close ()));
-              }
+            nbmWsprdDone (false, exitCode, QProcess::NormalExit != status);
           });
 
 #if QT_VERSION < QT_VERSION_CHECK (5, 6, 0)
@@ -1683,7 +1674,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
 #else
   connect(&p3, &QProcess::errorOccurred, [this] (QProcess::ProcessError error) {
 #endif
-            // IC8TEM-Claude (22/12, voce 651): come in finished, qui sotto. subProcessError fermava il beacon, apriva una
+            // IC8TEM-Claude (22/12, voce 651): come in finished, qui sotto. Il gestore di allora fermava il beacon, apriva una
             // finestra e poi chiudeva NBMODES, per uno script facoltativo. Se cade (Crashed) lo dice finished
             if (QProcess::Crashed == error) return;
 #if !defined(Q_OS_WIN)
@@ -4481,6 +4472,17 @@ void MainWindow::dataSink(qint64 frames)
 
 void MainWindow::startP1()
 {
+  // voce 928: quello di prima ha gia' dato le sue righe ma non e' ancora uscito. start () non farebbe niente e la decodifica
+  // resterebbe «in corso» per sempre: si aspetta che esca, al massimo 10 s, poi si chiude
+  if (QProcess::NotRunning != p1.state ())
+    {
+      if (++m_nbmWsprdWaits == 10) p1.kill ();
+      p1Timer.start (1000);
+      return;
+    }
+  m_nbmWsprdWaits = 0;
+  m_nbmWsprdStartMs = nbm::power::uptimeMs ();
+  m_nbmWsprdFinished = false;
   p1.start (QDir::toNativeSeparators (QDir {QApplication::applicationDirPath ()}.absoluteFilePath (NBM_WSPRD_EXE)), m_cmndP1);
 }
 
@@ -18224,6 +18226,7 @@ void MainWindow::p1ReadFromStdout()                        //p1readFromStdout
       if(t.contains(" <" + m_config.my_callsign() + "> ")) continue;
     }
     if(t.indexOf("<DecodeFinished>") >= 0) {
+      m_nbmWsprdFinished = true;   // voce 928
       m_bDecoded = m_nWSPRdecodes > 0;
       if(!m_diskData) {
         WSPR_history(m_dialFreqRxWSPR, m_nWSPRdecodes);

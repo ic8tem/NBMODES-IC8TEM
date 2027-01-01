@@ -7194,6 +7194,26 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>מפענח WSPR אינו פועל</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>קובץ של המפענח חסר או חסום: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES מנסה שוב בכל מחזור.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>השידור נעצר: לחץ על «אפשר Tx» כדי להפעילו שוב.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>מפענח WSPR פועל שוב. השידור נעצר: לחץ על «אפשר Tx» כדי להפעילו שוב.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>לא היה שימוש בעכבר או במקלדת ב-NBMODES במשך %1 דקות. לחץ על «אפשר Tx» כדי לשדר שוב.</translation>
     </message>

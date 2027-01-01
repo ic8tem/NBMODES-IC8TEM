@@ -7333,6 +7333,26 @@ Error(%2): %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR デコーダが動作していません</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>デコーダのファイルがないか、ブロックされています: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES は各ピリオドで再試行します。</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>送信は停止しています。再開するには「送信許可」を押してください。</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR デコーダが再び動作しています。送信は停止しています。再開するには「送信許可」を押してください。</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>NBMODES で %1 分間マウスもキーボードも操作されていません。再び送信するには「送信許可」を押してください。</translation>
     </message>

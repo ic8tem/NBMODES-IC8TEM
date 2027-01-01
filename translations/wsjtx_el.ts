@@ -7194,6 +7194,26 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>Ο αποκωδικοποιητής WSPR δεν λειτουργεί</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Ένα αρχείο του αποκωδικοποιητή λείπει ή είναι μπλοκαρισμένο: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>Το NBMODES δοκιμάζει ξανά σε κάθε περίοδο.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Η εκπομπή έχει σταματήσει: πατήστε Ενεργοποίηση TX για να ξεκινήσει ξανά.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Ο αποκωδικοποιητής WSPR λειτουργεί ξανά. Η εκπομπή έχει σταματήσει: πατήστε Ενεργοποίηση TX για να ξεκινήσει ξανά.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>Κανένα ποντίκι ή πληκτρολόγιο στο NBMODES για %1 λεπτά. Πατήστε Ενεργοποίηση TX για να εκπέμψετε ξανά.</translation>
     </message>

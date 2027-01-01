@@ -300,6 +300,7 @@ class MMTTYIF;
 #include "NbmAlcGuard.hpp"   // voce 405
 #include "NbmGpuLeakGuard.hpp"   // voce 481
 #include "NbmAwayLimit.hpp"   // voce 927
+#include "NbmWsprdFault.hpp"   // voce 928
 #include "Transceiver/NbmTciLink.hpp"   // voce 485: nbm::TciLinkStatus
 #include "widgets/NbmDecoderRestart.hpp"   // voce 496: decoder che si chiude da solo
 #include "widgets/NbmImport.hpp"   // voce 517: nbm::ImportResult dell'importazione in un thread a parte
@@ -3929,10 +3930,8 @@ private:
   void wav_file_loaded ();
   void update_wav_file_actions ();
   void finishDecodeUi ();
-  bool subProcessFailed (QProcess *, int exit_code, QProcess::ExitStatus);
   bool subProcessFailed (QString const& program, QStringList const& processArguments,
                          int exit_code, QProcess::ExitStatus, QByteArray const& standardError);
-  void subProcessError (QProcess *, QProcess::ProcessError);
   void subProcessError (QString const& program, QStringList const& processArguments,
                         QString const& detail);
   void statusUpdate () const;
@@ -4104,6 +4103,17 @@ private:
   bool nbmDecoderStartRefused (DecoderBackend::Failure const& failure) const;   // IC8TEM-Claude (22/12, voce 551)
   bool nbmDecoderMissingPopup (QString const& file, bool retry);
   bool nbmProcessFileMissing (QString const& program);
+  QString nbmMissingDllText (QString const& exe, int exitCode) const;
+  // IC8TEM-Claude (31/12, voce 928): decoder WSPR guasto o mancante, NBMODES resta aperto (mainwindow_v928.cpp)
+  void nbmWsprdDone (bool startError, int exitCode, bool crashed);
+  void nbmWsprdTick (qint64 now);
+  void nbmWsprdAlert (bool txStopped);
+  nbm::wsprdfault::Series m_nbmWsprdSeries;
+  qint64 m_nbmWsprdStartMs {0};           // partenza dell'ultima decodifica
+  QString m_nbmWsprdWhy;                  // motivo nell'avviso (vuoto: nessun avviso)
+  int m_nbmWsprdWaits {0};                // secondi ad aspettare che il processo di prima esca
+  bool m_nbmWsprdFinished {false};        // <DecodeFinished> arrivato in questa decodifica
+  QPointer<QMessageBox> m_nbmWsprdBox;
   QStringList m_nbmMissingShown;
   void nbmDecoderMissingBar (QString const& file);
   QString m_nbmMissingFile;          // file del decoder che manca (vuoto: niente)

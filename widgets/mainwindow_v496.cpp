@@ -214,6 +214,7 @@ void MainWindow::nbmFaultTxHoldEnd ()
   m_nbmAwayHeld = false;   // voce 927
   nbmClearAlert (QStringLiteral ("txheld"));
   nbmClearAlert (QStringLiteral ("away"));
+  if (!m_nbmWsprdWhy.isEmpty ()) nbmWsprdAlert (false);   // voce 928: decoder ancora guasto, ma la TX non e' piu' ferma
 }
 
 // chi lascia rispondere NBMODES da solo deve sapere perche' tace. La barra di stato si vede solo nella vista JTDX: nelle altre
@@ -463,6 +464,21 @@ bool MainWindow::nbmDecoderStartRefused (DecoderBackend::Failure const& failure)
                                                    !exe.isEmpty () && QFileInfo::exists (exe));
 }
 
+// quali DLL mancano accanto all'eseguibile, una per riga (anche per wsprd, voce 928)
+QString MainWindow::nbmMissingDllText (QString const& exe, int exitCode) const
+{
+  QDir const dir {QFileInfo {exe}.absolutePath ()};
+  auto const missing = nbm::decmissing::missingDlls ([&dir] (QString const& n) {return dir.exists (n);});
+  if (missing.isEmpty ())
+    return tr ("a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 "
+               "(Universal C Runtime) may be missing.")
+      .arg (QDir::toNativeSeparators (exe)
+            , QStringLiteral ("0x") + QString::number (quint32 (exitCode), 16).toUpper ().rightJustified (8, QLatin1Char {'0'}));
+  QStringList files;
+  for (auto const& n : missing) files << QDir::toNativeSeparators (dir.filePath (n));
+  return files.join (QLatin1Char {'\n'});
+}
+
 bool MainWindow::nbmDecoderFileMissing (DecoderBackend::Failure const& failure)
 {
   using Kind = DecoderBackend::Failure::Kind;
@@ -489,16 +505,9 @@ bool MainWindow::nbmDecoderFileMissing (DecoderBackend::Failure const& failure)
       break;
     case nbm::decmissing::Cause::Dll:
       {
-        QDir const dir {QFileInfo {exe}.absolutePath ()};
-        auto const missing = nbm::decmissing::missingDlls ([&dir] (QString const& n) {return dir.exists (n);});
-        auto const code = QStringLiteral ("0x") + QString::number (quint32 (failure.code), 16).toUpper ().rightJustified (8, QLatin1Char {'0'});
-        if (missing.isEmpty ())
-          file = tr ("a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 "
-                     "(Universal C Runtime) may be missing.").arg (program, code);
-        else
-          for (auto const& n : missing) file += (file.isEmpty () ? QString {} : QStringLiteral ("\n")) + QDir::toNativeSeparators (dir.filePath (n));
-        why = QStringLiteral ("manca una DLL, codice ") + code
-          + (missing.isEmpty () ? QString {} : QStringLiteral (": ") + missing.join (QStringLiteral (", ")));
+        file = nbmMissingDllText (exe, failure.code);
+        why = QStringLiteral ("manca una DLL, codice 0x") + QString::number (quint32 (failure.code), 16).toUpper ()
+          + QStringLiteral (": ") + QString {file}.replace (QLatin1Char {'\n'}, QStringLiteral (", "));
       }
       break;
     case nbm::decmissing::Cause::None:
@@ -518,7 +527,7 @@ bool MainWindow::nbmDecoderFileMissing (DecoderBackend::Failure const& failure)
 }
 
 // popup del file mancante. retry: pulsante «Riprova» che rilancia il decoder (solo per il decoder principale); senza,
-// NBMODES poi si chiude come prima (wsprd: la decodifica WSPR resterebbe a meta')
+// NBMODES poi si chiude come prima
 bool MainWindow::nbmDecoderMissingPopup (QString const& file, bool retry)
 {
   if (m_splash && m_splash->isVisible ()) m_splash->hide ();
@@ -544,7 +553,7 @@ bool MainWindow::nbmDecoderMissingPopup (QString const& file, bool retry)
   return false;
 }
 
-// processi lanciati a ogni decodifica (wsprd in WSPR): se l'eseguibile manca, al posto del messaggio di sistema lo stesso
+// decoder principale (wsprd: mainwindow_v928.cpp): se l'eseguibile manca, al posto del messaggio di sistema lo stesso
 // popup che spiega cosa fare, poi il comportamento di prima (chiusura). Vero se il file manca
 bool MainWindow::nbmProcessFileMissing (QString const& program)
 {

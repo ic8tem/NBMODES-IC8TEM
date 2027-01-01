@@ -7198,6 +7198,26 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>مفكك WSPR لا يعمل</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>أحد ملفات المفكك ناقص أو محجوب: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>يعيد NBMODES المحاولة في كل فترة.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>الإرسال متوقف: اضغط «تفعيل TX» لبدئه من جديد.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>عاد مفكك WSPR إلى العمل. الإرسال متوقف: اضغط «تفعيل TX» لبدئه من جديد.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>لم تُستخدم الفأرة أو لوحة المفاتيح في NBMODES منذ %1 دقيقة. اضغط «تفعيل TX» للإرسال من جديد.</translation>
     </message>

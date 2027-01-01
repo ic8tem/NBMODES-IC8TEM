@@ -7281,6 +7281,26 @@ Viga: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR-dekooder ei tööta</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Dekoodri fail puudub või on blokeeritud: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES proovib uuesti igas perioodis.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Saatmine on peatatud: taaskäivitamiseks vajuta Luba Tx.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR-dekooder töötab jälle. Saatmine on peatatud: taaskäivitamiseks vajuta Luba Tx.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>NBMODES-is pole %1 minutit hiirt ega klaviatuuri kasutatud. Uuesti saatmiseks vajuta Luba Tx.</translation>
     </message>

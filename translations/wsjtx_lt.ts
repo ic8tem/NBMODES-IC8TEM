@@ -7195,6 +7195,26 @@ Klaida: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR dekoderis neveikia</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Dekoderio failo trūksta arba jis užblokuotas: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES bando iš naujo kiekvieną periodą.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Siuntimas sustabdytas: norėdami vėl pradėti, paspauskite „Įjungti Tx“.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR dekoderis vėl veikia. Siuntimas sustabdytas: norėdami vėl pradėti, paspauskite „Įjungti Tx“.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>NBMODES %1 min. nebuvo pelės ar klaviatūros veiksmų. Norėdami vėl siųsti, paspauskite „Įjungti Tx“.</translation>
     </message>

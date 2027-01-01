@@ -7267,6 +7267,26 @@ Error(%2): %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>Декодер WSPR не работает</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Файл декодера отсутствует или заблокирован: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES повторяет попытку в каждом периоде.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Передача остановлена: нажмите «Разреш. TX», чтобы возобновить её.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Декодер WSPR снова работает. Передача остановлена: нажмите «Разреш. TX», чтобы возобновить её.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>Мышь и клавиатура не использовались в NBMODES %1 мин. Нажмите «Разреш. TX», чтобы снова передавать.</translation>
     </message>

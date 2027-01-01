@@ -7193,6 +7193,26 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR 디코더가 작동하지 않음</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>디코더 파일이 없거나 차단되었습니다: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES는 매 주기마다 다시 시도합니다.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>송신이 중지되었습니다. 다시 시작하려면 Enable Tx를 누르십시오.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR 디코더가 다시 작동합니다. 송신이 중지되었습니다. 다시 시작하려면 Enable Tx를 누르십시오.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>%1분 동안 NBMODES에서 마우스나 키보드 입력이 없었습니다. 다시 송신하려면 Enable Tx를 누르십시오.</translation>
     </message>

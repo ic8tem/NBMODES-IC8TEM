@@ -7211,6 +7211,26 @@ Napaka: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>Dekodirnik WSPR ne deluje</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Datoteka dekodirnika manjka ali je blokirana: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES poskusi znova v vsaki periodi.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Oddajanje je ustavljeno: za ponovni zagon pritisnite Omogoči TX.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekodirnik WSPR spet deluje. Oddajanje je ustavljeno: za ponovni zagon pritisnite Omogoči TX.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>V NBMODES %1 minut ni bilo uporabe miške ali tipkovnice. Za ponovno oddajanje pritisnite Omogoči TX.</translation>
     </message>

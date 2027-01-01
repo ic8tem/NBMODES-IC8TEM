@@ -7286,6 +7286,26 @@ Erro: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>O decodificador WSPR não está funcionando</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Um arquivo do decodificador está faltando ou bloqueado: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>O NBMODES tenta novamente a cada período.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>A transmissão está parada: pressione Iniciar Tx para reiniciá-la.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>O decodificador WSPR voltou a funcionar. A transmissão está parada: pressione Iniciar Tx para reiniciá-la.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>Sem mouse ou teclado no NBMODES há %1 minutos. Pressione Iniciar Tx para transmitir novamente.</translation>
     </message>

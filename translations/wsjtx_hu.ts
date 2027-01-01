@@ -7238,6 +7238,26 @@ Hiba(%2): %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>A WSPR dekóder nem működik</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Egy dekóderfájl hiányzik vagy blokkolva van: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>Az NBMODES minden periódusban újra próbálkozik.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Az adás leállt: az újraindításhoz nyomja meg a TX engedélyezése gombot.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>A WSPR dekóder ismét működik. Az adás leállt: az újraindításhoz nyomja meg a TX engedélyezése gombot.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>%1 perce nem használták az egeret vagy a billentyűzetet az NBMODES-ban. Az újabb adáshoz nyomja meg a TX engedélyezése gombot.</translation>
     </message>

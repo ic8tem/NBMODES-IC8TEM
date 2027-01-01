@@ -7277,6 +7277,26 @@ Hata: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR çözücüsü çalışmıyor</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Bir çözücü dosyası eksik veya engellenmiş: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES her periyotta yeniden dener.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Gönderme durduruldu: yeniden başlatmak için TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR çözücüsü yeniden çalışıyor. Gönderme durduruldu: yeniden başlatmak için TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>NBMODES üzerinde %1 dakikadır fare veya klavye kullanılmadı. Yeniden göndermek için TX Etkinleştir&apos;e basın.</translation>
     </message>

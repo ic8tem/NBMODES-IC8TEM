@@ -7195,6 +7195,26 @@ Chyba: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>Dekodér WSPR nefunguje</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Soubor dekodéru chybí nebo je blokován: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES to zkouší znovu v každé periodě.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Vysílání je zastaveno: znovu ho spustíte tlačítkem Povolit Tx.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekodér WSPR opět funguje. Vysílání je zastaveno: znovu ho spustíte tlačítkem Povolit Tx.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>Žádná myš ani klávesnice v NBMODES po dobu %1 minut. Pro další vysílání stiskněte Povolit Tx.</translation>
     </message>

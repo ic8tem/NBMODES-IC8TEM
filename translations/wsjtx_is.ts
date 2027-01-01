@@ -7194,6 +7194,26 @@ Villa: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR-afkóðarinn virkar ekki</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Skrá afkóðara vantar eða er lokuð: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES reynir aftur í hverri lotu.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Sending er stöðvuð: ýttu á Leyfa TX til að hefja hana aftur.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR-afkóðarinn virkar aftur. Sending er stöðvuð: ýttu á Leyfa TX til að hefja hana aftur.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>Hvorki mús né lyklaborð notað í NBMODES í %1 mínútur. Ýttu á Leyfa TX til að senda aftur.</translation>
     </message>

@@ -7194,6 +7194,26 @@ Fout: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR-decoder werkt niet</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Een decoderbestand ontbreekt of is geblokkeerd: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES probeert het elke periode opnieuw.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Het zenden is gestopt: druk op TX inschakelen om het weer te starten.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>De WSPR-decoder werkt weer. Het zenden is gestopt: druk op TX inschakelen om het weer te starten.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>Al %1 minuten geen muis of toetsenbord op NBMODES. Druk op TX inschakelen om weer te zenden.</translation>
     </message>

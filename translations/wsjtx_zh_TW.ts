@@ -7214,6 +7214,26 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR 解碼器無法運作</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>解碼器檔案遺失或遭封鎖：%1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES 會在每個週期重試。</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>發送已停止：按下「啟用發送」重新開始。</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR 解碼器已恢復運作。發送已停止：按下「啟用發送」重新開始。</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>已有 %1 分鐘未在 NBMODES 上使用滑鼠或鍵盤。按下「啟用發送」可重新發送。</translation>
     </message>

@@ -7193,6 +7193,26 @@ Kesalahan: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>Dekoder WSPR tidak berfungsi</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>File dekoder tidak ada atau diblokir: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES mencoba lagi pada setiap periode.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Pancaran dihentikan: tekan Aktifkan Tx untuk memulainya lagi.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekoder WSPR berfungsi kembali. Pancaran dihentikan: tekan Aktifkan Tx untuk memulainya lagi.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>Tidak ada mouse atau keyboard di NBMODES selama %1 menit. Tekan Aktifkan Tx untuk memancar lagi.</translation>
     </message>

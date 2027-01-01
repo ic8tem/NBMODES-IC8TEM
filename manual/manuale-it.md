@@ -7193,6 +7193,9 @@ l'elenco, con le voci dei lavori fra parentesi.
 - **Antivirus** (voce 496). Se l'antivirus mette in quarantena il decoder o una sua DLL, NBMODES non si chiude: un avviso
   dice quale file manca, come ripristinarlo (o reinstallare) e c'è **Riprova**. Finché il file manca, una scritta rossa
   fissa lo ricorda e cliccandola si riapre l'avviso. Sul Mac e su Linux l'avviso dice di installare di nuovo NBMODES.
+- **Decoder WSPR guasto o mancante** (voce 928, dalla 1.19.0). NBMODES resta aperto: ferma TX e beacon, lo dice una volta sola in
+  un riquadro rosso (se manca un file spiega come rimetterlo) e riprova a ogni periodo. Quando il decoder funziona di nuovo il
+  riquadro lo dice; la TX la riaccendi tu con **Abilita TX**. Gli altri modi continuano.
 - **Messaggi di guasto e trasmissione** (voce 651, dopo la 1.12.0). Se il decoder manca o non riesce a partire, se la scheda
   audio di trasmissione va in errore, o se la radio cade con le Impostazioni aperte, prima di aprire il messaggio NBMODES
   ferma trasmissione, Tune, Multi Answer, Caccia e aggancio. Finché il messaggio è aperto niente li riaccende, nemmeno

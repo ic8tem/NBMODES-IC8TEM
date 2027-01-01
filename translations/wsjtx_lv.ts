@@ -7226,6 +7226,26 @@ Kļūda: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR dekodētājs nedarbojas</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Dekodētāja fails trūkst vai ir bloķēts: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES mēģina vēlreiz katrā periodā.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Raidīšana ir apturēta: lai to atsāktu, nospiediet Iespējot Tx.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR dekodētājs atkal darbojas. Raidīšana ir apturēta: lai to atsāktu, nospiediet Iespējot Tx.</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>NBMODES %1 minūtes nav lietota pele vai tastatūra. Lai atkal raidītu, nospiediet Iespējot Tx.</translation>
     </message>

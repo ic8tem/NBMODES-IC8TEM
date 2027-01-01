@@ -7194,6 +7194,26 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR डिकोडर काम नहीं कर रहा</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>डिकोडर की एक फ़ाइल गायब या अवरुद्ध है: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES हर अवधि में फिर कोशिश करता है।</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>प्रसारण रुका है: इसे फिर शुरू करने के लिए Enable Tx दबाएँ।</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR डिकोडर फिर से काम कर रहा है। प्रसारण रुका है: इसे फिर शुरू करने के लिए Enable Tx दबाएँ।</translation>
+    </message>
+    <message>
         <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
         <translation>NBMODES पर %1 मिनट से माउस या कीबोर्ड का उपयोग नहीं हुआ। फिर से प्रसारण के लिए Enable Tx दबाएँ।</translation>
     </message>
