@@ -471,6 +471,34 @@ set (wsjtx_CXXSRCS
   widgets/QSYMessageCreator.cpp
   widgets/qsymonitor.cpp
   widgets/MMTTYIF.cpp
+  # IC8TEM-Claude (31/12, voce 709): intestazioni con testi da tradurre. Qui solo perche' lupdate li trovi: senza,
+  # tools/update-translations.py li toglieva dalle traduzioni. Una nuova va aggiunta qui (prova: nbm_translation_headers)
+  Audio/NbmD3xxFind.hpp
+  Audio/NbmIqNeeds.hpp
+  Audio/NbmSdrUsbLib.hpp
+  NbmAddressCheck.hpp
+  Transceiver/IcomSatmodeTransceiver.hpp
+  logbook/NbmDxccStatus.hpp
+  widgets/NbmCallArm.hpp
+  widgets/NbmCallInfoData.hpp
+  widgets/NbmCpuLoad.hpp
+  widgets/NbmDecoderMissing.hpp
+  widgets/NbmFlexDaxLogic.hpp
+  widgets/NbmFt8Light.hpp
+  widgets/NbmHighlightDialog.hpp
+  widgets/NbmIc7300Checkup.hpp
+  widgets/NbmIfTapRow.hpp
+  widgets/NbmImportPending.hpp
+  widgets/NbmIqReceivers.hpp
+  widgets/NbmJtdxFullImport.hpp
+  widgets/NbmMshvFullImport.hpp
+  widgets/NbmNewsRule.hpp
+  widgets/NbmPingDisplay.hpp
+  widgets/NbmQ65Presets.hpp
+  widgets/NbmSafeResult.hpp
+  widgets/NbmStationCheckLogic.hpp
+  widgets/NbmWideModes.hpp
+  widgets/NbmWideUse.hpp
   )
 
 if (WSJT_ENABLE_TESTS)

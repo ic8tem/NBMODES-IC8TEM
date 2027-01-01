@@ -2972,3 +2972,8 @@ target_include_directories (test_nbm_moon_end PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_moon_end Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_moon_end COMMAND test_nbm_moon_end)
 set_tests_properties (test_nbm_moon_end PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (31/12, voce 709): le intestazioni con testi da tradurre sono tutte in CMake/Sources.cmake
+add_test (NAME nbm_translation_headers
+  COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/check_translation_headers.cmake)
+set_tests_properties (nbm_translation_headers PROPERTIES TIMEOUT 60)
