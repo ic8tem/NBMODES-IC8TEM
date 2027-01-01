@@ -6,5 +6,6 @@
   <file>dot.png</file>
   <file>chevron-up.png</file>
   <file>chevron-light-up.png</file>
+  <file>chevron-light-right.png</file>
 </qresource>
 </RCC>

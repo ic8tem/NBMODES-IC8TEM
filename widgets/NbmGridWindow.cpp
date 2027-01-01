@@ -1,5 +1,8 @@
 #include "NbmGridWindow.hpp"
+#include "NbmContrast.hpp"
+#include "NbmTheme.hpp"
 
+#include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QFrame>
@@ -145,9 +148,6 @@ namespace nbm
     table_->setFocusPolicy (Qt::NoFocus);
     table_->setShowGrid (false);
     table_->setItemDelegate (new CurrentRowDelegate {table_});
-    table_->setStyleSheet ("QTableWidget {border: 1px solid #D5DCEA; border-radius: 8px; background: white;}"
-                           "QTableWidget::item {padding: 0 8px;}"
-                           "QHeaderView::section {background: #E6E8F0; color: #1B2430; font-weight: 600; border: 0; padding: 5px 8px;}");
     table_->horizontalHeader ()->setSectionResizeMode (QHeaderView::Stretch);
     table_->verticalHeader ()->setDefaultSectionSize (24);
     table_->setVerticalScrollBarPolicy (Qt::ScrollBarAlwaysOff);
@@ -230,6 +230,22 @@ namespace nbm
   void GridWindow::refresh ()
   {
     if (!what_->count ()) fillCombo ();
+    // IC8TEM-Claude (1/1/2027, foto della 1.19): nei temi scuri la tabella restava bianca. Lo stile si rifa' qui, cosi' segue anche
+    // il cambio di tema; nei temi chiari e in «WSJT-X classico» i colori sono quelli di sempre
+    auto const theme = qApp->property ("nbmTheme").toString ();
+    bool const dark = nbm::isDarkTheme (theme);
+    auto const tone = [&] (char const * name, char const * light) {return dark ? nbm::themeColor (theme, QLatin1String (name)) : QString {QLatin1String (light)};};
+    auto const style = QStringLiteral ("QTableWidget {border: 1px solid %1; border-radius: 8px; background: %2;}"
+                                       "QTableWidget::item {padding: 0 8px;}"
+                                       "QHeaderView::section {background: %3; color: %4; font-weight: 600; border: 0; padding: 5px 8px;}")
+                         .arg (tone ("border", "#D5DCEA"), tone ("panel", "#FFFFFF"), tone ("head", "#E6E8F0"), tone ("fore2", "#1B2430"));
+    if (table_->styleSheet () != style)
+      {
+        table_->setStyleSheet (style);
+        // l'intestazione e' piu' alta dei 30 px previsti: la riga «Tot.» usciva tagliata in basso
+        table_->ensurePolished ();
+        table_->setFixedHeight (24 * (kRows + 1) + qMax (30, table_->horizontalHeader ()->sizeHint ().height () + 4));
+      }
     AD1CCty::Record rec {};
     if (!call_.isEmpty () && log_.countries ()) rec = log_.countries ()->lookup (call_);
     auto const dxcc = rec.identity (AD1CCty::EntityView::DXCC).name;
@@ -258,9 +274,9 @@ namespace nbm
         QVector<int> r = counts.value (last ? QString {} : QString {kBands[i].adif}, QVector<int> (4, 0));
         QStringList cells {last ? tr ("Tot.") : QString::fromUtf8 (kBands[i].label)};
         for (int k = 0; k < 4; ++k) cells << QString::number (r[k]);
-        QColor bg = Qt::white;
+        QColor bg {tone ("panel", "#FFFFFF")};
         bool current {false};
-        if (last) bg = QColor {0xe6, 0xe8, 0xf0};
+        if (last) bg = QColor {tone ("head", "#E6E8F0")};
         else
           {
             if (!grid_.isEmpty () && !sum (gridCounts.value (kBands[i].adif))) bg = newGridColor_;
@@ -274,7 +290,7 @@ namespace nbm
             it->setText (cells[c]);
             it->setTextAlignment ((c ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignVCenter);
             it->setBackground (bg);
-            it->setForeground (Qt::black);
+            it->setForeground (dark ? nbm::readableText (QColor {nbm::themeColor (theme, QStringLiteral ("fore"))}, bg) : QColor {Qt::black});
             auto f = it->font ();
             f.setBold (last || current);
             it->setFont (f);

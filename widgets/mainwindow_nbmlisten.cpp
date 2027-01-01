@@ -79,31 +79,6 @@ void MainWindow::nbmListenSetup ()
       return a;
     };
 
-  m_nbmSensAct = make ("nbmActSensitive", tr ("Sensitive engine (experimental)"),
-                       tr ("FT4 · retries what the others missed, lines with «?»"), [this] (bool on) {
-      m_settings->setValue ("NBM/SensitiveEngine", on);
-      // IC8TEM-Claude (12/12, registro di IU1DOF): accendendolo si riparte da livello 0, se no con il livello gia' alto
-      // (periodi lenti di prima) restava sospeso senza mai provare. Spegnendolo niente azzeramento (il carico puo' solo
-      // calare) e niente cancelPendingFt8Decode: nbm_sens.cfg si rilegge quando la decodifica parte. Revisione (12/12):
-      // solo dove il motore c'e'
-      if (on && nbmSensWanted ())
-        {
-          m_nbmLoad.reset ();
-          m_nbmLoadResetAtMs = QDateTime::currentMSecsSinceEpoch ();
-        }
-      nbmWriteDriftConfig ();
-      LOG_INFO ("Ascolto: motore sensibile " << (on ? "acceso" : "spento"));
-    });
-  // IC8TEM-Claude (24/12, voce 746, IC8TEM: «Acceso sui PC veloci»): spunta sul motore = scelta a mano, vale sempre; questa voce
-  // la toglie e torna a decidere il tempo misurato. Senza spunta resta il motore com'e' adesso
-  m_nbmSensAutoAct = make ("nbmActSensitiveAuto", tr ("FT4 sensitive engine: automatic"),
-                           tr ("On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off."),
-                           [this] (bool on) {
-      bool const now = m_nbmSensAct->isChecked ();
-      if (on) m_settings->remove ("NBM/SensitiveEngine");
-      else m_settings->setValue ("NBM/SensitiveEngine", now);
-      LOG_INFO ("Ascolto: motore sensibile FT4 " << (on ? "automatico" : now ? "a mano, acceso" : "a mano, spento"));
-    });
   // voce 439: le due aggiunte al multithread FT8, che stavano nella tendina «Decoder»
   m_nbmRc9Act = make ("nbmActRc9", tr ("JTDX rc9 front end (experimental)"),
                       tr ("FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal"), [this] (bool on) {
@@ -144,6 +119,14 @@ void MainWindow::nbmListenSetup ()
                        tr ("Only short impulses (up to about 8 ms) far above the noise are blanked; "
                            "a longer rise like a ping is left untouched (MSK144)."),
                        [cleaning] (bool on) {cleaning ("NBM/MsNb", on);});
+  // IC8TEM-Claude (30/12, voce 907): spento di serie; da solo non fa niente, accende i due filtri qui sopra anche in FSK441
+  m_nbmCleanFskAct = make ("nbmActMsCleanFsk", tr ("ZAP and NB2 also in FSK441"),
+                           tr ("Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 "
+                               "decoders at the end of the period and on a click."), [this] (bool on) {
+      m_settings->setValue ("NBM/MsCleanFsk441", on);
+      LOG_INFO ("Ascolto: ZAP e NB2 anche in FSK441 " << (on ? "accesi" : "spenti"));
+      nbmListenRefresh ();
+    });
   m_nbmFskNAct = make ("nbmActFsk441N", tr ("FSK441: 2nd decoder (N)"),
                        tr ("Second FSK441 decoder (N), on by default"), [this] (bool on) {
       m_settings->setValue ("NBM/Fsk441MotoreN", on);
@@ -227,8 +210,6 @@ void MainWindow::nbmListenSetup ()
   auto * hub = m_nbmListen;
   auto box = [this] (char const * name) {return findChild<QCheckBox *> (QLatin1String {name});};
   auto act = [this] (char const * name) {return findChild<QAction *> (QLatin1String {name});};
-  hub->bind (Sensitive, m_nbmSensAct, false);
-  hub->bindChoice (Sensitive, [this] {return nbmSensManual ();});   // voce 746: di serie e' automatico
   hub->bind (Rc9Jtdx, m_nbmRc9Act, false);
   hub->bind (B8Extra, m_nbmB8Act, false);
   hub->bind (LatePhase, m_nbmLateAct, true);
@@ -276,6 +257,7 @@ void MainWindow::nbmListenSetup ()
   hub->bind (Zap, m_nbmZapAct, false);
   hub->bind (Agcc, m_nbmAgcc, false);
   hub->bind (NoClicks, m_nbmNoClicksAct, true);
+  hub->bind (CleanFsk441, m_nbmCleanFskAct, false);
   hub->bindChoice (Fst4Blanker, [this] {return ui->sbNB->value () != 0;});
   hub->bind (Filters, box ("nbmFiltersOnBox"), false);
   hub->bind (OnlyNew, m_nbmOnlyNewAct, false);
@@ -324,8 +306,6 @@ void MainWindow::nbmListenRefresh ()
   auto tick = [this] (QAction * a, char const * key, bool def) {
       if (a) a->setChecked (m_settings->value (QLatin1String {key}, def).toBool ());
     };
-  tick (m_nbmSensAct, "NBM/SensitiveEngine", m_nbmSensAuto.on ());   // voce 746: senza scelta a mano, com'e' adesso
-  if (m_nbmSensAutoAct) m_nbmSensAutoAct->setChecked (!nbmSensManual ());
   tick (m_nbmRc9Act, "NBM/Rc9Engine", false);
   tick (m_nbmB8Act, "NBM/B8Extra", false);
   tick (m_nbmDualAct, "NBM/Sdr/SameFreq", false);
@@ -333,6 +313,8 @@ void MainWindow::nbmListenRefresh ()
   tick (m_nbmMsNbAct, "NBM/MsNb", false);
   tick (m_nbmFskNAct, "NBM/Fsk441MotoreN", true);
   tick (m_nbmNoClicksAct, "NBM/Fsk441ScartoImpulsi", true);
+  tick (m_nbmCleanFskAct, "NBM/MsCleanFsk441", false);
+  nbm::listen::cleanFsk441 () = m_settings->value ("NBM/MsCleanFsk441", false).toBool ();   // voce 907
   if (m_nbmOnlyNewAct) m_nbmOnlyNewAct->setChecked (m_nbmFilter.onlyNew);
   if (m_nbmApfAct && m_nbmApf) m_nbmApfAct->setChecked (m_nbmApf->enabled ());
   if (m_nbmApVhfAct && m_nbmApf) m_nbmApVhfAct->setChecked (m_nbmApf->vhf ());   // voce 567
@@ -411,7 +393,6 @@ void MainWindow::nbmListenOpenPanel ()
         auto& r = row (Group::Decoding, Depth, tr ("Depth"), {}, false, tr ("Decoding depth"));
         r.extra = comboOfActions ({ui->actionQuickDecode, ui->actionMediumDecode, ui->actionDeepestDecode}, &r.syncExtra);
       }
-      row (Group::Decoding, Sensitive, tr ("Sensitive engine (experimental)"), note (Sensitive), true);
       row (Group::Decoding, Rc9Jtdx, tr ("JTDX rc9 front end (experimental)"), note (Rc9Jtdx), true);
       row (Group::Decoding, B8Extra, tr ("WSJT-X b8 in addition (experimental)"), note (B8Extra), true);
       row (Group::Decoding, LatePhase, tr ("FT8/FT4 late phase"), note (LatePhase), true);
@@ -476,6 +457,7 @@ void MainWindow::nbmListenOpenPanel ()
       row (Group::Cleaning, Agcc, tr ("AGCc, AGC compensation (FT8)"), {}, true);
       row (Group::Cleaning, Nb2Pings, tr ("NB2 that spares the pings (MSK144)"), {}, true);
       row (Group::Cleaning, Zap, tr ("ZAP carriers (MSK144)"), {}, true);
+      row (Group::Cleaning, CleanFsk441, tr ("ZAP and NB2 also in FSK441"), {}, true);
       row (Group::Cleaning, NoClicks, tr ("No clicks (FSK441)"), {}, true);
       {
         auto& r = row (Group::Cleaning, Fst4Blanker, tr ("Noise blanker"), note (Fst4Blanker), false,

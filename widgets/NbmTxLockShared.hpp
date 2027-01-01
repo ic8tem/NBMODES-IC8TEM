@@ -31,7 +31,6 @@ namespace nbm
       bool release ();                  // a fine TX
       bool mine () const;               // il gruppo e' nostro adesso
       quint32 holderPid () const;       // chi trasmette adesso (0 = nessuno, o scaduto, o processo morto)
-      qint32 holderAgeTicks () const;   // eta' del suo battito in decimi
       QString holderName () const;      // nome dell'istanza che trasmette, se l'ha scritto
 
       static quint32 nowTicks ();       // decimi di secondo da un orologio monotono comune ai processi

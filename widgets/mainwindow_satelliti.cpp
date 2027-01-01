@@ -338,7 +338,7 @@ void MainWindow::nbmSatTick ()
       nbm::satband::noteSent (m_nbmSent, nbm::satband::plainText (message),
                               qRound (waveHz) + int (m_operatingFrequency.audioOffset ()), now, qint64 (3000 * m_TRperiod));
     };
-  if (m_mode == "FT8" && !m_nbmMaWaveMsgs.isEmpty ())
+  if (!m_nbmMaWaveMsgs.isEmpty ())
     for (auto const& m : m_nbmMaWaveMsgs) note (m.first, m.second);
   else note (m_currentMessage, m_nbmTxWaveHz);
 }

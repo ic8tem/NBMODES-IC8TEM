@@ -191,6 +191,17 @@ void MainWindow::nbmMshvSetSetup ()
                           "nbmActMsNoDecodeLine", m_settings->value ("NBM/MsNoDecodeLine", true).toBool ());
     connect (a, &QAction::toggled, this, [this] (bool on) {m_settings->setValue ("NBM/MsNoDecodeLine", on);});
     insertAfter (decodeMenu, mskDouble, a);
+    // ---- voce 903: ping forte non letto riprovato negli altri modi
+    auto * o = checkable (this, tr ("Meteor scatter: try strong unread pings in the other modes"),
+                          tr ("Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter "
+                              "modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; "
+                              "they never move the sequence"),
+                          "nbmActMsOtherModes", m_settings->value ("NBM/MsOtherModes", false).toBool ());
+    connect (o, &QAction::toggled, this, [this] (bool on) {
+        m_settings->setValue ("NBM/MsOtherModes", on);
+        LOG_INFO ("Meteor scatter: ping forti non letti negli altri modi " << (on ? "acceso" : "spento"));
+      });
+    insertAfter (decodeMenu, a, o);
   }
 
   // ---- File › Log: voci 223 (copia giornaliera, esporta/importa), 229 (doppioni), 230 (rapporti di crash)

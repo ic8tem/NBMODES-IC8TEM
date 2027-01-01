@@ -361,6 +361,7 @@ namespace nbm
         r.action = ApResult::Action::Hold;
         r.id = duplicateId;
         r.reason = QStringLiteral ("doppione dello stesso periodo");
+        r.unverified = ctx.showUnverified && entries_.value (duplicateId).toMe && !activeFresh (d.band, nowMs);   // voce 938
         return r;
       }
 
@@ -423,6 +424,7 @@ namespace nbm
     e.d = d;
     e.key = key;
     e.parties = parties;
+    e.toMe = toMe;
     e.outcome = ApOutcome::Waiting;
     if (parties.hashed) e.reason = QStringLiteral ("mittente <...> non verificabile, si aspetta la ripetizione");
     else if (parties.sender.isEmpty ()) e.reason = QStringLiteral ("mittente non indicato, si aspetta la ripetizione");
@@ -443,6 +445,7 @@ namespace nbm
     r.action = ApResult::Action::Hold;
     r.outcome = ApOutcome::Waiting;
     r.id = e.id;
+    r.unverified = ctx.showUnverified && toMe && !fresh;   // voce 938
     r.reason = e.reason;
     return r;
   }

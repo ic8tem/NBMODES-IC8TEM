@@ -11,9 +11,12 @@
 #include <QStringList>
 #include <functional>
 
+#include "widgets/NbmQsoFix.hpp"
+
 class QCheckBox;
 class QLabel;
 class QLineEdit;
+class QPushButton;
 class QSettings;
 class QTableWidget;
 
@@ -34,6 +37,11 @@ namespace nbm
       std::function<void (int target, QStringList records)> upload;   // 0 Club Log, 1 QRZ, 2 eQSL, 3 LoTW (voce 57)
       std::function<bool (QString const& call)> isUsa;                                   // voce 858: stazione dei 50 stati
       std::function<QString (QString const& call, QString const& grid)> usState;         // stato sicuro oppure vuoto
+      // voce 940: QSO appena corretti (com'erano, come sono). group = tanti insieme: una domanda sola
+      std::function<void (qsofix::Pairs const& pairs, bool group)> corrected;
+      // voce 941: QSO non inviati, quanti e finestra con l'elenco
+      std::function<int ()> notSentCount;
+      std::function<void ()> notSent;
       std::function<void ()> fictChanged;                // azzeramento fittizio cambiato (vale anche per il «gia' lavorato»)
     };
     LogWindow (QString const& adifPath, QSettings * settings, Hooks hooks, QWidget * parent = nullptr);
@@ -42,6 +50,7 @@ namespace nbm
     // finestra e' aperta e non ha modifiche a meta' (prima bisognava richiuderla e riaprirla dal menu)
     void refreshIfIdle ();
     QString path () const {return path_;}
+    void refreshNotSent ();   // voce 941: il numero sul pulsante
 
   private:
     void fill ();
@@ -55,6 +64,7 @@ namespace nbm
     void findDuplicates ();
     void showStatistics ();
     void fillStates ();   // voce 858
+    void showStates ();   // voce 867
     void editQso (int record, bool isNew);
     void deleteSelected ();
     void newLog (bool keepOld);
@@ -73,6 +83,7 @@ namespace nbm
     QCheckBox * fictOn_;
     QLineEdit * fictWhen_;
     QLabel * count_;
+    QPushButton * notSent_ {nullptr};
   };
 }
 

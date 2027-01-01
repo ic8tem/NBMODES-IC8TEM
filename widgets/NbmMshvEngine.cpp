@@ -71,7 +71,7 @@ namespace nbm
   void MshvEngine::ensure ()
   {
     if (dec_) return;
-    DecoderMs::nbm_lazy_subdecoders = true;   // T1: solo i sotto-decoder del modo usato (FSK441: 14 MB invece di 104)
+    DecoderMs::nbm_lazy_subdecoders = true;   // T1: solo i sotto-decoder del modo usato (voce 925: un motore nuovo impegna 1-3 MB, FT8 10)
     // IC8TEM-Claude (4/12, T1 misura): le righe "T1 MSHV: ..." di decoderms vanno nel log verboso
     DecoderMs::nbm_log = [] (QString const& s) {LOG_INFO (s.toStdString ());};
     dec_ = new DecoderMs {""};   // sul heap: l'oggetto ha buffer molto grandi
@@ -168,8 +168,14 @@ namespace nbm
     // FT8/FT4, 20 canali). Ora la fine si segnala un passo dopo, quando le righe gia' in viaggio sono arrivate.
     // La fine vale solo se e' quella della richiesta in corso: una decodifica vecchia che finisce dopo il
     // timeout di 2 s (o dopo una richiesta piu' nuova) non chiude la richiesta dopo e non da' un secondo finished.
+    // IC8TEM-Claude (1/1, voce 943, seguito): la fine di un ping fermato puo' arrivare quando il periodo e' gia' partito, e
+    // runGen_ e' gia' il suo: il periodo sembrava finito subito, le sue righe uscivano come di un clic e il clic in attesa
+    // partiva prima. Si contano le decodifiche partite (segnale diretto, da SetDecode nel thread della finestra) e non finite
+    pendingEnds_ = 0;
+    connect (dec_, &DecoderMs::EmitDecode, this, [this] (bool on, int) {if (on) ++pendingEnds_;}, Qt::DirectConnection);
     connect (dec_, &DecoderMs::EmitDecode, this, [this] (bool on, int) {
         if (on) return;
+        if (pendingEnds_ > 0 && --pendingEnds_ > 0) return;   // fine di una decodifica vecchia: un'altra e' gia' partita
         int const run = runGen_;
         bool const lost = dec_ && dec_->nbmPeriodLost ();   // voce 713
         QMetaObject::invokeMethod (this, [this, run, lost] {
@@ -189,7 +195,11 @@ namespace nbm
   bool MshvEngine::setMode (QString const& name)
   {
     int const id = mshvModeId (name);
-    if (id < 0 || (id == 0 && !allowMsk144_)) return false;
+    if (id < 0 || (id == 0 && !allowMsk144_))
+      {
+        LOG_WARN ("Modi MS di MSHV: modo " << name << " rifiutato, questo motore non decodifica");   // voce 943: prima taceva
+        return false;
+      }
     ensure ();
     // IC8TEM-Claude (22/12, voce 551, revisione avversaria): se il thread sta decodificando DecoderMs tiene il modo nuovo
     // in attesa (prima lo cambiava sotto il thread); lo mette startDecode, con le soglie, prima del periodo dopo
@@ -203,11 +213,11 @@ namespace nbm
 
   void MshvEngine::setFskRx (int thresholdDb, bool partial)
   {
-    fskThresholdDb_ = fsk441rx::clampThreshold (thresholdDb);
+    fskThresholdDb_ = fsk441rx::savedThreshold (thresholdDb);
     fskPartial_ = partial;
     // a thread fermo: le soglie si leggono durante la decodifica; altrimenti valgono dal prossimo cambio di modo/periodo
     if (dec_ && !dec_->nbmThreadBusy ()) applyFskRx ();
-    LOG_INFO ("Modi MS di MSHV: FSK, soglia dei ping " << fskThresholdDb_ << " dB, testo parziale dei ping corti "
+    LOG_INFO ("Modi MS di MSHV: FSK, soglia dei ping " << (fskThresholdDb_ == fsk441rx::kThresholdAuto ? QStringLiteral ("Auto") : QString::number (fskThresholdDb_) + QStringLiteral (" dB")) << ", testo parziale dei ping corti "
               << (partial ? "acceso" : "spento"));
   }
 
@@ -230,7 +240,7 @@ namespace nbm
     bool const fsk = mode_ == "FSK441" || mode_ == "FSK315";
     // F Tol sempre al massimo del modo (400 Hz, il valore di MSHV); fuori dai modi FSK i valori di MSHV
     // IC8TEM-Claude (11/12, voce 220): JTMS, ISCAT e JT6M col loro «S Limit»; gli altri modi col valore di MSHV
-    dec_->SetDfSdb (fsk ? fskThresholdDb_ : sLimit (mode_), fsk441rx::kDfTolMax);
+    dec_->SetDfSdb (fsk ? (fskThresholdDb_ == fsk441rx::kThresholdAuto ? fskAutoDb_ : fskThresholdDb_) : sLimit (mode_), fsk441rx::kDfTolMax);
     // IC8TEM-Claude (11/12, voce MSHV 231): MSK144 di MSHV, «Sh» e «SWL» come le caselle della scheda MSK144 (messaggi
     // brevi, ascolto degli altri QSO). Si danno a ogni periodo, a thread fermo (startDecode). I messaggi brevi del mio QSO
     // (<MIO SUO> R+06) si riconoscono solo con gli hash dei due nominativi: senza DX nessun hash (posti vuoti = "FALSE").
@@ -326,6 +336,17 @@ namespace nbm
   {
     QString const m = mode.isEmpty () ? mode_ : mode.toUpper ();   // IC8TEM-Claude (5/12, T3 multimodo)
     if (!dec_ || mode_.isEmpty () || m.isEmpty () || n < 12000) return;
+    // IC8TEM-Claude (1/1, voce 943, seguito): in MSK144 un ping che non si legge costa a MSHV da 2 a 7 s di media «da
+    // operatore» (misurati sulle registrazioni vere, i7-7700; il periodo intero 0,2-0,5 s). Il periodo aspettava il thread 2 s e
+    // poi si perdeva intero. Ora passa avanti: la media si ferma. Il clic dell'operatore riparte, una volta, dopo il periodo;
+    // la decodifica partita da sola no, perche' il suo ping e' gia' nel periodo
+    if (averagingPick ())
+      {
+        dec_->nbmStopPick ();
+        bool const again = !pickLive_ && !pickResumed_ && !pendingPick_.valid && reqSerial_ == modeSerial_;
+        if (again) pendingPick_ = PendingPick {std::move (buf_), pickUtc_, pickIstart_, pickSide_, modeSerial_, true, false};
+        LOG_INFO ("Modi MS di MSHV: periodo " << utc << ", la decodifica del ping si ferma" << (again ? " e riparte dopo" : ""));
+      }
     if (m == "MSK144" || m == "MSKMS" || m == "FT8" || m == "FT4" || m == "FT2") buf_.assign (x, x + n);   // MSHV: 12000 Hz
     else buf_ = resample12kTo11025 (x, n);
     if (m == "JT6M") jt6m::normalize (buf_);   // IC8TEM-Claude (10/12, voce 148): livello fisso (NbmJt6mLevel.hpp)
@@ -361,7 +382,7 @@ namespace nbm
       }
     if (dec_->nbmThreadBusy ())
       {
-        if (attempt < 100)
+        if (attempt < (averagingPick () ? 1000 : 100))   // voce 943: in MSK144 un ping aspetta il clic dell'operatore fino a 20 s (conta solo l'ultimo chiesto)
           {
             QTimer::singleShot (20, this, [this, utc, istart, side, attempt, gen] {startDecode (utc, istart, side, attempt + 1, gen);});
             return;
@@ -389,6 +410,14 @@ namespace nbm
     runGen_ = gen;   // la fine che arrivera' e' di questa richiesta
     runUtc_ = utc;
     runMode_ = mode_;   // voce 551: qui mode_ e' il modo della richiesta (reqMode_)
+    // IC8TEM-Claude (30/12, voce 906): soglia «Auto», dal rumore del periodo intero; un clic (quasi tutto ping) usa l'ultima
+    if (side == 0 && fskThresholdDb_ == fsk441rx::kThresholdAuto && (mode_ == "FSK441" || mode_ == "FSK315"))
+      {
+        double const spread = fsk441rx::noiseSpreadDb (buf_.data (), int (buf_.size ()), 11025);
+        int const db = fsk441rx::autoThreshold (spread);
+        if (db != fskAutoDb_) LOG_INFO ("Modi MS di MSHV: FSK, soglia Auto da " << fskAutoDb_ << " a " << db << " dB (respiro del rumore " << spread << " dB)");
+        fskAutoDb_ = db;
+      }
     applyFskRx ();   // IC8TEM-Claude (10/12, voce 110): soglia e parziali scelti anche durante la decodifica precedente
     // IC8TEM-Claude (17/12, voce 483 seguito): limite alto di FT8/FT4/FT2/Q65; frequenza RX (1270.46) e inizio (200 Hz)
     // restano i valori di serie di DecoderMs, che NBMODES non ha mai cambiato. A thread fermo, come applyFskRx
@@ -396,7 +425,7 @@ namespace nbm
     dec_->SetDecode (buf_.data (), int (buf_.size ()), utc, istart, side, false, false, false);
   }
 
-  void MshvEngine::decodePick (short const * x, int n, double t0, double t1, bool wide, QString const& utc)
+  void MshvEngine::decodePick (short const * x, int n, double t0, double t1, bool wide, QString const& utc, bool live)
   {
     if (!dec_ || mode_.isEmpty ()) return;
     int const a = std::max (0, int (t0 * 12000)), b = std::min (n, int (t1 * 12000));
@@ -423,7 +452,8 @@ namespace nbm
     // (Unione 1.10.0: sostituisce il «clic lasciato cadere» della revisione delle unioni, stesso caso.)
     if (busy_ && !picking_ && QDateTime::currentMSecsSinceEpoch () - busySinceMs_ < 60000)
       {
-        pendingPick_ = PendingPick {std::move (v), utc, istart, side, modeSerial_, true};
+        if (live && pendingPick_.valid && !pendingPick_.live) return;   // voce 943: il clic dell'operatore in attesa resta
+        pendingPick_ = PendingPick {std::move (v), utc, istart, side, modeSerial_, true, live};
         LOG_INFO ("Modi MS di MSHV: clic sul display in attesa della decodifica del periodo");
         return;
       }
@@ -431,12 +461,31 @@ namespace nbm
     // attesa: senza svuotarlo, startPendingPick (in coda dopo la fine del periodo) rimetteva il clic vecchio (++gen_) e
     // quello nuovo si perdeva in silenzio
     pendingPick_ = PendingPick {};
+    // voce 943, seguito (IC8TEM: «se incontra un ping lo deve decodificare all'istante»): il ping nuovo ferma la media di
+    // quello prima (anche 11 s di attesa misurati); un ping partito da solo non ferma pero' il clic dell'operatore
+    if (averagingPick () && (pickLive_ || !live)) dec_->nbmStopPick ();
     buf_ = std::move (v);
     picking_ = true;
+    notePick (utc, istart, side, live, false);
     ++gen_;   // sostituisce un clic precedente che aspettava ancora il thread
     reqMode_ = mode_;
     reqSerial_ = modeSerial_;
     startDecode (utc, istart, side, 0, gen_);
+  }
+
+  // voce 943: il thread sta decodificando un ping in MSK144 (l'unico modo con la media lunga di opdetmsk144)
+  bool MshvEngine::averagingPick () const
+  {
+    return picking_ && (mode_ == QLatin1String ("MSK144") || mode_ == QLatin1String ("MSKMS")) && dec_ && dec_->nbmThreadBusy ();
+  }
+
+  void MshvEngine::notePick (QString const& utc, int istart, int side, bool live, bool resumed)
+  {
+    pickUtc_ = utc;
+    pickIstart_ = istart;
+    pickSide_ = side;
+    pickLive_ = live;
+    pickResumed_ = resumed;
   }
 
   void MshvEngine::startPendingPick ()
@@ -448,6 +497,7 @@ namespace nbm
     LOG_INFO ("Modi MS di MSHV: periodo decodificato, parte il clic sul display che aspettava");
     buf_ = std::move (p.buf);
     picking_ = true;
+    notePick (p.utc, p.istart, p.side, p.live, true);
     ++gen_;
     reqMode_ = mode_;
     reqSerial_ = modeSerial_;

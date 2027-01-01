@@ -282,6 +282,130 @@ private slots:
   }
 
   // voce 541: la fase tardiva passava a jt9 -x/-g ma non -f, quindi la a8 cercava il QSO a 1500 Hz
+  // voce 888: il passaggio a fase seguita gira solo sui PC veloci e solo in FT8
+  void phasePassOnlyOnFastPcs ()
+  {
+    using nbm::late::phaseSeconds;
+    QCOMPARE (phaseSeconds (false, 8, 900, 4000), 1.);
+    QCOMPARE (phaseSeconds (false, 4, 900, 4000), 1.);
+    QCOMPARE (phaseSeconds (false, 2, 900, 4000), 0.);    // PC a 2 core
+    QCOMPARE (phaseSeconds (false, 8, 3000, 4000), 0.);   // decodifica finale lenta
+    QCOMPARE (phaseSeconds (false, 8, 900, 7000), 0.);    // beta8 lenta
+    QCOMPARE (phaseSeconds (false, 8, 900, 0), 0.);       // primo periodo: non si sa ancora
+    QCOMPARE (phaseSeconds (true, 8, 900, 4000), 0.);     // FT4
+  }
+
+  // voce 763: deriva su tutta la banda solo da 144 MHz, con la casella accesa e quando gira il passaggio della 888
+  void wideDriftOnlyOnVhfAndUp ()
+  {
+    using nbm::late::wideDrift;
+    QVERIFY (wideDrift (1., true, Q_INT64_C (10489540000)));
+    QVERIFY (wideDrift (1., true, 144174000));
+    QVERIFY (!wideDrift (1., true, 50313000));       // HF e 6 m: CPU come prima
+    QVERIFY (!wideDrift (1., true, 0));
+    QVERIFY (!wideDrift (1., false, 144174000));     // casella spenta
+    QVERIFY (!wideDrift (0., true, 144174000));      // PC lento
+    // le righe «d» sono sempre nuove: non devono far sembrare di un altro periodo un lotto buono
+    QStringList batch;
+    for (int i = 0; i < 3; ++i) batch << QStringLiteral ("120015 -10  0.1 %1 ~  K1ABC W9XY%2 EN37").arg (1000 + 100 * i).arg (QChar ('A' + i));
+    for (int i = 0; i < 9; ++i)
+      batch << (QStringLiteral ("120015 -18  0.3 %1 ~  ").arg (1500 + 100 * i)
+                + QStringLiteral ("DL1ABC IK0NH%1 JN61").arg (QChar ('A' + i)).leftJustified (37) + " d");
+    auto const c = nbm::late::countBatch (batch, QStringLiteral ("120015"),
+                                          [] (QString const& m) {return m.startsWith ("K1ABC");});
+    QCOMPARE (c.lines, 3);
+    QCOMPARE (c.known, 3);
+    QVERIFY (!nbm::late::foreignBatch (c));
+    QVERIFY (!nbm::late::driftRecovered ("120015 -10  0.1 1000 ~  K1ABC W9XYZ EN37"));
+  }
+
+  // voce 889: l'audio ripulito serve solo dal vivo, in FT8 multithread e coi PC veloci
+  void cleanAudioOnlyWhereItHelps ()
+  {
+    using nbm::late::wantsCleanAudio;
+    QVERIFY (wantsCleanAudio (true, true, true, false, 4));
+    QVERIFY (!wantsCleanAudio (false, true, true, false, 8));   // fase tardiva spenta
+    QVERIFY (!wantsCleanAudio (true, false, true, false, 8));   // non FT8
+    QVERIFY (!wantsCleanAudio (true, true, false, false, 8));   // decoder senza audio ripulito
+    QVERIFY (!wantsCleanAudio (true, true, true, true, 8));     // file da disco
+    QVERIFY (!wantsCleanAudio (true, true, true, false, 2));    // PC a 2 core
+  }
+
+  // voce 889: le righe dell'audio ripulito sono tutte nuove e non contano nella protezione del 40%
+  void cleanAudioLinesDoNotCount ()
+  {
+    QStringList batch;
+    for (int i = 0; i < 8; ++i) batch << QString {"120015  -8  0.1  %1 ~  CQ K%2ABC FN42"}.arg (900 + i).arg (i);
+    auto const known = [] (QString const& m) {return m < QStringLiteral ("CQ K4");};
+    QStringList const extra {"120015 -20  0.1 1200 ~  CQ W1AAA FN42", "120015 -20  0.1 1300 ~  CQ W2AAA FN42", "120015 -20  0.1 1400 ~  CQ W3AAA FN42"};
+    QVERIFY (nbm::late::foreignBatch (nbm::late::countBatch (batch + extra, "120015", known)));   // senza segno: scartato
+    auto const c = nbm::late::countBatch (batch + QStringList {"<AudioRipulito>\r"} + extra, "120015", known);
+    QCOMPARE (c.lines, 8);
+    QCOMPARE (c.known, 4);
+    QVERIFY (!nbm::late::foreignBatch (c));
+  }
+
+  // voce 889: il seguito dei QSO di 30 s prima solo se la frequenza era la stessa proprio allora
+  void sameFrequencyOnlyIfKnown ()
+  {
+    using nbm::late::sameFrequency30sAgo;
+    using L = QList<QPair<QString, qint64>>;
+    QVERIFY (sameFrequency30sAgo (L {{"115945", 14074000}, {"120000", 14074000}, {"120015", 14074000}}));
+    QVERIFY (sameFrequency30sAgo (L {{"235945", 14074000}, {"000015", 14074000}}));    // mezzanotte
+    QVERIFY (!sameFrequency30sAgo (L {{"115945", 7074000}, {"120000", 14074000}, {"120015", 14074000}}));
+    QVERIFY (!sameFrequency30sAgo (L {{"115930", 14074000}, {"120000", 14074000}, {"120015", 14074000}}));   // 115945 manca
+    QVERIFY (!sameFrequency30sAgo (L {{"115945", 0}, {"120015", 0}}));
+    QVERIFY (!sameFrequency30sAgo (L {}));
+  }
+
+  // voci 910 e 916: riga al limite, «?» senza sigla a priori; si mostra solo se ha la forma di tutti i giorni
+  void atLimitLines ()
+  {
+    using namespace nbm::late;
+    auto const line = [] (QString const& msg, QString const& tail) {
+        return QStringLiteral ("084500 -25  0.1 1917 ~  ") + msg.leftJustified (36) + tail;
+      };
+    QVERIFY (atLimit (line ("JM1LIK 9A7Y RR73", "?")));
+    QVERIFY (atLimit (line ("JM1LIK 9A7Y RR73", "? (L)")));
+    QVERIFY (!atLimit (line ("JM1LIK 9A7Y RR73", "")));
+    QVERIFY (!atLimit (line ("JM1LIK 9A7Y RR73", " (L)")));
+    QVERIFY (!atLimit (line ("JM1LIK 9A7Y RR73", "? a1")));      // a priori: come prima
+    QVERIFY (!atLimit (line ("JM1LIK 9A7Y RR73", "? a1 (L)")));
+    // voce 914: risposta del DX trovata dal confronto diretto; al limite si vede soltanto, sicura guida come le altre tardive
+    QVERIFY (atLimit (line ("IC8TEM JA1XYZ RR73", "? a0")));
+    QVERIFY (atLimit (line ("IC8TEM JA1XYZ RR73", "? a0 (L)")));
+    QVERIFY (atLimit (line ("IC8TEM <PJ4/K1ABC> -12", "? a0 (L)")));
+    QVERIFY (!atLimit (line ("IC8TEM JA1XYZ RR73", "  a0 (L)")));
+    QVERIFY (dxCompared (line ("IC8TEM JA1XYZ RR73", "? a0")));
+    QVERIFY (dxCompared (line ("IC8TEM JA1XYZ RR73", "  a0 (L)")));
+    QVERIFY (!dxCompared (line ("IC8TEM JA1XYZ RR73", "  a8 (L)")));
+    QVERIFY (!dxCompared (line ("IC8TEM JA1XYZ RR73", "?")));
+    QCOMPARE (lateNorm ("IC8TEM <JA1XYZ> RR73                ? a0 (L)"), QStringLiteral ("IC8TEM JA1XYZ RR73"));
+    for (auto const& m : {"JM1LIK 9A7Y RR73", "R3ICO F5AUI +03", "IN3ADG OZ3AAF R-08", "BA6CC RA6YZ LN04", "CQ M8SFC IO91", "CQ EG26XMAS IM99", "IK4PLU PE1BOL 73"})
+      QVERIFY2 (atLimitShape (m), m);
+    // le sei del banco che il rumore ha portato sopra lo zero, e altre forme rare
+    for (auto const& m : {"CZ2CWE KE5JGL R JL97", "IP5DPV OJ8YZR R QK35", "RG2TPT RR73; BL9BII <...> -16", "TU0FFW/P 3U5FMD/P R NH70",
+                          "XF1KRI 8B6BGT R NG41", "CQ DX S51B JN66", "<...> DD4DZ JO31", "CQ JMSZJ I1D73", "K31IMM TESTO", "UY6DIQ M95TIX/P OI53"})
+      QVERIFY2 (!atLimitShape (m), m);
+    // non contano per riconoscere l'audio di un altro periodo
+    auto const c = countBatch ({line ("JM1LIK 9A7Y RR73", "?"), line ("R3ICO F5AUI +03", "")}, "084500", [] (QString const&) {return true;});
+    QCOMPARE (c.lines, 1);
+  }
+
+  // voce 891: nominativo mai sentito, la riga prende il «?» nella colonna giusta
+  void neverHeardLines ()
+  {
+    using namespace nbm::late;
+    auto const q = asDoubtful (QStringLiteral ("101215 -17  0.1 2518 ~  CQ M8RTU IO92"));
+    QCOMPARE (q.size (), 61);
+    QCOMPARE (q.at (60), QChar ('?'));
+    QVERIFY (atLimit (q));
+    QVERIFY (atLimit (asDoubtful (QStringLiteral ("084515 -12  0.2  758 ~  TC1PB M7LQL JO01                     "))));
+    for (auto const& l : {"084515 -12  0.2  758 ~  TC1PB M7LQL JO01                      a7", "084515 -12  0.2  758 ~  TC1PB M7LQL JO01                    ?",
+                          "102115 -12  0.2 2409 ~  21E20429912D8F0758", "101630  -2  0.2 1463 ~  JQ3FGO DE8PMR 24H PE", "101630  -2  0.2 1463 ~  CZ2CWE KE5JGL R JL97"})
+      QVERIFY2 (asDoubtful (QString::fromLatin1 (l)).isEmpty (), l);
+  }
+
   void beta8ArgsCarryRxFrequency ()
   {
     auto const a = nbm::late::beta8Args (false, "IC8TEM", "JN70ab", " K1ABC ", "FN42xx", 1234, "D", "T", "w.wav");

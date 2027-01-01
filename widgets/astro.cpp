@@ -521,11 +521,6 @@ void Astro::selectOwnEcho()
   ui_->rbOwnEcho->click();
 }
 
-void Astro::selectOnDxEcho()
-{
-  ui_->rbOnDxEcho->click();
-}
-
 qint32 Astro::nfRIT()
 {
   if(m_DopplerMethod==0) {

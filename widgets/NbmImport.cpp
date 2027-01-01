@@ -18,6 +18,7 @@
 #include <QUuid>
 
 #include "Logger.hpp"
+#include "models/Bands.hpp"
 
 namespace
 {
@@ -110,6 +111,13 @@ namespace
     return QTime::fromString (s.left (6).leftJustified (6, '0'), "hhmmss");
   }
 
+  // IC8TEM-Claude (31/12, voce 881): nome ADIF della banda che contiene questa frequenza, vuoto se e' fuori da tutte
+  QString bandAt (double mhz)
+  {
+    static thread_local Bands const bands;   // solo una tabella: una per thread, si legge per ogni QSO
+    return mhz > 0 && mhz < 1e6 ? Bands::adif (bands.find (Radio::Frequency (qRound64 (mhz * 1e6)))) : QString {};
+  }
+
   // IC8TEM-Claude (30/12, voce 846): MHz da un database di Log4OM, che scrive in kHz. Un programma esterno puo' averci messo MHz o
   // Hz: se la banda («20m», «70cm», «6mm») dice chiaro che e' cosi' si crede alla banda, altrimenti sono kHz
   double log4omMhz (double f, QString const& band)
@@ -124,6 +132,8 @@ namespace
         for (double const scale : {1e-3, 1., 1e-6})
           if (f * scale > middle / 1.3 && f * scale < middle * 1.3) return f * scale;
       }
+    // voce 881: senza banda vale l'unita' che cade in una banda. Gli Hz per primi: 144174000 sono i 2 m, non 144 GHz
+    else for (double const scale : {1e-6, 1e-3, 1.}) if (!bandAt (f * scale).isEmpty ()) return f * scale;
     return f * 1e-3;
   }
 }
@@ -220,18 +230,20 @@ namespace
         line += adifField ("CALL", call);
         line += adifField ("QSO_DATE", when.toString ("yyyyMMdd"));
         line += adifField ("TIME_ON", when.toString ("HHmmss"));
-        if (cBand >= 0) line += adifField ("BAND", q.value (cBand).toString ().trimmed ());
+        auto band = cBand >= 0 ? q.value (cBand).toString ().trimmed () : QString {};
+        double f = cFreq >= 0 ? q.value (cFreq).toDouble () : 0.;
+        // IC8TEM-Claude (30/12, voce 846): 14074 kHz finiva nel log come 14074 MHz
+        if (log4om) f = log4omMhz (f, band);
+        else if (f > 1e5) f /= 1e6;   // alcuni log salvano Hz, ADIF vuole MHz
+        // IC8TEM-Claude (31/12, voce 881, IC8TEM: «si ricava dalla frequenza; senza frequenza il QSO si salta e si conta»): senza banda
+        // il «già lavorato» non sapeva dove metterlo
+        if (band.isEmpty ()) band = bandAt (f);
+        if (log4om && band.isEmpty () && !(f > 0)) {++r.noBand; continue;}
+        line += adifField ("BAND", band);
         if (cMode >= 0) line += adifField ("MODE", q.value (cMode).toString ().trimmed ().toUpper ());
         if (cSub >= 0) line += adifField ("SUBMODE", q.value (cSub).toString ().trimmed ().toUpper ());
         if (cGrid >= 0) line += adifField ("GRIDSQUARE", q.value (cGrid).toString ().trimmed ().toUpper ());
-        if (cFreq >= 0)
-          {
-            double f = q.value (cFreq).toDouble ();
-            // IC8TEM-Claude (30/12, voce 846): 14074 kHz finiva nel log come 14074 MHz
-            if (log4om) f = log4omMhz (f, cBand >= 0 ? q.value (cBand).toString ().trimmed () : QString {});
-            else if (f > 1e5) f /= 1e6;   // alcuni log salvano Hz, ADIF vuole MHz
-            if (f > 0) line += adifField ("FREQ", QString::number (f, 'f', 6));
-          }
+        if (f > 0) line += adifField ("FREQ", QString::number (f, 'f', 6));
         if (cRstS >= 0) line += adifField ("RST_SENT", q.value (cRstS).toString ().trimmed ());
         if (cRstR >= 0) line += adifField ("RST_RCVD", q.value (cRstR).toString ().trimmed ());
         records << line + "<EOR>";
@@ -259,7 +271,8 @@ QString nbm::qsoKey (QString const& rec)
   if (band.isEmpty ())
     {
       double const f = field ("FREQ").toDouble ();
-      if (f > 0) band = QString::number (qRound (f * 10) / 10.0, 'f', 1);   // senza banda: la frequenza a 100 kHz
+      band = bandAt (f).toLower ();   // voce 881: lo stesso QSO, scritto prima senza banda e adesso con, e' un doppione
+      if (band.isEmpty () && f > 0) band = QString::number (qRound (f * 10) / 10.0, 'f', 1);   // fuori banda: la frequenza a 100 kHz
     }
   auto mode = field ("SUBMODE");
   if (mode.isEmpty ()) mode = field ("MODE");
@@ -415,7 +428,7 @@ nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, Q
     }
   if (records.isEmpty ())
     {
-      LOG_INFO ("Importazione QSO: niente di nuovo, " << r.duplicates << " gia' nel log, " << r.skipped << " saltati, letti "
+      LOG_INFO ("Importazione QSO: niente di nuovo, " << r.duplicates << " gia' nel log, " << r.skipped + r.noBand << " saltati (" << r.noBand << " senza banda ne' frequenza), letti "
                 << r.read << " da " << r.source.toStdString ());
       return r;
     }
@@ -488,7 +501,7 @@ nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, Q
     }
   out.close ();
   r.written = records.size ();
-  LOG_INFO ("Importazione QSO: " << r.written << " scritti, " << r.duplicates << " gia' nel log, " << r.skipped << " saltati, letti " << r.read
+  LOG_INFO ("Importazione QSO: " << r.written << " scritti, " << r.duplicates << " gia' nel log, " << r.skipped + r.noBand << " saltati (" << r.noBand << " senza banda ne' frequenza), letti " << r.read
             << " da " << r.source.toStdString ());
   return r;
 }

@@ -5,6 +5,7 @@
 #include <QAction>
 #include <QApplication>
 #include <QHeaderView>
+#include <QLineEdit>
 #include <QLockFile>
 #include <QMessageBox>
 #include <QPushButton>
@@ -143,6 +144,75 @@ private Q_SLOTS:
     auto const after = read ();
     run (QMessageBox::Yes);        // niente da riempire: solo l'avviso
     QCOMPARE (read (), after);
+  }
+
+  // voce 867: la tabella dal menu della finestra Log; il file non cambia
+  void usStatesTable ()
+  {
+    auto const read = [this] {QFile f {path_}; return f.open (QIODevice::ReadOnly) ? f.readAll () : QByteArray {};};
+    {
+      QFile f {path_};
+      QVERIFY (f.open (QIODevice::WriteOnly | QIODevice::Append));
+      f.write ("<CALL:5>K8ABC <BAND:3>20m <STATE:2>OH <QSO_DATE:8>20261213 <TIME_ON:6>040100 <LOTW_QSL_RCVD:1>Y <EOR>\n"
+               "<CALL:5>K7XYZ <BAND:3>40m <STATE:2>CO <QSO_DATE:8>20261213 <TIME_ON:6>040200 <EOR>\n");
+    }
+    QSettings s {dir_.filePath ("s.ini"), QSettings::IniFormat};
+    nbm::LogWindow::Hooks h;
+    h.isUsa = [] (QString const& c) {return c.startsWith ('K');};
+    nbm::LogWindow w {path_, &s, h};
+    auto const before = read ();
+    auto * a = w.findChild<QAction *> ("nbmActLogStatesTable");
+    QVERIFY (a);
+    QStringList got;
+    QTimer look;
+    connect (&look, &QTimer::timeout, &look, [&got] {
+        auto * d = qobject_cast<QDialog *> (QApplication::activeModalWidget ());
+        auto * t = d ? d->findChild<QTableWidget *> ("nbmStatesTable") : nullptr;
+        if (!t) return;
+        got.clear ();
+        for (int c = 0; c < t->columnCount (); ++c) got << t->horizontalHeaderItem (c)->text () + ' ' + t->item (0, c)->text ();
+        for (int r = 1; r < t->rowCount (); ++r)
+          for (int c = 1; c < t->columnCount (); ++c)
+            if (t->item (r, c)) got << t->verticalHeaderItem (r)->text () + ' ' + t->horizontalHeaderItem (c)->text () + ' ' + t->item (r, c)->text ();
+        d->reject ();
+      });
+    look.start (20);
+    a->trigger ();
+    QCOMPARE (got, (QStringList {"All 2 / 1", "40m 1 / 0", "20m 1 / 1", "CO 40m W", "OH 20m C"}));
+    QCOMPARE (read (), before);
+  }
+
+  // voce 940: la correzione arriva al programma solo se il log e' stato scritto e qualcosa e' davvero cambiato
+  void correctedQsoIsReported ()
+  {
+    nbm::LogWindow::Hooks h;
+    nbm::qsofix::Pairs got;
+    int calls = 0;
+    h.corrected = [&] (nbm::qsofix::Pairs const& p, bool group) {got = p; ++calls; QVERIFY (!group);};
+    QSettings s {dir_.filePath ("prova.ini"), QSettings::IniFormat};
+    nbm::LogWindow w {path_, &s, h};
+    auto * t = w.findChild<QTableWidget *> ();
+    auto edit = [t] (QString const& call, QString const& to) {
+        int row = 0;
+        while (row < t->rowCount () && t->item (row, 3)->text () != call) ++row;
+        QVERIFY (row < t->rowCount ());
+        QTimer::singleShot (50, t, [to] {
+            auto * d = qobject_cast<QDialog *> (QApplication::activeModalWidget ());
+            QVERIFY (d);
+            d->findChildren<QLineEdit *> ().first ()->setText (to);
+            d->accept ();
+          });
+        Q_EMIT t->cellDoubleClicked (row, 0);
+      };
+    edit ("I12AA", "I12AA");
+    QCOMPARE (calls, 0);
+    edit ("I12AA", "I12BB");
+    QCOMPARE (calls, 1);
+    QCOMPARE (got.size (), 1);
+    QCOMPARE (callOf (got[0].first), QString {"I12AA"});
+    QCOMPARE (callOf (got[0].second), QString {"I12BB"});
+    QVERIFY (onDisk ().contains ("I12BB"));
+    QVERIFY (!onDisk ().contains ("I12AA"));
   }
 
   void bigDeletionsHaveTheirOwnCopies ()

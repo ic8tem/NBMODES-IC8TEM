@@ -16,6 +16,7 @@
 #include "Logger.hpp"
 #include "widgets/NbmExperimentalModes.hpp"
 #include "widgets/NbmStrips.hpp"
+#include "widgets/NbmTheme.hpp"
 #include <QAction>
 #include <QDateTime>
 #include <QIcon>
@@ -130,13 +131,13 @@ bool MainWindow::nbmExpAskUnlock (QString const& mode)
   box.setWindowTitle (tr ("%1 not yet tested on the air").arg (mode));
   box.setTextFormat (Qt::RichText);
   box.setTextInteractionFlags (Qt::TextBrowserInteraction);   // collegamenti cliccabili (posta e Ko-fi)
-  box.setText (tr ("<p><b>%1</b> has not been tested on the air with NBMODES yet, so for now it stays off.</p>"
+  box.setText (nbm::themeLinks (tr ("<p><b>%1</b> has not been tested on the air with NBMODES yet, so for now it stays off.</p>"
                    "<p>Please be patient: it will be enabled as soon as it has been tested on the air. "
                    "If you would like to help, try it and send your reports (what works, what does not, the verbose "
                    "log) to <a href=\"mailto:ic8tem@gmail.com\">ic8tem@gmail.com</a>, and support the project on "
                    "<a href=\"https://ko-fi.com/ic8tem\">Ko-fi</a>. Thank you!</p>"
                    "<p>You can enable it anyway as an experimental mode. It stays enabled; you can switch it off "
-                   "again in Settings &gt; General.</p>").arg (mode));
+                   "again in Settings &gt; General.</p>").arg (mode)));
   auto * enable = box.addButton (tr ("Enable anyway (experimental)"), QMessageBox::AcceptRole);
   auto * cancel = box.addButton (tr ("Cancel"), QMessageBox::RejectRole);
   box.setDefaultButton (cancel);

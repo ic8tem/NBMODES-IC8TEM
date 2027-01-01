@@ -209,3 +209,97 @@ target_compile_options (test_nbm_plaus PRIVATE
   $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
 add_test (NAME test_nbm_plaus COMMAND test_nbm_plaus ${CMAKE_SOURCE_DIR})
 set_tests_properties (test_nbm_plaus PROPERTIES TIMEOUT 60)
+
+# NBMODES-IC8TEM (voci 888, 909, 911, 30/12): passaggio a fase seguita in coda alla beta8 tardiva
+add_executable (test_nbm_ft8_phase
+  test_nbm_ft8_phase.f90)
+target_include_directories (test_nbm_ft8_phase PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft8_phase)
+target_compile_options (test_nbm_ft8_phase PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft8_phase COMMAND test_nbm_ft8_phase)
+set_tests_properties (test_nbm_ft8_phase PROPERTIES TIMEOUT 120)
+
+# NBMODES-IC8TEM (voce 763, 31/12): segnali con deriva di frequenza su tutta la banda (QO-100)
+add_executable (test_nbm_ft8_drift
+  test_nbm_ft8_drift.f90)
+target_include_directories (test_nbm_ft8_drift PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft8_drift)
+target_compile_options (test_nbm_ft8_drift PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft8_drift COMMAND test_nbm_ft8_drift)
+set_tests_properties (test_nbm_ft8_drift PROPERTIES TIMEOUT 120)
+
+# NBMODES-IC8TEM (voce 914, 31/12): DX in QSO, confronto diretto con le sue risposte possibili
+add_executable (test_nbm_ft8_dxlist
+  test_nbm_ft8_dxlist.f90)
+target_include_directories (test_nbm_ft8_dxlist PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft8_dxlist)
+target_compile_options (test_nbm_ft8_dxlist PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft8_dxlist COMMAND test_nbm_ft8_dxlist)
+set_tests_properties (test_nbm_ft8_dxlist PROPERTIES TIMEOUT 120)
+
+# NBMODES-IC8TEM (voce 915, 31/12): confronto coi CQ recenti
+add_executable (test_nbm_ft8_recent_cq
+  test_nbm_ft8_recent_cq.f90)
+target_include_directories (test_nbm_ft8_recent_cq PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft8_recent_cq)
+target_compile_options (test_nbm_ft8_recent_cq PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft8_recent_cq COMMAND test_nbm_ft8_recent_cq)
+set_tests_properties (test_nbm_ft8_recent_cq PROPERTIES TIMEOUT 120)
+
+# IC8TEM-Claude (31/12, voce 893): in QSO la zona RX si legge per prima, il resto della lista non cambia
+add_executable (test_ft8_rx_zone_first
+  test_ft8_rx_zone_first.f90)
+target_include_directories (test_ft8_rx_zone_first PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_ft8_rx_zone_first)
+add_test (NAME test_ft8_rx_zone_first COMMAND test_ft8_rx_zone_first)
+set_tests_properties (test_ft8_rx_zone_first PROPERTIES TIMEOUT 120)
+
+# IC8TEM-Claude (31/12, voce 895): dB del multithread come in WSJT-X
+add_executable (test_nbm_ft8_snr
+  test_nbm_ft8_snr.f90)
+target_include_directories (test_nbm_ft8_snr PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft8_snr)
+add_test (NAME test_nbm_ft8_snr COMMAND test_nbm_ft8_snr)
+set_tests_properties (test_nbm_ft8_snr PROPERTIES TIMEOUT 60)
+
+# IC8TEM-Claude (31/12, voce 890): segnali sovrapposti tolti insieme dall'audio originale
+add_executable (test_nbm_ft8_clean
+  test_nbm_ft8_clean.f90)
+target_include_directories (test_nbm_ft8_clean PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft8_clean)
+target_compile_options (test_nbm_ft8_clean PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft8_clean COMMAND test_nbm_ft8_clean)
+set_tests_properties (test_nbm_ft8_clean PROPERTIES TIMEOUT 60)
+
+# IC8TEM-Claude (31/12, voce 918): elenco dei segnali FT4 non letti che il motore sensibile riprova
+add_executable (test_nbm_ft4_sens
+  test_nbm_ft4_sens.f90)
+target_include_directories (test_nbm_ft4_sens PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft4_sens)
+target_compile_options (test_nbm_ft4_sens PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft4_sens COMMAND test_nbm_ft4_sens)
+set_tests_properties (test_nbm_ft4_sens PROPERTIES TIMEOUT 60)
+# IC8TEM-Claude (31/12, voce 814): ricerca svelta del sincronismo FT4, uguale a quella punto per punto
+add_executable (test_nbm_ft4_grid
+  test_nbm_ft4_grid.f90)
+target_include_directories (test_nbm_ft4_grid PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft4_grid)
+target_compile_options (test_nbm_ft4_grid PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft4_grid COMMAND test_nbm_ft4_grid)
+set_tests_properties (test_nbm_ft4_grid PROPERTIES TIMEOUT 60)
+# NBMODES-IC8TEM (voci 861 e 911, 31/12): FT4, passaggio a fase seguita per i segnali deboli
+add_executable (test_nbm_ft4_phase
+  test_nbm_ft4_phase.f90)
+target_include_directories (test_nbm_ft4_phase PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_ft4_phase)
+target_compile_options (test_nbm_ft4_phase PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_ft4_phase COMMAND test_nbm_ft4_phase)
+set_tests_properties (test_nbm_ft4_phase PROPERTIES TIMEOUT 120)

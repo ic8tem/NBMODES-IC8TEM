@@ -294,21 +294,58 @@ private Q_SLOTS:
              .contains ("if (jtty) nbmClearAlert (QStringLiteral (\"txheld\"));"));
   }
 
-  // wsprd: il messaggio e poi la chiusura, con la TX gia' ferma. Lo script della stazione: solo il riquadro rosso
+  // wsprd (voce 928, test_nbm_wsprd_fault) e lo script della stazione non passano dai messaggi che chiudono NBMODES
   void iProcessiDiWspr ()
   {
     auto const text = source ("widgets/mainwindow.cpp");
-    int const failed = text.indexOf ("subProcessFailed (&p1");
-    QVERIFY (failed > 0);
-    QVERIFY2 (text.mid (failed - 400, 400).contains ("nbmDecoderLostStopTx ()"), "wsprd: TX ferma prima del messaggio");
+    QVERIFY (!text.isEmpty ());
+    QVERIFY2 (!text.contains ("subProcessFailed (&p1"), "wsprd: un suo guasto non chiude NBMODES");
+    QVERIFY2 (!text.contains ("subProcessError (&p1"), "wsprd: un suo guasto non chiude NBMODES");
     QVERIFY2 (!text.contains ("subProcessFailed (&p3"), "user_hardware: nessuna finestra davanti a Halt TX");
     QVERIFY2 (!text.contains ("subProcessError (&p3"), "user_hardware: un suo guasto non chiude NBMODES");
     // dopo l'OK NBMODES si chiude: ora lo dice il messaggio, come quelli del decoder
     auto const messages = source ("widgets/mainwindow_show_messages.cpp");
     for (auto name : {"bool MainWindow::subProcessFailed (QString", "void MainWindow::subProcessError (QString"})
       QVERIFY2 (body (messages, name).contains ("tr (\"NBMODES will now close.\")"), name);
-    int const stop = text.indexOf ("The decoder subprocess could not be stopped.");
-    QVERIFY (stop > 0 && text.mid (stop, 200).contains ("tr (\"NBMODES will now close.\")"));
+  }
+
+  // IC8TEM-Claude (1/1/2027, voce 929): decoder che non riparte dopo le riprove: NBMODES resta aperto, con la TX ferma
+  void decoderFermoNbmodesAperto ()
+  {
+    auto const v496 = source ("widgets/mainwindow_v496.cpp");
+    auto const failed = body (v496, "bool MainWindow::nbmDecoderReplacementFailed");
+    for (auto part : {"Kind::StopFailed == failure.kind", "Kind::StateUnavailable == failure.kind", "nbmDecoderStaysDown (failure, !popup);"})
+      QVERIFY2 (failed.contains (part), part);
+    auto const down = body (v496, "void MainWindow::nbmDecoderStaysDown");
+    // «Sì, fermala subito»: la TX si ferma al primo tentativo fallito, prima di contare le riprove
+    int const stop = failed.indexOf ("if (nbm::decrestart::txBlocked (true, m_mode)) nbmMessageStopTx (");
+    int const flag = failed.indexOf ("m_nbmDecoderDown = true;");
+    QVERIFY (failed.indexOf ("if (!m_nbmDecoderDown)") > 0 && stop > failed.indexOf ("if (!m_nbmDecoderDown)"));
+    QVERIFY (stop < flag && flag < failed.indexOf ("startRetryDelayMs ("));
+    QCOMPARE (v496.count ("m_nbmDecoderDown = true;"), 1);
+    // un decoder mai pronto e WSPR che tiene la decodifica: resta «Riprova»
+    QVERIFY (body (v496, "void MainWindow::nbmDecoderExitRestart").contains ("m_nbmDecExitPending = false;"));
+    // ripartito: si dice che la TX e' rimasta spenta, ma solo se era accesa
+    auto const ready = body (v496, "void MainWindow::nbmV496Setup");
+    QVERIFY (ready.indexOf ("wasDown = m_nbmDecoderDown;") > 0
+             && ready.indexOf ("wasDown = m_nbmDecoderDown;") < ready.indexOf ("m_nbmDecoderDown = false;"));
+    QVERIFY (ready.contains ("if (wasDown && m_nbmFaultTxHeld)"));
+    QVERIFY (!down.contains ("close ()") && !down.contains ("m_valid"));
+    // niente finestra che blocca log e radio
+    auto const box = body (v496, "void MainWindow::nbmDecoderDownBox");
+    QVERIFY (box.contains ("Qt::NonModal") && !box.contains ("exec ()") && box.contains ("nbmDecoderRetry ()"));
+    // la TX resta ferma da ogni strada finche' il decoder non e' pronto
+    QVERIFY (body (v496, "bool MainWindow::nbmTxHeldByMessage").contains ("m_nbmDecoderDown"));
+    // tranne in MSK144, che decodifica dentro NBMODES («Sì, in MSK144 resta»); uscendone la TX si ferma
+    QVERIFY (body (v496, "bool MainWindow::nbmTxHeldByMessage").contains ("txBlocked (m_nbmDecoderDown, m_mode)"));
+    auto const change = body (source ("widgets/mainwindow_modes.cpp"), "bool MainWindow::configureMode (QString");
+    int const before = change.indexOf ("txAllowed = !nbm::decrestart::txBlocked");
+    int const setup = change.indexOf ("configureModeSetup (mode)");
+    QVERIFY (before > 0 && before < setup && setup < change.indexOf ("nbmMessageStopTx ("));
+    QCOMPARE (v496.count ("m_nbmDecoderDown = false;"), 1);
+    QVERIFY (body (v496, "void MainWindow::nbmV496Setup").contains ("m_nbmDecoderDown = false;"));
+    // «Riprova» anche nel riquadro rosso, che in questo caso non si chiude
+    QVERIFY (source ("widgets/mainwindow_nbmlayout.cpp").contains ("nbmDecoderRetryOffered ()) html += link (\"decoderretry\""));
   }
 
   // voce 651: i testi della finestra d'avvio dicono il nome di questo programma

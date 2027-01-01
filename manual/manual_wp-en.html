@@ -20,8 +20,8 @@ div.indice { background-color: #f6f8fb; }
 <body>
 <a name="inizio"></a>
 <p class="titolo">NBMODES-IC8TEM — Wait and Pounce</p>
-<p class="sottotitolo">Dedicated manual · version 1.13.0 · December
-2026</p>
+<p class="sottotitolo">Dedicated manual · version 1.19.0 · January
+2027</p>
 <div class="indice">
 <ul>
 <li><a href="#what-wait-and-pounce-is"
@@ -38,12 +38,15 @@ class="toc-section-number">3.1</span> Where it is</a></li>
 id="toc-how-to-use-it-step-by-step"><span
 class="toc-section-number">3.2</span> How to use it, step by
 step</a></li>
+<li><a href="#stays-armed-from-1.19.0"
+id="toc-stays-armed-from-1.19.0"><span
+class="toc-section-number">3.3</span> Stays armed (from 1.19.0)</a></li>
 <li><a href="#what-the-click-does-case-by-case"
 id="toc-what-the-click-does-case-by-case"><span
-class="toc-section-number">3.3</span> What the click does, case by
+class="toc-section-number">3.4</span> What the click does, case by
 case</a></li>
 <li><a href="#what-turns-wp-off" id="toc-what-turns-wp-off"><span
-class="toc-section-number">3.4</span> What turns W&amp;P off</a></li>
+class="toc-section-number">3.5</span> What turns W&amp;P off</a></li>
 </ul></li>
 <li><a href="#the-choice-the-cq-drop-down"
 id="toc-the-choice-the-cq-drop-down"><span
@@ -315,9 +318,32 @@ interface).</div>
 </div>
 <p>W&amp;P is <strong>single-shot</strong>: it answers one CQ and then
 turns off. To wait for the next one, press <strong>W&amp;P</strong>
-again (with Enable Tx off).</p>
+again (with Enable Tx off), or use the option below.</p>
+<h2 id="stays-armed-from-1.19.0"><a name="stays-armed-from-1.19.0"></a><span
+class="header-section-number">3.3</span> Stays armed (from 1.19.0)</h2>
+<p>The option <strong>Wait and Pounce stays armed after each
+station</strong> (<strong>☰ › Automation</strong>) is off by default.
+When on, W&amp;P does not stop at the first station:</p>
+<ul>
+<li>after a <strong>QSO</strong> it waits for the next CQ;</li>
+<li>if the station <strong>does not answer</strong>, it insists for the
+number of <strong>Repeats without answer</strong> (no longer for 6.2
+periods, in FT8 and FT4), then waits for another CQ;</li>
+<li>if the station <strong>works another one</strong> on your TX
+frequency, it stops calling and calls again at the station’s next
+CQ;</li>
+<li>stations <strong>already worked on the band</strong> are skipped,
+unless <strong>Bypass</strong> is on.</li>
+</ul>
+<p>The W&amp;P button stays green while it calls too; a click turns it
+off without stopping the transmission in progress. It turns itself off
+when the calls without a QSO fill the <strong>watchdog</strong> time
+(with 6 minutes in FT8: 12 transmissions; every QSO restarts the count),
+with Halt, when Enable Tx is switched off, after an error or when mode
+or band change. Stay at the radio: in this way the program transmits by
+itself several times.</p>
 <h2 id="what-the-click-does-case-by-case"><a name="what-the-click-does-case-by-case"></a><span
-class="header-section-number">3.3</span> What the click does, case by
+class="header-section-number">3.4</span> What the click does, case by
 case</h2>
 <table>
 <colgroup>
@@ -360,7 +386,7 @@ it is cancelled</td>
 </tbody>
 </table>
 <h2 id="what-turns-wp-off"><a name="what-turns-wp-off"></a><span
-class="header-section-number">3.4</span> What turns W&amp;P off</h2>
+class="header-section-number">3.5</span> What turns W&amp;P off</h2>
 <ul>
 <li>a second click on the button or on the menu item;</li>
 <li>the choice of a station (3 seconds later, see above);</li>
@@ -985,7 +1011,7 @@ the callsign written in DX Call. W&amp;P has its own button.</p>
 <p><strong>I want to answer the same DX every time, even after a
 while.</strong> Use the <strong>call lock</strong> (right click on
 Enable Tx): it stays armed even after the watchdog. W&amp;P instead
-takes any CQ, once.</p>
+takes any CQ: once, or several times with the «stays armed» option.</p>
 <p><strong>I want NBMODES to hunt by itself for an hour.</strong> Use
 <strong>Hunt W&amp;P+</strong> (FT8/FT4 only), with the QSO limit and
 the inactivity stop on. Staying at the radio remains the operator’s

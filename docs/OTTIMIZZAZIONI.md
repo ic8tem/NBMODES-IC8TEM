@@ -2,7 +2,7 @@
 
 **Italiano** · [English](OPTIMIZATIONS.md)
 
-NBMODES-IC8TEM è pensato anche per PC vecchi: Windows 7, 4 GB di RAM, 2 core. Queste sono le ottimizzazioni misurate dalla 1.9.0 alla 1.18.0.
+NBMODES-IC8TEM è pensato anche per PC vecchi: Windows 7, 4 GB di RAM, 2 core. Queste sono le ottimizzazioni misurate dalla 1.9.0 alla 1.19.0.
 
 ## CPU
 
@@ -25,6 +25,9 @@ NBMODES-IC8TEM è pensato anche per PC vecchi: Windows 7, 4 GB di RAM, 2 core. Q
 | 1.17.0 | Decoder FT8 a un thread, stesse righe trovate | −1,4% di CPU |
 | 1.18.0 | Salvataggio di CALL3.TXT ogni ora (1,3 milioni di righe) | 3,5-3,9 → 0,28 s |
 | 1.18.0 | Misure della scheda comandi, prima rifatte a ogni inizio e fine TX | circa 93 ms → fatte una volta e ricordate |
+| 1.19.0 | Decoder FT4, stesse righe trovate | circa −45% di CPU |
+| 1.19.0 | MSHV nella fase tardiva dell'FT8, righe identiche su 80 periodi | −20% di tempo |
+| 1.19.0 | Registro dettagliato, scritture su disco in circa 15 s | 125 → 9 |
 
 ## GPU e cascata
 
@@ -53,6 +56,7 @@ NBMODES-IC8TEM è pensato anche per PC vecchi: Windows 7, 4 GB di RAM, 2 core. Q
 | 1.17.0 | Decoder della fase tardiva in FT8 (impegnata) | 101 → 60 MB |
 | 1.17.0 | Motore MSHV in FT8 (impegnata) | 166 → 158 MB |
 | 1.18.0 | Fase tardiva, 5 minuti dopo aver lasciato FT8 e FT4 (impegnata) | 243 → 190 MB |
+| 1.19.0 | Motori MSHV, su tutto il programma (impegnata) | 71-78 MB in meno |
 
 **Caso studio.** PC Windows con processore a 4 core, 8 GB di RAM e grafica integrata Intel UHD Graphics, in FT8. Con la cascata disegnata dalla scheda video il driver perdeva circa 35 MB di memoria a periodo, fino a 5,8 GB impegnati. Lo stesso disegno, su un PC con Intel HD 630, resta stabile. Dalla 1.11.0 NBMODES misura quanto in fretta cresce la memoria: se cresce troppo passa la cascata al processore e, in Automatico, se lo ricorda per 7 giorni.
 
@@ -61,6 +65,7 @@ NBMODES-IC8TEM è pensato anche per PC vecchi: Windows 7, 4 GB di RAM, 2 core. Q
 - **Le righe non si sommano.** Ognuna è una prova a sé, in condizioni diverse.
 - **Nella 1.17.0 conta il pezzo, non il totale.** Il programma intero, su 20 periodi FT8 da file, va come prima: 33 s di decodifica e 139 MB impegnati dalla finestra, con le stesse 479 righe. I guadagni della tabella riguardano la cascata e la fase tardiva, misurate da sole.
 - **Nella 1.18.0 la finestra a riposo va come nella 1.17.0**: 3,8 s di CPU per l'avvio e circa 123 MB impegnati, su due processori. Il decoder FT8, su 70 periodi, usa la stessa CPU (86 s) e trova 2013 righe invece di 2003, senza perderne nessuna.
+- **Nella 1.19.0 la fase tardiva dell'FT8 cerca di più sui PC veloci** (da 4 thread in su): costa circa il 18% di CPU in più in quella fase, per le righe deboli che aggiunge. Sui PC a 2 core i passaggi più pesanti non partono.
 - **Memoria impegnata** è quella che il sistema riserva al programma. Dove è scritto «impegnata», la RAM davvero in uso è rimasta quasi uguale.
 - **PC di prova.** Le misure sono fatte su un Intel i7-7700, spesso limitato a 2 core e carico di altri lavori: conta il rapporto fra prima e dopo, non il numero in sé. Su un vero PC con Windows 7 e 4 GB non sono ancora state fatte.
 - **Un costo in più.** Dalla 1.11.0 si decodifica fino a 4000 Hz, con circa l'11% di CPU in più in FT8. Se il PC non ce la fa, NBMODES torna da solo a 3000 Hz.

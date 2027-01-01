@@ -11,8 +11,10 @@
 #include <QElapsedTimer>
 #include <QHash>
 #include <QObject>
+#include <QPair>
 #include <QString>
 #include <QStringList>
+#include <functional>
 
 class QNetworkAccessManager;
 class QNetworkReply;
@@ -42,6 +44,10 @@ namespace nbm
     // della posizione di stazione, usate anche dall'invio automatico. askLocation: anche se c'e' gia', per confermarla
     static QString findTqsl (QSettings * settings);
     static bool askTqsl (QSettings * settings, QWidget * dialog, bool askLocation, QString * tqsl, QString * location, QString * error);
+    // IC8TEM-Claude (1/1/2027, voce 942): utente e password di eQSL stanno in un posto solo, quello delle Impostazioni (NbmEqslSecret.hpp).
+    // save: vero se la password e' al sicuro nel portachiavi
+    using Login = QPair<QString, QString>;
+    void setEqsl (std::function<Login ()> load, std::function<bool (Login const&)> save) {eqslLoad_ = load; eqslSave_ = save;}
     Q_SIGNAL void finished (QString target, bool ok, QString detail);
   private:
     QString secret (QString const& service, QString const& account, QString const& prompt, bool password, QWidget * dialog);
@@ -52,6 +58,8 @@ namespace nbm
     void lotw (QStringList const& records, QWidget * dialog);
     QNetworkAccessManager * nam_;
     QSettings * settings_;
+    std::function<Login ()> eqslLoad_;
+    std::function<bool (Login const&)> eqslSave_;
     // voce 796: regole di Club Log per il token
     QElapsedTimer slowSince_;                // 429: si aspetta tutto il Retry-After
     qint64 slowMs_ {0};

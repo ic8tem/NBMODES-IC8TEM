@@ -18,16 +18,6 @@ MessageBox::MessageBox (Icon icon, QString const& text, StandardButtons buttons
 {
 }
 
-void MessageBox::about_message (QWidget * parent, QString const& text)
-{
-  QMessageBox::about (parent, program_title (), text);
-}
-
-void MessageBox::about_Qt_message (QWidget * parent)
-{
-  QMessageBox::aboutQt (parent, program_title ());
-}
-
 namespace
 {
   QMessageBox::StandardButton show_it (QWidget * parent, MessageBox::Icon icon

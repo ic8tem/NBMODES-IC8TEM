@@ -162,6 +162,7 @@ NbmNativeCatTransceiver::NbmNativeCatTransceiver (logger_type * logger, Family f
   , make_port_ {std::move (make_port)}
   , wrapped_ {std::move (wrapped)}
   , cat_ptt_ {TransceiverFactory::PTT_method_CAT == params.ptt_type}
+  , params_ {params}
   , line_ {ptt_line_on_cat_port (params)}
   , rear_audio_ {TransceiverFactory::TX_audio_source_rear == params.audio_source}
   , force_dtr_ {params.force_dtr}
@@ -458,6 +459,30 @@ void NbmNativeCatTransceiver::do_mode (MODE m)
     }
   catch (nc::Error const& e) {fail (e);}
   update_mode (m);
+}
+
+// IC8TEM-Claude (1/1/2027, voce 926): stessi parametri di SerialPort qui sopra
+bool NbmNativeCatTransceiver::ptt_guard_plan (nbm::pttguard::Plan& plan) const
+{
+  if (!cat_ptt_ || !driver_) return false;
+  auto const command = driver_->releaseCommand (), reply = driver_->releaseReply ();
+  auto port = params_.serial_port.trimmed ();
+  if (port.startsWith (QLatin1String {"\\\\.\\"})) port = port.mid (4);
+  auto const name = port.toLatin1 ();
+  if (command.isEmpty () || name.isEmpty () || !nbm::pttguard::put (plan.port, sizeof plan.port, name.constData (), name.size ())
+      || !nbm::pttguard::addStep (plan, command.constData (), command.size (), reply.constData (), reply.size (),
+                                  reply.isEmpty () ? 200 : 500, !reply.isEmpty ())) return false;
+  plan.route = nbm::pttguard::Route::serial;
+  plan.baud = params_.baud > 0 ? params_.baud : 9600;
+  plan.dataBits = TransceiverFactory::seven_data_bits == params_.data_bits ? 7 : 8;
+  plan.stopBits = TransceiverFactory::two_stop_bits == params_.stop_bits
+    || (TransceiverFactory::one_stop_bit != params_.stop_bits && Family::Yaesu == family_) ? 2 : 1;
+  plan.flow = hardware_handshake_ ? 2 : TransceiverFactory::handshake_XonXoff == params_.handshake ? 1 : 0;
+  plan.dtr = force_dtr_ && dtr_high_;
+  plan.rts = !hardware_handshake_ && force_rts_ && rts_high_;
+  // un comando di NBMODES tagliato a meta' puo' rovinare il primo: dove la radio non risponde si manda due volte
+  plan.sendAtLeast = reply.isEmpty () ? 2 : 1;
+  return true;
 }
 
 void NbmNativeCatTransceiver::do_ptt (bool on)

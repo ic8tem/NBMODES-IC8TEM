@@ -28,6 +28,7 @@
 #include "lib/nbm_pingcolumn.hpp"   // voce 160: PingColumn
 
 class QLabel;
+class QMenu;
 class QTimer;
 class QListWidget;
 class QListWidgetItem;
@@ -107,6 +108,23 @@ namespace nbm
     void releasePeriods ();
     // IC8TEM-Claude (11/12, voce 210): il periodo e' ancora nel display (corrente o precedente)
     bool holdsPeriod (QString const& utc) const {return current_.utc == utc || previous_.utc == utc;}
+    // IC8TEM-Claude (30/12, voce 908, IC8TEM): gli ultimi 20 ping non letti, col loro audio, da rileggere con un clic (menu
+    // «Non letti»). Solo il display principale. L'audio e' quello del periodo, condiviso fra i ping dello stesso periodo
+    struct LostPing
+    {
+      PingSeg seg;
+      QString utc, mode;
+      double trPeriod {30.0};
+      QVector<short> samples;
+      bool tried {false};     // riletto dall'operatore
+      QString read;           // cosa e' uscito
+    };
+    static int constexpr kLostMax {20};
+    QList<LostPing> const& lostPings () const {return lost_;}   // il piu' recente per primo
+    void rereadLost (int index);
+    // riga di un periodo gia' uscito dal display, uscita da una rilettura: va accanto al suo ping e non nell'elenco del
+    // periodo in corso. false = non e' di una rilettura
+    bool takeLost (QString const& utc, double t, QString const& message);
     QString msMode () const {return msMode_;}   // MSK144 o un modo di MSHV
     // IC8TEM-Claude (11/12, voce 160): il decoder MSK144 di WSJT-X (mskrtd) gira anche nel modo MS scelto? MSK144 e
     // MSKMS si'; JT6M mai; FSK441/FSK315, JTMS e ISCAT solo con la casella «Anche MSK144» (salvata per modo, di serie no)
@@ -119,7 +137,6 @@ namespace nbm
     // IC8TEM-Claude (11/12, voce 210): secondo motore FSK441 «N» (solo FSK441), spento di serie
     void setFskEngineN (bool on);
     void applyFskEngineN (bool on);   // voce 210: come un clic (emette fskEngineNChanged se cambia)
-    bool fskEngineN () const;
     void setFskNoClicks (bool on);
     void applyFskNoClicks (bool on);   // voce 410: come un clic (emette fskNoClicksChanged se cambia)
     void setCleaningShown (bool on);   // voce 410: nella vista MSHV ZAP e NB2 stanno nel blocco di ascolto
@@ -193,9 +210,12 @@ namespace nbm
 
     Q_SIGNAL void pick (double t0, double t1, bool wide);
     Q_SIGNAL void mainWindowRequested ();
+    // voce 903: periodo uscito dal display, coi ping che nessuno ha letto
+    Q_SIGNAL void unreadPings (QVector<nbm::PingSeg> const& segs, QVector<short> const& samples, QString const& utc, double trPeriod);
     Q_SIGNAL void periodCompleted (nbm::PingPeriod const& period);
 
   protected:
+    bool eventFilter (QObject * o, QEvent * e) override;   // la riga del modo si accorcia prima di tagliare (fitStatus)
     void resizeEvent (QResizeEvent * e) override;   // voce 464: altezza minima della finestra a parte secondo la larghezza
     bool event (QEvent * e) override;
     void moveEvent (QMoveEvent * e) override;
@@ -258,6 +278,12 @@ namespace nbm
     bool manualPick_ {false};
     void runLive ();
     PingPeriod const * autoPeriod_ {nullptr};
+    // ---- voce 908
+    QList<LostPing> lost_;
+    QPushButton * lostHead_ {nullptr};   // nella finestra a parte
+    QPushButton * lostRow_ {nullptr};    // nella riga sotto il display, dentro la finestra principale
+    void refreshLost ();
+    void fillLostMenu (QMenu * menu);
     // ---- voce 67 (disposizione MSHV)
     bool embedded_ {false};
     int embeddedPanelH_ {112};
@@ -308,6 +334,19 @@ namespace nbm
     int rxHz_ {-1}, txHz_ {-1};
     QLabel * txLab_ {nullptr};
     QLabel * levelLab_ {nullptr};
+    // IC8TEM-Claude (1/1, foto della 1.19: FSK441 nella vista MSHV a 1366 e 1024): quanto e' accorciata la riga del modo, 0-4
+    QLabel * fskThresholdLab_ {nullptr};
+    int statusLevel_ {0};
+    int txFullW_ {0};
+    int statusSaved (int level) const;
+    void setStatusLevel (int level);
+    void fitStatus ();
+    // lo stesso per la riga sotto il display (Velocita', livello della riga bianca...), 0-2
+    QLabel * speedLab_ {nullptr};
+    int controlsLevel_ {0};
+    int controlsSaved (int level) const;
+    void setControlsLevel (int level);
+    void fitControls ();
     int tone_ {50};
     int contrast_ {50};
     int startHz_ {0};
@@ -315,7 +354,6 @@ namespace nbm
     int speed_ {9};
     int feedN_ {0};
     bool liveOn_ {true};
-    QRgb mapColour (float rel) const;
     void rebuildImage (PingPeriod & p) const;
     void applyPanels ();
     void savePeriod (PingPeriod const& p, QPushButton * button);

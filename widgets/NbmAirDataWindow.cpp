@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmAirDataWindow.hpp"
+#include "NbmTheme.hpp"
 
 #include <QApplication>
 #include <QCheckBox>
@@ -109,6 +110,8 @@ namespace nbm
     , settings_ {settings}
   {
     setObjectName (QStringLiteral ("nbmAirDataWindow"));
+    setProperty ("nbmWindow", true);   // foto della 1.19 (1/1/2027): sfondo del tema, se no nei temi scuri restava chiara
+    setAttribute (Qt::WA_StyledBackground);
     setAttribute (Qt::WA_DeleteOnClose);
     setWindowTitle (tr ("Aircraft data"));
     auto * v = new QVBoxLayout {this};
@@ -175,7 +178,7 @@ namespace nbm
     note->setWordWrap (true);
     v->addWidget (note);
     // IC8TEM-Claude (24/12, IC8TEM: «Sì, metti adsb.fi»): le condizioni di adsb.fi chiedono di citarlo col collegamento
-    auto * credit = new QLabel {QStringLiteral ("<a href=\"https://adsb.fi/\">adsb.fi</a>"), this};
+    auto * credit = new QLabel {nbm::themeLinks (QStringLiteral ("<a href=\"https://adsb.fi/\">adsb.fi</a>")), this};
     credit->setObjectName (QStringLiteral ("nbmAdsbFiCredit"));
     credit->setTextFormat (Qt::RichText);
     credit->setOpenExternalLinks (true);

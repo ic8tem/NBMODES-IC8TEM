@@ -126,11 +126,128 @@ private Q_SLOTS:
   {
     QVERIFY (closing::askOperator (false, false, true, true, true, false));
     QVERIFY (!closing::askOperator (false, false, true, true, true, true));   // Windows si spegne
-    QVERIFY (!closing::askOperator (false, true, true, true, true, false));   // UDP o aggiornamento
+    QVERIFY (!closing::askOperator (false, true, true, true, true, false));   // aggiornamento
     QVERIFY (!closing::askOperator (true, false, true, true, true, false));
     QVERIFY (closing::tellAtExit (true, false));
     QVERIFY (!closing::tellAtExit (false, false));   // nessuno alla radio
     QVERIFY (!closing::tellAtExit (true, true));     // cambio di configurazione: lo dice la finestra nuova
+  }
+
+  // voce 935: «Chiudi a fine QSO»: si chiude dopo il mio ultimo messaggio, mai in mezzo
+  void closeAtTheEndOfTheQso ()
+  {
+    using End = closing::ExitAtEnd;
+    using Step = End::Step;
+    auto const now = [] (bool open, bool tx, bool enable, bool window = false) {
+        End::Now n;
+        n.qsoOpen = open;
+        n.transmitting = tx;
+        n.enableTx = enable;
+        n.window = window;
+        return n;
+      };
+    End e;
+    QVERIFY (!e.waiting ());
+    QCOMPARE (e.step (now (false, false, false), 0), Step::Wait);        // mai chiesto
+
+    // RR73 registrato durante la TX: si chiude quando la TX finisce, anche con «Abilita TX» acceso (poi il CQ ripartirebbe)
+    e.arm (1000, 15.0);
+    QVERIFY (e.waiting ());
+    QCOMPARE (e.step (now (true, false, true), 2000), Step::Wait);
+    QCOMPARE (e.step (now (true, true, true), 15000), Step::Wait);
+    QCOMPARE (e.step (now (false, true, true), 20000), Step::Wait);
+    QCOMPARE (e.step (now (false, false, true), 28000), Step::Stop);
+    QVERIFY (!e.waiting ());                                             // lo stop che fa NBMODES non annulla
+    QCOMPARE (e.step (now (false, true, false), 28500), Step::Wait);     // coda del PTT
+    QCOMPARE (e.step (now (false, false, false), 29000), Step::Close);
+
+    // finito in ricezione col mio 73 ancora da mandare: prima parte il 73
+    e.arm (0, 15.0);
+    QCOMPARE (e.step (now (true, true, true), 1000), Step::Wait);
+    QCOMPARE (e.step (now (true, false, true), 13000), Step::Wait);
+    QCOMPARE (e.step (now (false, false, true), 28000), Step::Wait);
+    QCOMPARE (e.step (now (false, true, true), 30500), Step::Wait);
+    QCOMPARE (e.step (now (false, false, false), 43000), Step::Close);
+
+    // lasciato dal DX, TX spenta dal limite di ripetizioni: tre secondi; con la TX accesa e niente da mandare due periodi
+    e.arm (0, 15.0);
+    QCOMPARE (e.step (now (true, false, true), 1000), Step::Wait);
+    QCOMPARE (e.step (now (false, false, false), 9000), Step::Wait);
+    QCOMPARE (e.step (now (false, false, false), 11999), Step::Wait);
+    QCOMPARE (e.step (now (false, false, false), 12000), Step::Close);
+    e.arm (0, 15.0);
+    QCOMPARE (e.step (now (false, false, true), 1000), Step::Wait);
+    QCOMPARE (e.step (now (false, false, true), 30999), Step::Wait);
+    QCOMPARE (e.step (now (false, false, true), 31000), Step::Stop);
+
+    // il DX risponde ancora: il QSO si riapre e si aspetta di nuovo
+    e.arm (0, 15.0);
+    QCOMPARE (e.step (now (false, false, true), 1000), Step::Wait);
+    QCOMPARE (e.step (now (true, false, true), 20000), Step::Wait);
+    QCOMPARE (e.step (now (false, false, true), 40000), Step::Wait);
+
+    // tetto: si ferma la TX e si chiude anche a QSO aperto; una TX che non si spegne non tiene acceso NBMODES
+    QCOMPARE (End::capMs (15.0), 300000LL);
+    QCOMPARE (End::capMs (60.0), 480000LL);
+    QCOMPARE (End::capMs (1800.0), 1800000LL);
+    e.arm (0, 15.0);
+    QCOMPARE (e.step (now (true, true, true), 299999), Step::Wait);
+    QCOMPARE (e.step (now (true, true, true), 300000), Step::Stop);
+    QCOMPARE (e.step (now (true, true, false), 309999), Step::Wait);
+    QCOMPARE (e.step (now (true, true, false), 310000), Step::Close);
+
+    // finestra modale aperta: la principale non si chiude sotto di lei
+    e.arm (0, 15.0);
+    QCOMPARE (e.step (now (false, false, false, true), 0), Step::Wait);
+    QCOMPARE (e.step (now (false, false, false, true), 5000), Step::Wait);
+    QCOMPARE (e.step (now (false, false, false), 6000), Step::Close);
+    e.arm (0, 15.0);
+    e.cancel ();
+    QCOMPARE (e.step (now (false, false, false), 400000), Step::Wait);
+
+    // nel programma: Windows e aggiornamento non passano dalla domanda; Arresta TX annulla; la chiusura vera toglie l'attesa
+    auto const close = body (source ("widgets/mainwindow.cpp"), QStringLiteral ("void MainWindow::closeEvent"));
+    int const ask = close.indexOf (QStringLiteral ("closing::askOperator"));
+    int const later = close.indexOf (QStringLiteral ("nbmExitAtEndArm (wantExtract)"));
+    QVERIFY (ask > 0 && later > ask);
+    QVERIFY (close.mid (later, 80).contains (QStringLiteral ("e->ignore ();")));
+    QVERIFY (close.indexOf (QStringLiteral ("nbmExitAtEndDrop (nullptr)")) > later
+             && close.indexOf (QStringLiteral ("nbmExitAtEndDrop (nullptr)")) < close.indexOf (QStringLiteral ("nbmTxOffNow ()")));
+    auto const stop = body (source ("widgets/mainwindow_slots.cpp"), QStringLiteral ("void MainWindow::requestTxStop"));
+    QVERIFY (stop.contains (QStringLiteral ("m_nbmExitAtEnd.waiting ()) nbmExitAtEndDrop (")));
+    auto const session = body (source ("widgets/mainwindow.cpp"), QStringLiteral ("void MainWindow::nbmWindowsSessionEnds"));
+    QVERIFY (session.contains (QStringLiteral ("nbmAcceptExitPrompt ()")));   // «Si'», mai «a fine QSO»
+    // seguito: lo stop dell'auto-sequenza a QSO finito non annulla (Hound: la riga della Fox che chiude), «Abilita TX» tolto a mano si'
+    QVERIFY (stop.contains (QStringLiteral ("UserHalt && !m_nbmSequenceStop && m_nbmExitAtEnd.waiting ()")));
+    auto const main = source ("widgets/mainwindow.cpp");
+    QVERIFY (body (main, QStringLiteral ("bool MainWindow::nbmHoundLine")).contains (QStringLiteral ("{m_nbmSequenceStop, true}")));
+    QCOMPARE (main.count (QStringLiteral ("{m_nbmSequenceStop, true}")), 4);
+    QVERIFY (body (source ("widgets/mainwindow_slots.cpp"), QStringLiteral ("bool MainWindow::setAutoTxEnabled"))
+             .contains (QStringLiteral ("origin == TxControlOrigin::Local && wasAuto && m_nbmExitAtEnd.waiting ()) nbmExitAtEndDrop (")));
+    // in attesa non si comincia con nessuno di nuovo: coda della Fox, Multi Answer, Caccia
+    QVERIFY (main.contains (QStringLiteral ("while(!m_nbmExitAtEnd.waiting () && !m_nbmAway.finishing () && !m_houndQueue.isEmpty())")));
+    auto const ma = source ("widgets/mainwindow_multianswer.cpp");
+    QCOMPARE (ma.count (QStringLiteral ("!m_nbmExitAtEnd.waiting ()")), 2);   // W2 e CQ nello slot libero
+    // chi si aspetta rientra dalla coda, gli altri no: clic, «rispondi subito», prossimo scelto, coda a uno e a piu' slot
+    for (auto const * name : {"void MainWindow::nbmMaClickServe", "void MainWindow::nbmMaAnswerNow", "bool MainWindow::nbmMaNextChosen",
+                              "bool MainWindow::nbmMaMultiStep"})
+      QVERIFY2 (body (ma, QLatin1String (name)).contains (QStringLiteral ("nbmExitAtEndAllows (")), name);
+    QCOMPARE (ma.count (QStringLiteral ("nbmExitAtEndAllows (")), 6);
+    QVERIFY (body (main, QStringLiteral ("bool MainWindow::tryAutomaticSelection")).contains (QStringLiteral ("if (!nbmExitAtEndAllows (call)) return false;")));
+    QVERIFY (source ("widgets/mainwindow_nbmlayout.cpp").contains (QStringLiteral ("bool const closing = m_nbmExitAtEnd.waiting ();")));
+  }
+
+  // voce 936 (IC8TEM: «ignorato sempre»): il Close via UDP di un altro programma si scrive nel registro e basta
+  void udpCloseIsIgnored ()
+  {
+    auto const window = source ("widgets/mainwindow.cpp");
+    int const at = window.indexOf (QStringLiteral ("&MessageClient::close, this,"));
+    QVERIFY (at > 0);
+    QCOMPARE (window.count (QStringLiteral ("&MessageClient::close")), 1);
+    auto const handler = window.mid (at, window.indexOf (QStringLiteral ("});"), at) - at);
+    QVERIFY (handler.contains (QStringLiteral ("LOG_WARN")));
+    for (auto const * never : {" close (", "m_nbmExitConfirmed", "nbmAcceptExitPrompt", "quit"})
+      QVERIFY2 (!handler.contains (QLatin1String (never)), never);
   }
 
   // voce 627: si dice solo se nel log non e' entrato niente

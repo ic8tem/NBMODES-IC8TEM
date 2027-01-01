@@ -3507,6 +3507,26 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>꺼진 밴드는 밴드 표시줄, 컴팩트 표시줄의 밴드 목록 및 MSHV 배치에서 사라집니다. 해당 주파수는 작업 주파수 목록에 남습니다. 보기 › 모드 및 밴드 버튼과 같은 선택입니다.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: Fox 호출 중지까지의 시간:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Hound가 켜져 있을 때 Fox가 응답하지 않으면 «Enable Tx»부터 이 시간이 지난 뒤 송신이 멈춥니다. 계속 호출하려면 «Enable Tx»를 다시 누르세요. Tx 워치독은 그대로 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>운용자 부재 시 Tx 정지까지:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>NBMODES에서 이 시간(분) 동안 마우스나 키보드 입력이 없으면 진행 중인 QSO를 마친 뒤(길어야 몇 분 이내), Enable Tx를 누를 때까지 송신을 중지합니다. Multi Answer, Hunt, Wait and Pounce, 자동 CQ에도 적용됩니다. NBMODES 창의 입력만 인정됩니다. 이 PC의 다른 프로그램 사용이나 JTAlert, GridTracker의 명령은 인정되지 않습니다. WSPR과 FST4W에서는 사용하지 않습니다. Tx 워치독은 이전과 같이 작동합니다(안 함 = 꺼짐, 기본값).</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>두 번째 FSK441 디코더(N), 기본값은 켜짐. 같은 오디오에 대해 MSHV 다음에 실행되며, 주기에서 가장 조용한 1초의 잡음을 기준으로 4개 톤에서만 핑을 찾습니다; 광대역 클릭은 버립니다. CPU: 최신 PC에서 30 s 주기당 약 20 ms, 오래된 PC에서는 몇 배 더 걸립니다. 이 디코더만 찾은 줄에는 (N)이 표시됩니다: 화면에 표시되고 로그에도 기록됩니다. DX가 나에게 보낸 완전한 메시지이고 두 호출부호가 모두 맞을 때만 자동 시퀀스를 진행시킵니다.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3930,6 +3950,30 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>DisplayText</name>
+    <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>신뢰도: 확실. 주 디코더가 도움 없이 전체를 읽었습니다.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>신뢰도: 좋음. 전체를 읽었지만 후반 단계(L)에서만 읽었습니다.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>신뢰도: 좋음. 이미 알고 있던 정보의 도움으로 읽었습니다 (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>신뢰도: 좋음. 후반 단계(L)에서 이미 알고 있던 정보의 도움으로 읽었습니다 (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>신뢰도: 한계 (?). 틀릴 수 있습니다. 응답하기 전에 확인하세요.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>신뢰도: 한계 (⚠). 틀릴 수 있습니다. 응답하기 전에 확인하세요.</translation>
+    </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
@@ -7160,6 +7204,34 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR 디코더가 작동하지 않음</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>디코더 파일이 없거나 차단되었습니다: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES는 매 주기마다 다시 시도합니다.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>송신이 중지되었습니다. 다시 시작하려면 Enable Tx를 누르십시오.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR 디코더가 다시 작동합니다. 송신이 중지되었습니다. 다시 시작하려면 Enable Tx를 누르십시오.</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>%1분 동안 NBMODES에서 마우스나 키보드 입력이 없었습니다. 다시 송신하려면 Enable Tx를 누르십시오.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>Enable Tx를 누를 때까지 TX는 꺼진 상태: 운용자 부재 시간 제한이 중지시켰습니다</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>스케줄 주파수(MHz), 도플러는 NBMODES가 더합니다(예: 144.125):</translation>
@@ -18245,6 +18317,18 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>Wait and Pounce: 사용하려면 설정 › 일반에서 «Enable Wait features»를 켜십시오</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>각 국 이후에도 Wait and Pounce 대기 유지</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>QSO 후, 또는 상대국이 응답하지 않거나 다른 국과 교신하면 W&amp;P는 다음 CQ를 기다립니다. 해당 밴드에서 이미 교신한 국은 건너뜁니다. QSO 없는 호출이 송신 워치독 시간을 채우면 멈춥니다. 송신합니다.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce 꺼짐: QSO 없이 %1회 호출</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>내가 CQ를 호출할 때 모두에게 응답 (이미 로그에 있어도, 이 밴드나 다른 밴드에서)</translation>
@@ -18867,6 +18951,18 @@ This cannot be undone.</source>
         <translation>Q65, 베셀 메트릭(좁은 신호)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>최근 10분간의 오디오 보관</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>최근 10분 다시 디코드</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>최근 10분 폴더…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>지난 날의 설정…</translation>
     </message>
@@ -18913,6 +19009,10 @@ This cannot be undone.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Other active alerts: %1</source>
         <translation>기타 활성 알림: %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1/%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
@@ -20285,8 +20385,12 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>듀얼 수신(S = SDR, R = 무전기): 둘 다 들은 줄(S+R), SDR만 들은 줄(« S» 표시), 무전기만 들은 줄을 15분 블록(00, 15, 30, 45)으로, 주기가 끝난 뒤 셉니다. 상세 로그에는 주기마다 한 줄, 15분마다 요약이 있습니다.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>듀얼 수신(S = SDR, R = 무전기): 둘 다 들은 줄(S+R), SDR만 들은 줄(«[S]» 표시), 무전기만 들은 줄을 15분 블록(00, 15, 30, 45)으로, 주기가 끝난 뒤 셉니다. 상세 로그에는 주기마다 한 줄, 15분마다 요약이 있습니다.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>밴드 활동의 표시: «[S]» = SDR만 수신. 나중에 무전기가 같은 줄을 찾으면 «[S+R]»로 바뀝니다. 무전기 줄에 표시가 없는 경우는 무전기 줄 표시가 꺼져 있을 때, 주기가 아직 집계되지 않았을 때(«[R]»은 약 세 주기 후에 붙습니다), SDR이 그 주기의 80% 이상을 수신하지 못했을 때, 또는 송신 중이어서 주기를 건너뛰었을 때입니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20530,8 +20634,8 @@ NBMODES를 다시 설치하십시오: 패키지를 내려받거나 패키지 관
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>같은 주파수로 듀얼 수신하면 SDR 줄은 « S» 표시와 함께 Band Activity로 갑니다: 두 번째 MS 화면은 없습니다.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>같은 주파수로 듀얼 수신하면 SDR 줄은 «[S]» 표시와 함께 Band Activity로 갑니다: 두 번째 MS 화면은 없습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22977,6 +23081,150 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>1일</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>디코더가 멈췄습니다. 다시 시작될 때까지 디코딩과 송신을 하지 않습니다. 로그와 무전기는 계속 작동합니다.</translation>
+    </message>
+    <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>MSK144만 디코딩과 송신을 계속합니다.</translation>
+    </message>
+    <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>다시 시작될 때까지 송신하지 않습니다(MSK144 제외).</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>디코더가 다시 작동합니다. 송신이 중지되었습니다. 다시 시작하려면 Enable Tx를 누르십시오.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC가 한계에 도달함</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>디코더를 최소로 낮춰도 %1 디코딩이 여전히 늦습니다(사용 가능 %3초 중 %2초). 응답이 늦게 나갈 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>가벼운 FT8 디코더를 써 보고 필요 없는 프로그램을 닫으세요.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>필요 없는 프로그램을 닫으세요.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>저장된 WAV 파일의 최대 공간</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>제한 없음</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>저장된 WAV 파일</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>저장된 WAV 파일이 %1 GB를 차지합니다. %2부터 NBMODES가 %3 GB 이내로 유지하기 위해 가장 오래된 파일을 삭제합니다. 모두 보관하려면: ☰ › 파일 › 저장 › 저장된 WAV 파일의 최대 공간 › 제한 없음.</translation>
+    </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>%1 자동 업로드가 중지되었습니다: %2.
+
+QSO는 대기열에 남아 있으며 eQSL 설정을 고치거나 다음에 시작할 때 전송됩니다.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>업로드 대기열에서도 수정됨: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>수정된 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>로그에서 수정됨: %1.
+
+%2(으)로 다시 보낼까요?
+
+잘못된 버전이 이미 온라인에 있으면 먼저 사이트에서 직접 삭제하십시오. 그렇지 않으면 그대로 남거나 사이트가 올바른 것을 중복으로 처리합니다.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>이 QSO 중 일부는 %1 호출부호로 이루어졌지만 현재 설정된 계정은 %2의 것입니다. 그래도 보낼까요?</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Enable Tx</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>유성 산란: 읽지 못한 강한 핑을 다른 모드로 다시 시도</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>기본값은 꺼짐. 어떤 디코더도 읽지 못한 강한 핑을 다른 유성 산란 모드(MSK144, FSK441, JTMS, ISCAT, JT6M)로 다시 시도합니다. 호출부호가 두 개 있거나 CQ와 호출부호 하나가 있는 줄만 표시하며, 이 줄들은 시퀀스를 절대 움직이지 않습니다</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>%1의 강한 핑을 %2로 읽음: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144가 이 PC에는 무겁습니다 (%2 ms 중 %1 ms): F Tol이 %3 Hz입니다. %4 Hz로 해 보십시오</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>FSK441에서도 ZAP과 NB2 사용</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>기본값은 꺼짐. 켜면 ZAP과 NB2(켜져 있을 때)가 주기 끝과 클릭할 때 FSK441 디코더의 오디오도 정리합니다.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>밴드와 주파수가 없어 건너뜀: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Band Activity 줄을 번갈아 음영 표시</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>디코딩 글자 크기: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>디코딩 글자 크기를 설정대로</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>짝수 %1 · 홀수 %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>평균을 위해 지금까지 더한 Q65 주기 수, 짝수와 홀수 시퀀스. «평균 지우기»를 누르면 0부터 다시 시작합니다.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>%1과(와)의 공통 달 창이 %2분 후에 끝납니다.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24060,6 +24308,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Meteor trail</source>
         <translation>메테오 트레일</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>고대비, 검정</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>고대비, 흰색</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>
@@ -24640,6 +24896,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>in my list: %1</source>
         <translation>내 목록에 있음: %1</translation>
+    </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>%1 국과 QSO 진행 중입니다.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>송신 중입니다.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>QSO가 끝나면 닫기</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Halt TX</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>%1 국과의 QSO가 끝나면 NBMODES가 닫힙니다(늦어도 %2).</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>닫지 않기</translation>
     </message>
 </context>
 <context>
@@ -29769,6 +30049,16 @@ The damaged file is kept as:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>이름에는 \ / , : * ? &quot; &lt; &gt; | 를 쓸 수 없고 마침표로 끝날 수 없습니다.</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>마지막 정상 사본도 사용할 수 없어 NBMODES가 %1의 설정을 스스로 되돌렸습니다. 무전기와 오디오 설정을 확인하세요. 그 이후의 변경 사항은 빠져 있습니다.
+
+손상된 파일은 다음에 보관됩니다:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -29910,7 +30200,7 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
         <source>State</source>
-        <translation>주(State)</translation>
+        <translation>상태</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
@@ -30028,6 +30318,10 @@ The damaged file is kept as:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>확인되지 않은 약한 AP 디코딩 보류</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>최근 PSKReporter 목록이 없으면 나에게 보낸 보류된 디코드가 [?] 표시와 함께 회색으로 바로 표시됩니다: 자동 응답과 알림은 없습니다.</translation>
     </message>
 </context>
 <context>
@@ -30308,6 +30602,41 @@ The damaged file is kept as:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Not found on QRZ.com</source>
         <translation>QRZ.com에서 찾을 수 없음</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH 접속 정보…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>QRZ.com이 설정되지 않았을 때 사용하는 HamQTH.com(무료)의 사용자 이름과 비밀번호</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH 접속 정보</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>이름, 주소, 로케이터는 HamQTH.com(무료 계정)에서 가져오며 QRZ.com이 설정되지 않았을 때 사용합니다. 비밀번호는 시스템 키체인에만 보관되며 설정 파일에는 저장되지 않습니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>HamQTH의 사용자 이름</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH 비밀번호</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>사용자를 비우고 저장: HamQTH 접속 정보를 삭제합니다.</translation>
     </message>
 </context>
 <context>
@@ -31754,6 +32083,10 @@ PTT는 CAT를 통해 처리됩니다.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>토큰이나 키를 잃어버렸다면 clublog.org에서 새 토큰을 만들어 «Club Log 토큰…»에 입력하세요</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL이 로그인을 거부했습니다 (%1). 설정, 고급, eQSL.cc에서 사용자, 비밀번호, QTH 별칭을 확인하십시오</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32223,6 +32556,58 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>비워 둠: %1(여러 주에 걸친 그리드), %2(로케이터 없음).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>전송되지 않은 QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>미전송 (%1)</translation>
+    </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>밴드별 미국 주…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>밴드별 미국 주</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>교신: 50개 중 %1 · 확인: 50개 중 %2</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>모두</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>C</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>W</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>확인됨 (LoTW 또는 카드)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>교신함, 아직 확인되지 않음</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>교신 / 확인</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>W = 교신함, C = LoTW 또는 카드로 확인됨. DC는 ARRL의 WAS 어워드와 마찬가지로 메릴랜드로 계산합니다.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>주가 확실하지 않은 미국 국과의 QSO: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -32378,6 +32763,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
         <source>Compound message SMSG (RR73 + report, like the Fox)</source>
         <translation>복합 메시지 SMSG (RR73 + 리포트, Fox처럼)</translation>
+    </message>
+    <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>FT4에서도 여러 TX 슬롯 (FT8과 같은 제한, 100 Hz 간격, SMSG 없음)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
@@ -33257,6 +33646,30 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>어떤 디코더도 읽지 못한 최근 핑 %1개와 그 오디오입니다: 하나를 선택하면 지금의 모드와 설정으로 다시 읽습니다. 결과는 Band Activity와 여기에 표시되며, 시퀀스를 절대 움직이지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>읽지 못함: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>읽은 것 없음</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>자동</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: 디코딩에 필요한 잡음 대비 최소 핑 세기 (MSHV «S dB»: MSHV는 +1 dB, NBMODES는 -1 dB 사용). 약한 핑에는 낮추십시오 (-2 dB까지): 더 많은 핑이 디코딩되지만 잘못된 줄도 늘어납니다 (? 또는 ⚠와 함께 회색으로 표시되며 자동 시퀀스를 움직이지 않음). 잡음으로 줄이 너무 많으면 높이십시오. 자동 (-2 dB 아래): 잡음이 일정하면 -1 dB, 잡음이 오르내리는 주기에는 저절로 높아집니다</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>두 번째 FSK441 디코더(N), 기본값은 켜짐. 같은 오디오에 대해 MSHV 다음에 실행되며, 주기에서 가장 조용한 1초의 잡음을 기준으로 4개 톤에서만 핑을 찾습니다; 광대역 클릭은 버립니다. CPU: 최신 PC에서 30 s 주기당 약 20 ms, 오래된 PC에서는 몇 배 더 걸립니다. 이 디코더만 찾은 줄에는 (N)이 표시됩니다: 화면에 표시되고 로그에도 기록됩니다. DX가 나에게 보낸 완전한 메시지이고 두 호출부호가 모두 맞을 때만 자동 시퀀스를 진행시킵니다.</translation>
     </message>
 </context>
 <context>
@@ -34945,6 +35358,42 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Message filters</source>
         <translation>메시지 필터</translation>
     </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>구성을 프로필로 가져오기…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>«구성을 프로필로 가져오기…»를 눌러 선택하십시오</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>WSJT-X 구성을 전체 프로필로 가져오기</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>원하는 구성을 선택하십시오: 각 구성은 자체 무전기, 오디오, 호출부호, UDP, 모드, 주파수를 가진 NBMODES의 전체 프로필이 됩니다. 색상, 필터와 그 밖의 모든 것은 사용 중인 프로필에서 복사하며, 사용 중인 프로필은 바뀌지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>구성</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>WSJT-X에서 사용 중</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>프로필 만들기</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>새 프로필: %1.
+
+프로필 메뉴(☰ › 프로필)에서 선택하십시오. 처음에는 송신하기 전에 설정에서 무전기와 PTT를 확인하십시오.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -35479,6 +35928,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>VHF 이상, 트랜스버터 사용</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>송신 중: 송신이 끝나면 변경이 자동으로 적용됩니다</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>열린 탭만 수신합니다. 탭마다 고유한 채널과 모드를 유지합니다</translation>
     </message>
@@ -35577,6 +36030,18 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Q65 전용: 도플러 확산이 작고 콜사인을 미리 알 수 없는 약한 신호를 더 많이 읽어 (B)로 표시합니다. CPU를 조금 더 사용합니다.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>현재 밴드와 모드에서 최근 10분간 수신한 오디오만 디스크에 보관합니다: 약 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>송신을 끄고 최근 10분간의 오디오를 워터폴과 디코더에서 다시 읽은 다음 수신으로 돌아갑니다.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>최근 10분간의 WAV 파일 폴더를 열어 다시 들을 수 있습니다.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
@@ -35731,8 +36196,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>시작 시 저장 폴더에서 30일 이상 된 모든 파일을 삭제합니다. 녹음만이 아닙니다.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>며칠 후 저장한 WAV 파일을 삭제할지. «영구»는 30일 항목을 체크하지 않는 한 보관합니다.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>저장된 WAV 파일을 며칠 후에 삭제할지 정합니다. «영구»를 선택하면 최대 공간과 30일 항목만 파일을 삭제합니다.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37334,6 +37799,30 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>주가 없는 QSO에 로케이터와 CALL3으로 미국 주를 기록합니다. 먼저 묻습니다.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>저장된 WAV 파일이 이보다 많은 공간을 차지하면 가장 오래된 것부터 삭제됩니다. 직접 이름을 붙인 파일은 절대 건드리지 않습니다.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QRZ, Club Log, eQSL 또는 LoTW에서 거부한 QSO와 그 이유입니다. 다시 보낼 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>읽지 못한 강한 핑을 다른 유성 산란 모드로 다시 시도합니다.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>FSK441을 디코딩하기 전에도 ZAP과 NB2를 사용합니다.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>긴 줄을 눈으로 따라가기 쉽도록 한 줄 걸러 배경을 조금 다르게 표시합니다. 디코딩의 색상은 그 위에 그대로 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>디코딩 위에서 Ctrl을 누르고 마우스 휠을 돌리면 글자가 커지거나 작아집니다. 이 항목은 설정에서 선택한 크기로 되돌립니다.</translation>
     </message>
 </context>
 <context>
@@ -42212,44 +42701,44 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>위성: QO-100은 이제 다른 밴드와 같은 밴드이며, 무전기가 지원하면 풀 듀플렉스입니다. 자동 도플러의 FT4 RS-44 새 밴드(CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: 이제 WSJT-X와 MSHV의 디코더가 모든 핑에서 함께 작동하며, 이미 아는 두 호출부호의 도움을 받습니다.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>두 가지 프로필: 이전처럼 가벼운 것과, 무전기, 오디오, 모든 설정도 바꾸는 전체 프로필(IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8과 FT4: 약한 신호를 더 많이 디코딩합니다. 한계에 있는 줄은 «?»와 함께 회색으로 표시되며 자동 응답을 시작하지 않습니다. FT8의 dB 리포트는 이제 WSJT-X와 같습니다.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>FT8에서 국을 즉시 변경: 클릭이 4.5초 제한 없이 바로 전파됩니다. Multi Answer가 켜져 있으면 클릭한 국이 먼저입니다(IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>Windows의 PTT 감시: 송신 중에 NBMODES가 비정상 종료되면 별도의 작은 프로그램이 무전기를 수신으로 되돌립니다.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>로그: Multi Answer QSO를 QSO 기록 창 없이 별도 ADIF 파일에도 저장할 수 있습니다(DK5EW). NBMODES가 다른 프로그램의 로그를 읽어 이미 교신한 국을 알 수 있습니다(IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>선택한 시간(분) 동안 아무도 PC를 만지지 않으면 송신이 저절로 멈추게 할 수 있습니다 (기본값은 꺼짐). Multi Answer는 시작할 때 항상 꺼져 있습니다.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>무전기나 오디오가 응답하지 않아도: 모니터는 켜지고 사운드 카드는 스스로 다시 시작하며 알림은 모든 보기에서 보입니다(IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>디코더가 다시 시작되지 않으면 NBMODES는 열린 채로 송신을 멈추고 다시 시도합니다. MSK144에서는 송신을 계속할 수 있습니다.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>모든 보기에서: DX 지우기 버튼, 생략한 Tx1은 생략 유지, 워터폴의 RX/TX 선을 원하는 대로(CE3SX). F1은 텍스트 검색이 있는 NBMODES 설명서를 엽니다.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>메뉴가 항상 보입니다 (IK0NHT). 이미 로그에 있는 국은 모든 메시지에서 취소선으로 표시됩니다 (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>MAP65와 QMAP에도 SDRplay, ExtIO, IC-7610. Q65: 신호 리포트를 보정했고 여러 좁은 창을 함께 수신(DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>누군가 나를 호출하는 동안 «나를 호출함» 알림이 화면에 계속 남습니다 (IZ0BTV). 새로운 고대비 테마 두 가지. Ctrl과 마우스 휠로 디코딩 글자 크기를 바꿉니다.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: NBMODES가 스스로 닫히는 원인 중 찾은 것을 고쳤습니다(DV6YDG, IK0LYL). 계속되면 macOS 보고서를 보내 주십시오.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ, Club Log: 네트워크가 없으면 QSO가 기다렸다가 나중에 저절로 전송됩니다. 로그 창의 «미전송»에서 어떤 QSO가 왜 빠졌는지 볼 수 있습니다.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>더 가벼움: MSHV 디코더는 같은 디코딩에 CPU를 약 30% 덜 쓰며 Decodium은 필요할 때만 시작합니다.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>저장된 WAV 파일: 최대 5 GB 또는 직접 선택한 크기. 처음에는 파일을 삭제하기 3일 전에 알려 줍니다.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>저장한 WAV 파일이 이제 7일 후 실제로 삭제됩니다. 보관하려면: ☰ › 파일 › 저장 › 저장한 WAV 파일 보관 › 영구.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>QSO 중에 NBMODES를 닫을 때: «QSO가 끝나면 닫기»를 선택할 수 있습니다.</translation>
     </message>
 </context>
 <context>
@@ -42627,6 +43116,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>사용한 수신기 및 즐겨찾기</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>전송되지 않은 QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>서비스</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>이유</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>다시 보내기</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>목록에서 제거</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>서비스에서 거부했거나 TQSL이 건너뛴 항목입니다. «다시 보내기»를 누르기 전에는 아무것도 전송되지 않으며, 수락된 QSO는 목록에서 빠집니다.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>자동 업로드가 꺼져 있습니다. 먼저 켜십시오: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>이 목록에서 QSO %1개를 제거할까요? 로그에는 남습니다.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL이 건너뜀: 이미 전송되었거나 인증서 날짜 범위를 벗어남</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>대기열에서 대기 중</translation>
     </message>
 </context>
 </TS>

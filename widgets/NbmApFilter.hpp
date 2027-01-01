@@ -105,7 +105,20 @@ namespace nbm
     int snr {0};
     int periodS {15};
     qint64 dialHz {0};      // IC8TEM-Claude (6/12): frequenza del periodo della riga (filtro dai 50 MHz in su)
+    bool mtdFt8 {false};    // voce 895, seguito: dB del multithread FT8, dal 31/12 quelli di WSJT-X
   };
+
+  constexpr int kApHoldDefaultDb = -22;
+  constexpr int kApHoldMtdFt8Db = -25;   // il minimo che il multithread mostra (lib/ft8var/nbm_ft8_snr.f90)
+
+  // IC8TEM-Claude (31/12, voce 895 seguito, regola di IC8TEM «solo aggiunte, mai righe perse»): coi dB di WSJT-X i segnali
+  // deboli del multithread segnano fino a 6 dB in meno e la soglia di serie ne tratteneva 11 su 36 invece di 3. Fra i dB di
+  // prima e quelli nuovi non c'e' una corrispondenza fissa: solo col minimo non se ne trattiene mai piu' di prima. Una soglia
+  // scelta a mano resta quella
+  inline int apHoldThreshold (int chosen, ApDecode const& d)
+  {
+    return chosen == kApHoldDefaultDb && d.mtdFt8 ? kApHoldMtdFt8Db : chosen;
+  }
 
   struct ApContext
   {
@@ -122,7 +135,14 @@ namespace nbm
     // trattenuta si vede subito, in grigio con la marca [BYP]. Per tutto il resto resta trattenuta: niente sequenza,
     // risposte e spot finche' non e' confermata
     bool bypass {false};
+    // IC8TEM-Claude (1/1, voce 938): senza un elenco PSKReporter fresco le trattenute indirizzate a me si vedono; in Fox no
+    bool showUnverified {true};
   };
+
+  // marche delle righe che si vedono ma restano trattenute: [BYP] per il Bypass (voce 646), [?] indirizzata a me senza un
+  // elenco PSKReporter fresco (voce 938): grigia, e non e' un «ti chiama» (niente avvisi, risposte, Multi Answer, log)
+  inline QString apUnverifiedMark () {return QStringLiteral ("[?]");}
+  inline bool apHeldMark (QString const& mark) {return mark == QLatin1String ("[BYP]") || mark == apUnverifiedMark ();}
 
   // voce 646: la stessa soglia nella finestra Benchmark e nel pannello «Altro» (li' andava da -24 a 0)
   constexpr int kApHoldMinDb = -30;
@@ -139,7 +159,8 @@ namespace nbm
     ApOutcome outcome {ApOutcome::Waiting};
     QString reason;
     bool pskChecked {false};   // una risposta (o un errore) di PSKReporter posteriore alla decodifica e' gia' arrivata
-    bool seen {false};         // voce 646: mandata a schermo, in grigio, per il Bypass
+    bool seen {false};         // voce 646: mandata a schermo, in grigio, per il Bypass (o voce 938)
+    bool toMe {false};         // voce 938: indirizzata a me
     // voce 597, seguito: puo' essere la prima riga che si vede del suo periodo. Confermata dopo piu' di un minuto no: con «Nuovo
     // periodo in alto» la vista ripartirebbe da lei, e il periodo in corso sparirebbe
     bool startsPeriod (qint64 nowMs) const {return nowMs - heldMs < 60000;}
@@ -157,6 +178,7 @@ namespace nbm
     ApOutcome outcome {ApOutcome::Waiting};
     QString reason;
     quint64 id {0};
+    bool unverified {false};   // voce 938: trattenuta, indirizzata a me, senza un elenco PSKReporter fresco: da mostrare con [?]
     QList<ApEntry> released;   // trattenute che questa decodifica conferma (ripetizione): da mostrare
     QList<ApEntry> closed;     // trattenute chiuse senza ristamparle (decodificate normalmente nello stesso periodo)
   };

@@ -3507,6 +3507,26 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>ย่านที่ปิดไว้จะหายไปจากแถบย่าน จากรายการย่านของแถบกะทัดรัด และจากการจัดวางแบบ MSHV ความถี่ของย่านเหล่านั้นยังคงอยู่ในรายการความถี่ใช้งาน เป็นตัวเลือกเดียวกับ มุมมอง › ปุ่มโหมดและแบนด์</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: หยุดเรียก Fox หลังจาก:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>เมื่อเปิด Hound หาก Fox ไม่ตอบ TX จะหยุดหลังเวลานี้ นับจากการกด «เปิดใช้ TX» กด «เปิดใช้ TX» อีกครั้งเพื่อเรียกต่อ ตัวจับเวลาเฝ้าระวัง TX ยังคงมีผล</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>หยุด Tx เมื่อไม่มีผู้ใช้หลังจาก:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>เมื่อไม่มีการใช้เมาส์หรือแป้นพิมพ์ใน NBMODES ครบตามจำนวนนาทีนี้ QSO ที่ดำเนินอยู่จะทำจนจบ (ภายในไม่กี่นาทีเป็นอย่างมาก) จากนั้นการส่งจะหยุดจนกว่าคุณกด «เปิดใช้ TX» ใช้กับ Multi Answer, ล่า, Wait and Pounce และ CQ อัตโนมัติด้วย นับเฉพาะหน้าต่างของ NBMODES เท่านั้น การใช้โปรแกรมอื่นบนพีซีนี้ หรือคำสั่งจาก JTAlert และ GridTracker ไม่นับ ไม่ใช้ใน WSPR และ FST4W ส่วน Watchdog ของ Tx ยังทำงานเหมือนเดิม (ไม่เคย = ปิด ซึ่งเป็นค่าเริ่มต้น)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>ตัวถอดรหัส FSK441 ตัวที่สอง (N) เปิดตามค่าเริ่มต้น ทำงานหลัง MSHV บนเสียงเดียวกันและหา ping บน 4 โทนเท่านั้น โดยใช้สัญญาณรบกวนของวินาทีที่เงียบที่สุดในคาบ คลิกแบบแถบกว้างถูกทิ้ง CPU: ประมาณ 20 ms ต่อคาบ 30 s บน PC รุ่นใหม่ บนรุ่นเก่ามากกว่าหลายเท่า บรรทัดที่พบเฉพาะจากตัวนี้มีเครื่องหมาย (N): แสดงและบันทึก จะเลื่อนลำดับอัตโนมัติเฉพาะเมื่อบรรทัดนั้นเป็นข้อความเต็มจาก DX ถึงคุณ และสัญญาณเรียกขานถูกต้องทั้งสอง</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3930,6 +3950,30 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>DisplayText</name>
+    <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>ความเชื่อมั่น: แน่นอน ตัวถอดรหัสหลักอ่านได้ครบโดยไม่ต้องช่วย</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>ความเชื่อมั่น: ดี อ่านได้ครบ แต่เฉพาะในช่วงท้าย (L)</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>ความเชื่อมั่น: ดี อ่านได้โดยใช้ข้อมูลที่ทราบอยู่แล้วช่วย (a1, a2…)</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>ความเชื่อมั่น: ดี อ่านได้ในช่วงท้าย (L) โดยใช้ข้อมูลที่ทราบอยู่แล้วช่วย (a1, a2…)</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>ความเชื่อมั่น: ก้ำกึ่ง (?) อาจผิดได้ ตรวจสอบก่อนตอบ</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>ความเชื่อมั่น: ก้ำกึ่ง (⚠) อาจผิดได้ ตรวจสอบก่อนตอบ</translation>
+    </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
@@ -7160,6 +7204,34 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>ตัวถอดรหัส WSPR ไม่ทำงาน</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>ไฟล์ตัวถอดรหัสหายหรือถูกบล็อก: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES จะลองใหม่ทุกช่วงเวลา</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>การส่งหยุดแล้ว: กด «เปิดใช้ TX» เพื่อเริ่มใหม่</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>ตัวถอดรหัส WSPR กลับมาทำงานแล้ว การส่งหยุดอยู่: กด «เปิดใช้ TX» เพื่อเริ่มใหม่</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>ไม่มีการใช้เมาส์หรือแป้นพิมพ์ใน NBMODES นาน %1 นาที กด «เปิดใช้ TX» เพื่อส่งอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX ปิดจนกว่าคุณกด «เปิดใช้ TX»: หยุดเพราะครบเวลาจำกัดเมื่อไม่มีผู้ใช้</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>ความถี่ sked เป็น MHz โดย NBMODES จะบวกดอปเปลอร์ให้ (เช่น 144.125):</translation>
@@ -18245,6 +18317,18 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>Wait and Pounce: เปิด «Enable Wait features» ในการตั้งค่า › ทั่วไปเพื่อใช้</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce ยังพร้อมทำงานหลังแต่ละสถานี</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>หลัง QSO หรือเมื่อสถานีไม่ตอบหรือติดต่อสถานีอื่น W&amp;P จะรอ CQ ถัดไป ข้ามสถานีที่ติดต่อแล้วในย่านนี้ หยุดเมื่อการเรียกที่ไม่มี QSO ครบเวลาของ Tx watchdog มีการส่ง</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>ปิด Wait and Pounce: เรียก %1 ครั้งโดยไม่มี QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>เมื่อฉันเรียก CQ ให้ตอบทุกคน (รวมถึงที่อยู่ในบันทึกแล้ว บนย่านนี้หรือย่านอื่น)</translation>
@@ -18867,6 +18951,18 @@ This cannot be undone.</source>
         <translation>Q65 เมตริกเบสเซล (สัญญาณแคบ)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>เก็บเสียง 10 นาทีล่าสุด</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>ถอดรหัส 10 นาทีล่าสุดอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>โฟลเดอร์ 10 นาทีล่าสุด…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>การตั้งค่าของวันที่ผ่านมา…</translation>
     </message>
@@ -18913,6 +19009,10 @@ This cannot be undone.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Other active alerts: %1</source>
         <translation>การเตือนที่ใช้งานอื่น: %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 จาก %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
@@ -20285,8 +20385,12 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>การฟังคู่ (S = SDR, R = วิทยุ): บรรทัดที่ได้ยินทั้งคู่ (S+R) เฉพาะ SDR (มี « S») และเฉพาะวิทยุ ในบล็อก 15 นาที (00, 15, 30, 45) นับเมื่อคาบจบ verbose log มีหนึ่งบรรทัดต่อคาบและสรุปทุก 15 นาที</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>การฟังคู่ (S = SDR, R = วิทยุ): บรรทัดที่ได้ยินทั้งคู่ (S+R) เฉพาะ SDR (มี «[S]») และเฉพาะวิทยุ ในบล็อก 15 นาที (00, 15, 30, 45) นับเมื่อคาบจบ verbose log มีหนึ่งบรรทัดต่อคาบและสรุปทุก 15 นาที</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>เครื่องหมายในกิจกรรมของแบนด์: «[S]» = SDR ได้ยินเท่านั้น และจะเปลี่ยนเป็น «[S+R]» หากวิทยุพบบรรทัดเดียวกันในภายหลัง บรรทัดของวิทยุไม่มีเครื่องหมายเมื่อปิดเครื่องหมายของบรรทัดวิทยุ เมื่อยังไม่ได้นับคาบนั้น («[R]» จะมาหลังจากประมาณสามคาบ) เมื่อ SDR รับได้ไม่ถึง 80% ของคาบนั้น หรือเมื่อข้ามคาบนั้นเพราะคุณกำลังส่ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20530,8 +20634,8 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>เมื่อฟังคู่บนความถี่เดียวกัน บรรทัด SDR ไปที่กิจกรรมย่านพร้อม « S»: ไม่มีจอ MS ที่สอง</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>เมื่อฟังคู่บนความถี่เดียวกัน บรรทัด SDR ไปที่กิจกรรมย่านพร้อม «[S]»: ไม่มีจอ MS ที่สอง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22977,6 +23081,150 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>1 วัน</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>ตัวถอดรหัสหยุดทำงาน: จะไม่มีการถอดรหัสและไม่มีการส่งจนกว่าจะเริ่มทำงานอีกครั้ง บันทึกและวิทยุยังทำงานต่อไป</translation>
+    </message>
+    <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>มีเพียง MSK144 ที่ยังถอดรหัสและส่งต่อไป</translation>
+    </message>
+    <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>จะไม่มีการส่งจนกว่าจะเริ่มทำงานอีกครั้ง ยกเว้นใน MSK144</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>ตัวถอดรหัส กลับมาทำงานแล้ว การส่งหยุดอยู่: กด «เปิดใช้ TX» เพื่อเริ่มใหม่</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC ถึงขีดจำกัดแล้ว</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>การถอดรหัส %1 ยังล่าช้าแม้ตัวถอดรหัสจะอยู่ที่ระดับต่ำสุด (%2 วินาที จากที่มี %3 วินาที): คำตอบของคุณอาจส่งออกช้า</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>ลองใช้ตัวถอดรหัส FT8 แบบเบา และปิดโปรแกรมที่ไม่จำเป็น</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>ปิดโปรแกรมที่ไม่จำเป็น</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>พื้นที่สูงสุดสำหรับไฟล์ WAV ที่บันทึกไว้</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>ไม่จำกัด</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>ไฟล์ WAV ที่บันทึกไว้</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>ไฟล์ WAV ที่บันทึกไว้ใช้พื้นที่ %1 GB ตั้งแต่ %2 NBMODES จะลบไฟล์เก่าที่สุดเพื่อให้อยู่ภายใน %3 GB หากต้องการเก็บไว้ทั้งหมด: ☰ › ไฟล์ › บันทึก › พื้นที่สูงสุดสำหรับไฟล์ WAV ที่บันทึกไว้ › ไม่จำกัด</translation>
+    </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>หยุดการอัปโหลดอัตโนมัติไปยัง %1: %2
+
+QSO ยังอยู่ในคิวและจะถูกส่งเมื่อคุณแก้การตั้งค่า eQSL หรือเมื่อเริ่มโปรแกรมครั้งถัดไป</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>แก้ไขในคิวอัปโหลดด้วย: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO ที่แก้ไขแล้ว</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>แก้ไขในล็อกแล้ว: %1
+
+ส่งอีกครั้งไปยัง %2 หรือไม่?
+
+หากฉบับที่ผิดออนไลน์อยู่แล้ว ให้ลบด้วยตนเองบนเว็บไซต์ก่อน มิฉะนั้นจะยังอยู่ที่นั่น หรือเว็บไซต์จะถือว่าฉบับที่ถูกเป็นรายการซ้ำ</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>QSO บางรายการทำโดย %1 แต่บัญชีที่ตั้งไว้ตอนนี้เป็นของ %2 ต้องการส่งต่อไปหรือไม่?</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>เปิดใช้ TX</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteor scatter: ลองอ่าน ping แรงที่ยังอ่านไม่ได้ในโหมดอื่น</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>ปิดเป็นค่าเริ่มต้น ping แรงที่ไม่มีตัวถอดรหัสใดอ่านได้จะถูกลองอีกครั้งในโหมด meteor scatter อื่น (MSK144, FSK441, JTMS, ISCAT, JT6M) แสดงเฉพาะบรรทัดที่มีสัญญาณเรียกขานสองสถานี หรือ CQ กับหนึ่งสถานี และไม่เลื่อนลำดับเลย</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>ping แรงเวลา %1 อ่านได้ใน %2: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 หนักเกินไปสำหรับ PC นี้ (%1 ms จาก %2 ms): F Tol %3 Hz ลองใช้ %4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ใช้ ZAP และ NB2 ใน FSK441 ด้วย</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>ปิดเป็นค่าเริ่มต้น เมื่อเปิด ZAP และ NB2 (ถ้าเปิดอยู่) จะทำความสะอาดเสียงของตัวถอดรหัส FSK441 ด้วย ทั้งตอนจบคาบและเมื่อคลิก</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>ข้าม เพราะไม่มีย่านและความถี่: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>แรเงาบรรทัดเว้นบรรทัดในกิจกรรมย่าน</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>ขนาดข้อความของการถอดรหัส: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>ขนาดข้อความของการถอดรหัสตามการตั้งค่า</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>คู่ %1 · คี่ %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>จำนวนคาบ Q65 ที่รวมไว้จนถึงตอนนี้เพื่อหาค่าเฉลี่ย ลำดับคู่และคี่ «ล้างค่าเฉลี่ย» เริ่มใหม่จากศูนย์</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>หน้าต่างดวงจันทร์กับ %1 จะสิ้นสุดใน %2 นาที</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24060,6 +24308,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Meteor trail</source>
         <translation>ทางดาวตก</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>คอนทราสต์สูง สีดำ</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>คอนทราสต์สูง สีขาว</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>
@@ -24640,6 +24896,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>in my list: %1</source>
         <translation>อยู่ในรายการของฉัน: %1</translation>
+    </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>กำลัง QSO กับ %1</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>กำลังส่งอยู่</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>ปิดเมื่อจบ QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>หยุด TX</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES จะปิดเมื่อจบ QSO กับ %1 ไม่เกินเวลา %2</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>ไม่ปิด</translation>
     </message>
 </context>
 <context>
@@ -29769,6 +30049,16 @@ The damaged file is kept as:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>ชื่อห้ามมี \ / , : * ? &quot; &lt; &gt; | หรือลงท้ายด้วยจุด</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>สำเนาที่ดีล่าสุดก็ใช้ไม่ได้เช่นกัน: NBMODES ได้นำการตั้งค่าของวันที่ %1 กลับมาใช้เอง โปรดตรวจสอบการตั้งค่าวิทยุและเสียง การเปลี่ยนแปลงที่ทำหลังจากนั้นหายไป
+
+ไฟล์ที่เสียเก็บไว้เป็น:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -29910,7 +30200,7 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
         <source>State</source>
-        <translation>รัฐ</translation>
+        <translation>สถานะ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
@@ -30028,6 +30318,10 @@ The damaged file is kept as:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>กักการถอดรหัส AP ที่อ่อนและยังไม่ยืนยัน</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>หากไม่มีรายการ PSKReporter ล่าสุด การถอดรหัสที่ถูกพักไว้ซึ่งส่งถึงคุณจะแสดงทันทีเป็นสีเทาพร้อมเครื่องหมาย [?]: ไม่มีการตอบอัตโนมัติและไม่มีการแจ้งเตือน</translation>
     </message>
 </context>
 <context>
@@ -30308,6 +30602,41 @@ The damaged file is kept as:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Not found on QRZ.com</source>
         <translation>ไม่พบบน QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>การเข้าถึง HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>ผู้ใช้และรหัสผ่านของ HamQTH.com (ฟรี) ใช้เมื่อไม่ได้ตั้ง QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>การเข้าถึง HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>ชื่อ ที่อยู่ และโลเคเตอร์มาจาก HamQTH.com (บัญชีฟรี) ใช้เมื่อไม่ได้ตั้ง QRZ.com รหัสผ่านเก็บใน keychain ของระบบ ไม่เก็บในไฟล์การตั้งค่า</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>ชื่อผู้ใช้ของคุณบน HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>รหัสผ่าน HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>ผู้ใช้ว่างแล้วกด บันทึก: ลบการเข้าถึง HamQTH</translation>
     </message>
 </context>
 <context>
@@ -31754,6 +32083,10 @@ PTT ผ่าน CAT</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>หากโทเค็นหรือคีย์หาย ให้สร้างโทเค็นใหม่ที่ clublog.org แล้วใส่ใน «โทเค็น Club Log…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL ปฏิเสธการเข้าสู่ระบบ (%1) ตรวจสอบผู้ใช้ รหัสผ่าน และชื่อ QTH ในการตั้งค่า, ขั้นสูง, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32223,6 +32556,58 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>เว้นว่างไว้: %1 (กริดคร่อมหลายรัฐ), %2 (ไม่มีโลเคเตอร์)</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO ที่ยังไม่ได้ส่ง…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>ยังไม่ได้ส่ง (%1)</translation>
+    </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>รัฐของสหรัฐฯ แยกตามย่าน…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>รัฐของสหรัฐฯ แยกตามย่าน</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>ติดต่อแล้ว: %1 จาก 50 · ยืนยันแล้ว: %2 จาก 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ทั้งหมด</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>ย</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>ต</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>ยืนยันแล้ว (LoTW หรือการ์ด QSL)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>ติดต่อแล้ว แต่ยังไม่ยืนยัน</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>ติดต่อแล้ว / ยืนยันแล้ว</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>ต = ติดต่อแล้ว, ย = ยืนยันแล้วด้วย LoTW หรือการ์ด QSL โดย DC นับเป็น Maryland เหมือนในรางวัล WAS ของ ARRL</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>QSO กับสถานีในสหรัฐฯ ที่ยังไม่แน่ใจว่าอยู่รัฐใด: %1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -32378,6 +32763,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
         <source>Compound message SMSG (RR73 + report, like the Fox)</source>
         <translation>ข้อความผสม SMSG (RR73 + รายงาน เหมือน Fox)</translation>
+    </message>
+    <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>หลายสล็อต TX ใน FT4 ด้วย (ข้อจำกัดเดียวกับ FT8 ห่างกัน 100 Hz ไม่มี SMSG)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
@@ -33257,6 +33646,30 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>ping ล่าสุด %1 รายการที่ไม่มีตัวถอดรหัสใดอ่านได้ พร้อมเสียง: เลือกหนึ่งรายการเพื่ออ่านอีกครั้งด้วยโหมดและการตั้งค่าปัจจุบัน คำตอบจะแสดงในกิจกรรมย่านและที่นี่ และไม่เลื่อนลำดับเลย</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>ยังไม่ได้อ่าน: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>อ่านไม่ได้เลย</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>อัตโนมัติ</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: ความแรงขั้นต่ำของ ping เหนือสัญญาณรบกวนสำหรับการถอดรหัส (MSHV «S dB»: MSHV ใช้ +1 dB, NBMODES -1 dB) ลดค่าลง (ต่ำสุด -2 dB) สำหรับ ping ที่อ่อน: ถอดรหัส ping ได้มากขึ้น และได้บรรทัดผิดพลาดมากขึ้นด้วย (แสดงเป็นสีเทาพร้อม ? หรือ ⚠ และไม่ขับเคลื่อนลำดับอัตโนมัติ) เพิ่มค่าขึ้นถ้าสัญญาณรบกวนทำให้มีบรรทัดมากเกินไป อัตโนมัติ (ต่ำกว่า -2 dB): -1 dB เมื่อสัญญาณรบกวนคงที่ และสูงขึ้นเองในคาบที่สัญญาณรบกวนขึ้นๆ ลงๆ</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>ตัวถอดรหัส FSK441 ตัวที่สอง (N) เปิดตามค่าเริ่มต้น ทำงานหลัง MSHV บนเสียงเดียวกันและหา ping บน 4 โทนเท่านั้น โดยใช้สัญญาณรบกวนของวินาทีที่เงียบที่สุดในคาบ คลิกแบบแถบกว้างถูกทิ้ง CPU: ประมาณ 20 ms ต่อคาบ 30 s บน PC รุ่นใหม่ บนรุ่นเก่ามากกว่าหลายเท่า บรรทัดที่พบเฉพาะจากตัวนี้มีเครื่องหมาย (N): แสดงและบันทึก จะเลื่อนลำดับอัตโนมัติเฉพาะเมื่อบรรทัดนั้นเป็นข้อความเต็มจาก DX ถึงคุณ และสัญญาณเรียกขานถูกต้องทั้งสอง</translation>
     </message>
 </context>
 <context>
@@ -34945,6 +35358,42 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Message filters</source>
         <translation>ตัวกรองข้อความ</translation>
     </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>การกำหนดค่าเป็นโปรไฟล์…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>กด «การกำหนดค่าเป็นโปรไฟล์…» เพื่อเลือก</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>การกำหนดค่า WSJT-X เป็นโปรไฟล์เต็ม</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>ติ๊กการกำหนดค่าที่คุณต้องการ: แต่ละรายการจะกลายเป็นโปรไฟล์เต็มของ NBMODES ที่มีวิทยุ เสียง สัญญาณเรียกขาน UDP โหมด และความถี่ของตัวเอง ส่วนสี ตัวกรอง และอย่างอื่นทั้งหมดคัดลอกจากโปรไฟล์ที่ใช้อยู่ ซึ่งจะไม่เปลี่ยนแปลง</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>การกำหนดค่า</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>ใช้อยู่ใน WSJT-X</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>สร้างโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>โปรไฟล์ใหม่: %1
+
+เลือกได้จากเมนูโปรไฟล์ (☰ › โปรไฟล์) ครั้งแรกให้ตรวจสอบวิทยุและ PTT ในการตั้งค่าก่อนส่ง</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -35479,6 +35928,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>VHF ขึ้นไป พร้อม Transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>กำลังส่ง: การเปลี่ยนจะเริ่มเองเมื่อส่งเสร็จ</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>เฉพาะแท็บที่เปิดอยู่เท่านั้นที่รับฟัง แต่ละแท็บเก็บช่องและโหมดของตัวเอง</translation>
     </message>
@@ -35577,6 +36030,18 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>เฉพาะ Q65: อ่านสัญญาณอ่อนที่มีการแผ่กว้างดอปเปลอร์น้อยและไม่ทราบคอลล์ไซน์ล่วงหน้าได้มากขึ้น โดยทำเครื่องหมาย (B) ใช้ CPU เพิ่มขึ้นเล็กน้อย</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>เก็บบนดิสก์เฉพาะเสียงที่รับได้ใน 10 นาทีล่าสุด ในย่านและโหมดที่ใช้อยู่: ประมาณ 15 MB</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>ปิด TX อ่านเสียง 10 นาทีล่าสุดใหม่ในวอเตอร์ฟอลล์และตัวถอดรหัส แล้วกลับไปรับฟัง</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>เปิดโฟลเดอร์ไฟล์ WAV ของ 10 นาทีล่าสุด เพื่อฟังซ้ำ</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
@@ -35731,8 +36196,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>ตอนเริ่มจะลบไฟล์ทั้งหมดที่เก่ากว่า 30 วันในโฟลเดอร์บันทึก ไม่เฉพาะการบันทึกเสียง</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>ลบไฟล์ WAV ที่บันทึกหลังกี่วัน ตลอดไป = เก็บไว้ เว้นแต่ติ๊กข้อ 30 วัน</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>ลบไฟล์ WAV ที่บันทึกไว้หลังจากกี่วัน หากเลือก «ตลอดไป» จะมีเพียงพื้นที่สูงสุดและตัวเลือก 30 วันที่ลบไฟล์</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37334,6 +37799,30 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>เขียนรัฐของสหรัฐฯ ใน QSO ที่ยังไม่มี จากโลเคเตอร์และ CALL3 โดยถามก่อน</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>เมื่อไฟล์ WAV ที่บันทึกไว้ใช้พื้นที่มากกว่านี้ ไฟล์เก่าที่สุดจะถูกลบ ไฟล์ที่คุณตั้งชื่อเองจะไม่ถูกแตะต้อง</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO ที่ QRZ, Club Log, eQSL หรือ LoTW ปฏิเสธ พร้อมสาเหตุ คุณสามารถส่งอีกครั้งได้</translation>
+    </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>ลองอ่าน ping แรงที่ยังอ่านไม่ได้อีกครั้งในโหมด meteor scatter อื่น</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>ใช้ ZAP และ NB2 ก่อนถอดรหัส FSK441 ด้วย</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>บรรทัดเว้นบรรทัดมีพื้นหลังต่างกันเล็กน้อย เพื่อให้ไล่สายตาตามบรรทัดยาวได้ง่าย สีของการถอดรหัสยังอยู่ด้านบน</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>กด Ctrl แล้วหมุนล้อเมาส์เหนือการถอดรหัสจะขยายหรือย่อข้อความ รายการนี้คืนขนาดที่เลือกไว้ในการตั้งค่า</translation>
     </message>
 </context>
 <context>
@@ -42287,44 +42776,44 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>ดาวเทียม: QO-100 เป็นย่านเหมือนย่านอื่นแล้ว ฟูลดูเพล็กซ์ถ้าวิทยุทำได้ ย่าน RS-44 ใหม่ใน FT4 พร้อม Doppler อัตโนมัติ (CE3SX)</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: ตอนนี้ตัวถอดรหัสของ WSJT-X และ MSHV ทำงานร่วมกันกับทุก ping โดยใช้สัญญาณเรียกขานที่รู้แล้วทั้งสองช่วย</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>โปรไฟล์สองแบบ: แบบเบาเหมือนเดิม และแบบเต็มซึ่งเปลี่ยนวิทยุ เสียง และการตั้งค่าทั้งหมดด้วย (IZ5MMT, IU1MJS, IT9RWB)</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 และ FT4: ได้สัญญาณอ่อนมากขึ้น บรรทัดก้ำกึ่งเป็นสีเทาพร้อม «?» และไม่เริ่มการตอบอัตโนมัติ รายงาน dB ของ FT8 ตอนนี้เหมือนของ WSJT-X</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>เปลี่ยนสถานีทันทีใน FT8: การคลิกของคุณออกอากาศทันที ไม่จำกัด 4.5 วินาที เมื่อเปิด Multi Answer สถานีที่คุณคลิกมาก่อน (IU1DOF)</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>ตัวเฝ้า PTT บน Windows: ถ้า NBMODES ล่มขณะกำลังส่ง โปรแกรมเล็กๆ ที่แยกต่างหากจะนำวิทยุกลับไปรับ</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>บันทึก: บันทึก QSO ของ Multi Answer ได้โดยไม่มีหน้าต่าง Log QSO และลงไฟล์ ADIF แยกได้ (DK5EW) NBMODES อ่านบันทึกของโปรแกรมอื่นเพื่อรู้ว่าคุณเคยติดต่อใครได้ (IW1DQS)</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>การส่งหยุดเองได้เมื่อไม่มีใครแตะ PC ครบจำนวนนาทีที่คุณเลือก (ปิดเป็นค่าเริ่มต้น) Multi Answer จะปิดเสมอเมื่อเริ่มโปรแกรม</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>วิทยุหรือเสียงไม่ตอบ: Monitor ยังเปิด การ์ดเสียงเริ่มใหม่เอง และการแจ้งเห็นในทุกมุมมอง (IK0NHT)</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>ถ้าตัวถอดรหัสไม่เริ่มใหม่ NBMODES จะยังเปิดอยู่ หยุดส่ง แล้วลองอีกครั้ง ใน MSK144 คุณส่งต่อได้</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>ในทุกมุมมอง: ปุ่มล้าง DX, Tx1 ที่ข้ามยังคงข้าม, เส้น RX และ TX ของวอเตอร์ฟอลล์ตามชอบ (CE3SX) F1 เปิดคู่มือ NBMODES พร้อมค้นข้อความ</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>เมนูมองเห็นได้เสมอ (IK0NHT) สถานีที่อยู่ในบันทึกแล้วถูกขีดฆ่าในทุกข้อความ (IZ8EDJ)</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO และ IC-7610 สำหรับ MAP65 และ QMAP ด้วย Q65: แก้รายงานสัญญาณ และฟังในหน้าต่างแคบหลายอันพร้อมกัน (DK5EW)</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>คำเตือน «กำลังเรียกคุณ» จะอยู่บนหน้าจอตราบที่ยังมีคนเรียกคุณ (IZ0BTV) มีธีมคอนทราสต์สูงใหม่สองแบบ กด Ctrl แล้วหมุนล้อเมาส์เพื่อเปลี่ยนขนาดการถอดรหัส</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: แก้สาเหตุที่พบของ NBMODES ปิดเอง (DV6YDG, IK0LYL) ถ้ายังเกิด ส่งรายงาน macOS ให้เรา</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ และ Club Log: เมื่อไม่มีเครือข่าย QSO จะรอแล้วส่งออกไปเอง «ยังไม่ได้ส่ง» ในหน้าต่างบันทึก บอกว่ารายการใดขาดและเพราะอะไร</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>เบาลง: ตัวถอดรหัส MSHV ใช้ CPU น้อยลงประมาณ 30% โดยถอดรหัสได้เท่าเดิม และ Decodium เริ่มเมื่อจำเป็นเท่านั้น</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>ไฟล์ WAV ที่บันทึกไว้: ไม่เกิน 5 GB หรือขนาดที่คุณเลือก ครั้งแรกจะมีคำเตือนล่วงหน้าสามวันก่อนลบสิ่งใด</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>ไฟล์ WAV ที่บันทึกถูกลบจริงหลัง 7 วันแล้ว หากจะเก็บ: ☰ › ไฟล์ › บันทึก › เก็บไฟล์ WAV ที่บันทึก › ตลอดไป</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>ปิด NBMODES ระหว่าง QSO: คุณเลือก «ปิดเมื่อจบ QSO» ได้</translation>
     </message>
 </context>
 <context>
@@ -42702,6 +43191,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>ตัวรับที่เคยใช้และรายการโปรด</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO ที่ยังไม่ได้ส่ง</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>บริการ</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>สาเหตุ</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>ส่งอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>นำออกจากรายการ</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>ถูกบริการปฏิเสธ หรือถูก TQSL ข้าม จะไม่มีการส่งใด ๆ จนกว่าคุณจะกด «ส่งอีกครั้ง» และ QSO จะออกจากรายการเมื่อได้รับการยอมรับ</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>การอัปโหลดอัตโนมัติปิดอยู่ กรุณาเปิดก่อน: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>นำ %1 QSO ออกจากรายการนี้หรือไม่? QSO จะยังอยู่ในล็อก</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL ข้าม: ส่งไปแล้ว หรืออยู่นอกช่วงวันที่ของใบรับรอง</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>รออยู่ในคิว</translation>
     </message>
 </context>
 </TS>

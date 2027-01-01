@@ -3508,6 +3508,26 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Οι απενεργοποιημένες μπάντες εξαφανίζονται από τη λωρίδα Μπάντα, από τη λίστα μπαντών της συμπαγούς λωρίδας και από τη διάταξη MSHV. Οι συχνότητές τους μένουν στη λίστα συχνοτήτων εργασίας. Ίδια επιλογή με το Προβολή › Κουμπιά λειτουργίας και ζώνης.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: διακοπή κλήσης της Fox μετά από:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Με ενεργό το Hound, αν η Fox δεν απαντήσει, η TX σταματά μετά από αυτόν τον χρόνο, από την «Ενεργοποίηση TX». Πατήστε ξανά «Ενεργοποίηση TX» για να συνεχίσετε να καλείτε. Ο επιτηρητής TX εξακολουθεί να ισχύει.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Διακοπή Tx χωρίς τον χειριστή μετά από:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Μετά από τόσα λεπτά χωρίς ποντίκι ή πληκτρολόγιο στο NBMODES, ολοκληρώνεται το τρέχον QSO (το πολύ σε λίγα λεπτά) και η εκπομπή σταματά μέχρι να πατήσετε Ενεργοποίηση TX. Ισχύει και για Multi Answer, Κυνήγι, Wait and Pounce και αυτόματο CQ. Μετρούν μόνο τα παράθυρα του NBMODES: η χρήση άλλων προγραμμάτων σε αυτό το PC ή οι εντολές από JTAlert και GridTracker δεν μετρούν. Δεν χρησιμοποιείται σε WSPR και FST4W. Ο επιτηρητής Tx λειτουργεί όπως πριν (ποτέ = ανενεργός, προεπιλογή).</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Δεύτερος αποκωδικοποιητής FSK441 (N), ενεργός από προεπιλογή. Τρέχει μετά το MSHV στον ίδιο ήχο και ψάχνει ping μόνο στους 4 τόνους, με τον θόρυβο του πιο ήσυχου δευτερολέπτου της περιόδου· τα ευρυζωνικά κλικ απορρίπτονται. CPU: περίπου 20 ms ανά περίοδο 30 s σε πρόσφατο PC, μερικές φορές περισσότερο σε παλιό. Οι γραμμές που βρίσκει μόνο αυτός σημειώνονται (N): εμφανίζονται και γράφονται στο log του προγράμματος. Προχωρούν την αυτόματη ακολουθία μόνο όταν η γραμμή είναι ολόκληρο μήνυμα του DX προς εσάς, με σωστά και τα δύο σήματα κλήσης.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3931,6 +3951,30 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>DisplayText</name>
+    <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Αξιοπιστία: βέβαιη. Διαβάστηκε ολόκληρη από τον κύριο αποκωδικοποιητή, χωρίς βοήθεια.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Αξιοπιστία: καλή. Διαβάστηκε ολόκληρη, αλλά μόνο από την όψιμη φάση (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Αξιοπιστία: καλή. Διαβάστηκε με τη βοήθεια όσων ήταν ήδη γνωστά (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Αξιοπιστία: καλή. Διαβάστηκε από την όψιμη φάση (L) με τη βοήθεια όσων ήταν ήδη γνωστά (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Αξιοπιστία: οριακή (?). Μπορεί να είναι λάθος: ελέγξτε την πριν απαντήσετε.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Αξιοπιστία: οριακή (⚠). Μπορεί να είναι λάθος: ελέγξτε την πριν απαντήσετε.</translation>
+    </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
@@ -7161,6 +7205,34 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>Ο αποκωδικοποιητής WSPR δεν λειτουργεί</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Ένα αρχείο του αποκωδικοποιητή λείπει ή είναι μπλοκαρισμένο: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>Το NBMODES δοκιμάζει ξανά σε κάθε περίοδο.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Η εκπομπή έχει σταματήσει: πατήστε Ενεργοποίηση TX για να ξεκινήσει ξανά.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Ο αποκωδικοποιητής WSPR λειτουργεί ξανά. Η εκπομπή έχει σταματήσει: πατήστε Ενεργοποίηση TX για να ξεκινήσει ξανά.</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>Κανένα ποντίκι ή πληκτρολόγιο στο NBMODES για %1 λεπτά. Πατήστε Ενεργοποίηση TX για να εκπέμψετε ξανά.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>Η TX μένει κλειστή μέχρι να πατήσετε Ενεργοποίηση TX: την είχε σταματήσει το χρονικό όριο χωρίς χειριστή</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Συχνότητα του sked σε MHz, το NBMODES προσθέτει το Doppler (π.χ. 144.125):</translation>
@@ -18247,6 +18319,18 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>Wait and Pounce: για χρήση ενεργοποιήστε το «Enable Wait features» στις Ρυθμίσεις › Γενικά</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Το Wait and Pounce μένει οπλισμένο μετά από κάθε σταθμό</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Μετά από QSO, ή από σταθμό που δεν απαντά ή δουλεύει άλλον, το W&amp;P περιμένει το επόμενο CQ. Σταθμοί που έχουν ήδη δουλευτεί στη μπάντα παραλείπονται. Σταματά όταν οι κλήσεις χωρίς QSO γεμίσουν τον χρόνο του watchdog εκπομπής. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce ανενεργό: %1 κλήσεις χωρίς QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Όταν καλώ CQ, απάντηση σε όλους (και σε όσους είναι ήδη στο log, σε αυτή ή σε άλλες μπάντες)</translation>
@@ -18869,6 +18953,18 @@ This cannot be undone.</source>
         <translation>Q65, μετρική Bessel (στενά σήματα)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Διατήρηση των τελευταίων 10 λεπτών ήχου</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Νέα αποκωδικοποίηση των τελευταίων 10 λεπτών</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Φάκελος των τελευταίων 10 λεπτών…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>Ρυθμίσεις των προηγούμενων ημερών…</translation>
     </message>
@@ -18915,6 +19011,10 @@ This cannot be undone.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Other active alerts: %1</source>
         <translation>Άλλες ενεργές ειδοποιήσεις: %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 από %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
@@ -20287,8 +20387,12 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Διπλή ακρόαση (S = SDR, R = ραδιόφωνο): γραμμές που ακούστηκαν και από τα δύο (S+R), μόνο από το SDR (σημειωμένες « S») και μόνο από το ραδιόφωνο, σε μπλοκ 15 λεπτών (00, 15, 30, 45), μετρημένες όταν τελειώσει η περίοδος. Το αναλυτικό log έχει μία γραμμή ανά περίοδο και σύνοψη κάθε 15 λεπτά.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Διπλή ακρόαση (S = SDR, R = ραδιόφωνο): γραμμές που ακούστηκαν και από τα δύο (S+R), μόνο από το SDR (σημειωμένες «[S]») και μόνο από το ραδιόφωνο, σε μπλοκ 15 λεπτών (00, 15, 30, 45), μετρημένες όταν τελειώσει η περίοδος. Το αναλυτικό log έχει μία γραμμή ανά περίοδο και σύνοψη κάθε 15 λεπτά.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Σημάδια στη Δραστηριότητα μπάντας: «[S]» = ακούστηκε μόνο από το SDR· γίνεται «[S+R]» αν ο ασύρματος βρει την ίδια γραμμή αργότερα. Μια γραμμή του ασυρμάτου δεν έχει σημάδι όταν τα σημάδια των γραμμών του ασυρμάτου είναι κλειστά, όταν η περίοδος δεν έχει μετρηθεί ακόμη (το «[R]» έρχεται μετά από περίπου τρεις περιόδους), όταν το SDR δεν έλαβε τουλάχιστον το 80% της περιόδου ή όταν η περίοδος παραλείφθηκε επειδή εκπέμπατε.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20532,8 +20636,8 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Με διπλή ακρόαση στην ίδια συχνότητα οι γραμμές SDR πηγαίνουν στη Δραστηριότητα μπάντας, σημειωμένες « S»: δεν υπάρχει δεύτερη οθόνη MS.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Με διπλή ακρόαση στην ίδια συχνότητα οι γραμμές SDR πηγαίνουν στη Δραστηριότητα μπάντας, σημειωμένες «[S]»: δεν υπάρχει δεύτερη οθόνη MS.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22980,6 +23084,150 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>1 ημέρα</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Ο αποκωδικοποιητής έχει σταματήσει: καμία αποκωδικοποίηση και καμία εκπομπή μέχρι να ξεκινήσει ξανά. Το ημερολόγιο και ο πομποδέκτης συνεχίζουν να λειτουργούν.</translation>
+    </message>
+    <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Μόνο το MSK144 συνεχίζει να αποκωδικοποιεί και να εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Καμία εκπομπή μέχρι να ξεκινήσει ξανά, εκτός από το MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Ο αποκωδικοποιητής λειτουργεί ξανά. Η εκπομπή έχει σταματήσει: πατήστε Ενεργοποίηση TX για να ξεκινήσει ξανά.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>Ο υπολογιστής είναι στα όριά του</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Η αποκωδικοποίηση %1 καθυστερεί ακόμη και με τον αποκωδικοποιητή στο ελάχιστο (%2 s από τα διαθέσιμα %3 s): οι απαντήσεις σας μπορεί να φεύγουν αργά.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Δοκιμάστε τον ελαφρύ αποκωδικοποιητή FT8 και κλείστε τα προγράμματα που δεν χρειάζεστε.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Κλείστε τα προγράμματα που δεν χρειάζεστε.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Μέγιστος χώρος για τα αποθηκευμένα αρχεία WAV</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Χωρίς όριο</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Αποθηκευμένα αρχεία WAV</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Τα αποθηκευμένα αρχεία WAV καταλαμβάνουν %1 GB. Από τις %2 το NBMODES θα διαγράφει τα παλαιότερα για να μένει εντός %3 GB. Για να τα κρατήσετε όλα: ☰ › Αρχείο › Αποθήκευση › Μέγιστος χώρος για τα αποθηκευμένα αρχεία WAV › Χωρίς όριο.</translation>
+    </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Η αυτόματη αποστολή στο %1 σταμάτησε: %2.
+
+Τα QSO μένουν στην ουρά και στέλνονται όταν διορθώσετε τις ρυθμίσεις του eQSL ή στην επόμενη εκκίνηση.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Διορθώθηκαν και στην ουρά αποστολής: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Διορθωμένο QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Διορθώθηκε στο ημερολόγιο: %1.
+
+Νέα αποστολή στο %2;
+
+Αν η λάθος έκδοση είναι ήδη online, διαγράψτε την πρώτα με το χέρι στον ιστότοπο: αλλιώς μένει εκεί, ή ο ιστότοπος θεωρεί τη σωστή διπλότυπη.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Ορισμένα από αυτά τα QSO έγιναν από %1, αλλά οι λογαριασμοί που έχουν οριστεί τώρα είναι του %2. Αποστολή ούτως ή άλλως;</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Ενεργοποίηση TX</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteor scatter: δοκιμή των ισχυρών αδιάβαστων ping στις άλλες λειτουργίες</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>Ανενεργό από προεπιλογή. Ένα ισχυρό ping που δεν διάβασε κανένας αποκωδικοποιητής δοκιμάζεται ξανά στις άλλες λειτουργίες meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M). Εμφανίζονται μόνο γραμμές με δύο σήματα κλήσης, ή με CQ και ένα· δεν προχωρούν ποτέ την ακολουθία</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>Ισχυρό ping (%1) διαβάστηκε σε %2: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>Το MSK144 είναι βαρύ για αυτό το PC (%1 ms από %2): το F Tol είναι %3 Hz, δοκιμάστε %4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP και NB2 και σε FSK441</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>Ανενεργό από προεπιλογή. Όταν είναι ενεργό, τα ZAP και NB2 (αν είναι ενεργά) καθαρίζουν και τον ήχο των αποκωδικοποιητών FSK441, στο τέλος της περιόδου και με κλικ.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>παραλείφθηκαν, χωρίς μπάντα και συχνότητα: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Εναλλασσόμενη σκίαση γραμμών στη Δραστηριότητα μπάντας</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>Μέγεθος κειμένου αποκωδικοποιήσεων: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>Μέγεθος κειμένου αποκωδικοποιήσεων όπως στις Ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>ζυγές %1 · μονές %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>Περίοδοι Q65 που έχουν αθροιστεί ως τώρα για τον μέσο όρο, ζυγή και μονή ακολουθία. Το «Καθαρ. μ.ό.» ξαναρχίζει από το μηδέν.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>Το παράθυρο Σελήνης με %1 τελειώνει σε %2 λεπτά.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24063,6 +24311,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Meteor trail</source>
         <translation>Ίχνος μετεωρίτη</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Υψηλή αντίθεση, μαύρο</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Υψηλή αντίθεση, λευκό</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>
@@ -24643,6 +24899,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>in my list: %1</source>
         <translation>στη λίστα μου: %1</translation>
+    </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO σε εξέλιξη με %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Εκπομπή σε εξέλιξη.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Κλείσιμο στο τέλος του QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Διακοπή TX</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>Το NBMODES κλείνει στο τέλος του QSO με %1, το αργότερο στις %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Να μην κλείσει</translation>
     </message>
 </context>
 <context>
@@ -29772,6 +30052,16 @@ The damaged file is kept as:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Το όνομα δεν μπορεί να περιέχει \ / , : * ? &quot; &lt; &gt; | ή να τελειώνει με τελεία.</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Ούτε το τελευταίο καλό αντίγραφο μπορούσε να χρησιμοποιηθεί: το NBMODES επανέφερε μόνο του τις ρυθμίσεις της %1. Ελέγξτε τις ρυθμίσεις πομποδέκτη και ήχου· οι αλλαγές που έγιναν από τότε λείπουν.
+
+Το κατεστραμμένο αρχείο φυλάσσεται ως:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -29913,7 +30203,7 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
         <source>State</source>
-        <translation>Πολιτεία</translation>
+        <translation>Κατάσταση</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
@@ -30031,6 +30321,10 @@ The damaged file is kept as:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Κράτημα των ασθενών μη επιβεβαιωμένων αποκωδικοποιήσεων AP</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Χωρίς πρόσφατη λίστα του PSKReporter, μια αποκωδικοποίηση σε αναμονή που απευθύνεται σε εσάς εμφανίζεται αμέσως με γκρι και το σημάδι [?]: χωρίς αυτόματη απάντηση και χωρίς ειδοποίηση.</translation>
     </message>
 </context>
 <context>
@@ -30311,6 +30605,41 @@ The damaged file is kept as:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Not found on QRZ.com</source>
         <translation>Δεν βρέθηκε στο QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>Πρόσβαση HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Χρήστης και κωδικός του HamQTH.com (δωρεάν), χρησιμοποιείται όταν το QRZ.com δεν έχει ρυθμιστεί</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>Πρόσβαση HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Όνομα, διεύθυνση και locator προέρχονται από το HamQTH.com (δωρεάν λογαριασμός), όταν το QRZ.com δεν έχει ρυθμιστεί. Ο κωδικός φυλάσσεται στην κλειδοθήκη του συστήματος, ποτέ στο αρχείο ρυθμίσεων.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>το όνομα χρήστη σας στο HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>κωδικός HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Κενός χρήστης και Αποθήκευση: η πρόσβαση HamQTH αφαιρείται.</translation>
     </message>
 </context>
 <context>
@@ -31757,6 +32086,10 @@ The PTT goes through CAT.</source>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Αν χάσατε το token ή το κλειδί, δημιουργήστε νέο token στο clublog.org και γράψτε το στο «Token του Club Log…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>Το eQSL απέρριψε τη σύνδεση (%1). Ελέγξτε χρήστη, κωδικό και όνομα QTH στις Ρυθμίσεις, Για προχωρημένους, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32226,6 +32559,58 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Έμειναν κενά: %1 (τετράγωνο σε περισσότερες πολιτείες), %2 (χωρίς locator).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO που δεν στάλθηκαν…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Δεν στάλθηκαν (%1)</translation>
+    </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>Πολιτείες ΗΠΑ ανά μπάντα…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>Πολιτείες ΗΠΑ ανά μπάντα</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>Δουλεμένες: %1 από 50 · επιβεβαιωμένες: %2 από 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Όλες</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>Ε</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>Δ</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>Επιβεβαιωμένη (LoTW ή κάρτα QSL)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>Δουλεμένη, όχι ακόμη επιβεβαιωμένη</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>Δουλεμένες / επιβεβαιωμένες</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>Δ = δουλεμένη, Ε = επιβεβαιωμένη από LoTW ή κάρτα QSL. Το DC μετρά ως Maryland, όπως στο βραβείο WAS της ARRL.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>QSO με σταθμούς ΗΠΑ χωρίς σίγουρη πολιτεία: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -32382,6 +32767,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
         <source>Compound message SMSG (RR73 + report, like the Fox)</source>
         <translation>Σύνθετο μήνυμα SMSG (RR73 + αναφορά, όπως το Fox)</translation>
+    </message>
+    <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Πολλά slot εκπομπής και στο FT4 (ίδια όρια με το FT8, απόσταση 100 Hz, χωρίς SMSG)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
@@ -33261,6 +33650,30 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>Τα τελευταία %1 ping που δεν διάβασε κανένας αποκωδικοποιητής, με τον ήχο τους: επιλέξτε ένα για να διαβαστεί ξανά με την τωρινή λειτουργία και τις τωρινές ρυθμίσεις. Η απάντηση εμφανίζεται στη Δραστηριότητα μπάντας και εδώ· δεν προχωρά ποτέ την ακολουθία.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>Αδιάβαστα: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>δεν διαβάστηκε τίποτα</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: ελάχιστη ισχύς του ping πάνω από τον θόρυβο για αποκωδικοποίηση («S dB» του MSHV: το MSHV χρησιμοποιεί +1 dB, το NBMODES -1 dB). Χαμηλώστε την (έως -2 dB) για αδύναμα ping: αποκωδικοποιούνται περισσότερα ping, αλλά και περισσότερες ψευδείς γραμμές (γκρι με ? ή ⚠, δεν οδηγούν την αυτόματη ακολουθία). Ανεβάστε την αν ο θόρυβος δίνει πάρα πολλές γραμμές. Auto (κάτω από -2 dB): -1 dB με σταθερό θόρυβο, και ανεβαίνει μόνη της στις περιόδους όπου ο θόρυβος αυξομειώνεται</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Δεύτερος αποκωδικοποιητής FSK441 (N), ενεργός από προεπιλογή. Τρέχει μετά το MSHV στον ίδιο ήχο και ψάχνει ping μόνο στους 4 τόνους, με τον θόρυβο του πιο ήσυχου δευτερολέπτου της περιόδου· τα ευρυζωνικά κλικ απορρίπτονται. CPU: περίπου 20 ms ανά περίοδο 30 s σε πρόσφατο PC, μερικές φορές περισσότερο σε παλιό. Οι γραμμές που βρίσκει μόνο αυτός σημειώνονται (N): εμφανίζονται και γράφονται στο log του προγράμματος. Προχωρούν την αυτόματη ακολουθία μόνο όταν η γραμμή είναι ολόκληρο μήνυμα του DX προς εσάς, με σωστά και τα δύο σήματα κλήσης.</translation>
     </message>
 </context>
 <context>
@@ -34951,6 +35364,42 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Message filters</source>
         <translation>Φίλτρα μηνυμάτων</translation>
     </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>Διαμορφώσεις ως προφίλ…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>πατήστε «Διαμορφώσεις ως προφίλ…» για να τις επιλέξετε</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>Διαμορφώσεις του WSJT-X ως πλήρη προφίλ</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>Επιλέξτε τις διαμορφώσεις που θέλετε: η καθεμία γίνεται πλήρες προφίλ του NBMODES, με δικό της πομποδέκτη, ήχο, σήμα κλήσης, UDP, λειτουργία και συχνότητα. Τα χρώματα, τα φίλτρα και όλα τα άλλα αντιγράφονται από το προφίλ που χρησιμοποιείται, το οποίο δεν αλλάζει.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>Διαμόρφωση</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>σε χρήση στο WSJT-X</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>Δημιουργία των προφίλ</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>Νέα προφίλ: %1.
+
+Επιλέξτε τα από το μενού των προφίλ (☰ › Προφίλ). Την πρώτη φορά, ελέγξτε τον πομποδέκτη και το PTT στις Ρυθμίσεις πριν εκπέμψετε.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -35485,6 +35934,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>VHF και πάνω, με transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Εκπομπή σε εξέλιξη: η αλλαγή γίνεται μόνη της όταν τελειώσει η εκπομπή</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Ακούει μόνο η ανοιχτή καρτέλα. Κάθε μία κρατά τα δικά της κανάλια και modes</translation>
     </message>
@@ -35583,6 +36036,18 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Μόνο Q65: διαβάζει περισσότερα ασθενή σήματα με μικρή διεύρυνση Doppler και άγνωστα από πριν σήματα κλήσης, με σήμανση (B). Λίγο περισσότερη CPU.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Κρατά στον δίσκο μόνο τον ήχο που λήφθηκε τα τελευταία 10 λεπτά, στην τρέχουσα μπάντα και τρόπο: περίπου 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Σβήνει την εκπομπή, ξαναδιαβάζει τον ήχο των τελευταίων 10 λεπτών στον καταρράκτη και στον αποκωδικοποιητή και επιστρέφει στη λήψη.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Ανοίγει τον φάκελο με τα αρχεία WAV των τελευταίων 10 λεπτών, για να τα ξανακούσετε.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
@@ -35737,8 +36202,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>Στην εκκίνηση διαγράφει ΟΛΑ τα αρχεία παλαιότερα των 30 ημερών στον φάκελο αποθήκευσης, όχι μόνο τις ηχογραφήσεις.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Μετά από πόσες ημέρες διαγράφονται τα αποθηκευμένα αρχεία WAV. Το Για πάντα τα κρατά, εκτός αν είναι τσεκαρισμένη η επιλογή των 30 ημερών.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Μετά από πόσες ημέρες διαγράφονται τα αποθηκευμένα αρχεία WAV. Με το «για πάντα» τα διαγράφουν μόνο ο μέγιστος χώρος και η επιλογή των 30 ημερών.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37340,6 +37805,30 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Γράφει την πολιτεία ΗΠΑ στα QSO που δεν την έχουν, από το locator και το CALL3. Ρωτά πρώτα.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Όταν τα αποθηκευμένα αρχεία WAV καταλαμβάνουν περισσότερο χώρο, διαγράφονται τα παλαιότερα. Αρχεία με δικά σας ονόματα δεν πειράζονται ποτέ.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>Τα QSO που απορρίφθηκαν από QRZ, Club Log, eQSL ή LoTW, με την αιτία. Μπορείτε να τα στείλετε ξανά.</translation>
+    </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>Δοκιμάζει ξανά ένα ισχυρό αδιάβαστο ping στις άλλες λειτουργίες meteor scatter.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>Χρησιμοποιεί τα ZAP και NB2 και πριν από την αποκωδικοποίηση FSK441.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>Μία γραμμή στις δύο σε λίγο διαφορετικό φόντο, για να ακολουθεί το μάτι τις μεγάλες γραμμές. Τα χρώματα των αποκωδικοποιήσεων μένουν από πάνω.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>Το Ctrl με τον τροχό του ποντικιού πάνω στις αποκωδικοποιήσεις μεγαλώνει ή μικραίνει το κείμενο· αυτή η επιλογή επαναφέρει το μέγεθος που έχει οριστεί στις Ρυθμίσεις.</translation>
     </message>
 </context>
 <context>
@@ -42294,44 +42783,44 @@ Locator 6 χαρακτήρων = %G6   Συχνότητα ακρόασης (QRG)
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>Δορυφόροι: ο QO-100 είναι τώρα μπάντα όπως οι άλλες, σε full duplex αν το ραδιόφωνο μπορεί. Νέα μπάντα RS-44 σε FT4 με αυτόματο Doppler (CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: οι αποκωδικοποιητές του WSJT-X και του MSHV δουλεύουν πλέον μαζί σε κάθε ping, με τη βοήθεια των δύο γνωστών σημάτων κλήσης.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>Δύο είδη προφίλ: τα ελαφριά, όπως πριν, και τα πλήρη, που αλλάζουν και ραδιόφωνο, ήχο και όλες τις ρυθμίσεις (IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 και FT4: περισσότερα αδύναμα σήματα. Οι οριακές γραμμές είναι γκρι με «?» και δεν ξεκινούν αυτόματη απάντηση. Τα report FT8 σε dB είναι πλέον όπως του WSJT-X.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>Αλλαγή σταθμού εν κινήσει στο FT8: το κλικ σας βγαίνει στον αέρα αμέσως, χωρίς το όριο των 4,5 δευτερολέπτων. Με το Multi Answer ενεργό, ο σταθμός που κάνετε κλικ έχει προτεραιότητα (IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>Φύλακας PTT στα Windows: αν το NBMODES καταρρεύσει ενώ εκπέμπει, ένα μικρό ξεχωριστό πρόγραμμα επαναφέρει τον πομποδέκτη στη λήψη.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>Log: τα QSO του Multi Answer μπορούν να αποθηκεύονται χωρίς το παράθυρο Καταγραφής QSO, και σε ξεχωριστό αρχείο ADIF (DK5EW). Το NBMODES μπορεί να διαβάσει το log άλλου προγράμματος για να ξέρει ποιους έχετε ήδη δουλέψει (IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>Η εκπομπή μπορεί να σταματά μόνη της όταν κανείς δεν έχει αγγίξει το PC για όσα λεπτά επιλέξετε (ανενεργό από προεπιλογή). Το Multi Answer είναι πάντα ανενεργό στην εκκίνηση.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>Ραδιόφωνο ή ήχος δεν απαντά: το Monitor ανοίγει παρ&apos; όλα αυτά, η κάρτα ήχου επανεκκινείται μόνη της και οι ειδοποιήσεις φαίνονται σε κάθε προβολή (IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>Αν ο αποκωδικοποιητής δεν ξαναξεκινά, το NBMODES μένει ανοιχτό, σταματά να εκπέμπει και δοκιμάζει ξανά. Σε MSK144 μπορείτε να συνεχίσετε να εκπέμπετε.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>Σε κάθε προβολή: κουμπί Εκκαθάριση DX, το Tx1 που παραλείφθηκε μένει παραλειμμένο, γραμμές RX και TX του καταρράκτη όπως τις θέλετε (CE3SX). Το F1 ανοίγει το εγχειρίδιο NBMODES, με αναζήτηση κειμένου.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>Το μενού φαίνεται πάντα (IK0NHT). Οι σταθμοί που είναι ήδη στο log εμφανίζονται με διαγραφή σε κάθε μήνυμα (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO και IC-7610 και για MAP65 και QMAP. Q65: διορθώθηκαν οι αναφορές σήματος και γίνεται ακρόαση σε πολλά στενά παράθυρα μαζί (DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>Η προειδοποίηση «σας καλεί» μένει στην οθόνη όσο κάποιος σας καλεί (IZ0BTV). Δύο νέα θέματα υψηλής αντίθεσης. Το Ctrl με τον τροχό του ποντικιού αλλάζει το μέγεθος των αποκωδικοποιήσεων.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: διορθώθηκαν οι αιτίες που βρήκαμε για το κλείσιμο του NBMODES από μόνο του (DV6YDG, IK0LYL). Αν συμβαίνει ακόμη, στείλτε μας την αναφορά του macOS.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ και Club Log: χωρίς δίκτυο τα QSO περιμένουν και φεύγουν μετά μόνα τους. Το «Δεν στάλθηκαν», στο παράθυρο Log, λέει ποια λείπουν και γιατί.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>Ελαφρύτερο: οι αποκωδικοποιητές MSHV χρησιμοποιούν περίπου 30% λιγότερη CPU με τις ίδιες αποκωδικοποιήσεις, και το Decodium ξεκινά μόνο όταν χρειάζεται.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>Αποθηκευμένα αρχεία WAV: το πολύ 5 GB, ή όσο επιλέξετε. Την πρώτη φορά ειδοποιείστε τρεις ημέρες πριν διαγραφεί οτιδήποτε.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>Τα αποθηκευμένα αρχεία WAV διαγράφονται πλέον πραγματικά μετά από 7 ημέρες. Για να τα κρατήσετε: ☰ › Αρχείο › Αποθήκευση › Διατήρηση αποθηκευμένων αρχείων WAV › Για πάντα.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>Κλείσιμο του NBMODES κατά τη διάρκεια QSO: μπορείτε να επιλέξετε «Κλείσιμο στο τέλος του QSO».</translation>
     </message>
 </context>
 <context>
@@ -42709,6 +43198,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Χρησιμοποιημένοι και αγαπημένοι δέκτες</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO που δεν στάλθηκαν</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Υπηρεσία</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Αιτία</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Νέα αποστολή</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Αφαίρεση από τη λίστα</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Απορρίφθηκαν από τις υπηρεσίες ή παραλείφθηκαν από το TQSL. Τίποτα δεν στέλνεται μέχρι να πατήσετε «Νέα αποστολή»· ένα QSO φεύγει από τη λίστα όταν γίνει δεκτό.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Η αυτόματη αποστολή είναι ανενεργή, ενεργοποιήστε την πρώτα: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Αφαίρεση %1 QSO από αυτή τη λίστα; Παραμένουν στο ημερολόγιο.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Παραλείφθηκε από το TQSL: έχει ήδη σταλεί ή είναι εκτός των ημερομηνιών του πιστοποιητικού</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Αναμονή στην ουρά</translation>
     </message>
 </context>
 </TS>

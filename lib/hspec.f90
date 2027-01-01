@@ -19,6 +19,7 @@ subroutine hspec(id2,k,nutc0,ntrpdepth,nrxfreq,ntol,bmsk144,             &
 !  jh        index of most recent data in green(), s()
 
   use nbm_mskmobile, only: nbm_msk_mobile_line,nbm_msk_live_mobile   ! NBMODES voce 828
+  use nbm_mskunder, only: nbm_msk_under_line,nbm_msk_under_live      ! NBMODES voce 902
   parameter (JZ=703)
   character*(*) line1
   character*80  line0
@@ -104,6 +105,7 @@ subroutine hspec(id2,k,nutc0,ntrpdepth,nrxfreq,ntol,bmsk144,             &
            call mskrtd(id2(k-7168:k-1),nutc0,tsec,ntol,nrxfreq,ndepth,   &
                 mycall,hiscall,bshmsg,btrain,pcoeffs,bswl,datadir,line0)
            nbm_msk_live_mobile=nbm_msk_mobile_line   ! voce 828
+           nbm_msk_under_live=nbm_msk_under_line     ! voce 902
            call nbm_mskrtd_unlock()
            if(line0(1:1).eq.char(0)) then 
               line1(1:1)=char(0)

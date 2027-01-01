@@ -6,6 +6,7 @@
 #define NBM_MSHV_ENGINE_HPP
 
 #include <QObject>
+#include "NbmFsk441Rx.hpp"   // voce 906
 #include <QString>
 #include <QStringList>
 #include <QVector>
@@ -35,7 +36,7 @@ namespace nbm
     // IC8TEM-Claude (5/12, T3 multimodo): mode = modo di questo periodo (vuoto = quello attuale). Il motore cambia
     // modo in MSHV solo a thread fermo (DecoderMs::setMode distrugge i piani FFT che il thread potrebbe usare ancora)
     void decodePeriod (short const * samples12k, int n, QString const& utc, QString const& mode = {});
-    void decodePick (short const * samples12k, int n, double t0, double t1, bool wide, QString const& utc);
+    void decodePick (short const * samples12k, int n, double t0, double t1, bool wide, QString const& utc, bool live = false);   // live: partita da sola, non un clic
     void setAllowMsk144 (bool on) {allowMsk144_ = on;}   // secondo canale SDR: anche MSK144 col decoder di MSHV
     // IC8TEM-Claude (5/12, filtro a priori, revisione): FT8/FT4/FT2 di MSHV stampano la marca a priori ("AP7") in una
     // colonna a parte che prima si perdeva. Ora va in "decoded" come "a7" e, con il filtro a priori acceso, un motore
@@ -131,12 +132,14 @@ namespace nbm
     ApRepeatGate apGate_;
     // comuni a tutti i motori (radio e secondo canale SDR): i parziali sono statici di DecoderMs
     static int fskThresholdDb_;
+    int fskAutoDb_ {fsk441rx::kThresholdDefault};   // voce 906: soglia «Auto» dell'ultimo periodo di questo motore
     static bool fskPartial_;
     static bool fskAccum_;
     static int sLimitJtms_, sLimitIscat_, sLimitJt6m_;   // voce 220
     static bool mskShort_, mskSwl_;                      // voce MSHV 231
     QString qsoMy_, qsoHis_;
     void applyFskRx ();
+    int pendingEnds_ {0};   // voce 943: decodifiche partite di cui non e' ancora arrivata la fine
     int gen_ {0};   // IC8TEM-Claude (5/12, T3): richiesta in attesa del thread di MSHV
     QString reqMode_;   // IC8TEM-Claude (5/12, T3): modo con cui e' stato preparato buf_
     int modeSerial_ {0};   // IC8TEM-Claude (5/12, T3 multimodo): cresce a ogni setMode/release da fuori
@@ -154,8 +157,17 @@ namespace nbm
       int side {0};
       int serial {-1};
       bool valid {false};
+      bool live {false};   // voce 943: partita da sola, non un clic dell'operatore
     };
     PendingPick pendingPick_;
+    // voce 943, seguito: il ping in decodifica, per farlo ripartire se il periodo gli passa avanti
+    QString pickUtc_;
+    int pickIstart_ {0};
+    int pickSide_ {0};
+    bool pickLive_ {false};
+    bool pickResumed_ {false};
+    bool averagingPick () const;
+    void notePick (QString const& utc, int istart, int side, bool live, bool resumed);
     qint64 busySinceMs_ {0};
     void startPendingPick ();
     std::vector<int> buf_;

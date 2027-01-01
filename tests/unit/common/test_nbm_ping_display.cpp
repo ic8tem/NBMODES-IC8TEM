@@ -7,6 +7,7 @@
 #include <QAbstractButton>
 #include <QApplication>
 #include <QBackingStore>
+#include <QCheckBox>
 #include <QComboBox>
 #include <QSlider>
 #include <QLabel>
@@ -243,6 +244,77 @@ private Q_SLOTS:
   }
 
   // voce 160: un periodo azzerato non tiene le zone della rete N1 del periodo prima (ne' le toglie al periodo copiato)
+  // voce 908: ping non letti degli ultimi periodi, al massimo 20, con l'audio del loro periodo; la riga che esce da una
+  // rilettura va accanto al ping e non nel periodo in corso
+  void unread_pings_are_kept_and_reread ()
+  {
+    nbm::PingDisplay d;
+    double const T = 15;
+    int const per = int (T * 12000), periods = 8;
+    auto const x = audio (T * periods, 908);
+    auto feed = [&] (int p) {
+        for (int k = 3584; k <= per; k += 3584) d.feed (x.data () + p * per, k, QString::asprintf ("1200%02d", p), T);
+      };
+    feed (0);
+    feed (1);
+    QVERIFY (d.lostPings ().isEmpty ());         // il periodo 0 e' ancora nel display
+    for (int p = 2; p < periods; ++p) feed (p);
+    QVERIFY (!d.lostPings ().isEmpty ());
+    QVERIFY (d.lostPings ().size () <= nbm::PingDisplay::kLostMax);
+    for (auto const& l : d.lostPings ()) QVERIFY (!d.holdsPeriod (l.utc));
+    QVERIFY (d.lostPings ().first ().utc >= d.lostPings ().last ().utc);
+    int const n = d.lostPings ().size () - 1;
+    auto const l = d.lostPings ().at (n);
+    int const at = l.utc.right (2).toInt ();
+    QVERIFY (!d.takeLost (l.utc, l.seg.t0, "CQ IK3BNO JN55"));      // nessuno l'ha chiesto
+    int calls = 0;
+    connect (&d, &nbm::PingDisplay::pick, this, [&] (double t0, double t1, bool wide) {
+        ++calls;
+        QVERIFY (d.manualPicking ());
+        QVERIFY (!wide);
+        QVERIFY (t0 <= l.seg.t0 && t1 >= l.seg.t1);
+        QCOMPARE (d.pickSource ().utc, l.utc);
+        QVERIFY (std::equal (d.pickSource ().samples.cbegin (), d.pickSource ().samples.cend (), x.begin () + at * per));
+      });
+    d.rereadLost (n);
+    QCOMPARE (calls, 1);
+    int const rows = d.shown ().decodes.size ();
+    QVERIFY (d.takeLost (l.utc, l.seg.t0, "CQ IK3BNO JN55"));
+    QVERIFY (d.takeLost (l.utc, l.seg.t0, "CQ IK3BNO JN55"));
+    QCOMPARE (d.lostPings ().at (n).read, QString {"CQ IK3BNO JN55"});
+    QCOMPARE (d.shown ().decodes.size (), rows);
+    QVERIFY (!d.takeLost (d.shown ().utc, 1.0, "CQ IK3BNO JN55"));  // periodo in corso: riga normale
+    d.rereadLost (99);
+    QCOMPARE (calls, 1);
+  }
+
+  // voce 908: un ping letto non finisce fra i non letti, ne' quelli di un periodo escluso dalla ricezione
+  void read_pings_are_not_unread ()
+  {
+    double const T = 15;
+    int const per = int (T * 12000);
+    auto const x = audio (T * 4, 909);
+    for (bool excluded : {false, true})
+      {
+        nbm::PingDisplay d;
+        if (excluded) d.rxExcluded = [] (QString const&) {return true;};
+        for (int p = 0; p < 4; ++p)
+          {
+            for (int k = 3584; k <= per; k += 3584) d.feed (x.data () + p * per, k, QString::asprintf ("1300%02d", p), T);
+            if (!excluded)
+              for (double t = 0; t < T; t += 0.4)
+                {
+                  nbm::PingDecode r;
+                  r.utc = d.shown ().utc;
+                  r.t = t;
+                  r.message = QString {"RIGA %1"}.arg (t);
+                  d.addDecode (r);
+                }
+          }
+        QVERIFY (d.lostPings ().isEmpty ());
+      }
+  }
+
   void clear_drops_auto_zones ()
   {
     nbm::PingPeriod p;
@@ -345,6 +417,89 @@ private Q_SLOTS:
     QVERIFY (hint->width () >= hint->sizeHint ().width ());
   }
 
+  // foto della 1.19 (1/1): FSK441 nella vista MSHV a 1366 e 1024, i comandi del modo si coprivano
+  void mode_row_shortens_instead_of_clipping ()
+  {
+    QWidget host;
+    nbm::PingDisplay d {&host};
+    d.setParent (&host, Qt::Widget);   // come nella finestra principale: di suo e' una finestra a parte
+    d.setEmbedded (true);
+    d.show ();
+    auto * mode = d.findChild<QPushButton *> ("nbmPingMode_FSK441");
+    QVERIFY (mode);
+    mode->click ();
+    host.resize (6000, 700);   // larga: senza caratteri installati (ctest) i testi occupano il doppio
+    d.setGeometry (0, 0, 6000, 600);
+    host.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&host));
+    auto * row = d.findChild<QWidget *> ("nbmPingStatus");
+    auto * n = d.findChild<QCheckBox *> ("nbmFskEngineN");
+    QVERIFY (row && n && row->isVisible () && n->isVisible ());
+    QString const whole = n->text ();
+    QVERIFY (whole.size () > 3);
+    int const need = row->layout ()->minimumSize ().width (), frame = d.width () - row->width ();
+    auto const clipped = [row] {
+        QStringList out;
+        for (auto * w : row->findChildren<QWidget *> ())
+          if (w->isVisible () && !w->inherits ("QLineEdit") && w->width () < w->minimumSizeHint ().width ())
+            out << QString {"%1 «%2»: %3 su %4"}.arg (w->metaObject ()->className (), w->objectName ()).arg (w->width ()).arg (w->minimumSizeHint ().width ());
+        return out.join ("; ");
+      };
+    for (int less : {0, 20, 60, 100, 130, 100, 20, 0})   // stringendo e riallargando
+      {
+        d.setGeometry (0, 0, need + frame - less, 600);
+        QTest::qWait (30);
+        QVERIFY2 (clipped ().isEmpty (), qPrintable (QString {"meno %1: "}.arg (less) + clipped ()));
+        if (less >= 20) QCOMPARE (n->text (), QString {"(N)"});
+      }
+    d.setGeometry (0, 0, need + frame + 40, 600);
+    QTest::qWait (30);
+    QCOMPARE (n->text (), whole);
+    d.setGeometry (0, 0, need + frame - 100, 600);
+    QTest::qWait (30);
+    d.setEmbedded (false);            // fuori dalla finestra le altre viste copiano la scritta intera
+    QCOMPARE (n->text (), whole);
+  }
+
+  // prova completa della 1.19 (1/1): vista MSHV in tedesco a 800x640, il cursore del livello copriva «0 dB»
+  void controls_row_shortens_instead_of_clipping ()
+  {
+    QWidget host;
+    nbm::PingDisplay d {&host};
+    d.setParent (&host, Qt::Widget);
+    d.setEmbedded (true);
+    d.show ();
+    host.resize (6000, 700);
+    d.setGeometry (0, 0, 6000, 600);
+    host.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&host));
+    auto * row = d.findChild<QWidget *> ("nbmPingControls");
+    auto * slider = d.findChild<QSlider *> ("nbmPingCurveLevel");
+    QVERIFY (row && slider && slider->isVisible ());
+    auto * group = slider->parentWidget ();
+    auto * label = group->findChild<QLabel *> ();             // la prima: «White line level»
+    auto * zero = group->findChild<QPushButton *> ();
+    QVERIFY (label && zero && label->isVisible () && label->text ().contains ("line"));
+    int const need = row->layout ()->minimumSize ().width (), frame = d.width () - row->width ();
+    int const text = label->sizeHint ().width ();
+    for (int less : {0, 10, text / 2, text, text + 20, text / 2, 0})   // stringendo e riallargando
+      {
+        d.setGeometry (0, 0, need + frame - less, 600);
+        QTest::qWait (30);
+        QVERIFY2 (slider->geometry ().right () < zero->geometry ().left () && zero->geometry ().right () < group->width ()
+                  && group->geometry ().right () < row->width (), qPrintable (QString {"meno %1: cursore fino a %2, pulsante %3-%4, gruppo %5"}
+                    .arg (less).arg (slider->geometry ().right ()).arg (zero->geometry ().left ()).arg (zero->geometry ().right ()).arg (group->width ())));
+        QVERIFY2 (slider->width () >= 50, qPrintable (QString {"meno %1: cursore largo %2"}.arg (less).arg (slider->width ())));
+        if (less >= 10) QVERIFY (!label->isVisible ());
+      }
+    d.setGeometry (0, 0, need + frame + 40, 600);
+    QTest::qWait (30);
+    QVERIFY (label->isVisible ());
+    d.setGeometry (0, 0, need + frame - text, 600);
+    QTest::qWait (30);
+    d.setEmbedded (false);            // fuori dalla vista MSHV la scritta torna
+    QVERIFY (label->isVisible ());
+  }
   void window_2d_30s () {run (false, false, 30, 9);}
   void window_2d_15s_speed4 () {run (false, false, 15, 4);}
   void embedded_2d_30s () {run (true, false, 30, 9);}

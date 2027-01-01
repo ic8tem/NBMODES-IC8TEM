@@ -26,6 +26,17 @@ namespace nbm
       return std::min (d, 18 - d) <= 1 && std::abs (lat1 - lat2) <= 1;
     }
 
+    // voce 873: il contrario, serve la certezza: paese in tabella e campo fra i suoi o accanto
+    inline bool known (QString const& dxccPrefix)
+    {
+      auto const key = dxccPrefix.toLatin1 ();
+      auto const end = std::end (kRows);
+      auto const row = std::lower_bound (std::begin (kRows), end, key.constData (), [] (Row const& r, char const * k) {
+          return std::strcmp (r.prefix, k) < 0;
+        });
+      return row != end && !std::strcmp (row->prefix, key.constData ());
+    }
+
     // falso solo se il paese e' in tabella e il campo non e' fra i suoi ne' accanto. Paese non in tabella (meno di 20
     // stazioni conosciute) o locatore non leggibile: nessun giudizio, cioe' vero
     inline bool plausible (QString const& dxccPrefix, QString const& grid)

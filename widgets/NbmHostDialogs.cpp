@@ -30,6 +30,7 @@
 #include <QStringList>
 #include <QSysInfo>
 #include <QThread>
+#include <QTimer>
 #include <QVBoxLayout>
 #include <QIcon>
 #include <QStyle>
@@ -64,11 +65,9 @@ namespace nbm
     {
       auto bar = new QFrame {parent};
       bar->setObjectName ("nbmGreyBar");
-      bar->setStyleSheet ("#nbmGreyBar { background: palette(window); border-top: 1px solid palette(mid); }");
-      bar->setAutoFillBackground (true);
-      auto pal = bar->palette ();
-      pal.setColor (QPalette::Window, pal.color (QPalette::Window).darker (108));
-      bar->setPalette (pal);
+      // IC8TEM-Claude (1/1/2027, foto della 1.19): col tema nero restava chiara: la tavolozza qui e' quella di Qt, non del tema.
+      // Una velatura sopra lo sfondo della finestra va bene con tutti i temi
+      bar->setStyleSheet ("#nbmGreyBar { background: rgba(128, 128, 128, 40); border-top: 1px solid rgba(128, 128, 128, 140); }");
       auto h = new QHBoxLayout {bar};
       h->setContentsMargins (16, 10, 16, 10);
       h->setSpacing (10);
@@ -266,10 +265,10 @@ namespace nbm
     d.exec ();
   }
 
-  bool confirmExit (QWidget * parent, QString const& extraQuestion, bool * extraAnswer)
+  ExitAnswer confirmExit (QWidget * parent, ExitQuestion const& question, bool * extraAnswer)
   {
     QDialog d {parent};
-    d.setObjectName (QStringLiteral ("nbmConfirmExit"));   // voce 584: un Close via UDP la trova e la chiude
+    d.setObjectName (QStringLiteral ("nbmConfirmExit"));   // la trova nbmAcceptExitPrompt (Windows che si spegne)
     d.setWindowTitle (QObject::tr ("Closing the program"));
     d.setModal (true);
     auto v = new QVBoxLayout {&d};
@@ -288,14 +287,21 @@ namespace nbm
     auto fg = grazie->font (); fg.setItalic (true); fg.setPointSizeF (fg.pointSizeF () * 1.1); grazie->setFont (fg);
     grazie->setWordWrap (true);
     muted (grazie);
+    auto now = new QLabel {top};   // voce 935
+    now->setObjectName (QStringLiteral ("nbmExitNow"));
+    auto fn = now->font (); fn.setBold (true); now->setFont (fn);
+    now->setTextFormat (Qt::PlainText);
+    now->setWordWrap (true);
     text->addWidget (q);
+    text->addSpacing (8);
+    text->addWidget (now);
     text->addSpacing (8);
     text->addWidget (grazie);
     QCheckBox * extra {nullptr};
-    if (!extraQuestion.isEmpty ())
+    if (!question.extraQuestion.isEmpty ())
       {
         text->addSpacing (10);
-        extra = new QCheckBox {extraQuestion, top};
+        extra = new QCheckBox {question.extraQuestion, top};
         extra->setChecked (true);
         text->addWidget (extra);
       }
@@ -304,13 +310,63 @@ namespace nbm
     v->addWidget (top);
     auto si = new QPushButton {QObject::tr ("Yes"), &d};
     auto no = new QPushButton {QObject::tr ("No"), &d};
-    si->setDefault (true);                    // Invio = Si'
+    // voce 935
+    constexpr int kAtQsoEnd = 2;   // Accepted resta «Si'»: e' quello che da' nbmAcceptExitPrompt (Windows che si spegne)
+    auto atEnd = new QPushButton {QObject::tr ("Close at end of QSO"), &d};
+    atEnd->setObjectName (QStringLiteral ("nbmExitAtEnd"));
+    auto halt = new QPushButton {QObject::tr ("Halt Tx"), &d};
+    halt->setObjectName (QStringLiteral ("nbmExitHalt"));
+    QObject::connect (atEnd, &QPushButton::clicked, &d, [&d] {d.done (kAtQsoEnd);});
     QObject::connect (si, &QPushButton::clicked, &d, &QDialog::accept);
     QObject::connect (no, &QPushButton::clicked, &d, &QDialog::reject);   // Esc = No (QDialog)
-    v->addWidget (greyBar (&d, {si, no}));
+    v->addWidget (greyBar (&d, {halt, atEnd, si, no}));
+    int offered = -1;
+    auto const refresh = [&] {
+        auto const s = question.state ? question.state () : ExitState {};
+        now->setText (!s.calls.isEmpty () ? QObject::tr ("QSO in progress with %1.").arg (s.calls.join (QStringLiteral (", ")))
+                      : s.onAir ? QObject::tr ("A transmission is in progress.") : QString {});
+        now->setVisible (!now->text ().isEmpty ());
+        halt->setVisible (s.txOn && question.haltTx);
+        bool const wait = !s.calls.isEmpty () && s.canWait;
+        if (offered == int (wait)) return;   // il fuoco si sposta solo quando il pulsante compare o sparisce
+        offered = wait;
+        atEnd->setVisible (wait);
+        auto * const enter = wait ? atEnd : si;   // Invio = Si', a QSO in corso «Chiudi a fine QSO»
+        enter->setDefault (true);
+        enter->setFocus ();
+      };
+    QObject::connect (halt, &QPushButton::clicked, &d, [&] {question.haltTx (); refresh ();});
+    refresh ();
     fitHeight (d, 480);
-    bool const ok = d.exec () == QDialog::Accepted;
-    if (extraAnswer) *extraAnswer = ok && extra && extra->isChecked ();
-    return ok;
+    QTimer again;
+    QObject::connect (&again, &QTimer::timeout, &d, refresh);
+    if (question.state) again.start (500);
+    int const answer = d.exec ();
+    if (extraAnswer) *extraAnswer = answer != QDialog::Rejected && extra && extra->isChecked ();
+    return answer == QDialog::Accepted ? ExitAnswer::Yes : answer == kAtQsoEnd ? ExitAnswer::AtQsoEnd : ExitAnswer::No;
+  }
+
+  QDialog * exitPendingWindow (QWidget * parent, QStringList const& calls, QString const& latest, std::function<void ()> onCancel)
+  {
+    auto * d = new QDialog {parent, Qt::Tool | Qt::CustomizeWindowHint | Qt::WindowTitleHint | Qt::WindowCloseButtonHint};
+    d->setObjectName (QStringLiteral ("nbmExitPending"));
+    d->setAttribute (Qt::WA_DeleteOnClose);
+    d->setAttribute (Qt::WA_ShowWithoutActivating);   // la tastiera resta alla finestra principale
+    d->setWindowTitle (QObject::tr ("Closing the program"));
+    auto v = new QVBoxLayout {d};
+    auto text = new QLabel {QObject::tr ("NBMODES closes at the end of the QSO with %1, at %2 at the latest.")
+                            .arg (calls.join (QStringLiteral (", ")), latest), d};
+    text->setTextFormat (Qt::PlainText);
+    text->setWordWrap (true);
+    text->setMinimumWidth (300);
+    auto stay = new QPushButton {QObject::tr ("Do not close"), d};
+    stay->setAutoDefault (false);
+    v->addWidget (text);
+    v->addWidget (stay, 0, Qt::AlignRight);
+    v->setSizeConstraint (QLayout::SetFixedSize);
+    QObject::connect (stay, &QPushButton::clicked, d, &QDialog::reject);
+    QObject::connect (d, &QDialog::rejected, d, [onCancel] {if (onCancel) onCancel ();});
+    d->show ();
+    return d;
   }
 }

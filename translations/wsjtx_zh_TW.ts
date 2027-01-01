@@ -3473,6 +3473,26 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>關閉的頻段會從頻段列、精簡列的頻段清單及 MSHV 排列中消失。其頻率仍保留在工作頻率清單中。與 檢視 › 模式與頻段按鈕 的選擇相同。</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound：多久後停止呼叫 Fox：</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Hound 開啟時，如果 Fox 沒有回應，從「啟用發送」算起，到此時間後停止發送。再按一次「啟用發送」可繼續呼叫。發送時間看門狗仍然有效。</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>無人操作時停止發送，等待時間:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>如果在這麼多分鐘內未在 NBMODES 上使用滑鼠或鍵盤，進行中的 QSO 會先完成（最多幾分鐘內），然後停止發送，直到您按下「啟用發送」。這同樣適用於 Multi Answer、獵取、Wait and Pounce 和自動 CQ。只計算 NBMODES 的視窗：在本機使用其他程式，或來自 JTAlert 和 GridTracker 的指令，均不計算。WSPR 和 FST4W 中不使用。Tx 看門狗照常運作（從不 = 關閉，預設）。</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>第二個 FSK441 解碼器（N），預設開啟。在 MSHV 之後於相同音訊上執行，只在 4 個音調上尋找 ping，以週期中最安靜一秒的雜訊為基準；寬頻脈衝會被捨棄。CPU：新電腦上每 30 秒週期約 20 ms，舊電腦上數倍。只由它找到的行標記為 (N)：會顯示，也會寫入日誌。只有當該行是 DX 發給您的完整訊息，而且兩個呼號都正確時，才會推進自動序列。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3924,6 +3944,30 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>DisplayText</name>
+    <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>可信度：確定。主解碼器完整讀出，未借助已知資訊。</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>可信度：良好。完整讀出，但僅由後期階段 (L) 讀出。</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>可信度：良好。借助已知資訊讀出 (a1, a2…)。</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>可信度：良好。由後期階段 (L) 借助已知資訊讀出 (a1, a2…)。</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>可信度：臨界 (?)。可能有誤：回覆前請核對。</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>可信度：臨界 (⚠)。可能有誤：回覆前請核對。</translation>
+    </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
@@ -7181,6 +7225,34 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR 解碼器無法運作</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>解碼器檔案遺失或遭封鎖：%1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES 會在每個週期重試。</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>發送已停止：按下「啟用發送」重新開始。</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR 解碼器已恢復運作。發送已停止：按下「啟用發送」重新開始。</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>已有 %1 分鐘未在 NBMODES 上使用滑鼠或鍵盤。按下「啟用發送」可重新發送。</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>按下「啟用發送」之前，發送保持關閉：先前因無人操作時間限制而停止</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>預約頻率 (MHz),都卜勒由 NBMODES 加上(例如 144.125):</translation>
@@ -11666,6 +11738,18 @@ Change CQ: None to another option.</source>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="154"/>
         <source>W&amp;&amp;P</source>
         <translation>W&amp;&amp;P</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>每個電台之後 Wait and Pounce 保持待命</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>完成 QSO 後，或電台不回應、正與他台通聯時，W&amp;P 等待下一個 CQ。跳過本波段已通聯的電台。無 QSO 的呼叫達到發射看門狗時間時停止。會發射。</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce 已關閉：%1 次呼叫沒有 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
@@ -20182,8 +20266,12 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>雙重接收(S = SDR,R = 電台):兩者都收到的行(S+R)、僅 SDR 收到的行(標記 « S»)與僅電台收到的行,以 15 分鐘為單位(00、15、30、45),在週期結束時統計。詳細日誌每個週期一行,每 15 分鐘一次摘要。</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>雙重接收(S = SDR,R = 電台):兩者都收到的行(S+R)、僅 SDR 收到的行(標記 «[S]»)與僅電台收到的行,以 15 分鐘為單位(00、15、30、45),在週期結束時統計。詳細日誌每個週期一行,每 15 分鐘一次摘要。</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>波段活動中的標記:«[S]» = 僅 SDR 聽到;若電台稍後找到同一行,則變為 «[S+R]»。以下情況電台的行沒有標記:電台行的標記已關閉;該週期尚未統計(«[R]» 約在三個週期後出現);SDR 未收到該週期至少 80% 的訊號;或因您正在發射而跳過了該週期。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20267,8 +20355,8 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>在同一頻率上雙重接收時,SDR 的行會進入波段活動並標記 « S»:沒有第二個 MS 顯示。</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>在同一頻率上雙重接收時,SDR 的行會進入波段活動並標記 «[S]»:沒有第二個 MS 顯示。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22657,6 +22745,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>其他作用中的警告：%1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>未開始發送</translation>
     </message>
@@ -23373,6 +23465,18 @@ Until the file is back, decoding does not start.</source>
         <translation>Q65 貝塞爾度量(窄訊號)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>保留最近 10 分鐘的音訊</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>重新解碼最近 10 分鐘</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>最近 10 分鐘的資料夾…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>過去幾天的設定…</translation>
     </message>
@@ -23740,6 +23844,154 @@ Until the file is back, decoding does not start.</source>
     <message>
         <source>1 day</source>
         <translation>1 天</translation>
+    </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>解碼器已停止：在它重新啟動之前，不解碼也不發射。日誌和電台繼續運作。</translation>
+    </message>
+    <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>只有 MSK144 繼續解碼和發射。</translation>
+    </message>
+    <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>在它重新啟動之前不發射，MSK144 除外。</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>解碼器已恢復運作。發送已停止：按下「啟用發送」重新開始。</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>電腦已達極限</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>即使解碼器已降到最低，%1 解碼仍然延遲（可用 %3 秒，用了 %2 秒）：您的回應可能會較晚發送。</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>請試用輕量 FT8 解碼器，並關閉不需要的程式。</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>請關閉不需要的程式。</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>已儲存 WAV 檔案的最大空間</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>無限制</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>已儲存的 WAV 檔案</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>已儲存的 WAV 檔案占用 %1 GB。從 %2 起，NBMODES 會刪除最舊的檔案，以維持在 %3 GB 以內。要全部保留請選：☰ › 檔案 › 儲存 › 已儲存 WAV 檔案的最大空間 › 無限制。</translation>
+    </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>自動上傳到 %1 已停止：%2。
+
+QSO 保留在佇列中，更正 eQSL 設定後或下次啟動時傳送。</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>上傳佇列中也已更正：%1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 個 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>已更正的 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>日誌中已更正：%1。
+
+重新傳送到 %2？
+
+如果錯誤版本已在網上，請先在網站上手動刪除：否則它會留在那裡，或者網站會把正確的當作重複。</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>其中一些 QSO 由 %1 完成，但目前設定的帳號屬於 %2。仍要傳送嗎？</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>啟用發送</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>流星散射：用其他模式重試未讀出的強 ping</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>預設關閉。沒有任何解碼器讀出的強 ping，會用其他流星散射模式（MSK144、FSK441、JTMS、ISCAT、JT6M）再試一次。只顯示含有兩個呼號，或 CQ 加一個呼號的行；它們絕不會推動序列</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>%1 的強 ping 以 %2 讀出：%3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 對這台電腦負擔過重（%2 ms 中占用 %1 ms）：F Tol 為 %3 Hz，請試試 %4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>FSK441 也使用 ZAP 和 NB2</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>預設關閉。開啟後，ZAP 和 NB2（若已開啟）也會在週期結束時和點按時淨化 FSK441 解碼器的音訊。</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>因沒有波段和頻率而略過：%1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>波段活動隔行底色</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>解碼文字大小：%1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>解碼文字大小恢復為設定中的值</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>偶數 %1 · 奇數 %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>到目前為止為求平均而累加的 Q65 週期數，偶數和奇數序列。「清除平均」會從零重新開始。</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>與 %1 的共同月亮時窗將在 %2 分鐘後結束。</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>NBMODES-IC8TEM %1 新功能</translation>
     </message>
 </context>
 <context>
@@ -24822,6 +25074,14 @@ Until the file is back, decoding does not start.</source>
         <source>Meteor trail</source>
         <translation>流星餘跡</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>高對比，黑色</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>高對比，白色</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>
@@ -25404,6 +25664,30 @@ Until the file is back, decoding does not start.</source>
     <message>
         <source>in my list: %1</source>
         <translation>在我的清單中:%1</translation>
+    </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>正在與 %1 進行 QSO。</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>正在發送。</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>QSO 結束後關閉</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>停止發送</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>與 %1 的 QSO 結束後 NBMODES 將關閉,最遲 %2。</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>不關閉</translation>
     </message>
 </context>
 <context>
@@ -30871,6 +31155,16 @@ The damaged file is kept as:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>名稱不可包含 \ / , : * ? &quot; &lt; &gt; |，也不可以句點結尾。</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>最後一份完好的副本也無法使用：NBMODES 已自動還原 %1 的設定。請檢查電台和音訊設定；此後所做的變更已缺失。
+
+損壞的檔案保存為：
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -31130,6 +31424,10 @@ The damaged file is kept as:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>保留微弱未確認的 AP 解碼</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>沒有最近的 PSKReporter 清單時，發給你的被保留的解碼會立即以灰色顯示並帶有 [?] 標記：不自動回應，也不提醒。</translation>
     </message>
 </context>
 <context>
@@ -31397,6 +31695,41 @@ The damaged file is kept as:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
         <translation>E-mail</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH 存取…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>HamQTH.com(免費)的使用者名稱與密碼,在未設定 QRZ.com 時使用</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH 存取</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>姓名、地址與網格來自 HamQTH.com(免費帳號),在未設定 QRZ.com 時使用。密碼保存在系統鑰匙圈中,絕不寫入設定檔。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>您在 HamQTH 的使用者名稱</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH 密碼</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>使用者留空並儲存:移除 HamQTH 存取。</translation>
     </message>
 </context>
 <context>
@@ -32837,6 +33170,10 @@ PTT 透過 CAT。</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>如果權杖或金鑰遺失，請在 clublog.org 建立新權杖並填入 «Club Log 權杖…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL 拒絕登入（%1）。請在 設定、進階、eQSL.cc 中檢查使用者、密碼和 QTH 名稱</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -33314,6 +33651,58 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>留空:%1(網格跨越多個州),%2(沒有網格定位)。</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>未傳送的 QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>未傳送（%1）</translation>
+    </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>各波段的美國州…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>各波段的美國州</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>已通聯：%1 / 50 · 已確認：%2 / 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>C</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>W</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>已確認（LoTW 或卡片）</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>已通聯，尚未確認</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>已通聯 / 已確認</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>W = 已通聯，C = 已由 LoTW 或卡片確認。DC 計入馬里蘭州，與 ARRL 的 WAS 獎狀規則相同。</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>與美國電台的 QSO 中，無法確定所在州的有：%1。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33533,6 +33922,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>未解鎖時適用 LZ2HV 的限制: 在 HF 子波段、Q65 和歐洲 VHF 只有 1 個時槽, 且只用標準協定。開啟「週三 FT8 活動」時: 1 個時槽且無 SMSG。使用多個時槽 (FT8) 時, 功率由各時槽分攤, 如同 Fox。</translation>
+    </message>
+    <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>FT4 也可使用多個發射時隙（限制與 FT8 相同，間隔 100 Hz，無 SMSG）</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
@@ -34346,6 +34739,30 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>最近 %1 個沒有任何解碼器讀出的 ping 及其音訊：選擇一個，即可用目前的模式和設定重新讀取。結果會顯示在波段活動和這裡；它絕不會推動序列。</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>未讀出：%1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>什麼也沒讀出</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441：解碼所需的 ping 高於雜訊的最小強度（MSHV 的 «S dB»：MSHV 使用 +1 dB，NBMODES 使用 -1 dB）。弱 ping 時調低（最低 -2 dB）：可解碼更多 ping，但錯誤的行也會增加（以灰色並附 ? 或 ⚠ 顯示，不會驅動自動序列）。若雜訊產生太多行則調高。自動（低於 -2 dB）：雜訊平穩時為 -1 dB，在雜訊忽高忽低的週期中會自行升高</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>第二個 FSK441 解碼器（N），預設開啟。在 MSHV 之後於相同音訊上執行，只在 4 個音調上尋找 ping，以週期中最安靜一秒的雜訊為基準；寬頻脈衝會被捨棄。CPU：新電腦上每 30 秒週期約 20 ms，舊電腦上數倍。只由它找到的行標記為 (N)：會顯示，也會寫入日誌。只有當該行是 DX 發給您的完整訊息，而且兩個呼號都正確時，才會推進自動序列。</translation>
     </message>
 </context>
 <context>
@@ -36029,6 +36446,42 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1（NBMODES 一律以 %2 Hz 啟動 MSK144）</translation>
     </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>將配置檔匯入為設定檔…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>按「將配置檔匯入為設定檔…」進行選擇</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>將 WSJT-X 配置檔匯入為完整的設定檔</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>勾選您想要的配置檔：每一個都會成為 NBMODES 的一個完整設定檔，擁有自己的電台、音訊、呼號、UDP、模式和頻率。顏色、過濾器和其他所有內容都從目前使用的設定檔複製，目前的設定檔不會改變。</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>配置檔</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>WSJT-X 正在使用</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>建立設定檔</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>新的設定檔：%1。
+
+請在設定檔選單（☰ › 設定檔）中選擇。第一次使用時，請先在設定中檢查電台和 PTT，然後再發送。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -36557,6 +37010,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>VHF and up, with transverter</source>
         <translation>VHF 及以上，使用轉頻器</translation>
+    </message>
+    <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>正在發射：發射結束後變更會自動生效</translation>
     </message>
     <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
@@ -39862,8 +40319,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>啟動時刪除儲存資料夾中所有超過 30 天的檔案,不只是錄音。</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>儲存的 WAV 檔案在幾天後刪除。「永久」會保留,除非勾選了 30 天項目。</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>儲存的 WAV 檔案在多少天後刪除。選擇「永久」時，只有最大空間和 30 天選項會刪除它們。</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -41466,6 +41923,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>僅 Q65:讀出更多都卜勒展寬較小且事先不知道呼號的微弱訊號,並標上 (B)。會稍微多用一些 CPU。</translation>
     </message>
     <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>磁碟上只保留最近 10 分鐘在目前波段和模式下接收的音訊：約 15 MB。</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>關閉發射，在瀑布圖和解碼器中重新讀取最近 10 分鐘的音訊，然後恢復接收。</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>開啟最近 10 分鐘 WAV 檔案所在的資料夾，以便重新收聽。</translation>
+    </message>
+    <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>還原到最近 7 天中某一天的設定。</translation>
     </message>
@@ -41536,6 +42005,30 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>依網格定位和 CALL3,為沒有州的 QSO 寫入美國州。會先詢問。</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>當已儲存的 WAV 檔案占用超過此空間時，會刪除最舊的檔案。您自己命名的檔案絕不會被更動。</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>被 QRZ、Club Log、eQSL 或 LoTW 拒絕的 QSO 及原因。您可以重新傳送。</translation>
+    </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>用其他流星散射模式再試一次未讀出的強 ping。</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>在解碼 FSK441 之前也使用 ZAP 和 NB2。</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>每隔一行使用略有不同的背景，方便眼睛跟隨較長的行。解碼的顏色仍顯示在上面。</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>在解碼上按住 Ctrl 並轉動滑鼠滾輪，可放大或縮小文字；此項目會恢復為設定中選擇的大小。</translation>
     </message>
 </context>
 <context>
@@ -43268,44 +43761,44 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>衛星：QO-100 現在和其他波段一樣，電台支援時可全雙工。新增具自動都卜勒的 FT4 RS-44 波段（CE3SX）。</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144：WSJT-X 和 MSHV 的解碼器現在對每個 ping 一起工作，並借助兩個已知的呼號。</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>兩種設定檔：和以前一樣的輕量型，以及連電台、音訊和所有設定一起切換的完整型（IZ5MMT、IU1MJS、IT9RWB）。</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 和 FT4：能解出更多弱訊號。臨界的行顯示為灰色並附「?」，不會觸發自動回覆。FT8 的 dB 報告現在與 WSJT-X 一致。</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>FT8 中隨時換台：您一點下去立刻上空中，不受 4.5 秒限制。開啟 Multi Answer 時，您點選的電台優先（IU1DOF）。</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>Windows 上的 PTT 守護：若 NBMODES 在發送時當掉，一個獨立的小程式會讓電台回到接收狀態。</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>日誌：Multi Answer 的 QSO 可以不經「記錄通聯」視窗直接儲存，也能存到獨立的 ADIF 檔（DK5EW）。NBMODES 可讀取其他程式的日誌，以得知您已通聯過誰（IW1DQS）。</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>若在您設定的分鐘數內沒有人操作電腦，發送可以自動停止（預設關閉）。Multi Answer 在啟動時一律關閉。</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>電台或音訊沒有回應：監聽照樣開啟，音效卡自行重啟，提示在每種檢視中都看得到（IK0NHT）。</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>若解碼器無法重新啟動，NBMODES 會保持開啟，停止發送並再次嘗試。在 MSK144 中可以繼續發送。</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>每種檢視中：清除 DX 按鈕、略過的 Tx1 維持略過、瀑布圖的接收與發送線依您喜好（CE3SX）。F1 開啟可搜尋內文的 NBMODES 手冊。</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>選單始終可見（IK0NHT）。日誌中已有的電台，在每則訊息中都加刪除線（IZ8EDJ）。</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>MAP65 與 QMAP 也支援 SDRplay、ExtIO 和 IC-7610。Q65：修正 dB 訊號報告，並可同時在多個窄視窗中接收（DK5EW）。</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>只要有人在呼叫您，「正在呼叫您」的提示就一直留在螢幕上（IZ0BTV）。新增兩個高對比主題。按住 Ctrl 並轉動滑鼠滾輪可改變解碼文字的大小。</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac：已修正我們找到的 NBMODES 自行關閉的原因（DV6YDG、IK0LYL）。若仍發生，請把 macOS 報告寄給我們。</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL、QRZ 和 Club Log：沒有網路時，QSO 會先等待，之後自動傳送。日誌視窗中的「未傳送」會列出還缺哪些以及原因。</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>更輕巧：MSHV 解碼器在解碼結果相同下少用約 30% 的 CPU，Decodium 只在需要時啟動。</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>已儲存的 WAV 檔：最多 5 GB，或您選擇的大小。第一次會在刪除任何檔案的三天前提醒您。</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>儲存的 WAV 檔現在會在 7 天後真正刪除。要保留請選：☰ › 檔案 › 儲存 › 保留已儲存的 WAV 檔 › 永久。</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>在 QSO 進行中關閉 NBMODES：可以選擇「QSO 結束後關閉」。</translation>
     </message>
 </context>
 <context>
@@ -43724,6 +44217,49 @@ NBMODES 現在會關閉:重新開啟後即可看到這些設定。目前的設�
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>用過的與最愛的接收機</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>未傳送的 QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>服務</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>原因</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>重新傳送</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>從清單中移除</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>遭各服務拒絕或被 TQSL 略過。在您按下«重新傳送»之前不會傳送任何內容；QSO 被接受後會從清單中移除。</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>自動上傳已關閉，請先開啟：%1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>從此清單中移除 %1 個 QSO？它們仍保留在日誌中。</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>已被 TQSL 略過：已傳送過，或超出憑證日期範圍</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>正在佇列中等待</translation>
     </message>
 </context>
 </TS>

@@ -10,6 +10,9 @@
 #include <QHash>
 #include <QString>
 #include <QtGlobal>
+#include <algorithm>
+#include <cmath>
+#include <vector>
 
 namespace nbm
 {
@@ -90,6 +93,31 @@ namespace nbm
     // di serie in NBMODES (IC8TEM: «bassa fissa»): vedi la misura in test_nbm_fsk441_resto
     int const kThresholdDefault = -1;
     inline int clampThreshold (int db) {return db < kThresholdMin ? kThresholdMin : db > kThresholdMax ? kThresholdMax : db;}
+    // --- IC8TEM-Claude (30/12, voce 906, IC8TEM: soglia «Auto» secondo il rumore, spenta di serie) ---
+    // Il decoder misura i ping sopra la mediana del periodo: se il rumore «respira» (QSB del rumore, disturbi larghi, AGC) i suoi
+    // stessi rigonfiamenti superano la soglia e danno righe false. Auto misura quanto respira e alza la soglia di quanto
+    // serve; col rumore normale resta quella di serie, quindi i ping deboli non si perdono.
+    int const kThresholdAuto = kThresholdMin - 1;   // valore della casella, sotto il minimo: «Auto»
+    inline int savedThreshold (int db) {return db == kThresholdAuto ? kThresholdAuto : clampThreshold (db);}
+    // dB fra la mediana e il 16% piu' basso della potenza a passi di 20 ms: la parte bassa, che i ping non toccano
+    template <typename T> double noiseSpreadDb (T const * x, int n, int fs)
+    {
+      int const step = fs / 50, nb = step > 0 ? n / step : 0;
+      if (!x || nb < 50) return 0;
+      std::vector<double> p (nb), s (nb);
+      for (int b = 0; b < nb; ++b)
+        for (int i = 0; i < step; ++i) p[b] += double (x[b * step + i]) * x[b * step + i];
+      for (int b = 0; b < nb; ++b) s[b] = 0.25 * p[std::max (0, b - 1)] + 0.5 * p[b] + 0.25 * p[std::min (nb - 1, b + 1)];
+      std::sort (s.begin (), s.end ());
+      double const lo = s[nb * 16 / 100], mid = s[nb / 2];
+      return lo > 0 ? 10 * std::log10 (mid / lo) : 0;
+    }
+    double const kSpreadQuiet = 0.5;    // rumore di una radio in SSB che non respira (banco: 0,33-0,41)
+    double const kSpreadGain = 2.8;     // dB di soglia per ogni dB di respiro in piu' (banco della voce 906)
+    inline int autoThreshold (double spreadDb)
+    {
+      return clampThreshold (kThresholdDefault + int (std::lround (kSpreadGain * std::max (0.0, spreadDb - kSpreadQuiet))));
+    }
     // tolleranza in frequenza passata insieme alla soglia: la massima di MSHV per FSK441 (memoria: F Tol sempre al massimo)
     int const kDfTolMax = 400;
 

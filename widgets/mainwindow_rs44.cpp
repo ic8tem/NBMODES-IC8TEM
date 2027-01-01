@@ -320,7 +320,7 @@ bool MainWindow::nbmRs44TxOk ()
   double const xit = double (m_operatingFrequency.audioOffset ());
   double const low = qMax (room.low, 100.0 + xit - least);   // l'onda corretta non deve scendere sotto i 100 Hz di audio
   QVector<double> audio;
-  if (ft8 && !m_tune && nbmMaSlotsEffective () > 1)
+  if ((ft8 || ft4) && !m_tune && nbmMaSlotsEffective () > 1)
     for (auto const& m : m_nbmMaTxMsgs) audio << m.second + xit;
   if (audio.isEmpty ()) audio << double (ui->TxFreqSpinBox->value ());
   for (double const a : audio)
@@ -446,6 +446,7 @@ void MainWindow::nbmRs44OpenDialog ()
   table->setHorizontalHeaderLabels ({tr ("Start (UTC)"), tr ("End"), tr ("Max elevation"), tr ("Azimuth")});
   table->verticalHeader ()->hide ();
   table->horizontalHeader ()->setSectionResizeMode (QHeaderView::Stretch);
+  table->horizontalHeader ()->setSectionResizeMode (2, QHeaderView::ResizeToContents);   // «Elevazione massima» era tagliata
   table->setEditTriggers (QAbstractItemView::NoEditTriggers);
   table->setSelectionMode (QAbstractItemView::NoSelection);
   table->setFocusPolicy (Qt::NoFocus);

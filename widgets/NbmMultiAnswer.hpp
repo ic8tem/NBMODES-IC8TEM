@@ -15,6 +15,7 @@ namespace nbm
   struct MultiAnswerSettings
   {
     int maxSlots {1};              // 1-5; con piu' di 1 servono lo sblocco o le bande dove LZ2HV lo consente
+    bool ft4Slots {false};         // voce 860: slot simultanei anche in FT4 (stessi limiti)
     bool smsg {true};              // messaggio composto (RR73 + rapporto), come il Fox
     bool standardProtocol {true};
     int order {0};                 // 0 novita' poi il piu' lontano, 1 il piu' forte, 2 in ordine di arrivo

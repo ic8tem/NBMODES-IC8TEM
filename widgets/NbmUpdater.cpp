@@ -338,25 +338,11 @@ namespace nbm
 #endif
   }
 
-  void Updater::setChannel (QString const& c)
-  {
-    Q_UNUSED (c);   // voce 454: canale fisso; la chiave salvata resta com'e' ma non si legge piu'
-    Q_EMIT stateChanged ();
-  }
-
   // IC8TEM-Claude (16/12, voce 454, IC8TEM: «iz7auh mi ha mostrato finestra di token: serve?» — NO): il token serviva
   // solo per vedere le bozze di collaudo, che non ci sono piu' (13/12). Chiedeva il permesso di scrittura sul
   // repository e stava nel portachiavi, leggibile da ogni programma dello stesso utente: un malware avrebbe potuto
   // pubblicare una release falsa. Un token scaduto, poi, faceva fallire anche il controllo delle release pubbliche.
   QString Updater::token () const {return {};}
-
-  bool Updater::setToken (QString const& t)
-  {
-    if (!t.trimmed ().isEmpty ())
-      LOG_INFO ("AGGIORNAMENTO: token GitHub scritto nella finestra e non salvato (voce 454: non serve piu')");
-    forgetLegacyToken ();
-    return true;
-  }
 
   void Updater::forgetLegacyToken ()
   {

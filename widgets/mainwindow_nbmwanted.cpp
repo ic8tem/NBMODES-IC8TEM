@@ -62,8 +62,7 @@ void MainWindow::nbmWantedToRight (nbm::WantedCopy c, DecodedText const& shown, 
   nbmRightBandSeparator (false);
   ui->decodedTextBrowser2->displayDecodedText (shown, m_config.my_callsign (), m_mode, m_config.DXCC (), m_logBook, nominalRxBand (),
                                                m_config.ppfx (), false, false, 0.0, false, -99, "", true, classification);
-  bool wantedSound {false}, dxSound {false};   // buttati: gli avvisi li da' la riga di sinistra
-  applyHighlighting (logic, ui->decodedTextBrowser2, false, wantedSound, dxSound, classification);
+  applyHighlighting (logic, ui->decodedTextBrowser2, false, classification);
 }
 
 void MainWindow::nbmWantedComplete ()
@@ -209,7 +208,7 @@ void MainWindow::nbmWantedComplete ()
   statusBar ()->showMessage (tr ("Wanted auto-call: calling %1").arg (st.target), 5000);
 }
 
-// IC8TEM-Claude (9/12, voce 6): prova a vista senza schermo, sul modello di NBM_LOGWIN_TIP (voce 56).
+// IC8TEM-Claude (9/12, voce 6): prova a vista senza schermo.
 // Solo con --test-mode e NBM_TEST_GUI=1; NBM_WANTED_TEST=<prefisso> (NBM_WANTED_CALL=<nominativo>, predefinito
 // K1ABC). Mette il nominativo nei Ricercati solo in memoria, apre la finestra Ricercati con la casella accesa
 // (foto <prefisso>-finestra.png, poi Annulla: niente salvato), finge un CQ del Ricercato con Abilita TX acceso e

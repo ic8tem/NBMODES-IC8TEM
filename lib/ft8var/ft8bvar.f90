@@ -5,8 +5,9 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
      nmycsignal,npass,i3bit,lft8s,lmycallstd,lhiscallstd,levenint,loddint,lft8sd, &
      i3,n3,nft8rxfsens,ncount,msgsrcvd,lrepliedother,lhashmsg,lqsothread,         &
      lft8lowth,lhighsens,tmpcqsig,tmpmycsig,tmpqsosig,lnohiscall,               &
-     lnomycall,lnohisgrid,qual,iaptype2,progress_generation,knowledge,evidence)
+     lnomycall,lnohisgrid,qual,iaptype2,progress_generation,knowledge,evidence,xsnrw)
 
+  use nbm_ft8_snr, only : nbm_snr_wsjtx
   use packjt77, only : pack77_state,unpack77_configured_for_state,unpack77_options
   use ft8_codec_context, only: get_ft8_codec_state
   use ft8var_codec_context, only: ft8sd1var,ft8sdvar,ft8svar,ft8mfcqvar,tonesdvar, &
@@ -58,6 +59,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
   real :: bit_maxone(0:8),bit_maxzero(0:8)
   logical :: finite_scores
   real llra(174),llrb(174),llrc(174),llrd(174),llrz(174)
+  real, optional, intent(out) :: xsnrw
   real qual !ft8md  
   integer*1 message77(77),apmask(174),cw(174),nsmax(8)
   integer itone(79),ip(1),ka(1),nqsoend(3)
@@ -207,7 +209,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 !  5      AA1AA BB1BB 73
 !  6      CQ BB1BB PL35
 
-  if(nqso.eq.4) cd1=cd0
+  if(nqso.gt.1) cd1=cd0                   ! voce 895: serve anche al dB delle letture con cd2 e cd3
   do iqso=1,nqso
      lapcqonly=.false.
      if(iqso.gt.1 .and. iqso.lt.4 .and. nqso.eq.4) cycle
@@ -2519,6 +2521,14 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
         if(xsnr.gt.49.0) xsnr=49.0
      endif
      xsnrs=xsnr
+     if(present(xsnrw)) then                 ! voce 895: solo il numero mostrato
+        if(iqso.eq.2 .or. iqso.eq.3) then    ! cd2 e cd3 sono medie di due campioni, coi toni alti piu' deboli: si usa il segnale intero
+           call twkfreq1var(cd1,-800,3199,4000,fs2,a,cd2)
+           xsnrw=nbm_snr_wsjtx(cd2,ibest,itone,f1,xsnr)
+        else
+           xsnrw=nbm_snr_wsjtx(cd0,ibest,itone,f1,xsnr)
+        endif
+     endif
      if(xsnr .lt. -17.0) then
         if(xsnr.lt.-22.5 .and. xsnr.gt.-23.5) xsnr=-22.5 ! safe division and better accuracy
         xsnr=xsnr-(1.0+1.4/(23.0+xsnr))**2+1.2

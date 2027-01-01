@@ -3472,6 +3472,26 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Kapatılan bantlar Bant şeridinden, kompakt şeridin bant listesinden ve MSHV düzeninden kaybolur. Frekansları çalışma frekansları listesinde kalır. Görünüm › Mod ve bant düğmeleri ile aynı seçimdir.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: Fox&apos;u çağırmayı şu süreden sonra bırak:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Hound açıkken Fox yanıt vermezse TX, «TX Etkinleştir» düğmesinden itibaren sayılan bu süre sonunda durur. Çağırmaya devam etmek için «TX Etkinleştir» düğmesine yeniden basın. TX bekçi zamanlayıcısı yine geçerlidir.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Operatör yokken Tx&apos;i şu süreden sonra durdur:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>NBMODES üzerinde bu kadar dakika fare veya klavye kullanılmazsa, süren QSO tamamlanır (en fazla birkaç dakika içinde), ardından TX Etkinleştir&apos;e basana kadar gönderme durur. Multi Answer, Av, Wait and Pounce ve otomatik CQ için de geçerlidir. Yalnızca NBMODES pencereleri sayılır: bu bilgisayarda başka programlar kullanmak veya JTAlert ve GridTracker&apos;dan gelen komutlar sayılmaz. WSPR ve FST4W&apos;de kullanılmaz. Tx bekçi zamanlayıcısı eskisi gibi çalışır (asla = kapalı, varsayılan).</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>İkinci FSK441 çözücüsü (N), varsayılan olarak açık. Aynı ses üzerinde MSHV&apos;den sonra çalışır ve periyodun en sessiz saniyesinin gürültüsüyle yalnızca 4 tonda ping arar; geniş bant tıklamalar atılır. CPU: yeni bir PC&apos;de 30 s&apos;lik periyot başına yaklaşık 20 ms, eski bir PC&apos;de birkaç kat fazla. Yalnızca onun bulduğu satırlar (N) ile işaretlenir: gösterilir ve loglanır. Otomatik sırayı ancak satır DX&apos;ten size gelen tam bir mesajsa ve iki çağrı işareti de doğruysa ilerletirler.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3949,6 +3969,30 @@ Hata: %2 - %3</translation>
 </context>
 <context>
     <name>DisplayText</name>
+    <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Güvenilirlik: kesin. Ana kod çözücü yardım almadan tamamını okudu.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Güvenilirlik: iyi. Tamamı okundu, ancak yalnızca geç aşamada (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Güvenilirlik: iyi. Önceden bilinenlerin yardımıyla okundu (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Güvenilirlik: iyi. Geç aşamada (L), önceden bilinenlerin yardımıyla okundu (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Güvenilirlik: sınırda (?). Yanlış olabilir: yanıtlamadan önce kontrol edin.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Güvenilirlik: sınırda (⚠). Yanlış olabilir: yanıtlamadan önce kontrol edin.</translation>
+    </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
@@ -7244,6 +7288,34 @@ Hata: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR çözücüsü çalışmıyor</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Bir çözücü dosyası eksik veya engellenmiş: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES her periyotta yeniden dener.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Gönderme durduruldu: yeniden başlatmak için TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR çözücüsü yeniden çalışıyor. Gönderme durduruldu: yeniden başlatmak için TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>NBMODES üzerinde %1 dakikadır fare veya klavye kullanılmadı. Yeniden göndermek için TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX Etkinleştir&apos;e basana kadar TX kapalı kalır: operatörsüz süre sınırı durdurmuştu</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Sked frekansı MHz olarak, Doppler&apos;i NBMODES ekler (örn. 144.125):</translation>
@@ -11291,6 +11363,18 @@ CQ: None ayarını başka bir seçenekle değiştirin.</translation>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="154"/>
         <source>W&amp;&amp;P</source>
         <translation>W&amp;&amp;P</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce her istasyondan sonra kurulu kalır</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Bir QSO&apos;dan sonra ya da istasyon yanıt vermez veya başkasıyla çalışırsa W&amp;P sonraki CQ&apos;yu bekler. Bantta daha önce çalışılan istasyonlar atlanır. QSO&apos;suz çağrılar Tx watchdog süresini doldurunca durur. Gönderim yapar.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce kapandı: QSO olmadan %1 çağrı</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
@@ -19544,8 +19628,12 @@ Serbest split: telsize TX frekansı gönderilmez, onu elle ayarlayın (telsiz ka
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Çift dinleme (S = SDR, R = telsiz): ikisinin de duyduğu satırlar (S+R), yalnızca SDR'nin duyduğu (« S» ile işaretli) ve yalnızca telsizin duyduğu, 15 dakikalık bloklarda (00, 15, 30, 45), periyot bitince sayılır. Ayrıntılı logda periyot başına bir satır ve her 15 dakikada bir özet bulunur.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Çift dinleme (S = SDR, R = telsiz): ikisinin de duyduğu satırlar (S+R), yalnızca SDR'nin duyduğu («[S]» ile işaretli) ve yalnızca telsizin duyduğu, 15 dakikalık bloklarda (00, 15, 30, 45), periyot bitince sayılır. Ayrıntılı logda periyot başına bir satır ve her 15 dakikada bir özet bulunur.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Bant Etkinliği işaretleri: «[S]» = yalnızca SDR duydu; telsiz aynı satırı daha sonra bulursa «[S+R]» olur. Telsiz satırlarının işaretleri kapalıyken, periyot henüz sayılmamışken («[R]» yaklaşık üç periyot sonra gelir), SDR o periyodun en az %80’ini almamışken veya gönderme yaptığınız için periyot atlanmışken telsiz satırında işaret olmaz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -19629,8 +19717,8 @@ Serbest split: telsize TX frekansı gönderilmez, onu elle ayarlayın (telsiz ka
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Aynı frekansta çift dinlemeyle SDR satırları « S» işaretiyle Bant Aktivitesi'ne gider: ikinci bir MS ekranı yoktur.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Aynı frekansta çift dinlemeyle SDR satırları «[S]» işaretiyle Bant Aktivitesi'ne gider: ikinci bir MS ekranı yoktur.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22019,6 +22107,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>Diğer etkin uyarılar: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Gönderim başlatılmadı</translation>
     </message>
@@ -22735,6 +22827,18 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <translation>Q65, Bessel ölçütü (dar sinyaller)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Son 10 dakikanın sesini sakla</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Son 10 dakikayı yeniden çöz</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Son 10 dakikanın klasörü…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>Geçmiş günlerin ayarları…</translation>
     </message>
@@ -23102,6 +23206,154 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
     <message>
         <source>1 day</source>
         <translation>1 gün</translation>
+    </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Kod çözücü durdu: yeniden başlayana kadar kod çözme ve gönderme yok. Kayıt defteri ve telsiz çalışmaya devam ediyor.</translation>
+    </message>
+    <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Yalnızca MSK144 kod çözmeye ve göndermeye devam eder.</translation>
+    </message>
+    <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Yeniden başlayana kadar gönderme yok, MSK144 hariç.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Kod çözücü yeniden çalışıyor. Gönderme durduruldu: yeniden başlatmak için TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>Bilgisayar sınırda</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Kod çözücü en düşük düzeydeyken bile %1 kod çözme gecikiyor (kullanılabilir %3 sn içinde %2 sn): yanıtlarınız geç gidebilir.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Hafif FT8 kod çözücüyü deneyin ve gerekmeyen programları kapatın.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Gerekmeyen programları kapatın.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Kaydedilen WAV dosyaları için en fazla alan</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Sınırsız</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Kaydedilen WAV dosyaları</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Kaydedilen WAV dosyaları %1 GB yer kaplıyor. %2 tarihinden itibaren NBMODES, %3 GB içinde kalmak için en eskileri silecek. Hepsini tutmak için: ☰ › Dosya › Kaydet › Kaydedilen WAV dosyaları için en fazla alan › Sınırsız.</translation>
+    </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>%1 için otomatik yükleme durdu: %2.
+
+QSO&apos;lar kuyrukta kalır; eQSL ayarlarını düzeltince veya bir sonraki açılışta gönderilir.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Yükleme kuyruğunda da düzeltildi: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Düzeltilen QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Kayıtta düzeltildi: %1.
+
+%2 hedefine yeniden gönderilsin mi?
+
+Yanlış sürüm zaten çevrimiçiyse önce sitede elle silin: yoksa orada kalır veya site doğru olanı yinelenen sayar.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Bu QSO&apos;ların bazıları %1 tarafından yapıldı, ancak şu anda ayarlı hesaplar %2 hesapları. Yine de gönderilsin mi?</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>TX Etkinleştir</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteor scatter: okunamayan güçlü pingleri diğer modlarda dene</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>Varsayılan olarak kapalı. Hiçbir kod çözücünün okuyamadığı güçlü bir ping, diğer meteor scatter modlarında (MSK144, FSK441, JTMS, ISCAT, JT6M) yeniden denenir. Yalnızca iki çağrı işareti ya da CQ ve bir çağrı işareti içeren satırlar gösterilir; bunlar sırayı asla ilerletmez</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>%1 saatindeki güçlü ping %2 ile okundu: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 bu PC için ağır (%2 ms içinde %1 ms): F Tol %3 Hz, %4 Hz deneyin</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP ve NB2 FSK441&apos;de de</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>Varsayılan olarak kapalı. Açıkken ZAP ve NB2 (açıklarsa) periyot sonunda ve tıklamada FSK441 kod çözücülerinin sesini de temizler.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>bant ve frekans olmadığı için atlandı: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Bant Aktivitesi&apos;nde satırlar dönüşümlü gölgeli</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>Çözümlerin yazı boyutu: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>Çözümlerin yazı boyutu Ayarlar&apos;daki gibi</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>çift %1 · tek %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>Ortalama için şimdiye kadar toplanan Q65 periyotları, çift ve tek sıra. «Ort. Temizle» sıfırdan yeniden başlatır.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>%1 ile ortak Ay penceresi %2 dk sonra bitiyor.</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>NBMODES-IC8TEM %1 sürümündeki yenilikler</translation>
     </message>
 </context>
 <context>
@@ -24185,6 +24437,14 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>Meteor trail</source>
         <translation>Meteor izi</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Yüksek karşıtlık, siyah</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Yüksek karşıtlık, beyaz</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>
@@ -24769,6 +25029,30 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
     <message>
         <source>in my list: %1</source>
         <translation>listemde: %1</translation>
+    </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>%1 ile QSO sürüyor.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Gönderim sürüyor.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>QSO bitince kapat</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>TX&apos;i durdur</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES, %1 ile QSO bitince, en geç %2 itibarıyla kapanır.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Kapatma</translation>
     </message>
 </context>
 <context>
@@ -30120,6 +30404,16 @@ Bozuk dosya şu adla saklandı:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Ad \ / , : * ? &quot; &lt; &gt; | içeremez ve nokta ile bitemez.</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Son sağlam kopya da kullanılamadı: NBMODES %1 tarihli ayarları kendiliğinden geri koydu. Telsiz ve ses ayarlarını denetleyin; o zamandan beri yapılan değişiklikler eksik.
+
+Bozuk dosya şu adla saklandı:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -30379,6 +30673,10 @@ Bozuk dosya şu adla saklandı:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Zayıf onaylanmamış AP çözümlerini beklet</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Güncel bir PSKReporter listesi yoksa size gönderilen bekletilmiş çözümleme hemen gri renkte [?] işaretiyle gösterilir: otomatik yanıt ve uyarı yoktur.</translation>
     </message>
 </context>
 <context>
@@ -30646,6 +30944,41 @@ Bozuk dosya şu adla saklandı:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
         <translation>E-posta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH erişimi…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>HamQTH.com kullanıcı adı ve parolası (ücretsiz), QRZ.com yapılandırılmamışken kullanılır</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH erişimi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Ad, adres ve lokatör HamQTH.com'dan (ücretsiz hesap) gelir, QRZ.com yapılandırılmamışken kullanılır. Parola sistem anahtarlığında tutulur, asla ayar dosyasında değil.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>HamQTH'teki kullanıcı adınız</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH parolası</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Boş kullanıcı ve Kaydet: HamQTH erişimi kaldırılır.</translation>
     </message>
 </context>
 <context>
@@ -32086,6 +32419,10 @@ PTT, CAT üzerinden yapılır.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Belirteci veya anahtarı kaybettiyseniz clublog.org üzerinde yeni bir belirteç oluşturup «Club Log belirteci…» içine yazın</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL oturum açmayı reddetti (%1). Ayarlar, Gelişmiş, eQSL.cc içinde kullanıcı, parola ve QTH adını denetleyin</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32563,6 +32900,58 @@ Kayıtta zaten bulunan eyaletler değişmez. Kaydın bir kopyası saklanır.</tr
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Boş bırakılan: %1 (birden çok eyalette kalan kare), %2 (lokatör yok).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Gönderilmeyen QSO&apos;lar…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Gönderilmeyen (%1)</translation>
+    </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>Bantlara göre ABD eyaletleri…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>Bantlara göre ABD eyaletleri</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>Çalışılan: %1 / 50 · onaylanan: %2 / 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tümü</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>O</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>Ç</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>Onaylandı (LoTW veya kart)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>Çalışıldı, henüz onaylanmadı</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>Çalışılan / onaylanan</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>Ç = çalışıldı, O = LoTW veya kart ile onaylandı. DC, ARRL&apos;nin WAS ödülünde olduğu gibi Maryland sayılır.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>ABD istasyonlarıyla yapılan, eyaleti kesin olmayan QSO&apos;lar: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -32782,6 +33171,10 @@ Kayıtta zaten bulunan eyaletler değişmez. Kaydın bir kopyası saklanır.</tr
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>Kilit açılmazsa LZ2HV&apos;nin sınırları geçerlidir: HF alt bantlarında, Q65&apos;te ve VHF Avrupa&apos;da yalnızca 1 slot ve yalnızca standart protokol. «FT8 Activity» açıkken: 1 slot ve SMSG yok. Daha fazla slotla (FT8) güç, Fox&apos;ta olduğu gibi slotlar arasında paylaştırılır.</translation>
+    </message>
+    <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>FT4&apos;te de birden çok TX yuvası (FT8 ile aynı sınırlar, 100 Hz aralıklı, SMSG yok)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
@@ -33595,6 +33988,30 @@ Ayrı: yalnızca kendi ADIF dosyasına gider, her Multi Answer oturumu için bir
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>Hiçbir kod çözücünün okuyamadığı son %1 ping, sesleriyle birlikte: birini seçin, şimdiki mod ve ayarlarla yeniden okunsun. Sonuç Bant Aktivitesi&apos;nde ve burada görünür; sırayı asla ilerletmez.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>Okunmayan: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>hiçbir şey okunamadı</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Otomatik</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: kod çözme için ping&apos;in gürültü üzerindeki asgari gücü (MSHV «S dB»: MSHV +1 dB, NBMODES -1 dB kullanır). Zayıf pingler için düşürün (-2 dB&apos;e kadar): daha çok ping çözülür, ama daha çok yanlış satır da çıkar (? veya ⚠ ile gri gösterilir, otomatik sırayı yönlendirmezler). Gürültü çok fazla satır veriyorsa yükseltin. Otomatik (-2 dB&apos;in altı): gürültü sabitken -1 dB, gürültünün inip çıktığı periyotlarda kendiliğinden yükselir</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>İkinci FSK441 çözücüsü (N), varsayılan olarak açık. Aynı ses üzerinde MSHV&apos;den sonra çalışır ve periyodun en sessiz saniyesinin gürültüsüyle yalnızca 4 tonda ping arar; geniş bant tıklamalar atılır. CPU: yeni bir PC&apos;de 30 s&apos;lik periyot başına yaklaşık 20 ms, eski bir PC&apos;de birkaç kat fazla. Yalnızca onun bulduğu satırlar (N) ile işaretlenir: gösterilir ve loglanır. Otomatik sırayı ancak satır DX&apos;ten size gelen tam bir mesajsa ve iki çağrı işareti de doğruysa ilerletirler.</translation>
     </message>
 </context>
 <context>
@@ -35278,6 +35695,42 @@ Tamam&apos;a bastığınızda telsiz yeniden bağlanır: göndermeden önce PTT&
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (NBMODES, MSK144&apos;ü her zaman %2 Hz ile başlatır)</translation>
     </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>Yapılandırmaları profil olarak al…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>seçmek için «Yapılandırmaları profil olarak al…» düğmesine basın</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>WSJT-X yapılandırmaları tam profil olarak</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>İstediğiniz yapılandırmaları işaretleyin: her biri kendi telsizi, sesi, çağrı işareti, UDP&apos;si, modu ve frekansıyla NBMODES&apos;in tam bir profili olur. Renkler, filtreler ve geri kalan her şey kullanılan profilden kopyalanır; o profil değişmez.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>Yapılandırma</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>WSJT-X&apos;te kullanılıyor</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>Profilleri oluştur</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>Yeni profiller: %1.
+
+Onları profiller menüsünden seçin (☰ › Profiller). İlk seferde, gönderime geçmeden önce Ayarlar&apos;da telsizi ve PTT&apos;yi kontrol edin.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -35806,6 +36259,10 @@ Costantino IC8TEM tarafından</translation>
     <message>
         <source>VHF and up, with transverter</source>
         <translation>VHF ve üstü, transverter ile</translation>
+    </message>
+    <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Gönderim sürüyor: değişiklik gönderim bitince kendiliğinden başlar</translation>
     </message>
     <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
@@ -39112,8 +39569,8 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>Açılışta kayıt klasöründeki 30 günden eski TÜM dosyaları siler, yalnızca kayıtları değil.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Kaydedilen WAV dosyalarının kaç gün sonra silineceği. Süresiz onları tutar, 30 gün seçeneği işaretli değilse.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Kaydedilen WAV dosyalarının kaç gün sonra silineceği. «Sonsuza dek» seçiliyken onları yalnızca en fazla alan ve 30 gün seçeneği siler.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -40716,6 +41173,18 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>Yalnızca Q65: Doppler yayılması az ve çağrı işaretleri önceden bilinmeyen daha çok zayıf sinyali okur, (B) ile işaretler. Biraz daha çok CPU kullanır.</translation>
     </message>
     <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Diskte yalnızca son 10 dakikada, kullanılan bant ve modda alınan sesi saklar: yaklaşık 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>TX&apos;i kapatır, son 10 dakikanın sesini şelalede ve çözücüde yeniden okur, sonra dinlemeye döner.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Son 10 dakikanın WAV dosyalarının bulunduğu klasörü açar, yeniden dinlemek için.</translation>
+    </message>
+    <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Son 7 günden birinin ayarlarına geri döner.</translation>
     </message>
@@ -40786,6 +41255,30 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Eyaleti olmayan QSO&apos;lara lokatör ve CALL3&apos;ten ABD eyaletini yazar. Önce sorar.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Kaydedilen WAV dosyaları bundan fazla yer kaplayınca en eskileri silinir. Kendi adlarınızı verdiğiniz dosyalara asla dokunulmaz.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QRZ, Club Log, eQSL veya LoTW tarafından reddedilen QSO&apos;lar ve nedeni. Yeniden gönderebilirsiniz.</translation>
+    </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>Okunamayan güçlü bir pingi diğer meteor scatter modlarında yeniden dener.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>ZAP ve NB2&apos;yi FSK441 çözülmeden önce de kullanır.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>Uzun satırları gözle izlemek için her iki satırdan biri biraz farklı bir arka planda. Çözümlerin renkleri üstte kalır.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>Çözümlerin üzerinde Ctrl ve fare tekerleği yazıyı büyütür veya küçültür; bu öğe Ayarlar&apos;da seçilen boyuta geri döndürür.</translation>
     </message>
 </context>
 <context>
@@ -42518,44 +43011,44 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>Uydular: QO-100 artık diğerleri gibi bir bant, telsiz izin veriyorsa tam çift yönlü. FT4&apos;te otomatik Doppler&apos;li yeni RS-44 bandı (CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: WSJT-X ve MSHV kod çözücüleri artık her pingde birlikte çalışıyor ve bilinen iki çağrı işaretinden yararlanıyor.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>İki tür profil: eskisi gibi hafif olanlar ve telsizi, sesi ve tüm ayarları da değiştiren tam olanlar (IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 ve FT4: daha çok zayıf sinyal. Sınırdaki satırlar «?» ile gri gösterilir ve otomatik yanıt başlatmaz. FT8&apos;in dB raporları artık WSJT-X&apos;inkiler gibi.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>FT8&apos;de anında istasyon değiştirme: tıklamanız 4,5 saniye sınırı olmadan hemen havaya çıkar. Multi Answer açıkken tıkladığınız istasyon önce gelir (IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>Windows&apos;ta PTT bekçisi: NBMODES gönderim sırasında çökerse, ayrı küçük bir program telsizi yeniden almaya geçirir.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>Log: Multi Answer QSO&apos;ları QSO Logla penceresi olmadan, ayrı bir ADIF dosyasına da kaydedilebilir (DK5EW). NBMODES kimlerle zaten çalıştığınızı bilmek için başka bir programın logunu okuyabilir (IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>Seçtiğiniz dakika boyunca kimse PC&apos;ye dokunmazsa gönderim kendiliğinden durabilir (varsayılan olarak kapalı). Multi Answer başlangıçta her zaman kapalıdır.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>Telsiz veya ses yanıt vermiyor: Monitör yine de açılır, ses kartı kendiliğinden yeniden başlar ve uyarılar her görünümde görülür (IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>Kod çözücü yeniden başlamazsa NBMODES açık kalır, gönderimi durdurur ve yeniden dener. MSK144&apos;te göndermeye devam edebilirsiniz.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>Her görünümde: DX temizleme düğmesi, atlanan Tx1 atlanmış kalır, şelaledeki RX ve TX çizgileri istediğiniz gibi (CE3SX). F1, metin aramalı NBMODES kılavuzunu açar.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>Menü her zaman görünür (IK0NHT). Logda zaten bulunan istasyonların her mesajda üstü çizilidir (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO ve IC-7610 artık MAP65 ve QMAP için de. Q65: dB raporları düzeltildi ve birkaç dar pencerede birden dinleme (DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>«Sizi çağırıyor» uyarısı, biri sizi çağırdığı sürece ekranda kalır (IZ0BTV). İki yeni yüksek karşıtlıklı tema. Ctrl ve fare tekerleği çözümlerin yazı boyutunu değiştirir.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: NBMODES&apos;in kendiliğinden kapanmasının bulduğumuz nedenleri giderildi (DV6YDG, IK0LYL). Yine olursa macOS raporunu bize gönderin.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ ve Club Log: ağ yokken QSO&apos;lar bekler ve sonra kendiliğinden gönderilir. Log penceresindeki «Gönderilmeyen» hangilerinin eksik olduğunu ve nedenini gösterir.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>Daha hafif: MSHV çözücüleri aynı çözümlerle yaklaşık yüzde 30 daha az CPU kullanır, Decodium ise yalnızca gerektiğinde başlar.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>Kaydedilen WAV dosyaları: en fazla 5 GB ya da sizin seçtiğiniz boyut. İlk seferinde, herhangi bir şey silinmeden üç gün önce uyarılırsınız.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>Kaydedilen WAV dosyaları artık 7 gün sonra gerçekten siliniyor. Saklamak için: ☰ › Dosya › Kaydet › Kaydedilen WAV dosyalarını sakla › Süresiz.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>Bir QSO sırasında NBMODES&apos;i kapatırken «QSO bitince kapat» seçilebilir.</translation>
     </message>
 </context>
 <context>
@@ -42974,6 +43467,49 @@ NBMODES şimdi kapanıyor: yeniden açtığınızda bunları bulacaksınız. Şi
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Kullanılan ve favori alıcılar</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Gönderilmeyen QSO&apos;lar</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Hizmet</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Neden</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Yeniden gönder</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Listeden kaldır</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Hizmetlerce reddedilen veya TQSL tarafından atlanan kayıtlar. «Yeniden gönder» düğmesine basmadıkça hiçbir şey gönderilmez; QSO kabul edilince listeden çıkar.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Otomatik yükleme kapalı, önce açın: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Bu listeden %1 QSO kaldırılsın mı? Kayıtta kalırlar.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL atladı: zaten gönderilmiş veya sertifika tarihlerinin dışında</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Kuyrukta bekliyor</translation>
     </message>
 </context>
 </TS>

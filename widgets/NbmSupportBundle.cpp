@@ -456,6 +456,7 @@ namespace nbm
               break;
             }
       reports (macCrashes (in.homeDir), QStringLiteral ("DiagnosticReports/"));
+      if (!in.photo.isEmpty ()) items.append ({QStringLiteral ("window.png"), {}, in.photo.size (), 0, false, false, true});   // voce 868
       items.append ({QStringLiteral ("system-info.txt"), {}, 0, 0, false});
       return items;
     }
@@ -596,6 +597,7 @@ namespace nbm
           {
             if (!good) break;
             if (it.ini) {good = zip.add (it.name, iniData); continue;}
+            if (it.photo) {good = zip.add (it.name, in.photo); continue;}   // voce 868
             if (it.path.isEmpty ()) {good = zip.add (it.name, scrubText (systemInfo (in, items, removed).toUtf8 (), in.homeDir)); continue;}
             bool cut = false;
             auto data = readTail (it.path, it.limit, &cut);   // un file alla volta: la RAM dei PC vecchi
@@ -639,6 +641,7 @@ namespace nbm
         {
           QString what;
           if (it.ini) what = tr ("settings, without passwords, API keys, tokens and e-mail addresses");
+          else if (it.photo) what = tr ("picture of the NBMODES window (callsigns, frequencies and messages on the screen)");
           else if (it.path.isEmpty ()) what = tr ("program version, Windows, RAM, CPU, screens, sound cards, radio and ports");
           else if (it.name.endsWith (QStringLiteral (".cfg"))) what = tr ("options of the verbose log");
           else if (it.dump) what = tr ("memory snapshot of a crash (what the program was doing at that moment)");
@@ -686,6 +689,19 @@ namespace nbm
           v->addWidget (memory);
           QObject::connect (memory, &QCheckBox::toggled, &dlg, [&in, &items, list] (bool on) {
               in.memoryDump = on;
+              items = plan (in);
+              list->setPlainText (describe (items));
+            });
+        }
+      // voce 868: la foto si vede nell'elenco e si puo' togliere
+      if (!in.photo.isEmpty ())
+        {
+          auto * photo = new QCheckBox {tr ("Include the picture of the window"), &dlg};
+          photo->setObjectName (QStringLiteral ("nbmSupportPhoto"));
+          photo->setChecked (true);
+          v->addWidget (photo);
+          QObject::connect (photo, &QCheckBox::toggled, &dlg, [&in, &items, list, png = in.photo] (bool on) {
+              in.photo = on ? png : QByteArray {};
               items = plan (in);
               list->setPlainText (describe (items));
             });

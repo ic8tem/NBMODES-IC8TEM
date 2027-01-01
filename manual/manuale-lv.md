@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Lietotāja rokasgrāmata"
-subtitle: "Versija 1.18.0 · 2026. gada decembris"
+subtitle: "Versija 1.19.0 · 2027. gada janvāris"
 lang: lv
 toc-title: "Saturs"
 ---
@@ -26,17 +26,68 @@ Programma ir paredzēta **arī veciem datoriem**: pietiek ar Windows 7, 4 GB RAM
 
 > **Par nosaukumiem.** Šajā rokasgrāmatā komandas ir rakstītas tā, kā tās izskatās latviski: *Izvēlne › Apakšizvēlne › Vienums*. Citā valodā nosaukumi mainās, bet atrašanās vieta paliek tā pati. Kopš versijas 1.11.0 katrā skatā ir viena izvēlne, **☰** (arī **Ctrl+Shift+M**): *Fails › …* nozīmē *☰ › Fails › …*.
 
+# Kas jauns versijā 1.19.0
+
+## Dekodēšana
+
+- **MSK144:** MSHV dekoders tagad darbojas arī MSK144 režīmā, līdzās WSJT-X dekoderim. Jaunums ir arī palīdzība no diviem zināmajiem izsaukuma signāliem (zīme «a2»), vājā signāla meklēšana zem spēcīgā un dziļāka kļūdu labošana. Tas viss papildina to, kas tika dekodēts līdz šim.
+- **FSK441:** pilna «(N)» rinda ar diviem pareiziem izsaukuma signāliem virza QSO uz priekšu. Rindas, kurās nekas nav atpazīstams, ir pelēkas. **Nenolasīti: N** glabā pēdējos 20 nenolasītos pingus: ar vienu klikšķi var mēģināt vēlreiz.
+- **FT8, vairāk vāju signālu:** vairāk gājienu vēlajā fāzē, smagākie tikai ātros datoros. Robežgadījumu signāli ir pelēki ar «?»: tie nesāk automātisku atbildi un netiek sūtīti uz PSK Reporter.
+- **FT8, dB kā WSJT-X:** spēcīgām stacijām nosūtītie raporti ir augstāki nekā iepriekš.
+- **FT4:** vēl viens gājiens vājiem signāliem un mazāk darba datoram. Jutīgais dzinējs vienmēr ir ieslēgts, un nekas nav jāizvēlas.
+- **QO-100 un satelīti:** ja ieslēgta **Dreifa atgūšana**, no 144 MHz uz augšu tiek atgūti FT8 signāli, kuru frekvence slīd. Pēc noklusējuma izslēgta, tikai ātriem datoriem.
+- **Q65:** redzams, cik periodu ir vidējots. EME režīmā brīdinājums parādās 10, 3 un 1 minūti pirms kopīgā Mēness loga beigām.
+- **Cik droša ir rinda:** paturi peli virs FT8 vai FT4 rindas, un rīkpadoms pateiks «droša», «laba» vai «robežgadījums».
+
+## Raidīšanas drošība
+
+- **PTT sargs** (Windows): neliela atsevišķa programma atlaiž PTT, ja NBMODES avarē vai tiek aizvērts piespiedu kārtā.
+- **TX bez operatora:** apstājas pēc tevis izvēlētā minūšu skaita. Pēc noklusējuma izslēgts, atrodams Iestatījumi › Vispārīgi.
+- **Dekoders, kas nepalaižas no jauna:** NBMODES paliek atvērts, aptur TX un mēģina vēlreiz pēc 5, 15 un 60 sekundēm. MSK144 režīmā vari turpināt raidīt.
+- **Multi Answer** vienmēr ir izslēgts, kad NBMODES tiek palaists.
+- **Aizvēršana QSO laikā:** vari izvēlēties **Aizvērt QSO beigās**.
+- **Hound:** saukšanas minūtes nosaka Iestatījumos.
+
+## Logi
+
+- **Izvēlne vienmēr redzama** (IK0NHT, Pierluigi): izvēles rūtiņas, kas to paslēpa, vairs nav.
+- **Jau nostrādātās stacijas pārsvītrotas katrā ziņojumā** (IZ8EDJ, Oreste), ne tikai CQ un 73.
+- **Brīdinājums «jūs sauc»** (IZ0BTV, Simone): ar «CQ: None» tas paliek ekrānā, kamēr kāds tevi sauc. Ja brīdinājumu ir vairāki, tie mainās pēc kārtas.
+- **Divi augsta kontrasta motīvi**, melns un balts, un vieglāk lasāmi tumšie motīvi.
+- **Ctrl un peles ritenītis** maina dekodējumu izmēru. Pamīšus ēnotas rindas ieslēdz izvēlnē Skats.
+- **Divkārša klausīšanās** (IK0NHT): «[S]» apzīmē rindas, ko dzirdējis tikai SDR. Platjoslas klausīšanās aptver arī 160 un 80 metrus.
+
+## Žurnāls, tīkls un faili
+
+- **eQSL, QRZ un Club Log:** bez tīkla QSO gaida un pēc tam aiziet paši. **Nenosūtīti** žurnāla logā parāda, kuru trūkst un kāpēc. Pēc labojuma NBMODES jautā, vai sūtīt QSO vēlreiz.
+- **eQSL parole** ir sistēmas atslēgu glabātuvē, vairs ne atklātā tekstā. Ja atgriezies pie vecākas versijas, tā jāievada no jauna.
+- **ASV štati pa diapazoniem:** nostrādāto un apstiprināto štatu tabula žurnāla loga izvēlnē.
+- **JTAlert un GridTracker** saņem arī filtru paslēptās rindas. Cita programma vairs nevar aizvērt NBMODES.
+- **KiwiSDR:** tā dzirdētais vairs netiek sūtīts uz PSK Reporter un LiveCQ.
+- **Saglabātie WAV faili:** ne vairāk kā 5 GB vai tevis izvēlētais apjoms. Pirmajā reizē brīdinājums parādās trīs dienas pirms dzēšanas.
+- **Pēdējās 10 audio minūtes** atkārtotai dekodēšanai. Pēc noklusējuma izslēgts.
+- **Bojāti iestatījumi:** NBMODES pats atjauno kādas iepriekšējas dienas kopiju un par to paziņo.
+- **WSJT-X konfigurācijas** var importēt kā pilnus profilus.
+
+## Vieglāk
+
+- MSHV dzinēji aizņem par 71-78 MB mazāk atmiņas, un programmas žurnāls tiek rakstīts diskā daudz retāk.
+
+Šīs funkcijas ir pārbaudītas datorā, vēl ne ēterā. Ja tās lieto, pastāsti mums, kā gāja.
+
 # Kas jauns versijā 1.18.0
 
 ## QSO un dekodēšana
 
-- **Multi Answer, TX, kas palika izslēgts** (IZ0BTV, Simone): trīs gadījumos NBMODES tagad pats atgriežas pie CQ. Žurnāls pieraksta, kāpēc TX izslēdzās.
+- **Multi Answer, TX, kas palika izslēgts** (IZ0BTV, Simone): NBMODES tagad pats atgriežas pie CQ, arī tad, ja otra stacija nesaņem tavu RR73 un atkārto raportu. Žurnāls pieraksta, kāpēc TX izslēdzās. RR73 tiek nosūtīts vēlreiz uzreiz, arī ja «CQ:» ir izslēgts.
 - **Multi Answer ar vairākiem slotiem** (IW0QOX, Andrea): stacijas, kas QSO jau pabeigušas, saņem 73, nevis vēl vienu RR73.
 - **Apšaubāms lokators:** FT8 un FT4 režīmā zīme «⚠» parāda lokatoru, kas ir tālu no izsaukuma signāla valsts. Rinda paliek, bet netiek skaitīta kā jauns kvadrāts.
+- **Izsaukuma signāls un lokators bez CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» vairs netiek rādīts kā Japāna; valsts ir izsaukuma signāla valsts.
+- **Dubultklikšķis uz salikta izsaukuma signāla 73** (IZ7NLJ): rindā, piemēram, «IU5SEY/7 \<E21EIC\> 73» tagad tiek saukts E21EIC. Agrāk palika iepriekšējais DX, un 73 saņēma tas.
 - **MSK144:** vēl viens mēģinājums pingos, kuros signāla fāze nobīdās. Tas papildina līdzšinējo dekoderi, to nemainot.
+- **FSK441, otrais dekoders (N):** tagad pēc noklusējuma ieslēgts, un vienu reizi tas ieslēdzas arī tiem, kas atjaunina. Ja to izslēdz, tas paliek izslēgts.
 - **FT8, mazāk nepareizu raportu:** pazuduši tie, ko dekoderis pārnesa no iepriekšējā perioda.
 - **Hound brīdinājums:** ziņojums pasaka, ja Hound vai SuperHound ir ieslēgts parastajā FT8 izsaukuma frekvencē.
-- **Izsaukuma signāls un lokators bez CQ** (IZ7NLJ, Fabio): «IZ0DZX JN61» vairs netiek rādīts kā Japāna; valsts ir izsaukuma signāla valsts.
 
 ## Logi
 
@@ -47,6 +98,9 @@ Programma ir paredzēta **arī veciem datoriem**: pietiek ar Windows 7, 4 GB RAM
 - **Krāsa visās rindās** (IK3BNO, Emiliano): ieslēgta pēc noklusējuma, vienu reizi arī tiem, kas atjaunina.
 - **Ūdenskritums ar skalu augšā** (IC8AIK, Mario): pēc izvēles, spektra līniju un laika pogā.
 - **Tumšie motīvi:** «jau strādāts» zaļā krāsa ir tumšāka, un tekstu var izlasīt.
+- **Mazāki izsaukuma signāli starp < >** (IZ7NLJ): izvēle izvēlnē Skats, pēc noklusējuma izslēgta. Garās rindas aizņem mazāk vietas, un valsti ir vieglāk izlasīt.
+- **Frekvenču saraksts** (IZ7NLJ): sadaļā Iestatījumi › Vispārīgi vari izvēlēties tā fontu un līdzinājumu. Lapā Frekvences ir trīs iekšējās cilnes un filtri Diapazons un Režīms, un tā ir salasāma arī 1024x768 izšķirtspējā.
+- **JTDX skats** (IZ7NLJ): joslu starp abiem dekodēšanas logiem var pavilkt tālāk pa labi.
 
 ## Radio un SDR
 
@@ -55,8 +109,8 @@ Programma ir paredzēta **arī veciem datoriem**: pietiek ar Windows 7, 4 GB RAM
 - **KiwiSDR un tīkla SDR:** ielīmē tīmekļa lapas adresi; nesen lietotie un iecienītie uztvērēji tiek saglabāti.
 - **MAP65 un QMAP ar vairāk uztvērējiem:** RTL-SDR, Airspy, HackRF, SoapySDR un HPSDR, arī ar divām antenām. Linrad darbojas kā līdz šim. Tie seko radio pat tad, ja SDR ir pie tā IF izejas.
 - **Platjosla cilnēs** (IK0NHT): HF un 50 MHz, VHF ar transverteri, MAP65 un QMAP, katrai savi kanāli.
-- **MSKMAP, eksperimentāla:** atsevišķa programma, kas dekodē MSK144 visā SDR platumā.
-- **Profili** (DK5EW): izsaukuma signāls un lokators jau ir aizpildīti, un poga izveido profilu citam radio.
+- **MSKMAP, eksperimentāla:** atsevišķa programma, kas dekodē MSK144 visā SDR platumā. Veic dubultklikšķi uz stacijas, un NBMODES pāriet turp ar jau aizpildītu izsaukuma signālu; TX ieslēdz tu pats.
+- **Profili** (DK5EW): izsaukuma signāls un lokators jau ir aizpildīti, un poga izveido profilu citam radio. **Pārvērst par vienas radiostacijas profilu…** piešķir savu radio un audio profilam, kas mainīja tikai izsaukuma signālu.
 
 ## Tīkls un žurnāls
 
@@ -64,7 +118,9 @@ Programma ir paredzēta **arī veciem datoriem**: pietiek ar Windows 7, 4 GB RAM
 - **DX cluster** (IC8FAX): fonta izvēle, iestatījumi tajā pašā logā, automātisks katra QSO spots (pēc noklusējuma izslēgts).
 - **LoTW** (DD0VF, Steffen): beigu datums pēc tavas izvēles, un opcijas atveras arī no Filtriem.
 - **QRZ un Club Log** (IU8MHG, Gianni): kopā ar atslēgu nokopētās atstarpes tiek noņemtas, un atslēgu var ievadīt no jauna no izvēlnes.
-- **QSO imports no Log4OM un CQRLOG:** frekvence, diena un laiks ir pareizi. Ja jau importējāt no CQRLOG vai cita SQLite žurnāla, pirms jauna importa izdzēsiet šos QSO, citādi tie būs dubulti.
+- **QSO imports no Log4OM un CQRLOG:** frekvence, diena un laiks ir pareizi. Ja jau importēji no CQRLOG vai cita SQLite žurnāla, pirms jauna importa izdzēs šos QSO, citādi tie būs dubulti.
+- **Precīzāks ASV štats:** ja kvadrāts aptver vairākus štatus, tiek izmantots CALL3 lokators, un štats nonāk arī žurnālā. **Aizpildīt trūkstošos ASV štatus…** žurnāla loga izvēlnē papildina vecos QSO: vispirms parāda skaitļus un pajautā.
+- **Saglabātie WAV faili** arī tikai **1 dienu**: Fails › Saglabāt › Paturēt saglabātos WAV failus.
 
 ## Vieglāk
 
@@ -78,7 +134,7 @@ Versija 1.11.0 sakārto saskarni (viena ☰ izvēlne katrā skatā, katrā skat�
 
 ## Kā pāriet uz 1.11.0 (izlasi vispirms)
 
-- **Ja tev ir 1.9.0 vai 1.10.0, versija 1.11.0 vienreiz jāinstalē ar roku.** Šīs versijas neredz jauno atjauninājuma pakotni (`.nbmpkg2`). Lejupielādē instalētāju no NBMODES-IC8TEM laidienu lapas GitHub: **x64** (`NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe`) 64 bitu Windows, **x86** (`NBMODES-IC8TEM-1.11.0-windows-x86-setup.exe`) 32 bitu Windows, tā paša veida, kāds tev bija. Instalē to pāri vecajai versijai: iestatījumi un žurnāls paliek.
+- **Ja tev ir 1.9.0 vai 1.10.0, versija 1.19.0 vienreiz jāinstalē ar roku.** Šīs versijas neredz jauno atjauninājuma pakotni (`.nbmpkg2`). Lejupielādē instalētāju no NBMODES-IC8TEM laidienu lapas GitHub: **x64** (`NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe`) 64 bitu Windows, **x86** (`NBMODES-IC8TEM-1.19.0-windows-x86-setup.exe`) 32 bitu Windows, tā paša veida, kāds tev bija. Instalē to pāri vecajai versijai: iestatījumi un žurnāls paliek.
 - **Pēc tam atjauninājumi ir automātiski ar apstiprinājumu**: NBMODES pats lejupielādē un pārbauda jauno versiju, tad jautā «**Install now?**» (instalēt tagad?) un instalē tikai tad, kad stacija ir dīkstāvē (skat. «Automātiskie atjauninājumi» nodaļā **Pārbaudes rīki**).
 - Jaunais pakotnes nosaukums aizsargā tos, kas lieto 32 bitu versiju: agrāk viņi varēja saņemt 64 bitu pakotni, un NBMODES vairs nestartēja.
 
@@ -258,7 +314,7 @@ Paldies **NB2** filtru (NR0V, LZ2HV, DL2FW) un **ZAP** (K1JT un WSJT Development
 
 ## Instalēšana
 
-1. Palaid instalētāju `NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe` (64 bitu Windows) vai `…-windows-x86-setup.exe` (32 bitu Windows) un seko soļiem. NBMODES instalējas blakus WSJT-X un JTDX, tos neaizskarot: mapes, iestatījumi un žurnāli ir atsevišķi. Ja tev ir 1.9.0 vai 1.10.0, izlasi «Kā pāriet uz 1.11.0».
+1. Palaid instalētāju `NBMODES-IC8TEM-1.19.0-windows-x64-setup.exe` (64 bitu Windows) vai `…-windows-x86-setup.exe` (32 bitu Windows) un seko soļiem. NBMODES instalējas blakus WSJT-X un JTDX, tos neaizskarot: mapes, iestatījumi un žurnāli ir atsevišķi. Ja tev ir 1.9.0 vai 1.10.0, izlasi «Kā pāriet uz 1.11.0».
 2. Instalētājs nesatur SDRplay API un Icom DLL priekš ExtIO: ja tie vajadzīgi, lejupielādē tos no ražotāju vietnēm.
 3. Pirmajā palaišanā darbojas **automātiskais pieņemšanas tests**: tas pārbauda audio, CAT, dekoderu ar testa WAV failiem, mapes un tīklu un ieraksta rezultātu detalizētajā žurnālā (rindas `COLLAUDO`). Tas nekad neraida.
 
@@ -544,7 +600,7 @@ Kartītē Filtri **«Nostrādāts = visa joslu grupa»**: izsaukuma signāls, ka
 - **Rīki › Filtri: DXCC, kvadrāti, kontinenti…**: kontinenti kā pogas, rādāmie vai slēptie DXCC un kvadrāti, «tikai jaunie» un poga **slēpt manu kontinentu** (ņemts no tava izsaukuma signāla, kā JTDX). Izfiltrētās rindas paliek ALL.TXT; **tev domātās rindas vienmēr iziet cauri**.
 - **Ziņojumu filtri** (kā JTDX): slēpj brīvo tekstu, sacensību un telemetrijas ziņojumus.
 - **Tikai LoTW stacijas** un **Slēpt stacijas, kas neizmanto LoTW**.
-- **UDP filtri**: uz JTAlert, GridTracker un līdzīgiem iet tikai CQ un ziņojumi tev, nekad nedrošas dekodēšanas.
+- **UDP filtri** (pēc noklusējuma izslēgti): uz JTAlert, GridTracker un līdzīgiem iet tikai CQ un ziņojumi tev, nekad nedrošas dekodēšanas. No versijas 1.19.0 tiek sūtītas arī citu filtru paslēptās rindas.
 - **Bypass** (Joslas aktivitātes galvenē): uz brīdi parāda visu; nekad nav ieslēgts kopā ar Filtri un CQ/73.
 - **Highlight callsigns, grids and countries** (izcelt izsaukuma signālus, lokatorus un valstis) kā JTDX: meklētās rindas slīprakstā ar lielajiem burtiem tavā krāsā, neko neslēpjot.
 - Tas, kas tevi sauc, katrā skatā vienmēr ir **sarkans** (sarkans fons, melns teksts).
@@ -571,7 +627,7 @@ Ar saliktiem vai nestandarta izsaukuma signāliem Tx1 ir obligāts. Fox/Hound re
 
 # Multi Answer
 
-**Multi Answer** (no LZ2HV MSHV) atbild vairākām stacijām: vienai pēc otras vai kopā **vienlaicīgos laika logos**, kā WSJT-X Fox. Ieslēdz to ar **Piederumi › FT8/FT4 › Multi Answer** vai **☰ › Automation › Multi Answer**; opcijas ir **Multi Answer opcijas…**.
+**Multi Answer** (no LZ2HV MSHV) atbild vairākām stacijām: vienai pēc otras vai kopā **vienlaicīgos laika logos**, kā WSJT-X Fox. Ieslēdz to ar **Piederumi › FT8/FT4 › Multi Answer** vai **☰ › Automation › Multi Answer**; opcijas ir **Multi Answer opcijas…**. No versijas 1.19.0, palaižot NBMODES, tas vienmēr ir izslēgts.
 
 ## Rinda
 
@@ -628,7 +684,7 @@ Vakaram **ft8activity.it**: **Piederumi › FT8/FT4 › Wednesday FT8 Activity**
 
 - **T/R periods pēc joslas**: 30 s 2 m joslā, 15 s 6 un 4 m joslā (regulējams). Īsie ziņojumi **Sh** pēc noklusējuma ir izslēgti. **F Tol** pēc noklusējuma ir maksimālais (500 Hz).
 - **Visi pingi**: katrs pings ar savu SNR, kā MSHV.
-- **MSK144 dekoderi** (*Dekodēšana › MSK144 dekoderi*): **Automātiski** (pēc noklusējuma) ātros datoros izmanto WSJT-X un MSHV kopā un lēnos tikai MSHV (2 kodoli vai mazāk vai WSJT-X dekoders virs 35% laika: rinda «Decoder MSK144» žurnālā); var izvēlēties arī WSJT-X + MSHV, tikai WSJT-X vai tikai MSHV. Ar abiem rindas atzīmē ar **(W)**, **(M)** vai **(WM)**, ja tās atrod abi. MSHV dB vērtības pārrēķina WSJT-X skalā.
+- **MSK144 dekoderi** (*Dekodēšana › MSK144 dekoderi*): **Automātiski** (pēc noklusējuma) vienmēr izmanto gan WSJT-X, gan MSHV, arī lēnos datoros; var izvēlēties arī WSJT-X + MSHV, tikai WSJT-X vai tikai MSHV. Ar abiem rindas atzīmē ar **(W)**, **(M)** vai **(WM)**, ja tās atrod abi. MSHV dB vērtības pārrēķina WSJT-X skalā.
 - **WAV faili**: ar «Saglabāt dekodētos» viens īss WAV katram dekodētajam pingam (0,5 s pirms un 1,5 s pēc), nevis viss periods.
 - **ZAP un NB2**: noņem pastāvīgus nesējus un īsus impulsus, neaizskarot pingus.
 - MS režīmos **AGC jābūt izslēgtam**: NBMODES jautā ar uznirstošu logu un izslēdz to caur CAT, kad var.
@@ -771,11 +827,11 @@ Kopš versijas 1.11.0 NBMODES uzrauga savu logu. Ja tas **60 sekundes** paliek s
 
 ## Automātiskie atjauninājumi
 
-**Palīdzība › Automātiskie atjauninājumi…**: NBMODES pārbauda GitHub aptuveni 90 sekundes pēc palaišanas, **ne biežāk kā reizi dienā** (ja pēdējā pārbaude bija mazāk nekā pirms 20 stundām, tas nepārbauda; **Pārbaudīt tagad** darbojas vienmēr), skatoties tikai oficiālās versijas. Tas pats lejupielādē jauno versiju, pārbauda to (SHA-256) un jautā «**Install now?**» (instalēt tagad?). Ar **Install now** (instalēt tagad) tas instalē, tiklīdz stacija vismaz 2 minūtes ir dīkstāvē (nav TX, Iespējot Tx un Skaņot izslēgti, nav atvērts neviens dialoga logs), un tad restartējas ar to pašu iekārtu; ar **Vēlāk** tas jautā vēlreiz nākamajā palaišanā. Pirms instalēšanas tas saglabā rezerves kopiju un atgriežas pie iepriekšējās versijas, ja kaut kas noiet greizi. Rezerves kopija (mape `.nbm-old`) tiek izdzēsta pirmajā veiksmīgajā jaunās versijas palaišanā; ja jaunā versija nestartē, instalē iepriekšējo vēlreiz no laidienu lapas. Tas nekad nepārtrauc raidījumu. GitHub žetons nav vajadzīgs. No 1.9.0 vai 1.10.0 instalē 1.11.0 vienreiz ar roku (skat. «Kā pāriet uz 1.11.0»). Opcijas nosaukums ir **Check, download and verify by itself, then ask before installing** (pārbaudīt, lejupielādēt un verificēt pašam, tad jautāt pirms instalēšanas; pēc noklusējuma ieslēgta).
+**Palīdzība › Automātiskie atjauninājumi…** (tikai Windows): NBMODES pārbauda GitHub aptuveni 90 sekundes pēc **katras palaišanas** un pēc tam, kamēr tas ir atvērts, **ik pēc 24 stundām**; ja GitHub neatbild, tas mēģina vēlreiz pēc stundas. **Pārbaudīt tagad** darbojas vienmēr. Tiek skatītas tikai oficiālās versijas. Tas pats lejupielādē jauno versiju, pārbauda to (SHA-256) un jautā «**Install now?**» (instalēt tagad?). Ar **Install now** (instalēt tagad) NBMODES aizveras un **uzreiz** palaižas no jauna ar to pašu iekārtu, ja stacija ir dīkstāvē. Ja tu raidi, ir ieslēgts Iespējot Tx vai ir atvērts cits logs, paziņojums pasaka, ko darīt; ja neko nedari, atjaunināšana sākas pati, kad stacija, pele un tastatūra 2 minūtes ir bijušas dīkstāvē. Ar **Vēlāk** tas jautā vēlreiz nākamajā palaišanā. Pirms instalēšanas tas saglabā rezerves kopiju un atgriežas pie iepriekšējās versijas, ja kaut kas noiet greizi. Rezerves kopija (mape `.nbm-old`) tiek izdzēsta pirmajā veiksmīgajā jaunās versijas palaišanā; ja jaunā versija nestartē, instalē iepriekšējo vēlreiz no laidienu lapas. Tas nekad nepārtrauc raidījumu. GitHub žetons nav vajadzīgs. No 1.9.0 vai 1.10.0 instalē 1.19.0 vienreiz ar roku (skat. «Kā pāriet uz 1.11.0»). Opcijas nosaukums ir **Check, download and verify by itself, then ask before installing** (pārbaudīt, lejupielādēt un verificēt pašam, tad jautāt pirms instalēšanas; pēc noklusējuma ieslēgta).
 
 ## Saglabātie faili
 
-«Dzēst saglabātos failus pēc 30 dienām» un «Paturēt saglabātos WAV failus» dzēš tikai failus ar nosaukumiem, ko tiem devusi programma, nekad citus failus mapē.
+«Dzēst saglabātos failus pēc 30 dienām» un «Paturēt saglabātos WAV failus» dzēš tikai failus ar nosaukumiem, ko tiem devusi programma, nekad citus failus mapē. No versijas 1.19.0 saglabātie WAV faili aizņem ne vairāk kā 5 GB vai tevis izvēlēto apjomu (**Fails › Saglabāt › Maksimālā vieta saglabātajiem WAV failiem**).
 
 ## FT8 dekoderu salīdzinājums
 
@@ -812,7 +868,7 @@ beta8 pārejas ir tikai ar vienpavediena dekoderu; SD, BP+OSD un FT8S tikai ar d
 | Otrs NBMODES nevar raidīt («tikai klausīšanās») | Cits NBMODES vada to pašu iekārtu: aizver to un palaid šo no jauna |
 | Iekārta neatbild, sarkans lodziņš pēc 45 s | Uz dažām sekundēm atvieno iekārtas USB kabeli (vai izslēdz un ieslēdz iekārtu): NBMODES pats savienojas no jauna |
 | Programma aizveras vai sastingst | Ja tā sastingst uz 60 s, logs «NBMODES is not responding» (NBMODES neatbild) sagatavo zip uz darbvirsmas: nosūti to IC8TEM. Citādi *Palīdzība › Ziņot par problēmu…* un nosūti zip |
-| Atjauninājumi nepienāk (1.9.0 vai 1.10.0) | Instalē 1.11.0 vienreiz ar roku ar x64 vai x86 instalētāju no GitHub |
+| Atjauninājumi nepienāk (1.9.0 vai 1.10.0) | Instalē 1.19.0 vienreiz ar roku ar x64 vai x86 instalētāju no GitHub |
 
 # Noderīgi īsinājumtaustiņi
 

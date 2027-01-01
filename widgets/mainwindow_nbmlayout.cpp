@@ -22,7 +22,6 @@
 #include "NbmDxped.hpp"   // IC8TEM-Claude (16/12, voce 402)
 #include "NbmEmeDt.hpp"   // IC8TEM-Claude (22/12, voce 558): righe JT65 di solo sincronismo fuori dal conto
 #include "nbm_eme_trx.hpp"
-#include "about.h"   // IC8TEM-Claude 10/12, voce 155: foto della finestra Informazioni (NBM_GRAB_ABOUT)
 #include "logqso.h"   // IC8TEM-Claude 16/12, voce 443: foto della finestra Log QSO (NBM_GRAB_LOGQSO)
 #include "ui_mainwindow.h"
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: NBM_COLLAUDO (niente aggiornamenti, finestra Collaudo)
@@ -61,6 +60,8 @@
 #include "NbmNotifyPage.hpp"
 #include "NbmLogWindow.hpp"
 #include "NbmLogBatchUpload.hpp"
+#include "NbmLogUpload.hpp"
+#include "NbmLotwAuto.hpp"
 #include "NbmDefaults.hpp"
 #include "NbmNotifyColors.hpp"
 #include "NbmBandRules.hpp"
@@ -94,6 +95,7 @@
 #include "logbook/NbmNotify.hpp"
 #include "NbmFsk441Seq.hpp"                        // IC8TEM-Claude (8/12, voce 10): auto-sequenza FSK441
 #include <QPainter>
+#include <QBuffer>
 #include <QToolTip>
 #include <QScopedValueRollback>
 #include <QResizeEvent>      // IC8TEM-Claude (4/12, layout banda a tutta altezza)
@@ -112,6 +114,7 @@
 #include "DecodedMessageReaction.hpp"
 #include "DecodeClassification.hpp"
 #include "MessageFilter.hpp"   // voce 599: «passa sempre» per gli spot del cluster
+#include "widgets/NbmLateBatch.hpp"   // voce 889
 #include <QThread>
 #include <QComboBox>
 #include <QDialog>
@@ -197,6 +200,7 @@
 #include "Radio.hpp"
 #include "Network/DecodedTime.hpp"
 #include "Logger.hpp"
+#include <boost/log/core.hpp>
 #include "NbmRfPowerControl.hpp"   // voce 47: cursore Potenza via CAT
 #include "NbmPskHeard.hpp"
 #include "NbmMsPriori.hpp"   // IC8TEM-Claude (11/12, voce 178): msFamilyOf per il tipo del ping
@@ -232,6 +236,7 @@
 #include "NbmSideService.hpp"   // IC8TEM-Claude (28/12, voce 807)
 #include "NbmDxSummit.hpp"   // IC8TEM-Claude (4/12, JTDX-2): spot su dxsummit.fi
 #include "NbmPingDisplay.hpp"
+#include "NbmMsOther.hpp"   // voce 903
 #include "NbmMshvEngine.hpp"
 #include "NbmFsk441NRunner.hpp"   // IC8TEM-Claude (11/12, voce 210): secondo motore FSK441 «N»
 #include "nbm_ms_txgen.hpp"
@@ -418,12 +423,17 @@ namespace
   public:
     explicit MsLevelBar (QWidget * parent) : QWidget {parent}
     {
-      setMinimumSize (240, 30);
+      setMinimumHeight (30);
+      setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Preferred);
       setMaximumWidth (300);
       setMaximumHeight (34);
       setCursor (Qt::SizeHorCursor);
       setToolTip (QObject::tr ("Receive level in MS modes: adjust Vol RX (or the radio's volume) until the noise sits at 0 dB, with the radio's AGC off"));
     }
+    // IC8TEM-Claude (1/1, foto della 1.19): 240 punti dove ci sono; nella riga FSK441 della vista MSHV cede fino a 170, e i
+    // numeri si leggono ancora
+    QSize sizeHint () const override {return {240, 30};}
+    QSize minimumSizeHint () const override {return {170, 30};}
     void set (float rel, float peakRel) {m_rel = rel; m_peak = peakRel; update ();}
     // IC8TEM-Claude (7/12, IC8TEM: «la linea di riferimento dello 0 dB deve essere mobile in msk144 e fsk441»):
     // la linea dello 0 dB si trascina col mouse (doppio clic: torna al punto di serie); la zona verde la segue
@@ -470,7 +480,10 @@ namespace
       p.drawLine (QPointF {x (m_rel), bar.top () - 2}, QPointF {x (m_rel), bar.bottom () + 2});
       p.setPen (QPen {Qt::black, 1});
       p.drawLine (QPointF {x (m_peak), bar.top ()}, QPointF {x (m_peak), bar.bottom ()});
-      p.setPen (palette ().color (QPalette::WindowText));
+      // IC8TEM-Claude (1/1, foto della 1.19 col tema Notte): i temi scuri sono fogli di stile e la tavolozza resta nera, quindi
+      // numeri e tacche erano neri sul blu scuro. Il colore del testo del tema arriva da nbmRefreshMockup, come per «livello»
+      auto const ink = property ("nbmInk").value<QColor> ();
+      p.setPen (ink.isValid () ? ink : palette ().color (QPalette::WindowText));
       auto f = font (); f.setPointSizeF (f.pointSizeF () * 0.8); p.setFont (f);
       // tacche relative alla linea dello 0 dB
       for (int db = -40; db <= 40; db += 10)
@@ -505,11 +518,19 @@ namespace
   class WsprLevelBar final : public QWidget
   {
   public:
-    WsprLevelBar (float const * db, QWidget * parent) : QWidget {parent}, db_ {db}
+    // IC8TEM-Claude (31/12, voce 880): in piedi (dal basso in alto) accanto a Vol TX, nella vista JTDX stretta
+    WsprLevelBar (float const * db, QWidget * parent, bool upright = false) : QWidget {parent}, db_ {db}, upright_ {upright}
     {
-      setFixedSize (72, 12);
+      if (upright) {setFixedWidth (8); setMinimumHeight (30); setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Expanding);}
+      else setFixedSize (72, 12);
     }
   protected:
+    bool event (QEvent * e) override
+    {
+      if (upright_ && e->type () == QEvent::ToolTip)   // i dB di adesso, senza riscriverli dodici volte al secondo
+        setToolTip (QCoreApplication::translate ("MainWindow", "Audio level") + QStringLiteral (": %1 dB").arg (int (*db_ + 0.5f)));
+      return QWidget::event (e);
+    }
     void paintEvent (QPaintEvent *) override
     {
       QPainter p {this};
@@ -518,6 +539,13 @@ namespace
       auto const track = property ("nbmTrack").value<QColor> ();
       p.fillRect (rect (), track.isValid () ? track : QColor {0xe0, 0xe0, 0xe0});
       float const v = std::max (0.f, std::min (90.f, *db_));
+      if (upright_)
+        {
+          int const h = int (height () * v / 90.f), top = int (height () * 0.72);
+          p.fillRect (0, height () - std::min (h, top), width (), std::min (h, top), QColor {0x1e, 0xc0, 0x1e});
+          if (h > top) p.fillRect (0, height () - h, width (), h - top, QColor {0xe0, 0x20, 0x20});
+          return;
+        }
       int const w = int (width () * v / 90.f);
       int const green = int (width () * 0.72);
       p.fillRect (0, 0, std::min (w, green), height (), QColor {0x1e, 0xc0, 0x1e});
@@ -525,6 +553,7 @@ namespace
     }
   private:
     float const * db_;
+    bool upright_;
   };
 
   // IC8TEM-Claude (5/12, tema scuro): pulsante «Caccia W&P+». Sui temi chiari e su WSJT-X classico gli
@@ -532,7 +561,7 @@ namespace
   // colore delle pillole del tema, acceso nel colore d'accento: i due stati restano ben distinti.
   QString nbmHuntButtonCssBase (bool on, QString const& theme)
   {
-    if (!nbm::isDarkTheme (theme))
+    if (!nbm::isDarkTheme (theme) && !nbm::isHighContrastTheme (theme))
       return on
         ? QStringLiteral ("QPushButton#nbmHuntButton {background: #1F6FD1; color: #fff; border: 1px solid #1F6FD1; border-radius: 6px; padding: 6px 14px; font-weight: 600;}")
         : QStringLiteral ("QPushButton#nbmHuntButton {background: #fff; color: #2554A0; border: 1px solid #D5DCEA; border-radius: 6px; padding: 6px 14px; font-weight: 600;}");
@@ -562,7 +591,7 @@ namespace
   // IC8TEM-Claude (5/12, tema scuro): riquadro di stato della Caccia, azzurro chiaro sui temi chiari
   QString nbmHuntStatusCss (QString const& theme)
   {
-    if (!nbm::isDarkTheme (theme))
+    if (!nbm::isDarkTheme (theme) && !nbm::isHighContrastTheme (theme))
       return QStringLiteral ("QLabel {background: #EBF5FF; border: 1px solid #cfe3fb; border-radius: 6px; padding: 6px 10px; color: #1B2430;}");
     return QStringLiteral ("QLabel {background: %1; border: 1px solid %2; border-radius: 6px; padding: 6px 10px; color: %3;}")
       .arg (nbm::themeColor (theme, "accentsoft"), nbm::themeColor (theme, "pillborder"), nbm::themeColor (theme, "fore"));
@@ -573,9 +602,9 @@ namespace
   // diventano il colore d'accento del tema e un rosso chiaro (oltre 5:1). Temi chiari invariati.
   QString nbmHuntStatusText (QString text, QString const& theme)
   {
-    if (!nbm::isDarkTheme (theme)) return text;
+    if (!nbm::isDarkTheme (theme) && !nbm::isHighContrastTheme (theme)) return text;
     text.replace (QStringLiteral ("#1F6FD1"), nbm::themeColor (theme, "accent"), Qt::CaseInsensitive);
-    text.replace (QStringLiteral ("#c0392b"), QStringLiteral ("#FF7A6E"), Qt::CaseInsensitive);
+    text.replace (QStringLiteral ("#c0392b"), nbm::isDarkTheme (theme) ? QStringLiteral ("#FF7A6E") : QStringLiteral ("#A00000"), Qt::CaseInsensitive);
     return text;
   }
 }
@@ -682,6 +711,7 @@ struct MainWindow::NbmMockup
   QPointer<QCheckBox> hopActive;
   QPointer<QLabel> hopNow;
   QPointer<QWidget> wsprLevel;
+  QPointer<QWidget> jtdxLevel;   // voce 880: il livello sottile accanto a Vol TX, quando lo strumento non ci sta
   QPointer<QLabel> wsprLevelLabel;
   QList<qint64> wsprTxSlots;   // inizio (ms UTC) delle mie trasmissioni WSPR
   bool wspr {false};
@@ -1085,9 +1115,7 @@ namespace
   // tema; nei temi chiari e in «WSJT-X classico» non cambia niente. Non per il riquadro rosso: ha sempre il fondo chiaro
   QString nbmThemeLinks (QString html, QString const& theme)
   {
-    if (nbm::isDarkTheme (theme))
-      html.replace (QStringLiteral ("<a href="), QStringLiteral ("<a style=\"color:%1\" href=").arg (nbm::themeColor (theme, "accent")));
-    return html;
+    return nbm::themeLinks (html, theme);
   }
 
   // il carattere a spaziatura fissa solo per le righe; il messaggio va a capo col carattere del titolo
@@ -2170,11 +2198,11 @@ namespace
   // Fuori (on = false) tornano a casa: la barra in cima ai volumi, Menu' e Watchdog nella riga 3 dopo BP. Va chiamata
   // con on = false anche prima che il display esca dalla finestra, se no se li porterebbe dietro.
   void nbmMsStatusExtras (QWidget * status, QBoxLayout * volRow, QBoxLayout * row3, QWidget * bypass, QWidget * bar,
-                          QWidget * menus, QWidget * wdl, QWidget * wd, QSpacerItem *& g1, QSpacerItem *& g2, bool on)
+                          QWidget * wdl, QWidget * wd, QSpacerItem *& g1, QSpacerItem *& g2, bool on)
   {
     auto * sl = status ? qobject_cast<QBoxLayout *> (status->layout ()) : nullptr;
-    if (!volRow || !row3 || !menus) return;
-    bool const there = sl && sl->indexOf (menus) >= 0;
+    if (!volRow || !row3) return;
+    bool const there = sl && g2 && sl->indexOf (g2) >= 0;   // voce 922: lo stacco g2 e' nella riga del display solo insieme ai comandi
     if (on == there || (on && !sl)) return;
     auto dropGap = [sl] (QSpacerItem *& g) {
         if (!g) return;
@@ -2198,7 +2226,7 @@ namespace
           }
         g2 = new QSpacerItem {12, 0, QSizePolicy::Fixed, QSizePolicy::Minimum};
         sl->insertItem (at++, g2);
-        for (QWidget * w : {menus, wdl, wd}) if (w) nbmMoveInto (w, sl, at++, Qt::AlignVCenter);
+        for (QWidget * w : {wdl, wd}) if (w) nbmMoveInto (w, sl, at++, Qt::AlignVCenter);
       }
     else
       {
@@ -2210,14 +2238,13 @@ namespace
             if (auto * sp = volRow->count () > 1 ? volRow->itemAt (1)->spacerItem () : nullptr)
               sp->changeSize (14, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);   // come addSpacing (14)
           }
-        // riga 3: CQ/73, BP, Menu', (12 px) Watchdog TX [min], ...
+        // riga 3: CQ/73, BP, Watchdog TX [min], ...
         int at = row3->indexOf (bypass);
         at = at < 0 ? 0 : at + 1;
-        nbmMoveInto (menus, row3, at);
         if (wdl && wd && sl && sl->indexOf (wdl) >= 0)
           {
-            nbmMoveInto (wdl, row3, at + 2);   // dopo lo spazio di 12 px
-            nbmMoveInto (wd, row3, at + 3);
+            nbmMoveInto (wdl, row3, at);
+            nbmMoveInto (wd, row3, at + 1);
           }
       }
     volRow->invalidate ();
@@ -2518,7 +2545,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     err->setTextInteractionFlags (Qt::TextBrowserInteraction);
     err->hide ();
     // voce 479: «Dettagli» apre il debug di Hamlib e lascia il riquadro dov'e'. Voce 594: chiuso questo si vede quello dopo
-    connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {if (link != QLatin1String ("catdetails")) nbmCloseShownAlert ();});
+    connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {if (link != QLatin1String ("catdetails") && link != QLatin1String ("decoderretry")) nbmCloseShownAlert ();});
+    // IC8TEM-Claude (1/1/2027, voce 929): decoder fermo dopo tutte le riprove. Fuori dal clic: il riquadro cambia testo
+    connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {
+        if (link == QLatin1String ("decoderretry")) QTimer::singleShot (0, this, [this] {nbmDecoderRetry ();});
+        if (link == QLatin1String ("ft8light")) QTimer::singleShot (0, this, [this] {nbmFt8LightWindow ();});   // voce 931
+      });
     // IC8TEM-Claude (9/12, voce 31): al posto della finestra «Rig Control Error» il riquadro porta alle Impostazioni
     connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {
         // IC8TEM-Claude (17/12, voce 479, IK0LYL, FTDX-10): il riquadro mostra solo la frase dell'errore; il debug grezzo
@@ -3542,13 +3574,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                 if (m.modePanelLayout->direction () != d) m.modePanelLayout->setDirection (d);
                 nbm::card::regridForm (m.modeForm, fit.twoRows, 5);
               }
-            // «Menu'» in testa ai pulsanti dopo «Genera messaggi standard»; poi tutti sulla riga di Auto Seq, se entrano
-            if (m.cmdRow3 && m.cmdRow3->indexOf (ui->cbMenus) >= 0) nbmMoveInto (ui->cbMenus, m.cmdRow2b, 0);
+            // i pulsanti dopo «Genera messaggi standard» sulla riga di Auto Seq, se entrano
             int const all = nbm::card::itemNeed (m.cmdRow2) + nbm::card::itemNeed (m.cmdRow2b) + 2 * std::max (0, m.cmdRow2->spacing ());
             nbm::card::splitRow (m.cmdRow2, m.cmdRow2b, ui->genStdMsgsPushButton, nbmCmdOrder (), all > avail);
           }
-        else if (m.cmdRow3 && m.cmdRow2 && m.cmdRow2b && (m.cmdRow2->indexOf (ui->cbMenus) >= 0 || m.cmdRow2b->indexOf (ui->cbMenus) >= 0))
-          nbmMoveInto (ui->cbMenus, m.cmdRow3, 0);
         // margini e spaziature un po' piu' stretti nelle varianti basse (circa 35 px in meno)
         bool const two = m.tall >= 1 || tight;   // 13/12: anche la scheda stretta a tutta altezza
         int const sp = two ? 6 : 10;
@@ -3776,7 +3805,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       gear->setObjectName ("nbmHuntGear");
     }
 
-    // riga 3: Menu' (dal riquadro della banda: la tendina della banda e «S» non servono, le bande sono nella fascia in alto).
+    // riga 3: niente dal riquadro della banda (la tendina della banda e «S» non servono, le bande sono nella fascia in alto).
     // IC8TEM-Claude (16/12, voce 410): CQ/73 e BP si vedono nel blocco di ascolto; le caselle restano lo stato, in un
     // contenitore nascosto dalla disposizione: per nbm::shown contano solo il modo (setVisible di WSJT-X), come prima
     {
@@ -3797,13 +3826,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         band->setParent (more);
         band->hide ();
       }
-    detach (ui->cbMenus);
-    ui->cbMenus->setParent (more);
-    row3->addWidget (ui->cbMenus);
     {
       // watchdog TX sulla finestra principale (richiesta del 30/11): minuti senza attivita' prima di
       // fermare la trasmissione, 0 = spento; e' lo stesso valore di Impostazioni › Generale
-      row3->addSpacing (12);
       auto * wdl = label (tr ("Watchdog TX"), "nbmMuted", more);
       row3->addWidget (wdl);
       mk.wdLabel = wdl;   // voce 111
@@ -4362,12 +4387,6 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       }
       {
         // finestra «Locatori e DXCC» (bozzetto Locatori approvato il 30/11)
-        if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_GRID_DEMO"))
-          QTimer::singleShot (18000, this, [this] {
-              ui->dxCallEntry->setText ("KJ4KFJ");
-              ui->dxGridEntry->setText ("EN74");
-              nbmGridWindow ();
-            });
         auto * gw = new QPushButton {tr ("Locators and DXCC…"), c};
         gw->setObjectName (QStringLiteral ("nbmAsideGrid"));
         gw->setToolTip (tr ("Map of the locators and DXCC entities heard and worked"));
@@ -4407,11 +4426,6 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                           d->resize (qEnvironmentVariableIntValue ("NBM_SETTINGS_W"), qEnvironmentVariableIntValue ("NBM_SETTINGS_H"));
                         QTimer::singleShot (800, d, [d] {
                             d->grab ().save (qEnvironmentVariable ("NBM_SETTINGS_GRAB"));
-                            if (qEnvironmentVariableIsSet ("NBM_SETTINGS_DEBUG"))
-                              for (auto * c : d->findChildren<QWidget *> ())
-                                if (c->isVisible () && c->minimumSizeHint ().width () > 500)
-                                  LOG_INFO ("LARGHEZZA " << c->metaObject ()->className () << " " << c->objectName ().toStdString ()
-                                            << " min " << c->minimumSizeHint ().width () << " minW " << c->minimumWidth ());
                           });
                         return;
                       }
@@ -5566,7 +5580,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         in.homeDir = QDir::homePath ();
         in.instance = QCoreApplication::applicationName ();
         in.testMode = QStandardPaths::isTestModeEnabled ();
+        // IC8TEM-Claude (31/12, voce 868, IC8TEM: «manca la foto della finestra e una voce facile da trovare»)
+        if (QBuffer png {&in.photo}; !png.open (QIODevice::WriteOnly) || !grab ().save (&png, "PNG")) in.photo.clear ();
         LOG_INFO ("Pacchetto per l'assistenza: finestra aperta");
+        boost::log::core::get ()->flush ();   // voce 885: il registro si scrive a gruppi
         nbm::support::showAndCreate (this, in, qEnvironmentVariable ("NBM_SUPPORT_BUNDLE_DIR"));
       });
     ui->menuHelp->addAction (bundle);
@@ -5726,8 +5743,6 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         });
       a->start ();
     }
-    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_RES_DEMO"))
-      QTimer::singleShot (4000, this, [this] {nbmResourcesWindow ();});
   }
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_PING_DEMO"))
     QTimer::singleShot (4000, this, [this] {
@@ -5737,26 +5752,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         QVector<short> s (raw.size () / 2);
         memcpy (s.data (), raw.constData (), s.size () * 2);
         nbmShowMsDisplaySoon ();
-        if (qEnvironmentVariableIsSet ("NBM_PING_MODE"))
-          if (auto * b = m_nbmPing->findChild<QPushButton *> ("nbmPingMode_" + qEnvironmentVariable ("NBM_PING_MODE"))) b->click ();
         for (int k = 3584; k <= s.size (); k += 3584) m_nbmPing->feed (s.constData (), k, "094000", 30.0);
-        if (qEnvironmentVariableIsSet ("NBM_PING_MODE"))
-          {
-            m_nbmPing->feed (s.constData (), 3584, "094030", 30.0);   // fine periodo: decodifica MSHV
-            for (auto * b : m_nbmPing->findChildren<QPushButton *> ())
-              if (b->isCheckable () && !b->objectName ().startsWith ("nbmPingMode")) b->setChecked (true);
-            return;
-          }
-        if (qEnvironmentVariableIsSet ("NBM_PING_AUTO"))
-          {
-            m_nbmPing->setAuto (true);
-            m_nbmPing->feed (s.constData (), 3584, "094030", 30.0);   // nuovo periodo: parte la rete (N1)
-            m_nbmPing->findChild<QPushButton *> ()->parentWidget ();
-            for (auto * b : m_nbmPing->findChildren<QPushButton *> ())
-              if (b->isCheckable () && !b->objectName ().startsWith ("nbmPingMode")) b->setChecked (true);   // periodo precedente
-          }
-        else
-          nbmPingPick (0.0, 30.0, true);      // tutte le decodifiche del periodo (linee rosse)
+        nbmPingPick (0.0, 30.0, true);      // tutte le decodifiche del periodo (linee rosse)
         QTimer::singleShot (500, this, [this] {
             if (auto * full = m_nbmPing->findChildren<QWidget *> ().value (0)) Q_UNUSED (full);
           });
@@ -5769,9 +5766,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     QTimer::singleShot (2500, this, [this] {
         if (m_mode != "MSK144") on_actionMSK144_triggered ();
         nbmEnsurePingDisplay ();
-        // voce 146: NBM_FSK441_DEMO_MODE=JT6M prova gli stessi messaggi in JT6M
-        auto const demoMode = qEnvironmentVariable ("NBM_FSK441_DEMO_MODE", QStringLiteral ("FSK441"));
-        if (auto * b = m_nbmPing->findChild<QPushButton *> ("nbmPingMode_" + demoMode)) b->click ();
+        if (auto * b = m_nbmPing->findChild<QPushButton *> (QStringLiteral ("nbmPingMode_FSK441"))) b->click ();
         ui->dxCallEntry->setText (qEnvironmentVariable ("NBM_FSK441_DEMO").trimmed ().toUpper ());
         nbmFsk441GenMsgs ();
         LOG_INFO ("Prova FSK441: modo " << m_nbmPing->msMode () << ", DX " << ui->dxCallEntry->text () << ", Tx1 \""
@@ -5835,8 +5830,31 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           });
       }
     ui->menuFile->insertMenu (ui->menuFile->actions ().value (2), sub);
+    // IC8TEM-Claude (1/1/2027, voce 932, IC8TEM: «tetto di 5 GB, regolabile»): spazio massimo dei WAV salvati
+    auto * space = new QMenu {tr ("Maximum space for saved WAV files"), this};
+    space->setObjectName (QStringLiteral ("nbmMenuWavCap"));
+    auto * spaceGroup = new QActionGroup {space};
+    int const curGB = m_settings->value ("NBM/WavCapGB", int (nbm::savedfiles::defaultCapGB)).toInt ();
+    for (int gb : {0, 1, 2, 5, 10, 20, 50, 100})
+      {
+        auto * a = space->addAction (gb ? tr ("%1 GB").arg (gb) : tr ("No limit"));
+        a->setCheckable (true);
+        a->setChecked (gb == curGB);
+        spaceGroup->addAction (a);
+        connect (a, &QAction::triggered, this, [this, gb] {
+            if (gb == m_settings->value ("NBM/WavCapGB", int (nbm::savedfiles::defaultCapGB)).toInt ()) return;
+            m_settings->setValue ("NBM/WavCapGB", gb);
+            // revisione: un clic sbagliato (1 GB invece di 100) non deve cancellare subito: col limite nuovo si riparte
+            // dall'avviso e dai suoi giorni
+            m_settings->remove ("NBM/WavCapFrom");
+            nbmClearAlert (QStringLiteral ("wav-cap"));
+            LOG_INFO ("WAV salvati: spazio massimo " << (gb ? QString::number (gb) + " GB" : QString {"senza limite"}));
+            nbmPruneSavedWav ();
+          });
+      }
+    ui->menuFile->insertMenu (ui->menuFile->actions ().value (3), space);
     auto * t = new QTimer {this};
-    t->setInterval (6 * 3600 * 1000);
+    t->setInterval (3600 * 1000);   // voce 932: ogni ora (prima 6), con Salva tutto sono 90 MB l'ora per canale
     connect (t, &QTimer::timeout, this, [this] {nbmPruneSavedWav ();});
     t->start ();
     QTimer::singleShot (60000, this, [this] {nbmPruneSavedWav ();});
@@ -6006,8 +6024,6 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     t->start ();
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SDR_DEMO"))
       QTimer::singleShot (4000, this, [this] {nbmSdrDialog ();});
-    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_P7_DEMO"))
-      QTimer::singleShot (4000, this, [this] {nbmDualSameFreqPopup ();});
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_MSPILL_DEMO"))
       QTimer::singleShot (4000, this, [this] {
           nbmSelectMsMode (qEnvironmentVariable ("NBM_MSPILL_DEMO"));
@@ -6113,40 +6129,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         QTimer::singleShot (0, this, SLOT (on_actionSettings_triggered ()));
       });
     ui->menuTools->addAction (act);
-    // prova a vista: NBM_TEST_GUI e NBM_MS_MACROS_GRAB=foto.png aprono la finestra e la fotografano
-    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_MS_MACROS_GRAB"))
-      QTimer::singleShot (8000, this, [this] {
-          auto * d = new NbmMsMacrosDialog {m_settings, this};
-          d->setAttribute (Qt::WA_DeleteOnClose);
-          d->show ();
-          QTimer::singleShot (1500, d, [this, d] {
-              auto const file = qEnvironmentVariable ("NBM_MS_MACROS_GRAB");
-              LOG_INFO ("Macro MS: foto della finestra " << file << " " << (d->grab ().save (file) ? "fatta" : "NON fatta"));
-              if (auto * b = findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")))
-                LOG_INFO ("Macro MS: pulsante " << (b->isVisible () ? "visibile" : "nascosto") << ", " << (b->isEnabled () ? "acceso" : "spento"));
-              d->close ();
-            });
-        });
   }
 
   // G4 popup 6: importazione da MSHV-IC8TEM voce per voce (menu File)
   // IC8TEM-Claude (4/12, import impostazioni): la voce del menu ora apre l'importazione unica da
-  // WSJT-X / JTDX / MSHV (copie di sicurezza, anteprima, prefill delle Impostazioni);
-  // nbmImportMshv resta per la prova NBM_MSHV_DEMO
+  // WSJT-X / JTDX / MSHV (copie di sicurezza, anteprima, prefill delle Impostazioni)
   {
     auto * act = new QAction {tr ("Import settings from WSJT-X / JTDX / MSHV…"), this};
     act->setObjectName (QStringLiteral ("nbmActImportSettings"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (act, &QAction::triggered, this, [this] {
-        if (nbm::SettingsImportDialog::run (this, m_config, m_settings)) ui->actionSettings->trigger ();
+        bool const open = nbm::SettingsImportDialog::run (this, m_config, m_settings, false, m_multi_settings, [this] {writeSettings ();});
+        nbmProfRebuild ();   // voce 882: ci possono essere profili completi nuovi
+        if (open) ui->actionSettings->trigger ();
       });
     ui->menuFile->insertAction (ui->menuFile->actions ().value (0), act);
-    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_MSHV_DEMO"))
-      QTimer::singleShot (5000, this, [this] {nbmImportMshv ();});
-    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_PREFILL_DEMO"))
-      QTimer::singleShot (5000, this, [this] {
-          m_config.nbm_set_prefill ({{"callsign", "IC8TEM"}, {"grid", "JN70CN"}, {"ptt", "CAT"}, {"cat_baud", "19200"}});
-          ui->actionSettings->trigger ();
-        });
   }
 
   // D3: Q65 Pile-up dal menu Decodifica (in WSJT-X: Ctrl+clic destro sul pulsante Q65)
@@ -6242,10 +6238,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       ui->menuDecode->addAction (rxbw);
     }
     // solo per le prove senza radio: NBM_LATE_SELFTEST=<wav FT8> fa girare la fase tardiva su quel periodo
-    // (voce 834: NBM_LATE_SELFTEST_AGAIN_MS=<ms> la ripete, per vedere il decoder di MSHV che si ricrea)
     if (qEnvironmentVariableIsSet ("NBM_LATE_SELFTEST"))
-      for (int const wait : {1500, qEnvironmentVariableIntValue ("NBM_LATE_SELFTEST_AGAIN_MS")})
-      if (wait > 0) QTimer::singleShot (wait, this, [this] {
+      QTimer::singleShot (1500, this, [this] {
           QFile f {qEnvironmentVariable ("NBM_LATE_SELFTEST")};
           if (!f.open (QIODevice::ReadOnly)) return;
           f.seek (44);
@@ -6258,29 +6252,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           m_nbmLatePending = true;
           nbmLateMaybeStart ();
         });
-    if (m_settings->value ("NBM/MultiAnswer/On", false).toBool ()) m_nbmMaAct->setChecked (true);
-    // solo per le schermate di prova: NBM_MA_DEMO=<png> riempie slot e coda e salva il waterfall
-    if (qEnvironmentVariableIsSet ("NBM_MA_DEMO"))
-      QTimer::singleShot (2500, this, [this] {
-          m_nbmMaOn = true;
-          m_nbmMa.tries = 4;
-          NbmMaSlot a; a.call = "LY1NM"; a.state = 1;
-          NbmMaSlot b; b.call = "RA9FEL"; b.state = 0; b.tries = 1;
-          NbmMaSlot c; c.call = "BI6LWM"; c.state = 2;
-          m_nbmMaSlots = {a, b, c};
-          m_nbmMaTxMsgs = {qMakePair (QString {"LY1NM IC8TEM RR73"}, 419), qMakePair (QString {"RA9FEL IC8TEM -07"}, 904),
-                           qMakePair (QString {"BI6LWM IC8TEM 73"}, 1601)};
-          NbmMaEntry e1; e1.call = "RV9WJP"; e1.hz = 221;
-          NbmMaEntry e2; e2.call = "JH2BJL"; e2.hz = 1817;
-          NbmMaEntry e3; e3.call = "VK1GWC"; e3.hz = 2310;
-          m_nbmMaQueue = {e1, e2, e3};
-          m_wideGraph->show ();
-          nbmMaRefresh ();
-          QTimer::singleShot (2500, this, [this] {m_wideGraph->grab ().save (qEnvironmentVariable ("NBM_MA_DEMO"));});
-        });
-    // solo per le schermate di prova (NBM_TEST_GUI + NBM_PILEUP_DEMO): Q65 Pile-up con chiamanti finti
-    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TXLIMIT_DEMO"))
-      QTimer::singleShot (5000, this, [this] {nbmTxLimitsOk ();});
+    // IC8TEM-Claude (1/1, voce 933, IC8TEM: «Multi Answer sempre spenta all'avvio»): ogni finestra principale nuova parte con la
+    // MA spenta: avvio, riavvio dopo un aggiornamento, cambio di configurazione o di profilo completo. Il cambio di vista non
+    // rifa' la finestra e non la tocca. La chiave delle versioni di prima si toglie; le opzioni (NBM/MultiAnswer/...) restano
+    m_settings->remove ("NBM/MultiAnswer/On");
     // IC8TEM-Claude (9/12, voce 8): solo per le schermate di prova (NBM_TEST_GUI + NBM_CALLSME_DEMO): righe finte in
     // Attivita' di banda, due mi chiamano e poi scorrono via -> striscia «chi mi chiama» in cima
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CALLSME_DEMO"))
@@ -6328,6 +6303,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                                                                        + me + QStringLiteral (" VE3/DL1ABCD/P -12")},
                                                           me, m_mode, m_config.DXCC (), m_logBook, m_currentBandPeriod, m_config.ppfx ());
             }
+          // foto della 1.19 (1/1/2027): righe coi segni: a priori senza elenco PSK Reporter (938), ricevitore SDR e tutti e due (771)
+          QStringList const marked {QStringLiteral ("  700 ~  %1 VE3/DL1ABCD/P -12  ? a2 [?]").arg (me), QStringLiteral ("  900 ~  CQ DX UA0ABC PO02 [S]"),
+                                    QStringLiteral (" 1100 ~  CQ 3D2AG RH91 [S]"), QStringLiteral (" 1100 ~  CQ 3D2AG RH91")};
+          for (auto const& row : marked)
+            {
+              ui->decodedTextBrowser->setNbmHeldRow (row.endsWith (QLatin1String ("[?]")) ? 1 : 0);
+              ui->decodedTextBrowser->displayDecodedText (DecodedText {QStringLiteral ("121000 -15  0.1 ") + row.mid (1)}, me, m_mode, m_config.DXCC (), m_logBook,
+                                                          m_currentBandPeriod, m_config.ppfx ());
+              ui->decodedTextBrowser->setNbmHeldRow (0);
+            }
         });
     // IC8TEM-Claude (19/12, voce 533, IK0NHT: «Attivita' di banda non scrive piu' le decodifiche», FT8 su 80 m): solo per
     // le prove (NBM_TEST_GUI + NBM_FLOOD_DEMO=<periodi>): ogni 250 ms un periodo FT8 finto da 45 righe per le stesse
@@ -6361,8 +6346,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                   bool f = false;
                   if (!applyFiltering (dt, f, &c)) continue;
                   displayDecodedTextLine (dt, line, QString {}, false, 0.f, false, c, nbmFilterHides (dt));
-                  bool pw = false, pd = false;
-                  applyHighlighting (dt, b, true, pw, pd, &c);
+                  applyHighlighting (dt, b, true, &c);
                 }
               QApplication::processEvents ();
               auto * sb = b->verticalScrollBar ();
@@ -6395,12 +6379,6 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                                 QStringLiteral (" -11  0.1 1830 ~  F5ABC OH2BH KP20"), QStringLiteral (" -06  0.1  610 ~  ") + me + QStringLiteral (" DL1ABC -12")})
             ui->decodedTextBrowser->displayDecodedText (DecodedText {hms + m}, me, m_mode, m_config.DXCC (), m_logBook,
                                                         m_currentBandPeriod, m_config.ppfx ());
-        });
-    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_PILEUP_DEMO"))
-      QTimer::singleShot (4000, this, [this, act] {
-          act->trigger ();
-          nbmShowPileup ({"0412  -24  K1JT  FN20", "0413  -21  DL7APA  JO62 #", "0413  -26  JA6XED  PM53",
-                          "0414  -19  OZ1LPR  JO55", "0414  -27  VK3UM  QF22"});
         });
     // IC8TEM-Claude (10/12, voce 132): solo per le prove (NBM_TEST_GUI + NBM_HSCROLL_DEMO, con NBM_CALLSME_DEMO): la
     // barra orizzontale di Attivita' di banda trascinata a destra (come in JTDX, che la ricordava), poi un periodo nuovo
@@ -6579,6 +6557,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               if (!m_nbmBatchUpload)
                 {
                   m_nbmBatchUpload = new nbm::LogBatchUpload {&m_network_manager, m_settings, this};
+                  // voce 942: le stesse di Impostazioni › Avanzate e dell'invio automatico
+                  m_nbmBatchUpload->setEqsl ([this] {return qMakePair (m_config.eqsl_username ().trimmed (), m_config.eqsl_passwd ());},
+                                             [this] (QPair<QString, QString> const& login) {
+                      bool const safe = m_config.set_eqsl_login (login.first, login.second);
+                      if (m_nbmLogUpload) m_nbmLogUpload->refresh (nbm::LogUpload::Service::Eqsl, m_config.send_to_eqsl ());
+                      return safe;
+                    });
                   connect (m_nbmBatchUpload.data (), &nbm::LogBatchUpload::finished, this, [this] (QString t, bool ok, QString d) {
                       auto const line = tr ("Log upload %1: %2").arg (t, ok ? tr ("ok") + " — " + d : tr ("failed — %1").arg (d));
                       if (ok) showStatusMessage (line); else showStatusRefusal (line);
@@ -6605,50 +6590,17 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           h.usState = [this] (QString const& call, QString const& grid) {
               return nbm::sureUsState (QStringLiteral ("K"), nbm::usState (*m_logBook.countries (), call, grid));
             };
+          h.corrected = [this] (nbm::qsofix::Pairs const& pairs, bool group) {nbmQsosCorrected (pairs, group);};   // voce 940
+          h.notSentCount = [this] {return nbmNotSentCount ();};   // voce 941
+          h.notSent = [this] {nbmNotSentWindow ();};
           m_nbmLogWindow = new nbm::LogWindow {m_config.adif_log_file_path (), m_settings, h, this};
           m_nbmLogWindow->show ();
+          // la risposta di un servizio cambia il numero e l'elenco
+          if (m_nbmLogUpload) connect (m_nbmLogUpload.data (), &nbm::LogUpload::result, m_nbmLogWindow.data (), [this] {nbmNotSentRefresh ();});
+          if (m_nbmLotwAuto) connect (m_nbmLotwAuto.data (), &nbm::LotwAuto::result, m_nbmLogWindow.data (), [this] {nbmNotSentRefresh ();});
         });
       ui->menuFile->insertAction (ui->menuFile->actions ().value (1), logAct);
       addAction (logAct);
-      // IC8TEM-Claude (9/12, voce 56): prova a vista senza mani, come NBM_FILTER_GRAB: con NBM_TEST_GUI,
-      // NBM_LOGWIN_GRAB=<file.png> apre la finestra Log dopo 6 s, la salva 1,5 s dopo e la chiude
-      if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_LOGWIN_GRAB"))
-        QTimer::singleShot (6000, this, [this, logAct] {
-            logAct->trigger ();
-            QTimer::singleShot (1500, this, [this] {
-                if (!m_nbmLogWindow) return;
-                auto const file = qEnvironmentVariable ("NBM_LOGWIN_GRAB");
-                // NBM_LOGWIN_TIP: apre anche il fumetto del campo data e lo mette nella foto
-                auto * when = m_nbmLogWindow->findChild<QLineEdit *> (QStringLiteral ("nbmFictWhen"));
-                if (qEnvironmentVariableIsSet ("NBM_LOGWIN_TIP") && when)
-                  {
-                    QToolTip::showText (when->mapToGlobal (QPoint {when->width () / 2, when->height () + 4}), when->toolTip (), when);
-                    QTimer::singleShot (900, this, [this, file] {
-                        if (!m_nbmLogWindow) return;
-                        QPixmap const win = m_nbmLogWindow->grab ();
-                        QWidget * tip = nullptr;
-                        for (auto * w : QApplication::topLevelWidgets ())
-                          if (w->inherits ("QTipLabel") && w->isVisible ()) tip = w;
-                        QRect all {m_nbmLogWindow->mapToGlobal (QPoint {0, 0}), win.size () / win.devicePixelRatio ()};
-                        if (tip) all = all.united (tip->geometry ());
-                        QPixmap shot {all.size ()};
-                        shot.fill (Qt::white);
-                        QPainter p {&shot};
-                        p.drawPixmap (m_nbmLogWindow->mapToGlobal (QPoint {0, 0}) - all.topLeft (), win);
-                        if (tip) p.drawPixmap (tip->geometry ().topLeft () - all.topLeft (), tip->grab ());
-                        p.end ();
-                        bool const ok = shot.save (file);
-                        LOG_INFO ("Finestra Log: foto di prova col fumetto " << (tip ? "aperto" : "NON aperto") << (ok ? ", salvata in " : ", NON salvata in ") << file.toStdString ());
-                        QToolTip::hideText ();
-                        m_nbmLogWindow->close ();
-                      });
-                    return;
-                  }
-                bool const ok = m_nbmLogWindow->grab ().save (file);
-                LOG_INFO ("Finestra Log: foto di prova " << (ok ? "salvata in " : "NON salvata in ") << file.toStdString ());
-                m_nbmLogWindow->close ();
-              });
-          });
     }
     // #18: riconfigurazione guidata a step (non azzera niente)
     auto * wiz = new QAction {tr ("Guided reconfiguration…"), this};
@@ -6686,8 +6638,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         ask.sources = !m_config.supplemental_history_files ().isEmpty () || !m_config.supplemental_history_folders ().isEmpty ();
         ask.logHasQsos = nbm::otheradif::logHasQsos (m_config.adif_log_file_path ());
         ask.otherWindow = firstRunNow || nbmForceSetup || newsNow;
-        // in --test-mode mai, nemmeno per le foto delle altre finestre: solo con NBM_TEST_OTHER_ADIF
-        ask.testMode = QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_OTHER_ADIF");
+        ask.testMode = QStandardPaths::isTestModeEnabled ();   // in --test-mode mai, nemmeno per le foto delle altre finestre
         if (ask.sources || ask.logHasQsos) m_settings->setValue (nbm::otheradif::askedKey (), true);   // non serve piu' guardare
         else if (nbm::otheradif::shouldPropose (ask))
           QTimer::singleShot (4000, this, [this] {if (!m_closing) nbmOtherAdifWindow (true);});
@@ -6715,14 +6666,6 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           // versione nuova, voce 489) copriva le novita' e si prendeva l'Esc
           if (m_splash && m_splash->isVisible ()) m_splash->hide ();
           box->show ();
-          // prova a vista (solo NBM_TEST_GUI): NBM_NEWS_GRAB=<png> fotografa la finestrella e la chiude
-          auto const grab = qEnvironmentVariable ("NBM_NEWS_GRAB");
-          if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && !grab.isEmpty ())
-            QTimer::singleShot (1500, box, [box, grab] {
-                bool const ok = box->grab ().save (grab);
-                LOG_INFO ("Novità: foto di prova " << (ok ? "salvata in " : "NON salvata in ") << grab.toStdString ());
-                box->close ();
-              });
         });
   }
 
@@ -6762,14 +6705,6 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
       {
         QTimer::singleShot (7000, this, [this] {nbmMshvParallel (true, false);});
-        // IC8TEM-Claude (9/12, voce 84): prova senza clic: NBM_MSHVPAR_STOP_S=N spegne il confronto dopo N secondi,
-        // come il menu (chiude MSHV e cancella la copia)
-        auto const stopS = qEnvironmentVariableIntValue ("NBM_MSHVPAR_STOP_S");
-        if (stopS > 0 && qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
-          QTimer::singleShot (7000 + stopS * 1000, this, [this] {
-              LOG_INFO ("MSHV parallelo: prova NBM_MSHVPAR_STOP_S, spengo come dal menu");
-              nbmMshvParallel (false, true);
-            });
       }
   }
 
@@ -7168,7 +7103,6 @@ void MainWindow::nbmApplyTooltips ()
   tip (ui->sbF_High, tr ("Highest audio frequency searched by the decoder"));
   tip (ui->cbWorkDupes, tr ("Also answer stations already worked"));
   tip (ui->cbNoOwnCall, tr ("Do not show the decodes containing my call in Band activity"));
-  tip (ui->cbMenus, tr ("Show or hide the menu bar"));
   tip (ui->RoundRobin, tr ("Transmission sequence among the stations (round robin)"));
   tip (ui->WSPRfreqSpinBox, tr ("WSPR transmit audio frequency"));
   for (auto * b : {ui->pbSF1, ui->pbSF2, ui->pbSF3, ui->pbSF4, ui->pbSF5, ui->pbSF6, ui->pbSF7, ui->pbSF8})
@@ -7309,7 +7243,7 @@ void MainWindow::nbmApplyTooltips ()
                 check (width () == w && height () == h, QStringLiteral ("finestra %1x%2, chiesta %3x%4").arg (width ()).arg (height ()).arg (w).arg (h));
                 // la misura vera del testo la da' il foglio di stile, non qApp->font (): una etichetta della scheda
                 *lines << QStringLiteral ("       etichetta «Tx»: %1 %2 pt").arg (m_txFrequencyLabel ? m_txFrequencyLabel->font ().family () : QString {}).arg (m_txFrequencyLabel ? m_txFrequencyLabel->font ().pointSizeF () : -1);
-                check (ui->cbMenus->isVisible () && !ui->cbMenus->visibleRegion ().isEmpty (), QStringLiteral ("«Menu'» visibile"));
+                check (menuBar ()->isVisible (), QStringLiteral ("barra con ☰ Menu visibile"));
                 check (!ui->ignoreButton->isVisible () || ui->ignoreButton->width () >= nbm::shrink::minWidth (ui->ignoreButton, ui->ignoreButton->text ()),
                        QStringLiteral ("«Ignora» largo %1 px").arg (ui->ignoreButton->width ()));
                 auto * strip = findChild<QWidget *> (QStringLiteral ("nbmBandStrip"));
@@ -7506,26 +7440,6 @@ void MainWindow::nbmApplyTooltips ()
                 m_wideGraph->resize (w, sh);
               }
           });
-        // IC8TEM-Claude (10/12, voce 149): solo per le prove, NBM_GRAB_DRAG=<px> trascina col mouse (eventi finti) la
-        // maniglia fra Attivita' di banda e la colonna destra (negativo = verso sinistra), 1,5 s prima della foto
-        if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_GRAB_DRAG"))
-          QTimer::singleShot (std::max (0, grabAt - 1500), this, [this] {
-              auto * sp = ui->decodes_splitter;
-              auto * hd = sp->count () == 2 ? sp->handle (1) : nullptr;
-              if (!hd) return;
-              int const dx = qEnvironmentVariableIntValue ("NBM_GRAB_DRAG");
-              QPoint const a {hd->width () / 2, hd->height () / 2}, b {a.x () + dx, a.y ()};
-              auto send = [hd] (QEvent::Type t, QPoint p, Qt::MouseButtons bs) {
-                  QMouseEvent e {t, p, hd->mapTo (hd->window (), p), hd->mapToGlobal (p), Qt::LeftButton, bs, Qt::NoModifier};
-                  QCoreApplication::sendEvent (hd, &e);
-                };
-              auto const before = sp->sizes ();
-              send (QEvent::MouseButtonPress, a, Qt::LeftButton);
-              send (QEvent::MouseMove, b, Qt::LeftButton);
-              send (QEvent::MouseButtonRelease, b, Qt::NoButton);
-              LOG_INFO ("Prova NBM_GRAB: divisore trascinato di " << dx << " px, colonna destra " << before.value (1)
-                        << " -> " << sp->sizes ().value (1) << " px");
-            });
         QTimer::singleShot (grabAt, this, [this] {
             auto const file = qEnvironmentVariable ("NBM_GRAB");
             auto const ok = grab ().save (file);
@@ -7544,22 +7458,6 @@ void MainWindow::nbmApplyTooltips ()
                   p.drawPixmap (112, 24, windowIcon ().pixmap (16, 16));
                 }
                 sheet.save (qEnvironmentVariable ("NBM_GRAB_ICON"));
-              }
-            // voce 80: NBM_GRAB_ASTRO=<file.png> salva anche la finestra Astro (Doppler, Own Echo, Tx Shift)
-            if (m_astroWidget && qEnvironmentVariableIsSet ("NBM_GRAB_ASTRO") && m_astroWidget->isVisible ())
-              m_astroWidget->grab ().save (qEnvironmentVariable ("NBM_GRAB_ASTRO"));
-            // IC8TEM-Claude (10/12, voce 155): NBM_GRAB_ABOUT=<file.png> salva anche la finestra Informazioni (Crediti)
-            // com'e' sullo schermo e, in <file>-testo.png, tutto il testo (anche la parte da scorrere)
-            if (qEnvironmentVariableIsSet ("NBM_GRAB_ABOUT"))
-              {
-                CAboutDlg about {this};
-                about.show ();
-                QCoreApplication::processEvents ();
-                auto const aboutFile = qEnvironmentVariable ("NBM_GRAB_ABOUT");
-                about.grab ().save (aboutFile);
-                if (auto * label = about.findChild<QLabel *> (QStringLiteral ("labelTxt")))
-                  label->grab ().save (QString {aboutFile}.replace (QStringLiteral (".png"), QStringLiteral ("-testo.png")));
-                LOG_INFO ("Prova NBM_GRAB: finestra Informazioni " << about.width () << "x" << about.height ());
               }
             // voce 100: NBM_GRAB_ASIDE=<file.png> salva anche la finestra separata delle schede
             if (m_nbmMock && m_nbmMock->asideWindow && qEnvironmentVariableIsSet ("NBM_GRAB_ASIDE") && m_nbmMock->asideWindow->isVisible ())
@@ -7814,15 +7712,25 @@ void MainWindow::nbmRefreshMockup ()
             nbmHuntUpdate ();   // IC8TEM-Claude (5/12, tema scuro): rifa' anche i colori delle parole evidenziate
           }
       }
-    if (mk.wsprLevel)
+    if (mk.msBar)   // numeri della scala dei modi MS
       {
-        QColor const track = nbm::isDarkTheme (theme) ? QColor {nbm::themeColor (theme, "pill")} : QColor {};
-        if (mk.wsprLevel->property ("nbmTrack").value<QColor> () != track)
+        QColor const ink = fore.isEmpty () ? QColor {} : QColor {fore};
+        if (mk.msBar->property ("nbmInk").value<QColor> () != ink)
           {
-            mk.wsprLevel->setProperty ("nbmTrack", track);
-            mk.wsprLevel->update ();
+            mk.msBar->setProperty ("nbmInk", ink);
+            mk.msBar->update ();
           }
       }
+    for (QWidget * lv : {mk.wsprLevel.data (), mk.jtdxLevel.data ()})
+      if (lv)
+        {
+          QColor const track = nbm::isDarkTheme (theme) ? QColor {nbm::themeColor (theme, "pill")} : QColor {};
+          if (lv->property ("nbmTrack").value<QColor> () != track)
+            {
+              lv->setProperty ("nbmTrack", track);
+              lv->update ();
+            }
+        }
   }
 
   // profili: le configurazioni del menu Configurazioni
@@ -8260,8 +8168,11 @@ void MainWindow::nbmReconnectTick ()
 {
   qint64 const now = nbm::power::uptimeMs ();
   bool const txNow = m_transmitting || g_iptt == 1 || m_tune || ptt0Timer.isActive ();   // voce 593: fino al PTT abbassato
+  nbmCqNoneTick ();      // voce 921
   nbmRefreshAlerts ();   // voce 594: scaduto il tempo di quello davanti, o il minuto di uno chiuso a mano
   nbmTxCardWatchTick (now);   // voce 699
+  nbmAwayTick (now);          // voce 927
+  nbmWsprdTick (now);         // voce 928
 
   // CAT: niente radio scelta -> niente da riconnettere; con le Impostazioni aperte si aspetta (le riapplica lei)
   if (m_nbmCatReconnect.retrying ())
@@ -8391,10 +8302,14 @@ void MainWindow::nbmEnsurePingDisplay ()
       m_nbmPing->setCleaning (m_settings->value ("NBM/MsZap", false).toBool (), m_settings->value ("NBM/MsNb", false).toBool ());
       // D5: modi MS di MSHV in ricezione dal display (FSK441, JTMS, ISCAT, JT6M)
       m_nbmMshv = new nbm::MshvEngine {this};
+      // IC8TEM-Claude (1/1, voce 943; IC8TEM l'8/12: «se incontra un ping lo deve decodificare all'istante con il sistema mshv e
+      // wsjtx»): senza questo permesso il motore rifiuta MSK144 in silenzio. Dal 6/12 il registro diceva «WSJT-X + MSHV» ma
+      // lavorava solo WSJT-X, e con «solo MSHV» nessuno dei due (registri dal 7 al 30/12: mai «modo MSK144»)
+      m_nbmMshv->setAllowMsk144 (true);
       // IC8TEM-Claude (10/12, voce 110): FSK441, soglia dei ping e testo parziale dei ping corti (comandi nella riga del
       // modo del display MS, visibili solo in FSK441/FSK315)
       {
-        int const sdb = nbm::fsk441rx::clampThreshold (m_settings->value ("NBM/Fsk441SogliaDb", nbm::fsk441rx::kThresholdDefault).toInt ());
+        int const sdb = nbm::fsk441rx::savedThreshold (m_settings->value ("NBM/Fsk441SogliaDb", nbm::fsk441rx::kThresholdDefault).toInt ());
         bool const partial = m_settings->value ("NBM/Fsk441Parziali", true).toBool ();
         m_nbmMshv->setFskRx (sdb, partial);
         m_nbmPing->setFskRx (sdb, partial);
@@ -8421,8 +8336,8 @@ void MainWindow::nbmEnsurePingDisplay ()
       // altro modo mettendo una lettera nelle parentesi»): secondo motore FSK441 «N» (NbmFsk441N: idee di wstools G4KLX,
       // FSK441-PLUS/sdroxide, M1GEO). Stesso audio del periodo passato a MSHV; parte a fine passata di MSHV, in un thread
       // a parte. Le righe che MSHV ha gia' dato non si ripetono; quelle nuove escono con «(N)» nella colonna delle
-      // annotazioni (come «(L)»), nel display MS e nel registro verboso («FSK441-N»). Come le righe tardive non guidano
-      // auto-sequenza, rapporto dai ping e PSK Reporter. Acceso di serie dalla voce 898 (NBM/Fsk441MotoreN), pulsante «N» nella riga FSK441
+      // annotazioni (come «(L)»), nel display MS e nel registro verboso («FSK441-N»). Non vanno a PSK Reporter e
+      // guidano auto-sequenza e rapporto dai ping solo se intere e coi due nominativi giusti (voce 899). Acceso di serie dalla voce 898 (NBM/Fsk441MotoreN), pulsante «N» nella riga FSK441
       {
         auto * fskN = new nbm::Fsk441NRunner {m_nbmMshv};
         bool const on = m_settings->value ("NBM/Fsk441MotoreN", true).toBool ();
@@ -8485,7 +8400,20 @@ void MainWindow::nbmEnsurePingDisplay ()
             m_nbmSecondChannelLine = true;   // come la fase tardiva: niente auto-sequenza, PSK Reporter, rapporto dai ping
             filtered = ignored = false;      // stato per riga del display (vedi nbmLateIngest)
             m_muted = false;
+            // IC8TEM-Claude (30/12, voce 899): la riga (N) intera, per me e dal DX del QSO, guida la sequenza come quella di
+            // MSHV (stessi passi, col suo ping per il rapporto). Le altre si vedono soltanto. Si giudica il testo mostrato
+            auto const now = QDateTime::currentDateTimeUtc ().time ();
+            m_nbmFskNGuide = !m_diskData && nbm::fsk441::freshPeriod (hms, QTime {0, 0}.secsTo (now), m_TRperiod)
+              && nbm::fsk441::wholeForMe (msg.left (37), m_config.my_callsign (), ui->dxCallEntry->text (),
+                                          nbm::fsk441::exchangeFor (nbm::fsk441::cachedMacros (m_settings), "FSK441"));
+            if (m_nbmFskNGuide)
+              {
+                m_nbmFskLastMs = ms;
+                m_nbmFskLastDb = db;
+                LOG_INFO ("FSK441-N " << utc << ": riga intera dal DX del QSO, guida la sequenza: " << msg);
+              }
             nbmFastDecodeLine (line, 0);
+            m_nbmFskNGuide = false;
             m_nbmSecondChannelLine = false;
             m_nbmFastModeLabel.clear ();
           });
@@ -8539,9 +8467,10 @@ void MainWindow::nbmEnsurePingDisplay ()
               else
                 m_nbmMshv->setFskQso ({}, {});
               // IC8TEM-Claude (11/12, voce 210): il motore N tiene l'audio dei soli periodi che MSHV decodifica davvero
+              auto const audio = nbmMsAudio (p);   // voce 907
               if (auto * fskN = m_nbmMshv->findChild<nbm::Fsk441NRunner *> ())
-                if (fskN->enabled () && m_nbmPing->msMode () == "FSK441" && m_mode == "MSK144") fskN->periodStart (p.utc, p.samples, m_nbmMshv->runningUtc ());
-              m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
+                if (fskN->enabled () && m_nbmPing->msMode () == "FSK441" && m_mode == "MSK144") fskN->periodStart (p.utc, audio, m_nbmMshv->runningUtc ());
+              m_nbmMshv->decodePeriod (audio.constData (), audio.size (), p.utc);
             }
         });
       connect (m_nbmMshv, &nbm::MshvEngine::decoded, this,
@@ -8571,7 +8500,8 @@ void MainWindow::nbmEnsurePingDisplay ()
           d.df = df;
           d.message = msg;
           d.picked = picked;
-          if (m_nbmPing) m_nbmPing->addDecode (d);
+          bool const reread = m_nbmPing && m_nbmPing->takeLost (utc, t, msg);   // voce 908: ping di un periodo gia' uscito
+          if (m_nbmPing && !reread) m_nbmPing->addDecode (d);
           // riga in Band activity nel formato dei modi veloci (come mskrtd: i6.6,i4,f5.1,i5,a4,a37)
           if (m_mode == "MSK144" && !msg.trimmed ().isEmpty ())
             {
@@ -8597,7 +8527,8 @@ void MainWindow::nbmEnsurePingDisplay ()
                 nbm::decodePingMark () = tr ("%1 ms %2").arg (ms).arg (nbm::fsk441rx::longPing (ms) ? tr ("long") : tr ("short"));
               else if (ms > 0 && tag == QLatin1String ("p"))
                 nbm::decodePingMark () = tr ("%1 ms %2").arg (ms).arg (tr ("short"));
-              nbmFastDecodeLine (line, 'M');   // provenienza MSHV (doppia passata MSK144)
+              if (reread) nbmRereadLine (line);   // voce 908
+              else nbmFastDecodeLine (line, 'M');   // provenienza MSHV (doppia passata MSK144)
               nbm::decodePingMark ().clear ();
               m_nbmFastModeLabel.clear ();
               m_nbmFskLastNoSpot = false;
@@ -8637,10 +8568,55 @@ void MainWindow::nbmEnsurePingDisplay ()
           if (path.isEmpty ()) LOG_INFO ("Display MS: niente da salvare (display vuoto)");
           else LOG_INFO ("Display MS: periodo salvato " << (ok ? "in " : "NON riuscito in ") << QDir::toNativeSeparators (path).toStdString ());
         });
+      // IC8TEM-Claude (30/12, voce 903): ping forte non letto riprovato negli altri modi MS, spento di serie
+      connect (m_nbmPing.data (), &nbm::PingDisplay::unreadPings, this,
+               [this] (QVector<nbm::PingSeg> const& segs, QVector<short> const& samples, QString const& utc, double trPeriod) {
+          if (m_mode != "MSK144" || !m_settings->value ("NBM/MsOtherModes", false).toBool ()) return;
+          auto const strong = nbm::msother::strong (segs);
+          if (strong.isEmpty ()) return;
+          if (!m_nbmMsOther)
+            {
+              m_nbmMsOther = new nbm::MsOtherModes {this};
+              m_nbmMsOther->busy = [this] {return m_nbmMshv && m_nbmMshv->busy ();};
+              connect (m_nbmMsOther, &nbm::MsOtherModes::found, this,
+                       [this] (QString const& mode, QString const& at, double t, int ms, int db, int df, QString const& text) {
+                  Q_UNUSED (ms)
+                  if (m_mode != "MSK144") return;
+                  m_nbmFastModeLabel = mode;
+                  nbmRereadLine (QString::asprintf ("%06d%4d%5.1f%5d &  ", at.left (6).toInt (), qBound (-99, db, 999), t, df)
+                                 + text.left (37).leftJustified (37));
+                  m_nbmFastModeLabel.clear ();
+                  showStatusMessage (tr ("Strong ping of %1 read in %2: %3").arg (at, mode, text));
+                });
+            }
+          for (auto const& s : strong) m_nbmMsOther->add (samples, utc, s, trPeriod, m_nbmPing->msMode ());
+        });
       connect (m_nbmPing.data (), &nbm::PingDisplay::liveChanged, this, [] (bool on) {
           LOG_INFO ("Display MS: decodifica in tempo reale dei ping " << (on ? "accesa" : "spenta"));
         });
     }
+}
+
+// IC8TEM-Claude (30/12, voce 907): in FSK441, con «ZAP e NB2 anche in FSK441» acceso, una copia pulita del periodo intero (lo
+// ZAP impara le portanti dai primi secondi, quindi mai solo il tratto del clic). Se no gli stessi campioni, senza copie
+QVector<short> MainWindow::nbmMsAudio (nbm::PingPeriod const& p) const
+{
+  if (!m_nbmPing || m_nbmPing->msMode () != "FSK441" || p.samples.isEmpty ()
+      || !m_settings->value ("NBM/MsCleanFsk441", false).toBool ()) return p.samples;
+  bool const zap = m_settings->value ("NBM/MsZap", false).toBool (), nb = m_settings->value ("NBM/MsNb", false).toBool ();
+  if (!zap && !nb) return p.samples;
+  QVector<short> clean (p.samples.size ());
+  nbm_mscleaner_process_once (p.samples.constData (), clean.data (), clean.size (), zap, nb);
+  return clean;
+}
+
+// IC8TEM-Claude (30/12, voce 908): riga uscita rileggendo un ping di un periodo passato. Si mostra come quelle del motore N
+// (niente auto-sequenza, PSK Reporter, rapporto dai ping): il QSO puo' essere andato avanti da un pezzo
+void MainWindow::nbmRereadLine (QString const& line)
+{
+  m_nbmSecondChannelLine = true;
+  nbmFastDecodeLine (line.trimmed (), 0);
+  m_nbmSecondChannelLine = false;
 }
 
 void MainWindow::nbmPingPick (double t0, double t1, bool wide)
@@ -8660,7 +8636,8 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
     {
       auto const& per = m_nbmPing->pickSource ();
       LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": clic " << (wide ? "destro " : "sinistro ") << t0 << "-" << t1 << " s");
-      m_nbmMshv->decodePick (per.samples.constData (), per.samples.size (), t0, t1, wide, per.utc);
+      auto const audio = nbmMsAudio (per);   // voce 907
+      m_nbmMshv->decodePick (audio.constData (), audio.size (), t0, t1, wide, per.utc, m_nbmPing->livePicking ());
       return;
     }
   if (!m_nbmPing || (m_mode != "MSK144" && !qEnvironmentVariableIsSet ("NBM_PING_DEMO"))) {refused (); return;}
@@ -8729,7 +8706,7 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
   // stampare la decodifica»): lo stesso tratto va anche a MSHV (nel suo thread), non solo a fine periodo; la riga di
   // MSHV arriva come (M) o trasforma la (W) gia' stampata in (WM)
   if (m_nbmMshv && (m_nbmMsk144Dual || m_nbmMsk144MshvOnly) && m_nbmMshv->mode () == "MSK144")
-    m_nbmMshv->decodePick (per.samples.constData (), per.samples.size (), t0, t1, wide, per.utc);
+    m_nbmMshv->decodePick (per.samples.constData (), per.samples.size (), t0, t1, wide, per.utc, live);
   QString const utc = per.utc;
   QVector<double> const coeffs = m_phaseEqCoefficients;
   QPointer<MainWindow> self {this};
@@ -8774,7 +8751,17 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
             {
               auto const l = QString::fromLatin1 (lines.mid (i * 80, 80));
               LOG_INFO ("Display MS, decodifica " << (live ? "automatica del ping appena finito: " : "dal clic: ") << l.trimmed ());
-              if (lines.at (i * 80 + 79) == 'm') {self->nbmMobileLine (l, !live); continue;}   // voce 828: riga della fase mobile
+              if (self->m_nbmPing->takeLost (utc, l.mid (10, 5).toDouble (), l.mid (24, 37)))   // voce 908
+                {
+                  self->nbmRereadLine (l.left (62));
+                  continue;
+                }
+              char const how = lines.at (i * 80 + 79);
+              if (how == 'm' || how == 'a')   // voce 828: riga della fase mobile; voce 900: «a», coi due nominativi noti
+                {
+                  self->nbmMobileLine (l.left (79), !live, how == 'a');
+                  continue;
+                }
               self->m_nbmPing->addDecodeLine (l, !live);
               // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi col metodo wsjt-x li voglio vedere subito», «verificare pure sul
               // periodo precedente se ci siano delle decodifiche da assegnarti»): ogni decodifica del display (automatica del
@@ -8836,12 +8823,13 @@ void MainWindow::nbmShowError (QString const& title, QString const& text)
 }
 
 // IC8TEM-Claude (22/12, voce 594): il riquadro rosso e' uno solo e gli avvisi si coprivano a vicenda senza tornare. Ora
-// stanno in un elenco con la loro precedenza (nbm::alerts::List) e il riquadro mostra il primo: una riga di avviso, mai
+// stanno in un elenco con la loro precedenza (nbm::alerts::List) e il riquadro li mostra a turno (voce 874): una riga, mai
 // due, quindi non toglie altezza in piu' a nessuna vista. Gli altri si leggono nel suggerimento del riquadro
 void MainWindow::nbmShowAlert (QString const& key, nbm::alerts::Rank rank, nbm::alerts::Kind kind, QString const& title,
                                QString const& text, qint64 frontMs, bool catLinks)
 {
-  LOG_ERROR ("Errore mostrato nella finestra principale: " << title.toStdString () << ": " << text.toStdString ());
+  if (key != QLatin1String ("cqnone"))   // voce 921: e' una chiamata, non un errore
+    LOG_ERROR ("Errore mostrato nella finestra principale: " << title.toStdString () << ": " << text.toStdString ());
   if (!m_nbmMock || !m_nbmMock->errorBanner) return;
   if (m_nbmMock->alertsHeld && !key.startsWith (QLatin1String ("prova-"))) return;
   nbm::alerts::Alert a;
@@ -8870,6 +8858,8 @@ void MainWindow::nbmShowFreqRefused (QString const& reason)
   nbmShowAlert (QStringLiteral ("catfreq"), tci ? nbm::alerts::Rank::Info : nbm::alerts::Rank::Cat, nbm::alerts::Kind::Once,
                 tr ("Rig Control Error"), reason, tci ? nbm::alerts::kFrontMs : 0);
 }
+
+bool MainWindow::nbmHasAlert (QString const& key) const {return m_nbmMock && m_nbmMock->alerts.has (key);}
 
 void MainWindow::nbmClearAlert (QString const& key, bool retry)
 {
@@ -8920,7 +8910,10 @@ void MainWindow::nbmRefreshAlerts ()
   if (!banner) return;
   auto& mk = *m_nbmMock;
   qint64 const now = nbm::power::uptimeMs ();
-  auto const * a = mk.alerts.show (now);
+  auto * const label = dynamic_cast<nbm::BannerLabel *> (banner);
+  auto const * a = mk.alerts.show (now, !banner->isHidden () && banner->underMouse ());
+  int const active = mk.alerts.count (now);
+  if (label) label->setKeepTallest (active > 1);   // voce 874
   if (!a)
     {
       if (mk.alertsHtml.isEmpty ()) return;
@@ -8955,11 +8948,14 @@ void MainWindow::nbmRefreshAlerts ()
   auto const link = [] (char const * to, QString const& label) {
     return QStringLiteral (" &nbsp;&nbsp;<a href=\"%1\">").arg (QLatin1String (to)) + label.toHtmlEscaped () + QStringLiteral ("</a>");
   };
-  QString html = a->time + QStringLiteral (" <b>") + a->title.toHtmlEscaped () + QStringLiteral ("</b> · ")
+  QString html = a->time + (active > 1 ? QStringLiteral (" · ") + tr ("%1 of %2").arg (mk.alerts.position (now)).arg (active) + QStringLiteral (" ·") : QString {})
+    + QStringLiteral (" <b>") + a->title.toHtmlEscaped () + QStringLiteral ("</b> · ")
     + t.toHtmlEscaped ().replace ('\n', "<br>");
   if (a->catLinks)
     html += link ("catdetails", tr ("Details")) + link ("settings", tr ("Settings")) + link ("catsearch", tr ("Find CAT settings..."));
-  html += link ("close", tr ("close"));
+  if (a->key == QLatin1String ("decode-floor") && nbmFt8LightOffered ()) html += link ("ft8light", tr ("Light or full FT8 decoder…"));   // voce 931
+  if (a->key == QLatin1String ("decoder") && nbmDecoderRetryOffered ()) html += link ("decoderretry", tr ("Retry"));   // voce 929: non si chiude
+  else html += link ("close", tr ("close"));
   auto const others = mk.alerts.waiting (now);
   QString const tip = others.isEmpty () ? QString {} : tr ("Other active alerts: %1").arg (others.join (QStringLiteral (", ")));
   if (banner->toolTip () != tip) banner->setToolTip (tip);
@@ -9485,7 +9481,7 @@ void MainWindow::nbmBuildCompact ()
     });
   ui->menuView->addAction (colorAct);
   // voce 400: Ctrl+Maiusc+M apre ☰ in ogni vista: dal pulsante della fascia se c'e', se no dalla barra in alto (o, con
-  // la barra tolta dalla casella «Menu», nell'angolo della finestra)
+  // la barra che non si vede, nell'angolo della finestra)
   auto * menuAct = new QAction {tr ("Open the ☰ menu"), this};
   menuAct->setObjectName (QStringLiteral ("nbmActOpenMenu"));
   menuAct->setShortcut (QKeySequence {QStringLiteral ("Ctrl+Shift+M")});
@@ -9641,7 +9637,7 @@ void MainWindow::nbmApplyMshvLayout (bool on)
   if (!on)
     {
       nbmMsStatusExtras (m_nbmPing ? m_nbmPing->findChild<QWidget *> (QStringLiteral ("nbmPingStatus")) : nullptr, mk.volRow, mk.cmdRow3,
-                         ui->cbBypass, mk.msBar, ui->cbMenus, mk.wdLabel, m_nbmWatchdogSpin, mk.msStatusGap1, mk.msStatusGap2, false);
+                         ui->cbBypass, mk.msBar, mk.wdLabel, m_nbmWatchdogSpin, mk.msStatusGap1, mk.msStatusGap2, false);
       nbmSplitCmdRow1 (mk.cmdHome, ui->QSO_controls_widget, ui->gridLayout_7, findChild<QWidget *> (QStringLiteral ("modeParameterPanel")),
                        findChild<QWidget *> (QStringLiteral ("modeParameterForm")), mk.bigRow, ui->stopButton, mk.row1FormGap, false);
       if (!mk.jtdxView && !mk.g19) nbmCapTxTabs (ui->tabWidget, ui->tx1, ui->txb1, mk.txColumn);
@@ -9835,9 +9831,8 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       put (ui->labDialFreq, 0, 1, 2);
       put (findChild<QWidget *> (QStringLiteral ("nbmBigClock")), 0, 3);
       put (findChild<QWidget *> (QStringLiteral ("nbmTxBox")), 0, 4);
-      // riga 1: banda, [Spot: fase 2], Menu, Tx Hz, Rapporto
+      // riga 1: banda, [Spot: fase 2], Tx Hz, Rapporto
       put (ui->bandComboBox, 1, 0);
-      put (ui->cbMenus, 1, 2);
       put (ui->TxFreqSpinBox, 1, 3);
       put (ui->rptSpinBox, 1, 4);
       // riga 2: DX Call, Locatore DX, [▲▼: fase 2], [CL: fase 3], Hound
@@ -10004,11 +9999,10 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         sync ();
         lock ();
         mk.jtdxSyncs << sync << lock;
-        for (QWidget * w : std::initializer_list<QWidget *> {ui->bandComboBox, spot, ui->cbMenus}) g->removeWidget (w);
+        for (QWidget * w : std::initializer_list<QWidget *> {ui->bandComboBox, spot}) g->removeWidget (w);
         h->addWidget (ui->bandComboBox, 1);
         h->addWidget (mode, 1);
         h->addWidget (spot);
-        h->addWidget (ui->cbMenus);
         g->addWidget (cell, jr (1), 0, 1, 3);
       }
       // riga 2: ▲ = Tx come Rx, ▼ = Rx come Tx (i due pulsanti di WSJT-X accanto a Tx e Rx)
@@ -10456,7 +10450,20 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
             ui->outAttenuation->setOrientation (Qt::Vertical);
             ui->outAttenuation->setMinimumSize (0, 60);
             ui->outAttenuation->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Expanding);
-            vl->addWidget (ui->outAttenuation, 1, Qt::AlignHCenter);
+            // IC8TEM-Claude (31/12, voce 880, IC8TEM: «vista JTDX stretta: resta il livello audio»): quando lo strumento
+            // lascia il posto, accanto al cursore compare un livello sottile. Sta nello spazio vuoto della colonna, larga quanto
+            // la scritta «Vol TX»: la barra di mezzo va a destra come prima
+            auto * row = new QHBoxLayout;
+            row->setContentsMargins (0, 0, 0, 0);
+            row->setSpacing (3);
+            row->addStretch (1);
+            row->addWidget (ui->outAttenuation, 0);
+            mk.jtdxLevel = new WsprLevelBar {&mk.lastDb, volW, true};
+            mk.jtdxLevel->setObjectName ("nbmJtdxLevel");
+            mk.jtdxLevel->hide ();
+            row->addWidget (mk.jtdxLevel, 0);
+            row->addStretch (1);
+            vl->addLayout (row, 1);
           }
         // IC8TEM-Claude (13/12, IC8TEM: «vista jtdx», schermata con «/ol TX»): la colonna restava piu' stretta della scritta
         // (la misura si sa dopo lo stile): mai meno dell'etichetta intera
@@ -10710,6 +10717,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                   if (c->text () != text) c->setText (text);
                 }
               ui->signal_meter_widget->setVisible (!narrow && pulled < 2 && !nbmIsMsMode ());   // nei modi MS c'e' la barretta (nbmRefreshMockup)
+              if (auto * lv = m_nbmMock->jtdxLevel.data ()) lv->setVisible ((narrow || pulled > 1) && !nbmIsMsMode ());   // voce 880
               // IC8TEM-Claude (30/12): il minimo si rifa' ogni volta. Preso una volta sola all'ingresso, contava ancora la testata della
               // vista di prima, con «Bypass»: venendo dalla normale restava 368 px invece di 295, e in MSK144 a 1024 px «Nominativo DX»
               // era tagliato; partendo gia' in JTDX no
@@ -11216,7 +11224,7 @@ void MainWindow::nbmMshvSyncContent ()
     {
       // IC8TEM-Claude (12/12, IZ7NLJ): barra di livello, Menu' e Watchdog tornano nella scheda prima che il display esca
       nbmMsStatusExtras (m_nbmPing->findChild<QWidget *> (QStringLiteral ("nbmPingStatus")), mk.volRow, mk.cmdRow3, ui->cbBypass,
-                         mk.msBar, ui->cbMenus, mk.wdLabel, m_nbmWatchdogSpin, mk.msStatusGap1, mk.msStatusGap2, false);
+                         mk.msBar, mk.wdLabel, m_nbmWatchdogSpin, mk.msStatusGap1, mk.msStatusGap2, false);
       nbmMshvTighten (m_nbmPing, false);
       if (mk.mshvTop) mk.mshvTop->layout ()->removeWidget (m_nbmPing);
       m_nbmPing->hide ();
@@ -14937,14 +14945,12 @@ void MainWindow::nbmPlaceSideExtra (NbmMockup& mk, bool volsSide)
       for (auto * r : {mk.sideRowA, mk.sideRowB})
         for (int i = r->count () - 1; i >= 0; --i)
           if (!r->itemAt (i)->widget ()) delete r->takeAt (i);
-      // riga 3: ... Menu', (12 px) Watchdog TX [min], riempitivo, W&P, Caccia W&P+, ⚙
+      // riga 3: Watchdog TX [min], riempitivo, W&P, Caccia W&P+, ⚙
       // (solo se sono davvero sotto i volumi: nella MSHV possono stare nella riga «TX:» del display, nbmMsStatusExtras)
       if (wdl && wd && (mk.sideRowB->indexOf (wdl) >= 0 || mk.volRow2->indexOf (wdl) >= 0))   // 13/12: anche accanto a Vol TX
         {
-          int at = row3->indexOf (ui->cbMenus);
-          at = at < 0 ? 0 : at + 2;   // dopo lo spazio di 12 px
-          move (wdl, static_cast<QBoxLayout *> (row3), at);
-          move (wd, static_cast<QBoxLayout *> (row3), at + 1);
+          move (wdl, static_cast<QBoxLayout *> (row3), 0);
+          move (wd, static_cast<QBoxLayout *> (row3), 1);
         }
       move (wp, static_cast<QBoxLayout *> (row3));
       move (hunt, static_cast<QBoxLayout *> (row3));
@@ -14963,12 +14969,11 @@ void MainWindow::nbmPlaceSideExtra (NbmMockup& mk, bool volsSide)
 }
 
 // I pulsanti della riga di Auto Seq dopo «Genera messaggi standard», nell'ordine: quelli che nella scheda stretta vanno sulla
-// seconda riga. «Menu'» ne fa parte solo quando placeVolRows ce l'ha portato (voce 554); splitRow sposta solo chi c'e'
+// seconda riga; splitRow sposta solo chi c'e'
 QList<QWidget *> MainWindow::nbmCmdOrder () const
 {
   auto const& mk = *m_nbmMock;
-  return {ui->cbMenus,
-          mk.qsoCard ? mk.qsoCard->findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")) : nullptr,
+  return {mk.qsoCard ? mk.qsoCard->findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")) : nullptr,
           m_nbmCqDirCombo.data (),   // voce 529: il CQ selettivo segue «Macro»
           ui->logQSOButton, ui->EraseButton, ui->ignoreButton, ui->ClrAvgButton, ui->sbEchoAvg};
 }
@@ -15260,7 +15265,7 @@ void MainWindow::nbmSetCardCompact (int level)
       // senza questa protezione FT8 -> WSPR -> FT8 in JTDX (nbmRefreshWspr) lo riportava a tre righe (difetto della voce 98)
       if (!mk.jtdxView && !mk.g19) nbmCapTxTabs (ui->tabWidget, ui->tx1, ui->txb1, mk.txColumn);
       QWidget * const status = m_nbmPing && m_nbmPing->embedded () ? m_nbmPing->findChild<QWidget *> (QStringLiteral ("nbmPingStatus")) : nullptr;
-      nbmMsStatusExtras (status, mk.volRow, mk.cmdRow3, ui->cbBypass, mk.msBar, ui->cbMenus, mk.wdLabel, m_nbmWatchdogSpin,
+      nbmMsStatusExtras (status, mk.volRow, mk.cmdRow3, ui->cbBypass, mk.msBar, mk.wdLabel, m_nbmWatchdogSpin,
                          mk.msStatusGap1, mk.msStatusGap2, mshvWide && status);
     }
     // IZ7NLJ, seconda parte: nella MSHV, comandi sotto Tx1-Tx6 e scheda larga (compattazioni 0, 1 e 2), la riga 3 in coda
@@ -15604,7 +15609,7 @@ void MainWindow::nbmBuildMainMenu ()
       // IC8TEM-Claude (9/12, voce 99): Wait and Pounce (spunta = pulsanti W&P) e Locatori e DXCC, stesse azioni dei pulsanti
       // voce 101: e la scelta «CQ:» (sottomenu legato alla tendina); voce 133: rispondi a tutti
       auto * cqm = findChild<QMenu *> (QStringLiteral ("nbmMenuCqResponse"));
-      nbm::wp::addOperating (automation, {nbmWaitPounceAction (), cqm && cqm->menuAction ()->isVisible () ? cqm->menuAction () : nullptr,
+      nbm::wp::addOperating (automation, {nbmWaitPounceAction (), nbmWpStayAction (), cqm && cqm->menuAction ()->isVisible () ? cqm->menuAction () : nullptr,
                                           nbmAnswerAllAction (), nbmSkipTx1Action (), nbmClearAfterQsoAction (), nbmCqAfterQsoAction (), nbmGridAction ()});   // voce 658: Tx1 saltato
       // IC8TEM-Claude (16/12, voce 402): Fox e Hound in ogni vista, lo stesso sottomenu di Decodifica › Modo
       if (m_nbmDxpedMenu)
@@ -15636,6 +15641,8 @@ void MainWindow::nbmBuildMainMenu ()
             manual->setText (tr ("NBMODES manual…") + (f1 ? QStringLiteral ("\tF1") : QString {}));
           });
     }
+  // voce 868: anche il pacchetto per l'assistenza in fondo a ☰, accanto al manuale; in Aiuto resta la stessa voce
+  if (auto * bundle = findChild<QAction *> (QStringLiteral ("nbmActSupportBundle"))) root->addAction (bundle);
   connect (automation, &QMenu::aboutToShow, this, fill);
   fill ();
   if (m_nbmMock && m_nbmMock->compactMenuBtn) m_nbmMock->compactMenuBtn->setMenu (root);
@@ -15649,156 +15656,6 @@ void MainWindow::nbmBuildMainMenu ()
   nbmMaCardPlaceBadges (bars ? bars->headerRight () : nullptr, m_nbmMock ? m_nbmMock->compactBar : nullptr,
                         m_nbmMock ? static_cast<QWidget *> (m_nbmMock->compactWp) : nullptr);
   if (qEnvironmentVariableIsSet ("NBM_DXPED_DEMO")) QTimer::singleShot (9000, this, [this] {nbmDxpedDemo ();});
-  // IC8TEM-Claude (17/12, voce 445): prova delle copie dei comandi (solo --test-mode con NBM_TEST_GUI e
-  // NBM_V445_DEMO=cartella). Per ogni copia: si cambia la copia e si guarda il vero, poi il contrario; il grigio; il
-  // cambio di modo. Una foto per passo, «Prova 445 ...: ESITO OK/NON OK» nel registro. Nessuna radio, nessuna TX
-  if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_GUI")
-      && qEnvironmentVariableIsSet ("NBM_V445_DEMO"))
-    QTimer::singleShot (9000, this, [this] {
-        auto const dir = qEnvironmentVariable ("NBM_V445_DEMO");
-        QDir {}.mkpath (dir);
-        m_settings->setValue ("NBM/AgcReminderOff", true);   // niente finestra AGC entrando in MSK144
-        auto w = [this] (char const * name) {return findChild<QAbstractButton *> (QLatin1String {name});};
-        auto act = [this] (char const * name) {if (auto * a = findChild<QAction *> (QLatin1String {name})) a->trigger ();};
-        auto check = [this, dir] (QString const& step, bool ok, QString const& what) {
-            LOG_INFO ("Prova 445 " << step << ": " << (ok ? "ESITO OK" : "ESITO NON OK") << " " << what);
-            this->grab ().save (QDir {dir}.filePath (step + ".png"));
-            // finestra modale o altro sopra: la foto di tutta la finestra attiva
-            if (!ok)
-              if (auto * top = QApplication::activeModalWidget ())
-                top->grab ().save (QDir {dir}.filePath (step + "-modale.png"));
-          };
-        auto menuChecked = [this] {
-            auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuThinning"));
-            if (!m) return -1;
-            auto const acts = m->actions ();
-            for (int i = 0; i < acts.size (); ++i) if (acts[i]->isChecked ()) return i;
-            return -1;
-          };
-        auto rxPeriods = [this] {
-            int n = 0;
-            for (auto * c : findChildren<QComboBox *> (QStringLiteral ("nbmRxPeriod"))) if (c->isVisible ()) ++n;
-            return n;
-          };
-        auto steps = std::make_shared<QList<std::function<void ()>>> ();
-        auto const hold0 = ui->cbHoldTxFreq->isChecked ();
-        // --- vista JTDX
-        *steps << [act] {act ("nbmActViewJtdx");}
-               << [this, w, check] {
-                    auto * sp = w ("nbmJtdxTxRxSplit");
-                    if (sp) sp->click ();
-                    check ("01-jtdx-split-copia", sp && sp->isChecked () == ui->cbHoldTxFreq->isChecked () && HoldTxFreqStatus == sp->isChecked ()
-                           && !ui->cbAutoSeq->isVisible () && nbm::shown (ui->cbAutoSeq) && w ("nbmJtdxAutoTx"),
-                           QStringLiteral ("split=%1 vero=%2 stato=%3 autoseqVisibile=%4").arg (sp && sp->isChecked ())
-                           .arg (ui->cbHoldTxFreq->isChecked ()).arg (HoldTxFreqStatus).arg (ui->cbAutoSeq->isVisible ()));
-                  }
-               << [this] {ui->actionFT4->trigger ();}
-               << [this] {ui->actionFT8->trigger ();}
-               << [this, w, check, hold0] {
-                    auto * sp = w ("nbmJtdxTxRxSplit");
-                    check ("02-jtdx-split-cambio-modo", ui->cbHoldTxFreq->isChecked () == !hold0 && sp && sp->isChecked () == !hold0,
-                           QStringLiteral ("vero=%1 split=%2").arg (ui->cbHoldTxFreq->isChecked ()).arg (sp && sp->isChecked ()));
-                    ui->cbHoldTxFreq->click ();   // il contrario: dal vero alla copia
-                  }
-               << [this, w, check] {
-                    auto * sp = w ("nbmJtdxTxRxSplit");
-                    bool const back = sp && sp->isChecked () == ui->cbHoldTxFreq->isChecked ();
-                    ui->cbAutoSeq->setEnabled (false);
-                    ui->pbR2T->setEnabled (false);
-                    bool const grey = w ("nbmJtdxAutoTx") && !w ("nbmJtdxAutoTx")->isEnabled ()
-                      && w ("nbmJtdxR2T") && !w ("nbmJtdxR2T")->isEnabled ();
-                    ui->cbAutoSeq->setEnabled (true);
-                    ui->pbR2T->setEnabled (true);
-                    bool const again = w ("nbmJtdxAutoTx")->isEnabled () && w ("nbmJtdxR2T")->isEnabled ();
-                    check ("03-jtdx-vero-copia-grigio", back && grey && again,
-                           QStringLiteral ("dalVero=%1 grigio=%2 riacceso=%3").arg (back).arg (grey).arg (again));
-                  }
-               << [this, check, menuChecked] {
-                    auto * cl = findChild<QSpinBox *> (QStringLiteral ("nbmJtdxCl"));
-                    if (cl) {cl->setValue (5); cl->stepBy (1);}
-                    int const up = m_settings->value ("NBM/CandThin", -1).toInt ();
-                    int const mUp = menuChecked ();
-                    if (cl) cl->stepBy (-1);
-                    int const down = m_settings->value ("NBM/CandThin", -1).toInt ();
-                    int const mDown = menuChecked ();
-                    check ("04-jtdx-cl-menu", cl && up == 25 && mUp == 4 && down == 0 && mDown == 0,
-                           QStringLiteral ("su=%1 (voce %2) giu=%3 (voce %4)").arg (up).arg (mUp).arg (down).arg (mDown));
-                    if (auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuThinning"))) m->actions ().value (2)->trigger ();   // 60%
-                  }
-               << [this, w, check] {
-                    auto * cl = findChild<QSpinBox *> (QStringLiteral ("nbmJtdxCl"));
-                    bool const follows = cl && cl->value () == 60;
-                    if (auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuThinning"))) m->actions ().value (0)->trigger ();   // Auto
-                    ui->txrb1->setChecked (true);
-                    if (auto * sk = w ("nbmJtdxSkipTx1")) sk->click ();
-                    check ("05-jtdx-cl-dal-menu", follows, QStringLiteral ("cl=%1").arg (cl ? cl->value () : -1));
-                  }
-               << [this, w, check] {
-                    bool const ok = !ui->tx1->isEnabled () && ui->txrb2->isChecked ();
-                    check ("06-jtdx-skiptx1", ok, QStringLiteral ("tx1=%1 txrb2=%2").arg (ui->tx1->isEnabled ()).arg (ui->txrb2->isChecked ()));
-                    if (auto * sk = w ("nbmJtdxSkipTx1")) sk->click ();   // torna come prima
-                  }
-        // --- vista compatta
-               << [act] {act ("nbmActCompact");}
-               << [this, check] {
-                    auto * h = findChild<QPushButton *> (QStringLiteral ("nbmG19Hold"));
-                    if (h) h->click ();
-                    check ("07-compatta-blocca-copia", h && h->isChecked () == ui->cbHoldTxFreq->isChecked () && HoldTxFreqStatus == h->isChecked (),
-                           QStringLiteral ("copia=%1 vero=%2 stato=%3").arg (h && h->isChecked ()).arg (ui->cbHoldTxFreq->isChecked ()).arg (HoldTxFreqStatus));
-                  }
-               << [this] {ui->actionFT4->trigger ();}
-               << [this] {ui->actionFT8->trigger ();}
-               << [this, check] {
-                    auto * h = findChild<QPushButton *> (QStringLiteral ("nbmG19Hold"));
-                    auto * a = findChild<QPushButton *> (QStringLiteral ("nbmG19Auto"));
-                    bool const kept = h && h->isChecked () == ui->cbHoldTxFreq->isChecked () && ui->cbHoldTxFreq->isChecked () == HoldTxFreqStatus;
-                    ui->cbHoldTxFreq->setEnabled (false);
-                    ui->cbAutoSeq->setEnabled (false);
-                    bool const grey = h && !h->isEnabled () && a && !a->isEnabled ();
-                    ui->cbHoldTxFreq->setEnabled (true);
-                    ui->cbAutoSeq->setEnabled (true);
-                    bool const again = h && h->isEnabled () && a && a->isEnabled ();
-                    check ("08-compatta-modo-grigio", kept && grey && again,
-                           QStringLiteral ("tenuto=%1 grigio=%2 riacceso=%3").arg (kept).arg (grey).arg (again));
-                    if (ui->cbHoldTxFreq->isChecked ()) ui->cbHoldTxFreq->click ();
-                  }
-               // MSK144 (F Tol e T/R; Q65 e JT65 sono bloccati dalla voce 270 con un avviso)
-               << [this] {QTimer::singleShot (0, this, [this] {ui->actionMSK144->trigger ();});}   // una modale non ferma la prova
-               << [this, check] {
-                    // nella compatta F Tol e T/R stanno nel riquadro Comandi: sono sullo schermo, niente scritta
-                    auto * n = findChild<QToolButton *> (QStringLiteral ("nbmHiddenNote"));
-                    bool const ftolShown = ui->sbFtol->isVisible () && ui->sbTR->isVisible ();
-                    check ("09-compatta-msk144-niente-scritta", ftolShown && (!n || !n->isVisible ()),
-                           QStringLiteral ("modo %1, F Tol visibile %2, scritta %3").arg (m_mode).arg (ftolShown).arg (n && n->isVisible ()));
-                  }
-               << [check, rxPeriods] {check ("10-compatta-msk144-periodi", rxPeriods () == 1, QStringLiteral ("visibili=%1").arg (rxPeriods ()));}
-               << [act] {act ("nbmActViewMshv");}
-               << [this, check, rxPeriods] {
-                    auto * n = findChild<QToolButton *> (QStringLiteral ("nbmHiddenNote"));
-                    check ("11-mshv-msk144-periodi", rxPeriods () == 1 && (!n || !n->isVisible ()), QStringLiteral ("visibili=%1").arg (rxPeriods ()));
-                  }
-               << [act] {act ("nbmActViewNormal");}
-               << [check, rxPeriods] {check ("12-normale-msk144-periodi", rxPeriods () == 1, QStringLiteral ("visibili=%1").arg (rxPeriods ()));}
-               << [act] {act ("nbmActViewJtdx");}
-               << [this, check] {
-                    auto * n = findChild<QToolButton *> (QStringLiteral ("nbmHiddenNote"));
-                    bool const shown = n && n->isVisible () && n->parentWidget () == statusBar () && n->toolTip ().contains (QStringLiteral ("F Tol"));
-                    auto const text = n ? n->text () : QStringLiteral ("nessuna scritta");
-                    if (n) n->click ();
-                    check ("13-jtdx-msk144-scritta", shown && n && !n->isVisible (), QStringLiteral ("modo %1, %2").arg (m_mode, text));
-                  }
-               << [act] {act ("nbmActViewNormal");}
-               << [this] {QTimer::singleShot (0, this, [this] {ui->actionFT8->trigger ();});}
-               << [this] {LOG_INFO ("Prova 445: fine"); QTimer::singleShot (1000, this, [this] {close ();});};
-        auto next = std::make_shared<std::function<void (int)>> ();
-        *next = [this, steps, next] (int i) {
-            if (i >= steps->size ()) return;
-            (*steps)[i] ();
-            QTimer::singleShot (2500, this, [next, i] {(*next) (i + 1);});
-          };
-        LOG_INFO ("Prova 445: inizio, finestra " << width () << "x" << height ());
-        (*next) (0);
-      });
   LOG_INFO ("Menu unico: ☰ in tutte le viste, Automatismi in testa");
 }
 
@@ -15900,7 +15757,7 @@ void MainWindow::nbmApplyDefaults ()
       LOG_INFO ("Impostazioni di serie: copia dell'ini in " << QFileInfo {copy}.fileName ().toStdString ());
   }
   auto const theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
-  bool const liveDark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+  bool const liveDark = nbm::isDarkTheme (theme);
   using Items = DecodeHighlightingModel::HighlightItems;
   Items sets[2];
   sets[liveDark] = m_config.decode_highlighting ().items ();
@@ -16008,7 +15865,7 @@ void MainWindow::nbmApplyDecodeColors (QString const& theme)
   // dall'utente in Impostazioni › Colori restano finche' non si passa da tema chiaro a scuro
   if (nbm::themeStyleSheet (theme).isEmpty ()) return;   // "WSJT-X classico": colori di WSJT-X
   nbm::notifyColors::leaveClassicWorkedGreen (*m_settings);   // voce 850
-  bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+  bool const dark = nbm::isDarkTheme (theme);
   // v5 (1/12, IC8TEM: «colori solo per le cose da lavorare, altrimenti e' un arlecchino»): colori solo sulle
   // righe lavorabili (CQ, 73, chi mi chiama), «nuovo nominativo» spento, gia' lavorato senza sfondo (solo barrato)
   QString const want = dark ? QStringLiteral ("scuro-v6") : QStringLiteral ("chiaro-v6");
@@ -16065,7 +15922,8 @@ void MainWindow::nbmApplyWorkedStyle ()
 {
   auto& st = nbm::workedStyle ();
   auto const theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
-  bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+  bool const dark = nbm::isDarkTheme (theme);
+  st.contrast = nbm::isHighContrastTheme (theme);   // voce 864
   st.everyLine = m_settings->value ("NBM/ColorEveryLine", true).toBool ();
   st.background = m_settings->value ("NBM/WorkedBackground", false).toBool ();
   st.strike = m_settings->value ("NBM/WorkedStrike", true).toBool ();
@@ -16214,6 +16072,7 @@ void MainWindow::nbmLevel (float db, float peakDb)
     }
   if (m_nbmMock) m_nbmMock->lastDb = db;
   if (m_nbmMock && m_nbmMock->wsprLevel && m_nbmMock->wsprLevel->isVisible ()) m_nbmMock->wsprLevel->update ();
+  if (m_nbmMock && m_nbmMock->jtdxLevel && m_nbmMock->jtdxLevel->isVisible ()) m_nbmMock->jtdxLevel->update ();   // voce 880
   if (!m_nbmMock || !m_nbmMock->msBar || !m_nbmMock->msBar->isVisible ()) return;
   // 0 dB della barra MS = 30 dB della scala di WSJT-X (rumore di fondo consigliato)
   m_nbmMock->msBar->set (db - 30.f, peakDb - 30.f);
@@ -16684,7 +16543,9 @@ void MainWindow::nbmImportQsosFrom (int kind, QString const& path, std::function
                                        tr ("From %1\n\nQSOs read: %2\nimported into the NBMODES log: %3\nskipped (no callsign or date): %4\n\nThe source was opened read-only.")
                                        .arg (r.source).arg (r.read).arg (r.written).arg (r.skipped)
                                        // IC8TEM-Claude (7/12): i QSO gia' presenti non si riscrivono (somma senza doppioni)
-                                       + QStringLiteral ("\n") + tr ("already in the NBMODES log, not written again: %1").arg (r.duplicates));
+                                       + QStringLiteral ("\n") + tr ("already in the NBMODES log, not written again: %1").arg (r.duplicates)
+                                       // IC8TEM-Claude (31/12, voce 881)
+                                       + (r.noBand ? QStringLiteral ("\n") + tr ("skipped, without band and frequency: %1").arg (r.noBand) : QString {}));
     });
   auto const stop = m_nbmImportStop;
   // revisione: non il pool comune (2 thread su un PC a 2 core, usato anche dalla decodifica veloce e dalla fase tardiva):
@@ -16888,6 +16749,11 @@ void MainWindow::nbmFt8LightSetup (bool firstRunNow, bool testModeWithoutGui)
   t->start (5000);   // dopo il benvenuto (2,5 s) e la finestra del computer (1,5 s)
 }
 
+bool MainWindow::nbmFt8LightOffered () const
+{
+  return QLatin1String ("FT8") == m_mode && nbm::ft8light::lightWouldHelp (nbmFt8LightNow ());
+}
+
 void MainWindow::nbmFt8LightWindow ()
 {
   using namespace nbm::ft8light;
@@ -16908,14 +16774,6 @@ void MainWindow::nbmFt8LightWindow ()
   connect (b.full, &QPushButton::clicked, this, [choose] {choose (false);});
   if (m_splash && m_splash->isVisible ()) m_splash->hide ();
   b.box->show ();
-  // prova a vista (solo NBM_TEST_GUI): NBM_FT8LIGHT_GRAB=<png> fotografa la domanda e la chiude
-  auto const grab = qEnvironmentVariable ("NBM_FT8LIGHT_GRAB");
-  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && !grab.isEmpty ())
-    QTimer::singleShot (1500, b.box, [box = b.box, grab] {
-        bool const ok = box->grab ().save (grab);
-        LOG_INFO ("Decoder FT8 leggero o pieno: foto di prova " << (ok ? "salvata in " : "NON salvata in ") << grab.toStdString ());
-        box->close ();
-      });
 }
 
 void MainWindow::nbmFirstRun ()
@@ -17039,7 +16897,9 @@ void MainWindow::nbmFirstRun ()
       auto * bImportSettings = new QPushButton {tr ("Import settings from WSJT-X / JTDX / MSHV"), &dlg};
       l->addWidget (bImportSettings, 0, Qt::AlignLeft);
       connect (bImportSettings, &QPushButton::clicked, &dlg, [this, &dlg, &bSettings] {
-          if (nbm::SettingsImportDialog::run (&dlg, m_config, m_settings, true) && bSettings)
+          bool const chosen = nbm::SettingsImportDialog::run (&dlg, m_config, m_settings, true, m_multi_settings, [this] {writeSettings ();});
+          nbmProfRebuild ();   // voce 882
+          if (chosen && bSettings)
             {
               bSettings->setDefault (true);
               bSettings->setFocus ();
@@ -17413,31 +17273,6 @@ void MainWindow::nbmBuildWsprPanels ()
   tick->start (1000);
   mk.wsprBuilt = true;
 
-  // solo per le schermate di prova (NBM_TEST_GUI + NBM_WSPR_DEMO): alcuni spot finti
-  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_WSPR_DEMO"))
-    QTimer::singleShot (6000, this, [this] {
-        QStringList const demo {
-          "2304 -21 0.4 7.040091 0 DL1ABC JO62 23", "2304 -26 0.6 7.040122 -1 EA8XYZ IL18 37",
-          "2304 -19 0.9 7.040183 1 OK1XYZ JN79 27", "2306 -14 0.2 7.040145 0 DL1ABC JO62 23",
-          "2308 -28 1.1 7.040066 -2 VK2XYZ QF56 37", "2308 -24 0.3 7.040171 0 W1XYZ FN42 30"};
-        for (auto const& d : demo)
-          {
-            auto const f = d.split (' ');
-            auto line = QString {"%1 %2 %3 %4 %5   %6  %7  %8"}.arg (f[0], 4).arg (f[1], 4).arg (f[2], 5).arg (f[3], 11)
-              .arg (f[4], 4).arg (f[5].leftJustified (12)).arg (f[6], -6).arg (f[7], 3);
-            double utch = 0.0;
-            int nAz, nEl, nDmiles, nDkm, nHotAz, nHotABetter;
-            azdist_ (const_cast<char *> ((m_config.my_grid () + "      ").left (6).toLatin1 ().constData ()),
-                     const_cast<char *> ((f[6] + "      ").left (6).toLatin1 ().constData ()), &utch,
-                     &nAz, &nEl, &nDmiles, &nDkm, &nHotAz, &nHotABetter, (fortran_charlen_t)6, (fortran_charlen_t)6);
-            line += QString {"%1%2"}.arg (nDkm, 7).arg (nAz, 5);
-            QColor bg, fg;
-            bool strike {false}, bold {false};
-            line = nbmWsprSpotLine (f, line, &bg, &fg, &strike, &bold);
-            ui->decodedTextBrowser->nbmNextLineStyle (strike, bold);
-            ui->decodedTextBrowser->insertText (line, bg, fg);
-          }
-      });
 }
 
 void MainWindow::nbmRefreshWspr ()
@@ -17794,72 +17629,16 @@ void MainWindow::nbmWriteDriftConfig ()
   out.flush ();
   // prima si usciva qui se nbm_drift.cfg non si apriva: gli altri tre file allora non si scrivevano
   if (!cfgFiles.write (tmp.absoluteFilePath ("nbm_drift.cfg"), drift)) return;
-  // IC8TEM-Claude (12/12, voce 391): motore sensibile per il decoder (letto in run_decoder_engine)
-  m_nbmSensRan = nbmSensOn ();
-  cfgFiles.write (tmp.absoluteFilePath ("nbm_sens.cfg"), QString::number (m_nbmSensRan ? 1 : 0) + '\n');
   // IC8TEM-Claude (16/12): parte rc9 di JTDX e WSJT-X b8 in aggiunta nel multithread FT8 (letti in
   // lib/ft8var/ft8var_rc9.f90, rc9_prepare, e in lib/ft8_engine_kernel.f90, run_b8_extra); b8: 0 spento, 2 solo file
   // da disco (voce 439: 1, anche in aria, ritarda la finale e resta solo per le prove con NBM_B8ADD)
   cfgFiles.write (tmp.absoluteFilePath ("nbm_rc9.cfg"), QString::number (nbmRc9On () ? 1 : 0) + '\n');
   cfgFiles.write (tmp.absoluteFilePath ("nbm_b8add.cfg"),
                   QString::number (m_settings->value ("NBM/B8Extra", false).toBool () ? 2 : 0) + '\n');
-  // IC8TEM-Claude (12/12, registro di IU1DOF: il menu restava spuntato e il motore non girava mai): quando
-  // l'adattamento al PC lo sospende (o lo riprende) lo si dice, una volta per cambio, nel registro e nella barra
-  // (solo registro: nella barra lo dice il messaggio del regolatore, nbmObserveDecodeTime, che se no verrebbe coperto
-  // in FT4 dopo 3 s). Con un file WAV l'adattamento non e' attivo: lo stato non si tocca, se no righe false
-  // «ripreso»/«sospeso» andando e tornando dal vivo (revisione del 12/12)
-  if (!m_diskData)
-    {
-      int const state = !nbmSensWanted () ? -1 : (nbmSensOn () ? 1 : 0);
-      if (state != m_nbmSensState)
-        {
-          if (state == 0)
-            LOG_INFO ("Motore sensibile sospeso: PC al limite (livello di carico " << m_nbmLoad.level () << ")");
-          else if (state == 1 && m_nbmSensState == 0)
-            LOG_INFO ("Motore sensibile ripreso (livello di carico " << m_nbmLoad.level () << ")");
-          m_nbmSensState = state;
-        }
-    }
-}
-
-// IC8TEM-Claude (12/12, revisione IU1DOF; 23/12, voce 757): il motore sensibile c'e' solo in FT4. In FT8 la voce del menu
-// non fa niente e non va detto che e' «sospeso»
-bool MainWindow::nbmSensWanted () const
-{
-  if (m_mode != "FT4") return false;
-  // voce 746: senza una scelta a mano decide il tempo misurato
-  return nbmSensManual () ? m_settings->value ("NBM/SensitiveEngine", false).toBool () : m_nbmSensAuto.on ();
-}
-
-bool MainWindow::nbmSensManual () const
-{
-  return m_settings->contains ("NBM/SensitiveEngine");
-}
-
-// IC8TEM-Claude (24/12, voce 746, IC8TEM: «Acceso sui PC veloci»): regola in NbmSensAuto.hpp. Gira anche con l'adattamento al PC
-// spento. Se una decodifica e' in ritardo col motore acceso da solo, si spegne quello e il regolatore non toglie altro
-bool MainWindow::nbmSensAutoObserve (qint64 elapsedMs, double trPeriod)
-{
-  if (nbmSensManual ()) return false;
-  bool const usable = (m_ndepth & 7) == 3 && !(nbmAdaptActive () && m_nbmLoad.level () > 0);
-  bool const ran = m_nbmSensRan;
-  auto const change = m_nbmSensAuto.observe (elapsedMs, nbm::decode_budget_ms (trPeriod), ran, usable);
-  if (change == nbm::SensAuto::Change::None) return false;
-  bool const on = change == nbm::SensAuto::Change::On;
-  LOG_INFO ("Motore sensibile FT4 " << (on ? "acceso" : "spento") << " da solo: decodifica " << elapsedMs << " ms su "
-            << nbm::decode_budget_ms (trPeriod) << " utili"
-            << (!usable ? " (profondita' o decoder ridotti)" : "") << "; per riaccenderlo "
-            << m_nbmSensAuto.need () << " decodifiche veloci di fila");
-  nbmListenRefresh ();   // la spunta segue
-  return change == nbm::SensAuto::Change::Late;
-}
-
-// IC8TEM-Claude (12/12, voce 391): il motore sensibile gira se scelto nel menu Decodifica, in FT4, e solo se l'adattamento al PC non ha gia' dovuto alleggerire il
-// decoder: sui PC lenti si spegne da solo e torna quando il PC ce la fa.
-bool MainWindow::nbmSensOn () const
-{
-  if (!nbmSensWanted ()) return false;
-  return !(nbmAdaptActive () && m_nbmLoad.level () > 0);
+  // voce 889: l'audio ripulito per la fase tardiva (lib/ft8/nbm_ft8_late_clean.f90)
+  cfgFiles.write (tmp.absoluteFilePath ("nbm_late_clean.cfg"),
+                  QString::number (nbm::late::wantsCleanAudio (m_nbmLateAct && m_nbmLateAct->isChecked (), m_mode == "FT8",
+                                                               nbmUsesFt8Mtd (), m_diskData, QThread::idealThreadCount ()) ? 1 : 0) + '\n');
 }
 
 // IC8TEM-Claude (16/12): parte rc9 di JTDX accesa per questa decodifica: scelta nel menu, FT8 multithread, e
@@ -17907,7 +17686,7 @@ void MainWindow::nbmShowPileup (QStringList const& rows)
 // Limiti di serie = banda ADIF; correggibili per banda (NBM/TxLimits/<banda> = "basso alto" in Hz).
 bool MainWindow::nbmTxLimitsOk ()
 {
-  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && !qEnvironmentVariableIsSet ("NBM_TXLIMIT_DEMO")) return true;
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return true;
   // IC8TEM-Claude (5/12, B2): con la coppia crossband i limiti sono quelli della banda di salita
   bool const xband = nbmCrossbandEngaged ();
   qint64 const rxDial = qint64 (m_operatingFrequency.rx ());
@@ -17969,7 +17748,6 @@ bool MainWindow::nbmTxLimitsOk ()
   connect (cancel, &QPushButton::clicked, &dlg, [&] {dlg.reject ();});
   connect (fix, &QPushButton::clicked, &dlg, [&] {choice = 2; dlg.accept ();});
   v->addLayout (box);
-  if (qEnvironmentVariableIsSet ("NBM_TXLIMIT_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
   dlg.exec ();
   if (choice == 1)
     {
@@ -18829,6 +18607,11 @@ void MainWindow::nbmApplyClusterSettings ()
 //     la stazione che spotta dichiara di se': se ha 6 caratteri e CALL3.TXT dice altro, CALL3.TXT si corregge.
 // Login col mio nominativo e SSID -7 (LIVETROPOVHF usa lo stesso cluster col nominativo senza SSID: i due non si scalzano);
 // collegamento atteso 60 s e nuovi tentativi da 60 s in su.
+QString MainWindow::nbmDm4xLogin () const
+{
+  return m_settings->value ("NBM/Dm4x/Login", Radio::base_callsign (m_config.my_callsign ()) + QStringLiteral ("-7")).toString ();
+}
+
 void MainWindow::nbmDm4xApply (bool on)
 {
   if (!m_nbmDm4x) return;
@@ -18839,7 +18622,7 @@ void MainWindow::nbmDm4xApply (bool on)
   if (!on) {m_nbmDm4x->disconnectFromCluster (); return;}
   nbm::ClusterSettings cs;
   cs.server = m_settings->value ("NBM/Dm4x/Server", QStringLiteral ("dm4x.ddns.net:8500")).toString ();
-  cs.callsign = m_settings->value ("NBM/Dm4x/Login", Radio::base_callsign (m_config.my_callsign ()) + QStringLiteral ("-7")).toString ();
+  cs.callsign = nbmDm4xLogin ();
   cs.autoReconnect = true;
   cs.connectTimeoutS = 60;
   m_nbmDm4x->setSettings (cs);
@@ -18966,23 +18749,6 @@ void MainWindow::nbmSetupCluster ()
       && !m_settings->value ("NBM/Cluster/Server").toString ().isEmpty ()
       && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
     m_nbmCluster->connectToCluster ();
-  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO"))
-    QTimer::singleShot (4000, this, [this] {
-        auto const now = QDateTime::currentDateTimeUtc ();
-        for (auto const& l : {"DX de EA8XYZ:     50313.0  EA8XYZ       IL18 FT8 CQ DX                1325Z",
-                              "DX de I4XYZ:     144174.0  YO2XYZ       KN05 FT8 -08                  1327Z",
-                              "DX de F6XYZ:     432065.0  G4XYZ        IO91 Q65-30A -22              1328Z",
-                              "DX de DL1ABC:    144360.0  OH9ZZZ       KP36 MSK144 ping 140 ms       1330Z",
-                              "DX de IK7XXX:    144174.0  SP9ABC       KN09 FT8 -12 dB               1331Z"})
-          {
-            nbm::ClusterSpot s;
-            if (nbm::ClusterSpot::parse (l, s, now))
-              m_nbmSpots.prepend ({s.utc, s.kHz, s.dx, s.grid, s.comment, s.spotter, s.band (), s.mode ()});
-          }
-        if (qgetenv ("NBM_CLUSTER_DEMO") == "settings") nbmClusterSettings ();
-        else if (qgetenv ("NBM_CLUSTER_DEMO") == "spot") nbmClusterSpotDialog ("133100 -12  0.2 1500 ~  CQ SP9ABC KN09");
-        else nbmClusterWindow ();
-      });
   // IC8TEM-Claude (16/12, voce 409): prove a vista delle finestre Telnet cluster e Dati aerei (mainwindow_nbm409.cpp)
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TELNET_DEMO"))
     QTimer::singleShot (4000, this, [this] {nbmTelnetWindow ();});
@@ -19067,9 +18833,7 @@ void MainWindow::nbmClusterWindow ()
   filters->addWidget (potaButton);
   auto * pota = new nbm::PotaFeed {dlg};
   pota->setObjectName ("nbmPotaFeed");
-  bool const potaDemo = qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_POTA_DEMO");
-  if (potaDemo) pota->setDemoFile (qEnvironmentVariable ("NBM_POTA_DEMO"));   // prove a vista senza rete
-  bool const potaNet = potaDemo || !qEnvironmentVariableIsSet ("NBM_TEST_GUI");
+  bool const potaNet = !qEnvironmentVariableIsSet ("NBM_TEST_GUI");   // prove a vista senza rete
   connect (pota, &nbm::PotaFeed::spots, this, [this, potaState] (QList<nbm::pota::Spot> const& list) {
       // l'elenco POTA e' sempre completo: si tolgono i vecchi e si mettono i nuovi, poi tutto in ordine di ora
       for (int i = m_nbmSpots.size () - 1; i >= 0; --i)
@@ -19109,12 +18873,6 @@ void MainWindow::nbmClusterWindow ()
       nbmClusterRefresh ();
     });
   pota->setActive (potaButton->isChecked () && potaNet);
-  // voce 154: foto di prova senza rete (NBM_TEST_GUI + NBM_POTA_DEMO=<json finto> + NBM_POTA_GRAB=<png>): POTA acceso e foto
-  if (potaDemo && qEnvironmentVariableIsSet ("NBM_POTA_GRAB"))
-    {
-      QTimer::singleShot (500, potaButton, [potaButton] {potaButton->setChecked (true);});
-      QTimer::singleShot (4000, dlg, [dlg] {dlg->grab ().save (qEnvironmentVariable ("NBM_POTA_GRAB"));});
-    }
   auto * onlyNew = new QCheckBox {tr ("only new grids/DXCC"), dlg};
   onlyNew->setChecked (m_settings->value ("NBM/Cluster/OnlyNew", false).toBool ());
   connect (onlyNew, &QCheckBox::toggled, this, [this] (bool on) {m_settings->setValue ("NBM/Cluster/OnlyNew", on); nbmClusterRefresh ();});
@@ -19445,7 +19203,7 @@ void MainWindow::nbmSpotDialog (QString const& call, QString const& grid, QStrin
   else
     {
       // sempre attivo: se il cluster non e' collegato, si collega e manda lo spot dopo il login
-      send->setEnabled (!srv.isEmpty () || qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO"));
+      send->setEnabled (!srv.isEmpty ());
       if (srv.isEmpty ()) send->setToolTip (tr ("Choose the cluster in Accessories › Chat & Cluster › DX cluster settings…"));
       else if (!m_nbmCluster->isConnected ()) send->setToolTip (tr ("Not connected now: it connects and sends the spot after the login"));
     }
@@ -19454,7 +19212,7 @@ void MainWindow::nbmSpotDialog (QString const& call, QString const& grid, QStrin
   v->addLayout (buttons);
   connect (send, &QPushButton::clicked, &dlg, &QDialog::accept);
   connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
-  if (qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO") || qEnvironmentVariableIsSet ("NBM_DXSUMMIT_DEMO"))
+  if (qEnvironmentVariableIsSet ("NBM_DXSUMMIT_DEMO"))
     QTimer::singleShot (30000, &dlg, &QDialog::reject);
   if (dlg.exec () != QDialog::Accepted || c->text ().trimmed ().isEmpty ()) return;
   if (dxSummit)
@@ -19480,240 +19238,6 @@ void MainWindow::nbmSpotDialog (QString const& call, QString const& grid, QStrin
     }
   LOG_INFO ("DX cluster: spot " << f->text () << ' ' << c->text () << ' ' << comment->text ());
   m_nbmCluster->sendSpot (f->text ().replace (',', '.').toDouble (), c->text ().trimmed ().toUpper (), comment->text ().trimmed ());
-}
-
-// ---------------------------------------------------------------- G4 popup 6: importazione da MSHV-IC8TEM
-void MainWindow::nbmImportMshv ()
-{
-  // cartella di MSHV-IC8TEM: posti abituali, altrimenti la sceglie l'operatore
-  QStringList guesses;
-  for (auto const& base : {QDir::homePath (), QString {"C:/"}, QString {"D:/"}, QDir::homePath () + "/Desktop",
-                           QCoreApplication::applicationDirPath () + "/.."})
-    for (auto const& name : {"MSHV-IC8TEM", "MSHV_IC8TEM", "MSHV-IC8TEM-2", "MSHV"})
-      guesses << QDir {base}.absoluteFilePath (name);
-  QString folder;
-  for (auto const& g : guesses) if (!nbm::MshvSettings::settingsFolder (g).isEmpty ()) {folder = g; break;}
-  if (folder.isEmpty () || !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
-    {
-      auto const chosen = qEnvironmentVariableIsSet ("NBM_MSHV_DEMO") ? qEnvironmentVariable ("NBM_MSHV_DEMO")
-        : QFileDialog::getExistingDirectory (this, tr ("MSHV-IC8TEM folder (the one with settings/ms_settings)"),
-                                             folder.isEmpty () ? QDir::homePath () : folder);
-      if (chosen.isEmpty ()) return;
-      folder = chosen;
-    }
-  nbm::MshvSettings ms;
-  if (!ms.load (folder))
-    {
-      nbmShowError (tr ("Import from MSHV-IC8TEM"), tr ("No MSHV-IC8TEM settings in %1 (settings/ms_settings not found)")
-                    .arg (QDir::toNativeSeparators (folder)));
-      return;
-    }
-  LOG_INFO ("Importazione da MSHV-IC8TEM: " << folder << ", " << ms.values.size () << " voci lette (sola lettura)");
-
-  struct Item
-  {
-    Item (QString const& n, QString const& m, QString const& b) : name {n}, mshv {m}, nbm {b} {}
-    QString name, mshv, nbm, status;
-    bool importable {true};
-    bool safe {false};
-    std::function<void (QVariantMap &)> apply;
-  };
-  QList<Item> items;
-  QRegularExpression const callRe {"^[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,4}(/[A-Z0-9]{1,4})?$", QRegularExpression::CaseInsensitiveOption};
-  QRegularExpression const gridRe {"^[A-R]{2}[0-9]{2}([A-X]{2})?$", QRegularExpression::CaseInsensitiveOption};
-  auto const ok = [] (QString const& t) {return QString {"✓ "} + t;};
-  auto const warn = [] (QString const& t) {return QString {"⚠ "} + t;};
-  {
-    auto const v = ms.value ("macr_my_call").toUpper ();
-    Item it {tr ("Callsign"), v, m_config.my_callsign ()};
-    it.safe = callRe.match (v).hasMatch ();
-    it.importable = !v.isEmpty ();
-    it.status = it.safe ? ok (tr ("valid callsign: importable")) : warn (tr ("callsign not valid or empty"));
-    it.apply = [v] (QVariantMap & m) {m["callsign"] = v;};
-    items << it;
-  }
-  {
-    auto const v = ms.value ("macr_my_loc").toUpper ();
-    Item it {tr ("Locator"), v, m_config.my_grid ()};
-    it.safe = gridRe.match (v).hasMatch ();
-    it.importable = !v.isEmpty ();
-    it.status = it.safe ? ok (tr ("valid locator: importable")) : warn (tr ("locator not valid or empty"));
-    it.apply = [v] (QVariantMap & m) {m["grid"] = v;};
-    items << it;
-  }
-  {
-    auto const v = ms.value ("default_rig_name");
-    Item it {tr ("Radio"), v, m_config.rig_name ()};
-    it.importable = !v.isEmpty () && !v.contains ("None", Qt::CaseInsensitive);
-    it.safe = it.importable;
-    it.status = it.importable ? ok (tr ("check the model in Settings › Radio before OK")) : warn (tr ("no radio in MSHV-IC8TEM"));
-    it.apply = [v] (QVariantMap & m) {m["rig"] = v;};
-    items << it;
-  }
-  {
-    auto const port = ms.value ("com_port_name");
-    auto const baud = ms.value ("com_port_baud");
-    bool present {false};
-    for (auto const& p : QSerialPortInfo::availablePorts ())
-      if (p.portName ().compare (port, Qt::CaseInsensitive) == 0 || p.systemLocation () == port) present = true;
-    Item it {tr ("CAT port"), QString {"%1 · %2 · %3"}.arg (ms.value ("default_rig_name"), port, baud),
-             QString {"%1 · %2 · %3"}.arg (m_config.rig_name (), m_settings->value ("CATSerialPort").toString (),
-                                           m_settings->value ("CATSerialRate").toString ())};
-    it.importable = !port.isEmpty ();
-    it.safe = present;
-    it.status = present ? ok (tr ("%1 present: importable").arg (port))
-                        : warn (tr ("%1 not found on this computer: import only if you connect it later").arg (port));
-    it.apply = [port, baud] (QVariantMap & m) {m["cat_port"] = port; if (!baud.isEmpty ()) m["cat_baud"] = baud;};
-    items << it;
-  }
-  {
-    auto const v = ms.ptt ();
-    Item it {tr ("PTT"), v, {}};
-    it.importable = !v.isEmpty ();
-    it.safe = it.importable;
-    it.status = it.importable ? ok (tr ("PTT method: importable")) : warn (tr ("not set"));
-    it.apply = [v] (QVariantMap & m) {m["ptt"] = v;};
-    items << it;
-  }
-  auto audioItem = [&] (QString const& name, QString const& key, QAudio::Mode mode, QString const& nbmName, QString const& prefillKey) {
-      auto const v = ms.value (key);
-      bool present {false};
-      for (auto const& d : QAudioDeviceInfo::availableDevices (mode)) if (d.deviceName () == v) present = true;
-      Item it {name, v, nbmName};
-      it.importable = !v.isEmpty ();
-      it.safe = present;
-      it.status = present ? ok (tr ("sound card present: importable")) : warn (tr ("sound card not found with this name"));
-      it.apply = [v, prefillKey] (QVariantMap & m) {m[prefillKey] = v;};
-      items << it;
-    };
-  audioItem (tr ("Sound card input"), "default_device_alsa", QAudio::AudioInput, m_config.audio_input_device ().deviceName (), "audio_in");
-  audioItem (tr ("Sound card output"), "default_out_dev", QAudio::AudioOutput, m_config.audio_output_device ().deviceName (), "audio_out");
-  {
-    auto const v = ms.depth ();
-    QString cur = ui->actionDeepestDecode->isChecked () ? "Deep" : ui->actionMediumDecode->isChecked () ? "Normal" : "Fast";
-    Item it {tr ("FT8 decode depth"), v, cur};
-    it.importable = !v.isEmpty ();
-    it.safe = it.importable;
-    it.status = it.importable ? ok (tr ("importable")) : warn (tr ("not set"));
-    it.apply = [v] (QVariantMap & m) {m["nbm_depth"] = v;};
-    items << it;
-  }
-  {
-    auto const off = ms.transverterOffsets ();
-    QStringList t;
-    for (auto i = off.begin (); i != off.end (); ++i) t << i.key () + " " + i.value ();
-    Item it {tr ("Transverter offsets"), t.isEmpty () ? tr ("none") : t.join (", "), tr ("Settings › Frequencies › Station information")};
-    it.importable = false;
-    it.status = t.isEmpty () ? ok (tr ("nothing to import")) : warn (tr ("to be entered by hand (with the TX offset column)"));
-    items << it;
-  }
-  {
-    auto const v = ms.value ("net_rig_srv_port");
-    Item it {tr ("Network rig server port"), v, m_settings->value ("NBM/RigctldPort", 4532).toString ()};
-    bool num {false};
-    auto const port = v.toUInt (&num);
-    it.importable = num && port > 0 && port < 65536;
-    it.safe = it.importable;
-    it.status = it.importable ? ok (tr ("importable (rigctld server, Tools)")) : warn (tr ("not set"));
-    it.apply = [port] (QVariantMap & m) {m["nbm_rigctld_port"] = port;};
-    items << it;
-  }
-
-  QVariantMap chosen;
-  QStringList imported, skipped;
-  QDialog dlg {this};
-  dlg.setWindowTitle (tr ("Import from MSHV-IC8TEM item by item"));
-  dlg.setMinimumWidth (560);
-  auto * v = new QVBoxLayout {&dlg};
-  auto * title = new QLabel {QString {"⇪ "} + tr ("Import from MSHV-IC8TEM item by item"), &dlg};
-  title->setObjectName ("nbmCardTitle");
-  v->addWidget (title);
-  auto * counter = new QLabel {&dlg};
-  counter->setObjectName ("nbmMuted");
-  auto * name = new QLabel {&dlg};
-  name->setStyleSheet ("font-weight: 600;");
-  auto * grid = new QGridLayout;
-  auto * mshvVal = new QLabel {&dlg};
-  auto * nbmVal = new QLabel {&dlg};
-  mshvVal->setTextInteractionFlags (Qt::TextSelectableByMouse);
-  grid->addWidget (new QLabel {"MSHV-IC8TEM", &dlg}, 0, 0);
-  grid->addWidget (mshvVal, 0, 1);
-  grid->addWidget (new QLabel {"NBMODES", &dlg}, 1, 0);
-  grid->addWidget (nbmVal, 1, 1);
-  grid->setColumnStretch (1, 1);
-  auto * status = new QLabel {&dlg};
-  status->setWordWrap (true);
-  v->addWidget (counter);
-  v->addWidget (name);
-  v->addLayout (grid);
-  v->addWidget (status);
-  auto * buttons = new QHBoxLayout;
-  auto * importBtn = new QPushButton {tr ("Import"), &dlg};
-  auto * skipBtn = new QPushButton {tr ("Skip"), &dlg};
-  auto * safeBtn = new QPushButton {tr ("Import all the safe ones"), &dlg};
-  buttons->addWidget (importBtn);
-  buttons->addWidget (skipBtn);
-  buttons->addStretch (1);
-  buttons->addWidget (safeBtn);
-  v->addLayout (buttons);
-  int index = 0;
-  std::function<void ()> show;
-  show = [&] {
-      if (index >= items.size ()) {dlg.accept (); return;}
-      auto const& it = items[index];
-      counter->setText (tr ("Item %1 of %2").arg (index + 1).arg (items.size ()));
-      name->setText (it.name);
-      mshvVal->setText (it.mshv.isEmpty () ? "—" : it.mshv);
-      nbmVal->setText (it.nbm.isEmpty () ? "—" : it.nbm);
-      status->setText (it.status);
-      status->setStyleSheet (it.safe || !it.importable ? QString {} : QString {"color: #b26a00;"});
-      importBtn->setEnabled (it.importable);
-    };
-  connect (importBtn, &QPushButton::clicked, &dlg, [&] {
-      auto const& it = items[index];
-      if (it.apply) it.apply (chosen);
-      imported << it.name;
-      ++index;
-      show ();
-    });
-  connect (skipBtn, &QPushButton::clicked, &dlg, [&] {
-      skipped << items[index].name;
-      ++index;
-      show ();
-    });
-  connect (safeBtn, &QPushButton::clicked, &dlg, [&] {
-      for (; index < items.size (); ++index)
-        {
-          auto const& it = items[index];
-          if (it.importable && it.safe && it.apply) {it.apply (chosen); imported << it.name;}
-          else skipped << it.name;
-        }
-      dlg.accept ();
-    });
-  show ();
-  if (qEnvironmentVariableIsSet ("NBM_MSHV_DEMO"))
-    QTimer::singleShot (6000, &dlg, [&] {index = 3; show ();});
-  if (qEnvironmentVariableIsSet ("NBM_MSHV_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
-  if (dlg.exec () != QDialog::Accepted && imported.isEmpty ()) return;
-  LOG_INFO ("Importazione da MSHV-IC8TEM: importate " << imported.join (", ") << "; saltate " << skipped.join (", "));
-  // voci di NBMODES applicate subito
-  if (chosen.contains ("nbm_depth"))
-    {
-      auto const d = chosen.take ("nbm_depth").toString ();
-      auto * a = d == "Deep" ? ui->actionDeepestDecode : d == "Normal" ? ui->actionMediumDecode : ui->actionQuickDecode;
-      if (!a->isChecked ()) a->trigger ();
-    }
-  if (chosen.contains ("nbm_rigctld_port"))
-    m_settings->setValue ("NBM/RigctldPort", chosen.take ("nbm_rigctld_port").toUInt ());
-  // voci delle Impostazioni: si aprono gia' compilate, l'operatore controlla e conferma con OK
-  if (!chosen.isEmpty ())
-    {
-      m_config.nbm_set_prefill (chosen);
-      MessageBox::information_message (this, tr ("Import from MSHV-IC8TEM"),
-        tr ("Settings will now open with the imported values already filled in (%1). Check them and press OK to keep them, "
-            "Cancel to discard them. MSHV-IC8TEM's files have not been changed.").arg (chosen.keys ().join (", ")));
-      if (!qEnvironmentVariableIsSet ("NBM_TEST_GUI")) ui->actionSettings->trigger ();
-    }
 }
 
 // ---------------------------------------------------------------- G4 popup 1, 2, 4: aircraft scatter
@@ -20665,9 +20189,15 @@ void MainWindow::nbmPruneSavedWav ()
       m_nbmWavPruner.stop ();
       return;
     }
-  int const days = m_settings->value ("NBM/WavKeepDays", 0).toInt ();
-  if (days <= 0) return;
-  if (nbm::savedfiles::pruneWaits (*m_settings, QDate::currentDate ())) return;   // voce 514
+  auto const today = QDate::currentDate ();
+  int days = m_settings->value ("NBM/WavKeepDays", 0).toInt ();
+  if (days > 0 && nbm::savedfiles::pruneWaits (*m_settings, today)) days = 0;   // voce 514
+  // IC8TEM-Claude (1/1/2027, voce 932): il tetto toglie solo dal giorno detto nell'avviso; prima si misura soltanto
+  nbm::savedfiles::Cap cap;
+  cap.bytes = nbm::savedfiles::capBytes (*m_settings);
+  cap.mayDelete = nbm::savedfiles::capMayDelete (nbmWavCapFrom (m_config.save_directory ().absolutePath ()), today);
+  if (!m_fnameWE.isEmpty ()) cap.inUse = QFileInfo {m_fnameWE}.fileName () + QStringLiteral (".wav");
+  if (days <= 0 && cap.bytes <= 0) return;
   if (m_nbmLowDiskWatch && m_nbmLowDiskWatch->isRunning ())   // mai insieme alla pulizia del disco quasi pieno
     {
       QTimer::singleShot (5000, this, [this] {nbmPruneSavedWav ();});
@@ -20685,6 +20215,10 @@ void MainWindow::nbmPruneSavedWav ()
             LOG_INFO ("WAV salvati: tolti " << r.removed << " file piu' vecchi di " << r.days << " giorni (" << r.bytes / 1048576 << " MB) da "
                       << r.dir << ", lasciati " << r.kept << " *.wav/*.c2 vecchi non salvati dal programma"
                       << (r.stopped ? "; fermata prima della fine" : ""));
+          if (r.capRemoved)
+            LOG_INFO ("WAV salvati: oltre lo spazio massimo (" << r.capTotal / 1048576 << " MB), tolti i " << r.capRemoved
+                      << " piu' vecchi (" << r.capFreed / 1048576 << " MB) da " << r.dir);
+          if (r.capOver && !m_nbmWavPruneAgain) nbmWavCapNotice (r.capTotal, r.dir);
           if (m_nbmWavPruneAgain)
             {
               m_nbmWavPruneAgain = false;
@@ -20692,7 +20226,38 @@ void MainWindow::nbmPruneSavedWav ()
             }
         });
     }
-  m_nbmWavPruneWatch->setFuture (m_nbmWavPruner.start (m_config.save_directory ().absolutePath (), days, QDateTime::currentDateTime ()));
+  m_nbmWavPruneWatch->setFuture (m_nbmWavPruner.start (m_config.save_directory ().absolutePath (), days, QDateTime::currentDateTime (), 10, cap));
+}
+
+// IC8TEM-Claude (1/1/2027, voce 932, «chi aggiorna e ha gia' piu' di 5 GB va avvisato prima della prima cancellazione»):
+// il giorno promesso si scrive insieme all'avviso, che torna una volta al giorno finche' non arriva
+// Revisione: la promessa vale per la cartella di cui si e' detto. Scelto un archivio come cartella dei salvati, si riavvisa
+QDate MainWindow::nbmWavCapFrom (QString const& dir) const
+{
+  if (m_settings->value ("NBM/WavCapDir").toString () != dir) return {};
+  return QDate::fromString (m_settings->value ("NBM/WavCapFrom").toString (), Qt::ISODate);
+}
+
+void MainWindow::nbmWavCapNotice (qint64 totalBytes, QString const& dir)
+{
+  auto const today = QDate::currentDate ();
+  qint64 const cap = nbm::savedfiles::capBytes (*m_settings);
+  auto const saved = nbmWavCapFrom (dir);
+  if (cap <= 0 || !nbm::savedfiles::capDayOk (today) || nbm::savedfiles::capMayDelete (saved, today)) return;
+  auto const from = nbm::savedfiles::capStart (saved, today);
+  if (from == saved && m_nbmWavCapSaid == today) return;
+  if (from != saved)
+    {
+      m_settings->setValue ("NBM/WavCapFrom", from.toString (Qt::ISODate));
+      m_settings->setValue ("NBM/WavCapDir", dir);
+    }
+  m_nbmWavCapSaid = today;
+  auto const gb = [] (qint64 b, int decimals) {return QLocale {}.toString (b / (1024. * 1024. * 1024.), 'f', decimals);};
+  LOG_WARN ("WAV salvati: " << totalBytes / 1048576 << " MB, oltre lo spazio massimo di " << cap / 1048576
+            << " MB: avviso, si tolgono i piu' vecchi dal " << from.toString (Qt::ISODate));
+  nbmShowAlert (QStringLiteral ("wav-cap"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Saved WAV files"),
+                tr ("The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.")
+                  .arg (gb (totalBytes, 1), QLocale {}.toString (from, QLocale::ShortFormat), gb (cap, 0)));
 }
 
 // ---------------------------------------------------------------- T1: misura delle risorse
@@ -20754,6 +20319,8 @@ void MainWindow::nbmResourcesWindow ()
   table->verticalHeader ()->hide ();
   table->setEditTriggers (QAbstractItemView::NoEditTriggers);
   table->horizontalHeader ()->setSectionResizeMode (0, QHeaderView::Stretch);
+  for (int c = 1; c < table->columnCount (); ++c)   // «CPU ora (1 nucleo)» era tagliata
+    table->setColumnWidth (c, qMax (table->fontMetrics ().horizontalAdvance (QStringLiteral ("99999 MB")), table->fontMetrics ().horizontalAdvance (table->horizontalHeaderItem (c)->text ())) + 20);
   v->addWidget (table, 1);
   double const totalRam = nbm::totalRamMB ();
   auto * note = new QLabel {tr ("RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together "
@@ -20954,7 +20521,7 @@ namespace
     if (nb >= 0) line.truncate (nb);
     int const amp = line.indexOf ('&');
     // IC8TEM-Claude (11/12, voce 178): dopo «&  » il messaggio occupa 37 colonne; quello che segue sono i segni aggiunti
-    // dalla finestra senza spazio fisso («(M)», «240 ms corto» della proposta 9, « S» del secondo canale): fuori
+    // dalla finestra senza spazio fisso («(M)», «240 ms corto» della proposta 9, «[S]» del secondo canale): fuori
     // (revisione) la finestra toglie il riempimento prima dei segni: si taglia anche al primo «(», che FSK441 non trasmette
     QString t = amp >= 0 ? line.mid (amp + 1).left (39) : line;
     int const par = amp >= 0 ? t.indexOf ('(') : -1;
@@ -21228,8 +20795,8 @@ void MainWindow::nbmRefreshSdrStatusRow ()
           break;
         }
       lines << flow.toHtmlEscaped ();
-      // IC8TEM-Claude (13/12, voce 381, punto 2): il popup 7 promette «S, R o S+R» ma a video c'era solo la « S»: qui il
-      // contatore delle righe sentite da tutte e due (S+R, resta la riga della radio) e da solo l'SDR (righe « S»)
+      // IC8TEM-Claude (13/12, voce 381, punto 2): il popup 7 promette «S, R o S+R» ma a video c'era solo la «[S]»: qui il
+      // contatore delle righe sentite da tutte e due (S+R, resta la riga della radio) e da solo l'SDR (righe «[S]»)
       if (same)
         {
           if (!nbm::sdrstatus::dualModeHandled (m_mode))
@@ -21258,6 +20825,8 @@ void MainWindow::nbmApplySdrConfig (bool restart, bool operatorRetry)
   auto const nbmRxNow = qint64 (m_operatingFrequency.rx ());
   bool const sdrHere = nbm::satband::sdrReaches (double (nbmRxNow), nbmSdrLoHz (nbmRxNow))
     && (!nbmRs44Dial (nbmRxNow) || nbmSdrMainRx ());   // voce 660: su RS-44 l'operatore puo' volere la radio
+  // voce 872: ha ricevuto lui fino ad adesso. Se resta il KiwiSDR, nbmHeardByKiwi lo sa gia'
+  if (nbm::spotgate::isKiwi (m_nbmSdrBackend) && m_nbmSdrMain == 1) m_nbmKiwiEnd = nbm::power::uptimeMs ();
   m_nbmSdrMain = nbmSdrMainRx ();
   m_nbmSdrMainLo = nbmSdrLoHz (nbmRxNow);
   c["enabled"] = m_settings->value ("NBM/Sdr/Enabled", false).toBool () && sdrHere;
@@ -21317,15 +20886,6 @@ void MainWindow::nbmApplySdrConfig (bool restart, bool operatorRetry)
       auto const ctl = m_settings->value ("Configuration/CATTCIPort").toString ().trimmed ();
       c["tciControl"] = ctl.isEmpty () ? QStringLiteral ("localhost:40001") : ctl;   // come TCITransceiver::do_start
       c["tciControlRx"] = m_config.rig_name () == "TCI-client2" ? 1 : 0;
-    }
-  // tempi della correzione automatica, solo per le prove (NBM_TCI_IQ_FAST=1: 200 ms, 1 s, 0,5-2 s, 3 tentativi)
-  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TCI_IQ_FAST"))
-    {
-      c["tciTickMs"] = 200;
-      c["tciStallMs"] = 1000;
-      c["tciRetryMinMs"] = 500;
-      c["tciRetryMaxMs"] = 2000;
-      c["tciMaxReconnects"] = 3;
     }
   nbmQo100SdrConfig (c);   // IC8TEM-Claude (9/12, QO-100): beacon, correzione dell'LNB, spettro per la vista larga
   if (operatorRetry)
@@ -21665,11 +21225,11 @@ void MainWindow::nbmSdrDialog ()
   c2->addWidget (ch2m);
   c2->addStretch ();
   form->addRow (tr ("Dual listening"), c2);
-  auto * note = new QLabel {tr ("SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel "
+  auto * note = new QLabel {nbm::themeLinks (tr ("SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel "
                                 "(separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) "
                                 "and ExtIO DLLs are not included: install them from "
                                 "<a href=\"https://www.sdrplay.com/api/\">sdrplay.com</a> and from the makers' sites. "
-                                "Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.")};
+                                "Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz."))};
   note->setWordWrap (true);
   note->setOpenExternalLinks (true);
   form->addRow (note);
@@ -21932,7 +21492,7 @@ void MainWindow::nbmQ65WindowsView ()
 void MainWindow::nbmSdrCh2Show (QString const& utc, double t, int db, int df, QString const& msg, bool same)
 {
   auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", utc.left (6).toInt (), qBound (-99, db, 999), t, df)
-    + msg.trimmed ().left (37).leftJustified (37) + (same ? " S" : "");
+    + msg.trimmed ().left (37).leftJustified (37) + (same ? QLatin1Char (' ') + nbm::dual::sdrMark () : QString {});   // voce 771
   m_nbmFastModeLabel = m_nbmMshv2->rowMode ();   // voce 551
   m_nbmFastFreqOverride = same ? Frequency (0)
     : Frequency (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ());
@@ -22172,7 +21732,7 @@ void MainWindow::nbmOpenPing2 ()
     {
       LOG_INFO ("Display MS del secondo canale chiesto dal menu: non aperto (" << (same ? "doppio ascolto alla stessa frequenza" : "secondo canale spento") << ")");
       MessageBox::information_message (this, tr ("MS display, second channel"),
-                                       same ? tr ("With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.")
+                                       same ? tr ("With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.")
                                             : tr ("The second channel is off: turn it on in File › SDR receive source."));
       return;
     }
@@ -22230,8 +21790,6 @@ void MainWindow::nbmDualSameFreqPopup ()
   connect (buttons, &QDialogButtonBox::accepted, &d, &QDialog::accept);
   connect (buttons, &QDialogButtonBox::rejected, &d, &QDialog::reject);
   v->addWidget (buttons);
-  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_P7_DEMO"))
-    QTimer::singleShot (25000, &d, &QDialog::reject);
   bool const yes = d.exec () == QDialog::Accepted;
   m_settings->setValue ("NBM/Sdr/SameFreq", yes);
   nbmListenRefresh ();
@@ -22354,7 +21912,9 @@ void MainWindow::nbmWideWatch ()
       connect (m_nbmWide.data (), &nbm::WideWatch::spotted, this,
                [this] (QString utc, double rf, int db, QString message, QString mode) {
           // voce 579: la frequenza e' dell'SDR, non del CAT; voce 596: tranne con l'I/Q diretto dell'IC-7610
+          // voce 872: niente spot con le orecchie di un KiwiSDR
           if (!m_nbmWide || !m_nbmWide->pskReporting () || !m_config.psk_reporter_open () || !nbmWideDialTrue ()
+              || nbm::spotgate::isKiwi (m_nbmSdrBackend)
               || qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;
           // decodifiche incerte (a priori, '?') come isLowConfidence: non si segnalano
           static QRegularExpression const unsure {"\\?|\\sa[0-9]+$"};
@@ -23075,7 +22635,7 @@ void MainWindow::nbmHuntCollect (DecodedText const& d)
   // 1/12: chi mi chiama (risposta al mio CQ: locatore o rapporto, non la chiusura di un QSO)
   auto const w = msg.split (' ', Qt::SkipEmptyParts);
   if ((m_nbmHunt.answerCallers || m_nbmHunt.answerAllCallers) && w.size () >= 2 && w[0] == m_config.my_callsign ()
-      && !isLocatorWord (w[1])   // voce 844: «IC8TEM JN61» non dice chi chiama
+      && !isLocatorWord (w[1]) && !(w.size () == 2 && isLocatorOf (w[0], w[1]))   // voci 844 e 873: «IC8TEM JN61» non dice chi chiama
       && !(w.size () >= 3 && (w[2] == QLatin1String ("73") || w[2] == QLatin1String ("RR73") || w[2] == QLatin1String ("RRR"))))
     {
       // 1/12 (registro del mattino: JH5HDA chiamava insieme a US1VAA e dopo il QSO era dimenticato):
@@ -23310,10 +22870,11 @@ void MainWindow::nbmHuntComplete ()
   int bestScore = -1;
   int bestPath = 0;   // voce 200: tratta del migliore, per lo spareggio
   QString bestReason;
-  bool const answerCq = m_nbmHunt.autoAnswer && !(m_nbmHunt.alternate && !m_nbmHuntLastCq && m_nbmHunt.autoCq);
+  bool const closing = m_nbmExitAtEnd.waiting ();   // voce 935: si chiude a fine QSO, nessuno di nuovo
+  bool const answerCq = !closing && m_nbmHunt.autoAnswer && !(m_nbmHunt.alternate && !m_nbmHuntLastCq && m_nbmHunt.autoCq);
   if (m_logBook.countries ()) m_nbmHunt.myContinent = AD1CCty::continent (m_logBook.countries ()->lookup (m_config.my_callsign ()).continent);
   std::vector<DecodedText> cands;   // vive fino alla scelta (best punta qui)
-  bool const answerCallers = m_nbmHunt.answerCallers || m_nbmHunt.answerAllCallers;   // voce 133
+  bool const answerCallers = !closing && (m_nbmHunt.answerCallers || m_nbmHunt.answerAllCallers);   // voce 133
   if (answerCq || answerCallers)
     {
       cands = m_nbmHuntCands;
@@ -24047,14 +23608,32 @@ void MainWindow::nbmSetupKst ()
   auto * set = new QAction {tr ("KST chat settings…"), this};
   set->setObjectName (QStringLiteral ("nbmActKstSettings"));
   connect (set, &QAction::triggered, this, [this] {nbmKstSettings ();});
-  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_KST_GRAB"))
-    QTimer::singleShot (5000, this, [this] {nbmKstSettings ();});   // voce 105
   m_nbmChatMenu->addAction (set);
+}
+
+// IC8TEM-Claude (31/12, voce 875, IC8TEM: «Ricollega da solo»): dopo un cambio di nominativo dal profilo leggero la chat KST e
+// DM4X restavano dentro col nominativo di prima. Il cluster lo fa gia' (voce 792). Nessun messaggio parte da solo
+void MainWindow::nbmChatsFollowCall ()
+{
+  if (m_nbmKst && m_nbmKst->settings ().callsign != m_config.my_callsign ())
+    {
+      if (m_nbmKst->relogin (nbmKstSettingsNow ()) && m_nbmKstWin) m_nbmKstWin->setState (tr ("connecting…"));
+    }
+  if (m_nbmDm4x && m_nbmDm4x->property ("nbmWanted").toBool () && m_nbmDm4x->settings ().callsign != nbmDm4xLogin ())
+    {
+      LOG_INFO ("Rete: DM4X: nominativo cambiato, rientro come " << nbmDm4xLogin ().toStdString ());
+      nbmDm4xApply (false);
+      nbmDm4xApply (true);
+    }
 }
 
 void MainWindow::nbmKstApplySettings ()
 {
-  if (!m_nbmKst) return;
+  if (m_nbmKst) m_nbmKst->setSettings (nbmKstSettingsNow ());
+}
+
+nbm::KstSettings MainWindow::nbmKstSettingsNow ()
+{
   nbm::KstSettings s;
   s.server = m_settings->value ("NBM/KST/Server", "www.on4kst.info:23000").toString ();
   s.callsign = m_config.my_callsign ();
@@ -24064,7 +23643,7 @@ void MainWindow::nbmKstApplySettings ()
   s.qth = m_config.my_grid ();
   if (nbm::keychain::available ())
     s.password = nbm::keychain::load ("NBMODES-KST", s.callsign);
-  m_nbmKst->setSettings (s);
+  return s;
 }
 
 // costruisce le righe della tabella stazioni: distanza/azimuth dal mio QTH e indicatori
@@ -24314,8 +23893,6 @@ void MainWindow::nbmKstSettings ()
   form->addRow (bb);
   connect (bb, &QDialogButtonBox::accepted, &d, &QDialog::accept);
   connect (bb, &QDialogButtonBox::rejected, &d, &QDialog::reject);
-  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_KST_GRAB"))   // voce 105: foto di prova
-    QTimer::singleShot (1500, &d, [&d] {d.grab ().save (qEnvironmentVariable ("NBM_KST_GRAB")); d.reject ();});
   if (d.exec () != QDialog::Accepted) return;
   m_settings->setValue ("NBM/KST/Server", server->text ().trimmed ());
   m_settings->setValue ("NBM/KST/Room", group->currentData ().toString ());
@@ -24528,11 +24105,11 @@ void MainWindow::nbmEmeChat ()
 }
 
 // az/el Luna dal mio QTH, elevazione Luna del DX e Dgrd, via il motore astronomico (astrosub)
-bool MainWindow::nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd)
+bool MainWindow::nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd, int ahead)
 {
   auto const myGrid = m_config.my_grid ();
   if (myGrid.size () < 4 || hisgrid.size () < 4) return false;
-  auto const t = QDateTime::currentDateTimeUtc ();
+  auto const t = QDateTime::currentDateTimeUtc ().addSecs (ahead);   // voce 865: anche fra qualche minuto
   int const nyear = t.date ().year (), month = t.date ().month (), nday = t.date ().day ();
   double const uth = t.time ().hour () + t.time ().minute () / 60.0 + t.time ().second () / 3600.0;
   double azsun, elsun, azmoon, elmoon, azmoondx, elmoondx, ramoon, decmoon, dgrd_, poloffset, xnr, techo, width1, width2;

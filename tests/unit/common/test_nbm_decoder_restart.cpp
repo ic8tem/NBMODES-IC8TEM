@@ -12,19 +12,13 @@ class TestNbmDecoderRestart : public QObject
 
 private Q_SLOTS:
   // IC8TEM-Claude (20/12, voce 551): riavvio automatico (decoder bloccato sotto carico) seguito da un sostituto che
-  // non parte. Fuori da Windows: riprove 5/15/60 s e poi il messaggio; il contatore non torna a zero quando la
-  // riprova passa di nuovo dal riavvio automatico. Su Windows niente riprove (come prima).
+  // non parte. Riprove 5/15/60 s e poi NBMODES resta aperto (voce 929, anche su Windows); il contatore non torna a zero
+  // quando la riprova passa di nuovo dal riavvio automatico.
   void riavvioAutomaticoConRiprove ()
   {
     bool pending = false;
     int retries = 7;
     nbm::decrestart::armOnAutomaticRestart (pending, retries);
-#ifdef _WIN32
-    QVERIFY (!nbm::decrestart::retriesOnAutomaticRestart ());
-    QVERIFY (!pending);
-    QCOMPARE (retries, 7);
-#else
-    QVERIFY (nbm::decrestart::retriesOnAutomaticRestart ());
     QVERIFY (pending);
     QCOMPARE (retries, 0);
     int const want[] {5000, 15000, 60000, 0};
@@ -35,8 +29,19 @@ private Q_SLOTS:
         // la riprova passa da requestDecoderRestart: non deve azzerare il contatore
         nbm::decrestart::armOnAutomaticRestart (pending, retries);
       }
-    QCOMPARE (retries, 4);
-#endif
+    QCOMPARE (retries, kStartRetries + 1);
+  }
+
+  // IC8TEM-Claude (1/1/2027, voce 929, IC8TEM: «Sì, in MSK144 resta»)
+  void decoderFermoTxSoloInMsk144 ()
+  {
+    QVERIFY (!txBlocked (true, "MSK144"));
+    for (auto mode : {"FT8", "FT4", "Q65", "JT65", "JT9", "JT4", "FST4", "FST4W", "WSPR", "JTTY", "Echo", ""})
+      {
+        QVERIFY2 (txBlocked (true, mode), mode);
+        QVERIFY2 (!txBlocked (false, mode), mode);
+      }
+    QVERIFY (!txBlocked (false, "MSK144"));
   }
 
   // IC8TEM-Claude (22/12, voce 551, seconda revisione): quanto si aspetta il decoder nuovo e quando un avvio rifiutato si
@@ -44,15 +49,10 @@ private Q_SLOTS:
   void attesaCheCresceEAvvioRifiutato ()
   {
     QCOMPARE (startLimitMs (30000, 0), 30000);
-#ifdef _WIN32
-    QCOMPARE (startLimitMs (30000, 3), 30000);              // Windows come prima
-    QVERIFY (!retryBeforeMissingPopup (true, true, true));
-#else
     QCOMPARE (startLimitMs (30000, 1), 60000);
     QCOMPARE (startLimitMs (30000, 2), 120000);
     QCOMPARE (startLimitMs (30000, 3), 120000);
-    QVERIFY (retryBeforeMissingPopup (true, true, true));   // fork non riuscita con la macchina carica
-#endif
+    QVERIFY (retryBeforeMissingPopup (true, true, true));   // processo non creato con la macchina carica
     QVERIFY (!retryBeforeMissingPopup (false, true, true));   // primo avvio: subito il popup
     QVERIFY (!retryBeforeMissingPopup (true, true, false));   // il file manca davvero
     QVERIFY (!retryBeforeMissingPopup (true, false, true));   // un altro guasto

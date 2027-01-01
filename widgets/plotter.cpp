@@ -48,7 +48,6 @@ extern dec_data_t& dec_data;
 
 CPlotter::CPlotter(QWidget *parent) :                  //CPlotter Constructor
   QFrame {parent},
-//  m_set_freq_action {new QAction {tr ("&Set Rx && Tx Offset"), this}},
   m_bScaleOK {false},
   m_bReference {false},
   m_bReference0 {false},
@@ -87,18 +86,6 @@ CPlotter::CPlotter(QWidget *parent) :                  //CPlotter Constructor
   m_nbmFont12.setPointSize (12);
   m_nbmFont12.setWeight (QFont::Normal);
 
-  // contextual pop up menu
-//  setContextMenuPolicy (Qt::CustomContextMenu);
-//  connect (this, &QWidget::customContextMenuRequested, [this] (QPoint const& pos) {
-//      QMenu menu {this};
-//      menu.addAction (m_set_freq_action);
-//      auto const& connection = connect (m_set_freq_action, &QAction::triggered, [this, pos] () {
-//          int newFreq = FreqfromX (pos.x ()) + .5;
-//          emit setFreq1 (newFreq, newFreq);
-//        });
-//      menu.exec (mapToGlobal (pos));
-//      disconnect (connection);
-//    });
 }
 
 CPlotter::~CPlotter() { }                                      // Destructor

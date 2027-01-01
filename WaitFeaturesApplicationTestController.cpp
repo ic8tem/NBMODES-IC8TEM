@@ -20,6 +20,8 @@
 #include <QScopedValueRollback>
 #include <QPushButton>
 #include <QSettings>
+#include <QSignalBlocker>
+#include <QTextDocument>
 
 #include "BestSPApplicationTestController.hpp"
 #include "DecoderBackend.hpp"
@@ -44,6 +46,7 @@ extern bool no_wait_and_call;
 extern QString ignoreList;
 extern QString earlyDecodes;
 extern bool programStart;
+extern bool BlankLineInserted;
 
 QString WaitFeaturesApplicationTestController::prepareSettings (QSettings * settings)
 {
@@ -53,6 +56,9 @@ QString WaitFeaturesApplicationTestController::prepareSettings (QSettings * sett
   settings->setValue ("Configuration/AutoLog", false);
   settings->setValue ("Configuration/PromptToLog", false);
   settings->setValue ("Tune/Mode", "FT8");
+  // voce 886: elenchi per decodePaneScenarios; le due caselle restano spente fino a li'
+  settings->setValue ("Configuration/HighlightOrangeCallsigns", "DL1ABC,JO31,DX,");
+  settings->setValue ("Configuration/HighlightBlueCallsigns", "F5ABC,JN18,NA,");
   settings->sync ();
   return {};
 }
@@ -853,7 +859,8 @@ bool WaitFeaturesApplicationTestController::correctionScenarios ()
                 "Rejected enabling discarded finalization or consumed an undisplayed hint.")) return false;
   window_->m_tune = false;
   window_->ui->tuneButton->setChecked (false);
-  return legacyMessageScenarios () && tuneShutdownScenarios () && msk144Scenarios ();
+  return legacyMessageScenarios () && tuneShutdownScenarios () && msk144Scenarios ()
+    && decodePaneScenarios ();
 }
 
 bool WaitFeaturesApplicationTestController::legacyMessageScenarios ()
@@ -1032,6 +1039,95 @@ bool WaitFeaturesApplicationTestController::msk144Scenarios ()
                 "A same-period answer left the retained calling deadline armed.")) return false;
   if (!setOption ("enable_Wait_features_check_box", true)) return false;
 
+  return true;
+}
+
+// IC8TEM-Claude (30/12, voce 886): fotografa in parole quello che finisce in Attivita' di banda (colori arancio e blu, DX senza colore
+// come vuole la voce 502, distanza e azimut, separatore del periodo) nelle due strade, FT8 e modi veloci, prima di togliere il codice doppio o morto
+bool WaitFeaturesApplicationTestController::decodePaneScenarios ()
+{
+  auto * const pane = window_->ui->decodedTextBrowser;
+  auto const colours = [pane] (QString const& word) {
+    auto at = pane->document ()->find (word, 0, QTextDocument::FindWholeWords | QTextDocument::FindCaseSensitively);
+    if (at.isNull ()) return QString {"missing"};
+    auto const format = at.charFormat ();
+    return format.background ().style () == Qt::NoBrush ? QString {"none"}
+      : format.background ().color ().name () + '/' + format.foreground ().color ().name ();
+  };
+  auto const line = [this] (QString const& payload) {
+    if (window_->m_mode != "MSK144") {record (payload, 900); return;}
+    window_->nbmFastDecodeLine (window_->m_dateTimeSeqStart.toString ("hhmmss") + " -10  0.3 1500 &  " + payload.leftJustified (37), 'W');
+  };
+  auto const freshPeriod = [this, pane] {
+    pane->clear ();
+    window_->m_tBlankLine.clear ();
+    BlankLineInserted = false;
+    window_->m_secBandChanged = 0;
+  };
+
+  for (auto const * box : {"highlight_orange_check_box", "highlight_blue_check_box", "cb_showDistance", "cb_showAzimuth"})
+    if (!setOption (box, true)) return false;
+  QStringList distances;
+  for (QString const mode : {"MSK144", "FT8"})
+    {
+      if (!startReception (mode, mode + ": highlights and distance in Band Activity")) return false;
+      freshPeriod ();
+      line ("CQ DL1ABC JO31");
+      line ("CQ F5ABC JN18");
+      line ("CQ DX I2ABC JN45");
+      line ("CQ NA G3ABC IO91");
+      line ("JA1XYZ W1AW FN31");
+      QStringList seen;
+      for (auto const * word : {"DL1ABC", "JO31", "F5ABC", "JN18", "DX", "NA", "W1AW", "FN31"})
+        seen << QString {word} + ' ' + colours (word);
+      QStringList const wanted {"DL1ABC #e14b00/#ffffff", "JO31 #e14b00/#ffffff", "F5ABC #0064ff/#ffffff", "JN18 #0064ff/#ffffff",
+                                "DX #e14b00/#ffffff", "NA #0064ff/#ffffff", "W1AW none", "FN31 none"};
+      if (!require (seen == wanted, "Wrong highlights: " + seen.join (", "))) return false;
+      QString distance;
+      for (auto const& row : pane->toPlainText ().split ('\n'))
+        if (row.contains ("DL1ABC")) distance = row.mid (row.indexOf ("JO31") + 4).simplified ();
+      distances << mode + ' ' + distance;
+    }
+  if (!require (distances == QStringList {QString::fromUtf8 ("MSK144 (W) ? [5727 km / 51° / HOT A 43° B 59°]"), QString::fromUtf8 ("FT8 [5727 km / 51°]")}, "Wrong distances: " + distances.join ("; "))) return false;
+
+  auto * const dark = window_->ui->actionUse_Dark_Style;
+  bool const wasDark = dark->isChecked ();
+  int turn = 0;   // nominativi nuovi a ogni giro: nei modi veloci una riga uguale e' un doppione
+  for (bool const detailed : {false, true})
+    {
+      if (!setOption ("cb_detailed_blank_line", detailed)) return false;
+      for (bool const dxcc : {false, true})
+        {
+          if (!detailed && dxcc) continue;   // senza dettagli il paese non cambia il separatore
+          if (!setOption ("DXCC_check_box", dxcc)) return false;
+          for (QString const mode : {"MSK144", "FT8"})
+            for (bool const darkStyle : {false, true})
+              {
+                if (!startReception (mode, QString {"%1: period separator, detailed %2, DXCC %3, dark %4"}
+                                       .arg (mode).arg (detailed).arg (dxcc).arg (darkStyle))) return false;
+                {
+                  QSignalBlocker const quiet {dark};
+                  dark->setChecked (darkStyle);
+                }
+                freshPeriod ();
+                auto const first = QString {"F%1XYZ"}.arg (turn % 10), second = QString {"G%1XYZ"}.arg (turn % 10);
+                ++turn;
+                line ("CQ " + first + " JN18");
+                line ("CQ " + second + " IO91");
+                auto rows = pane->toPlainText ().split ('\n');
+                rows.removeAll (QString {});
+                {
+                  QSignalBlocker const quiet {dark};
+                  dark->setChecked (wasDark);
+                }
+                QString const wanted = detailed
+                  ? "------ 2026-11-08 - 12:00:00 UTC - 20m - " + mode + (dxcc ? " ------" : "")
+                  : QString {" 20m"}.rightJustified (40, '-');
+                if (!require (rows.size () == 3 && rows[0].trimmed () == wanted && rows[1].contains (first) && rows[2].contains (second),
+                              "Wrong period separator:\n" + rows.join ('\n'))) return false;
+              }
+        }
+    }
   return true;
 }
 

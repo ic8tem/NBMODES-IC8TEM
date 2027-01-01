@@ -110,13 +110,7 @@ void MainWindow::showStatusWarning(const QString& statusMsg)
   });
 }
 
-bool MainWindow::subProcessFailed (QProcess * process, int exit_code, QProcess::ExitStatus status)
-{
-  return subProcessFailed (process->program (), process->arguments (), exit_code, status,
-                           m_valid && (exit_code || QProcess::NormalExit != status)
-                           ? process->readAllStandardError () : QByteArray {});
-}
-
+// solo per il decoder principale: wsprd sta in mainwindow_v928.cpp (voce 928)
 bool MainWindow::subProcessFailed (QString const& program, QStringList const& processArguments,
                                    int exit_code, QProcess::ExitStatus status,
                                    QByteArray const& standardError)
@@ -142,18 +136,13 @@ bool MainWindow::subProcessFailed (QString const& program, QStringList const& pr
   return false;
 }
 
-void MainWindow::subProcessError (QProcess * process, QProcess::ProcessError)
-{
-  subProcessError (process->program (), process->arguments (), process->errorString ());
-}
-
 void MainWindow::subProcessError (QString const& program, QStringList const& processArguments,
                                   QString const& detail)
 {
   if (m_valid)
     {
       nbmDecoderLostStopTx ();   // voce 604: qui sotto un messaggio aspetta l'operatore, poi NBMODES si chiude
-      // IC8TEM-Claude (18/12, voce 496 pezzo 4, IC8TEM: «Spiego cosa fare»): se l'eseguibile (es. wsprd) manca, per
+      // IC8TEM-Claude (18/12, voce 496 pezzo 4, IC8TEM: «Spiego cosa fare»): se l'eseguibile manca, per
       // esempio in quarantena dall'antivirus, il popup spiega quale file e cosa fare invece del messaggio di sistema
       if (nbmProcessFileMissing (program))
         {

@@ -22,7 +22,7 @@ namespace nbm
     inline QString seenForVersionKey () {return QStringLiteral ("NbmNewsSeenForVersion");}
 
     // versione di cui parlano i testi qui sotto
-    inline QString newsVersion () {return QStringLiteral ("1.13.0");}
+    inline QString newsVersion () {return QStringLiteral ("1.19.0");}
 
     // «1.11.0-v491» -> «1.11»; vuoto se non comincia con due numeri
     inline QString majorMinor (QString const& version)
@@ -52,16 +52,16 @@ namespace nbm
     inline QStringList items ()
     {
       static char const * const texts[] = {
-        QT_TRANSLATE_NOOP ("NbmNews", "Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX)."),
-        QT_TRANSLATE_NOOP ("NbmNews", "Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB)."),
-        QT_TRANSLATE_NOOP ("NbmNews", "Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF)."),
-        QT_TRANSLATE_NOOP ("NbmNews", "Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS)."),
-        QT_TRANSLATE_NOOP ("NbmNews", "Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT)."),
-        QT_TRANSLATE_NOOP ("NbmNews", "In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search."),
-        QT_TRANSLATE_NOOP ("NbmNews", "SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW)."),
-        QT_TRANSLATE_NOOP ("NbmNews", "Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report."),
-        QT_TRANSLATE_NOOP ("NbmNews", "Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed."),
-        QT_TRANSLATE_NOOP ("NbmNews", "Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever."),
+        QT_TRANSLATE_NOOP ("NbmNews", "MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns."),
+        QT_TRANSLATE_NOOP ("NbmNews", "FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X."),
+        QT_TRANSLATE_NOOP ("NbmNews", "PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive."),
+        QT_TRANSLATE_NOOP ("NbmNews", "Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start."),
+        QT_TRANSLATE_NOOP ("NbmNews", "If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting."),
+        QT_TRANSLATE_NOOP ("NbmNews", "The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ)."),
+        QT_TRANSLATE_NOOP ("NbmNews", "The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes."),
+        QT_TRANSLATE_NOOP ("NbmNews", "eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why."),
+        QT_TRANSLATE_NOOP ("NbmNews", "Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted."),
+        QT_TRANSLATE_NOOP ("NbmNews", "Closing NBMODES during a QSO: you can choose «Close at end of QSO»."),
       };
       QStringList out;
       for (auto const * t : texts) out << QCoreApplication::translate ("NbmNews", t);

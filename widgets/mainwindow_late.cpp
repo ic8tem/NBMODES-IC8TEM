@@ -222,6 +222,22 @@ void MainWindow::nbmLateMaybeStart ()
     if (env.isEmpty ()) env = QProcessEnvironment::systemEnvironment ();
     env.insert ("NBM_HASHCALLS",
                 QDir::toNativeSeparators (m_config.writeable_data_dir ().absoluteFilePath ("nbm_hashcalls.txt")));
+    // voce 888: passaggio in piu' sull'audio ripulito, solo se il PC ha margine
+    auto const phase = nbm::late::phaseSeconds (ft4, QThread::idealThreadCount (), finalMs, m_nbmLateProc->property ("ms").toLongLong ());
+    env.insert ("NBM_FT8_PHASE", QString::number (phase));
+    // voce 763: segnali che scivolano in frequenza (QO-100), su tutta la banda
+    env.insert ("NBM_FT8_DRIFT", nbm::late::wideDrift (phase, m_settings->value ("NBM/DriftRecovery", false).toBool (),
+                                                       m_nbmLateFreq.isEmpty () ? 0 : m_nbmLateFreq.last ().second)
+                                 ? QStringLiteral ("1") : QString {});
+    // voce 915: chi chiamava CQ negli ultimi minuti. Il file sta nella cartella di lavoro del decoder
+    env.insert ("NBM_FT8_RECENT", nbmLateRecentCq (phase > 0., tmp) ? QStringLiteral ("cq-recenti.txt") : QString {});
+    // voce 889: l'audio ripulito che il decoder principale ha appena lasciato, con lo stesso margine della 888. L'ora del
+    // periodo la controlla il decoder; qui solo che il file sia di adesso. Ci si cerca il seguito dei QSO di 30 s prima (a7):
+    // con «AP storico» acceso e se la radio non ha cambiato frequenza da allora
+    QFileInfo const clean {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_ft8_clean.raw")};
+    bool const useClean = phase > 0. && m_hint && nbm::late::sameFrequency30sAgo (m_nbmLateFreq) && clean.exists ()
+                          && qAbs (clean.lastModified ().msecsTo (QDateTime::currentDateTime ())) < 15000;
+    env.insert ("NBM_FT8_CLEAN", useClean ? QDir::toNativeSeparators (clean.absoluteFilePath ()) : QString {});
     m_nbmLateProc->setProcessEnvironment (env);
   }
   // voce 484 (revisione): banda della decodifica finale appena conclusa, per la protezione dei lotti in nbmLateIngest
@@ -246,6 +262,19 @@ void MainWindow::nbmLateMaybeStart ()
   sources << QStringLiteral ("beta8");
   LOG_INFO (m_nbmLatePeriodLine.begin (m_nbmLateUtc, QStringLiteral ("finale in %1 ms, %2 righe note")
                                        .arg (finalMs).arg (m_nbmLateSeen.size ()), sources).toStdString ());
+}
+
+// voce 915: scrive l'elenco dei CQ recenti per il decoder tardivo; falso se non serve. «AP storico» spento = niente aiuti dai
+// nominativi gia' sentiti, come negli altri motori
+bool MainWindow::nbmLateRecentCq (bool wanted, QDir const& dir)
+{
+  auto const path = dir.filePath ("cq-recenti.txt");
+  QFile::remove (path);
+  if (!wanted || !m_hint) return false;
+  auto const text = m_nbmRecentCq.list (m_nbmLateUtc);
+  if (text.isEmpty ()) return false;
+  QFile f {path};
+  return f.open (QIODevice::WriteOnly) && f.write (text) == text.size ();
 }
 
 // IC8TEM-Claude (30/12, voce 834, IC8TEM: «ottimizzazione cpu gpu ram»): il decoder di MSHV della fase tardiva occupa circa
@@ -327,6 +356,7 @@ void MainWindow::nbmLateFinished ()
 {
   if (!m_nbmLateProc) return;
   qint64 const ms = QDateTime::currentMSecsSinceEpoch () - m_nbmLateStartMs;
+  m_nbmLateProc->setProperty ("ms", ms);   // voce 888
   auto const utc = m_nbmLateProc->property ("utc").toString ();
   auto const out = QString::fromLocal8Bit (m_nbmLateProc->readAllStandardOutput ());
   if (ms > 10000)
@@ -374,7 +404,7 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
   int lines = 0, added = 0, known = 0, rejected = 0, hidden = 0;
   for (auto const& raw : rawLines)
     {
-      auto const l = raw.trimmed ();
+      auto l = raw.trimmed ();
       auto const m = re.match (l);
       if (!m.hasMatch () || m.captured (1) != utc) continue;
       ++lines;
@@ -386,12 +416,49 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
       // decoder parte dal mio nominativo per una riga doppia (a priori c'e' solo in Hound, nella decodifica normale)
       if (nbm::dualLineForMe (m.captured (5), m_config.my_callsign ()).isEmpty () && !nbmLatePlausible (msg, &why))
         {
-          ++rejected;
-          ++m_nbmLateRejected;
-          LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): scartata dal filtro anti-falsi (" << why.toStdString () << "): " << l.toStdString ());
-          continue;
+          // voce 891: scartata solo perche' il nominativo e' mai sentito: si mostra in grigio con «?», se la forma e' quella di
+          // tutti i giorni e i paesi esistono (il locatore si guarda piu' sotto). Le righe al limite no: due dubbi insieme
+          auto const doubtful = why.startsWith (QLatin1String ("nominativo sconosciuto")) && nbmLateRealCountries (msg)
+            ? nbm::late::asDoubtful (l) : QString {};
+          if (!doubtful.isEmpty ())
+            {
+              LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): " << why.toStdString () << ", mostrata con «?»: " << l.toStdString ());
+              l = doubtful;
+            }
+          else
+            {
+              ++rejected;
+              ++m_nbmLateRejected;
+              LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): scartata dal filtro anti-falsi (" << why.toStdString () << "): " << l.toStdString ());
+              continue;
+            }
         }
-      m_nbmLateSeen[msg] = QDateTime::currentMSecsSinceEpoch ();
+      // voci 910, 916 e 891: la riga con «?» passa solo con la forma di tutti i giorni e il locatore nel paese giusto (i
+      // nominativi li ha appena guardati nbmLatePlausible, o i loro paesi nbmLateRealCountries)
+      bool const limit = nbm::late::atLimit (l);
+      if (limit && !nbm::late::dxCompared (l))   // voce 914: quelle «a0» vengono da un elenco chiuso
+        {
+          auto const text = m.captured (5).section ('?', 0, 0);   // anche «? a7» (voce 915)
+          QString const bad = !nbm::late::atLimitShape (text) ? QStringLiteral ("forma")
+            : nbmGridDoubtHolds (DecodedText {l}) ? QStringLiteral ("locatore fuori dal paese") : QString {};
+          if (!bad.isEmpty ())
+            {
+              ++rejected;
+              ++m_nbmLateRejected;
+              LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): riga dubbia scartata (" << bad.toStdString () << "): " << l.toStdString ());
+              continue;
+            }
+        }
+      // al limite: non diventa «gia' vista», cosi' la stessa riga letta bene da MSHV si vede lo stesso
+      if (!limit) m_nbmLateSeen[msg] = QDateTime::currentMSecsSinceEpoch ();
+      else
+        {
+          // voce 891: la stessa riga dubbia trovata da beta8 e da MSHV si scrive una volta sola per periodo
+          auto const key = utc + QLatin1Char (' ') + msg;
+          if (m_nbmLateDoubts.contains (key)) {++known; continue;}
+          if (m_nbmLateDoubts.size () > 200) m_nbmLateDoubts.clear ();
+          m_nbmLateDoubts.insert (key);
+        }
       // gli stessi filtri delle righe normali (LoTW, gia' lavorati, continenti, Filtri, parole chiave)
       // IC8TEM-Claude (4/12, PE1GIX: «non mi ha mostrato pe1gix dove fosse, e comunque lo ha chiamato»):
       // una riga per me nascosta dai filtri non si butta (come nel percorso normale va nella finestra
@@ -413,6 +480,9 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
             // IC8TEM-Claude (23/12, voce 723): i filtri tolgono solo la vista, in ALL.TXT la riga ci va, con «(L)», come quelle del
             // decoder normale. Una volta sola: e' gia' in m_nbmLateSeen, e le altre fonti la saltano
             write_all ("Rx", DecoderAnnotations::late_marked (l));
+            // voce 871: anche a JTAlert e GridTracker, ma non quelle col segno a priori («a2»), che nessuno ha confermato
+            static QRegularExpression const apriori {QStringLiteral ("\\sa[0-9]+\\s*$")};
+            postDecode (true, DecoderAnnotations::late_marked (l), limit || apriori.match (l).hasMatch ());
             continue;
           }
         if (view == nbm::LineView::RxFrequencyOnly)
@@ -432,19 +502,21 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
             if (m_nbmLateFreq[k].second > 0) apCtx.periodFrequency = Radio::Frequency (m_nbmLateFreq[k].second);
             break;
           }
-      if (!echo && nbmApFilterHold (DecoderAnnotations::late_marked (l), DecodedText {l}, apCtx, true))
+      // voce 915: la «? a7» e' gia' solo da guardare, non aspetta conferme
+      if (!echo && !limit && nbmApFilterHold (DecoderAnnotations::late_marked (l), DecodedText {l}, apCtx, true))
         {
           m_nbmLateSeen.remove (msg);
           if (!m_nbmApf->lastHoldDuplicate ()) write_all ("Rx", DecoderAnnotations::late_marked (l));
           continue;
         }
+      if (!limit && !echo) m_nbmRecentCq.note (l, qint64 (apCtx.periodFrequency), true);   // voce 915
       ++added;
       ++m_nbmLateAdded;
       // #9: validazione su richiesta (solo conferma, mai auto-sequenza): accoda il mittente della riga tardiva.
       // IC8TEM-Claude (3/12, richiesta IC8TEM): la validazione PSKReporter si fa SOLO per segnali deboli,
       // con intensita' (SNR) <= -20 dB, dove la conferma serve davvero; i segnali piu' forti sono gia'
       // affidabili e non vanno interrogati (meno richieste di rete, meno carico su PSKReporter).
-      if (m_nbmPskVal && !echo)
+      if (m_nbmPskVal && !echo && !limit)
         {
           DecodedText const snrDt {l};
           auto const f = parseDecodedMessage (snrDt.message ());   // voce 643: la riga intera, in quella doppia chi trasmette e' la quarta parola
@@ -612,6 +684,16 @@ void MainWindow::nbmLateCall3Fallback ()
       db->finish ();
       return db;
     });
+}
+
+// voce 891: ogni nominativo del messaggio (tre parole di lateNorm) e' di un paese che esiste
+bool MainWindow::nbmLateRealCountries (QString const& message) const
+{
+  auto const w = message.split (' ', Qt::SkipEmptyParts);
+  for (int i = 0; i < w.size (); ++i)
+    if (!nbm::late::notACallsign (w, i)
+        && (!Radio::is_callsign (w[i]) || m_logBook.countries ()->lookup (w[i]).dxcc.primary_prefix.isEmpty ())) return false;
+  return true;
 }
 
 bool MainWindow::nbmLatePlausible (QString const& message, QString * why)

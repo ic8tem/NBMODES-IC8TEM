@@ -11,6 +11,7 @@
 
 #include "Logger.hpp"
 #include "widgets/NbmLogBatchUpload.hpp"
+#include "widgets/NbmNotSent.hpp"
 #include "moc_NbmLotwAuto.cpp"
 
 #ifdef Q_OS_WIN
@@ -83,23 +84,50 @@ namespace nbm
     return {"-q", "-l", location, "-a", "compliant", "-u", "-d", "-x", file};
   }
 
-  void LotwAuto::submit (QString const& adifRecord, QString const& myCall)
+  void LotwAuto::submit (QString const& adifRecord, QString const& myCall) {put ({adifRecord}, myCall);}
+
+  void LotwAuto::resend (QStringList const& records, QString const& myCall)
+  {
+    auto already = qsofix::waiting (queue_, flight_);
+    QStringList go;
+    for (auto const& r : records)
+      if (auto const k = qsofix::key (r); !already.contains (k)) {already << k; go << qsofix::closed (r);}
+    put (go, myCall);
+  }
+
+  void LotwAuto::put (QStringList const& records, QString const& myCall)
   {
     if (!on_) return;
-    auto const rec = adifRecord.simplified ();
-    if (rec.isEmpty ()) return;
-    auto call = stationCall (rec);
-    if (call.isEmpty ()) call = myCall.trimmed ().toUpper ();
-    if (!call_.isEmpty () && call != call_)
+    QStringList others;
+    bool added = false;
+    for (auto const& r : records)
       {
-        LOG_INFO ("LOTW automatico: QSO di " << call.toStdString () << " non messo in coda, la posizione di TQSL e' di " << call_.toStdString ());
-        Q_EMIT result (false, tr ("QSO of %1 not sent to LoTW: the TQSL station location is for %2").arg (call, call_));
-        return;
+        auto const rec = r.simplified ();
+        if (rec.isEmpty ()) continue;
+        auto call = stationCall (rec);
+        if (call.isEmpty ()) call = myCall.trimmed ().toUpper ();
+        if (!call_.isEmpty () && call != call_)
+          {
+            LOG_INFO ("LOTW automatico: QSO di " << call.toStdString () << " non messo in coda, la posizione di TQSL e' di " << call_.toStdString ());
+            if (!others.contains (call)) others << call;
+            continue;
+          }
+        if (queue_.isEmpty ()) state_.firstMs = clock_.elapsed ();
+        queue_ << Entry {location_, rec};
+        added = true;
       }
-    if (queue_.isEmpty ()) state_.firstMs = clock_.elapsed ();
-    queue_ << Entry {location_, rec};
+    if (!others.isEmpty ())
+      Q_EMIT result (false, tr ("QSO of %1 not sent to LoTW: the TQSL station location is for %2").arg (others.join (QStringLiteral (", ")), call_));
+    if (!added) return;
     save ();
     pump ();
+  }
+
+  QSet<QString> LotwAuto::correct (qsofix::Fixes const& fixes)
+  {
+    auto const done = qsofix::replace (queue_, flight_, fixes);
+    save ();   // anche la correzione di un QSO in viaggio
+    return done;
   }
 
   void LotwAuto::save ()
@@ -108,7 +136,7 @@ namespace nbm
     QSaveFile f {queueFile_};
     if (f.open (QIODevice::WriteOnly))
       {
-        for (auto const& e : queue_) f.write ((e.location + '\t' + e.record + '\n').toUtf8 ());
+        for (int i = 0; i < queue_.size (); ++i) f.write ((queue_[i].location + '\t' + qsofix::onDisk (queue_, flight_, i) + '\n').toUtf8 ());
         if (f.commit ()) return;
       }
     LOG_ERROR ("LOTW automatico: la coda non si scrive in " << queueFile_.toStdString ());
@@ -117,12 +145,17 @@ namespace nbm
   // TQSL usa gli stessi codici per «gia' mandati» e «fuori dalle date del certificato»: quei QSO si tengono da parte, non si perdono
   QString LotwAuto::skippedFile () const {return QFileInfo {queueFile_}.absoluteDir ().absoluteFilePath (QStringLiteral ("lotw-saltati.adi"));}
 
-  void LotwAuto::keepSkipped ()
+  // voce 941: col motivo, per la finestra «Non inviati»
+  bool LotwAuto::keepSkipped (QString const& why)
   {
-    QFile f {skippedFile ()};
-    QByteArray data;
-    for (int i = 0; i < sent_ && i < queue_.size (); ++i) data += queue_[i].record.toUtf8 () + '\n';
-    if (!f.open (QIODevice::Append) || f.write (data) != data.size ()) LOG_ERROR ("LOTW automatico: non si scrive " << f.fileName ().toStdString ());
+    QList<notsent::Entry> skipped;
+    for (int i = 0; i < sent_ && i < queue_.size (); ++i) skipped << notsent::Entry {notsent::Kind::Lotw, queue_[i].record, why};
+    if (!notsent::Store {QFileInfo {queueFile_}.absolutePath ()}.add (skipped))
+      {
+        LOG_ERROR ("LOTW automatico: non si scrive " << skippedFile ().toStdString () << ", i QSO restano in coda");
+        return false;
+      }
+    return true;
   }
 
   void LotwAuto::pump ()
@@ -153,6 +186,8 @@ namespace nbm
     while (records.size () < queue_.size () && records.size () < kMaxRecords && queue_[records.size ()].location == location)
       records << queue_[records.size ()].record;
     sent_ = records.size ();
+    flight_ = {};
+    flight_.count = sent_;
     delete file_;
     file_ = new QTemporaryFile {QDir::temp ().absoluteFilePath ("nbmodes-lotw-XXXXXX.adi")};
     auto const data = LogBatchUpload::adif (records).toUtf8 ();
@@ -193,13 +228,31 @@ namespace nbm
     file_ = nullptr;
     auto const o = outcome (code);
     apply (state_, o, clock_.elapsed ());
+    // voce 940: QSO corretti mentre TQSL lavorava: da qui in poi (di nuovo in coda, o messi da parte) valgono corretti
+    if (o == Outcome::Done) flight_ = {};
+    else if (o == Outcome::DoneSome)
+      {
+        for (auto it = flight_.newer.constBegin (); it != flight_.newer.constEnd (); ++it) if (it.key () < queue_.size ()) queue_[it.key ()].record = it.value ();
+        flight_ = {};
+      }
+    else if (qsofix::land (queue_, flight_)) save ();
     LOG_INFO ("LOTW automatico: TQSL codice " << code << " " << output.left (200).toStdString ());
     auto const detail = tr ("TQSL error %1: %2").arg (code).arg (output.left (160));
     switch (o)
       {
       case Outcome::Done:
       case Outcome::DoneSome:
-        if (o == Outcome::DoneSome) keepSkipped ();
+        if (o == Outcome::DoneSome)
+          {
+            // disco pieno o file bloccato: restano in coda, e fra 30 minuti TQSL salta da solo quelli gia' mandati
+            if (!keepSkipped (output)) {state_.firstMs = -1; Q_EMIT result (false, detail); break;}
+          }
+        else
+          {
+            QList<notsent::Entry> done;
+            for (int i = 0; i < sent_ && i < queue_.size (); ++i) done << notsent::Entry {notsent::Kind::Lotw, queue_[i].record, {}};
+            notsent::Store {QFileInfo {queueFile_}.absolutePath ()}.remove (done);
+          }
         queue_.remove (0, qMin (sent_, int (queue_.size ())));
         save ();
         Q_EMIT result (true, o == Outcome::Done ? tr ("%1 QSOs signed and sent to LoTW").arg (sent_)

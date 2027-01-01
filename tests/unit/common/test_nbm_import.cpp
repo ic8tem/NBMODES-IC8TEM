@@ -151,7 +151,52 @@ private slots:
     QTest::newRow ("Hz") << "2m" << "144174000" << "144.174000";
     QTest::newRow ("senza banda") << "" << "14074" << "14.074000";
     QTest::newRow ("banda che non c'entra") << "20m" << "7074" << "7.074000";   // si tengono tutte e due come sono
+    QTest::newRow ("senza banda, MHz") << "" << "14.074" << "14.074000";
+    QTest::newRow ("senza banda, Hz") << "" << "144174000" << "144.174000";
+    QTest::newRow ("senza banda, Hz, 30 m") << "" << "10136000" << "10.136000";
+    QTest::newRow ("senza banda, kHz, 10 GHz") << "" << "10368200" << "10368.200000";
     QTest::newRow ("zero") << "20m" << "0" << "";
+  }
+
+  // IC8TEM-Claude (31/12, voce 881): senza banda la banda viene dalla frequenza; senza frequenza il QSO si salta e si conta
+  void log4omWithoutBand ()
+  {
+    QTemporaryDir dir;
+    QStringList const db {
+        "CREATE TABLE Log (qsoid VARCHAR (17), callsign VARCHAR (50), band VARCHAR (10), mode VARCHAR (30), qsodate DATETIME, freq DECIMAL (18, 3))",
+        "INSERT INTO Log VALUES ('1','K1ABC','','FT8','2026-12-30 12:00:15Z',14074),"
+        " ('2','DL1ABC',NULL,'FT8','2026-12-30 12:01:15Z',10489540),"
+        " ('3','F1ABC','','FT8','2026-12-30 12:02:15Z',0),"
+        " ('4','G1ABC',NULL,'FT8','2026-12-30 12:03:15Z',NULL),"
+        " ('5','I1ABC','40m','FT8','2026-12-30 12:04:15Z',NULL),"
+        " ('6','S51AA','','FT8','2026-12-30 12:05:15Z',15500)"};
+    auto const text = importSqlite (dir, nbm::ImportKind::Log4OM, db);
+    QVERIFY2 (text.contains ("<TIME_ON:6>120015<BAND:3>20m<MODE:3>FT8<FREQ:9>14.074000<EOR>"), qPrintable (text));
+    QVERIFY2 (text.contains ("<TIME_ON:6>120115<BAND:3>3cm<MODE:3>FT8<FREQ:12>10489.540000<EOR>"), qPrintable (text));
+    QVERIFY (!text.contains ("F1ABC") && !text.contains ("G1ABC"));
+    QVERIFY (text.contains ("I1ABC"));   // la banda c'e': resta
+    QVERIFY (text.contains ("S51AA") && text.contains ("<FREQ:9>15.500000"));   // fuori banda: resta la frequenza
+    auto const again = nbm::importQsos (nbm::ImportKind::Log4OM, dir.filePath ("source.sqlite"), dir.filePath ("nbmodes_log.adi"));
+    QCOMPARE (again.read, 6);
+    QCOMPARE (again.noBand, 2);
+    QCOMPARE (again.skipped, 0);
+    QCOMPARE (again.duplicates, 4);
+    QCOMPARE (again.written, 0);
+  }
+
+  // voce 881: chi ha gia' importato con la 1.18 ha nel log i QSO senza banda; reimportando non si raddoppiano
+  void log4omWithoutBandAgainNoDuplicates ()
+  {
+    QTemporaryDir dir;
+    {
+      QFile f {dir.filePath ("nbmodes_log.adi")};
+      QVERIFY (f.open (QIODevice::WriteOnly));
+      f.write ("NBMODES\n<EOH>\n<CALL:5>K1ABC<QSO_DATE:8>20261230<TIME_ON:6>120015<MODE:3>FT8<FREQ:9>14.074000<EOR>\n");
+    }
+    auto const text = importSqlite (dir, nbm::ImportKind::Log4OM, {
+        "CREATE TABLE Log (qsoid VARCHAR (17), callsign VARCHAR (50), band VARCHAR (10), mode VARCHAR (30), qsodate DATETIME, freq DECIMAL (18, 3))",
+        "INSERT INTO Log VALUES ('1','K1ABC','','FT8','2026-12-30 12:00:15Z',14074)"});
+    QCOMPARE (text.count ("K1ABC"), 1);
   }
   void log4omFrequencyUnits ()
   {

@@ -2,6 +2,11 @@ module ft8_decode
   use packjt77, only: pack77_state
   use nbm_srcstat, only: nbm_src_note   ! IC8TEM-Claude (6/12): benchmark dei decoder (passate 1-3)
   use nbm_plaus, only: nbm_plaus_ok     ! IC8TEM-Claude (16/12): righe false di b8 in aggiunta
+  use nbm_ft8_phase_pass, only: fp_pass,fp_line,FP_MAXNEW   ! voce 888
+  use nbm_ft8_clean, only: clean_signals   ! voce 890
+  use nbm_ft8_drift_pass, only: dp_pass,DP_MAXNEW   ! voce 763
+  use nbm_ft8_dxlist, only: dx_pass,dx_result               ! voce 914
+  use nbm_ft8_recent_cq, only: rq_from_env,rq_pass,rq_near,rq_entry,rq_line,RQ_MAX   ! voce 915
   use nbm_blank, only: nbm_blank_real   ! voce 370: impulsi azzerati o riparati, comune a FT8, FT4 e Q65
   use decoder_engine_types, only: ft8_signal_evidence
 
@@ -41,6 +46,7 @@ module ft8_decode
      character(len=37), allocatable :: known_extra(:)
      real*8 :: extra_deadline=0.d0
      logical :: extra_stopped=.false.
+     logical :: extra_only_a7=.false.    ! voce 889: niente candidati, solo la a7 e solo se spiega bene l'audio
      logical :: extra_mode=.false.       ! b8 in aggiunta: decodifica finale senza le anticipate di b8
      integer :: nall_extra=0             ! righe trovate da b8 nell'ultima decodifica (allmessages)
      ! IC8TEM-Claude (16/12, voce 439, revisione 2.1/2.6): periodo (hhmmss) delle righe nella tabella a7 corrente
@@ -178,7 +184,22 @@ contains
     integer itone(NN)
     type(ft8_signal_evidence) :: evidence
     type(pack77_state), pointer :: codec
+    type(fp_line), allocatable :: fpl(:)   ! voce 888
+    integer :: nfpl,ndx                    ! ndx, dxr: voce 914
+    type(dx_result) :: dxr
+    type(rq_entry), allocatable :: rqe(:)   ! voce 915
+    type(rq_line), allocatable :: rql(:)
+    integer :: nrqe,nrql
+    integer, parameter :: NCLEAN=120       ! voce 890
+    character(len=37), allocatable :: shown(:),sure(:),apmsg(:)   ! gia' a video: al limite, sicure, a7 e a8
+    logical :: lclean
+    type(fp_line), allocatable :: dpl(:)   ! voce 763
+    real, allocatable :: dprate(:)
+    integer :: ndpl
+    integer(kind=8) :: kck0,kck1,krate
+    real :: tleft
     real, allocatable :: dd_p2(:)          ! IC8TEM-Claude (9/12, voce 1): residuo all'inizio della passata 2
+    allocate(apmsg(0))
     call this%initialize()
     associate(dd=>this%dd,dd1=>this%dd1,nutc0=>this%nutc0, &
          ndec_early=>this%ndec_early,itone_save=>this%itone_save, &
@@ -302,7 +323,9 @@ contains
 ! passata 3 darebbe le stesse righe: si salta. Banco in docs/COMMIT-MANCANTI.md, voce 1.
     npass=3
     imetric=1
+    sync=0.                                ! con zero candidati la a7 lo passa lo stesso (voce 889)
     if(ndepth.eq.1) npass=2
+    if(this%extra_only_a7) npass=1
     do ipass=1,npass
       newdat=.true.
       syncmin=1.3
@@ -330,6 +353,7 @@ contains
       maxc=MAXCAND
       call sync8(dd,NPTS,ifa,ifb,syncmin,nfqso,maxc,candidate,ncand,sbase)
       call timer('sync8   ',1)
+      if(this%extra_only_a7) ncand=0         ! sync8 serve comunque: misura il rumore per i dB della a7
       do icand=1,ncand
         sync=candidate(3,icand)
         f1=candidate(1,icand)
@@ -429,6 +453,7 @@ contains
               index(grid4,'-').gt.0) grid4='    '         
          xdt=dt0(i,jseq,0)
          f1=f0(i,jseq,0)
+         if(this%extra_only_a7 .and. (f1.lt.ifa .or. f1.gt.ifb)) cycle   ! li' il fondo non e' misurato: dB gonfiati
          xbase=10.0**(0.1*(sbase(max(1,nint(f1/3.125)))-40.0))
          msg37='                                     '
          call timer('ft8_a7d ',0)
@@ -436,6 +461,7 @@ contains
               dmin,msg37,xsnr,codec,evidence)
          call timer('ft8_a7d ',1)
 
+         if(this%extra_only_a7 .and. .not.a7_solid(nharderrors)) cycle   ! voce 889
          if(nharderrors.ge.0) then
             if(associated(this%callback)) then
                nsnr=xsnr
@@ -447,6 +473,7 @@ contains
                      if(.not.nbm_plaus_ok(msg37)) cycle   ! IC8TEM-Claude (16/12): come sopra
                   endif
                   call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
+                  apmsg=[character(len=37) :: apmsg,msg37]   ! voce 890
                   call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
                else if(.not.this%extra_mode) then
                   call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
@@ -474,13 +501,176 @@ contains
             if(plog.lt.-147.0) qual=0.16
             call this%callback(sync,nsnr,xdt,fbest,msg37,iaptype,qual,evidence)
             call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in the a7 table
+            apmsg=[character(len=37) :: apmsg,msg37]   ! voce 890
+            la8=.false.                          ! voce 914: il DX e' gia' letto
          endif
+      endif
+   endif
+
+   ! IC8TEM-Claude (30/12, voci 888, 909 e 911): in coda a tutto, sull'audio ripulito, il passaggio a fase seguita. Solo righe
+   ! nuove: quelle di sopra sono gia' uscite. Lo accende la fase tardiva sui PC veloci (NBM_FT8_PHASE = secondi al massimo)
+   if(nzhsym.eq.50 .and. .not.nagain .and. .not.this%extra_mode .and. ndepth.ge.3 .and.                 &
+        ncontest.ne.6 .and. ncontest.ne.7 .and. nbm_phase_seconds().gt.0.) then
+      allocate(fpl(FP_MAXNEW))
+      call system_clock(kck0,krate)          ! voce 890
+      call timer('ft8phase',0)
+      call fp_pass(dd,nfa,nfb,nfqso,allmessages,ndecodes,codec,fpl,nfpl,nbm_phase_seconds(),apsym2(1:27))
+      call timer('ft8phase',1)
+      ! voce 914: il DX in QSO confrontato con le sue risposte possibili (sigla a0); ndx 2 = sicura, 1 = al limite
+      ndx=0
+      if(lft8apon .and. la8) call dx_pass(dd,nfqso,mycall12,hiscall12,                                  &
+           [allmessages(1:ndecodes),pack(fpl(1:nfpl)%msg,.not.fpl(1:nfpl)%limite)],                    &
+           [f1_save(1:ndecodes),pack(fpl(1:nfpl)%freq,.not.fpl(1:nfpl)%limite)],codec,dxr,ndx)
+      ! voce 915: chi chiamava CQ da poco; dopo la fase seguita, sull'audio piu' pulito. Non va mai nella memoria della a7
+      allocate(rqe(RQ_MAX),rql(RQ_MAX))
+      call rq_from_env(rqe,nrqe)
+      call rq_pass(dd,rqe,nrqe,[allmessages(1:ndecodes),pack(fpl(1:nfpl)%msg,.not.fpl(1:nfpl)%limite),      &
+           pack([dxr%msg],[ndx.eq.2])],ndecodes+count(.not.fpl(1:nfpl)%limite)+merge(1,0,ndx.eq.2),    &
+           sbase,codec,rql,nrql)
+      ! unione di 914 e 915 (31/12): il DX letto dalla 914 non si cerca piu' come CQ; una sua riga al limite dove si legge un CQ
+      ! recente non esce, altrimenti lo stesso segnale darebbe due messaggi diversi
+      if(ndx.eq.1) then
+         if(rq_near(rql,nrql,dxr%freq,dxr%dt)) ndx=0
+      endif
+      do i=1,nrql
+         if(.not.associated(this%callback)) exit
+         xdt=rql(i)%dt-0.5
+         if(emedelay.ne.0) xdt=xdt+2.0
+         call this%callback(10.0,nint(rql(i)%snr),xdt,rql(i)%freq,rql(i)%msg,7,merge(-99.0,1.0,rql(i)%limite),rql(i)%evidence)
+      enddo
+      do i=1,nfpl
+         if(.not.associated(this%callback)) exit
+         if(ndx.gt.0 .and. fpl(i)%limite .and. fpl(i)%msg.eq.dxr%msg) cycle
+         if(fpl(i)%limite .and. rq_near(rql,nrql,fpl(i)%freq,fpl(i)%dt)) cycle   ! voce 915
+         xdt=fpl(i)%dt-0.5
+         if(emedelay.ne.0) xdt=xdt+2.0
+         ! voce 910: -99 = riga al limite, «?» nella riga (decoder_callbacks.f90); non entra nella memoria della a7
+         call this%callback(fpl(i)%sync,nint(fpl(i)%snr),xdt,fpl(i)%freq,fpl(i)%msg,0,                 &
+              merge(-99.0,1.0,fpl(i)%limite),fpl(i)%evidence)
+         if(.not.fpl(i)%limite) call ft8_a7_save(jseq,xdt,fpl(i)%freq,fpl(i)%msg)
+      enddo
+      if(ndx.gt.0 .and. associated(this%callback)) call this%callback(10.0,nint(dxr%snr),dxr%dt-0.5+       &
+           merge(2.0,0.0,emedelay.ne.0),dxr%freq,dxr%msg,20,merge(1.0,-99.0,ndx.eq.2),dxr%evidence)
+      ! IC8TEM-Claude (31/12, voce 890, IC8TEM: «segnali sovrapposti: sottrazione più precisa»): l'audio originale si ripulisce da
+      ! capo da tutti i segnali letti, stimati di nuovo uno senza gli altri (nbm_ft8_clean), e li' si rifanno un giro normale e la
+      ! fase seguita. Escono solo righe nuove: quelle di sopra sono gia' uscite. Il tempo e' quello che resta dei secondi concessi
+      ! alla voce 888; oltre NCLEAN segnali (0,6 MB l'uno) non si fa.
+      lclean=.true.
+      call system_clock(kck1)
+      if(nbm_phase_seconds()-real(kck1-kck0)/real(krate).gt.0.5 .and. ndecodes+nfpl.le.NCLEAN .and. associated(this%callback)) then
+         call timer('ft8clean',0)
+         do i=1,nfpl                          ! anche le righe della fase seguita si tolgono, e non escono due volte
+            if(fpl(i)%limite) cycle
+            if(any(allmessages(1:ndecodes).eq.fpl(i)%msg)) cycle
+            ndecodes=ndecodes+1
+            allmessages(ndecodes)=fpl(i)%msg
+            f1_save(ndecodes)=fpl(i)%freq
+            xdt_save(ndecodes)=fpl(i)%dt
+            itone_save(1:NN,ndecodes)=fpl(i)%itone
+         enddo
+         dd=iwave
+         call clean_signals(dd,ndecodes,itone_save,f1_save,xdt_save,2,kck0+int(0.9*nbm_phase_seconds()*real(krate),8),lclean)
+         call timer('ft8clean',1)
+         ! gia' a video, ma non tolte dall'audio: DX (914), CQ recenti (915), a7 e a8. Una riga al limite letta bene qui esce sicura
+         sure=[character(len=37) :: pack([dxr%msg],[ndx.eq.2]),pack(rql(1:nrql)%msg,.not.rql(1:nrql)%limite),apmsg]
+         shown=[character(len=37) :: pack(fpl(1:nfpl)%msg,fpl(1:nfpl)%limite),pack([dxr%msg],[ndx.gt.0]),rql(1:nrql)%msg,apmsg]
+         call timer('ft8extra',0)
+         newdat=.true.
+         maxc=MAXCAND
+         call sync8(dd,NPTS,ifa,ifb,1.3,nfqso,maxc,candidate,ncand,sbase)
+         do icand=1,merge(ncand,0,lclean)     ! tempo finito a meta' pulizia: l'audio non serve
+            call system_clock(kck1)
+            if(real(kck1-kck0)/real(krate).gt.nbm_phase_seconds()) exit
+            sync=candidate(3,icand)
+            f1=candidate(1,icand)
+            xdt=candidate(2,icand)
+            xbase=10.0**(0.1*(sbase(nint(f1/3.125))-40.0))
+            msg37='                                     '
+            call ft8b(dd,newdat,nQSOProgress,nfqso,nftx,ndepth,nzhsym,lft8apon,  &
+                 lapcqonly,napwid,.true.,nagain,ncontest,2,iaptype,mycall12,   &
+                 hiscall12,f1,xdt,xbase,apsym2,aph10,nharderrors,dmin,          &
+                 nbadcrc,iappass,msg37,xsnr,itone,codec,evidence)
+            if(nbadcrc.ne.0 .or. ndecodes.ge.MAX_EARLY) cycle
+            if(any(allmessages(1:ndecodes).eq.msg37)) cycle
+            ndecodes=ndecodes+1
+            allmessages(ndecodes)=msg37
+            f1_save(ndecodes)=f1
+            xdt_save(ndecodes)=xdt
+            itone_save(1:NN,ndecodes)=itone
+            if(any(sure.eq.msg37)) cycle
+            xdt=xdt-0.5
+            if(emedelay.ne.0) xdt=xdt+2.0
+            call this%callback(sync,nint(xsnr),xdt,f1,msg37,iaptype,1.0-(nharderrors+dmin)/60.0,evidence)
+            call ft8_a7_save(jseq,xdt,f1,msg37)
+         enddo
+         call timer('ft8extra',1)
+         call system_clock(kck1)
+         tleft=nbm_phase_seconds()-real(kck1-kck0)/real(krate)
+         if(lclean .and. tleft.gt.0.05) then
+            call timer('ft8phas2',0)
+            call fp_pass(dd,nfa,nfb,nfqso,allmessages,ndecodes,codec,fpl,nfpl,tleft,apsym2(1:27))
+            call timer('ft8phas2',1)
+            do i=1,nfpl
+               if(any(sure.eq.fpl(i)%msg)) cycle
+               if(fpl(i)%limite) then            ! dubbia: mai due volte, ne' sopra un segnale gia' letto dalle voci 914 e 915
+                  if(any(shown.eq.fpl(i)%msg) .or. rq_near(rql,nrql,fpl(i)%freq,fpl(i)%dt)) cycle
+                  if(ndx.gt.0 .and. abs(dxr%freq-fpl(i)%freq).lt.4. .and. abs(dxr%dt-fpl(i)%dt).lt.0.2) cycle
+               endif
+               xdt=fpl(i)%dt-0.5
+               if(emedelay.ne.0) xdt=xdt+2.0
+               call this%callback(fpl(i)%sync,nint(fpl(i)%snr),xdt,fpl(i)%freq,fpl(i)%msg,0,              &
+                    merge(-99.0,1.0,fpl(i)%limite),fpl(i)%evidence)
+               if(.not.fpl(i)%limite) call ft8_a7_save(jseq,xdt,fpl(i)%freq,fpl(i)%msg)
+            enddo
+         endif
+      endif
+      ! IC8TEM-Claude (31/12, voce 763, QO-100): per ultimo, i segnali che scivolano in frequenza, su tutta la banda. Solo se la
+      ! finestra lo chiede (da 144 MHz, casella «Recupero drift») e solo nel tempo che resta dei secondi della voce 888. Righe
+      ! nuove con la sigla «d», come il recupero vicino alla frequenza RX; non entrano nella memoria della a7
+      call system_clock(kck1)
+      tleft=nbm_phase_seconds()-real(kck1-kck0)/real(krate)
+      if(nbm_drift_wanted() .and. lclean .and. tleft.gt.0.1 .and. associated(this%callback)) then
+         allocate(dpl(DP_MAXNEW),dprate(DP_MAXNEW))
+         shown=[character(len=37) :: allmessages(1:ndecodes),pack(fpl(1:nfpl)%msg,.not.fpl(1:nfpl)%limite),               &
+              pack([dxr%msg],[ndx.eq.2]),pack(rql(1:nrql)%msg,.not.rql(1:nrql)%limite),apmsg]
+         call timer('ft8drftw',0)
+         call dp_pass(dd,nfa,nfb,shown,size(shown),codec,dpl,dprate,ndpl,tleft)
+         call timer('ft8drftw',1)
+         do i=1,ndpl
+            xdt=dpl(i)%dt-0.5
+            if(emedelay.ne.0) xdt=xdt+2.0
+            call this%callback(dpl(i)%sync,nint(dpl(i)%snr),xdt,dpl(i)%freq,dpl(i)%msg,10,1.0,dpl(i)%evidence)
+         enddo
       endif
    endif
 
    end associate
    return
 end subroutine decode
+
+! IC8TEM-Claude (30/12, voce 888): secondi al massimo per il passaggio a fase seguita, 0 = spento (di serie)
+real function nbm_phase_seconds()
+  real, save :: sec=-1.
+  character(len=16) :: ev
+  integer :: st,ios
+  if(sec.lt.0.) then
+     sec=0.
+     call get_environment_variable('NBM_FT8_PHASE',ev,status=st)
+     if(st.eq.0) then
+        read(ev,*,iostat=ios) sec
+        if(ios.ne.0 .or. .not.(sec.ge.0. .and. sec.le.60.)) sec=0.
+     endif
+  endif
+  nbm_phase_seconds=sec
+end function nbm_phase_seconds
+
+! voce 763: la finestra chiede il recupero della deriva su tutta la banda (NBM_FT8_DRIFT=1), spento di serie
+logical function nbm_drift_wanted()
+  character(len=4) :: ev
+  integer :: st
+  call get_environment_variable('NBM_FT8_DRIFT',ev,status=st)
+  nbm_drift_wanted=st.eq.0 .and. ev.eq.'1'
+end function nbm_drift_wanted
 
 ! IC8TEM-Claude (16/12, voce 439, revisione 2.1/2.6/2.7): da chiamare prima dei giri di b8 in aggiunta, con le righe
 ! gia' emesse nel periodo (multithread, NB2). Ruota la tabella a7 una volta per periodo e solo se la tabella corrente

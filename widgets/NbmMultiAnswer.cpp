@@ -15,6 +15,7 @@ namespace nbm
   {
     s->beginGroup ("NBM/MultiAnswer");
     maxSlots = qBound (1, s->value ("MaxSlots", maxSlots).toInt (), 5);
+    ft4Slots = s->value ("Ft4Slots", ft4Slots).toBool ();
     smsg = s->value ("Smsg", smsg).toBool ();
     standardProtocol = s->value ("Standard", standardProtocol).toBool ();
     order = qBound (0, s->value ("Order", order).toInt (), 2);
@@ -43,6 +44,7 @@ namespace nbm
   {
     s->beginGroup ("NBM/MultiAnswer");
     s->setValue ("MaxSlots", maxSlots);
+    s->setValue ("Ft4Slots", ft4Slots);
     s->setValue ("Smsg", smsg);
     s->setValue ("Standard", standardProtocol);
     s->setValue ("Order", order);
@@ -99,6 +101,7 @@ namespace nbm
     slotSpin->setValue (s_->maxSlots);
     connect (slotSpin, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int x) {s_->maxSlots = x; Q_EMIT changed ();});
     row (tr ("TX slots at most"), slotSpin, tr ("(1-5)"));
+    check (tr ("Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)"), &s_->ft4Slots)->setObjectName (QStringLiteral ("nbmMaFt4Slots"));   // voce 860
     check (tr ("Compound message SMSG (RR73 + report, like the Fox)"), &s_->smsg);
     // IC8TEM-Claude (5/12): come MSHV, con piu' slot che QSO uno slot libero chiama CQ
     check (tr ("CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ"), &s_->cqFreeSlot);

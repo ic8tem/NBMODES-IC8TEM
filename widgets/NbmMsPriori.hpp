@@ -40,6 +40,11 @@ namespace nbm
   bool msLooksLikeCall (QString const& token);
   // parola nota dei modi MS: CQ, DE, QRZ, TNX, 73, RRR, RO, rapporti (26, R27, +05, R-03, 2626), locatori
   bool msKnownWord (QString const& token);
+  // IC8TEM-Claude (30/12, voce 905, IC8TEM: «righe senza niente di riconoscibile in grigio, mai tolte»): riga FSK441 (o
+  // FSK315) senza un nominativo, un rapporto IARU, un locatore, CQ, RRR, 73 e senza un pezzo (da 3 caratteri) dei nominativi
+  // del QSO (calls: il mio e quello del DX). Regola fissa: non dipende dai pesi appresi ne' dal tetto di CPU delle reti
+  bool msFskMode (QString const& mode);
+  bool msNothingRecognised (QString const& text, QStringList const& calls = {});
 
   // nominativi di CALL3.TXT (CALL,LOCATORE,...; righe // di commento), base e maiuscoli, senza doppioni
   QStringList msParseCall3 (QByteArray const& text);

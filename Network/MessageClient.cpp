@@ -1008,11 +1008,6 @@ MessageClient::MessageClient (QString const& id, QString const& version, QString
 
 MessageClient::~MessageClient () = default;
 
-QHostAddress MessageClient::server_address () const
-{
-  return m_->server_;
-}
-
 auto MessageClient::server_port () const -> port_type
 {
   return m_->server_port_;

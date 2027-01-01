@@ -150,6 +150,18 @@ private Q_SLOTS:
     QVERIFY (!w.periodKnown ());
   }
 
+  // voce 872: con le orecchie di un KiwiSDR niente spot, e nemmeno per il periodo finito subito prima di lasciarlo
+  void aKiwiSdrNeverSpots ()
+  {
+    using nbm::spotgate::heardElsewhere;
+    for (auto const * kiwi : {"kiwisdr", "kiwisdr-audio"}) QVERIFY (heardElsewhere (kiwi, true, -1, 15000));
+    QVERIFY (!heardElsewhere ("kiwisdr", false, -1, 15000));        // scelto, ma riceve la radio
+    for (auto const * mine : {"", "rtlsdr", "extio", "ic7610", "tci"}) QVERIFY (!heardElsewhere (mine, true, -1, 15000));
+    QVERIFY (heardElsewhere ("kiwisdr", false, 5000, 15000));
+    QVERIFY (heardElsewhere ("rtlsdr", true, 5000, 15000));
+    QVERIFY (!heardElsewhere ("rtlsdr", true, 30000, 15000));
+  }
+
   void withoutCatTheOperatorDecides ()
   {
     PeriodWatch w;

@@ -3512,6 +3512,26 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>تختفي النطاقات المتوقفة من شريط النطاقات، ومن قائمة النطاقات في الشريط المضغوط، ومن ترتيب MSHV. تبقى تردداتها في قائمة ترددات العمل. هو نفس الاختيار في عرض › أزرار الوضع والنطاق.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: التوقف عن نداء Fox بعد:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>عند تشغيل Hound، إذا لم يُجب Fox يتوقف الإرسال بعد هذه المدة محسوبةً من «تفعيل TX». اضغط «تفعيل TX» مجددًا لمواصلة النداء. يبقى مؤقت مراقبة الإرسال ساريًا.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>إيقاف Tx عند غياب المشغّل بعد:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>بعد هذا العدد من الدقائق دون استخدام الفأرة أو لوحة المفاتيح في NBMODES، يُنهى QSO الجاري (خلال بضع دقائق على الأكثر)، ثم يتوقف الإرسال حتى تضغط «تفعيل TX». ينطبق ذلك أيضاً على Multi Answer والصيد وWait and Pounce وCQ التلقائي. تُحتسب نوافذ NBMODES فقط: استخدام برامج أخرى على هذا الحاسوب، أو الأوامر من JTAlert وGridTracker، لا يُحتسب. لا يُستخدم في WSPR وFST4W. يستمر مراقب Tx في العمل كالمعتاد (أبداً = معطّل، الافتراضي).</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>مفكك FSK441 ثانٍ (N)، مفعّل افتراضيًا. يعمل بعد MSHV على الصوت نفسه ويبحث عن النبضات على النغمات الأربع فقط، مع ضوضاء أهدأ ثانية في الفترة؛ وتُهمل الطقطقات عريضة النطاق. CPU: نحو ‎20 ms لكل فترة ‎30 s على حاسوب حديث، وأضعاف ذلك على القديم. الأسطر التي يجدها وحده تُعلَّم (N): تُعرض وتُسجَّل. ولا تقدّم التسلسل التلقائي إلا إذا كان السطر رسالة كاملة من DX إليك، والنداءان فيها صحيحان.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3935,6 +3955,30 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>DisplayText</name>
+    <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>الثقة: مؤكدة. قرأها مفكك الترميز الرئيسي كاملةً دون مساعدة.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>الثقة: جيدة. قُرئت كاملةً، ولكن في المرحلة المتأخرة فقط (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>الثقة: جيدة. قُرئت بمساعدة ما كان معروفًا من قبل (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>الثقة: جيدة. قرأتها المرحلة المتأخرة (L) بمساعدة ما كان معروفًا من قبل (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>الثقة: على الحد (?). قد تكون خاطئة: تحقق منها قبل الرد.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>الثقة: على الحد (⚠). قد تكون خاطئة: تحقق منها قبل الرد.</translation>
+    </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
@@ -7165,6 +7209,34 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>مفكك WSPR لا يعمل</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>أحد ملفات المفكك ناقص أو محجوب: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>يعيد NBMODES المحاولة في كل فترة.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>الإرسال متوقف: اضغط «تفعيل TX» لبدئه من جديد.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>عاد مفكك WSPR إلى العمل. الإرسال متوقف: اضغط «تفعيل TX» لبدئه من جديد.</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>لم تُستخدم الفأرة أو لوحة المفاتيح في NBMODES منذ %1 دقيقة. اضغط «تفعيل TX» للإرسال من جديد.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>يبقى TX مطفأً حتى تضغط «تفعيل TX»: أوقفه حدّ المدة دون مشغّل</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>تردد الموعد (sked) بالميغاهرتز، ويضيف NBMODES دوبلر (مثال 144.125):</translation>
@@ -18255,6 +18327,18 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>Wait and Pounce: فعّل «Enable Wait features» في Settings › General لاستخدامه</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>يبقى Wait and Pounce مفعّلًا بعد كل محطة</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>بعد QSO، أو محطة لا ترد أو تعمل مع غيرك، ينتظر W&amp;P نداء CQ التالي. تُتخطى المحطات التي سبق العمل معها على النطاق. يتوقف عندما تملأ النداءات دون QSO وقت مراقب الإرسال. يرسل.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>توقف Wait and Pounce: %1 نداء دون QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>عندما أنادي CQ، الرد على الجميع (حتى من هم في السجل، على هذا النطاق أو غيره)</translation>
@@ -18877,6 +18961,18 @@ This cannot be undone.</source>
         <translation>Q65، مقياس بيسل (إشارات ضيقة)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>الاحتفاظ بآخر 10 دقائق من الصوت</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>إعادة فك ترميز آخر 10 دقائق</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>مجلد آخر 10 دقائق…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>إعدادات الأيام الماضية…</translation>
     </message>
@@ -18923,6 +19019,10 @@ This cannot be undone.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Other active alerts: %1</source>
         <translation>تنبيهات نشطة أخرى: %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 من %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
@@ -20295,8 +20395,12 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>الاستماع المزدوج (S = SDR، R = الراديو): الأسطر المسموعة من كليهما (S+R)، ومن SDR فقط (معلّمة « S»)، ومن الراديو فقط، في كتل 15 دقيقة (00, 15, 30, 45)، تُعد عند انتهاء الفترة. في السجل المفصل سطر لكل فترة وملخص كل 15 دقيقة.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>الاستماع المزدوج (S = SDR، R = الراديو): الأسطر المسموعة من كليهما (S+R)، ومن SDR فقط (معلّمة «[S]»)، ومن الراديو فقط، في كتل 15 دقيقة (00, 15, 30, 45)، تُعد عند انتهاء الفترة. في السجل المفصل سطر لكل فترة وملخص كل 15 دقيقة.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>العلامات في نشاط النطاق: «[S]» = سُمع بواسطة SDR فقط؛ وتصبح «[S+R]» إذا وجد جهاز الراديو السطر نفسه لاحقًا. لا تحمل سطور الراديو علامة عندما تكون علامات سطور الراديو مطفأة، أو عندما لم تُحتسب الفترة بعد (تظهر «[R]» بعد نحو ثلاث فترات)، أو عندما لم يستقبل SDR ما لا يقل عن 80% من تلك الفترة، أو عندما تُخطّيت الفترة لأنك كنت ترسل.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20540,8 +20644,8 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>مع الاستماع المزدوج على التردد نفسه تذهب أسطر SDR إلى نشاط النطاق معلّمة « S»: لا يوجد عرض MS ثانٍ.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>مع الاستماع المزدوج على التردد نفسه تذهب أسطر SDR إلى نشاط النطاق معلّمة «[S]»: لا يوجد عرض MS ثانٍ.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22992,6 +23096,150 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>يوم واحد</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>توقف برنامج فك الترميز: لا فك ترميز ولا إرسال حتى يعمل من جديد. يستمر السجل والراديو في العمل.</translation>
+    </message>
+    <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>يستمر MSK144 وحده في فك الترميز والإرسال.</translation>
+    </message>
+    <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>لا إرسال حتى يعمل من جديد، باستثناء MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>عاد مفكك الترميز إلى العمل. الإرسال متوقف: اضغط «تفعيل TX» لبدئه من جديد.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>الحاسوب عند أقصى طاقته</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>ما زال فك ترميز %1 يتأخر حتى مع ضبط برنامج فك الترميز على الحد الأدنى (%2 ث من %3 ث متاحة): قد تنطلق ردودك متأخرة.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>جرّب برنامج فك ترميز FT8 الخفيف وأغلق البرامج التي لا تحتاجها.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>أغلق البرامج التي لا تحتاجها.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>أقصى مساحة لملفات WAV المحفوظة</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>بلا حد</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 غ.ب</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>ملفات WAV المحفوظة</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>تشغل ملفات WAV المحفوظة %1 غ.ب. ابتداءً من %2 سيحذف NBMODES أقدمها للبقاء ضمن %3 غ.ب. للإبقاء عليها كلها: ☰ › ملف › حفظ › أقصى مساحة لملفات WAV المحفوظة › بلا حد.</translation>
+    </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>توقف الرفع التلقائي إلى %1: %2.
+
+تبقى اتصالات QSO في قائمة الانتظار وتُرسل عند تصحيح إعدادات eQSL أو عند التشغيل التالي.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>صُحّح أيضًا في قائمة انتظار الرفع: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO مصحّح</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>صُحّح في السجل: %1.
+
+هل تريد الإرسال مجددًا إلى %2؟
+
+إذا كانت النسخة الخاطئة منشورة بالفعل، فاحذفها أولًا يدويًا من الموقع: وإلا بقيت هناك، أو اعتبر الموقع النسخة الصحيحة مكررة.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>بعض هذه الـ QSO أجراها %1، لكن الحسابات المضبوطة الآن تخص %2. هل تريد إرسالها رغم ذلك؟</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>تفعيل TX</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteor scatter: جرّب النبضات القوية غير المقروءة في الأنماط الأخرى</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>متوقف افتراضيًا. النبضة القوية التي لم يقرأها أي مفكك تُجرَّب من جديد في أنماط meteor scatter الأخرى (MSK144، FSK441، JTMS، ISCAT، JT6M). لا تُعرض إلا الأسطر التي فيها نداءان، أو CQ ونداء واحد؛ ولا تحرّك التسلسل أبدًا</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>نبضة قوية في %1 قُرئت بنمط %2: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 ثقيل على هذا الحاسوب (‎%1 ms من ‎%2): F Tol الآن ‎%3 Hz، جرّب ‎%4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP وNB2 أيضًا في FSK441</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>متوقف افتراضيًا. عند تفعيله، ينقّي ZAP وNB2 (إن كانا مفعّلين) صوت مفككات FSK441 أيضًا، في نهاية الفترة وعند النقر.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>تم تخطيها، دون نطاق ولا تردد: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>تظليل الأسطر بالتناوب في نشاط النطاق</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>حجم نص فكوك الترميز: %1 نقطة</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>حجم نص فكوك الترميز كما في الإعدادات</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>زوجي %1 · فردي %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>فترات Q65 المجموعة حتى الآن لحساب المتوسط، في التسلسل الزوجي والفردي. «مسح المتوسط» يبدأ من جديد من الصفر.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>تنتهي نافذة القمر مع %1 بعد %2 دقيقة.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24075,6 +24323,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Meteor trail</source>
         <translation>أثر النيزك</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>تباين عالٍ، أسود</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>تباين عالٍ، أبيض</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>
@@ -24655,6 +24911,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>in my list: %1</source>
         <translation>في قائمتي: %1</translation>
+    </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO جارٍ مع %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>الإرسال جارٍ.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>إغلاق عند نهاية QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>إيقاف TX</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>يُغلق NBMODES عند نهاية QSO مع %1، وفي موعد أقصاه %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>عدم الإغلاق</translation>
     </message>
 </context>
 <context>
@@ -29784,6 +30064,16 @@ The damaged file is kept as:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>لا يمكن أن يحتوي الاسم على \ / , : * ? &quot; &lt; &gt; | ولا أن ينتهي بنقطة.</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>لم يمكن استخدام آخر نسخة سليمة أيضًا: أعاد NBMODES من تلقاء نفسه إعدادات يوم %1. تحقق من إعدادات الراديو والصوت؛ التغييرات التي أُجريت منذ ذلك الحين مفقودة.
+
+يُحفظ الملف التالف باسم:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -29925,7 +30215,7 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
         <source>State</source>
-        <translation>الولاية</translation>
+        <translation>الحالة</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
@@ -30043,6 +30333,10 @@ The damaged file is kept as:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>حجز فكوك ترميز AP الضعيفة غير المؤكدة</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>من دون قائمة PSKReporter حديثة، يُعرض فك الترميز المحتجز الموجَّه إليك فورًا بالرمادي مع العلامة [?]: بلا رد تلقائي وبلا تنبيه.</translation>
     </message>
 </context>
 <context>
@@ -30323,6 +30617,41 @@ The damaged file is kept as:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Not found on QRZ.com</source>
         <translation>غير موجود على QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>الوصول إلى HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>اسم المستخدم وكلمة المرور لـ HamQTH.com (مجاني)، يُستخدم عندما لا يكون QRZ.com مضبوطًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>الوصول إلى HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>يأتي الاسم والعنوان والمربع من HamQTH.com (حساب مجاني)، يُستخدم عندما لا يكون QRZ.com مضبوطًا. تُحفظ كلمة المرور في حافظة مفاتيح النظام، أبدًا في ملف الإعدادات.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>اسم المستخدم على HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>كلمة مرور HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>مستخدم فارغ وحفظ: يُزال الوصول إلى HamQTH.</translation>
     </message>
 </context>
 <context>
@@ -31769,6 +32098,10 @@ The PTT goes through CAT.</source>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>إذا فقدت الرمز أو المفتاح، أنشئ رمزًا جديدًا على clublog.org وأدخله في «رمز Club Log…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>رفض eQSL تسجيل الدخول (%1). تحقق من المستخدم وكلمة المرور واسم موقع QTH في الإعدادات، متقدم، eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32238,6 +32571,58 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>تُركت فارغة: %1 (مربع يمتد على أكثر من ولاية)، %2 (بلا محدد موقع).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO غير المرسلة…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>غير المرسلة (%1)</translation>
+    </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>الولايات الأمريكية حسب النطاق…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>الولايات الأمريكية حسب النطاق</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>معمول معها: %1 من 50 · مؤكدة: %2 من 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>الكل</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>م</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>ع</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>مؤكدة (LoTW أو بطاقة QSL)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>عُمل معها، غير مؤكدة بعد</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>معمول معها / مؤكدة</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>ع = عُمل معها، م = مؤكدة عبر LoTW أو بطاقة QSL. تُحسب DC ضمن Maryland، كما في جائزة WAS من ARRL.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>اتصالات مع محطات أمريكية لا تُعرف ولايتها بيقين: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -32398,6 +32783,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
         <source>Compound message SMSG (RR73 + report, like the Fox)</source>
         <translation>رسالة مركبة SMSG (RR73 + تقرير، مثل Fox)</translation>
+    </message>
+    <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>عدة فتحات إرسال في FT4 أيضًا (نفس حدود FT8، بفاصل 100 Hz، دون SMSG)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
@@ -33277,6 +33666,30 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>آخر %1 نبضة لم يقرأها أي مفكك، مع صوتها: اختر واحدة لقراءتها من جديد بالنمط والإعدادات الحالية. تظهر النتيجة في نشاط النطاق وهنا؛ ولا تحرّك التسلسل أبدًا.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>غير المقروءة: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>لم يُقرأ شيء</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>تلقائي</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: أدنى قوة للنبضة (ping) فوق الضجيج لفك ترميزها («S dB» في MSHV: يستخدم MSHV ‎+1 dB، وNBMODES ‎-1 dB). اخفضها (حتى ‎-2 dB) للنبضات الضعيفة: يُفك ترميز نبضات أكثر، وأيضاً أسطر خاطئة أكثر (تظهر رمادية مع ? أو ⚠، ولا تقود التسلسل التلقائي). ارفعها إذا أعطى الضجيج أسطراً كثيرة جداً. تلقائي (تحت ‎-2 dB): ‎-1 dB مع ضجيج ثابت، وترتفع من تلقاء نفسها في الفترات التي يعلو فيها الضجيج وينخفض</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>مفكك FSK441 ثانٍ (N)، مفعّل افتراضيًا. يعمل بعد MSHV على الصوت نفسه ويبحث عن النبضات على النغمات الأربع فقط، مع ضوضاء أهدأ ثانية في الفترة؛ وتُهمل الطقطقات عريضة النطاق. CPU: نحو ‎20 ms لكل فترة ‎30 s على حاسوب حديث، وأضعاف ذلك على القديم. الأسطر التي يجدها وحده تُعلَّم (N): تُعرض وتُسجَّل. ولا تقدّم التسلسل التلقائي إلا إذا كان السطر رسالة كاملة من DX إليك، والنداءان فيها صحيحان.</translation>
     </message>
 </context>
 <context>
@@ -34975,6 +35388,42 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Message filters</source>
         <translation>مرشحات الرسائل</translation>
     </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>التهيئات كملفات شخصية…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>اضغط «التهيئات كملفات شخصية…» لاختيارها</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>تهيئات WSJT-X كملفات شخصية كاملة</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>حدّد التهيئات التي تريدها: تصبح كل واحدة ملفًا شخصيًا كاملًا في NBMODES، براديوها وصوتها وندائها وUDP ونمطها وترددها. تُنسخ الألوان والمرشحات وكل ما عدا ذلك من الملف الشخصي المستخدم، وهو لا يتغير.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>التهيئة</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>مستخدمة في WSJT-X</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>إنشاء الملفات الشخصية</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>الملفات الشخصية الجديدة: %1.
+
+اخترها من قائمة الملفات الشخصية (☰ › الملفات الشخصية). في المرة الأولى، تحقق من الراديو وPTT في الإعدادات قبل الإرسال.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -35509,6 +35958,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>VHF وما فوق، مع مبدّل</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>جارٍ الإرسال: يبدأ التغيير تلقائيًا عند انتهاء الإرسال</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>التبويب المفتوح فقط هو الذي يستمع. لكل تبويب قنواته وأنماطه الخاصة</translation>
     </message>
@@ -35607,6 +36060,18 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Q65 فقط: يقرأ المزيد من الإشارات الضعيفة ذات انتشار دوبلر الصغير والنداءات غير المعروفة مسبقًا، بالعلامة (B). يستهلك المعالج أكثر قليلًا.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>يحتفظ على القرص فقط بالصوت المستقبَل في آخر 10 دقائق، في النطاق والنمط الحاليين: نحو 15 ميغابايت.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>يوقف الإرسال ويعيد قراءة صوت آخر 10 دقائق في الشلال وفي المفكك، ثم يعود إلى الاستماع.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>يفتح المجلد الذي يحوي ملفات WAV لآخر 10 دقائق، لإعادة الاستماع إليها.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
@@ -35761,8 +36226,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>عند التشغيل يحذف كل الملفات الأقدم من 30 يومًا في مجلد الحفظ، لا التسجيلات فقط.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>بعد كم يومًا تُحذف ملفات WAV المحفوظة. «للأبد» يبقيها ما لم يُؤشَّر خيار 30 يومًا.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>بعد كم يومًا تُحذف ملفات WAV المحفوظة. مع «للأبد» لا يحذفها إلا حد المساحة وخيار 30 يومًا.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37364,6 +37829,30 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>يكتب الولاية الأمريكية في الاتصالات التي لا تحتوي عليها، من محدد الموقع وCALL3. يسأل أولاً.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>عندما تشغل ملفات WAV المحفوظة مساحة أكبر من هذه، تُحذف أقدمها. لا تُمس أبدًا الملفات التي سميتها بنفسك.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>اتصالات QSO التي رفضها QRZ أو Club Log أو eQSL أو LoTW، مع السبب. يمكنك إعادة إرسالها.</translation>
+    </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>يجرّب النبضة القوية غير المقروءة من جديد في أنماط meteor scatter الأخرى.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>يستخدم ZAP وNB2 أيضًا قبل فك ترميز FSK441.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>سطر من كل سطرين على خلفية مختلفة قليلًا، لتتبع الأسطر الطويلة بالعين. تبقى ألوان فكوك الترميز فوقها.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>Ctrl مع عجلة الفأر فوق فكوك الترميز يكبّران النص أو يصغّرانه؛ وهذا الخيار يعيد الحجم المختار في الإعدادات.</translation>
     </message>
 </context>
 <context>
@@ -42247,44 +42736,44 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>الأقمار الصناعية: QO-100 الآن نطاق كغيره، بـ full duplex إن استطاع الراديو. نطاق RS-44 جديد في FT4 مع Doppler تلقائي (CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: يعمل الآن مفككا WSJT-X وMSHV معًا على كل نبضة، بمساعدة النداءين المعروفين.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>نوعان من الملفات الشخصية: الخفيفة كما سابقًا، والكاملة التي تغير أيضًا الراديو والصوت وكل الإعدادات (IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 وFT4: إشارات ضعيفة أكثر. تظهر الأسطر الحدّية رمادية مع «?» ولا تبدأ أي رد تلقائي. تقارير FT8 بـ dB أصبحت الآن مثل تقارير WSJT-X.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>غيّر المحطة أثناء البث في FT8: نقرتك تخرج على الهواء فورًا دون حد 4.5 ثوانٍ. مع Multi Answer مشغّلًا تأتي المحطة التي تنقرها أولًا (IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>حارس PTT على Windows: إذا انهار NBMODES أثناء الإرسال، يعيد برنامج صغير منفصل الراديو إلى الاستقبال.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>السجل: يمكن حفظ QSO الـ Multi Answer دون نافذة تسجيل QSO، وأيضًا في ملف ADIF منفصل (DK5EW). يمكن لـ NBMODES قراءة سجل برنامج آخر لمعرفة من عملت معه بالفعل (IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>يمكن أن يتوقف الإرسال من تلقاء نفسه إذا لم يلمس أحد الحاسوب طوال الدقائق التي تختارها (متوقف افتراضيًا). Multi Answer متوقف دائمًا عند بدء التشغيل.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>الراديو أو الصوت لا يرد: تعمل المراقبة رغم ذلك، وتعيد بطاقة الصوت التشغيل بنفسها، وتظهر الإشعارات في كل العروض (IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>إذا لم يعد المفكك إلى العمل، يبقى NBMODES مفتوحًا ويوقف الإرسال ويحاول من جديد. في MSK144 يمكنك مواصلة الإرسال.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>في كل العروض: زر Clear DX، وTx1 المتخطى يبقى متخطى، وخطوط RX وTX في الشلال كما تحب (CE3SX). F1 يفتح دليل NBMODES مع بحث نصي.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>القائمة ظاهرة دائمًا (IK0NHT). المحطات الموجودة في السجل مشطوبة في كل رسالة (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay وExtIO وIC-7610 أيضًا لـ MAP65 وQMAP. Q65: تقارير الإشارة صُحّحت، والاستماع في عدة نوافذ ضيقة معًا (DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>يبقى التنبيه «يناديك» على الشاشة ما دام أحد يناديك (IZ0BTV). سمتان جديدتان بتباين عالٍ. Ctrl مع عجلة الفأر يغيّران حجم فكوك الترميز.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: صُحّحت الأسباب التي وجدناها لإغلاق NBMODES من تلقاء نفسه (DV6YDG, IK0LYL). إن تكرر ذلك فأرسل لنا تقرير macOS.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL وQRZ وClub Log: دون شبكة تنتظر الاتصالات ثم تُرسل من تلقاء نفسها. «غير المرسلة»، في نافذة السجل، تبيّن أيها ناقص ولماذا.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>أخف: تستخدم مفككات MSHV نحو 30% CPU أقل بالفكوك نفسها، ويبدأ Decodium عند الحاجة فقط.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>ملفات WAV المحفوظة: ‎5 GB على الأكثر، أو الحجم الذي تختاره. في المرة الأولى يصلك تنبيه قبل ثلاثة أيام من حذف أي شيء.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>تُحذف ملفات WAV المحفوظة الآن فعلًا بعد 7 أيام. للإبقاء عليها: ☰ › ملف › حفظ › الاحتفاظ بملفات WAV المحفوظة › للأبد.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>إغلاق NBMODES أثناء QSO: يمكنك اختيار «إغلاق عند نهاية QSO».</translation>
     </message>
 </context>
 <context>
@@ -42662,6 +43151,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>المستقبلات المستخدمة والمفضلة</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO غير المرسلة</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>الخدمة</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>السبب</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>إعادة الإرسال</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>إزالة من القائمة</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>رفضتها الخدمات أو تخطّاها TQSL. لا يُرسل شيء حتى تضغط «إعادة الإرسال»؛ ويخرج QSO من القائمة عند قبوله.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>الرفع التلقائي متوقف، شغّله أولًا: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>هل تريد إزالة %1 QSO من هذه القائمة؟ ستبقى في السجل.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>تخطّاه TQSL: أُرسل من قبل، أو خارج تواريخ الشهادة</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>في قائمة الانتظار</translation>
     </message>
 </context>
 </TS>

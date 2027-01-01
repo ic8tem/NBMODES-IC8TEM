@@ -169,21 +169,6 @@ QString writable_override_or_installed_file_path (QDir const& writable_dir, QDir
                                                   QString const& file_name);
 bool ensure_parent_directory (QString const& file_path);
 
-template <class T>
-class VPtr
-{
-public:
-  static T * asPtr (QVariant v)
-  {
-    return reinterpret_cast<T *> (v.value<void *> ());
-  }
-
-  static QVariant asQVariant(T * ptr)
-  {
-    return QVariant::fromValue (reinterpret_cast<void *> (ptr));
-  }
-};
-
 #if QT_VERSION < QT_VERSION_CHECK (5, 14, 0)
 // The Qt  devs "fixed" this  in 5.14 to  specialize to use  their own
 // qHash(), it doesn't  fix the problem we were  addressing as qHash()

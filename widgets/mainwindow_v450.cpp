@@ -27,6 +27,7 @@
 #include <QFile>
 #include <QLabel>
 #include <QSettings>
+#include <QTimer>
 #include <QUrl>
 #include <QVBoxLayout>
 #include <QtConcurrent/QtConcurrentRun>
@@ -171,7 +172,14 @@ void MainWindow::nbmDivNoteRadio (DecodedText const& d)
   auto const hms = d.string ().left (6);
   qint64 const ms = nbm::diversity::lineMs (nowMs (), hms);
   auto const msg = d.message0 ().trimmed ();
-  m_nbmDiv.noteRadio (ms, nbmDivBand (), nbm::dual::key (msg), hms, msg, d.snr ());
+  auto const late = m_nbmDiv.noteRadio (ms, nbmDivBand (), nbm::dual::key (msg), hms, msg, d.snr ());
+  if (!late.found) return;
+  // IC8TEM-Claude (31/12, voce 771): riga gia' data come «solo S»: il suo «[S]» diventa «[S+R]». Quella della radio si scrive
+  // fra un attimo e, a pari frequenza, prende il posto di quella dell'SDR: il segno va anche a lei, dopo, se no sparirebbe
+  auto const mark = nbm::diversity::bothMark (d.snr (), late.sdrDb);
+  LOG_INFO ("Doppio ascolto (voce 771): la radio ha trovato dopo una riga «solo S», ora S+R: " << msg);
+  for (auto * w : {ui->decodedTextBrowser, ui->decodedTextBrowser2}) w->nbmUpgradeSdrMark (late.hms, late.msg, mark);
+  QTimer::singleShot (0, this, [this, hms, msg, mark] {nbmDivMark (hms, msg, mark);});
 }
 
 void MainWindow::nbmDivBoth (QString const& utc, int sdrDb, QString const& msg)
@@ -186,7 +194,8 @@ void MainWindow::nbmDivBoth (QString const& utc, int sdrDb, QString const& msg)
 void MainWindow::nbmDivSdrOnly (QString const& utc, int sdrDb, QString const& msg)
 {
   nbmDivSync ();
-  m_nbmDiv.noteSdrOnly (nbm::diversity::lineMs (nowMs (), utc), nbmDivBand (), nbm::dual::key (msg), sdrDb);
+  m_nbmDiv.noteSdrOnly (nbm::diversity::lineMs (nowMs (), utc), nbmDivBand (), nbm::dual::key (msg), sdrDb,
+                        utc.left (6), msg.trimmed ().left (37).trimmed ());
 }
 
 // periodo del secondo canale mandato al decoder (non saltato per la TX); WAV a scelta; chiusura dei periodi finiti.
@@ -279,6 +288,15 @@ void MainWindow::nbmDivMark (QString const& hms, QString const& msg, QString con
   ui->decodedTextBrowser2->nbmAppendLineMark (hms, msg, mark);
 }
 
+// IC8TEM-Claude (31/12, voce 771, IK0NHT: «Come si interpreta l'assenza di indicazioni sulla fonte?»)
+QString MainWindow::marksHelp ()
+{
+  return tr ("Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. "
+             "A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» "
+             "comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period "
+             "was skipped because you were transmitting.");
+}
+
 // riquadro Stato, riga SDR: blocco di 15 minuti in corso sulla banda della radio (periodi gia' chiusi)
 QString MainWindow::nbmDivStatusText () const
 {
@@ -291,9 +309,10 @@ QString MainWindow::nbmDivStatusText () const
 
 QString MainWindow::nbmDivStatusTip () const
 {
-  QString tip = tr ("Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by "
+  QString tip = tr ("Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by "
                     "the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. "
-                    "The verbose log has one line per period and a summary every 15 minutes.");
+                    "The verbose log has one line per period and a summary every 15 minutes.")
+    + QStringLiteral ("\n") + marksHelp ();
   auto const add = [&] (QString const& title, QMap<QString, nbm::diversity::Tally> const& m) {
       for (auto it = m.constBegin (); it != m.constEnd (); ++it)
         {
@@ -317,6 +336,7 @@ void MainWindow::nbmDivPopupOptions (QVBoxLayout * v, QDialog * d)
 {
   auto * marks = new QCheckBox {tr ("Mark the radio lines «S+R» (with «S +n dB» when the SDR heard better) and «R»")};
   marks->setChecked (m_settings->value (kMarks, false).toBool ());
+  marks->setToolTip (marksHelp ());
   auto * wav = new QCheckBox {tr ("Save the SDR audio of each period next to the radio WAV (…_S.wav)")};
   wav->setChecked (m_settings->value (kWav, false).toBool ());
   wav->setToolTip (tr ("For comparing the two receivers later. Only with File › Save › Save all, like the radio WAV. "

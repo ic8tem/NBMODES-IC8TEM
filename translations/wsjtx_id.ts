@@ -3507,6 +3507,26 @@ Tidak pernah selama pemancaran, setelah kesalahan CAT atau crash, atau saat NBMO
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Band yang dimatikan hilang dari bilah Band, dari daftar band pada bilah ringkas, dan dari susunan MSHV. Frekuensinya tetap ada di daftar frekuensi kerja. Pilihan yang sama dengan Tampilan › Tombol mode dan band.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: berhenti memanggil Fox setelah:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Dengan Hound aktif, jika Fox tidak menjawab, Tx berhenti setelah waktu ini, dihitung dari «Aktifkan Tx». Tekan «Aktifkan Tx» lagi untuk terus memanggil. Watchdog Tx tetap berlaku.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Hentikan Tx tanpa operator setelah:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Setelah sekian menit tanpa mouse atau keyboard di NBMODES, QSO yang sedang berjalan diselesaikan (paling lama beberapa menit), lalu pancaran berhenti sampai Anda menekan Aktifkan Tx. Ini juga berlaku untuk Multi Answer, Buru, Wait and Pounce, dan CQ otomatis. Hanya jendela NBMODES yang dihitung: penggunaan program lain di PC ini, atau perintah dari JTAlert dan GridTracker, tidak dihitung. Tidak digunakan pada WSPR dan FST4W. Watchdog Tx tetap bekerja seperti sebelumnya (tidak pernah = mati, bawaan).</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Dekoder FSK441 kedua (N), bawaan nyala. Berjalan setelah MSHV pada audio yang sama dan hanya mencari ping pada 4 nada, dengan derau dari detik paling hening dalam periode; klik pita lebar dibuang. CPU: sekitar 20 ms per periode 30 s pada PC baru, beberapa kali lipat pada PC lama. Baris yang hanya ditemukan olehnya ditandai (N): ditampilkan dan dicatat. Baris itu memajukan auto-sequence hanya jika berupa pesan utuh dari DX untuk Anda, dengan kedua tanda panggil benar.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3930,6 +3950,30 @@ Kesalahan: %2 - %3</translation>
 </context>
 <context>
     <name>DisplayText</name>
+    <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Keyakinan: pasti. Dibaca utuh oleh dekoder utama, tanpa bantuan.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Keyakinan: baik. Dibaca utuh, tetapi hanya oleh fase akhir (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Keyakinan: baik. Dibaca dengan bantuan hal yang sudah diketahui (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Keyakinan: baik. Dibaca oleh fase akhir (L) dengan bantuan hal yang sudah diketahui (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Keyakinan: di batas (?). Bisa salah: periksa sebelum menjawab.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Keyakinan: di batas (⚠). Bisa salah: periksa sebelum menjawab.</translation>
+    </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
@@ -7160,6 +7204,34 @@ Kesalahan: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>Dekoder WSPR tidak berfungsi</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>File dekoder tidak ada atau diblokir: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES mencoba lagi pada setiap periode.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Pancaran dihentikan: tekan Aktifkan Tx untuk memulainya lagi.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekoder WSPR berfungsi kembali. Pancaran dihentikan: tekan Aktifkan Tx untuk memulainya lagi.</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>Tidak ada mouse atau keyboard di NBMODES selama %1 menit. Tekan Aktifkan Tx untuk memancar lagi.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX tetap mati sampai Anda menekan Aktifkan Tx: batas waktu tanpa operator telah menghentikannya</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Frekuensi sked dalam MHz, NBMODES menambahkan Doppler (mis. 144.125):</translation>
@@ -18245,6 +18317,18 @@ sudah ada di CALL3.TXT, apakah Anda ingin menggantinya?</translation>
         <translation>Wait and Pounce: aktifkan «Aktifkan fitur Wait» di Pengaturan › Umum untuk memakainya</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce tetap siaga setelah setiap stasiun</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Setelah QSO, atau stasiun yang tidak menjawab atau bekerja dengan yang lain, W&amp;P menunggu CQ berikutnya. Stasiun yang sudah dikerjakan di band dilewati. Berhenti ketika panggilan tanpa QSO memenuhi waktu watchdog Tx. Memancar.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce mati: %1 panggilan tanpa QSO</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Saat saya memanggil CQ, jawab semua (juga yang sudah ada di log, di band ini atau band lain)</translation>
@@ -18867,6 +18951,18 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <translation>Q65, metrik Bessel (sinyal sempit)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Simpan audio 10 menit terakhir</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Dekode ulang 10 menit terakhir</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Folder 10 menit terakhir…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>Pengaturan hari-hari lalu…</translation>
     </message>
@@ -18913,6 +19009,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Other active alerts: %1</source>
         <translation>Peringatan aktif lainnya: %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 dari %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
@@ -20285,8 +20385,12 @@ Stasiun yang memanggil Anda, DX saat ini, antrean hunt, panggilan otomatis Wante
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Dengar ganda (S = SDR, R = radio): baris yang terdengar oleh keduanya (S+R), hanya oleh SDR (ditandai « S») dan hanya oleh radio, dalam blok 15 menit (00, 15, 30, 45), dihitung saat periode selesai. Log rinci memuat satu baris per periode dan ringkasan setiap 15 menit.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Dengar ganda (S = SDR, R = radio): baris yang terdengar oleh keduanya (S+R), hanya oleh SDR (ditandai «[S]») dan hanya oleh radio, dalam blok 15 menit (00, 15, 30, 45), dihitung saat periode selesai. Log rinci memuat satu baris per periode dan ringkasan setiap 15 menit.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Tanda di Aktivitas Band: «[S]» = hanya didengar oleh SDR; menjadi «[S+R]» jika radio menemukan baris yang sama kemudian. Baris radio tidak bertanda bila tanda pada baris radio dimatikan, bila periode belum dihitung («[R]» muncul setelah sekitar tiga periode), bila SDR tidak menerima sedikitnya 80% periode itu, atau bila periode dilewati karena Anda sedang memancar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20530,8 +20634,8 @@ Selama file belum kembali, dekode tidak dimulai.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Dengan dengar ganda pada frekuensi yang sama, baris SDR masuk ke Aktivitas band, ditandai « S»: tidak ada tampilan MS kedua.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Dengan dengar ganda pada frekuensi yang sama, baris SDR masuk ke Aktivitas band, ditandai «[S]»: tidak ada tampilan MS kedua.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22977,6 +23081,150 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>1 day</source>
         <translation>1 hari</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekoder berhenti: tidak ada dekode dan tidak ada pancaran sampai dekoder berjalan lagi. Log dan radio tetap bekerja.</translation>
+    </message>
+    <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Hanya MSK144 yang tetap mendekode dan memancar.</translation>
+    </message>
+    <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Tidak ada pancaran sampai dekoder berjalan lagi, kecuali di MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekoder berfungsi kembali. Pancaran dihentikan: tekan Aktifkan Tx untuk memulainya lagi.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC sudah di batasnya</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Dekode %1 masih terlambat walaupun dekoder sudah di tingkat minimum (%2 dtk dari %3 dtk yang tersedia): jawaban Anda bisa terkirim terlambat.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Coba dekoder FT8 ringan dan tutup program yang tidak Anda perlukan.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Tutup program yang tidak Anda perlukan.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Ruang maksimum untuk berkas WAV tersimpan</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Tanpa batas</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Berkas WAV tersimpan</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Berkas WAV tersimpan memakai %1 GB. Mulai %2 NBMODES akan menghapus yang paling lama agar tetap dalam %3 GB. Untuk menyimpan semuanya: ☰ › File › Simpan › Ruang maksimum untuk berkas WAV tersimpan › Tanpa batas.</translation>
+    </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Unggahan otomatis ke %1 dihentikan: %2.
+
+QSO tetap di antrean dan dikirim saat Anda memperbaiki pengaturan eQSL atau pada awal berikutnya.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Diperbaiki juga di antrean unggah: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>QSO yang diperbaiki</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Diperbaiki di log: %1.
+
+Kirim lagi ke %2?
+
+Jika versi yang salah sudah daring, hapus dulu secara manual di situsnya: jika tidak, versi itu tetap ada, atau situs menganggap yang benar sebagai duplikat.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Sebagian QSO ini dibuat oleh %1, tetapi akun yang diatur sekarang milik %2. Tetap kirim?</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Aktifkan Tx</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteor scatter: coba ping kuat yang belum terbaca di mode lain</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>Mati secara default. Ping kuat yang tidak terbaca oleh dekoder mana pun dicoba lagi di mode meteor scatter lainnya (MSK144, FSK441, JTMS, ISCAT, JT6M). Hanya baris dengan dua tanda panggil, atau CQ dan satu tanda panggil, yang ditampilkan; baris itu tidak pernah memajukan urutan</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>Ping kuat pukul %1 terbaca di %2: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 berat untuk PC ini (%1 ms dari %2 ms): F Tol %3 Hz, coba %4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP dan NB2 juga di FSK441</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>Mati secara default. Jika dinyalakan, ZAP dan NB2 (bila aktif) juga membersihkan audio dekoder FSK441 di akhir periode dan saat diklik.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>dilewati, tanpa band dan frekuensi: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Arsir baris selang-seling di Aktivitas band</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>Ukuran teks dekode: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>Ukuran teks dekode seperti di Pengaturan</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>genap %1 · ganjil %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>Periode Q65 yang sudah dijumlahkan untuk perataan, urutan genap dan ganjil. «Kosongkan rata-rata» mulai lagi dari nol.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>Jendela Bulan dengan %1 berakhir dalam %2 menit.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24060,6 +24308,14 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>Meteor trail</source>
         <translation>Jejak meteor</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Kontras tinggi, hitam</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Kontras tinggi, putih</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>
@@ -24640,6 +24896,30 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
     <message>
         <source>in my list: %1</source>
         <translation>ada di daftar saya: %1</translation>
+    </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO sedang berlangsung dengan %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Transmisi sedang berlangsung.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Tutup di akhir QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Hentikan Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES ditutup di akhir QSO dengan %1, paling lambat pukul %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Jangan tutup</translation>
     </message>
 </context>
 <context>
@@ -29769,6 +30049,16 @@ File yang rusak disimpan sebagai:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Nama tidak boleh berisi \ / , : * ? &quot; &lt; &gt; | atau diakhiri titik.</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Salinan baik terakhir juga tidak dapat dipakai: NBMODES sendiri telah mengembalikan pengaturan tanggal %1. Periksa pengaturan radio dan audio; perubahan yang dibuat sejak itu tidak ada.
+
+File yang rusak disimpan sebagai:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -29910,7 +30200,7 @@ File yang rusak disimpan sebagai:
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
         <source>State</source>
-        <translation>Negara bagian</translation>
+        <translation>Status</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
@@ -30028,6 +30318,10 @@ File yang rusak disimpan sebagai:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Tahan dekode AP lemah yang belum dikonfirmasi</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Tanpa daftar PSKReporter terbaru, dekode tertahan yang ditujukan kepada Anda langsung ditampilkan abu-abu dengan tanda [?]: tanpa jawaban otomatis dan tanpa peringatan.</translation>
     </message>
 </context>
 <context>
@@ -30308,6 +30602,41 @@ File yang rusak disimpan sebagai:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Not found on QRZ.com</source>
         <translation>Tidak ditemukan di QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>Akses HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Pengguna dan kata sandi HamQTH.com (gratis), dipakai saat QRZ.com belum diatur</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>Akses HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Nama, alamat, dan lokator berasal dari HamQTH.com (akun gratis), dipakai saat QRZ.com belum diatur. Kata sandi disimpan di keychain sistem, tidak pernah di file pengaturan.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>nama pengguna Anda di HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>Kata sandi HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Pengguna kosong lalu Simpan: akses HamQTH dihapus.</translation>
     </message>
 </context>
 <context>
@@ -31754,6 +32083,10 @@ PTT melalui CAT.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Jika token atau kunci hilang, buat token baru di clublog.org dan masukkan di «Token Club Log…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL menolak login (%1). Periksa pengguna, kata sandi, dan nama QTH di Pengaturan, Lanjutan, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32223,6 +32556,58 @@ Negara bagian yang sudah ada di log tidak berubah. Salinan log disimpan.</transl
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Dibiarkan kosong: %1 (kotak di lebih dari satu negara bagian), %2 (tanpa lokator).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO belum terkirim…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Belum terkirim (%1)</translation>
+    </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>Negara bagian AS per band…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>Negara bagian AS per band</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>Dikontak: %1 dari 50 · dikonfirmasi: %2 dari 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Semua</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>C</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>W</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>Dikonfirmasi (LoTW atau kartu QSL)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>Sudah dikontak, belum dikonfirmasi</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>Dikontak / dikonfirmasi</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>W = sudah dikontak (worked), C = dikonfirmasi (confirmed) lewat LoTW atau kartu QSL. DC dihitung sebagai Maryland, seperti pada penghargaan WAS dari ARRL.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>QSO dengan stasiun AS yang negara bagiannya belum pasti: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -32378,6 +32763,10 @@ Negara bagian yang sudah ada di log tidak berubah. Salinan log disimpan.</transl
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
         <source>Compound message SMSG (RR73 + report, like the Fox)</source>
         <translation>Pesan majemuk SMSG (RR73 + laporan, seperti Fox)</translation>
+    </message>
+    <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Beberapa slot TX juga di FT4 (batas sama dengan FT8, berjarak 100 Hz, tanpa SMSG)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
@@ -33257,6 +33646,30 @@ Terpisah: hanya masuk ke file ADIF sendiri, satu per sesi Multi Answer (folder M
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>%1 ping terakhir yang tidak terbaca oleh dekoder mana pun, beserta audionya: pilih satu untuk membacanya lagi dengan mode dan pengaturan saat ini. Hasilnya muncul di Aktivitas band dan di sini; tidak pernah memajukan urutan.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>Belum terbaca: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>tidak ada yang terbaca</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Otomatis</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: kekuatan ping minimum di atas derau agar dapat didekode («S dB» MSHV: MSHV memakai +1 dB, NBMODES -1 dB). Turunkan (hingga -2 dB) untuk ping lemah: lebih banyak ping didekode, dan juga lebih banyak baris palsu (abu-abu dengan ? atau ⚠, tidak menggerakkan auto-sequence). Naikkan jika derau menghasilkan terlalu banyak baris. Otomatis (di bawah -2 dB): -1 dB saat derau stabil, naik sendiri pada periode ketika derau naik turun</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Dekoder FSK441 kedua (N), bawaan nyala. Berjalan setelah MSHV pada audio yang sama dan hanya mencari ping pada 4 nada, dengan derau dari detik paling hening dalam periode; klik pita lebar dibuang. CPU: sekitar 20 ms per periode 30 s pada PC baru, beberapa kali lipat pada PC lama. Baris yang hanya ditemukan olehnya ditandai (N): ditampilkan dan dicatat. Baris itu memajukan auto-sequence hanya jika berupa pesan utuh dari DX untuk Anda, dengan kedua tanda panggil benar.</translation>
     </message>
 </context>
 <context>
@@ -34945,6 +35358,42 @@ Radio dihubungkan ulang saat Anda menekan OK: periksa PTT sebelum memancar.</tra
         <source>Message filters</source>
         <translation>Filter pesan</translation>
     </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>Konfigurasi sebagai profil…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>tekan «Konfigurasi sebagai profil…» untuk memilihnya</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>Konfigurasi WSJT-X sebagai profil lengkap</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>Centang konfigurasi yang Anda inginkan: masing-masing menjadi profil lengkap NBMODES, dengan radio, audio, tanda panggil, UDP, mode, dan frekuensinya sendiri. Warna, filter, dan semua hal lain disalin dari profil yang sedang dipakai, yang tidak berubah.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>Konfigurasi</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>sedang dipakai di WSJT-X</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>Buat profil</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>Profil baru: %1.
+
+Pilih dari menu profil (☰ › Profil). Untuk pertama kali, periksa radio dan PTT di Pengaturan sebelum memancar.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -35479,6 +35928,10 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <translation>VHF ke atas, dengan transverter</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Sedang memancar: perubahan berjalan sendiri saat pancaran selesai</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>Hanya tab yang terbuka yang mendengarkan. Masing-masing menyimpan kanal dan modenya sendiri</translation>
     </message>
@@ -35577,6 +36030,18 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>Hanya Q65: membaca lebih banyak sinyal lemah dengan sebaran Doppler kecil dan callsign yang belum diketahui, ditandai (B). CPU sedikit lebih banyak.</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Hanya menyimpan di disk audio yang diterima dalam 10 menit terakhir, pada band dan mode yang dipakai: sekitar 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Mematikan TX, membaca ulang audio 10 menit terakhir di waterfall dan dekoder, lalu kembali mendengarkan.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Membuka folder berisi file WAV 10 menit terakhir, untuk didengarkan kembali.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
@@ -35731,8 +36196,8 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <translation>Saat mulai menghapus SEMUA file yang lebih lama dari 30 hari di folder simpan, bukan hanya rekaman.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Setelah berapa hari file WAV tersimpan dihapus. Selamanya mempertahankannya, kecuali entri 30 hari dicentang.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Setelah berapa hari berkas WAV tersimpan dihapus. Dengan «selamanya» hanya ruang maksimum dan pilihan 30 hari yang menghapusnya.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37334,6 +37799,30 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Menulis negara bagian AS di QSO yang belum memilikinya, dari lokator dan CALL3. Bertanya dulu.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Bila berkas WAV tersimpan memakai ruang lebih dari ini, yang paling lama dihapus. Berkas dengan nama Anda sendiri tidak pernah disentuh.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO yang ditolak QRZ, Club Log, eQSL, atau LoTW, beserta alasannya. Anda dapat mengirimnya lagi.</translation>
+    </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>Mencoba lagi ping kuat yang belum terbaca di mode meteor scatter lainnya.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>Memakai ZAP dan NB2 juga sebelum mendekode FSK441.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>Satu dari dua baris diberi latar yang sedikit berbeda, agar mata mudah mengikuti baris panjang. Warna dekode tetap di atasnya.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>Ctrl dan roda mouse di atas dekode memperbesar atau memperkecil teks; pilihan ini mengembalikan ukuran yang dipilih di Pengaturan.</translation>
     </message>
 </context>
 <context>
@@ -42287,44 +42776,44 @@ Sufiks saya = %O   Sufiks dia = %H   Angka pemisah + sufiks saya = %SO   Angka p
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>Satelit: QO-100 kini band seperti yang lain, full duplex jika radio bisa. Band RS-44 baru dalam FT4 dengan Doppler otomatis (CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: dekoder WSJT-X dan MSHV kini bekerja bersama pada setiap ping, dibantu oleh kedua tanda panggil yang sudah diketahui.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>Dua jenis profil: yang ringan seperti sebelumnya, dan yang penuh, yang juga mengganti radio, audio, dan semua pengaturan (IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 dan FT4: lebih banyak sinyal lemah. Baris yang meragukan berwarna abu-abu dengan «?» dan tidak memulai jawaban otomatis. Laporan dB FT8 kini seperti di WSJT-X.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>Ganti stasiun seketika di FT8: klik Anda langsung mengudara, tanpa batas 4,5 detik. Dengan Multi Answer menyala, stasiun yang Anda klik didahulukan (IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>Penjaga PTT di Windows: jika NBMODES macet saat memancar, sebuah program kecil terpisah mengembalikan radio ke posisi terima.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>Log: QSO Multi Answer bisa disimpan tanpa jendela Log QSO, juga di file ADIF terpisah (DK5EW). NBMODES bisa membaca log program lain untuk tahu siapa yang sudah Anda kontak (IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>Pancaran dapat berhenti sendiri bila tidak ada yang menyentuh PC selama jumlah menit yang Anda pilih (mati secara default). Multi Answer selalu mati saat program dimulai.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>Radio atau audio tidak menjawab: Monitor tetap menyala, kartu suara dimulai ulang sendiri, dan pemberitahuan terlihat di semua tampilan (IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>Jika dekoder tidak mau mulai lagi, NBMODES tetap terbuka, berhenti memancar, dan mencoba lagi. Di MSK144 Anda bisa terus memancar.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>Di semua tampilan: tombol Bersihkan DX, Tx1 yang dilewati tetap dilewati, garis RX dan TX waterfall sesuai selera (CE3SX). F1 membuka manual NBMODES, dengan pencarian teks.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>Menu selalu terlihat (IK0NHT). Stasiun yang sudah ada di log dicoret di setiap pesan (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO, dan IC-7610 juga untuk MAP65 dan QMAP. Q65: laporan sinyal diperbaiki, dan mendengarkan di beberapa jendela sempit bersamaan (DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>Peringatan «memanggil Anda» tetap di layar selama ada yang memanggil Anda (IZ0BTV). Dua tema baru berkontras tinggi. Ctrl dan roda mouse mengubah ukuran dekode.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: penyebab yang kami temukan atas NBMODES menutup sendiri sudah diperbaiki (DV6YDG, IK0LYL). Jika masih terjadi, kirimkan laporan macOS kepada kami.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ, dan Club Log: tanpa jaringan, QSO menunggu lalu terkirim sendiri. «Belum terkirim», di jendela Log, menunjukkan mana yang kurang dan alasannya.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>Lebih ringan: dekoder MSHV memakai sekitar 30% lebih sedikit CPU dengan dekode yang sama, dan Decodium hanya mulai saat diperlukan.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>File WAV tersimpan: paling banyak 5 GB, atau ukuran yang Anda pilih. Untuk pertama kali, peringatan muncul tiga hari sebelum ada yang dihapus.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>File WAV tersimpan kini benar-benar dihapus setelah 7 hari. Untuk menyimpannya: ☰ › File › Simpan › Simpan file WAV tersimpan › Selamanya.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>Menutup NBMODES saat QSO berlangsung: Anda bisa memilih «Tutup di akhir QSO».</translation>
     </message>
 </context>
 <context>
@@ -42702,6 +43191,49 @@ Impor: QSO-nya disalin sekali ke log NBMODES, tanpa duplikat.</translation>
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Penerima yang pernah dipakai dan favorit</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO belum terkirim</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Layanan</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Alasan</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Kirim lagi</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Hapus dari daftar</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Ditolak oleh layanan, atau dilewati TQSL. Tidak ada yang dikirim sampai Anda menekan «Kirim lagi»; QSO keluar dari daftar saat diterima.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Unggah otomatis nonaktif, aktifkan dulu: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Hapus %1 QSO dari daftar ini? QSO tetap ada di log.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Dilewati TQSL: sudah dikirim, atau di luar tanggal sertifikat</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Menunggu di antrean</translation>
     </message>
 </context>
 </TS>

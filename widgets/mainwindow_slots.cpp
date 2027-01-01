@@ -153,6 +153,7 @@ bool MainWindow::canEnableAutoTx (TxControlOrigin origin, TxEnableIntent intent)
   // IC8TEM-Claude (12/12, voce 396, registri di IW2DNI): dopo lo stop per ROS alta nessun percorso automatico (Reply UDP
   // di un programma esterno, Aggancio, Wait, Caccia…) riaccende la TX; la riaccende solo l'operatore (origine Local)
   if (origin == TxControlOrigin::Automatic && nbmSwrTxBlocked ()) return false;
+  if (origin == TxControlOrigin::Automatic && m_nbmAway.stopped ()) return false;   // voce 927: tempo senza operatore scaduto
   if (origin == TxControlOrigin::Automatic
       && (m_pendingRigTune || rigTuneTimer.isActive () || m_config.radio_mode_yielded ())) return false;
   if (m_mode != "WSPR" && m_mode != "FST4W"
@@ -163,6 +164,7 @@ bool MainWindow::canEnableAutoTx (TxControlOrigin origin, TxEnableIntent intent)
 
 bool MainWindow::prepareAutoTxEnable (TxControlOrigin origin, TxEnableIntent intent)
 {
+  if (origin == TxControlOrigin::Automatic && nbmAwayRefuses ()) return false;   // voce 927: e lo dice
   if (!canEnableAutoTx (origin, intent)) return false;
   // NBMODES (G4 popup 8): avviso se la TX cade fuori dai limiti impostati per la banda
   if (origin == TxControlOrigin::Local && !nbmTxLimitsOk ()) return false;
@@ -198,6 +200,7 @@ bool MainWindow::setAutoTxEnabled (bool checked, TxControlOrigin origin, TxEnabl
   bool const ok = installAutoTxEnabled (checked);
   // IC8TEM-Claude (4/12, revisione): solo l'operatore (pulsante Abilita TX, tasti F) sblocca la Caccia dopo uno stop
   if (checked && ok && origin == TxControlOrigin::Local) m_nbmHuntTxBlocked = m_nbmMaHalt = false;
+  if (checked && ok && origin == TxControlOrigin::Local) m_nbmAway.touch (nbm::power::uptimeMs ());   // voce 927: anche dal pedale
   // IC8TEM-Claude (12/12, voce 396): solo l'operatore toglie il blocco dei comandi UDP dopo lo stop per ROS
   if (checked && ok && origin == TxControlOrigin::Local && nbmSwrTxBlocked ())
     {
@@ -208,6 +211,9 @@ bool MainWindow::setAutoTxEnabled (bool checked, TxControlOrigin origin, TxEnabl
   // e' un Halt solo lo stop dell'operatore (Abilita TX tolta, Halt/Stop), il watchdog o un errore; uno
   // spegnimento automatico (fine QSO, Wait, ...) non la ferma: la TX la riaccende lei al passo dopo
   if (!checked && origin == TxControlOrigin::Local && wasAuto) m_nbmMaHalt = true;
+  if (!checked && origin == TxControlOrigin::Local && wasAuto) nbmWpStayEnd ("Abilita TX tolto dall'operatore");   // voce 859
+  // voce 935, seguito: come Arresta TX. Senza, il QSO lasciato a meta' sembrava finito e NBMODES si chiudeva dopo 3 s
+  if (!checked && origin == TxControlOrigin::Local && wasAuto && m_nbmExitAtEnd.waiting ()) nbmExitAtEndDrop ("Abilita TX tolto dall'operatore");
   if (checked && ok) m_nbmTxOffWhy.clear ();   // voce 843
   else if (origin == TxControlOrigin::Local && wasAuto) m_nbmTxOffWhy = "Abilita TX tolto dall'operatore";
   if (!checked && origin != TxControlOrigin::Local && wasAuto && m_nbmMaOn)
@@ -310,6 +316,7 @@ void MainWindow::on_stopButton_clicked()                       //stopButton
     }
   }
   cancelAutomaticCQSelection ();
+  nbmWpStayEnd ("Stop");   // voce 859
   nbmTxOffForStop ("Stop");
   ui->autoButton->setChecked(false);  // ensure auoButton is unchecked
   filtered = false;
@@ -350,7 +357,7 @@ void MainWindow::on_DecodeButton_clicked (bool /* checked */) //Decode request
         {
           ui->DecodeButton->setChecked (false);
           // voce 496 pezzo 4: decoder fermo perche' manca un file, la scritta fissa nella barra lo dice gia'
-          if (m_nbmMissingFile.isEmpty ()) showStatusRefusal (tr ("Decoder is starting; decode request skipped."));
+          if (m_nbmMissingFile.isEmpty () && !m_nbmDecoderDown) showStatusRefusal (tr ("Decoder is starting; decode request skipped."));
           return;
         }
       m_manualDecode=true;
@@ -374,7 +381,7 @@ void MainWindow::on_ClrAvgButton_clicked()
     if(m_msgAvgWidget != NULL) {
       if(m_msgAvgWidget->isVisible()) m_msgAvgWidget->displayAvg("");
     }
-    if(m_mode=="Q65") ndecodes_label.setText("0  0");
+    if(m_mode=="Q65") nbmQ65Averages (0, 0);   // voce 866
   }
 }
 
@@ -774,6 +781,9 @@ void MainWindow::on_stopTxButton_clicked()                    // Stop Tx
 
 void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
 {
+  // voce 935: Arresta TX annulla «Chiudi a fine QSO»: l'operatore e' alla radio e il QSO non finisce piu' da solo
+  // (seguito) non lo stop dell'auto-sequenza a QSO finito: passa da Arresta TX, ma e' la fine che si aspettava
+  if (reason == TxEvidence::TxStopReason::UserHalt && !m_nbmSequenceStop && m_nbmExitAtEnd.waiting ()) nbmExitAtEndDrop ("Arresta TX");
   nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): dopo uno stop le ripetizioni ripartono da capo
   nbmQsoDoneStop ();      // voce 770
   nbmSpotCallCancel ();   // giro 31: uno stop ferma anche la chiamata che aspetta la radio

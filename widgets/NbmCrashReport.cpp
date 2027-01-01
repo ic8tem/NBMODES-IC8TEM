@@ -10,6 +10,7 @@
 // - un secondo thread che cade mentre il primo scrive aspetta, invece di far chiudere il processo a meta' rapporto;
 // - il filtro installato prima (CRT di mingw) si chiama ancora dopo il rapporto.
 #include "NbmCrashReport.hpp"
+#include "../Transceiver/NbmPttGuardPlan.hpp"   // voce 926: PTT acceso?
 #include "NbmLazyAlloc.hpp"   // voce 481 A9: nbm::kLazyCommitFailed
 
 #include <QDir>
@@ -184,6 +185,9 @@ namespace nbm
       LONG WINAPI onException (EXCEPTION_POINTERS * ep)
       {
         report (ep, nullptr);
+        // IC8TEM-Claude (1/1/2027, voce 926): caduto col PTT acceso. La finestra «ha smesso di funzionare» terrebbe vivo il processo
+        // finche' qualcuno la chiude, e il guardiano toglie il PTT solo a processo finito. In ricezione resta tutto come prima
+        if (pttguard::armed ()) noDialogFromNow ();
         if (g_previous) return g_previous (ep);   // poi chi c'era prima (CRT), poi Windows come sempre
         return EXCEPTION_CONTINUE_SEARCH;
       }

@@ -302,12 +302,19 @@ private slots:
   {
     Ledger l;
     l.noteSdrDecoded (k1030, "40m");
-    l.noteSdrOnly (k1030, "40m", "CQ EA5OL IM99", -18);
-    l.noteRadio (k1030, "40m", "CQ EA5OL IM99", "103000", "CQ EA5OL IM99", -21);
+    l.noteSdrOnly (k1030, "40m", "CQ EA5OL IM99", -18, "103000", "CQ EA5OL IM99");
+    // voce 771: la riga dell'SDR gia' a video torna indietro, per cambiarle il segno; una volta sola
+    auto const late = l.noteRadio (k1030, "40m", "CQ EA5OL IM99", "103000", "CQ EA5OL IM99", -21);
+    QVERIFY (late.found);
+    QCOMPARE (late.sdrDb, -18);
+    QCOMPARE (late.hms, QStringLiteral ("103000"));
+    QCOMPARE (late.msg, QStringLiteral ("CQ EA5OL IM99"));
+    QVERIFY (!l.noteRadio (k1030, "40m", "CQ EA5OL IM99", "103000", "CQ EA5OL IM99", -21).found);
+    QVERIFY (!l.noteRadio (k1030, "40m", "CQ K1ABC FN42", "103000", "CQ K1ABC FN42", -21).found);
     auto const t = l.closeAll ().periods.first ().tally;
     QCOMPARE (t.both, 1);
     QCOMPARE (t.sdrOnly, 0);
-    QCOMPARE (t.radioOnly, 0);
+    QCOMPARE (t.radioOnly, 1);   // K1ABC, solo sulla radio
     QCOMPARE (t.dbN, 1);
     QCOMPARE (t.sdrBetter, 1);
   }

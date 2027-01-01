@@ -4,6 +4,8 @@
 // quello coperto non tornava piu': con la radio spenta «audio muto» cancellava il motivo vero e i collegamenti.
 // Qui c'e' l'elenco degli avvisi attivi: se ne vede uno, il piu' importante; quando si risolve torna quello dopo, se
 // vale ancora. Sempre un avviso solo a video: il riquadro non cresce. Funzioni pure, senza widget (test_nbm_alerts).
+// IC8TEM-Claude (31/12, voce 874, IC8TEM: gli avvisi a turno, «1 di 2», nessuno va perso): se sono piu' di uno si danno il
+// cambio ogni kTurnMs, dal piu' importante; uno nuovo passa subito se vale almeno quanto quello a video.
 #ifndef NBM_ALERTS_HPP
 #define NBM_ALERTS_HPP
 
@@ -33,6 +35,8 @@ namespace nbm
     static constexpr qint64 kQuietMs = 60000;
     // la risposta a un gesto passa davanti a tutto per questo tempo: se no col CAT guasto un clic non direbbe niente
     static constexpr qint64 kFrontMs = 15000;
+    // voce 874: tempo di ognuno quando sono piu' di uno: basta per leggere due righe
+    static constexpr qint64 kTurnMs = 8000;
 
     struct Alert
     {
@@ -60,6 +64,13 @@ namespace nbm
         a.raisedMs = now;
         int const at = indexOf (a.key);
         a.frontUntil = a.frontMs > 0 ? now + a.frontMs : 0;
+        // voce 874: due risposte insieme: la prima non decade, riprende il suo tempo dopo la seconda
+        if (a.frontMs > 0)
+          for (auto& other : items_)
+            if (other.key != a.key && other.frontUntil > now) other.frontUntil += a.frontMs;
+        // quello che vale di piu' (o uguale) si vede subito; lo stesso avviso ripetuto non ruba il turno
+        int const onScreen = indexOf (turnKey_);
+        if (at < 0 && onScreen >= 0 && a.rank <= items_.at (onScreen).rank) turnKey_.clear ();
         if (Kind::State == a.kind)
           {
             // chiuso a mano: con lo stesso testo resta chiuso, con un motivo diverso si rivede, ma non subito
@@ -96,11 +107,22 @@ namespace nbm
       void clearAll () {items_.clear ();}
 
       // l'avviso da mostrare adesso, nullptr se nessuno. Le risposte coperte da altro decadono qui
-      Alert const * show (qint64 now)
+      // hold: il mouse e' sul riquadro, si sta leggendo o cliccando: niente cambio di turno
+      Alert const * show (qint64 now, bool hold = false)
       {
-        int const at = pick (now);
-        if (at < 0) return nullptr;
+        auto const all = order (now);
+        if (all.isEmpty ()) {turnKey_.clear (); return nullptr;}
+        int at = all.first ();
+        if (items_.at (at).frontUntil <= now)
+          for (int i = 0; i < all.size (); ++i)
+            if (items_.at (all.at (i)).key == turnKey_)
+              {
+                at = all.at (hold || now - turnSince_ < kTurnMs ? i : (i + 1) % all.size ());
+                break;
+              }
         QString const key = items_.at (at).key;
+        if (key != turnKey_ || all.size () == 1) turnSince_ = now;   // da solo non consuma il turno
+        turnKey_ = key;
         for (int i = items_.size () - 1; i >= 0; --i)
           if (Kind::Reply == items_.at (i).kind && items_.at (i).key != key && items_.at (i).frontUntil <= now)
             items_.removeAt (i);
@@ -110,15 +132,21 @@ namespace nbm
       // titoli degli altri avvisi che aspettano, dal piu' importante (dopo show ())
       QStringList waiting (qint64 now) const
       {
-        int const at = pick (now);
-        QList<int> rest;
-        for (int i = items_.size () - 1; i >= 0; --i)
-          if (i != at && visible (items_.at (i), now)) rest << i;
-        std::stable_sort (rest.begin (), rest.end (), [this] (int a, int b) {return items_.at (a).rank < items_.at (b).rank;});
         QStringList titles;
-        for (int i : rest) titles << items_.at (i).title;
+        for (int i : order (now))
+          if (items_.at (i).key != turnKey_) titles << items_.at (i).title;
         return titles;
       }
+
+      // voce 874: «1 di 2», quale si vede e quanti sono (dopo show ())
+      int position (qint64 now) const
+      {
+        auto const all = order (now);
+        for (int i = 0; i < all.size (); ++i)
+          if (items_.at (all.at (i)).key == turnKey_) return i + 1;
+        return 0;
+      }
+      int count (qint64 now) const {return order (now).size ();}
 
       bool has (QString const& key) const {return indexOf (key) >= 0;}
       qint64 raisedMs (QString const& key) const {int const at = indexOf (key); return at < 0 ? -1 : items_.at (at).raisedMs;}
@@ -133,21 +161,23 @@ namespace nbm
         return -1;
       }
 
-      int pick (qint64 now) const
+      // quelli da mostrare: prima chi sta davanti per ora, poi per importanza; a pari, l'ultimo arrivato
+      QList<int> order (qint64 now) const
       {
-        int best = -1;
-        for (int i = 0; i < items_.size (); ++i)
-          {
-            auto const& a = items_.at (i);
-            if (!visible (a, now)) continue;
-            if (best < 0) {best = i; continue;}
-            auto const& b = items_.at (best);
-            bool const af = a.frontUntil > now, bf = b.frontUntil > now;
-            if (af != bf ? af : af || a.rank <= b.rank) best = i;   // l'elenco e' in ordine di arrivo: a pari vince l'ultimo
-          }
-        return best;
+        QList<int> all;
+        for (int i = items_.size () - 1; i >= 0; --i)
+          if (visible (items_.at (i), now)) all << i;
+        std::stable_sort (all.begin (), all.end (), [this, now] (int a, int b) {
+            auto const& x = items_.at (a);
+            auto const& y = items_.at (b);
+            bool const xf = x.frontUntil > now, yf = y.frontUntil > now;
+            return xf != yf ? xf : x.rank < y.rank;
+          });
+        return all;
       }
 
+      QString turnKey_;        // voce 874: quello a video, e da quando
+      qint64 turnSince_ {0};
       QList<Alert> items_;
       QHash<QString, qint64> closedAt_;   // ultima chiusura a mano, anche dopo clear ()
     };

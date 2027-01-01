@@ -112,7 +112,7 @@ private Q_SLOTS:
   {
     QTest::addColumn<QString> ("key");
     QTest::addColumn<bool> ("secret");
-    for (auto const k : {"EQSLPasswd", "Configuration\\EQSLPasswd", "CloudLogApiKey", "wl2_secret", "OTPSeed",
+    for (auto const k : {"EQSLPasswd", "Configuration/EQSLKeyAccount", "Configuration\\EQSLPasswd", "CloudLogApiKey", "wl2_secret", "OTPSeed",
                          "nbmQrzPassword", "IcomLanUser", "IcomLanPassword", "tcp_pass", "wspr_pass", "client_secret",
                          "Email", "NBM/Cluster/Password", "NBM/KST/Password", "LoTWUser", "ApiToken", "Session",
                          "MyEmailAddress", "Other%20config\\Configuration\\EQSLPasswd", "QrzLogin", "AuthHeader"})
@@ -413,6 +413,40 @@ private Q_SLOTS:
     QVERIFY (!nbm::support::showAndCreate (nullptr, in, tmp.path ()));
     QVERIFY2 (with.contains (".dmp"), qPrintable (with));
     QVERIFY2 (without.contains ("system-info.txt") && !without.contains (".dmp"), qPrintable (without));
+  }
+
+  // voce 868: la foto della finestra si vede nell'elenco, entra intatta nello zip e si puo' togliere
+  void windowPicture ()
+  {
+    QTemporaryDir tmp;
+    QVERIFY (tmp.isValid ());
+    nbm::support::Inputs in;
+    in.dataDir = tmp.path () + "/dati";
+    in.homeDir = "C:/Users/Mario Rossi";
+    in.photo = QByteArray {"\x89PNG password=resta C:/Users/Mario Rossi", 41};
+    QString with, without;
+    QTimer t;
+    connect (&t, &QTimer::timeout, this, [&] {
+        auto * dlg = qobject_cast<QDialog *> (QApplication::activeModalWidget ());
+        if (!dlg) return;
+        auto * list = dlg->findChild<QPlainTextEdit *> ("nbmSupportList");
+        if (auto * photo = dlg->findChild<QCheckBox *> ("nbmSupportPhoto"))
+          {
+            with = list->toPlainText ();
+            photo->setChecked (false);
+            without = list->toPlainText ();
+          }
+        dlg->reject ();
+      });
+    t.start (20);
+    QVERIFY (!nbm::support::showAndCreate (nullptr, in, tmp.path ()));
+    QVERIFY2 (with.contains ("window.png"), qPrintable (with));
+    QVERIFY2 (!without.isEmpty () && !without.contains ("window.png"), qPrintable (without));
+    QString error;
+    auto const zipPath = tmp.path () + "/foto.zip";
+    QVERIFY2 (nbm::support::create (zipPath, in, nbm::support::plan (in), &error), qPrintable (error));
+    QStringList errors;
+    QCOMPARE (readZip (zipPath, &errors).value ("window.png"), in.photo);
   }
 
   // macOS scrive i suoi rapporti in ~/Library/Logs/DiagnosticReports: per IK0LYL sono quello che ci mancava

@@ -2,7 +2,7 @@
 
 [Italiano](OTTIMIZZAZIONI.md) · **English**
 
-NBMODES-IC8TEM is designed for old PCs too: Windows 7, 4 GB of RAM, 2 cores. These are the optimizations measured from 1.9.0 to 1.18.0.
+NBMODES-IC8TEM is designed for old PCs too: Windows 7, 4 GB of RAM, 2 cores. These are the optimizations measured from 1.9.0 to 1.19.0.
 
 ## CPU
 
@@ -25,6 +25,9 @@ NBMODES-IC8TEM is designed for old PCs too: Windows 7, 4 GB of RAM, 2 cores. The
 | 1.17.0 | FT8 decoder with one thread, same lines found | −1.4% CPU |
 | 1.18.0 | Hourly save of CALL3.TXT (1.3 million lines) | 3.5-3.9 → 0.28 s |
 | 1.18.0 | Measuring the command panel, once repeated at every start and end of TX | about 93 ms → done once and remembered |
+| 1.19.0 | FT4 decoder, same lines found | about −45% CPU |
+| 1.19.0 | MSHV in the FT8 late pass, identical lines over 80 periods | −20% time |
+| 1.19.0 | Detailed log, writes to disk in about 15 s | 125 → 9 |
 
 ## GPU and waterfall
 
@@ -53,6 +56,7 @@ NBMODES-IC8TEM is designed for old PCs too: Windows 7, 4 GB of RAM, 2 cores. The
 | 1.17.0 | Late-pass decoder in FT8 (committed) | 101 → 60 MB |
 | 1.17.0 | MSHV engine in FT8 (committed) | 166 → 158 MB |
 | 1.18.0 | Late pass, 5 minutes after leaving FT8 and FT4 (committed) | 243 → 190 MB |
+| 1.19.0 | MSHV engines, over the whole program (committed) | 71-78 MB less |
 
 **Case study.** Windows PC with a 4-core processor, 8 GB of RAM and Intel UHD Graphics, running FT8. With the waterfall drawn by the graphics card, the driver leaked about 35 MB of memory per period, up to 5.8 GB committed. The same drawing stays stable on a PC with Intel HD 630. Since 1.11.0 NBMODES measures how fast memory grows: if it grows too fast, the processor takes over the waterfall and, in Automatic, NBMODES remembers it for 7 days.
 
@@ -61,6 +65,7 @@ NBMODES-IC8TEM is designed for old PCs too: Windows 7, 4 GB of RAM, 2 cores. The
 - **The rows do not add up.** Each one is a separate test, in different conditions.
 - **In 1.17.0 the single part gains, not the total.** The whole program, on 20 FT8 periods read from files, runs as before: 33 s of decoding and 139 MB committed by the window, with the same 479 lines. The gains in the table are for the waterfall and the late pass, measured on their own.
 - **In 1.18.0 the idle window runs as in 1.17.0**: 3.8 s of CPU to start and about 123 MB committed, on two processors. The FT8 decoder, on 70 periods, uses the same CPU (86 s) and finds 2013 lines instead of 2003, losing none.
+- **In 1.19.0 the FT8 late pass searches more on fast PCs** (4 threads or more): it costs about 18% more CPU in that pass, for the weak lines it adds. On 2-core PCs the heavier passes do not start.
 - **Committed memory** is what the system reserves for the program. Where the table says "committed", the RAM actually in use stayed almost the same.
 - **Test PC.** Measured on an Intel i7-7700, often limited to 2 cores and busy with other work: the ratio between before and after matters, not the number itself. They have not yet been repeated on a real Windows 7 PC with 4 GB.
 - **One extra cost.** Since 1.11.0 decoding goes up to 4000 Hz, with about 11% more CPU in FT8. If the PC cannot keep up, NBMODES goes back to 3000 Hz by itself.

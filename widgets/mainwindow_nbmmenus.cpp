@@ -9,6 +9,7 @@
 // QAction; NBM_MENU_GRAB=<cartella> salva un png per ogni menu e sottomenu; NBM_MENU_FLAT=1 salta
 // il riordino (per confrontare prima/dopo con lo stesso eseguibile).
 #include "mainwindow.h"
+#include "NbmHostDialogs.hpp"
 #include "ui_mainwindow.h"
 #include "widegraph.h"
 #include "Logger.hpp"
@@ -243,7 +244,7 @@ void MainWindow::nbmMenuTree ()
   auto * saveEvents = newSub (ui->menuSave, "nbmMenuEventLog", tr ("Event log"));
   place (saveEvents, {ui->actionDefault_event_logging, ui->actionDiagnostic_mode, ui->actionDisable_event_logging});
   place (ui->menuSave, {ui->actionNone, ui->actionSave_decoded, ui->actionSave_all, ui->actionRemove_after_30days,
-                        sub ("nbmMenuKeepWav"), ui->actionDelete_all_wav_files_in_SaveDir, SEP,
+                        sub ("nbmMenuKeepWav"), sub ("nbmMenuWavCap"), ui->actionDelete_all_wav_files_in_SaveDir, SEP,
                         saveAllTxt->menuAction (), saveEvents->menuAction ()});
   auto * fileLog = newSub (ui->menuFile, "nbmMenuLog", tr ("Log"));
   // voce 99: la finestra Log (come MSHV-IC8TEM) in cima a File › Log, non lasciata in fondo a File
@@ -329,8 +330,10 @@ void MainWindow::nbmMenuTree ()
       if (QDialog::Accepted == d.exec ()) QTimer::singleShot (0, this, [this] {close ();});
     });
   nbmFullCopyInstall ();   // voce 798
+  auto const last10 = nbmLast10Actions ();   // voce 869
   place (ui->menuFile, {ui->actionOpen, ui->actionOpen_next_in_directory, ui->actionDecode_remaining_files_in_directory,
                         ui->menuSave->menuAction (), act ("nbmActSdrSource"), SEP,
+                        last10[0], last10[1], last10[2], act ("nbmActDecodeHistory"), SEP,   // 1/1/2027: lo storico finiva sotto «Esci»
                         fileLog->menuAction (), fileLists->menuAction (), fileVerbose->menuAction (), SEP,
                         act ("nbmActImportSettings"), iniDays, act ("nbmActFullCopy"), act ("nbmActFullCopyRestore"), act ("nbmActGuidedReconfig"), ui->actionSettings, SEP,
                         ui->actionExit});
@@ -368,7 +371,7 @@ void MainWindow::nbmMenuTree ()
   ui->actionFast_Graph->setText (tr ("Meteor scatter display"));
   place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActMsDisplay2"), viewLines->menuAction (), act ("nbmActSpectrumControls"), viewQsy->menuAction (), SEP,   // voce 381: nbmActMsDisplay2
                         sub ("nbmMenuArrangement"), act ("nbmActCompact"), act ("nbmActInstanceColor"), ui->actionBand_Buttons, ui->actionVHF_UHF_Buttons,
-                        act ("nbmActModeBandButtons"), act ("nbmActModeBandRows"), act ("nbmActSmallMore"), act ("nbmActTightLines"), act ("nbmActSmallHash"), act ("nbmActMenuRow"), act ("nbmActTxCallsMe"), act ("nbmActMaCard"), SEP,   // voce 99: Chi mi chiama, prima in fondo; voce 524: scheda MA
+                        act ("nbmActModeBandButtons"), act ("nbmActModeBandRows"), act ("nbmActSmallMore"), act ("nbmActTightLines"), act ("nbmActSmallHash"), act ("nbmActBandStripes"), act ("nbmActDecodeSize"), act ("nbmActMenuRow"), act ("nbmActTxCallsMe"), act ("nbmActMaCard"), SEP,   // voce 99: Chi mi chiama, prima in fondo; voce 524: scheda MA
                         viewLook->menuAction (), menuTips, ui->actionSWL_Mode});
 
   // ---- Decodifica ----
@@ -403,17 +406,17 @@ void MainWindow::nbmMenuTree ()
   auto * decMs = newSub (ui->menuDecode, "nbmMenuMs", tr ("Meteor scatter"));
   place (decMs, {act ("nbmActMskDouble"), act ("nbmActFsk441N"), act ("nbmActSwl")});
   auto * decClean = newSub (ui->menuDecode, "nbmMenuClean", tr ("Signal cleaning"));
-  place (decClean, {act ("nbmActNb2"), act ("nbmActMsNb"), act ("nbmActMsZap"), m_nbmAgcc, act ("nbmActFskNoClicks")});
+  place (decClean, {act ("nbmActNb2"), act ("nbmActMsNb"), act ("nbmActMsZap"), act ("nbmActMsCleanFsk"), m_nbmAgcc, act ("nbmActFskNoClicks")});
   auto * decRows = newSub (ui->menuDecode, "nbmMenuRows", tr ("Lines to show"));
   place (decRows, {act ("nbmActFiltersOn"), act ("nbmActFilters"), act ("nbmActHighlight"), SEP,
                    act ("nbmActBypass"), act ("nbmActCqOnly"), SEP,
                    act ("nbmActOnlyNew"), act ("nbmActHideB4"), act ("nbmActOnlyLotw"), act ("nbmActLotwOptions"), act ("nbmActWorkedByGroup"),
                    ui->actionHide_FT8_dupe_messages, act ("nbmActHidePartialTx")});   // voce 465: TX interrotte (JTDX)
   auto * decPc = newSub (ui->menuDecode, "nbmMenuPcPower", tr ("PC power"));
-  place (decPc, {act ("nbmActFt8Light"), m_nbmAdaptLoad, act ("nbmActSensitiveAuto"), sub ("nbmMenuThinning")});   // voce 742: leggero o pieno
+  place (decPc, {act ("nbmActFt8Light"), m_nbmAdaptLoad, sub ("nbmMenuThinning")});   // voce 742: leggero o pieno
   place (ui->menuDecode, {ui->menuMode->menuAction (), SEP,
                           ui->actionQuickDecode, ui->actionMediumDecode, ui->actionDeepestDecode, SEP,
-                          act ("nbmActSensitive"), act ("nbmActRc9"), act ("nbmActB8Extra"), m_nbmLateAct, ui->actionReduce_false_decodes, act ("nbmActDriftRecovery"),
+                          act ("nbmActRc9"), act ("nbmActB8Extra"), m_nbmLateAct, ui->actionReduce_false_decodes, act ("nbmActDriftRecovery"),
                           sub ("nbmMenuDriftMax"), act ("nbmActDualSdr"), act ("nbmActRigRxBw"), SEP,
                           ui->menuParameters->menuAction (), decAp->menuAction (), decMs->menuAction (), decPc->menuAction (), SEP,
                           decClean->menuAction (), decRows->menuAction (), SEP,
@@ -454,7 +457,7 @@ void MainWindow::nbmMenuTree ()
                         helpGuides->menuAction (), helpDl->menuAction (), SEP,
                         ui->actionKeyboard_shortcuts, ui->actionSpecial_mouse_commands,
                         ui->actionShort_list_of_add_on_prefixes_and_suffixes, SEP,
-                        act ("nbmActAdaptComputer"), act ("nbmActResources"), act ("nbmActUpdates"), act ("nbmActNotices"), act ("nbmActReport"), act ("nbmActSupportBundle"), act ("nbmActSplashAgain"), SEP,
+                        act ("nbmActAdaptComputer"), act ("nbmActResources"), act ("nbmActUpdates"), act ("nbmActNotices"), act ("nbmActReport"), act ("nbmActSupportBundle"), act ("nbmActStationCheck"), act ("nbmActNetsReset"), act ("nbmActSplashAgain"), SEP,
                         act ("nbmActGithub"), act ("nbmActKofi"), SEP,
                         ui->actionCopyright_Notice, ui->actionTrademark_Policy, SEP,
                         ui->actionAbout});
@@ -498,6 +501,11 @@ void MainWindow::nbmMenuTestHooks ()
   auto const act = qEnvironmentVariable ("NBM_ACTION_GRAB").split (QLatin1Char ('|'));
   if (act.size () == 2)
     {
+      // 1/1/2027: <prima voce>+<seconda voce>: la seconda sta nella finestra aperta dalla prima (registro › QSO non inviati)
+      if (act[0].contains (QLatin1Char ('+')))
+        QTimer::singleShot (7000, this, [this, act] {
+            if (auto * a = findChild<QAction *> (act[0].section (QLatin1Char ('+'), 0, 0))) a->trigger ();
+          });
       QTimer::singleShot (9500, this, [this, act] {
           auto const before = QApplication::topLevelWidgets ();
           QTimer::singleShot (1500, qApp, [this, act, before] {
@@ -512,10 +520,44 @@ void MainWindow::nbmMenuTestHooks ()
                   }
               LOG_INFO ("Prova NBM_ACTION_GRAB: " << act[0] << ": nessuna finestra nuova");
             });
-          if (auto * a = findChild<QAction *> (act[0])) a->trigger ();
+          QString const name = act[0].section (QLatin1Char ('+'), -1);
+          QAction * a = findChild<QAction *> (name);
+          for (auto * w : QApplication::topLevelWidgets ()) if (!a) a = w->findChild<QAction *> (name);   // finestra senza padre
+          if (a) a->trigger ();
           else LOG_INFO ("Prova NBM_ACTION_GRAB: voce non trovata " << act[0]);
         });
     }
+  // IC8TEM-Claude (1/1/2027, foto della 1.19): NBM_BOX_DEMO=<esci|attesa|decoder|limite|corretto>|<file.png> mostra un riquadro che in
+  // prova non si apre da solo (voci 935, 929 e 927) e lo fotografa; «limite» e' un avviso nella finestra principale
+  auto const box = qEnvironmentVariable ("NBM_BOX_DEMO").split (QLatin1Char ('|'));
+  if (box.size () == 2)
+    QTimer::singleShot (9500, this, [this, box] {
+        QTimer::singleShot (1500, this, [this, box] {
+            QWidget * w = box[0] == "limite" ? this : nullptr;
+            for (auto * t : QApplication::topLevelWidgets ())
+              if (!w && t->isVisible () && (t->objectName () == "nbmConfirmExit" || t->objectName () == "nbmDecoderDownBox" || t->objectName () == "nbmFixBox" || t == m_nbmExitAtEndWindow)) w = t;
+            LOG_INFO ("Prova NBM_BOX_DEMO: " << box[0] << (w && w->grab ().save (box[1]) ? " fotografato" : ": niente da fotografare"));
+            if (auto * d = w == this ? nullptr : qobject_cast<QDialog *> (w)) d->reject ();
+          });
+        QStringList const calls {QStringLiteral ("DL5EAG"), QStringLiteral ("IK0XYZ/P")};
+        if (box[0] == "esci")
+          {
+            nbm::ExitQuestion q;
+            q.state = [calls] {return nbm::ExitState {calls, true, true, true};};
+            q.haltTx = [] {};
+            nbm::confirmExit (this, q);
+          }
+        else if (box[0] == "attesa")
+          {
+            m_nbmExitAtEndWindow = nbm::exitPendingWindow (this, calls, QStringLiteral ("14:35"), [] {});
+            m_nbmExitAtEndWindow->show ();
+          }
+        else if (box[0] == "decoder") nbmDecoderDownBox (QStringLiteral ("nbmodes-decoder: exit code 0xC0000005"));
+        else if (box[0] == "limite") nbmAwayStop (15);
+        else if (box[0] == "corretto")   // voce 940
+          nbmQsosCorrected ({qMakePair (QStringLiteral ("<CALL:6>DL5EAG <QSO_DATE:8>20270101 <TIME_ON:6>041500 <BAND:3>20m <MODE:3>FT8 <EOR>"),
+                                        QStringLiteral ("<CALL:6>DL5EAH <QSO_DATE:8>20270101 <TIME_ON:6>041500 <BAND:3>20m <MODE:3>FT8 <EOR>"))}, false);
+      });
   if (dump.isEmpty () && grabDir.isEmpty () && popup.isEmpty ()) return;
   // a fine avvio: alcune voci (modo, configurazione) cambiano visibilita' dopo il costruttore
   QTimer::singleShot (8000, this, [this, dump, grabDir, popup] {

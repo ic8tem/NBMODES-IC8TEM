@@ -41,7 +41,8 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LISTS = ['wsjt_qt_CXXSRCS', 'wsjtx_CXXSRCS', 'wsjt_qt_UISRCS', 'wsjtx_UISRCS']
 BIN = 'C:/msys64/ucrt64/bin'
-EXTRA_SRCS = ['widgets/mainwindow_qso.cpp']
+# voce 709: NbmIqSource e NbmIqPrograms stanno nella libreria nbm_iq_source (CMakeLists.txt)
+EXTRA_SRCS = ['widgets/mainwindow_qso.cpp', 'widgets/NbmIqSource.cpp', 'widgets/NbmIqPrograms.cpp']
 
 
 def find_tool(name, given):

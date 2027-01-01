@@ -6,7 +6,9 @@
 #define DECODERMS_H
 #include <pthread.h>//IC8TEM: explicit (needed by clang/libc++, e.g. Windows ARM64)
 #include <atomic>//IC8TEM-Claude (20/12, voce 551): prima di complex.h
+#include <memory>
 #include <mutex>
+#include <vector>
 #include "../../widgets/NbmFsk441Accum.hpp"//IC8TEM-Claude (10/12, voce 150): somma dei ping FSK441 (prima di complex.h)
 
 #include "hvmsknoise.h"//IC8TEM: MSK144 noise blanker and carrier notch (before the complex macro)
@@ -247,7 +249,7 @@ private:
     int itone_save[ALL_MSG_SNR+50][100];
     bool lsubtracted[ALL_MSG_SNR+50];
     int s_cou_dd1;
-    double dd1[182600];
+    std::vector<double> dd1;//193000 (era 182600, ma si copiano fino a 192000 campioni); IC8TEM-Claude (31/12, voce 925): solo per la decodifica FT8 in tre tempi (mai in NBMODES)
 
     bool first_sync8d;
     double complex csync_ft8_2[7][32];
@@ -388,8 +390,10 @@ private:
     int mycalllen1;
     void ft8var_init();
 
-    double dd8m[190000];
-    double dd8[190000];
+    // IC8TEM-Claude (31/12, voce 925): dd8, dd8m e cxx_ft8 (5,8 MB) servono solo al decoder variante, che NBMODES non accende:
+    // nascono alla prima ft8_decodevar
+    double *dd8m = nullptr;//193000
+    double *dd8 = nullptr;//193000
 
     double windowx[220];
     double windowc1[80];
@@ -440,7 +444,7 @@ private:
     int idtonemyc[58];//(58)
     void tone8myc();
 
-    double complex cxx_ft8[193000];
+    double complex *cxx_ft8 = nullptr;//193000, voce 925
     void ft8_downsamplevar(bool &,double,int,double complex *c0,double complex *c2,double complex *c3,bool,int);
 
     /*bool first_agccft8;
@@ -563,8 +567,6 @@ private:
     double pulse_ft4_rx[1748];          //576*3=1728    !512*3=1536
     void gen_ft4cwaveRx(int *i4tone,double f_tx,double complex *cwave);
 
-    bool first_subsft4;
-    double complex cw_subsft4[72800];//72576   =62208
     void subtractft4(double *dd,int *itone,double f0,double dt);
 
     bool first_ft4bm;
@@ -769,6 +771,9 @@ public:
     // voce 713: l'ultimo periodo chiesto non e' stato decodificato (thread rifiutato, errore interno): zero righe non vuol
     // dire «niente segnali»
     bool nbmPeriodLost () const {return nbm_period_lost_;}
+    // IC8TEM-Claude (1/1, voce 943, seguito): smette la media «da operatore» di un clic MSK144 (opdetmsk144, secondi interi
+    // se il ping non si legge), perche' il periodo intero non aspetti. Vale per la sola decodifica in corso, mai per i periodi
+    void nbmStopPick () {nbm_stop_pick_ = true;}
     // IC8TEM-Claude (20/12, voce 551, IC8TEM: «più programmi aperti sul mac mandino in crisi nbmodes»): thread di
     // decodifica ancora vivi. Dopo thred_busy = false il thread toccava ancora l'oggetto (pthread_detach (pt->th), e
     // con il buffer FT8 SETftBuff): MshvEngine::release cancellava dopo 2 s «fermo», e un thread sospeso piu' a lungo
@@ -1089,14 +1094,16 @@ private:
     // new analytic /////////////////////////////
     bool s_msk144rxequal_s;
     bool s_msk144rxequal_d;
-    // IC8TEM-Claude T1 (4/12): le tre tabelle MSK144 (3 x 8,39 MB) non sono piu' membri fissi: si allocano
-    // (524500 elementi ciascuna, come prima) solo al primo setMode(0/12) in nbmEnsureMskTables, quindi in
-    // FT8/FT4/FSK441/JTMS/ISCAT/JT6M non occupano ne' RAM vera ne' memoria prenotata. Si liberano nel distruttore.
-    double complex *h_msk144_2;  //new analytic 1024*1024/2 HV need for auto decode 30s=524288
+    // IC8TEM-Claude T1 (4/12): le tre tabelle MSK144 (3 x 8,39 MB) non sono piu' membri fissi. Voce 925 (31/12): nascono nel thread
+    // di decodifica, dentro analytic_msk144_2: il filtro h lungo quanto la FFT e reale (la parte immaginaria era sempre zero),
+    // s_corrs e s_corrd solo se si accende l'equalizzazione (SetMsk144RxEqual, mai in NBMODES). Si liberano nel distruttore.
+    double *h_msk144_2;          //new analytic nfft/2+1
+    int nbm_h_cap_;              // voce 925: elementi di h_msk144_2
     double complex *s_corrs;     //vazno hv 1.31 HV need for auto decode 30s=524288
     double complex *s_corrd;     //vazno hv 1.31 HV need for auto decode 30s=524288
-    void nbmEnsureMskTables();   // IC8TEM-Claude T1 (4/12): alloca e azzera s_corrd come faceva il costruttore
-    bool nbm_msk_s_corrs_ok_;    // IC8TEM-Claude T1 (4/12): s_corrs gia' riempita (dopo DEC_SAMPLE_RATE)
+    int nbm_corrd_cap_;          // voce 925: elementi di s_corrd
+    int nbm_corrd_nfft_;         // voce 925: FFT per cui s_corrd e' calcolata
+    bool nbmMskTables(int nfft,double *dpc,bool bseq,bool bdeq);   // voce 925: false se manca la memoria
     int nfft0_msk144_2;//new analytic
     double dpclast_msk144_2[3];
     //double spclast_msk144_2[3];
@@ -1470,6 +1477,7 @@ private:
 protected:
     std::atomic<bool> thred_busy {false};   // voce 551: atomico (sugli Apple Silicon un bool semplice non ordina le altre scritture)
     std::atomic<bool> nbm_period_lost_ {false};   // voce 713, vedi nbmPeriodLost
+    std::atomic<bool> nbm_stop_pick_ {false};     // voce 943, vedi nbmStopPick
     int nbm_next_mode_ {-1};                // voce 551, vedi nbmApplyNextMode (solo thread della finestra)
     std::atomic<int> nbm_live_threads_ {0};   // voce 551, vedi nbmLiveThreads
     void nbmThreadEnd ();                     // voce 551: ultima cosa che fa un thread di decodifica
@@ -1479,8 +1487,11 @@ protected:
     double s_in_istart;
     int s_mousebutton;
     QString s_time;
-    int raw_in_s[STATIC_DAT_COUNT];
-    double static_dat0[STATIC_DAT_COUNT];
+    // IC8TEM-Claude (31/12, voce 925): il periodo da decodificare. Era lungo 130 s (Q65 da 120 s) in ogni decoder, 12 MB: ora
+    // quanto il periodo piu' lungo del modo in uso, piu' un secondo. raw_in_s (6 MB) serve solo dentro SetDecode, sta li'
+    double *static_dat0 = nullptr;
+    int nbm_dat0_cap_ = 0;
+    bool nbmEnsureStaticDat(int count);
     // IC8TEM-Claude (28/12, voce 809): copie per i thread 1-5 (15,8 s, 1,5 MB l'una). Nascono in SetDecode se servono: NBMODES usa
     // un thread solo (nessuno chiama SetThrLevel) e prima erano 7,6 MB in ogni decoder
     std::vector<double> static_dat1;
@@ -1492,12 +1503,12 @@ protected:
     bool fromBufFt;
     int id3decFt;
     int c_stat_ftb[2];
-    bool is_stat_ftb[2];
+    std::atomic<bool> is_stat_ftb[2];//atomico: lo legge il thread che finisce (voce 925, seguito)
     int s_mousebftb[2];
     QString s_timeftb[2];
     bool s_fopenftb[2];
-    int stat_1ftb[190000];//15,8s
-    int stat_2ftb[190000];//15,8s
+    std::vector<int> stat_1ftb;//15,8s; voce 925: solo per i pezzi FT8 in attesa (mai in NBMODES)
+    std::vector<int> stat_2ftb;
     bool is_ftBuff;
     void SETftBuff();
 
@@ -1505,8 +1516,9 @@ protected:
     int s_zap_count;
     // IC8TEM-Claude T1 (4/12): SetZapData limita s_zap_count a 30*DEC_SAMPLE_RATE (max 360000) e avesp2 legge
     // al massimo fino a s_zap_count: bastano 31 s a 12000 Hz invece di 130 s (-14,3 MB prenotati per motore).
-    int s_zap_in[12000*31];
-    double s_zap_dat[12000*31];
+    // IC8TEM-Claude (30/12, voce 887): nessuno chiama SetZapData in NBMODES: si allocano solo alla prima chiamata (4,3 MB)
+    std::vector<int> s_zap_in;
+    std::vector<double> s_zap_dat;
 
     pthread_t th0;
     static void *ThrDec0(void *);

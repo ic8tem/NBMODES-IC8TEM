@@ -37,6 +37,10 @@ extern "C" {
                int itone[], fortran_charlen_t, fortran_charlen_t);
   void gen_ft8wave_(int itone[], int* nsym, int* nsps, float* bt, float* fsample, float* f0,
                     float xjunk[], float wave[], int* icmplx, int* nwave);
+  void genft4_(char* msg, int* ichk, char* msgsent, char ft4msgbits[], int itone[],
+               fortran_charlen_t, fortran_charlen_t);
+  void gen_ft4wave_(int itone[], int* nsym, int* nsps, float* fsample, float* f0,
+                    float xjunk[], float wave[], int* icmplx, int* nwave);
 }
 
 #include "Logger.hpp"
@@ -80,12 +84,11 @@ bool MainWindow::nbmMaFoxBlocks () const
 
 void MainWindow::nbmMaSet (bool on)
 {
-  // voce 445: col Fox la Multi Answer non si accende; si ricorda che l'operatore la vuole (anche al riavvio) e torna
+  // voce 445: col Fox la Multi Answer non si accende; si ricorda che l'operatore la vuole (voce 933: non al riavvio) e torna
   // accesa da sola quando si torna all'FT8 normale (nbmDxpedSync)
   if (on && nbmMaFoxBlocks ())
     {
       m_nbmMaOffByFox = true;
-      m_settings->setValue ("NBM/MultiAnswer/On", true);
       if (m_nbmMaAct && m_nbmMaAct->isChecked ()) {QSignalBlocker b {m_nbmMaAct}; m_nbmMaAct->setChecked (false);}
       LOG_INFO ("MULTI ANSWER non acceso: Fox/SuperFox attivo, torna con l'FT8 normale");
       showStatusRefusal (tr ("Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8."));
@@ -120,7 +123,6 @@ void MainWindow::nbmMaSet (bool on)
   m_nbmMaOn = on;
   if (on) QTimer::singleShot (0, this, [this] {nbmOutOfBandCheck ();});   // voce 511: radio gia' fuori da tutte le bande
   if (on && m_nbmHuntOn) nbmHuntSet (false, tr ("Multi Answer on"));   // #4 (IC8TEM 3/12): Caccia W&P+ e Multi Answer non attivi insieme
-  m_settings->setValue ("NBM/MultiAnswer/On", on);
   if (m_nbmMaAct && m_nbmMaAct->isChecked () != on) {QSignalBlocker b {m_nbmMaAct}; m_nbmMaAct->setChecked (on);}
   m_nbmMaQueue.clear ();
   m_nbmMaTarget.clear ();
@@ -171,7 +173,7 @@ void MainWindow::nbmMaCollect (DecodedText const& line, bool stale)
   // 6/12 (revisione): «<...>» = nominativo non ancora risolto (hash): non e' una stazione da mettere in coda (come
   // l'auto-sequenza normale); quando arriva il nominativo vero la sua chiamata entra normalmente
   if (sender.isEmpty () || sender == my || sender == QLatin1String ("...")) return;
-  if (isLocatorWord (sender)) return;   // voce 844: «IC8TEM JN61» o «IC8TEM RR73»: non c'e' una stazione da servire
+  if (isLocatorWord (sender) || (w.size () == 2 && isLocatorOf (my, sender))) return;   // voci 844 e 873: «IC8TEM JN61», «IC8TEM JN61FW» o «IC8TEM RR73»: non c'e' una stazione da servire
   // IC8TEM-Claude (4/12, log 12:25 G3TKT): la risposta del periodo si tiene per chiunque mi chiami, non solo
   // per chi e' gia' in uno slot: chi entra in uno slot proprio in questo periodo (es. il DX di un QSO avviato
   // a mano prima di accendere la MA, che mi ha appena mandato R+10) deve ripartire dal punto giusto
@@ -493,6 +495,12 @@ void MainWindow::nbmMaClickServe (QString const& call, bool txWasOff)
       nbmMaRefresh ();
       return;
     }
+  if (!nbmExitAtEndAllows (call))   // voce 935: resta in coda e nessuno di quelli che si aspettano le lascia il posto
+    {
+      LOG_INFO ("MULTI ANSWER clic: " << call.toStdString () << " resta in coda, NBMODES si chiude a fine QSO");
+      nbmMaRefresh ();
+      return;
+    }
   if (nbmMaSlotsEffective () > 1)
     {
       if (hearsMe && nbm::ma::busySlots (m_nbmMaSlots, m_nbmMaPeriod) >= nbmMaSlotsEffective ())
@@ -600,7 +608,7 @@ bool MainWindow::nbmMaNextChosen ()
 {
   if (!nbmMaChosenActive ()) return false;
   int const row = nbm::ma::pickNext (m_nbmMaQueue, [this] (NbmMaEntry const& q) {
-      return nbm::ma::waitsForMe (q) && !q.line.isEmpty () && Radio::base_callsign (q.call) != Radio::base_callsign (m_nbmMaTarget);
+      return nbmExitAtEndAllows (q.call) && nbm::ma::waitsForMe (q) && !q.line.isEmpty () && Radio::base_callsign (q.call) != Radio::base_callsign (m_nbmMaTarget);
     });
   if (row < 0) return false;
   auto const next = m_nbmMaQueue[row].call;
@@ -642,6 +650,7 @@ int MainWindow::nbmMaSlotLimit (NbmMaSlot const& sl) const
 void MainWindow::nbmMaAnswerNow (int row, QString const& how)
 {
   if (row < 0 || row >= m_nbmMaQueue.size ()) return;
+  if (!nbmExitAtEndAllows (m_nbmMaQueue[row].call)) return;   // voce 935: si chiude a fine QSO, nessuno di nuovo
   m_nbmMaQueue[row].clicked = true;   // voce 694: anche dall'elenco e dalla tacca e' una scelta dell'operatore
   if (nbmMaSlotsEffective () > 1 || m_nbmMaQueue[row].line.isEmpty ())
     {
@@ -1064,6 +1073,7 @@ bool MainWindow::nbmMaComplete ()
   // MA e chi risponde va negli slot dalla coda; W2 cambiava il QSO dell'auto-sequenza normale sotto la MA
   if (m_nbmMa.followAnswer && m_auto && !m_hisCall.isEmpty () && !m_nbmMaHeardTarget && m_mode != "Q65"
       && !(m_nbmMaOn && nbmMaSlotsEffective () > 1)
+      && !m_nbmExitAtEnd.waiting ()   // voce 935: si chiude a fine QSO, nessuno di nuovo
       && !nbmMaChosenActive ()   // voce 694: chi ha scelto l'operatore non si lascia per un altro (A33AA e DJ1FH, 22/12)
       && (m_QSOProgress == REPLYING || m_QSOProgress == REPORT))
     {
@@ -1225,10 +1235,16 @@ bool MainWindow::nbmMaComplete ()
       nbmMaRefresh ();
       return false;
     }
+  // voce 927: tempo senza operatore scaduto, si chiude il QSO in corso e basta
+  if (m_nbmAway.finishing ())
+    {
+      nbmMaRefresh ();
+      return false;
+    }
   // il prossimo della coda
   nbmMaTrendRefresh ();   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR aggiornato prima della scelta
   int const best = nbm::ma::pickNext (m_nbmMaQueue, [this] (NbmMaEntry const& q) {   // voce 694: prima chi ha scelto l'operatore
-      return !(q.call == m_hisCall && !m_nbmMaTarget.isEmpty ());
+      return nbmExitAtEndAllows (q.call) && !(q.call == m_hisCall && !m_nbmMaTarget.isEmpty ());
     });
   if (best >= 0)
     {
@@ -1332,7 +1348,7 @@ void MainWindow::nbmMaRefresh ()
               for (auto const& sl : m_nbmMaSlots)
                 {
                   ++k;
-                  int hz = txHz + 60 * (k - 1);
+                  int hz = txHz + nbm::ma::slotStepHz (m_mode) * (k - 1);
                   for (auto const& t : m_nbmMaTxMsgs)
                     {
                       auto const tm = QString {t.first}.remove ('<').remove ('>');   // 6/12: Tx1 «<SUO> MIO ...»
@@ -1437,11 +1453,25 @@ void MainWindow::nbmMaRefresh ()
 
 // ------------------------------------------------------------------------------------------------
 // Slot simultanei (M1/M2): come il Fox di WSJT-X, piu' QSO nello stesso periodo, ognuno sulla sua frequenza
-// audio (60 Hz l'uno dall'altro), in un'onda sola. Senza sblocco valgono i limiti di LZ2HV.
+// audio (60 Hz l'uno dall'altro, 100 in FT4), in un'onda sola. Senza sblocco valgono i limiti di LZ2HV.
 
+// voce 884: con gli slot appena portati a uno e QSO ancora aperti negli slot vale ancora il passo a slot (2), finche' gli RR73
+// sono partiti; quanti segnali vanno in aria lo dice nbmMaSlotsAllowed
 int MainWindow::nbmMaSlotsEffective () const
 {
-  if (!m_nbmMaOn || m_mode != "FT8") return 1;
+  int const n = nbmMaSlotsAllowed ();
+  return nbmMaDraining (n) ? 2 : n;
+}
+
+bool MainWindow::nbmMaDraining (int allowed) const
+{
+  return m_nbmMaOn && (m_mode == "FT8" || m_mode == "FT4")
+    && nbm::ma::slotsDraining (allowed, m_nbmMaSlots.size (), m_operatingFrequency.rx (), m_nbmMaMultiDial);
+}
+
+int MainWindow::nbmMaSlotsAllowed () const
+{
+  if (!m_nbmMaOn || (m_mode != "FT8" && !(m_mode == "FT4" && m_nbmMa.ft4Slots))) return 1;   // voce 860
   if (m_nbmFt8Activity && m_nbmFt8Activity->isChecked ()) return 1;          // FT8 Activity: un solo slot
   int const n = qBound (1, m_nbmMa.maxSlots, 5);
   if (n <= 1 || m_nbmMa.unlock) return n;
@@ -1494,7 +1524,9 @@ bool MainWindow::nbmMaMultiStep ()
       nbmMaRefresh ();
       return true;
     }
-  int const nmax = nbmMaSlotsEffective ();
+  int const nmax = nbmMaSlotsAllowed ();
+  bool const draining = nbmMaDraining (nmax);   // voce 884
+  if (!draining) m_nbmMaMultiDial = m_operatingFrequency.rx ();
   auto const my = m_config.my_callsign ();
   nbmTxSwitchMaNotSent ();   // voce 555
   // 1) avanzamento degli slot con quello che e' arrivato nel periodo
@@ -1528,6 +1560,13 @@ bool MainWindow::nbmMaMultiStep ()
           break;
         }
     }
+  if (draining)   // voce 884
+    {
+      int const moved = nbm::ma::drainReports (m_nbmMaSlots, m_nbmMaQueue);
+      if (firstRun || moved)
+        LOG_INFO ("MULTI ANSWER slot portati a uno: " << moved << " al rapporto tornati in coda, " << m_nbmMaSlots.size ()
+                  << " da chiudere con l'RR73, poi si risponde in fila");
+    }
   // voce 694: finite le ripetizioni a chi ha cliccato l'operatore, senza altri QSO in corso ne' altre stazioni cliccate, la TX
   // si ferma come a Multi Answer spenta; con «poi CQ» si va avanti con la coda e il CQ
   if (!chosenGone.isEmpty () && m_nbmMaSlots.isEmpty () && !m_settings->value ("NBM/AutoSeqRepeatsCq", false).toBool ()
@@ -1551,11 +1590,12 @@ bool MainWindow::nbmMaMultiStep ()
   // resta in coda; se non c'e' nessun QSO in corso e in coda c'e' solo gente del mio periodo (tipico:
   // doppio clic su un CQ dello stesso periodo), si passa all'altro periodo come fa il doppio clic normale.
   auto const answerable = [this] (NbmMaEntry const& q) {
-      return nbm::ma::answerable (q.first, ui->txFirstCheckBox->isChecked ());
+      return nbmExitAtEndAllows (q.call) && nbm::ma::answerable (q.first, ui->txFirstCheckBox->isChecked ());   // voce 935: nessuno di nuovo
     };
   nbmMaTrendRefresh ();   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR aggiornato prima della scelta
   // voce 693: anche quando il prossimo e' una stazione cliccata, se no la prima TX andava a chi chiama
-  int const best = m_nbmMaSlots.isEmpty () ? nbm::ma::pickNext (m_nbmMaQueue, [] (NbmMaEntry const&) {return true;}) : -1;
+  bool const finishing = m_nbmAway.finishing ();   // voce 927: gli slot aperti si chiudono, dalla coda non si prende nessuno
+  int const best = !finishing && m_nbmMaSlots.isEmpty () ? nbm::ma::pickNext (m_nbmMaQueue, [this] (NbmMaEntry const& q) {return nbmExitAtEndAllows (q.call);}) : -1;   // voce 935
   if (best >= 0 && !answerable (m_nbmMaQueue[best])
       && (m_nbmMaQueue[best].clicked || std::none_of (m_nbmMaQueue.cbegin (), m_nbmMaQueue.cend (), answerable)))
     {
@@ -1567,7 +1607,7 @@ bool MainWindow::nbmMaMultiStep ()
     }
   // revisione 4/12: chi ha gia' avuto l'RR73 e aspetta solo la chiusura (alla passata finale) non trasmette
   // piu' nulla: non occupa posto, cosi' il prossimo della coda parte gia' dalla prima passata
-  while (nbm::ma::busySlots (m_nbmMaSlots, m_nbmMaPeriod) < nmax && !m_nbmMaQueue.isEmpty ())
+  while (!draining && !finishing && nbm::ma::busySlots (m_nbmMaSlots, m_nbmMaPeriod) < nmax && !m_nbmMaQueue.isEmpty ())
     {
       int const best = nbm::ma::pickNext (m_nbmMaQueue, answerable);   // voce 694: prima chi ha scelto l'operatore
       if (best < 0) break;   // in coda resta solo chi trasmette nel mio periodo
@@ -1670,12 +1710,13 @@ bool MainWindow::nbmMaMultiStep ()
   // voce 555: a TX in corso (decodifica finita a periodo iniziato, riga tardiva, clic) un RR73 nuovo si registra a fine
   // periodo di TX, e solo se si decodifica: oltre il limite dei nominativi diversi l'RR73 parte intero, e si registra,
   // alla TX dopo (nbmTxSwitchMaFreshTx)
-  bool const inAir = m_transmitting && !m_tune && m_mode == "FT8";
+  bool const inAir = m_transmitting && !m_tune && (m_mode == "FT8" || m_mode == "FT4");
+  int const step = nbm::ma::slotStepHz (m_mode);
   bool const inAirLate = inAir && nbmTxSwitchNowS () > nbm::txswitch::crossLimitS (m_mode);
   // voce 591: con la TX spenta (la si chiede qui sotto, e puo' essere rifiutata) o la radio che non ha ancora risposto l'RR73
   // non e' detto che parta: il QSO si registra quando parte davvero, come l'RR73 deciso tardi
   bool const whenSent = !inAir && nbm::norigtx::logWhenSent (m_auto, m_config.rig_awaits_frequency ());
-  QStringList const msgs = nbm::ma::composeTx (m_nbmMaSlots, m_nbmMa.smsg, my, m_nbmMaPeriod,
+  QStringList const msgs = nbm::ma::composeTx (m_nbmMaSlots, m_nbmMa.smsg && m_mode == "FT8", my, m_nbmMaPeriod,
       [this, inAir, inAirLate, whenSent] (NbmMaSlot const& sl) {
         if (inAir || whenSent) nbmTxSwitchMaCapture (sl);
         if (inAirLate || whenSent) m_nbmTxSwitchMaNext << sl;
@@ -1690,21 +1731,21 @@ bool MainWindow::nbmMaMultiStep ()
         LOG_INFO ("MULTI ANSWER SMSG: rapporto per " << nx.call.toStdString () << " " << nx.sent.toStdString ()
                   << " -> " << even.toStdString () << " (nel messaggio composto solo valori pari)");
       }, m_config.my_grid (), nmax);   // voce 49 (8/12): registra solo gli RR73 che vanno in aria
-  for (int i = 0; i < msgs.size () && i < nmax; ++i) m_nbmMaTxMsgs << qMakePair (msgs[i], base + 60 * i);
+  for (int i = 0; i < msgs.size () && i < nmax; ++i) m_nbmMaTxMsgs << qMakePair (msgs[i], base + step * i);
   // IC8TEM-Claude (5/12, IC8TEM: «nel multi answer l'opzione del CQ sul free slot, come avviene per MSHV»):
   // con almeno un QSO in corso e uno slot libero, un CQ va nell'onda sulla frequenza dello slot libero
   // (uno solo, in coda agli altri). Senza QSO in corso resta il CQ normale qui sotto.
   // revisione: si contano gli slot (con SMSG due QSO stanno in un messaggio solo)
-  if (m_nbmMa.cqFreeSlot && nmax > 1 && !m_nbmMaTxMsgs.isEmpty () && m_nbmMaSlots.size () < nmax)
+  if (m_nbmMa.cqFreeSlot && !m_nbmExitAtEnd.waiting () && !finishing && nmax > 1 && !m_nbmMaTxMsgs.isEmpty () && m_nbmMaSlots.size () < nmax)
     {
       auto cq = ui->tx6->text ().simplified ();
       if (!cq.startsWith (QLatin1String ("CQ ")))
         cq = QStringLiteral ("CQ %1 %2").arg (my, m_config.my_grid ().left (4)).simplified ();
-      if (nbm::ma::addCqFreeSlot (m_nbmMaTxMsgs, true, nmax, int (m_nbmMaSlots.size ()), cq, base))
+      if (nbm::ma::addCqFreeSlot (m_nbmMaTxMsgs, true, nmax, int (m_nbmMaSlots.size ()), cq, base, step))
         LOG_INFO ("MULTI ANSWER slot libero: «" << cq.toStdString () << "» a " << m_nbmMaTxMsgs.last ().second << " Hz");
     }
   if (inAir && !m_nbmMaWaveMsgs.isEmpty () && (!inAirLate || m_nbmMaOperatorStep))
-    nbm::ma::keepFrequencies (m_nbmMaTxMsgs, m_nbmMaWaveMsgs, base);   // voce 555: chi e' in aria non si sposta
+    nbm::ma::keepFrequencies (m_nbmMaTxMsgs, m_nbmMaWaveMsgs, base, step);   // voce 555: chi e' in aria non si sposta
   // cambio automatico troppo tardi: in aria resta quello che c'e', i messaggi nuovi partono al prossimo periodo di TX
   bool const keepOnAir = inAirLate && !m_nbmMaOperatorStep;
   if (!firstRun && m_nbmMaTxMsgs == before)   // passata successiva senza novita': niente da rifare
@@ -1714,6 +1755,13 @@ bool MainWindow::nbmMaMultiStep ()
     }
   if (m_nbmMaTxMsgs.isEmpty ())
     {
+      // voce 927: tempo scaduto e QSO chiusi: niente CQ, a cui poi nessuno risponderebbe. Se il DX ripete, la riaccende il passo dopo
+      if (wasDriving && finishing)
+        {
+          if (m_auto && !m_transmitting) auto_tx_mode (false);
+          nbmMaRefresh ();
+          return false;
+        }
       // niente QSO in corso: si torna al CQ normale; solo se trasmetteva la MA (4/12, revisione): un QSO
       // avviato a mano dall'operatore (Ctrl+doppio clic, Tx1) a coda vuota non va cancellato a ogni periodo
       if (m_ntx != 6 && wasDriving)
@@ -1778,7 +1826,7 @@ bool MainWindow::nbmMaEchoTx ()
 {
   // con piu' slot nella stessa onda: una riga per messaggio, sulla sua frequenza (come il Fox),
   // invece di «primo messaggio +1» (collaudo 4/12: «non ha scritto che ho cliccato su VE6CV»)
-  if (m_mode != "FT8" || m_tune || m_nbmMaWaveMsgs.isEmpty () || m_nbmMaWaveOnAir.size () < 2
+  if ((m_mode != "FT8" && m_mode != "FT4") || m_tune || m_nbmMaWaveMsgs.isEmpty () || m_nbmMaWaveOnAir.size () < 2
       || nbmMaSlotsEffective () <= 1) return false;
   for (auto const& m : m_nbmMaWaveOnAir)
     {
@@ -1798,13 +1846,14 @@ bool MainWindow::nbmMaMultiWave (char * msgsent, int * itone)
       m_nbmMaWaveMsgs.clear ();   // in aria va il messaggio normale, non l'onda MA
       return false;
     }
-  int nsym = 79, nsps = 4 * 1920, icmplx = 0;
+  bool const ft4 = m_mode == "FT4";   // voce 860
+  int nsym = ft4 ? 103 : 79, nsps = 4 * (ft4 ? 576 : 1920), icmplx = 0;
   float fsample = 48000.0f, bt = 2.0f;
-  int nwave = nsym * nsps;
+  int nwave = (ft4 ? nsym + 2 : nsym) * nsps;   // l'FT4 ha un simbolo di salita e uno di discesa
   std::vector<float> one (size_t (nwave) + 16, 0.0f), sum (size_t (nwave) + 16, 0.0f);
   QStringList sent;
   QList<QPair<QString, int>> onAir;   // revisione 4/12: per l'eco solo i messaggi davvero nell'onda
-  int first[79] {};
+  int first[103] {};
   for (int i = 0; i < m_nbmMaTxMsgs.size (); ++i)
     {
       char msg[38], ms[38], bits[77];
@@ -1812,8 +1861,9 @@ bool MainWindow::nbmMaMultiWave (char * msgsent, int * itone)
       std::memcpy (msg, txt.constData (), 37);
       msg[37] = 0;
       int i3 = 0, n3 = 0;
-      int tones[79];
-      genft8_ (msg, &i3, &n3, ms, bits, tones, (fortran_charlen_t)37, (fortran_charlen_t)37);
+      int tones[103] {};
+      if (ft4) genft4_ (msg, &i3, ms, bits, tones, (fortran_charlen_t)37, (fortran_charlen_t)37);
+      else genft8_ (msg, &i3, &n3, ms, bits, tones, (fortran_charlen_t)37, (fortran_charlen_t)37);
       ms[37] = 0;
       // 4/12: un messaggio che non si codifica non va nell'onda (prima si sommava un'onda di toni a zero)
       if (i3 < 0 || QString::fromLatin1 (ms).startsWith (QLatin1String ("***")))
@@ -1824,11 +1874,12 @@ bool MainWindow::nbmMaMultiWave (char * msgsent, int * itone)
       if (sent.isEmpty ()) std::memcpy (first, tones, sizeof first);
       float f0 = float (m_nbmMaTxMsgs[i].second);
       std::fill (one.begin (), one.end (), 0.0f);
-      if (!nbmRs44TxWave (one.data (), nwave, [&] (float * c, float * r) {   // voce 660: Doppler di RS-44, slot per slot
-            int cplx = 1;
-            gen_ft8wave_ (tones, &nsym, &nsps, &bt, &fsample, &f0, c, r, &cplx, &nwave);
-          }))
-        gen_ft8wave_ (tones, &nsym, &nsps, &bt, &fsample, &f0, one.data (), one.data (), &icmplx, &nwave);
+      auto const wave = [&] (float * c, float * r, int cplx) {
+          if (ft4) gen_ft4wave_ (tones, &nsym, &nsps, &fsample, &f0, c, r, &cplx, &nwave);
+          else gen_ft8wave_ (tones, &nsym, &nsps, &bt, &fsample, &f0, c, r, &cplx, &nwave);
+        };
+      if (!nbmRs44TxWave (one.data (), nwave, [&] (float * c, float * r) {wave (c, r, 1);}))   // voce 660: Doppler di RS-44, slot per slot
+        wave (one.data (), one.data (), icmplx);
       for (int k = 0; k < nwave; ++k) sum[size_t (k)] += one[size_t (k)];
       sent << QString::fromLatin1 (ms).trimmed ();
       onAir << m_nbmMaTxMsgs[i];
@@ -1843,7 +1894,7 @@ bool MainWindow::nbmMaMultiWave (char * msgsent, int * itone)
   for (int k = 0; k < nwave; ++k) peak = std::max (peak, std::abs (sum[size_t (k)]));
   float const g = peak > 0.0f ? 1.0f / peak : 1.0f;
   for (int k = 0; k < nwave; ++k) nbm_foxwave ()[k] = sum[size_t (k)] * g;
-  std::memcpy (itone, first, sizeof first);
+  std::memcpy (itone, first, size_t (nsym) * sizeof first[0]);
   m_nbmMaWaveMsgs = m_nbmMaTxMsgs;
   m_nbmTxWaveHz = m_nbmMaTxMsgs[0].second;   // voce 555
   auto const shown = (sent.value (0) + (sent.size () > 1 ? QStringLiteral (" +%1").arg (sent.size () - 1) : QString {}))

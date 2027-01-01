@@ -158,10 +158,13 @@ namespace nbm
             ++target;
           }
       }
+    if (hooks_.notSent)   // voce 941
+      connect (nbm::named (menu->addAction (tr ("QSOs not sent…")), "nbmActLogNotSent"), &QAction::triggered, this, [this] {hooks_.notSent ();});
     menu->addSeparator ();
     connect (menu->addAction (tr ("Find and delete duplicate QSOs…")), &QAction::triggered, this, [this] {findDuplicates ();});
     if (hooks_.isUsa && hooks_.usState)
       connect (nbm::named (menu->addAction (tr ("Fill in the missing US states…")), "nbmActLogStates"), &QAction::triggered, this, [this] {fillStates ();});
+    connect (nbm::named (menu->addAction (tr ("US states by band…")), "nbmActLogStatesTable"), &QAction::triggered, this, [this] {showStates ();});   // voce 867
     connect (menu->addAction (tr ("Log statistics by band and mode")), &QAction::triggered, this, [this] {showStatistics ();});
     menuBtn->setMenu (menu);
     head->addWidget (menuBtn);
@@ -174,7 +177,7 @@ namespace nbm
     // IC8TEM-Claude (7/12, IC8TEM: «deve valere anche per il gia' lavorato? si soprattutto»)
     fictOn_->setToolTip (tr ("Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed"));
     fictWhen_ = new QLineEdit {this};
-    fictWhen_->setObjectName (QStringLiteral ("nbmFictWhen"));   // per NBM_LOGWIN_TIP (prova a vista)
+    fictWhen_->setObjectName (QStringLiteral ("nbmFictWhen"));
     fictWhen_->setPlaceholderText (QStringLiteral ("YYYYMMDDHHmmSS"));
     fictWhen_->setMaximumWidth (130);
     // IC8TEM-Claude (9/12, voce 56): come si scrive la data; in rosso se non e' valida (allora non filtra niente)
@@ -211,6 +214,14 @@ namespace nbm
     auto * sort = new QPushButton {tr ("Default sort"), this};
     auto * close = new QPushButton {tr ("Close"), this};
     for (auto * b : {edit, add, del, sort}) buttons->addWidget (b);
+    if (hooks_.notSent)   // voce 941
+      {
+        notSent_ = new QPushButton {this};
+        notSent_->setObjectName (QStringLiteral ("nbmLogNotSent"));
+        buttons->addWidget (notSent_);
+        connect (notSent_, &QPushButton::clicked, this, [this] {hooks_.notSent ();});
+        refreshNotSent ();
+      }
     buttons->addStretch (1);
     buttons->addWidget (close);
     v->addLayout (buttons);
@@ -235,6 +246,11 @@ namespace nbm
         if (hooks_.fictChanged) hooks_.fictChanged ();
       });
     reload ();
+  }
+
+  void LogWindow::refreshNotSent ()
+  {
+    if (notSent_) notSent_->setText (tr ("Not sent (%1)").arg (hooks_.notSentCount ? hooks_.notSentCount () : 0));
   }
 
   void LogWindow::reload ()
@@ -623,8 +639,65 @@ namespace nbm
     if (QMessageBox::question (this, windowTitle (), tr ("US state found for %1 QSOs that have none: write it in the log?\n\n%2\n\n%3\nStates already in the log are not changed. A copy of the log is kept.")
                                .arg (r.filled).arg (r.sample.join (QLatin1Char ('\n')) + (r.filled > r.sample.size () ? QStringLiteral ("\n…") : QString {}), rest))
         != QMessageBox::Yes) return;
+    nbm::qsofix::Pairs pairs;
+    for (int i = 0; i < records_.size () && i < r.records.size (); ++i)
+      if (records_[i] != r.records[i]) pairs << qMakePair (records_[i], r.records[i]);
     records_ = r.records;
-    save (QStringLiteral ("stato USA scritto in %1 QSO").arg (r.filled));
+    if (save (QStringLiteral ("stato USA scritto in %1 QSO").arg (r.filled)) && hooks_.corrected) hooks_.corrected (pairs, true);   // voce 940
+  }
+
+  // IC8TEM-Claude (31/12, voce 867, IC8TEM: «Solo stati USA»): i 50 stati per banda. Si legge e basta, il log non cambia
+  void LogWindow::showStates ()
+  {
+    QApplication::setOverrideCursor (Qt::WaitCursor);
+    auto const s = nbm::logbook::usStatesByBand (records_, hooks_.isUsa, hooks_.usState);
+    QApplication::restoreOverrideCursor ();
+    QDialog d {this};
+    d.setObjectName (QStringLiteral ("nbmStatesDialog"));
+    d.setWindowTitle (tr ("US states by band"));
+    auto * v = new QVBoxLayout {&d};
+    auto * head = new QLabel {tr ("Worked: %1 of 50 · confirmed: %2 of 50").arg (s.count ({}, 1)).arg (s.count ({}, 2)), &d};
+    head->setObjectName (QStringLiteral ("nbmStatesHead"));
+    v->addWidget (head);
+    auto * t = new QTableWidget {s.states.size () + 1, s.bands.size () + 1, &d};
+    t->setObjectName (QStringLiteral ("nbmStatesTable"));
+    t->setHorizontalHeaderLabels (QStringList {tr ("All")} + s.bands);
+    t->setVerticalHeaderLabels (QStringList {tr ("Total")} + s.states);
+    t->setEditTriggers (QAbstractItemView::NoEditTriggers);
+    t->setSelectionMode (QAbstractItemView::NoSelection);
+    // lettera e colore insieme: si legge anche senza distinguere i colori
+    auto const put = [this, t] (int row, int column, int level) {
+        if (!level) return;
+        auto * it = new QTableWidgetItem {level > 1 ? tr ("C", "state confirmed") : tr ("W", "state worked")};
+        it->setTextAlignment (Qt::AlignCenter);
+        it->setBackground (level > 1 ? QColor {0x1e, 0x8e, 0x3e} : QColor {0xff, 0xd9, 0x66});
+        it->setForeground (level > 1 ? QColor {Qt::white} : QColor {Qt::black});
+        it->setToolTip (level > 1 ? tr ("Confirmed (LoTW or card)") : tr ("Worked, not confirmed yet"));
+        t->setItem (row, column, it);
+      };
+    for (int c = 0; c <= s.bands.size (); ++c)
+      {
+        auto const band = c ? s.bands[c - 1] : QString {};
+        auto * sum = new QTableWidgetItem {QStringLiteral ("%1 / %2").arg (s.count (band, 1)).arg (s.count (band, 2))};
+        sum->setTextAlignment (Qt::AlignCenter);
+        sum->setToolTip (tr ("Worked / confirmed"));
+        t->setItem (0, c, sum);
+        for (int r = 0; r < s.states.size (); ++r) put (r + 1, c, c ? s.at (s.states[r], band) : s.any (s.states[r]));
+      }
+    t->resizeColumnsToContents ();
+    v->addWidget (t, 1);
+    auto * note = new QLabel {tr ("W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award."), &d};
+    note->setWordWrap (true);
+    v->addWidget (note);
+    if (s.unknown)
+      {
+        auto * rest = new QLabel {tr ("QSOs with US stations without a sure state: %1.").arg (s.unknown), &d};
+        rest->setObjectName (QStringLiteral ("nbmStatesUnknown"));
+        rest->setWordWrap (true);
+        v->addWidget (rest);
+      }
+    d.resize (620, 560);
+    d.exec ();
   }
 
   void LogWindow::showStatistics ()
@@ -704,9 +777,12 @@ namespace nbm
         QMessageBox::warning (this, windowTitle (), tr ("Callsign and date (YYYYMMDD) are needed."));
         return;
       }
+    auto const before = isNew ? QString {} : records_.value (record);
+    if (!isNew && !nbm::qsofix::changed (before, rec)) return;   // niente di cambiato
     if (isNew) records_ << rec; else records_[record] = rec;
-    save (isNew ? QStringLiteral ("QSO aggiunto a mano: %1").arg (field (rec, QStringLiteral ("CALL")))
+    bool const saved = save (isNew ? QStringLiteral ("QSO aggiunto a mano: %1").arg (field (rec, QStringLiteral ("CALL")))
                 : QStringLiteral ("QSO modificato: %1").arg (field (rec, QStringLiteral ("CALL"))));
+    if (saved && !isNew && hooks_.corrected) hooks_.corrected ({qMakePair (before, rec)}, false);   // voce 940
   }
 
   void LogWindow::deleteSelected ()

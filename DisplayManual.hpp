@@ -16,7 +16,6 @@ class DisplayManual
 public:
   DisplayManual (QNetworkAccessManager *, QObject * = nullptr);
   ~DisplayManual ();
-  void display_html_url (QUrl const& url, QString const& name_we);
   void display_html_file (QDir const& dir, QString const& name_we);
 
 private:

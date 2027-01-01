@@ -183,6 +183,34 @@ private Q_SLOTS:
     QVERIFY (!r2.hasMy && !r2.hasHis);
   }
 
+  // voce 899: una riga (N) guida la sequenza solo se e' intera e coi due nominativi giusti
+  void wholeLineForMe ()
+  {
+    for (auto s : {"IC8TEM OH5K 26", "IC8TEM OH5K 26 26 IC8TEM OH5K 26 26 IC8T", "EM OH5K R27 IC8TEM OH5K R27 IC",
+                   "IC8TEM OH5K IC8TEM OH5K", "OH5K IC8TEM OH5K IC8", "26 IC8TEM OH5K R26 IC8TEM", "IC8TEM OH5K RRR",
+                   "OH5K RRRR IC8TEM OH5K RRR", "IC8TEM OH5K 73", "Q IC8TEM OH5K 26 Z?", "IC8TEM/P OH5K 26"})
+      QVERIFY2 (wholeForMe (s, kMy, kHis), s);
+    for (auto s : {"", "RRR", "73", "R26 R26", "IC8TEM OH5K", "IC8TEM OH5K 2", "OH5K 26 IC8TEM", "IC8TEM OH5K I",
+                   "IC8TEM K1ABC 26", "IC8TEM OH5K 26 IC8TEM K1ABC", "IC8TEM OH5K 26 36", "IC8TEM OH5K 26 IC8TEM OH5K 36",
+                   "IC8TEM OH5K 26 IC8TEM OH5K R26", "IC8TEM QZ OH5K 26", "IC8TEM OH5K QZ 26", "IC8TEN OH5K 26",
+                   "IC8TEM OH5X 26", "OH5K IC8TEM 26", "CQ OH5K OH5K", "K1ABC OH5K 26", "IC8TEM OH5K 26 K1ABC"})
+      QVERIFY2 (!wholeForMe (s, kMy, kHis), s);
+    QVERIFY (!wholeForMe ("IC8TEM OH5K 26", kMy, {}));      // chiamo CQ: il DX non c'e' ancora
+    QVERIFY (!wholeForMe ("IC8TEM OH5K JN70", kMy, kHis));
+    QVERIFY (wholeForMe ("IC8TEM OH5K JN70", kMy, kHis, MacroGrid));
+  }
+
+  void freshPeriodOnly ()
+  {
+    int const t = 12 * 3600;
+    QVERIFY (freshPeriod (120000, t + 31, 30));
+    QVERIFY (freshPeriod (120000, t + 59, 30));
+    QVERIFY (!freshPeriod (120000, t + 60, 30));
+    QVERIFY (!freshPeriod (120000, t + 31, 15));
+    QVERIFY (freshPeriod (235930, 5, 30));      // a cavallo della mezzanotte
+    QVERIFY (!freshPeriod (120000, t - 10, 30));
+  }
+
   void parseIgnoresGridAsCall ()
   {
     auto const r = parse (QStringLiteral ("IC8TEM JN70"), kMy, {});

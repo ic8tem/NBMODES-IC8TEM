@@ -12,6 +12,7 @@
 #include "nbm_build_info.h"
 
 #include "ui_about.h"
+#include "widgets/NbmTheme.hpp"
 
 // IC8TEM-Claude (10/12, voce 155, IC8TEM: «riconoscere tutti i pezzi di altri software presi, di modo che tutto quello
 // che ho prodotto sia riconoscibile»): Crediti riscritti. Ogni pezzo preso da altri ha autore, programma e licenza;
@@ -199,7 +200,7 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
       "<a href=\"https://www.gnu.org/licenses/gpl-3.0.txt\">"
       "<img src=\":/gpl-v3-logo.svg\" height=\"80\" /><br />"
       "https://www.gnu.org/licenses/gpl-3.0.txt</a>";
-  ui->labelTxt->setText (text);
+  ui->labelTxt->setText (nbm::themeLinks (text));
 
   // larghezza fissa con a capo automatico (le righe dei Crediti sono lunghe: senza a capo la finestra sarebbe larga
   // migliaia di pixel); altezza quella del testo, ma al massimo l'85% dello schermo

@@ -79,10 +79,12 @@ private Q_SLOTS:
   {
     nbm::gridcountry::heard ().clear ();
     nbm::knownGridLookup () = {};
+    callPrefixLookup () = [this] (QString const& c) {return logbook_->countries ()->lookup (c).dxcc.primary_prefix;};
   }
 
   void cleanupTestCase ()
   {
+    callPrefixLookup () = {};
     logbook_.reset ();
     configuration_.reset ();
     settings_.reset ();
@@ -119,6 +121,30 @@ private Q_SLOTS:
     history.observe (DecodedText {"142930  -9  0.5 2635 ~  IZ0DZX JN61"});
     QVERIFY (history.lookup ("IZ0DZX").isEmpty ());
     QVERIFY (history.lookup ("JN61").isEmpty ());
+  }
+
+  // voce 873 (IC8TEM: «IZ0DZX JN61FW»): il locatore di 6 caratteri usciva come stazione giapponese. Un nominativo vero con la
+  // stessa forma resta un nominativo
+  void sixCharacterLocator ()
+  {
+    for (auto const * m : {"IZ0DZX JN61FW", "IZ0DZX JN61FW                       ?"})
+      {
+        auto const c = decode (m);
+        QCOMPARE (c.sender, QString {"IZ0DZX"});
+        QCOMPARE (c.grid, QString {"JN61"});
+        QCOMPARE (c.entity->dxcc.name, QString {"Italy"});
+        QVERIFY (isCallLocatorText (DecodedText {QString {"142930  -9  0.5 2635 ~  "} + m}.message ()));
+      }
+    QCOMPARE (decode ("JA1ABC PM95UQ").entity->dxcc.name, QString {"Japan"});
+    QCOMPARE (decode ("JA1ABC PM95UQ").sender, QString {"JA1ABC"});
+    // chiamate vere: verso un nominativo speciale, o con altro dopo
+    for (auto const * m : {"IZ0DZX HB50VC", "<IZ0DZX> HB50VC", "HB50VC IZ0DZX"}) QVERIFY2 (!isCallLocatorText (m), m);
+    QCOMPARE (decode ("IZ0DZX HB50VC").sender, QString {"HB50VC"});
+    QCOMPARE (decode ("IZ0DZX JN61FW RR73").sender, QString {"JN61FW"});
+    QCOMPARE (decode ("CQ JN61FW").sender, QString {"JN61FW"});
+    QCOMPARE (decode ("IZ0DZX JN1ABC").entity->dxcc.name, QString {"Japan"});
+    callPrefixLookup () = {};   // senza elenco dei paesi: come prima
+    QCOMPARE (decode ("IZ0DZX JN61FW").sender, QString {"JN61FW"});
   }
 
   // la ricerca e' binaria: la tabella deve restare in ordine, con campi validi
@@ -264,6 +290,11 @@ private Q_SLOTS:
     QVERIFY (decodeGridDoubt (bad, "FT8", *logbook_));
     QVERIFY (!decodeGridDoubt (good, "FT8", *logbook_));
     QVERIFY (!decodeGridDoubt (DecodedText {"224530 -18  0.1 1464 ~  IZ7NLJ DG1DBO RR73"}, "FT8", *logbook_));
+    // voce 910: riga al limite («?» in colonna 37): il controllo vale anche li'
+    auto unsure = [] (QString const& m) {return DecodedText {"224530 -18  0.1 1464 ~  " + m.leftJustified (36) + '?'};};
+    QVERIFY (unsure ("IZ7NLJ DG1DBO PB21").isLowConfidence ());
+    QVERIFY (decodeGridDoubt (unsure ("IZ7NLJ DG1DBO PB21"), "FT8", *logbook_));
+    QVERIFY (!decodeGridDoubt (unsure ("IZ7NLJ DG1DBO JO51"), "FT8", *logbook_));
   }
 };
 

@@ -563,7 +563,31 @@ jobs:
           # IC8TEM-Claude (7/12): di un test fallito ctest tiene i primi 300 KB dell'uscita; test_hamlib_transceiver
           # scrive 300 KB di trace e il FAIL! di QtTest restava tagliato via. Con «tail» si tiene la fine.
           # Release builds leave out the long decode-thread rows (ci-cd/DEVELOPMENT_WORKFLOW.md, Test Failure Policy).
-          ctest ${{ (startsWith(github.ref, 'refs/tags/') || (startsWith(github.ref, 'refs/heads/release/') && github.event_name != 'push')) && '-LE decode-thread-long' || '' }} --output-on-failure --test-output-truncation tail --output-junit ctest-results.xml
+          # IC8TEM-Claude (31/12, dopo la 1.18.0): le prove giravano una alla volta e hanno toccato il limite di 4 ore del job, senza
+          # lasciare un esito. Ora a gruppi, come sul PC; quelle fallite si ripetono da sole, e un'ora di fine ferma ctest in tempo
+          # per scrivere i risultati.
+          ctest -N ${{ (startsWith(github.ref, 'refs/tags/') || (startsWith(github.ref, 'refs/heads/release/') && github.event_name != 'push')) && '-LE decode-thread-long' || '' }} > ctest-elenco.txt
+          fine () { date -d "+$1 minutes" +%H:%M:%S; }
+          r=0
+          ctest ${{ (startsWith(github.ref, 'refs/tags/') || (startsWith(github.ref, 'refs/heads/release/') && github.event_name != 'push')) && '-LE decode-thread-long' || '' }} -j "$(nproc)" --stop-time "$(fine 75)" --output-on-failure --test-output-truncation tail --output-junit ctest-results.xml || r=$?
+          if [ "$r" != 0 ] && [ -s Testing/Temporary/LastTestsFailed.log ]; then
+            cp ctest-results.xml ctest-primo.xml
+            r=0
+            ctest --rerun-failed --stop-time "$(fine 30)" --output-on-failure --test-output-truncation tail --output-junit ctest-secondo.xml || r=$?
+            python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          tree = ET.parse('ctest-primo.xml')
+          root = tree.getroot()
+          again = {t.get('name'): t for t in ET.parse('ctest-secondo.xml').getroot().iter('testcase')}
+          for i, t in enumerate(list(root)):
+              if t.tag == 'testcase' and t.get('name') in again:
+                  root[i] = again[t.get('name')]
+          cases = root.findall('testcase')
+          root.set('failures', str(sum(t.find('failure') is not None for t in cases)))
+          print('ripetute da sole:', ', '.join(sorted(again)))
+          tree.write('ctest-results.xml', encoding='utf-8', xml_declaration=True)
+          PY
+          fi
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
 
@@ -576,6 +600,19 @@ jobs:
                   raise SystemExit(f'{name} was not executed successfully')
               print(f'{name} passed')
           PY
+          # scaduto il tempo, ctest non nomina le prove mai partite: si confronta con l'elenco
+          python3 - <<'PY' || r=1
+          import re
+          import xml.etree.ElementTree as ET
+          tutte = re.findall(r"Test +#\d+: (\S+)", open("ctest-elenco.txt", encoding="utf-8", errors="replace").read())
+          fatte = {t.get("name") for t in ET.parse("ctest-results.xml").getroot().iter("testcase")}
+          manca = [n for n in tutte if n not in fatte]
+          print(f"prove in elenco {len(tutte)}, eseguite {len(fatte)}")
+          if manca or not tutte:
+              print(f"::warning title=Prove non eseguite ({len(manca)})::" + ", ".join(manca[:60]))
+              raise SystemExit(1)
+          PY
+          exit "$r"
         working-directory: wsjtx-build
 
       - name: Publish test summary

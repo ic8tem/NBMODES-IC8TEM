@@ -771,6 +771,7 @@ if (UPDATE_TRANSLATIONS)
     QM_FILES ${wsjt_qt_UISRCS} ${wsjtx_UISRCS} ${wsjt_qt_CXXSRCS} ${wsjtx_CXXSRCS}
     # IC8TEM-Claude (4/12, L2a): anche il file aggiunto sotto con target_sources (testi della scheda QSO)
     widgets/mainwindow_qso.cpp
+    widgets/NbmIqSource.cpp widgets/NbmIqPrograms.cpp   # voce 709: libreria nbm_iq_source
     ${TS_FILES}
     OPTIONS -I${CMAKE_CURRENT_SOURCE_DIR}
     )
@@ -1639,6 +1640,16 @@ if (WSJT_ENABLE_TESTS)
   if (WIN32)
     set_property (TEST test_wsjtx_comandi_viste APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
   endif ()
+  # IC8TEM-Claude (31/12, voci 862-872): carattere, righe alterne, UDP, Kiwi, Q65 e Luna, nelle cinque viste
+  add_test (NAME test_wsjtx_finestre_viste COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-FINESTRE)
+  set_tests_properties (test_wsjtx_finestre_viste PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V862_CHECK=${CMAKE_BINARY_DIR}/finestre-viste.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_finestre_viste"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 180)
+  if (WIN32)
+    set_property (TEST test_wsjtx_finestre_viste APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
   # IC8TEM-Claude (29/12, voce 827): il rimando alle opzioni LoTW accanto ai Filtri, in ogni vista a 1024x768, in italiano e tedesco
   foreach (_nbm_lang IN ITEMS it de)
     add_test (NAME test_wsjtx_lotw_rimandi_${_nbm_lang}
@@ -2263,6 +2274,22 @@ generate_version_info (wsjtx_app_version_VERSION_RESOURCES
 add_executable (wsjtx_app_version AppVersion/AppVersion.cpp ${wsjtx_app_version_VERSION_RESOURCES})
 target_link_libraries (wsjtx_app_version wsjt_qt)
 
+# IC8TEM-Claude (1/1/2027, voce 926, IC8TEM: «Sì, nella 1.19»): guardiano del PTT, un processo minimo che riporta la radio in
+# ricezione se NBMODES sparisce in TX. Di Hamlib usa solo i tipi: la DLL la carica quando serve
+if (WIN32)
+  generate_version_info (nbm_ptt_guard_VERSION_RESOURCES
+    NAME nbm-ptt-guard
+    BUNDLE ${PROJECT_BUNDLE_NAME}
+    ICON ${WSJTX_ICON_FILE}
+    FILE_DESCRIPTION "NBMODES-IC8TEM PTT guard"
+    )
+  add_executable (nbm-ptt-guard WIN32 Transceiver/ptt-guard/nbm-ptt-guard.cpp ${nbm_ptt_guard_VERSION_RESOURCES})
+  target_include_directories (nbm-ptt-guard PRIVATE ${CMAKE_SOURCE_DIR} ${Hamlib_INCLUDE_DIR})
+  target_compile_options (nbm-ptt-guard PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-Os -fno-exceptions -fno-rtti>)
+  target_link_libraries (nbm-ptt-guard -static-libgcc -static-libstdc++ ws2_32)
+  add_dependencies (wsjtx nbm-ptt-guard)
+endif ()
+
 generate_version_info (message_aggregator_VERSION_RESOURCES
   NAME message_aggregator
   BUNDLE ${PROJECT_BUNDLE_NAME}
@@ -2333,6 +2360,9 @@ add_dependencies (wsjtx revisiontag)
 add_dependencies (jt9 revisiontag)
 add_dependencies (wsjt-codec revisiontag)
 add_dependencies (wsprd revisiontag)
+if (WIN32)
+  add_dependencies (nbm-ptt-guard revisiontag)
+endif ()
 # IC8TEM-Claude (23/12, voce 731, da WSJT-X 5141891f1): anche questi leggono scs_version.h
 add_dependencies (udp_daemon revisiontag)
 if (TARGET ft8sim)

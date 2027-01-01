@@ -180,7 +180,7 @@ NbmTxMacrosPanel::NbmTxMacrosPanel (QWidget * parent)
         {
           *warn = new QLabel {gb};
           (*warn)->setWordWrap (true);
-          (*warn)->setStyleSheet (QStringLiteral ("QLabel{background:#FFF5DC;border:1px solid #e0b84d;border-radius:3px;padding:4px;}"));
+          (*warn)->setStyleSheet (QStringLiteral ("QLabel{background:#FFF5DC;color:#5c4400;border:1px solid #e0b84d;border-radius:3px;padding:4px;}"));
           (*warn)->hide ();
           v->addWidget (*warn);
         }

@@ -69,7 +69,9 @@ namespace nbm
     enabled_->setToolTip (tr ("When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is "
                               "active on PSKReporter or the same message is decoded again; it is then shown with a mark "
                               "([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.")
-                          + QLatin1Char (' ') + tr ("With Bypass on, a held decode is shown at once with the mark [BYP]."));   // voce 646
+                          + QLatin1Char (' ') + tr ("With Bypass on, a held decode is shown at once with the mark [BYP].")   // voce 646
+                          + QLatin1Char (' ')   // voce 938
+                          + tr ("Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert."));
     v->addWidget (enabled_);
     {
       // IC8TEM-Claude (5/12, soglia a priori): si trattengono solo le a priori piu' deboli della soglia (predefinita -22 dB)
@@ -370,7 +372,7 @@ namespace nbm
   {
     for (auto const& e : list)
       {
-        LOG_INFO ("AP-filtro: " << why << ", mostrata ora " << mark << (e.seen ? " al posto di quella grigia del Bypass" : "")
+        LOG_INFO ("AP-filtro: " << why << ", mostrata ora " << mark << (e.seen ? " al posto di quella grigia" : "")
                   << ": " << e.d.line.simplified () << " · " << e.reason);
         Q_EMIT released (e, mark);
       }
@@ -381,7 +383,7 @@ namespace nbm
   {
     auto ctx = context ? context () : ApContext {};
     ctx.filterOn = apFilterActiveAt (dialHz);   // 6/12: dai 50 MHz in su spento di serie (NBM/ApFilter/Vhf)
-    ctx.holdBelowSnr = holdBelow_;
+    ctx.holdBelowSnr = apHoldThreshold (holdBelow_, d);
     qint64 const now = QDateTime::currentMSecsSinceEpoch ();
     dialHz_ = dialHz;
     mode_ = d.mode;
@@ -410,10 +412,12 @@ namespace nbm
     if (r.action != ApResult::Action::Hold) return false;
     lastDuplicate_ = r.reason == QLatin1String ("doppione dello stesso periodo");
     if (!lastDuplicate_)
-      LOG_INFO ("AP-filtro: " << d.tag << " trattenuta" << (ctx.bypass ? ", a schermo per il Bypass" : "") << where << ": "
+      LOG_INFO ("AP-filtro: " << d.tag << " trattenuta" << (ctx.bypass ? ", a schermo per il Bypass" : r.unverified ? ", per me e senza elenco PSKReporter: a schermo con [?]" : "") << where << ": "
                 << d.line.simplified () << " · " << r.reason);
     // voce 646: solo la vista, chi chiama la crede ancora trattenuta
-    if (ctx.bypass && core_.markSeen (r.id)) Q_EMIT released (*core_.entry (r.id), QStringLiteral ("[BYP]"));
+    // voce 938 (IC8TEM: «In grigio col ?»): senza rete o senza un elenco recente chi mi chiama debole non resta nascosto
+    if ((ctx.bypass || r.unverified) && core_.markSeen (r.id))
+      Q_EMIT released (*core_.entry (r.id), ctx.bypass ? QStringLiteral ("[BYP]") : apUnverifiedMark ());
     maybeQuery (now);
     if (!tick_->isActive ()) tick_->start ();
     refreshSoon ();
@@ -430,7 +434,7 @@ namespace nbm
   {
     qint64 const now = QDateTime::currentMSecsSinceEpoch ();
     for (auto const& e : core_.expire (now))
-      LOG_INFO ("AP-filtro: dubbia, " << (e.seen ? "a schermo solo per il Bypass" : "non mostrata") << ": " << e.d.line.simplified () << " · " << e.reason);
+      LOG_INFO ("AP-filtro: dubbia, " << (e.seen ? "resta a schermo in grigio" : "non mostrata") << ": " << e.d.line.simplified () << " · " << e.reason);
     maybeQuery (now);
     if (!core_.waitingCount () || !enabled_) tick_->stop ();
     refreshSoon ();

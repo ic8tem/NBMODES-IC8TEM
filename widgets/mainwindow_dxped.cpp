@@ -242,7 +242,6 @@ void MainWindow::nbmDxpedSync ()
     {
       nbmMaSet (false);
       m_nbmMaOffByFox = true;
-      m_settings->setValue ("NBM/MultiAnswer/On", true);   // al riavvio col Fox resta spenta, senza il Fox torna
       m_nbmMaHalt = true;
       m_nbmDxpedMaNote = tr ("Multi Answer off while Fox is on: it comes back on with normal FT8.");
       LOG_INFO ("MULTI ANSWER spento dal Fox/SuperFox: torna con l'FT8 normale");
@@ -262,7 +261,6 @@ void MainWindow::nbmDxpedSync ()
           showStatusMessage (m_nbmDxpedMaNote);
           nbmMaRefresh ();
         }
-      else m_settings->setValue ("NBM/MultiAnswer/On", m_nbmMaOn);
     }
   nbm::dxped::setMenuChoice (m_nbmDxpedMenu, current, other);
   nbm::dxped::setHeaderChoice (m_nbmDxpedHeaderBtn, current, m_nbmDxpedShort);

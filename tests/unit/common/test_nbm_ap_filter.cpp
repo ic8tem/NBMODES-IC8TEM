@@ -795,7 +795,7 @@ private slots:
     auto const source = f.readAll ();
     QVERIFY (source.contains ("c.bypass = ui->cbBypass->isChecked () && SpecOp::FOX != m_specOp;"));
     // la fase tardiva deve poter confermare la riga che si vede solo per il Bypass: non e' «gia' vista»
-    QVERIFY (source.contains ("bool const held = mark == QLatin1String (\"[BYP]\");") && source.contains ("if (!held) nbmLateNoteDecode (e.d.message);"));
+    QVERIFY (source.contains ("bool const held = nbm::apHeldMark (mark);") && source.contains ("if (!held) nbmLateNoteDecode (e.d.message);"));
     // si scrive solo se e' ancora in attesa: confermata nello stesso gruppo di righe, quella buona c'e' gia'
     QVERIFY (source.contains ("if (now && now->outcome == nbm::ApOutcome::Waiting) nbmApShowReleased (e, mark);"));
     // e' solo la vista: niente sequenza, risposte, spot, altri programmi
@@ -810,10 +810,87 @@ private slots:
     QVERIFY (replay.contains ("auto message = DisplayText::nbmLineText (block);"));   // le colonne di WSJT-X, dove taglia postDecode
   }
 
-  // la marca nuova e' spiegata nella finestra Benchmark, in tutte le lingue
+  // voce 938 (IC8TEM: «In grigio col ?»): senza un elenco PSKReporter fresco la trattenuta indirizzata a me si vede col «?»,
+  // ma resta trattenuta: chi chiama non la usa per risposte, Multi Answer, log e avvisi
+  void unverifiedToMeIsShownWithoutConfirming ()
+  {
+    ApFilterCore core;
+    auto const c = ctx ("");
+    // mai avuto un elenco (senza rete)
+    auto r = core.onDecode (ft8 ("120000", 900, "IC8TEM VK2ABC R-12", "a2"), c, 1000);
+    QCOMPARE (int (r.action), int (ApResult::Action::Hold));
+    QVERIFY (r.unverified);
+    QCOMPARE (core.waitingCount (), 1);
+    QCOMPARE (core.totals ().waiting, 1);
+    // una passata dopo la ritrova: a schermo una volta sola
+    QVERIFY (core.markSeen (r.id));
+    auto const again = core.onDecode (ft8 ("120000", 900, "IC8TEM VK2ABC R-12", "a3"), c, 2000);
+    QCOMPARE (again.id, r.id);
+    QVERIFY (!core.markSeen (again.id));
+    // mittente non risolto: PSKReporter non lo puo' confermare, ma e' per me
+    QVERIFY (core.onDecode (ft8 ("120000", 1300, "IC8TEM <...> -12", "a2"), c, 1000).unverified);
+    // non per me: resta nascosta, come prima
+    r = core.onDecode (ft8 ("120000", 640, "CQ VK9ZZZ QH70", "a1"), c, 1000);
+    QVERIFY (r.action == ApResult::Action::Hold && !r.unverified);
+    r = core.onDecode (ft8 ("120000", 700, "W1AW VK9ZZZ QH70", "a1"), c, 1000);
+    QVERIFY (r.action == ApResult::Action::Hold && !r.unverified);
+    // in Fox no
+    auto fox = c;
+    fox.showUnverified = false;
+    QVERIFY (!core.onDecode (ft8 ("120000", 1700, "IC8TEM F4MAK JN18", "a2"), fox, 1000).unverified);
+
+    // elenco fallito: non c'e' un elenco fresco
+    core.onPskFailed (3000);
+    QVERIFY (core.onDecode (ft8 ("120015", 2000, "IC8TEM DL1ABC JO62", "a2"), c, 15000).unverified);
+    // elenco fresco, anche parziale, che non lo contiene: nascosta, come prima
+    core.onPskAnswer ({"F4MAK"}, kBand, 20000, 21000, false, 90);
+    r = core.onDecode (ft8 ("120030", 2100, "IC8TEM DL2ABC JO62", "a2"), c, 30000);
+    QVERIFY (r.action == ApResult::Action::Hold && !r.unverified);
+    // elenco vecchio, o di un'altra banda: di nuovo col «?»
+    qint64 const old = 20000 + ApFilterCore::kFreshMs + 1;
+    QVERIFY (core.onDecode (ft8 ("120530", 2200, "IC8TEM DL3ABC JO62", "a2"), c, old).unverified);
+    core.onPskAnswer ({"F4MAK"}, "FT8 7074", old, old);
+    QVERIFY (core.onDecode (ft8 ("120545", 2300, "IC8TEM DL4ABC JO62", "a2"), c, old + 15000).unverified);
+
+    // la conferma arriva dopo: si sa che c'e' la grigia da togliere; mai confermata: dubbia
+    r = core.onDecode (ft8 ("121000", 2400, "IC8TEM DL5ABC JO62", "a2"), c, 600000);
+    QVERIFY (r.unverified && core.markSeen (r.id));
+    auto const out = core.onPskAnswer ({"DL5ABC"}, kBand, 601000, 602000);
+    QCOMPARE (out.size (), 1);
+    QVERIFY (out.first ().seen && out.first ().toMe);
+
+    // le due marche che restano trattenute, e solo quelle
+    QVERIFY (apHeldMark ("[BYP]") && apHeldMark ("[?]") && apHeldMark (apUnverifiedMark ()));
+    for (auto const * m : {"[PSK]", "[BIS]", "[MAN]", "[FID]", "[OFF]", ""}) QVERIFY2 (!apHeldMark (m), m);
+
+    auto const source = [] (char const * name) {
+        QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/") + name};
+        return f.open (QIODevice::ReadOnly) ? f.readAll () : QByteArray {};
+      };
+    auto const window = source ("mainwindow_apfilter.cpp");
+    QVERIFY (window.contains ("c.showUnverified = SpecOp::FOX != m_specOp;"));
+    QVERIFY (window.contains ("if (nbm::apHeldMark (mark))"));
+    // si vede, ma chi ha chiamato check () riceve ancora «trattenuta»
+    auto const service = source ("NbmApBenchmark.cpp");
+    int const shown = service.indexOf ("if ((ctx.bypass || r.unverified) && core_.markSeen (r.id))");
+    QVERIFY (shown > 0);
+    QVERIFY (service.indexOf ("return true;", shown) < service.indexOf ("void ApFilterService::maybeQuery", shown));
+  }
+
+  // le marche nuove sono spiegate nella finestra Benchmark, in tutte le lingue
+  void bypassTextInEveryLanguage_data ()
+  {
+    QTest::addColumn<QByteArray> ("text");
+    QTest::addColumn<QByteArray> ("mark");
+    QTest::newRow ("646") << QByteArray {"With Bypass on, a held decode is shown at once with the mark [BYP]."} << QByteArray {"[BYP]"};
+    QTest::newRow ("938") << QByteArray {"Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert."}
+                          << QByteArray {"[?]"};
+  }
+
   void bypassTextInEveryLanguage ()
   {
-    QByteArray const text {"With Bypass on, a held decode is shown at once with the mark [BYP]."};
+    QFETCH (QByteArray, text);
+    QFETCH (QByteArray, mark);
     QFile window {QStringLiteral (NBM_SOURCE_DIR "/widgets/NbmApBenchmark.cpp")};
     QVERIFY (window.open (QIODevice::ReadOnly) && window.readAll ().contains ("tr (\"" + text + "\")"));
     QDir const dir {QStringLiteral (NBM_SOURCE_DIR "/translations")};
@@ -826,10 +903,11 @@ private slots:
         QVERIFY2 (file.open (QIODevice::ReadOnly), qPrintable (name));
         auto const all = file.readAll ();
         int const at = all.indexOf ("<source>" + text + "</source>", all.indexOf ("<name>nbm::ApBenchmark</name>"));
+        if (at < 0 && name == "wsjtx_en_GB.ts") continue;   // le stringhe nuove li' restano in inglese
         QVERIFY2 (at > 0, qPrintable (name));
         int const from = all.indexOf ("<translation>", at) + 13;
         auto const words = all.mid (from, all.indexOf ("</translation>", from) - from);
-        QVERIFY2 (from - at < 200 && words.contains ("[BYP]") && (words != text || name == "wsjtx_en_GB.ts"), qPrintable (name));
+        QVERIFY2 (from - at < text.size () + 130 && words.contains (mark) && (words != text || name == "wsjtx_en_GB.ts"), qPrintable (name));
       }
   }
 
@@ -1029,6 +1107,26 @@ private slots:
     for (auto o : {ApOutcome::Waiting, ApOutcome::ShownActive, ApOutcome::ConfirmedPsk, ApOutcome::ConfirmedRepeat, ApOutcome::QsoExempt,
                    ApOutcome::Trusted, ApOutcome::Doubtful, ApOutcome::ReleasedByHand})
       QVERIFY2 (apWorthALine (o), qPrintable (apOutcomeName (o)));
+  }
+
+  // voce 895, seguito: coi dB di WSJT-X la soglia di serie non deve trattenere piu' righe del multithread FT8 di prima
+  void defaultThresholdHoldsNoMoreMultithreadLines ()
+  {
+    auto const held = [] (int chosen, int snr, bool mtd) {
+        ApFilterCore core;
+        ApContext ctx;
+        auto d = ft8 (QStringLiteral ("120000"), 1200, QStringLiteral ("CQ K1ABC FN42"), QStringLiteral ("a1"));
+        d.snr = snr;
+        d.mtdFt8 = mtd;
+        ctx.holdBelowSnr = apHoldThreshold (chosen, d);
+        return core.onDecode (d, ctx, 1000).action == ApResult::Action::Hold;
+      };
+    QVERIFY (!held (-22, -23, true));
+    QVERIFY (!held (-22, -25, true));    // il minimo mostrato
+    QVERIFY (held (-22, -23, false));    // FT4, tardive, MSHV: come prima
+    QVERIFY (!held (-22, -22, false));
+    QVERIFY (held (-20, -21, true));     // soglia scelta a mano
+    QVERIFY (held (-24, -25, true));
   }
 
   void sharedCacheIsOne ()

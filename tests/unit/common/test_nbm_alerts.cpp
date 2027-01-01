@@ -3,6 +3,7 @@
 // I casi hanno il numero del controllo incrociato (594.1-594.9)
 #include <QtTest>
 #include "widgets/NbmAlerts.hpp"
+#include "widgets/NbmCqNone.hpp"
 
 using namespace nbm::alerts;
 
@@ -198,6 +199,66 @@ private slots:
     l.clear ("sdr");
     l.raise (sdr (), 3000);
     QCOMPARE (shown (l, 3000), QStringLiteral ("sdr"));
+  }
+
+  // voce 874: piu' avvisi insieme si danno il cambio, e si sa quale si legge
+  void alertsTakeTurns ()
+  {
+    List l;
+    l.raise (cat (), 1000);
+    QCOMPARE (shown (l, 1000), QStringLiteral ("cat"));
+    QCOMPARE (shown (l, 1000 + 5 * kTurnMs), QStringLiteral ("cat"));   // da solo resta
+    QCOMPARE (l.count (1000), 1);
+    qint64 const t = 1000 + 5 * kTurnMs;
+    l.raise (silent (), t + 100);
+    QCOMPARE (shown (l, t + 100), QStringLiteral ("cat"));
+    QCOMPARE (l.position (t + 100), 1);
+    QCOMPARE (l.count (t + 100), 2);
+    QCOMPARE (shown (l, t + kTurnMs - 1), QStringLiteral ("cat"));
+    QCOMPARE (shown (l, t + kTurnMs), QStringLiteral ("silent"));
+    QCOMPARE (l.position (t + kTurnMs), 2);
+    QCOMPARE (l.waiting (t + kTurnMs), QStringList {QStringLiteral ("cat")});
+    l.show (t + 3 * kTurnMs, true);                                     // il mouse e' sopra: fermo
+    QCOMPARE (l.position (t + 3 * kTurnMs), 2);
+    QCOMPARE (shown (l, t + 3 * kTurnMs), QStringLiteral ("cat"));
+    l.raise (silent (), t + 3 * kTurnMs + 100);                         // ripetuto: non ruba il turno
+    QCOMPARE (shown (l, t + 3 * kTurnMs + 100), QStringLiteral ("cat"));
+    QCOMPARE (shown (l, t + 4 * kTurnMs), QStringLiteral ("silent"));
+    l.raise (noAudio (), t + 4 * kTurnMs + 100);                        // nuovo e piu' importante di quello a video: subito
+    QCOMPARE (l.count (t + 4 * kTurnMs + 100), 3);
+    l.clear ("cat");
+    QCOMPARE (shown (l, t + 4 * kTurnMs + 100), QStringLiteral ("audio"));
+  }
+
+  // voce 874: due risposte insieme, si leggono tutte e due
+  void twoRepliesAreBothRead ()
+  {
+    List l;
+    l.raise (cat (), 1000);
+    l.raise (reply ("a"), 2000);
+    QCOMPARE (shown (l, 2000), QStringLiteral ("a"));
+    l.raise (reply ("b"), 5000);
+    QCOMPARE (shown (l, 5000), QStringLiteral ("b"));
+    QCOMPARE (shown (l, 5000 + kFrontMs), QStringLiteral ("a"));
+    QCOMPARE (shown (l, 2000 + 2 * kFrontMs), QStringLiteral ("cat"));
+    QVERIFY (!l.has ("a") && !l.has ("b"));
+  }
+
+  // voce 921: chi mi chiama con «CQ: nessuno»
+  void cqNoneCallers ()
+  {
+    nbm::cqnone::Callers c;
+    qint64 const w = nbm::cqnone::windowMs (15.);
+    c.heard (QStringLiteral ("JG1INC"), 0);
+    c.heard (QStringLiteral ("JA1XYZ"), 1000);
+    c.heard (QStringLiteral ("JG1INC"), 30000);                         // ripete: stesso testo
+    QCOMPARE (c.text (), QStringLiteral ("JG1INC (+1)"));
+    c.expire (31000, w);
+    QCOMPARE (c.text (), QStringLiteral ("JG1INC (+1)"));
+    c.expire (47000, w);
+    QCOMPARE (c.text (), QStringLiteral ("JG1INC"));
+    c.expire (76000, w);
+    QVERIFY (c.empty () && c.text ().isEmpty ());
   }
 
   // a pari importanza si vede l'ultimo: scheda in errore, poi nessun audio

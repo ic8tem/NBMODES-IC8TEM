@@ -6,9 +6,13 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "NbmPowerEvents.hpp"
+#include "NbmHostDialogs.hpp"   // voce 935
+#include "Radio.hpp"
 #include "Audio/NbmIcomLan.hpp"
 #include "Audio/NbmIcomLanAudio.hpp"
 #include "Audio/NbmSdrInput.hpp"
+
+#include <algorithm>
 
 #include <QApplication>
 #include <QAudioDeviceInfo>
@@ -81,6 +85,105 @@ QString MainWindow::nbmAudioStalled (qint64 silentMs)
 #define NBM_POWER_NOTICE "avviso di Windows"
 #endif
 
+// IC8TEM-Claude (1/1, voce 935): le stazioni con un QSO aperto adesso, anche negli slot della Multi Answer e del Fox. A TX del
+// tutto spenta nessuna: un QSO fermo non finisce da solo e il DX resta nella casella anche dopo (voce 803)
+QStringList MainWindow::nbmOpenQsoCalls () const
+{
+  QStringList calls;
+  auto const add = [&calls] (QString const& call) {
+      auto const c = call.trimmed ().toUpper ();
+      if (!c.isEmpty () && !calls.contains (c)) calls << c;
+    };
+  if (m_auto || m_transmitting)
+    {
+      // anche gia' registrato, finche' il mio ultimo messaggio e' in aria
+      if (nbmDxQsoOpen () || (m_transmitting && !m_tune && m_QSOProgress != CALLING)) add (m_hisCall);
+      // seguito: gia' nel log ma con l'RR73 ancora da ripetere (MSK144 e Q65 fino al suo 73, voce 237 ai deboli)
+      if (m_auto && ((m_qsoCompletion && m_qsoCompletion->waiting ()
+                      && m_qsoCompletion->matches (m_hisCall, m_mode, nominalRxBand (), m_TRperiod))
+                     || m_nbmWeakRr73.left > 0)) add (m_hisCall);
+      if (nbmMaServing ())
+        {
+          add (m_nbmMaTarget);
+          for (auto const& sl : m_nbmMaSlots) add (sl.call);
+        }
+      if (SpecOp::FOX == m_specOp) for (auto const& call : m_foxQSOinProgress) add (call);
+    }
+  if (m_nbmTxSwitchPending.active ()) add (m_nbmTxSwitchPending.call);
+  return calls;
+}
+
+// seguito: con «Chiudi a fine QSO» si risponde solo alle stazioni che si aspettano, anche se tornano in coda (Multi Answer: uno
+// slot tolto perche' non si sentiva piu'); una nuova resterebbe a meta'
+bool MainWindow::nbmExitAtEndAllows (QString const& call) const
+{
+  if (!m_nbmExitAtEnd.waiting ()) return true;
+  auto const base = Radio::base_callsign (call);
+  return std::any_of (m_nbmExitAtEndCalls.cbegin (), m_nbmExitAtEndCalls.cend (), [&base] (QString const& asked) {
+      return Radio::base_callsign (asked) == base;
+    });
+}
+
+void MainWindow::nbmExitAtEndArm (bool extract)
+{
+  // se e' finito mentre si rispondeva restano i nomi della domanda: non sono piu' aperti e si chiude fra pochi secondi
+  auto const open = nbmOpenQsoCalls ();
+  if (!open.isEmpty ()) m_nbmExitAtEndCalls = open;
+  m_nbmExitAtEndExtract = extract;
+  m_nbmExitAtEnd.arm (nbm::power::uptimeMs (), m_TRperiod);
+  auto const latest = QDateTime::currentDateTimeUtc ().addMSecs (nbm::closing::ExitAtEnd::capMs (m_TRperiod));
+  LOG_INFO ("Chiusura a fine QSO chiesta: aspetto " << m_nbmExitAtEndCalls.join (", ").toStdString ()
+            << ", al massimo fino alle " << latest.toString ("HH:mm:ss").toStdString () << " UTC");
+  m_nbmExitAtEndWindow = nbm::exitPendingWindow (this, m_nbmExitAtEndCalls, latest.toString ("HH:mm") + QStringLiteral (" UTC"),
+                                                 [this] {nbmExitAtEndDrop ("annullata dall'operatore");});
+  auto * t = new QTimer {m_nbmExitAtEndWindow.data ()};   // finisce con la finestrella
+  connect (t, &QTimer::timeout, this, &MainWindow::nbmExitAtEndTick);
+  t->start (500);
+}
+
+// why nullo: si sta gia' chiudendo
+void MainWindow::nbmExitAtEndDrop (char const * why)
+{
+  if (!m_nbmExitAtEndWindow) return;
+  if (why) LOG_INFO ("Chiusura a fine QSO: non si chiude piu', " << why);
+  m_nbmExitAtEnd.cancel ();
+  auto * const w = m_nbmExitAtEndWindow.data ();
+  m_nbmExitAtEndWindow.clear ();
+  w->hide ();
+  w->deleteLater ();
+}
+
+void MainWindow::nbmExitAtEndTick ()
+{
+  if (!m_nbmExitAtEndWindow) return;
+  using nbm::closing::ExitAtEnd;
+  ExitAtEnd::Now now;
+  // nominativi base: il DX scritto a mano senza «/P» diventa completo quando risponde
+  for (auto const& call : nbmOpenQsoCalls ())
+    for (auto const& asked : m_nbmExitAtEndCalls)
+      now.qsoOpen = now.qsoOpen || Radio::base_callsign (call) == Radio::base_callsign (asked);
+  now.transmitting = m_transmitting || g_iptt == 1 || m_tx_when_ready || ptt0Timer.isActive ();
+  now.enableTx = m_auto || m_tune;
+  now.window = QApplication::activeModalWidget () || QApplication::activePopupWidget ();
+  switch (m_nbmExitAtEnd.step (now, nbm::power::uptimeMs ()))
+    {
+    case ExitAtEnd::Step::Wait: return;
+    case ExitAtEnd::Step::Stop:
+      LOG_INFO ("Chiusura a fine QSO: " << (now.qsoOpen ? "QSO non finito nel tempo massimo" : "QSO finito") << ", fermo la TX");
+      nbmCallArmHalt ();
+      requestTxStop (TxEvidence::TxStopReason::UserHalt);
+      return;
+    case ExitAtEnd::Step::Close: break;
+    }
+  LOG_INFO ("Chiusura a fine QSO: NBMODES si chiude");
+  // come un «Si'» dell'operatore alla domanda di uscita (voci 413 e 584)
+  m_nbmExitConfirmed = true;
+  m_nbmUserExit = true;
+  m_nbmExtractAtClose = m_nbmExitAtEndExtract;
+  nbmExitAtEndDrop (nullptr);
+  close ();
+}
+
 void MainWindow::nbmAnomalySetup ()
 {
   QPointer<MainWindow> self {this};
@@ -96,6 +199,7 @@ void MainWindow::nbmAnomalySetup ()
     });
   auto * t = new QTimer {this};
   connect (t, &QTimer::timeout, this, [this] {
+      nbmAwakeUpdate ();   // voce 934
       // voce 495, generale: decide il tempo dall'avvio del PC (standby compreso); l'ora di Windows, che la voce 476
       // corregge da sola, finisce solo nel registro
       if (m_nbmResume.tick (nbm::power::uptimeMs (), QDateTime::currentMSecsSinceEpoch ()))
@@ -108,6 +212,23 @@ void MainWindow::nbmAnomalySetup ()
   // porte UDP: dopo l'apertura della finestra (il popup non deve stare dietro lo splash). Dopo l'OK delle
   // Impostazioni il file si riscrive (on_actionSettings_triggered), per le copie che partono dopo
   QTimer::singleShot (4000, this, [this] {nbmUdpPortsCheck ();});
+}
+
+// IC8TEM-Claude (1/1, voce 934): si guarda ogni secondo, cosi' vale per ogni strada che accende o spegne il Monitor. In TX il
+// Monitor e' spento ma il PC deve restare sveglio lo stesso
+void MainWindow::nbmAwakeUpdate ()
+{
+  bool const want = m_nbmAwakeHold.want (m_monitoring, m_transmitting || m_tune, m_closing, nbm::power::uptimeMs ());
+  if (want == m_nbmAwake) return;
+  m_nbmAwake = want;
+  bool const done = nbm::power::keepAwake (want);
+#ifdef Q_OS_WIN
+  if (!done) LOG_WARN ("PC sveglio col Monitor acceso: Windows non ha accettato la richiesta");
+  else LOG_INFO ((want ? "Monitor acceso: il PC non si addormenta da solo (lo schermo si')"
+                       : "Monitor spento: il PC puo' di nuovo addormentarsi da solo"));
+#else
+  Q_UNUSED (done);
+#endif
 }
 
 void MainWindow::nbmPcSuspending ()

@@ -43,6 +43,7 @@ set (wsjt_qt_CXXSRCS
   Transceiver/EmulateSplitTransceiver.cpp
   Transceiver/TxInhibitTransceiver.cpp
   Transceiver/TransceiverFactory.cpp
+  Transceiver/NbmPttGuard.cpp
   Transceiver/PollingTransceiver.cpp
   Transceiver/HamlibMode.cpp
   Transceiver/HamlibTransceiver.cpp
@@ -140,7 +141,6 @@ set (wsjt_qt_CXXSRCS
   DecodedGridHistory.cpp
   DecodedMessageReaction.cpp
   PrefixSuffix.cpp
-  CountryNames.cpp
   HelpText.cpp
   FoxGuardBands.cpp
   widgets/NbmToolTipWrap.cpp
@@ -322,6 +322,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmPingDisplay.cpp
   widgets/NbmResources.cpp
   widgets/NbmMshvEngine.cpp
+  widgets/NbmMsOther.cpp   # voce 903
   widgets/NbmWideWatch.cpp
   widgets/NbmWideTabs.cpp   # voce 829: linguette dell'ascolto a banda larga
   widgets/NbmWideFeeds.cpp
@@ -336,6 +337,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmClubLogDxccFetch.cpp
   widgets/NbmDxccOnline.cpp
   widgets/NbmLogWindow.cpp
+  widgets/NbmNotSentWindow.cpp   # voce 941: QSO non inviati
   widgets/NbmLogBatchUpload.cpp
   widgets/NbmLotwAuto.cpp   # voce 797: invio automatico a LoTW
   widgets/NbmFullCopy.cpp   # voce 798: copia completa in un file
@@ -423,8 +425,12 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v655.cpp   # voci 655-658 (CE3SX): Pulisci DX, Tx1 saltato
   widgets/mainwindow_v748.cpp   # voce 748: DX in FT4 mentre si e' in FT8
   widgets/mainwindow_v740.cpp   # voce 740: piu' decodifiche sugli schermi piccoli
+  widgets/mainwindow_v862.cpp   # IC8TEM-Claude (31/12, 1.19): Q65, periodi sommati e fine della Luna
   widgets/mainwindow_v765.cpp   # voce 765: spot FT4 preso in FT8 (o il contrario)
   widgets/mainwindow_v768.cpp   # voce 768: Q65, chi mi chiama con «CQ: nessuno»; prova dei QSO in Q65
+  widgets/mainwindow_v869.cpp   # voce 869: ultimi 10 minuti di audio
+  widgets/mainwindow_v927.cpp   # voce 927: limite alla TX senza operatore
+  widgets/mainwindow_v928.cpp   # voce 928: decoder WSPR guasto, NBMODES resta aperto
   widgets/mainwindow_v843.cpp   # voce 843: Multi Answer, la TX restava spenta dopo un QSO
   widgets/mainwindow_v769.cpp   # voce 769: Q65, a QSO finito si vuotano le caselle del DX
   widgets/mainwindow_v789.cpp   # voce 789: QSO di altri programmi via UDP, uscita ADIF con la somma
@@ -435,8 +441,10 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v820.cpp   # voce 820: MSKMAP chiede una frequenza
   widgets/mainwindow_v805.cpp   # voce 805: i miei QSO nuovi anche nel log dell'altro programma
   widgets/mainwindow_v796.cpp   # voci 796-798: token di Club Log, LoTW automatico, copia completa
+  widgets/mainwindow_v940.cpp   # voce 940: QSO corretto nel log, code di invio e domanda per rimandarlo
   widgets/mainwindow_v770.cpp   # voce 770: Q65, dopo il QSO si torna al CQ (a scelta)
   widgets/mainwindow_v741.cpp   # voce 741: comandi portati nelle viste compatta, 1024 e JTDX
+  widgets/mainwindow_v862_check.cpp   # voci 862-872: prova nelle cinque viste
   widgets/mainwindow_v827.cpp   # voce 827: prova del rimando alle opzioni LoTW accanto ai Filtri
   widgets/mainwindow_v815.cpp   # voce 815: tutti i comandi in tutte le viste
   widgets/mainwindow_v655check.cpp   # voci 655-658: prove senza schermo
@@ -468,6 +476,34 @@ set (wsjtx_CXXSRCS
   widgets/QSYMessageCreator.cpp
   widgets/qsymonitor.cpp
   widgets/MMTTYIF.cpp
+  # IC8TEM-Claude (31/12, voce 709): intestazioni con testi da tradurre. Qui solo perche' lupdate li trovi: senza,
+  # tools/update-translations.py li toglieva dalle traduzioni. Una nuova va aggiunta qui (prova: nbm_translation_headers)
+  Audio/NbmD3xxFind.hpp
+  Audio/NbmIqNeeds.hpp
+  Audio/NbmSdrUsbLib.hpp
+  NbmAddressCheck.hpp
+  Transceiver/IcomSatmodeTransceiver.hpp
+  logbook/NbmDxccStatus.hpp
+  widgets/NbmCallArm.hpp
+  widgets/NbmCallInfoData.hpp
+  widgets/NbmCpuLoad.hpp
+  widgets/NbmDecoderMissing.hpp
+  widgets/NbmFlexDaxLogic.hpp
+  widgets/NbmFt8Light.hpp
+  widgets/NbmHighlightDialog.hpp
+  widgets/NbmIc7300Checkup.hpp
+  widgets/NbmIfTapRow.hpp
+  widgets/NbmImportPending.hpp
+  widgets/NbmIqReceivers.hpp
+  widgets/NbmJtdxFullImport.hpp
+  widgets/NbmMshvFullImport.hpp
+  widgets/NbmNewsRule.hpp
+  widgets/NbmPingDisplay.hpp
+  widgets/NbmQ65Presets.hpp
+  widgets/NbmSafeResult.hpp
+  widgets/NbmStationCheckLogic.hpp
+  widgets/NbmWideModes.hpp
+  widgets/NbmWideUse.hpp
   )
 
 if (WSJT_ENABLE_TESTS)
@@ -580,6 +616,7 @@ set (wsjt_FSRCS
   lib/ft8var/ft8_decode_ranges.f90
   lib/ft8var/ft8_coarse_cache.f90
   lib/ft8var/ft8_coarse_sync.f90
+  lib/ft8var/nbm_ft8_snr.f90
   lib/ft8var/ft8_mtd_residual.f90
   lib/ft8var/ft8var_rc9.f90
   lib/ft8var/ft8_decodevar.f90
@@ -704,6 +741,13 @@ set (wsjt_FSRCS
   lib/freqcal.f90
   lib/ft8/ft8apset.f90
   lib/ft8/ft8b.f90
+  lib/ft8/nbm_ft8_phase.f90
+  lib/ft8/nbm_ft8_clean.f90
+  lib/ft8/nbm_ft8_late_clean.f90
+  lib/ft8/nbm_ft8_phase_pass.f90
+  lib/ft8/nbm_ft8_drift_pass.f90
+  lib/ft8/nbm_ft8_dxlist.f90
+  lib/ft8/nbm_ft8_recent_cq.f90
   lib/ft8/ft8code.f90
   lib/ft8/ft8_downsample.f90
   lib/ft8/ft8sim.f90
@@ -737,7 +781,9 @@ set (wsjt_FSRCS
   lib/ft8/h1.f90
   lib/hash.f90
   lib/hint65.f90
+  lib/nbm_mskap.f90
   lib/nbm_mskmobile.f90
+  lib/nbm_mskunder.f90
   lib/hspec.f90
   lib/nbm_mskavg.f90
   lib/nbm_mskpick.f90
@@ -824,6 +870,7 @@ set (wsjt_FSRCS
   lib/ft8/sync8.f90
   lib/ft8/sync8d.f90
   lib/ft4/sync4d.f90
+  lib/ft4/nbm_ft4_phase.f90
   lib/sync9.f90
   lib/sync9f.f90
   lib/sync9w.f90

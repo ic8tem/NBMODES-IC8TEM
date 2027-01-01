@@ -668,12 +668,18 @@ contains
 
     decoded0=decoded
     fdiff=freq-context_nfqso
-    if(abs(fdiff).lt.3.0) ltry_a8=.false.
-    call nbm_period_note(context_nutc,decoded,freq,dt,nap)
+    if(qual.lt.-90.) then
+       decoded0(37:37)='?'                ! IC8TEM-Claude (31/12, voce 910): riga al limite, non toglie a8 e non va in memoria
+    else
+       if(abs(fdiff).lt.3.0) ltry_a8=.false.
+       call nbm_period_note(context_nutc,decoded,freq,dt,nap)
+    endif
 
     annot='  '
     annotd=' '
-    if(nap.eq.10) then
+    if(nap.eq.20) then
+       annot='a0'                        ! voce 914: DX in QSO, confronto con le sue risposte possibili
+    else if(nap.eq.10) then
        annot=' d'                        ! NBMODES: recuperato col drift
     else if(nap.gt.10 .and. nap.lt.20) then
        ! IC8TEM-Claude (19/12, voce 541): drift trovato con un aiuto a priori, «aN d»: la sigla AP resta visibile

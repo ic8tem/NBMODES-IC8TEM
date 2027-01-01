@@ -171,6 +171,50 @@ private slots:
     QCOMPARE (g.level (), 0);
   }
 
+  // voce 931: decoder al minimo e ancora in ritardo, una volta per sessione
+  void floorLateWarnsOnce ()
+  {
+    qint64 const budget = nbm::decode_budget_ms (15.);
+    nbm::FloorLateWatch w;
+    for (int i = 0; i < 20; ++i) QVERIFY (!w.observe ("FT8", false, 9000, budget));   // c'e' ancora da togliere
+    for (int i = 0; i < 3; ++i) QVERIFY (!w.observe ("FT8", true, 5000, budget));
+    QVERIFY (!w.observe ("FT8", true, 3000, budget));                                  // in tempo: non avvisa adesso
+    QVERIFY (w.observe ("FT8", true, 5000, budget));                                   // 4 delle ultime 6
+    for (int i = 0; i < 20; ++i) QVERIFY (!w.observe ("FT8", true, 9000, budget));     // mai due volte
+    for (int i = 0; i < 20; ++i) QVERIFY (!w.observe ("FT4", true, 9000, 2000));
+  }
+
+  void floorLateIgnoresTheOddSlowOne ()
+  {
+    nbm::FloorLateWatch w;
+    for (int i = 0; i < 60; ++i) QVERIFY (!w.observe ("FT8", true, i % 2 ? 3900 : 4100, 4000));   // meta': 3 su 6
+    // cambio di modo o livello tolto dal minimo: si riparte da capo
+    for (int i = 0; i < 3; ++i) QVERIFY (!w.observe ("FT4", true, 2500, 2000));
+    for (int i = 0; i < 3; ++i) QVERIFY (!w.observe ("FT8", true, 5000, 4000));
+    QVERIFY (!w.observe ("FT8", false, 5000, 4000));
+    for (int i = 0; i < 3; ++i) QVERIFY (!w.observe ("FT8", true, 5000, 4000));
+    for (int i = 0; i < 20; ++i) QVERIFY (!w.observe ("Q65", true, 90000, 8000));                  // il Q65 ha il suo (791)
+    for (int i = 0; i < 20; ++i) QVERIFY (!w.observe ("FT4", true, 2000, 2000));                   // giusto in tempo
+  }
+
+  // col regolatore vero: PC che non ce la fa nemmeno al minimo
+  void floorLateWithTheGovernor ()
+  {
+    nbm::DecodeLoadGovernor g;
+    nbm::FloorLateWatch w;
+    int const maxLevel = nbm::ft8_max_level (3, 3);
+    int warnedAt = -1, floorAt = -1;
+    for (int i = 0; i < 30; ++i)
+      {
+        bool const floor = g.level () >= maxLevel;
+        if (floor && floorAt < 0) floorAt = i;
+        if (w.observe ("FT8", floor, 6000, 4000)) {QCOMPARE (warnedAt, -1); warnedAt = i;}
+        g.observe (6000, 4000, maxLevel, nbm::kThinSteps);
+      }
+    QVERIFY (floorAt > 0);
+    QCOMPARE (warnedAt, floorAt + nbm::FloorLateWatch::kLate - 1);
+  }
+
   void q65Hints ()
   {
     QCOMPARE (nbm::q65_hints (100, 0), int (nbm::Q65HintNone));

@@ -513,6 +513,43 @@ namespace nbm
         }));
     }
 
+    // IC8TEM-Claude (31/12, voce 884, IC8TEM: «prima l'RR73»): slot portati a uno (numero o sblocco) con QSO aperti negli slot.
+    // Prima si passava subito alla risposta in fila e chi aveva gia' mandato R+rapporto restava senza RR73 e fuori dal log.
+    // Vero = gli slot si svuotano ancora, un messaggio per volta: mai due segnali con un solo slot permesso. A frequenza
+    // cambiata no: l'RR73 andrebbe dove l'altro non ascolta
+    inline bool slotsDraining (int allowed, int slotsInUse, quint64 dial, quint64 slotsDial)
+    {
+      return allowed <= 1 && slotsInUse > 0 && dial != 0 && dial == slotsDial;
+    }
+
+    // voce 884: chi aspetta ancora il rapporto lascia lo slot e torna in coda col punto a cui era; restano gli RR73
+    template <class Slot, class Entry>
+    int drainReports (QList<Slot>& slotList, QList<Entry>& queue)
+    {
+      int moved = 0;
+      for (int i = 0; i < slotList.size ();)
+        {
+          auto const& sl = slotList[i];
+          if (sl.state != 0) {++i; continue;}
+          auto e = sl.entry;
+          e.sent = sl.sent;
+          e.rcvd = sl.rcvd;
+          e.rFirst = sl.rFirst;
+          e.tx1 = sl.tx1;
+          e.answered = sl.answered;
+          if (e.grid.isEmpty ()) e.grid = sl.grid;
+          auto const& name = sl.call;
+          if (!name.isEmpty () && std::none_of (queue.cbegin (), queue.cend (), [&name] (Entry const& q) {return q.call == name;}))
+            {
+              e.call = name;
+              queue << e;
+              ++moved;
+            }
+          slotList.removeAt (i);
+        }
+      return moved;
+    }
+
     // «rispondi subito» con gli slot: la stazione va in cima alla coda (e la pulizia dei 16 periodi non la tocca)
     template <class Entry>
     void promoteToTop (QList<Entry>& q, int row, qint64 nowMs)
@@ -868,13 +905,18 @@ namespace nbm
     // meno messaggi che slot, un CQ in coda agli altri sulla frequenza dello slot libero (base + 60 Hz per slot).
     // Uno solo; senza QSO in corso niente (resta il CQ normale). Restituisce true se l'ha aggiunto.
     // Revisione: conta gli slot occupati (usedSlots), non i messaggi: con SMSG due QSO stanno in un messaggio solo.
+    // IC8TEM-Claude (31/12, voce 860, IC8TEM: slot simultanei anche in FT4, coi limiti dell'FT8, spenti di serie): un segnale
+    // FT8 e' largo 50 Hz, uno FT4 83: coi 60 Hz dell'FT8 due FT4 vicini si coprirebbero. A 100 Hz cinque segnali sommati si
+    // leggono tutti (provato col decoder a -14 dB)
+    inline int slotStepHz (QString const& mode) {return mode == QLatin1String ("FT4") ? 100 : 60;}
+
     template <typename PairList>
-    bool addCqFreeSlot (PairList& txMsgs, bool on, int nmax, int usedSlots, QString const& cq, int base)
+    bool addCqFreeSlot (PairList& txMsgs, bool on, int nmax, int usedSlots, QString const& cq, int base, int step = 60)
     {
       if (!on || nmax <= 1 || txMsgs.isEmpty () || usedSlots >= nmax || int (txMsgs.size ()) >= nmax
           || !cq.startsWith (QLatin1String ("CQ ")))
         return false;
-      txMsgs << qMakePair (cq, base + 60 * int (txMsgs.size ()));
+      txMsgs << qMakePair (cq, base + step * int (txMsgs.size ()));
       return true;
     }
 
@@ -882,7 +924,7 @@ namespace nbm
     // passano davanti ai rapporti e con «base + 60 Hz per posto» gli altri messaggi si spostavano a meta' trasmissione).
     // Chi entra adesso prende il primo posto libero.
     template <typename PairList>
-    void keepFrequencies (PairList& txMsgs, PairList const& wave, int base)
+    void keepFrequencies (PairList& txMsgs, PairList const& wave, int base, int step = 60)
     {
       auto const who = [] (QString s) {
           auto const w = s.remove ('<').remove ('>').section (' ', 0, 0);
@@ -901,7 +943,7 @@ namespace nbm
       for (int i : toPlace)
         {
           int hz = base;
-          while (used.contains (hz)) hz += 60;
+          while (used.contains (hz)) hz += step;
           txMsgs[i].second = hz;
           used << hz;
         }

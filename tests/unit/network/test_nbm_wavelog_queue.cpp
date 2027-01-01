@@ -198,6 +198,34 @@ private:
     QCOMPARE (q.pending (), 1);
   }
 
+  // voce 940: QSO corretto nel log mentre aspetta, e mentre e' in viaggio
+  Q_SLOT void correctedWhileWaiting ()
+  {
+    QTemporaryDir dir;
+    auto const file = dir.filePath ("wavelog-in-coda.adi");
+    QString const base {"<call:4>%1 <qso_date:8>20270101 <time_on:6>101500 <band:3>20m <mode:3>FT8"};
+    Conf conf;
+    Nam nam;
+    Cloudlog cl {&conf, &nam};
+    cl.setUploadWarningsShown (false);
+    bool on = false;
+    nbm::wavelog::Queue q {&cl, &conf, [&on] {return on;}, file};
+    q.submit ((base.arg ("IK1A") + " <eor>").toUtf8 ());
+    auto const one = [&base] (char const * from, char const * to) {return nbm::qsofix::fixes ({qMakePair (base.arg (from), base.arg (to))});};
+    QVERIFY (q.correct (one ("IK9Z", "IK9Y")).isEmpty ());
+    QCOMPARE (q.correct (one ("IK1A", "IK1B")).size (), 1);
+    QCOMPARE (nbm::wavelog::loadQueue (file), QStringList {base.arg ("IK1B").replace ("call", "CALL") + " <eor>"});
+    on = true;
+    nam.next << Resp {200, R"({"status":"failed","reason":"bad"})", QNetworkReply::NoError};
+    nam.next << Resp {201, R"({"status":"created"})", QNetworkReply::NoError};
+    q.pump ();
+    QVERIFY (q.correct (one ("IK1B", "IK1C")).isEmpty ());   // gia' partito
+    QTRY_COMPARE_WITH_TIMEOUT (q.pending (), 0, 3000);             // rifiutato quello vecchio, mandato quello giusto
+    QCOMPARE (nam.payloads.size (), 2);
+    QVERIFY (nam.payloads.at (0).contains ("IK1B"));
+    QVERIFY (nam.payloads.at (1).contains ("IK1C"));
+  }
+
   // IC8TEM-Claude (22/12, voce 604, IK0LYL su Mac): all'avvio il portachiavi si apre solo se Wavelog ha un indirizzo; se
   // manca si apre con le Impostazioni, una volta sola
   Q_SLOT void keychainAtStartOnlyWithAnAddress ()

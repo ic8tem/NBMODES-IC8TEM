@@ -130,7 +130,6 @@ void MainWindow::nbmCpuLoadSetup ()
   // NB-smart: agganciato alla casella della linguetta QO-100 (Configuration::impl::nbm_cpu_load_bind_own)
 
   // decoder
-  action ("sens", QStringLiteral ("nbmActSensitive"));
   action ("rc9", QStringLiteral ("nbmActRc9"));
   group ("depth", {QStringLiteral ("actionQuickDecode"), QStringLiteral ("actionMediumDecode"), QStringLiteral ("actionDeepestDecode")});
   group ("ft8_cycles", {QStringLiteral ("actionDecFT8cycles1"), QStringLiteral ("actionDecFT8cycles2"), QStringLiteral ("actionDecFT8cycles3")});

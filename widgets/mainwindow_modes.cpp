@@ -70,7 +70,10 @@ bool MainWindow::configureMode (QString const& mode)
   auto const oldFamily = nbmModeFamily (m_mode);
   auto const newFamily = nbmModeFamily (mode);
   if (!m_mode.isEmpty () && oldFamily != newFamily) nbmSaveFamilyWindows (oldFamily);
+  bool const txAllowed = !nbm::decrestart::txBlocked (m_nbmDecoderDown, m_mode);
   bool const ok = configureModeSetup (mode);
+  // IC8TEM-Claude (1/1/2027, voce 929): decoder fermo, in MSK144 si trasmette ma nel modo nuovo si chiamerebbe alla cieca
+  if (ok && txAllowed && nbm::decrestart::txBlocked (m_nbmDecoderDown, m_mode)) nbmMessageStopTx (tr ("Decoder Error"));
   if (ok && oldFamily != newFamily)
     QTimer::singleShot (0, this, [this, newFamily] {nbmRestoreFamilyWindows (newFamily);});
   // IC8TEM-Claude (8/12, O9): disposizione MSHV, display MS o waterfall nella finestra secondo il modo nuovo

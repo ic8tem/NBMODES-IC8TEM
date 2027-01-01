@@ -183,11 +183,6 @@ namespace nbm
       return block_ ? holder (block_->word.load (), nowTicks (), &Shared::alive) : 0;
     }
 
-    qint32 Shared::holderAgeTicks () const
-    {
-      return block_ ? ageOf (block_->word.load (), nowTicks ()) : 0;
-    }
-
     QString Shared::holderName () const
     {
       auto const pid = holderPid ();

@@ -1,6 +1,8 @@
 #include "NbmAddressedToMe.hpp"
 #include "NbmHashGuess.hpp"   // voce 799
+#include "NbmRowConfidence.hpp"   // voce 920
 #include "displaytext.h"
+#include "NbmContrast.hpp"
 #include "NbmSmallMore.hpp"
 #include "NbmJtdxLine.hpp"
 #include "NbmJtdxHighlight.hpp"
@@ -19,8 +21,6 @@
 #include <cmath>
 
 #include <QAudio>
-#include <QAudioOutput>
-#include <QSound>
 #include <QDir>
 #include <QCoreApplication>
 #include <QApplication>
@@ -57,6 +57,7 @@
 #include "models/DecodeHighlightingModel.hpp"
 #include "logbook/logbook.h"
 #include "Logger.hpp"
+#include "widgets/nbm_dual_listen.hpp"   // voce 771: segno «[S]»
 #include "widgets/NbmLineTime.hpp"   // IC8TEM-Claude (17/12, voce 457, R3-8): fine della ricerca dei segni
 #include "widgets/NbmFullProfiles.hpp"      // IC8TEM-Claude (22/12, voce 650): righe del profilo di prima
 #include "widgets/NbmJtdxLineOptions.hpp"   // IC8TEM-Claude (17/12, voce 465): TX interrotte, prefisso accanto al paese
@@ -64,19 +65,6 @@
 #include "qt_helpers.hpp"
 #include "moc_displaytext.cpp"
 
-bool play_CQ = false;
-bool play_MyCall = false;
-bool play_DXCC = false;
-bool play_DXCCOB = false;
-bool play_Grid = false;
-bool play_GridOB = false;
-bool play_Continent = false;
-bool play_ContinentOB = false;
-bool play_CQZ = false;
-bool play_CQZOB = false;
-bool play_ITUZ = false;
-bool play_ITUZOB = false;
-bool muted = false;
 
 namespace
 {
@@ -834,6 +822,28 @@ DisplayText::NbmRowFit DisplayText::nbmRowFit (QTextBlock const& b) const
   return f;
 }
 
+// IC8TEM-Claude (31/12, voce 920): la sicurezza della riga, in parole; vuoto se non e' una decodifica FT8 o FT4
+static QString nbmConfidenceText (QString const& row)
+{
+  switch (nbm::rowconf::of (row).why)
+    {
+    case nbm::rowconf::Why::Clean:
+      return DisplayText::tr ("Confidence: sure. Read in full by the main decoder, with no help.");
+    case nbm::rowconf::Why::Late:
+      return DisplayText::tr ("Confidence: good. Read in full, but only by the late phase (L).");
+    case nbm::rowconf::Why::Priori:
+      return DisplayText::tr ("Confidence: good. Read with the help of what was already known (a1, a2…).");
+    case nbm::rowconf::Why::PrioriLate:
+      return DisplayText::tr ("Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).");
+    case nbm::rowconf::Why::Question:
+      return DisplayText::tr ("Confidence: at the limit (?). It may be wrong: check it before answering.");
+    case nbm::rowconf::Why::Warning:
+      return DisplayText::tr ("Confidence: at the limit (⚠). It may be wrong: check it before answering.");
+    default:
+      return {};
+    }
+}
+
 bool DisplayText::viewportEvent (QEvent * e)
 {
   if (e->type () == QEvent::ToolTip)
@@ -866,6 +876,7 @@ bool DisplayText::viewportEvent (QEvent * e)
                           "click. If the station is heard again with the same locator, the mark goes away.");
             }
         }
+      QString const sure = nbmConfidenceText (b.text ());   // voce 920
       // IC8TEM-Claude (28/12, voce 799, idea vista in Signal DX di K9CJS): sopra un mittente «<...>» il fumetto dice chi c'e' forse
       // dietro (NbmHashGuess.hpp). Solo testo del fumetto: riga, DX Call, messaggi e log non cambiano
       int const hashAt = nbm::hashguess::senderPosition (b.text ());
@@ -889,7 +900,7 @@ bool DisplayText::viewportEvent (QEvent * e)
                 ? tr ("<...> is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.")
                 : tr ("<...> may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.")
                     .arg (g.call).arg (g.hz).arg (QTime {0, 0}.addSecs (g.secs).toString (QStringLiteral ("HH:mm:ss")));
-              QToolTip::showText (he->globalPos (), "<qt>" + text.toHtmlEscaped () + "</qt>", viewport (), area);
+              QToolTip::showText (he->globalPos (), "<qt>" + text.toHtmlEscaped () + "<br>" + sure.toHtmlEscaped () + "</qt>", viewport (), area);
               return true;
             }
         }
@@ -897,6 +908,7 @@ bool DisplayText::viewportEvent (QEvent * e)
       // fuori dal taglio)
       if (m_nbmElide && nbmRowFit (b).elided)
         {
+          if (warn.isEmpty ()) warn = sure;   // voce 920
           QToolTip::showText (he->globalPos (), warn.isEmpty () ? b.text ().simplified ()
                               : "<qt><nobr>" + b.text ().simplified ().toHtmlEscaped () + "</nobr><br><br>" + warn.toHtmlEscaped () + "</qt>", viewport ());
           return true;
@@ -911,6 +923,20 @@ bool DisplayText::viewportEvent (QEvent * e)
             {
               // <qt>: testo ricco, cosi' il fumetto va a capo invece di essere una riga lunghissima
               QToolTip::showText (he->globalPos (), "<qt>" + warn.toHtmlEscaped () + "</qt>", viewport (), area);
+              return true;
+            }
+        }
+      // voce 920: su tutte le altre righe FT8 e FT4, solo sopra il testo
+      if (!sure.isEmpty ())
+        {
+          QTextCursor c {b};
+          QRect const first = cursorRect (c);
+          c.movePosition (QTextCursor::EndOfBlock);
+          QRect const last = cursorRect (c);
+          QRect const area {QPoint {0, first.top ()}, QPoint {last.top () > first.top () ? viewport ()->width () : last.right () + 4, last.bottom ()}};
+          if (area.contains (he->pos ()))
+            {
+              QToolTip::showText (he->globalPos (), sure, viewport (), area);
               return true;
             }
         }
@@ -1153,6 +1179,13 @@ bool DisplayText::nbmUpgradeSourceMark (QString const& hms, QString const& msg)
 bool DisplayText::nbmAppendLineMark (QString const& hms, QString const& msg, QString const& mark)
 {
   if (hms.trimmed ().isEmpty () || msg.trimmed ().isEmpty () || mark.isEmpty ()) return false;
+  auto const rows = nbm::dual::shownRows (msg);
+  if (rows.size () > 1)   // voce 771: riga doppia di una DXpedition, il segno su tutti e due i righi
+    {
+      bool any = false;
+      for (auto const& row : rows) any = nbmAppendLineMark (hms, row, mark) || any;
+      return any;
+    }
   auto const tag = QStringLiteral ("[") + mark + QStringLiteral ("]");
   auto const tryBlock = [&] (QTextBlock const& b) {
       auto const t = b.text ();
@@ -1172,6 +1205,32 @@ bool DisplayText::nbmAppendLineMark (QString const& hms, QString const& msg, QSt
       if (nbm::linetime::olderThan (b.text (), hms, 60)) return false;   // 60 s: righe tardive fuori ordine
     }
   return false;
+}
+
+bool DisplayText::nbmUpgradeSdrMark (QString const& hms, QString const& msg, QString const& mark)
+{
+  if (hms.trimmed ().isEmpty () || msg.trimmed ().isEmpty () || mark.isEmpty ()) return false;
+  auto const rows = nbm::dual::shownRows (msg);
+  bool any = false;   // tutti i righi, non solo il primo: piu' ping MSK144 dello stesso messaggio, righe doppie
+  int n = 0;
+  for (auto b = document ()->lastBlock (); b.isValid () && n < 300; b = b.previous (), ++n)
+    {
+      auto const t = b.text ();
+      int const nb = t.indexOf (QChar::Nbsp);   // il segno sta dopo lo spazio fisso, mai nel messaggio
+      int const at = nb >= 0 ? t.indexOf (nbm::dual::sdrMark (), nb) : -1;
+      if (at >= 0 && t.startsWith (hms)
+          && std::any_of (rows.begin (), rows.end (), [&t] (QString const& row) {return t.contains (row);}))
+        {
+          QTextCursor c {b};
+          c.setPosition (b.position () + at + 1);
+          c.setPosition (b.position () + at + 2, QTextCursor::KeepAnchor);   // la «S» fra le parentesi
+          c.insertText (mark);
+          m_nbmCallsMe.retext (t.trimmed (), b.text ().trimmed ());
+          any = true;
+        }
+      if (nbm::linetime::olderThan (t, hms, 60)) break;
+    }
+  return any;
 }
 
 void DisplayText::captureClick (QMouseEvent const * event)
@@ -1469,6 +1528,10 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
       format.setFontItalic (true);
       format.setFontCapitalization (QFont::AllUppercase);
     }
+  // IC8TEM-Claude (31/12, voce 864): coi temi ad alto contrasto i colori delle righe restano quelli dell'operatore, ma il testo che
+  // non arriva a 4,5 sul suo fondo diventa nero o bianco (grigio degli altri messaggi, rosso scuro sul nero...)
+  bool const contrast = nbm::workedStyle ().contrast;
+  if (contrast && fg.isValid ()) fg = nbm::readableText (fg, bg.isValid () ? bg : palette ().base ().color ());
   if (fg.isValid ())
     {
       format.setForeground (fg);
@@ -1585,7 +1648,8 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
         }
       // IC8TEM-Claude (23/12, voce 722): dopo il segno non c'e' lo sfondo della riga, ma il testo aveva ancora il colore scelto
       // per quello sfondo. Col tema Notte, nelle righe rosse «mi chiama», il paese era nero su blu scuro
-      if (nbmRowUpToMarker && fg.isValid () && qAbs (luma (fg) - luma (palette ().base ().color ())) < 0.25)
+      if (nbmRowUpToMarker && fg.isValid () && (qAbs (luma (fg) - luma (palette ().base ().color ())) < 0.25
+                                               || (contrast && nbm::contrastRatio (fg, palette ().base ().color ()) < 4.5)))
         {
           int const from = m_nbmMarkerAt + (m_nbmMarkerBg.isValid () ? 1 : 0);
           if (from < block.length () - 1)
@@ -1606,7 +1670,8 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
           dc.setPosition (block.position () + m_nbmMarkerAt + 1);
           dc.setPosition (block.position () + m_nbmShowDxEnd, QTextCursor::KeepAnchor);
           QTextCharFormat df;
-          df.setForeground (nbm::workedStyle ().myCallColor);
+          auto const& mine = nbm::workedStyle ().myCallColor;
+          df.setForeground (contrast ? nbm::readableText (mine, bg.isValid () && !nbmRowUpToMarker ? bg : palette ().base ().color ()) : mine);
           dc.mergeCharFormat (df);
         }
       if (nbmRowUpToMarker && m_nbmMarkerAt < block.length ())
@@ -1749,17 +1814,6 @@ void DisplayText::nbmPeriodView ()
     document ()->setMaximumBlockCount (s_nbmMaxLines - 200);
     document ()->setMaximumBlockCount (s_nbmMaxLines);
   }
-  alertsTimer.stop ();
-  disconnect (&alertsTimer, &QTimer::timeout, this, &DisplayText::AudioAlerts);
-  if (m_config->alert_Enabled() && (m_config->alert_MyCall() || m_config->alert_DXCC() || m_config->alert_DXCCOB() ||
-      m_config->alert_Grid() || m_config->alert_GridOB() || m_config->alert_Continent() || m_config->alert_ContinentOB() ||
-      m_config->alert_CQZ() || m_config->alert_CQZOB() || m_config->alert_ITUZ() || m_config->alert_ITUZOB() ||
-      m_config->alert_CQ())) {
-      connect (&alertsTimer, &QTimer::timeout, this, &DisplayText::AudioAlerts);
-      alertsTimer.setSingleShot (true);
-      alertsTimer.start (1000);
-  }
-
   extend_vertical_scrollbar (verticalScrollBar ()->minimum (), verticalScrollBar ()->maximum ());
   if (high_volume_ && m_config && m_config->decodes_from_top () && !vertical_scroll_connection_)
     {
@@ -1801,19 +1855,6 @@ QString DisplayText::appendWorkedB4 (QString message, DecodeClassification const
   if (classification.workedOnBand && classification.workedOnBand->call) m_points = 0;
   message = message.trimmed ();
   auto const& types = classification.highlights;
-  auto alert = [&] (Highlight type, bool enabled, bool& pending) {
-    if (!muted && enabled && std::find (types.begin (), types.end (), type) != types.end ()) pending = true;
-  };
-  alert (Highlight::DXCC, m_config->alert_DXCC (), play_DXCC);
-  alert (Highlight::DXCCBand, m_config->alert_DXCCOB (), play_DXCCOB);
-  alert (Highlight::Grid, m_config->alert_Grid (), play_Grid);
-  alert (Highlight::GridBand, m_config->alert_GridOB (), play_GridOB);
-  alert (Highlight::Continent, m_config->alert_Continent (), play_Continent);
-  alert (Highlight::ContinentBand, m_config->alert_ContinentOB (), play_ContinentOB);
-  alert (Highlight::CQZone, m_config->alert_CQZ (), play_CQZ);
-  alert (Highlight::CQZoneBand, m_config->alert_CQZOB (), play_CQZOB);
-  alert (Highlight::ITUZone, m_config->alert_ITUZ (), play_ITUZ);
-  alert (Highlight::ITUZoneBand, m_config->alert_ITUZOB (), play_ITUZOB);
   auto top_highlight = set_colours (m_config, bg, fg, types);
 
   switch (top_highlight)
@@ -1892,12 +1933,14 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
                                      bool displayDXCCEntity, LogBook const& logBook,
                                      QString const& currentBand, bool ppfx, bool bCQonly,
                                      bool haveFSpread, float fSpread, bool bDisplayPoints,
-                                     int points, QString distance, bool alertsMuted,
+                                     int points, QString distance, bool /*alertsMuted: niente avvisi sonori*/,
                                      DecodeClassification const * classification)
 {
   bool nbmGreyRow = false;   // voce 441: riga grigia (dubbia N2/N5/MS, CQ non per me): l'evidenza non la ricolora
   bool nbmDoubtRow = false;   // voce 794: solo le dubbie (N2/N5/MS/a priori non confermate), non i CQ per altri
   bool const nbmHeld = m_nbmHeldId != 0;   // voce 646: a priori non confermata, si vede solo per il Bypass
+  // voce 938: per me ma senza un elenco PSKReporter fresco: grigia col «?», mai rossa ne' nella striscia «chi mi chiama»
+  bool const nbmUnverified = nbmHeld && decodedText.string ().trimmed ().endsWith (QLatin1String ("[?]"));
   nbm::colourBand () = logBook.alert_band (currentBand);   // C5; IC8TEM-Claude (5/12, V9): banda di salita col crossband
   auto const ownClassification = classification ? DecodeClassification {}
     : classifyDecode (decodedText, mode, currentBand, logBook, &m_config->lotw_users ());
@@ -1906,7 +1949,6 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   m_points=points;
   m_bDisplayPoints=bDisplayPoints;
   m_bPrincipalPrefix=ppfx;
-  muted=alertsMuted;
   QColor bg;
   QColor fg;
   bool CQcall = false;
@@ -1924,11 +1966,6 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     nbm::n2Seen (facts.sender, n2Period, n2Now, mode + ' ' + currentBand);
   auto const messageWords = decodedText.messageWords ();
   auto is_73 = messageWords.filter (message_73_regexp).size();
-  if (decodedText.string ().contains (" CQ ")) {
-    if (m_config->alert_CQ()) {
-      if (!muted) play_CQ = true;
-    }
-  }
   if (nbm::listen::keptByCqOnly (decodedText.string (), messageWords, m_config->highlight_73 ()))
     {
       CQcall = true;
@@ -1939,7 +1976,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         {
           // IC8TEM-Claude (9/12, voce 8): con «solo CQ» la riga a me non si scrive, ma chi mi chiama resta in vista
           // nella striscia in cima
-          if (myCall.size () && high_volume_)
+          if (myCall.size () && high_volume_ && !nbmUnverified)
             {
               auto const tw = decodedText.string ().mid (mode == "FT8" || mode == "FT4" || mode == "MSK144" ? 24 : 22)
                 .split (' ', SkipEmptyParts);
@@ -2026,10 +2063,15 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     }
   // IC8TEM-Claude (22/12, voce 646, revisione): la marca delle a priori mostrate dopo ([PSK], [BIS], [BYP]...) va accanto al paese.
   // In fondo al messaggio finiva alla colonna 65, fuori dai 60 caratteri di serie del pannello
-  static QRegularExpression const nbmApMarkRe {R"(\s+(\[(?:PSK|BIS|MAN|FID|OFF|BYP)\])$)"};
+  static QRegularExpression const nbmApMarkRe {R"(\s+(\[(?:PSK|BIS|MAN|FID|OFF|BYP|\?)\])$)"};
   auto const nbmApMarkAt = nbmApMarkRe.match (message);
   auto const nbmApMark = nbmApMarkAt.captured (1);
   if (!nbmApMark.isEmpty ()) message = message.left (nbmApMarkAt.capturedStart ());
+  // IC8TEM-Claude (31/12, voce 771): «[S]» del doppio ascolto, anche lui accanto al paese e dopo lo spazio fisso. A parte dalle
+  // marche a priori: quelle non tolgono la riga gia' scritta, una riga dell'SDR si comporta come prima
+  bool const nbmSdrOnly = message.endsWith (QLatin1Char (' ') + nbm::dual::sdrMark ());
+  if (nbmSdrOnly) message = nbm::dual::withoutSdrMark (message).trimmed ();
+  auto const nbmRowMark = nbmSdrOnly ? nbm::dual::sdrMark () : nbmApMark;
   auto ap_pos = message.lastIndexOf (ap_regexp);
   // IC8TEM-Claude (6/12): «a7 (L)»: la ricerca dal fondo trova solo «(L)»; se prima c'e' la sigla AP la si prende insieme
   if (ap_pos > 0 && (message.mid (ap_pos).trimmed () == QLatin1String ("(L)") || message.mid (ap_pos).trimmed () == QLatin1String ("(N)")
@@ -2056,7 +2098,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         }
       message = message.left (ap_pos).trimmed ();
     }
-  if (!nbmApMark.isEmpty ()) extra += nbmApMark + QChar {' '};
+  if (!nbmRowMark.isEmpty ()) extra += nbmRowMark + QChar {' '};
   // IC8TEM-Claude (25/12, voce 787, IC8TEM: «per il DT potremmo non mettere avviso. al massimo possiamo scrivere EME? se il
   // DT è lungo»): Q65 e JT65 con «Decode after EME delay», ritardo della Luna (~2,5 s): «EME». Con gli altri DT niente
   if (nbm::emedt::moonDelay (nbm::emedt::active (mode, m_config->enable_VHF_features (), m_config->decode_at_52s ()), decodedText.dt ())
@@ -2113,7 +2155,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
 
   // NBMODES-IC8TEM (stile JTDX): ogni riga prende un colore, qualunque sia il messaggio
   // (CQ, rapporti, RRR, 73). Novita' -> sfondo della novita' (priorita' scelte in Impostazioni ›
-  // Colori) e grassetto; nessuna novita' -> "gia' lavorato" (verde e barrato, modificabile).
+  // Colori) e grassetto; nessuna novita' -> "gia' lavorato" (verde, modificabile). Il barrato si decide piu' sotto (voce 924).
   // revisione C13: chi chiama me e le righe Tx tornano al colore di prima (lo schema classico non da'
   // il colore del testo a MyCall/Tx: restava il grigio «altro messaggio standard» sullo sfondo rosso)
   bool nbmOtherStdFg {false};
@@ -2147,9 +2189,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           }
         else
           {
-            if (style.background) bg = style.color;
-            m_nbmStrike = style.strike;
-            m_nbmUnderline = style.underline;
+            if (style.background) bg = style.color;   // barrato e sottolineato: piu' sotto, per tutte le righe (voce 924)
           }
         // C7: decodifica incerta (AP con "?"): testo grigio, il resto resta com'e'
         if (std::find (facts.highlights.begin (), facts.highlights.end (), Highlight::Uncertain) != facts.highlights.end ())
@@ -2162,18 +2202,13 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     // IC8TEM-Claude (23/12, voce 755, IK0NHT: «la barratura delle decodifiche di stazioni non avviene più»): con «colora
     // ogni riga» spento (di serie dal 1/12 alla 1.17.0) le scelte di «Già lavorato» (barrato, sottolineato, sfondo) non facevano
     // niente, neanche accese. Valgono sulle righe CQ e 73, come i colori, e solo col nominativo a log su questa banda:
-    // «nessuna novità» non basta, perché «nuovo nominativo» di serie è spento e si barrava chi non è mai stato lavorato
+    // «nessuna novità» non basta, perché «nuovo nominativo» di serie è spento e si barrava chi non è mai stato lavorato. Dalla voce 924 qui resta solo lo sfondo
     else if (!style.everyLine && nbmCq73Line)
       {
         bool const news = std::any_of (facts.highlights.begin (), facts.highlights.end (), [] (Highlight t) {
             return t != Highlight::CQ && t != Highlight::LotW && t != Highlight::Uncertain;
           });
-        if (displayDXCCEntity && !news && facts.workedOnBand && facts.workedOnBand->call)
-          {
-            if (style.background) bg = style.color;
-            m_nbmStrike = style.strike;
-            m_nbmUnderline = style.underline;
-          }
+        if (displayDXCCEntity && !news && facts.workedOnBand && facts.workedOnBand->call && style.background) bg = style.color;
       }
     // IC8TEM-Claude (8/12, IC8TEM: «manca la visualizzazione dei colori», poi «bisogna colorare tutto il rigo»):
     // anche senza «colora ogni riga» le novita' delle righe non CQ/73 (rapporti, RR73...) colorano lo sfondo
@@ -2221,7 +2256,6 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
             highlight_types types {Highlight::MyCall};
             if (nbmOtherStdFg && fg == nbm::workedStyle ().otherStd) fg = nbmFgBeforeOther;
             set_colours (m_config, &bg, &fg, types);
-            m_nbmStrike = m_nbmUnderline = false;   // NBMODES: chi chiama me non e' mai barrato
             m_nbmBold = true;                       // rosso grassetto come in JTDX
             nbmMyCallLine = true;
             {
@@ -2239,12 +2273,10 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
                   && Radio::base_callsign (facts.sender) == Radio::base_callsign (dx);
                 nbmMark |= partner ? 16 : 8;
               }
-            if (m_config->alert_MyCall()) play_MyCall = true;
           } else {
             highlight_types types {Highlight::Tx};
             if (nbmOtherStdFg && fg == nbm::workedStyle ().otherStd) fg = nbmFgBeforeOther;
             set_colours (m_config, &bg, &fg, types);
-            m_nbmStrike = m_nbmUnderline = false;
             nbmTxLine = true;
           }
         }
@@ -2302,6 +2334,12 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ") : QString {QChar::Nbsp} + ' ') + ms.text;
       if (ms.doubtful || nbmHeld)
         {
+          if (nbmUnverified)   // voce 938
+            {
+              nbmMyCallLine = false;
+              nbmCallsMePartner = false;
+              nbmMark &= ~(8 | 16);
+            }
           nbmDoubtRow = true;
           fg = QColor {0x9a, 0x9a, 0x9a};
           bg = QColor {};
@@ -2368,19 +2406,6 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       }
   }
 
-  // initialize audible alerts for MSK144 (still experimental)
-  if(mode=="MSK144") {
-    if ((m_config->alert_Enabled()) && ((m_config->alert_DXCC()) || (m_config->alert_DXCCOB()) || (m_config->alert_Grid()) ||
-        (m_config->alert_GridOB()) || (m_config->alert_Continent()) || (m_config->alert_ContinentOB()) || (m_config->alert_CQZ()) ||
-        (m_config->alert_CQZOB()) || (m_config->alert_ITUZ()) || (m_config->alert_ITUZOB()) || (m_config->alert_CQ()))) {
-      alertsTimer.stop ();
-      disconnect (&alertsTimer, &QTimer::timeout, this, &DisplayText::AudioAlerts);
-      connect (&alertsTimer, &QTimer::timeout, this, &DisplayText::AudioAlerts);
-      alertsTimer.setSingleShot (true);
-      alertsTimer.start (1000);
-    }
-  }
-
   // Caccia W&P+ (bozzetto approvato 30/11): ▶ n per chi e' nella coda di priorita', 📶 per chi mi riceve
   {
     auto const& st = nbm::workedStyle ();
@@ -2401,7 +2426,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   if ((mode == "FT8" || mode == "FT4") && !nbmHeld)
     {
       auto const raw = decodedText.string ();
-      auto const line = raw.left (raw.indexOf (QChar::Nbsp) < 0 ? raw.size () : raw.indexOf (QChar::Nbsp));
+      auto const line = nbm::dual::withoutSdrMark (raw.left (raw.indexOf (QChar::Nbsp) < 0 ? raw.size () : raw.indexOf (QChar::Nbsp)));
       nbm::N2Verdict n2;
       bool n2On = false;
       {
@@ -2481,6 +2506,12 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       if (nbmHasOther && nbmApMark.isEmpty ())
         {
           auto c = it->at;
+          // voce 771: lo stesso messaggio riletto nel periodo (un altro ping): il segno «[S+R]» gia' messo non si perde
+          static QRegularExpression const bothRe {R"(\[S\+R[^\]]*\])"};
+          auto const both = bothRe.match (c.block ().text ()).captured (0);
+          auto const sameText = decodedText.message0 ().trimmed ();
+          if (!both.isEmpty () && !sameText.isEmpty () && c.block ().text ().contains (sameText))
+            message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ") : QString {QChar::Nbsp} + ' ') + both;
           auto const above = nbmSaveMarks (c.block ().previous ());
           c.movePosition (QTextCursor::StartOfBlock);
           c.movePosition (QTextCursor::EndOfBlock, QTextCursor::KeepAnchor);
@@ -2522,7 +2553,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   // «altri messaggi standard») tutte le ricevute; le righe senza colore restano come sono
   {
     auto const& is = nbm::workedStyle ();
-    if (is.inverse && !nbmTxLine && (nbmCq73Line || nbmMyCallLine || is.everyLine) && (fg.isValid () || bg.isValid ()))
+    if (is.inverse && !nbmTxLine && !nbmUnverified && (nbmCq73Line || nbmMyCallLine || is.everyLine) && (fg.isValid () || bg.isValid ()))
       {
         QColor const nbg = fg.isValid () ? fg : palette ().text ().color ();
         QColor const nfg = bg.isValid () ? bg : palette ().base ().color ();
@@ -2538,9 +2569,19 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     {
       bg = QColor {0xff, 0x66, 0x66};
       fg = QColor {Qt::black};
-      m_nbmStrike = m_nbmUnderline = false;
     }
   m_nbmToMeRow = nbmMyCallLine;
+  // IC8TEM-Claude (31/12, voce 924, IZ8EDJ, FT8 in 15 m, 14:03:30-14:04:00 UTC: «EA5CMP TT1GD RR73» barrata, «EA5CMP TT1GD -03»
+  // no; IC8TEM: «devono avere sempre il barrato: anche se il messaggio non è un cq o un 73»): mittente a log su questa banda
+  // (e modo, se scelto) = barrato o sottolineato in ogni messaggio, anche con una novita', anche se chiama me, con «Colore su
+  // tutte le righe» acceso o spento. Prima il ramo «ogni riga» lo metteva, ma lo stile JTDX piu' sotto lo toglieva alle
+  // righe che non sono CQ o 73. Si decide solo qui. Le mie righe TX mai. Senza banda nota vale il log intero, come prima
+  {
+    auto const& logged = facts.workedOnBand ? facts.workedOnBand : facts.worked;
+    bool const mark = displayDXCCEntity && !nbmTxLine && logged && logged->call;
+    m_nbmStrike = mark && nbm::workedStyle ().strike;
+    m_nbmUnderline = mark && nbm::workedStyle ().underline;
+  }
   // IC8TEM-Claude (28/12, voce 794, IK4ICZ: «i nominativi ricercati a parte il cambio colore della stringa è possibile farli
   // visualizzare in grassetto»): la riga di un Ricercato e' in grassetto qualunque sia il messaggio; si decide qui e si
   // applica subito prima di scrivere, perche' lo stile JTDX toglie il grassetto alle righe che non sono CQ o 73
@@ -2615,7 +2656,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
             if (nbmJtdxStyle) m_nbmCompact = nbm::jtdxLine::compactHeader (&row);
             return row;
           };
-        insertText (compactRow (prefix + m.captured (2) + ' ' + fox + " RR73" + (nbmApMark.isEmpty () ? QString {} : QString {QChar::Nbsp} + ' ' + nbmApMark)),
+        insertText (compactRow (prefix + m.captured (2) + ' ' + fox + " RR73" + (nbmRowMark.isEmpty () ? QString {} : QString {QChar::Nbsp} + ' ' + nbmRowMark)),
                     bg, fg, decodedText.call (), dxCall);   // voce 646, revisione: la marca su tutti e due i righi
         m_nbmPskUnderline = keepPsk;
         m_nbmStrike = keepStrike;
@@ -2664,8 +2705,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           m_nbmMarkerBg = bg.isValid () ? bg : m_nbmMarkColor;
           bg = QColor {};
           m_nbmMarkColor = QColor {};
-          m_nbmBold = false;
-          m_nbmStrike = m_nbmUnderline = false;
+          m_nbmBold = false;   // il barrato resta (voce 924)
         }
       m_nbmCompact = st.compact;
       // Show DX: fino alla fine del paese (prima della sigla a priori, se c'e')
@@ -2864,6 +2904,23 @@ namespace
       }
     return timestamp;
   }
+
+  // IC8TEM-Claude (31/12, voce 887 B2): risalire il periodo coi movimenti del cursore costava piu' della ricerca. Le righe non vanno
+  // a capo, quindi inizio della riga = inizio del blocco: con un orario di sole cifre basta guardare il testo dei blocchi
+  bool climb_period (QTextCursor& cursor, QString const& timestamp)
+  {
+    for (auto const c : timestamp) if (c < QLatin1Char {'0'} || c > QLatin1Char {'9'}) return false;
+    auto block = cursor.block ();
+    for (auto prior = block.previous (); prior.isValid (); prior = prior.previous ())
+      {
+        auto const text = prior.text ();
+        auto const next = text.size () > timestamp.size () ? text[timestamp.size ()] : QChar {QLatin1Char {' '}};
+        if (!text.startsWith (timestamp) || next.isLetterOrNumber () || next == QLatin1Char {'_'}) break;
+        block = prior;
+      }
+    cursor.setPosition (block.position ());
+    return true;
+  }
 }
 
 void DisplayText::highlight_callsign (QString const& callsign, QColor const& bg,
@@ -2896,10 +2953,11 @@ void DisplayText::highlight_callsign (QString const& callsign, QColor const& bg,
       QTextCursor period_start {cursor};
       QTextCursor prior {cursor};
       auto period_timestamp = get_timestamp (period_start);
-      while (period_timestamp.size () && period_timestamp == get_timestamp (prior))
-        {
-          period_start = prior;
-        }
+      if (period_timestamp.size () && !climb_period (period_start, period_timestamp))
+        while (period_timestamp == get_timestamp (prior))
+          {
+            period_start = prior;
+          }
       cursor = period_start;
       while (!cursor.isNull ())
         {
@@ -2961,302 +3019,57 @@ void DisplayText::highlight_callsign (QString const& callsign, QColor const& bg,
   nbmScrollLeft ();   // voce 132: dopo ricerche ed evidenze la vista resta a sinistra
 }
 
-void DisplayText::AudioAlerts()
+// voce 862: il fondo della riga alterna, un velo del colore del testo (7 parti su 100, 10 sui temi scuri)
+QColor DisplayText::nbmStripeColor (QColor const& base, QColor const& text)
 {
-  // IC8TEM-Claude (5/12 notte, IC8TEM: «avvisi sonori mai»): nessun avviso sonoro, qualunque sia l'impostazione
-  // ereditata da JTDX; le evidenze restano solo a schermo
-  return;
-#ifdef WIN32
-  if(m_config->alert_Enabled()) {
-        QAudioOutput info(QAudioDeviceInfo::defaultOutputDevice());
-        QString audioPath = m_config->voice_directory ().absolutePath () + QChar {'/'};
-        QAudioFormat format;
-        format.setCodec("audio/pcm");
-        format.setSampleRate (48000);
-        format.setChannelCount (1);
-        format.setSampleSize (16);
-        format.setSampleType(QAudioFormat::SignedInt);
-        QAudioOutput* audio;
-        audio = new QAudioOutput(format, this);
-        connect(audio, SIGNAL(stateChanged(QAudio::State)), this, SLOT(handleStateChanged(QAudio::State)));
-#else
-  if(m_config->alert_Enabled()) {
-        QString audioPath = m_config->voice_directory ().absolutePath () + QChar {'/'};
-#endif
-#ifdef WIN32
-        QFile *effect2 = new QFile(this);
-        QFile *effect3 = new QFile(this);
-        QFile *effect4 = new QFile(this);
-        QFile *effect5 = new QFile(this);
-        QFile *effect6 = new QFile(this);
-        QFile *effect7 = new QFile(this);
-        QFile *effect8 = new QFile(this);
-        QFile *effect9 = new QFile(this);
-        QFile *effect10 = new QFile(this);
-        QFile *effect11 = new QFile(this);
-        QFile *effect12 = new QFile(this);
-        QFile *effect13 = new QFile(this);
-        effect2->setFileName(QString("%1/%2").arg(audioPath, "MyCall.wav"));
-        effect3->setFileName(QString("%1/%2").arg(audioPath, "DXCC.wav"));
-        effect4->setFileName(QString("%1/%2").arg(audioPath, "DXCCOnBand.wav"));
-        effect5->setFileName(QString("%1/%2").arg(audioPath, "Continent.wav"));
-        effect6->setFileName(QString("%1/%2").arg(audioPath, "ContinentOnBand.wav"));
-        effect7->setFileName(QString("%1/%2").arg(audioPath, "CQZone.wav"));
-        effect8->setFileName(QString("%1/%2").arg(audioPath, "CQZoneOnBand.wav"));
-        effect9->setFileName(QString("%1/%2").arg(audioPath, "ITUZone.wav"));
-        effect10->setFileName(QString("%1/%2").arg(audioPath, "ITUZoneOnBand.wav"));
-        effect11->setFileName(QString("%1/%2").arg(audioPath, "Grid.wav"));
-        effect12->setFileName(QString("%1/%2").arg(audioPath, "GridOnBand.wav"));
-        effect13->setFileName(QString("%1/%2").arg(audioPath, "CQ.wav"));
-#endif
-        static int startIndex = 0;
-        int nextStartIndex = startIndex +1;
-        switch (startIndex) {
-        case 0:
-            if (play_MyCall) {
-#ifdef WIN32
-                effect2->open(QIODevice::ReadOnly);
-                audio->start(effect2);
-#else
-                QSound::play(audioPath + "MyCall.wav");  // for Linux and macOS
-#endif
-                play_MyCall = false;
-                alertsTimer.start (1000);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 1:
-            if (play_DXCC) {
-#ifdef WIN32
-                effect3->open(QIODevice::ReadOnly);
-                audio->start(effect3);
-#else
-                QSound::play(audioPath + "DXCC.wav");  // for Linux and macOS
-#endif
-                play_DXCC = false;
-                play_DXCCOB = false;
-                alertsTimer.start (1200);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 2:
-            if (play_DXCCOB && !play_DXCC) {
-#ifdef WIN32
-                effect4->open(QIODevice::ReadOnly);
-                audio->start(effect4);
-#else
-                QSound::play(audioPath + "DXCCOnBand.wav");  // for Linux and macOS
-#endif
-                play_DXCCOB = false;
-                alertsTimer.start (1800);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 3:
-            if (play_Continent) {
-#ifdef WIN32
-                effect5->open(QIODevice::ReadOnly);
-                audio->start(effect5);
-#else
-                QSound::play(audioPath + "Continent.wav");  // for Linux and macOS
-#endif
-                play_Continent = false;
-                play_ContinentOB = false;
-                play_GridOB = false;
-                play_CQZOB = false;
-                play_ITUZOB = false;
-                alertsTimer.start (1000);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 4:
-            if (play_ContinentOB && !play_Continent) {
-#ifdef WIN32
-                effect6->open(QIODevice::ReadOnly);
-                audio->start(effect6);
-#else
-                QSound::play(audioPath + "ContinentOnBand.wav");  // for Linux and macOS
-#endif
-                play_ContinentOB = false;
-                play_GridOB = false;
-                play_CQZOB = false;
-                play_ITUZOB = false;
-                alertsTimer.start (2000);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 5:
-            if (play_CQZ) {
-#ifdef WIN32
-                effect7->open(QIODevice::ReadOnly);
-                audio->start(effect7);
-#else
-                QSound::play(audioPath + "CQZone.wav");  // for Linux and macOS
-#endif
-                play_CQZ = false;
-                play_CQZOB = false;
-                alertsTimer.start (1500);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 6:
-            if (play_CQZOB && !play_CQZ) {
-#ifdef WIN32
-                effect8->open(QIODevice::ReadOnly);
-                audio->start(effect8);
-#else
-                QSound::play(audioPath + "CQZoneOnBand.wav");  // for Linux and macOS
-#endif
-                play_CQZOB = false;
-                alertsTimer.start (1800);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 7:
-            if (play_ITUZ) {
-#ifdef WIN32
-                effect9->open(QIODevice::ReadOnly);
-                audio->start(effect9);
-#else
-                QSound::play(audioPath + "ITUZone.wav");  // for Linux and macOS
-#endif
-                play_ITUZ = false;
-                play_ITUZOB = false;
-                play_GridOB = false;
-                alertsTimer.start (1500);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 8:
-            if (play_ITUZOB && !(play_ITUZ)) {
-#ifdef WIN32
-                effect10->open(QIODevice::ReadOnly);
-                audio->start(effect10);
-#else
-                QSound::play(audioPath + "ITUZoneOnBand.wav");  // for Linux and macOS
-#endif
-                play_ITUZOB = false;
-                play_GridOB = false;
-                alertsTimer.start (1900);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 9:
-            if (play_Grid) {
-#ifdef WIN32
-                effect11->open(QIODevice::ReadOnly);
-                audio->start(effect11);
-#else
-                QSound::play(audioPath + "Grid.wav");  // for Linux and macOS
-#endif
-                play_Grid = false;
-                play_GridOB = false;
-                alertsTimer.start (1000);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 10:
-            if (play_GridOB && !play_Grid) {
-#ifdef WIN32
-                effect12->open(QIODevice::ReadOnly);
-                audio->start(effect12);
-#else
-                QSound::play(audioPath + "GridOnBand.wav");  // for Linux and macOS
-#endif
-                play_GridOB = false;
-                alertsTimer.start (1500);
-                startIndex = nextStartIndex;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 11:
-            if (play_CQ) {
-#ifdef WIN32
-                effect13->open(QIODevice::ReadOnly);
-                audio->start(effect13);
-#else
-                QSound::play(audioPath + "CQ.wav");  // for Linux and macOS
-#endif
-                play_CQ = false;
-                alertsTimer.start (1000);
-                nextStartIndex++;
-                return;
-            } else {
-                nextStartIndex++;
-            }
-            Q_FALLTHROUGH();
-        case 12:
-            // stop any running alerts timer, clear temp data, and restart alerts timer
-            alertsTimer.stop ();
-#ifdef WIN32
-            effect2->close();
-            effect2->deleteLater();
-            effect3->close();
-            effect3->deleteLater();
-            effect4->close();
-            effect4->deleteLater();
-            effect5->close();
-            effect5->deleteLater();
-            effect6->close();
-            effect6->deleteLater();
-            effect7->close();
-            effect7->deleteLater();
-            effect8->close();
-            effect8->deleteLater();
-            effect9->close();
-            effect9->deleteLater();
-            effect10->close();
-            effect10->deleteLater();
-            effect11->close();
-            effect11->deleteLater();
-            effect12->close();
-            effect12->deleteLater();
-            effect13->close();
-            effect13->deleteLater();
-            audio->deleteLater();  // remove QAudioSink to avoid a memory leak
-#endif
-            alertsTimer.start (1250);
-            startIndex = 0;
-            return;
-        }
-  }
+  double const k = base.lightnessF () < 0.5 ? 0.10 : 0.07;
+  auto const mix = [k] (double b, double t) {return b + (t - b) * k;};
+  return QColor {QColor::fromRgbF (mix (base.redF (), text.redF ()), mix (base.greenF (), text.greenF ()), mix (base.blueF (), text.blueF ())).rgb ()};
+}
+
+// si conta dall'alto: le righe nuove vanno sempre in fondo, anche con «periodo in alto», e le vecchie si tolgono 200 alla volta
+// (voce 550). Cosi' quelle gia' scritte non cambiano fondo
+bool DisplayText::nbmStriped (QTextBlock const& block) const
+{
+  return m_nbmStripes && block.blockNumber () % 2 == 1;
+}
+
+// voce 863: senza questo, QTextEdit con Ctrl e rotella ingrandiva il suo carattere e non quello delle righe
+void DisplayText::wheelEvent (QWheelEvent * e)
+{
+  if (!(e->modifiers () & Qt::ControlModifier))
+    {
+      m_nbmZoomAngle = 0;
+      QTextEdit::wheelEvent (e);
+      return;
+    }
+  e->accept ();
+  int const dy = e->angleDelta ().y ();
+  if (dy && m_nbmZoomAngle && (dy > 0) != (m_nbmZoomAngle > 0)) m_nbmZoomAngle = 0;   // cambio di verso: si riparte
+  m_nbmZoomAngle += dy;
+  if (int const steps = m_nbmZoomAngle / 120)
+    {
+      m_nbmZoomAngle -= steps * 120;
+      Q_EMIT nbmZoom (steps);
+    }
 }
 
 // NBMODES: segni disegnati sopra il testo (Qt non ha sottolineature di spessore a scelta)
 void DisplayText::paintEvent (QPaintEvent * e)
 {
+  auto const stripe = m_nbmStripes ? nbmStripeColor (palette ().base ().color (), palette ().text ().color ()) : QColor {};
+  if (m_nbmStripes)   // voce 862: prima del testo e dei colori delle righe
+    {
+      QPainter p {viewport ()};
+      int const dy = verticalScrollBar ()->value ();
+      for (auto b = cursorForPosition (QPoint {0, 0}).block (); b.isValid (); b = b.next ())
+        {
+          auto const r = document ()->documentLayout ()->blockBoundingRect (b).translated (0, -dy);
+          if (r.top () > e->rect ().bottom ()) break;
+          if (r.bottom () >= e->rect ().top () && nbmStriped (b))
+            p.fillRect (QRectF {0., r.top (), qreal (viewport ()->width ()), r.height ()}, stripe);
+        }
+    }
   QTextEdit::paintEvent (e);
   QPainter p {viewport ()};
   auto * layout = document ()->documentLayout ();
@@ -3285,9 +3098,10 @@ void DisplayText::paintEvent (QPaintEvent * e)
           auto const line = b.layout ()->lineAt (0);
           qreal const lineTop = b.layout ()->position ().y () - dy + line.y ();
           qreal const base = lineTop + line.ascent ();
-          auto const backOf = [&b, this] (QTextCharFormat const& cf) {
+          auto const backOf = [&b, &stripe, this] (QTextCharFormat const& cf) {
               if (cf.background ().style () != Qt::NoBrush) return cf.background ();
               if (b.blockFormat ().background ().style () != Qt::NoBrush) return b.blockFormat ().background ();
+              if (nbmStriped (b)) return QBrush {stripe};   // voce 862
               return palette ().base ();
             };
           auto const formatAt = [&b] (int i) {

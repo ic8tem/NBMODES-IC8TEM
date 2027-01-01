@@ -23,7 +23,7 @@ on:
     inputs:
       version:
         description: "versione mostrata dal programma (es. 1.9.0)"
-        default: "1.18.0"
+        default: "1.19.0"
       hamlib_branch:
         description: "ramo/etichetta di Hamlib"
         default: "4.7.2"
@@ -49,7 +49,7 @@ jobs:
     # senza cache la Qt si compila da sorgente: sul runner Intel ci vuole parecchio (vedi build-macos.yml)
     timeout-minutes: 360
     env:
-      NBM_VERSION: ${{ inputs.version || (github.ref_name == 'prova-distribuzioni' && '1.18.0-prova') || '1.18.0' }}
+      NBM_VERSION: ${{ inputs.version || (github.ref_name == 'prova-distribuzioni' && '1.18.0-prova') || '1.19.0' }}
       HAMLIB_BRANCH: ${{ inputs.hamlib_branch || '4.7.2' }}
       ARCH: ${{ matrix.arch }}
       RUNNER: ${{ matrix.runner }}
@@ -666,6 +666,6 @@ jobs:
           cmake --build build -j"$(sysctl -n hw.ncpu)" --target $PROVE -- -k || echo "::error::una o piu' prove non si compilano"
           # test_nbm_iq_qmap e' una prova per ricevitore
           ctest --test-dir build --output-on-failure --no-tests=error -R "^(test_nbm_iq_qmap_.*|${PROVE// /|})\$" | tee prove-706.log
-          # cinque ricevitori e le altre tre: se un nome cambia, ctest salterebbe quella prova senza dirlo
-          grep -q "out of 8" prove-706.log || { echo "::error::non sono girate tutte le 8 prove"; exit 1; }
+          # sei ricevitori (dalla 821 anche movedIf) e le altre tre: se un nome cambia, ctest salterebbe quella prova senza dirlo
+          grep -q "out of 9" prove-706.log || { echo "::error::non sono girate tutte le 9 prove"; exit 1; }
           exit $ko

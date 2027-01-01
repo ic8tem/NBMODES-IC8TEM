@@ -155,6 +155,26 @@ namespace nbm
       char const * source;
     };
 
+    // IC8TEM-Claude (31/12, voce 923, IK0NHT: «ancora non ci sono 80 e 160 per ascolto in banda larga»): segmenti della tendina
+    // «Segmento intero». 160 m: FT8 1,840 e FT2 1,843; 80 m: spedizioni 3,567, FT4 3,568 e 3,575, FT8 3,573, FT2 3,578
+    struct Segment {char const * name; double lo, hi;};
+    inline QVector<Segment> const& segments ()
+    {
+      static QVector<Segment> const list {
+        {"160 m  1.836-1.846", 1.836, 1.846}, {"80 m  3.567-3.581", 3.567, 3.581}, {"40 m  7.040-7.080", 7.040, 7.080},
+        {"30 m  10.130-10.145", 10.130, 10.145}, {"20 m  14.070-14.100", 14.070, 14.100}, {"17 m  18.090-18.110", 18.090, 18.110},
+        {"15 m  21.070-21.100", 21.070, 21.100}, {"12 m  24.905-24.925", 24.905, 24.925}, {"10 m  28.060-28.100", 28.060, 28.100}};
+      return list;
+    }
+
+    // un canale ogni 2,8 kHz: l'audio 200-3000 Hz di ognuno copre il passo
+    inline QStringList segmentDials (Segment const& g)
+    {
+      QStringList t;
+      for (double f = g.lo; f < g.hi - 0.0005; f += 0.0028) t << QString::number (f, 'f', 4);
+      return t;
+    }
+
     inline QVector<Ft2Freq> const& ft2Frequencies ()
     {
       static QVector<Ft2Freq> const list {

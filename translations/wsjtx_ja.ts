@@ -3511,6 +3511,26 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>オフにしたバンドは、バンド列、コンパクト列のバンドリスト、MSHV 配置から消えます。その周波数は運用周波数のリストに残ります。表示 › モードとバンドのボタン と同じ設定です。</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: Foxの呼び出しをやめるまでの時間:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Houndがオンのとき、Foxから応答がなければ、「送信許可」からこの時間が経つと送信を停止します。呼び出しを続けるには「送信許可」をもう一度押してください。送信ウォッチドッグは引き続き有効です。</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>オペレーター不在で送信を停止するまで:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>NBMODES でマウスもキーボードも操作しないままこの分数が経過すると、進行中の QSO を完了し（長くても数分以内）、その後は「送信許可」を押すまで送信を停止します。Multi Answer、ハント、Wait and Pounce、自動 CQ にも適用されます。対象は NBMODES のウィンドウの操作だけです。この PC の他のプログラムの操作や、JTAlert や GridTracker からのコマンドは数えません。WSPR と FST4W では使用しません。送信ウオッチドッグはこれまでどおり動作します（しない = オフ、既定値）。</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>第2の FSK441 デコーダ(N)、既定はオン。同じ音声で MSHV の後に動作し、周期中で最も静かな1秒の雑音を基準に、4つのトーンだけでピングを探します。広帯域のクリックは捨てられます。CPU: 最近の PC で 30 秒周期あたり約 20 ms、古い PC ではその数倍。これだけが見つけた行には (N) の印が付きます: 表示され、ログにも記録されます。自動シーケンスを進めるのは、DX からあなた宛ての完全なメッセージで、両方のコールサインが正しい行だけです。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3968,6 +3988,30 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>DisplayText</name>
+    <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>信頼度：確実。メインデコーダーが補助なしで全文を解読しました。</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>信頼度：良好。全文を解読しましたが、後段処理 (L) のみです。</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>信頼度：良好。既知の情報を補助に使って解読しました (a1, a2…)。</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>信頼度：良好。後段処理 (L) が既知の情報を補助に使って解読しました (a1, a2…)。</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>信頼度：限界 (?)。誤りの可能性があります。応答する前に確認してください。</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>信頼度：限界 (⚠)。誤りの可能性があります。応答する前に確認してください。</translation>
+    </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
@@ -7300,6 +7344,34 @@ Error(%2): %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR デコーダが動作していません</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>デコーダのファイルがないか、ブロックされています: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES は各ピリオドで再試行します。</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>送信は停止しています。再開するには「送信許可」を押してください。</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR デコーダが再び動作しています。送信は停止しています。再開するには「送信許可」を押してください。</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>NBMODES で %1 分間マウスもキーボードも操作されていません。再び送信するには「送信許可」を押してください。</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>「送信許可」を押すまで送信はオフのままです: オペレーター不在の時間制限で停止していました</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>スケジュール周波数 (MHz)。ドップラーは NBMODES が加えます(例 144.125):</translation>
@@ -14993,6 +15065,18 @@ Change CQ: None to another option.</source>
         <translation>W&amp;&amp;P</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>局ごとの後も Wait and Pounce を待機のままにする</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>QSO の後、または相手が応答しないか他局と交信した場合、W&amp;P は次の CQ を待ちます。そのバンドで交信済みの局は飛ばします。QSO のない呼び出しが送信ウォッチドッグの時間に達すると停止します。送信します。</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce 停止: QSO なしの呼び出し %1 回</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>自局が CQ を出したとき、すべての局に応答 (ログ済みでも、このバンドでも他のバンドでも)</translation>
@@ -20586,8 +20670,12 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>デュアル受信(S = SDR、R = 無線機): 両方で受信した行(S+R)、SDR のみ(« S» 印)、無線機のみの行を、15分単位(00、15、30、45)で、周期の終了時に集計します。詳細ログには周期ごとに1行と15分ごとの集計が記録されます。</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>デュアル受信(S = SDR、R = 無線機): 両方で受信した行(S+R)、SDR のみ(«[S]» 印)、無線機のみの行を、15分単位(00、15、30、45)で、周期の終了時に集計します。詳細ログには周期ごとに1行と15分ごとの集計が記録されます。</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>バンドアクティビティの印:«[S]» = SDR のみで受信。後から無線機が同じ行を見つけると «[S+R]» に変わります。無線機の行に印がないのは、無線機の行の印がオフのとき、その周期がまだ集計されていないとき(«[R]» は約 3 周期後に付きます)、SDR がその周期の 80% 以上を受信できなかったとき、または送信中のため周期が飛ばされたときです。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20671,8 +20759,8 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>同じ周波数でのデュアル受信では、SDR の行は « S» 印付きでバンドアクティビティに入ります: 2つ目の MS 表示はありません。</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>同じ周波数でのデュアル受信では、SDR の行は «[S]» 印付きでバンドアクティビティに入ります: 2つ目の MS 表示はありません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -23061,6 +23149,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>その他の有効な警告: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>送信を開始しませんでした</translation>
     </message>
@@ -23777,6 +23869,18 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <translation>Q65、ベッセル・メトリック(狭い信号)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>直近10分間の音声を保存</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>直近10分間を再デコード</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>直近10分間のフォルダー…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>過去の日の設定…</translation>
     </message>
@@ -24144,6 +24248,154 @@ NBMODESを再インストールしてください: パッケージをダウン�
     <message>
         <source>1 day</source>
         <translation>1日</translation>
+    </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>デコーダーが停止しています。再び起動するまで、デコードも送信も行いません。ログと無線機は引き続き使えます。</translation>
+    </message>
+    <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>MSK144 だけは、デコードと送信を続けます。</translation>
+    </message>
+    <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>再び起動するまで送信しません（MSK144 を除く）。</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>デコーダーが再び動作しています。送信は停止しています。再開するには「送信許可」を押してください。</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC の性能が限界です</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>デコーダーを最小にしても %1 のデコードが間に合っていません（使用可能 %3 秒に対し %2 秒）。応答の送信が遅れることがあります。</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>軽量 FT8 デコーダーを試し、不要なプログラムを閉じてください。</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>不要なプログラムを閉じてください。</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>保存した WAV ファイルの最大容量</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>制限なし</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>保存した WAV ファイル</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>保存した WAV ファイルが %1 GB を使っています。%2 から、%3 GB 以内に収めるため NBMODES が古いものから削除します。すべて残すには: ☰ › ファイル › 保存 › 保存した WAV ファイルの最大容量 › 制限なし。</translation>
+    </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>%1 への自動アップロードを停止しました: %2。
+
+QSO はキューに残り、eQSL の設定を直したとき、または次回起動時に送信されます。</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>アップロードキューでも修正しました: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>修正した QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>ログで修正しました: %1。
+
+%2 に再送信しますか？
+
+誤った版がすでにオンラインにある場合は、先にサイトで手動で削除してください。そうしないと残ったままになるか、正しい版が重複とみなされます。</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>これらの QSO の一部は %1 が行ったものですが、現在設定されているアカウントは %2 のものです。それでも送信しますか？</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>送信許可</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>流星散乱: 読めなかった強いピングを他のモードでも試す</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>既定はオフ。どのデコーダも読めなかった強いピングを、他の流星散乱モード (MSK144、FSK441、JTMS、ISCAT、JT6M) でもう一度試します。表示するのは、コールサインが2つある行か、CQ とコールサイン1つの行だけです。シーケンスを動かすことはありません</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>%1 の強いピングを %2 で解読: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 はこの PC には重すぎます (%2 ms のうち %1 ms): F Tol は %3 Hz です。%4 Hz を試してください</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP と NB2 を FSK441 でも使う</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>既定はオフ。オンにすると、ZAP と NB2 (オンの場合) が、周期の終わりとクリック時に FSK441 デコーダの音声もきれいにします。</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>バンドも周波数もないためスキップ: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>バンドアクティビティの行を1行おきに色分け</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>デコードの文字サイズ: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>デコードの文字サイズを設定どおりに戻す</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>偶数 %1 · 奇数 %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>平均のためにこれまでに加算した Q65 の周期数 (偶数シーケンスと奇数シーケンス)。「平均をクリア」でゼロからやり直します。</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>%1 との月ウィンドウは %2 分後に終わります。</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>NBMODES-IC8TEM %1 の新機能</translation>
     </message>
 </context>
 <context>
@@ -25226,6 +25478,14 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Meteor trail</source>
         <translation>流星の軌跡</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>ハイコントラスト（黒）</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>ハイコントラスト（白）</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>
@@ -25820,6 +26080,30 @@ NBMODESを再インストールしてください: パッケージをダウン�
     <message>
         <source>in my list: %1</source>
         <translation>自分のリスト: %1</translation>
+    </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>%1 と交信中です。</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>送信中です。</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>QSO 終了時に閉じる</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>送信停止</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>%1 との QSO が終わると NBMODES を終了します(遅くとも %2)。</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>終了しない</translation>
     </message>
 </context>
 <context>
@@ -31287,6 +31571,16 @@ The damaged file is kept as:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>名前に \ / , : * ? &quot; &lt; &gt; | は使えません。また、末尾をドットにはできません。</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>最後の正常なコピーも使えなかったため、 NBMODES が %1 の設定を自動で戻しました。無線機とオーディオの設定を確認してください。それ以降の変更は含まれていません。
+
+壊れたファイルは次の名前で保管されています：
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -31546,6 +31840,10 @@ The damaged file is kept as:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>弱い未確認の AP デコードを保留</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>最近のPSKReporterリストがない場合、自局宛ての保留中のデコードは [?] 印付きの灰色ですぐに表示されます。自動応答も警告もありません。</translation>
     </message>
 </context>
 <context>
@@ -31813,6 +32111,41 @@ The damaged file is kept as:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
         <translation>E-mail</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH へのアクセス…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>HamQTH.com(無料)のユーザーとパスワード。QRZ.com が設定されていない場合に使用</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH へのアクセス</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>名前、住所、ロケーターは HamQTH.com(無料アカウント)から取得し、QRZ.com が設定されていない場合に使います。パスワードはシステムのキーチェーンに保存され、設定ファイルには残りません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>HamQTH でのあなたのユーザー名</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH のパスワード</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>ユーザーを空にして保存: HamQTH へのアクセスが削除されます。</translation>
     </message>
 </context>
 <context>
@@ -33253,6 +33586,10 @@ PTT は CAT 経由です。</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>トークンやキーを失くした場合は、clublog.org で新しいトークンを作成し、«Club Log トークン…» に入力してください</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL がログインを拒否しました (%1)。設定、詳細、eQSL.cc でユーザー、パスワード、QTH ニックネームを確認してください</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -33730,6 +34067,58 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>空欄のまま: %1(複数の州にまたがるグリッド)、%2(ロケーターなし)。</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>未送信の QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>未送信 (%1)</translation>
+    </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>バンド別の米国の州…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>バンド別の米国の州</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>交信済み: 50 州中 %1 · 確認済み: 50 州中 %2</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>すべて</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>C</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>W</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>確認済み (LoTW またはカード)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>交信済み、未確認</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>交信済み / 確認済み</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>W = 交信済み、C = LoTW またはカードで確認済み。DC は ARRL の WAS アワードと同じく、メリーランド州として数えます。</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>州がはっきりしない米国局との QSO: %1。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -33949,6 +34338,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>ロック解除しない場合は LZ2HV の制限が適用されます: HF のサブバンド、Q65、VHF ヨーロッパではスロット1つのみ、かつ標準プロトコルのみです。「水曜日のFT8 Activity」がオンの場合: スロット1つで SMSG なし。スロットを増やすと (FT8) Fox と同様に出力がスロット間で分配されます。</translation>
+    </message>
+    <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>FT4 でも複数の送信スロット (制限は FT8 と同じ、間隔 100 Hz、SMSG なし)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
@@ -34762,6 +35155,30 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>どのデコーダも読めなかった最近の %1 個のピングと、その音声です: 1つ選ぶと、今のモードと設定でもう一度読み直します。結果はバンドアクティビティとここに表示されます。シーケンスを動かすことはありません。</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>未解読: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>何も読めませんでした</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: デコードに必要な、雑音を上回るピングの最小強度 (MSHV の «S dB»: MSHV は +1 dB、NBMODES は -1 dB)。弱いピングには下げてください (-2 dB まで): デコードされるピングが増えますが、誤った行も増えます (? または ⚠ 付きのグレー表示で、自動シーケンスは動かしません)。雑音で行が多すぎる場合は上げてください。自動 (-2 dB より下): 雑音が安定していれば -1 dB、雑音が上下する周期では自動で高くなります</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>第2の FSK441 デコーダ(N)、既定はオン。同じ音声で MSHV の後に動作し、周期中で最も静かな1秒の雑音を基準に、4つのトーンだけでピングを探します。広帯域のクリックは捨てられます。CPU: 最近の PC で 30 秒周期あたり約 20 ms、古い PC ではその数倍。これだけが見つけた行には (N) の印が付きます: 表示され、ログにも記録されます。自動シーケンスを進めるのは、DX からあなた宛ての完全なメッセージで、両方のコールサインが正しい行だけです。</translation>
     </message>
 </context>
 <context>
@@ -36445,6 +36862,42 @@ OK を押すと無線機が再接続されます: 送信前に PTT を確認し�
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (NBMODES は MSK144 を常に %2 Hz で開始します)</translation>
     </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>コンフィグレーションをプロファイルに…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>「コンフィグレーションをプロファイルに…」を押して選んでください</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>WSJT-X のコンフィグレーションを完全プロファイルとして取り込む</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>取り込みたいコンフィグレーションにチェックを付けてください: それぞれが NBMODES の完全プロファイルになり、専用の無線機、音声、コールサイン、UDP、モード、周波数を持ちます。色、フィルタ、その他はすべて使用中のプロファイルからコピーします。使用中のプロファイルは変わりません。</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>コンフィグレーション</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>WSJT-X で使用中</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>プロファイルを作成</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>新しいプロファイル: %1。
+
+プロファイルメニュー (☰ › プロファイル) から選んでください。初めて使うときは、送信する前に設定で無線機と PTT を確認してください。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -36973,6 +37426,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>VHF and up, with transverter</source>
         <translation>VHF 以上、トランスバーター使用</translation>
+    </message>
+    <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>送信中: 送信が終わると変更は自動的に始まります</translation>
     </message>
     <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
@@ -40278,8 +40735,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>起動時に保存フォルダ内の30日より古いファイルをすべて削除します(録音だけではありません)。</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>保存した WAV ファイルを何日後に削除するか。「永久」は保存し続けます(30日の項目がチェックされていない場合)。</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>保存した WAV ファイルを何日後に削除するか。「無期限」の場合は、最大容量と30日の項目だけが削除します。</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -41882,6 +42339,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>Q65 のみ: ドップラー広がりが小さく、コールサインが事前に分からない弱い信号をより多く読み取り、(B) を付けます。CPU を少し多く使います。</translation>
     </message>
     <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>現在のバンドとモードで直近10分間に受信した音声だけをディスクに残します: 約 15 MB。</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>送信を切り、直近10分間の音声をウォーターフォールとデコーダーで読み直してから受信に戻ります。</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>直近10分間の WAV ファイルのフォルダーを開きます。聞き直すことができます。</translation>
+    </message>
+    <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>過去 7 日間のいずれかの日の設定に戻します。</translation>
     </message>
@@ -41952,6 +42421,30 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>州のない QSO に、ロケーターと CALL3 から米国の州を書き込みます。先に確認します。</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>保存した WAV ファイルがこの容量を超えると、古いものから削除されます。自分で名前を付けたファイルには決して触れません。</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QRZ、Club Log、eQSL、LoTW に拒否された QSO と、その理由です。再送信できます。</translation>
+    </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>読めなかった強いピングを、他の流星散乱モードでもう一度試します。</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>FSK441 をデコードする前にも ZAP と NB2 を使います。</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>1行おきに背景を少し変えて、長い行を目で追いやすくします。デコードの色はその上にそのまま表示されます。</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>デコードの上で Ctrl とマウスホイールを使うと、文字の大きさが変わります。この項目で、設定で選んだ大きさに戻します。</translation>
     </message>
 </context>
 <context>
@@ -43684,44 +44177,44 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>衛星: QO-100は他と同じ1つのバンドになり、無線機が対応していれば全二重で使えます。自動ドップラー付きのFT4用RS-44バンドを新設 (CE3SX)。</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: WSJT-X と MSHV のデコーダが、どのピングでも協力して動作するようになりました。わかっている2つのコールサインも手がかりに使います。</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>プロファイルは2種類: これまでどおりの軽いものと、無線機・音声・すべての設定も切り替える完全なもの (IZ5MMT、IU1MJS、IT9RWB)。</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 と FT4: より弱い信号もデコードします。きわどい行は「?」付きのグレーで表示し、自動応答は始めません。FT8 の dB レポートは WSJT-X と同じようになりました。</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>FT8で相手局をその場で変更: クリックは4.5秒の制限なしですぐに送信されます。Multi Answerがオンなら、クリックした局が最優先です (IU1DOF)。</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>Windows の PTT 監視: 送信中に NBMODES がクラッシュしても、別の小さなプログラムが無線機を受信に戻します。</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>ログ: Multi AnswerのQSOはQSOログ画面なしで保存でき、別のADIFファイルにもできます (DK5EW)。NBMODESは他のプログラムのログを読んで、交信済みの局を把握できます (IW1DQS)。</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>選んだ分数のあいだ誰も PC に触れなければ、送信を自動で止められます (既定はオフ)。Multi Answer は起動時にはいつもオフです。</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>無線機や音声が応答しない場合: モニターはそのままオンになり、サウンドカードは自動で再起動し、警告はどの表示でも見えます (IK0NHT)。</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>デコーダが再起動しないときも NBMODES は開いたままで、送信を止めて再試行します。MSK144 では送信を続けられます。</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>どの表示でも: DXクリアボタン、省略したTx1は省略のまま、ウォーターフォールのRX・TX線は好みどおりに (CE3SX)。F1で本文検索できるNBMODESマニュアルを開きます。</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>メニューはいつも見えています (IK0NHT)。すでにログにある局は、どのメッセージでも取り消し線付きで表示されます (IZ8EDJ)。</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay、ExtIO、IC-7610がMAP65とQMAPでも使えます。Q65: dBレポートを修正し、複数の狭いウィンドウで同時に受信 (DK5EW)。</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>「あなたを呼んでいます」の警告は、誰かが呼んでいる間ずっと画面に残ります (IZ0BTV)。ハイコントラストの新しいテーマが2つ。Ctrl とマウスホイールでデコードの文字の大きさが変わります。</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: NBMODESが勝手に終了する原因として見つかったものを修正しました (DV6YDG、IK0LYL)。まだ起きる場合はmacOSのレポートを送ってください。</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL、QRZ、Club Log: ネットワークがないとき QSO は待機し、後で自動的に送られます。ログウィンドウの「未送信」で、まだ送られていない QSO とその理由がわかります。</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>軽量化: MSHVデコーダーは同じデコード数でCPUを約30%少なく使い、Decodiumは必要なときだけ起動します。</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>保存した WAV ファイル: 最大 5 GB、または選んだ容量まで。初回は、削除の3日前に警告が出ます。</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>保存したWAVファイルは7日後に本当に削除されるようになりました。残すには: ☰ › ファイル › 保存 › 保存したWAVファイルの保持 › 無期限。</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>QSO 中に NBMODES を閉じるとき: 「QSO 終了時に閉じる」を選べます。</translation>
     </message>
 </context>
 <context>
@@ -44140,6 +44633,49 @@ NBMODES は今すぐ終了します。もう一度開くと、この設定にな
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>使用した受信機とお気に入り</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>未送信の QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>サービス</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>理由</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>再送信</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>一覧から削除</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>サービスに拒否されたか、TQSL がスキップした QSO です。「再送信」を押すまで何も送信されません。受け付けられた QSO は一覧から消えます。</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>自動アップロードがオフです。先にオンにしてください: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>この一覧から %1 件の QSO を削除しますか？ログには残ります。</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL がスキップ: 送信済み、または証明書の有効期間外</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>キューで待機中</translation>
     </message>
 </context>
 </TS>

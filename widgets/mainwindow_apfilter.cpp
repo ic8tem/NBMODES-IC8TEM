@@ -36,12 +36,14 @@ void MainWindow::nbmApFilterSetup ()
       // a priori si tratteneva e la Fox lo riceveva solo quando lui lo ripeteva, 30 s dopo
       if (SpecOp::FOX == m_specOp) c.qsoCalls << m_foxQSO.keys () << m_foxQSOinProgress;
       c.bypass = ui->cbBypass->isChecked () && SpecOp::FOX != m_specOp;   // voce 646: in Fox a sinistra c'e' la coda di chi chiama
+      c.showUnverified = SpecOp::FOX != m_specOp;   // voce 938: come sopra
       return c;
     };
   connect (m_nbmApf, &nbm::ApFilterService::released, this, [this] (nbm::ApEntry e, QString mark) {
       // voce 646: la riga che si vede per il Bypass arriva in mezzo al suo periodo: si scrive dopo quelle gia' lette, cosi'
       // sta sotto il separatore del periodo. Se intanto e' stata confermata, quella buona c'e' gia'
-      if (mark == QLatin1String ("[BYP]"))
+      // voce 938: lo stesso per la riga per me mostrata con [?]
+      if (nbm::apHeldMark (mark))
         QTimer::singleShot (0, this, [this, e, mark] {
             auto const * const now = m_nbmApf->core ().entry (e.id);
             if (now && now->outcome == nbm::ApOutcome::Waiting) nbmApShowReleased (e, mark);
@@ -95,6 +97,8 @@ bool MainWindow::nbmApFilterHold (QString const& line, DecodedText const& dt, De
   d.message = dt.message ();
   d.freq = dt.frequencyOffset ();
   d.snr = dt.snr ();
+  // a7 e a8 non sono del multithread: hanno un conto loro, che la 895 non ha cambiato
+  d.mtdFt8 = !late && ctx.mode == QLatin1String ("FT8") && ctx.multithreadFt8 && d.tag != QLatin1String ("a7") && d.tag != QLatin1String ("a8");
   d.periodS = qMax (1, int (ctx.trPeriod + 0.5));
   d.band = nbm::ApPskQuery::bandKey (ctx.periodFrequency, ctx.mode);
   return m_nbmApf->check (d, ctx.periodFrequency, late);
@@ -102,8 +106,8 @@ bool MainWindow::nbmApFilterHold (QString const& line, DecodedText const& dt, De
 
 void MainWindow::nbmApShowReleased (nbm::ApEntry const& e, QString const& mark)
 {
-  bool const held = mark == QLatin1String ("[BYP]");   // voce 646: ancora trattenuta, si vede solo per il Bypass
-  char const * const what = held ? "AP-filtro: trattenuta (Bypass)" : "AP-filtro: confermata";
+  bool const held = nbm::apHeldMark (mark);   // voci 646 e 938: ancora trattenuta, si vede solo per il Bypass o perche' manca l'elenco
+  char const * const what = held ? "AP-filtro: trattenuta (in grigio)" : "AP-filtro: confermata";
   if (e.d.mode != m_mode)
     {
       LOG_INFO (what << " ma non mostrata, il modo e' cambiato: " << e.d.line.simplified ());

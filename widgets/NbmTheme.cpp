@@ -25,6 +25,11 @@ namespace
       // tema Malva»): fondo #D8BAD2 campionato dalla schermata, il resto come «Pastello azzurro» nelle tinte del malva
       {"Malva", "back:#D8BAD2;panel:#FBF7FA;card:#F6EEF4;head:#CBA6C4;border:#DCC5D7;fore:#000000;fore2:#2A1F28;muted:#66575F;bar:#1E293B;barborder:#2C384F;barfore:#E2E8F0;barmuted:#94A3B8;barbtn:#475569;accent:#8A3F86;accentfore:#FFFFFF;accentsoft:#F3E6F1;pill:#F6EEF4;pillfore:#6E2F6B;pillborder:#DCC5D7;green:#139650;orange:#D97B00;warnbg:#FFF5DC;dcstd:#000000"},
       {"Scia meteorica", "back:#161230;panel:#1C1740;card:#1C1740;head:#221C47;border:#3A3270;fore:#EEEBFA;fore2:#D9D4F0;muted:#B3ADD6;bar:#0E0B22;barborder:#3A3270;barfore:#EEEBFA;barmuted:#B3ADD6;barbtn:#3A3270;accent:#38BDF8;accentfore:#0E0B22;accentsoft:#0B2233;pill:#2B2160;pillfore:#EEEBFA;pillborder:#3A3270;green:#86EFAC;orange:#FB923C;warnbg:#3A2312;dcstd:#EEEBFA"},
+      // IC8TEM-Claude (31/12, voce 864, IC8TEM: «un nuovo bozzetto lo potrei prendere in considerazione», poi «INIZIA 864»): alto
+      // contrasto, per chi vede poco e per il sole sullo schermo. Testo pieno su fondo pieno, bordi pieni, comando acceso giallo
+      // sul nero e blu scuro sul bianco. Bordi da 1 px come gli altri temi: le misure delle viste non cambiano
+      {"Alto contrasto nero", "back:#000000;panel:#000000;card:#000000;head:#1A1A1A;border:#FFFFFF;fore:#FFFFFF;fore2:#FFFFFF;muted:#D0D0D0;bar:#000000;barborder:#808080;barfore:#FFFFFF;barmuted:#D0D0D0;barbtn:#6A6A6A;accent:#FFD500;accentfore:#000000;accentsoft:#332B00;pill:#000000;pillfore:#FFFFFF;pillborder:#FFFFFF;green:#5CFF8F;orange:#FFB000;warnbg:#4A3800;dcstd:#FFFFFF"},
+      {"Alto contrasto bianco", "back:#FFFFFF;panel:#FFFFFF;card:#FFFFFF;head:#E6E6E6;border:#000000;fore:#000000;fore2:#000000;muted:#404040;bar:#000000;barborder:#000000;barfore:#FFFFFF;barmuted:#E0E0E0;barbtn:#595959;accent:#00308F;accentfore:#FFFFFF;accentsoft:#DCE6FF;pill:#FFFFFF;pillfore:#000000;pillborder:#000000;green:#005A1E;orange:#8A3B00;warnbg:#FFF0B0;dcstd:#000000"}
     };
     return t;
   }
@@ -37,6 +42,9 @@ namespace
         auto const i = kv.indexOf (':');
         if (i > 0) v.insert (kv.left (i), kv.mid (i + 1));
       }
+    // IC8TEM-Claude (1/1/2027, foto della 1.19): righe alterne delle tabelle. Senza, Qt metteva il suo grigio chiaro anche nei temi
+    // scuri: nell'elenco delle frequenze una riga su due era bianca su bianco
+    if (!v.isEmpty ()) v.insert ("alt", QColor {v.value ("panel")}.lightness () < 128 ? v.value ("head") : QStringLiteral ("#F5F5F5"));
     return v;
   }
 
@@ -60,6 +68,8 @@ QGroupBox::title { subcontrol-origin: margin; left: 8px; padding: 0 4px; color: 
 QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox, QDateTimeEdit, QTextEdit, QPlainTextEdit, QTextBrowser, QListView, QTreeView, QTableView {
   background-color: @panel@; color: @fore@; border: 1px solid @pillborder@; border-radius: 4px;
   selection-background-color: @accent@; selection-color: @accentfore@; }
+QListView, QTreeView, QTableView { alternate-background-color: @alt@; }
+QLabel#save_path_display_label, QLabel#azel_path_display_label { background-color: @panel@; border: 1px solid @pillborder@; border-radius: 4px; padding: 0 4px; }
 QComboBox QAbstractItemView { background-color: @panel@; color: @fore@; }
 QHeaderView { background-color: @head@; }
 QHeaderView::section { background-color: @head@; color: @fore2@; border: 0; border-right: 1px solid @border@; padding: 3px 6px; }
@@ -109,6 +119,7 @@ QPushButton[nbmPill="true"][nbmLocked="true"] { background: transparent; color: 
 QLabel#nbmStripHint, QLabel#nbmSpectrumHint { color: @muted@; }
 QPushButton[nbmPill="true"][nbmHop="true"] { border-bottom: 3px solid #e8820c; }
 QProgressBar#nbmCycleBar { background: @pill@; border: 0; border-radius: 3px; }
+QWidget#nbmStationWindow QProgressBar { background: @pill@; border: 1px solid @muted@; }
 QProgressBar#nbmCycleBar::chunk { background: @accent@; border-radius: 3px; }
 QLabel#nbmCycleSlot { background: @pill@; border: 1px solid @pillborder@; border-radius: 5px; padding: 2px 3px; color: @fore@; font-size: 8pt; }
 QLabel#nbmCycleSlot[nbmTx="true"] { background: #f0e800; color: #202000; border-color: #c8c000; }
@@ -296,9 +307,19 @@ QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; border: 0; bac
 QScrollBar::up-arrow, QScrollBar::down-arrow, QScrollBar::left-arrow, QScrollBar::right-arrow { width: 0; height: 0; background: none; }
 QScrollBar::add-page, QScrollBar::sub-page { background: none; }
 QAbstractScrollArea::corner { background: @back@; border: 0; }
+/* foto della 1.19 (1/1/2027): le frecce degli alberi (indice del manuale) erano nere sul fondo scuro */
+QTreeView::branch:has-children:closed { image: url(:/nbm/style/chevron-light-right.png); }
+QTreeView::branch:has-children:open { image: url(:/nbm/style/chevron-light.png); }
 /* IC8TEM-Claude (19/12, voce 534, IK0NHT): sui temi scuri la barra di avanzamento della barra di stato ha il verde scuro, cosi' la
    scritta chiara (5/15) si legge anche sopra la parte piena */
 QStatusBar QProgressBar::chunk { background-color: #1E7A4A; }
+)QSS";
+
+  // IC8TEM-Claude (31/12, voce 864): solo temi ad alto contrasto. Il grigio di un comando spento e' quasi forte come il testo
+  // normale: lo si riconosce dal bordo tratteggiato, che non cambia le misure
+  char const * const kContrastTemplate = R"QSS(
+QPushButton:disabled, QToolButton:disabled, QLineEdit:disabled, QComboBox:disabled, QAbstractSpinBox:disabled { border-style: dashed; }
+QDialog QPushButton:disabled, QDialog QToolButton:disabled, QMainWindow QPushButton:disabled, QMainWindow QToolButton:disabled { border-style: dashed; }
 )QSS";
 }
 
@@ -306,7 +327,7 @@ namespace nbm
 {
   QStringList themeNames ()
   {
-    return {"WSJT-X classico", "Chiaro", "Notte", "Nero", "Pastello azzurro", "Malva", "Scia meteorica"};
+    return {"WSJT-X classico", "Chiaro", "Notte", "Nero", "Pastello azzurro", "Malva", "Scia meteorica", "Alto contrasto nero", "Alto contrasto bianco"};
   }
 
   QString defaultThemeName () {return "Chiaro";}
@@ -321,6 +342,8 @@ namespace nbm
       {"Pastello azzurro", QT_TRANSLATE_NOOP ("NbmTheme", "Pastel blue")},
       {"Malva", QT_TRANSLATE_NOOP ("NbmTheme", "Mauve")},
       {"Scia meteorica", QT_TRANSLATE_NOOP ("NbmTheme", "Meteor trail")},
+      {"Alto contrasto nero", QT_TRANSLATE_NOOP ("NbmTheme", "High contrast, black")},
+      {"Alto contrasto bianco", QT_TRANSLATE_NOOP ("NbmTheme", "High contrast, white")},
     };
     for (auto const& l : labels)
       if (name == QLatin1String {l[0]}) return QCoreApplication::translate ("NbmTheme", l[1]);
@@ -336,6 +359,19 @@ namespace nbm
   {
     if (!themes ().contains (name)) return false;
     return QColor {vars (name).value ("back")}.lightness () < 128;
+  }
+
+  QString themeLinks (QString html, QString const& name)
+  {
+    auto const theme = name.isEmpty () && qApp ? qApp->property ("nbmTheme").toString () : name;
+    if (isDarkTheme (theme))
+      html.replace (QStringLiteral ("<a href="), QStringLiteral ("<a style=\"color:%1\" href=").arg (themeColor (theme, "accent")));
+    return html;
+  }
+
+  bool isHighContrastTheme (QString const& name)
+  {
+    return name.startsWith (QLatin1String {"Alto contrasto"}) && themes ().contains (name);
   }
 
   // IC8TEM-Claude (5/12, schermi piccoli): sotto 1600x900 pulsanti piu' piccoli del 25% (NBM_SMALL_SCREEN=1/0 per le prove)
@@ -383,6 +419,7 @@ QMainWindow QToolButton[popupMode="2"] { padding-right: 16px; }
       }
     QString qss = QString::fromLatin1 (kTemplate);
     if (dark) qss += QString::fromLatin1 (kDarkTemplate);   // IC8TEM-Claude (5/12, tema scuro): solo temi scuri
+    if (isHighContrastTheme (name)) qss += QString::fromLatin1 (kContrastTemplate);   // voce 864
     if (isSmallScreen ()) qss += QString::fromLatin1 (kSmallTemplate);   // IC8TEM-Claude (5/12, schermi piccoli)
     static QRegularExpression const re {"@([a-z0-9]+)@"};
     QString out;
@@ -408,6 +445,7 @@ QMainWindow QToolButton[popupMode="2"] { padding-right: 16px; }
         auto const e = base.indexOf (kEnd, b);
         base.remove (b, (e < 0 ? base.size () : e + int (qstrlen (kEnd))) - b);
       }
+    if (qApp) qApp->setProperty ("nbmTheme", name);   // per themeLinks
     auto const qss = themeStyleSheet (name);
     if (qss.isEmpty ()) return base;
     return base + '\n' + kBegin + qss + kEnd;

@@ -91,8 +91,7 @@ namespace nbm
       bool tighten_;
     };
 
-    // Prove su Windows (solo --test-mode): NBM_UI_LIKE=linux|mac finge le misure di quel sistema, NBM_UI_RAW=1 le lascia
-    // come le darebbe il sistema (per confrontare prima e dopo)
+    // Prove su Windows (solo --test-mode): NBM_UI_LIKE=linux|mac finge le misure di quel sistema
     inline void install (QApplication& app, bool testMode)
     {
 #if defined (Q_OS_WIN)
@@ -109,10 +108,10 @@ namespace nbm
       Like const pretend = Like::Native;
       bool const mac = false;
 #endif
-      bool const raw = testMode && qgetenv ("NBM_UI_RAW") == "1";
+      Q_UNUSED (testMode);   // serve solo su Windows
       auto const key = app.style () ? app.style ()->objectName () : QString {};
       if (key.isEmpty ()) return;   // stile senza nome (non della fabbrica di Qt): non si sa rifare, resta com'e'
-      app.setStyle (new CompactStyle {key, mac, pretend, !raw});
+      app.setStyle (new CompactStyle {key, mac, pretend, true});
     }
   }
 }

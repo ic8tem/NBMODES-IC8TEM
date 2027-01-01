@@ -12,6 +12,7 @@
  */
 
 #include "decoderms.h"
+#include "nbm_sliding_lowpass.h"   // voce 894
 #include <stdlib.h>//IC8TEM: explicit for clang/libc++ (OpenBSD, Windows ARM64)
 #include "../HvMsPlayer/libsound/genpom.h"
 #include "ft_all_ap_def.h"
@@ -44,7 +45,6 @@ DecoderFt4::DecoderFt4(int id)
     first_ft4_ds = true;
     first_ft4detcad = true;
     first_ft4_sync4d = true;
-    first_subsft4 = true;
     first_ft4bm = true;
     first_ft4d = true;
     DEC_SAMPLE_RATE = 12000.0;
@@ -639,8 +639,6 @@ void DecoderFt4::subtractft4(double *dd,int *itone,double f0,double dt)
     const int NFRAME=(103+2)*576;//60480
     const int NMAX=21*3456;//=72576
     const int NFILT=1400;
-    const int NFFT=NMAX;
-    int offset_w = NFILT/2+25;
     int nstart=dt*12000.0+1.0-576.0;
 
     double complex *cref = new double complex[62481];//max rx=60481 +ramp
@@ -654,34 +652,6 @@ void DecoderFt4::subtractft4(double *dd,int *itone,double f0,double dt)
 
     gen_ft4cwaveRx(itone,f0,cref); //gen_ft4wave(itone,nsym,nsps,fs,f0,cref,xjunk,icmplx,NFRAME);
 
-    if (first_subsft4)
-    {
-        //! Create and normalize the filter
-        // IC8TEM-Claude (25/12, voce 783, prove di Linux della 1.15.0): il giro si ferma a NFILT/2-1 ma sotto si legge anche la cella
-        // NFILT/2, che non scriveva nessuno: con dello sporco in memoria il filtro nasceva guasto e quel decoder perdeva righe
-        double window[NFILT+100] __attribute__((aligned(16))) = {};//double *window= new double[NFILT+100];//
-        double fac=1.0/double(NFFT);
-        double sum=0.0;
-        for (int j = -NFILT/2; j < NFILT/2; ++j)
-        {//do j=-NFILT/2,NFILT/2
-            window[j+offset_w]=cos(pi*(double)j/(double)NFILT)*cos(pi*(double)j/(double)NFILT);
-            sum+=window[j+offset_w];
-        }
-        pomAll.zero_double_comp_beg_end(cw_subsft4,0,NMAX+25);
-        if (sum<=0.0) // no devide by zero
-            sum=0.01;
-        for (int i = 0; i < NFILT+1; ++i)
-            cw_subsft4[i]=window[i+offset_w-NFILT/2]/sum;//cw(1:NFILT+1)=window/sum
-
-        pomAll.cshift1(cw_subsft4,NMAX,(NFILT/2+1));    //cw=cshift(cw,NFILT/2+1);
-
-        f2a.four2a_c2c(cw_subsft4,NFFT,-1,1,decid);//call four2a(cw,nfft,1,-1,1)
-        for (int i = 0; i < NMAX; ++i)
-            cw_subsft4[i]*=fac;
-        first_subsft4=false;
-        //delete [] window;
-    }
-
     for (int i = 0; i < NFRAME; ++i)
     {
         int id=nstart+i-1;//0 -1
@@ -691,17 +661,16 @@ void DecoderFt4::subtractft4(double *dd,int *itone,double f0,double dt)
         }
     }
 
-    f2a.four2a_c2c(cfilt,NFFT,-1,1,decid);//call four2a(cfilt,nfft,1,-1,1)
-    for (int i = 0; i < NFFT; ++i)//cfilt(1:nfft)=cfilt(1:nfft)*cw(1:nfft)
-        cfilt[i]*=cw_subsft4[i];
-    f2a.four2a_c2c(cfilt,NFFT,1,1,decid);//call four2a(cfilt,nfft,1,1,1)
-
+    // IC8TEM-Claude (31/12, voce 894): il filtro a somme mobili al posto delle due trasformate da 72576 punti
     //! Subtract the reconstructed signal
-    for (int i = 0; i < NFRAME; ++i)//if(j.ge.1 .and. j.le.NMAX) dd(j)=dd(j)-2*REAL(cfilt(i)*cref(i))
-    {//do i=1,nframe
+    static nbm::SlidingLowpass const lowpass {NFILT};
+    lowpass.run(NFRAME,
+                [cfilt] (int k,double& x,double& y) {x=creal(cfilt[k]); y=cimag(cfilt[k]);},
+                [&] (int i,double x,double y)
+    {
         int j=nstart+i-1;//0 -1
-        if (j>=0 && j<NMAX) dd[j]-=1.94*creal(cfilt[i]*cref[i]);//2.35 1.94   2.18 1.93
-    }
+        if (j>=0 && j<NMAX) dd[j]-=1.94*(x*creal(cref[i])-y*cimag(cref[i]));//2.35 1.94   2.18 1.93
+    });
 
     delete [] cref;
     delete [] cfilt;

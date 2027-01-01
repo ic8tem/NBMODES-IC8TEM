@@ -43,7 +43,8 @@ namespace nbm
         {"actionSave_decoded", QT_TRANSLATE_NOOP ("NbmMenuTips", "Keeps the WAV only of periods where something was decoded."), nullptr, false, false},
         {"actionSave_all", QT_TRANSLATE_NOOP ("NbmMenuTips", "Keeps the WAV of every period: good to study signals, but fills the disk quickly."), nullptr, false, false},
         {"actionRemove_after_30days", QT_TRANSLATE_NOOP ("NbmMenuTips", "At start deletes ALL files older than 30 days in the save folder, not only recordings."), nullptr, false, false},
-        {"nbmMenuKeepWav", QT_TRANSLATE_NOOP ("NbmMenuTips", "After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked."), nullptr, true, false},
+        {"nbmMenuKeepWav", QT_TRANSLATE_NOOP ("NbmMenuTips", "After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them."), nullptr, true, false},
+        {"nbmMenuWavCap", QT_TRANSLATE_NOOP ("NbmMenuTips", "When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched."), nullptr, true, false},   // voce 932
         {"actionDelete_all_wav_files_in_SaveDir", QT_TRANSLATE_NOOP ("NbmMenuTips", "Deletes all the recordings of the save folder. They cannot be recovered."), nullptr, false, false},
         {"nbmMenuAllTxt", QT_TRANSLATE_NOOP ("NbmMenuTips", "How to keep ALL.TXT, the file with all decodes: one file, one per year or one per month."), nullptr, false, false},
         {"actionDon_t_split_ALL_TXT", QT_TRANSLATE_NOOP ("NbmMenuTips", "A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted."), nullptr, false, false},
@@ -92,6 +93,9 @@ namespace nbm
         {"nbmMenuVerboseArchive", QT_TRANSLATE_NOOP ("NbmMenuTips", "After how many days archived logs are deleted."), nullptr, true, false},
         {"nbmActVerboseFolder", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the folder where NBMODES-verbose.log is."), nullptr, false, false},
         {"nbmActVerboseArchiveFolder", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the folder with the logs of past days."), nullptr, false, false},
+        {"nbmActLast10Keep", QT_TRANSLATE_NOOP ("NbmMenuTips", "Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB."), nullptr, false, false},   // voce 869
+        {"nbmActLast10Decode", QT_TRANSLATE_NOOP ("NbmMenuTips", "Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening."), nullptr, false, false},   // voce 869
+        {"nbmActLast10Folder", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the folder with the WAV files of the last 10 minutes, to listen to them again."), nullptr, false, false},   // voce 869
         {"nbmActIniCopies", QT_TRANSLATE_NOOP ("NbmMenuTips", "Goes back to the settings of one of the last 7 days."), nullptr, false, false},   // voce 739
         {"nbmActFullCopy", QT_TRANSLATE_NOOP ("NbmMenuTips", "Puts settings, log and lists in one file, to move to another PC. Passwords are left out."), nullptr, false, false},   // voce 798
         {"nbmActFullCopyRestore", QT_TRANSLATE_NOOP ("NbmMenuTips", "Puts back settings, log and lists from a full copy, at the next start."), nullptr, false, false},   // voce 798
@@ -133,6 +137,8 @@ namespace nbm
         {"nbmActSmallMore", QT_TRANSLATE_NOOP ("NbmMenuTips", "Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before."), nullptr, false, false},   // voce 740
         {"nbmActTightLines", QT_TRANSLATE_NOOP ("NbmMenuTips", "Less space between one decode and the next: more lines in every view."), nullptr, false, false},   // voce 740
         {"nbmActSmallHash", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the callsigns between < > one point smaller in the decoded lines: long lines take less room and the country is easier to read."), nullptr, false, false},   // voce 853
+        {"nbmActBandStripes", QT_TRANSLATE_NOOP ("NbmMenuTips", "One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top."), nullptr, false, false},   // voce 862
+        {"nbmActDecodeSize", QT_TRANSLATE_NOOP ("NbmMenuTips", "Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings."), nullptr, false, false},   // voce 863
         {"nbmActTxCallsMe", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows under the TX box the stations that are calling you."), nullptr, false, false},
         {"nbmMenuAppearance", QT_TRANSLATE_NOOP ("NbmMenuTips", "Themes, colours and waterfall drawing. Decoding does not change."), nullptr, false, false},
         {"nbmMenuTheme", QT_TRANSLATE_NOOP ("NbmMenuTips", "Colours of the whole program. Changes at once, without restart."), nullptr, true, false},
@@ -170,8 +176,6 @@ namespace nbm
         {"actionQuickDecode", QT_TRANSLATE_NOOP ("NbmMenuTips", "The lightest: for slow PCs. Misses the weakest signals."), nullptr, false, false},
         {"actionMediumDecode", QT_TRANSLATE_NOOP ("NbmMenuTips", "A compromise between speed and weak signals."), nullptr, false, false},
         {"actionDeepestDecode", QT_TRANSLATE_NOOP ("NbmMenuTips", "Finds more weak signals, but keeps the processor busier."), nullptr, false, false},
-        {"nbmActSensitive", QT_TRANSLATE_NOOP ("NbmMenuTips", "Trial decoder that looks for weaker signals: more work for the PC."), nullptr, false, false},
-        {"nbmActSensitiveAuto", QT_TRANSLATE_NOOP ("NbmMenuTips", "FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late."), nullptr, false, false},
         {"nbmActRc9", QT_TRANSLATE_NOOP ("NbmMenuTips", "Trial signal preparation taken from JTDX rc9."), nullptr, false, false},
         {"nbmActB8Extra", QT_TRANSLATE_NOOP ("NbmMenuTips", "Also runs the WSJT-X b8 decoder: a few more stations, more work for the PC."), nullptr, false, false},
         {"nbmActLatePhase", QT_TRANSLATE_NOOP ("NbmMenuTips", "A third, later decoding pass: finds some more stations, uses the processor more."), nullptr, false, false},
@@ -216,6 +220,7 @@ namespace nbm
         {"nbmActMskDouble", QT_TRANSLATE_NOOP ("NbmMenuTips", "Which decoder to use for MSK144 pings."), nullptr, false, false},
         {"nbmActMskFrameSum", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sums the frames of one ping: helps with weak pings."), nullptr, false, false},
         {"nbmActMsNoDecodeLine", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes a line also for periods with no decodes, to see that reception goes on."), nullptr, false, false},
+        {"nbmActMsOtherModes", QT_TRANSLATE_NOOP ("NbmMenuTips", "Tries a strong unread ping again in the other meteor scatter modes."), nullptr, false, false},
         {"nbmActFsk441N", QT_TRANSLATE_NOOP ("NbmMenuTips", "A second FSK441 decoder next to the first one."), nullptr, false, false},
         {"nbmActSwl", QT_TRANSLATE_NOOP ("NbmMenuTips", "Also shows the short MSK144 messages between other stations."), nullptr, false, false},
         {"nbmMenuPcPower", QT_TRANSLATE_NOOP ("NbmMenuTips", "For slow PCs: how to lighten the decoder."), nullptr, false, false},
@@ -226,6 +231,7 @@ namespace nbm
         {"nbmActNb2", QT_TRANSLATE_NOOP ("NbmMenuTips", "Removes impulse noise, decoding both with and without it."), nullptr, false, false},
         {"nbmActMsNb", QT_TRANSLATE_NOOP ("NbmMenuTips", "Removes impulse noise without cutting meteor pings."), nullptr, false, false},
         {"nbmActMsZap", QT_TRANSLATE_NOOP ("NbmMenuTips", "Removes steady carriers before decoding MSK144."), nullptr, false, false},
+        {"nbmActMsCleanFsk", QT_TRANSLATE_NOOP ("NbmMenuTips", "Uses ZAP and NB2 also before decoding FSK441."), nullptr, false, false},
         {"nbmActAgcc", QT_TRANSLATE_NOOP ("NbmMenuTips", "Compensates the gain changes caused by the radio's AGC."), nullptr, false, false},
         {"nbmActFskNoClicks", QT_TRANSLATE_NOOP ("NbmMenuTips", "Removes clicks before decoding FSK441."), nullptr, false, false},
         {"nbmMenuRows", QT_TRANSLATE_NOOP ("NbmMenuTips", "Filters on the decoded lines: they hide, they do not change decoding."), nullptr, false, false},
@@ -416,6 +422,7 @@ namespace nbm
         {"nbmActLogCabrillo", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the log in Cabrillo format for a contest."), nullptr, false, false},
         {"nbmActLogEdi", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the log in EDI format for VHF and UHF contests."), nullptr, false, false},
         {"nbmActLogStates", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first."), nullptr, false, false},   // voce 858
+        {"nbmActLogNotSent", QT_TRANSLATE_NOOP ("NbmMenuTips", "The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again."), nullptr, false, false},   // voce 941
         {"nbmActLogOqrs", QT_TRANSLATE_NOOP ("NbmMenuTips", "Extracts the QSOs with one station, to answer a QSL request."), nullptr, false, false},
         {"nbmMenuLogSend", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sends the selected QSOs (or all, after a confirmation) to this service. Needs the Internet."), nullptr, true, false},
         {"nbmActPingNarrow", QT_TRANSLATE_NOOP ("NbmMenuTips", "Decodes again only this ping, with a narrow window."), nullptr, false, false},

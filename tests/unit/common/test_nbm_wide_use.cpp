@@ -248,6 +248,12 @@ private Q_SLOTS:
     QVERIFY (t.findChild<QLabel *> ("nbmWideMap65")->text ().contains ("144.125"));
     open->click ();
     QCOMPARE (asked.count (), 1);
+    auto * wait = t.findChild<QLabel *> ("nbmWideWaiting");   // voce 883: cambiata durante la TX
+    QVERIFY (wait && !wait->isVisible ());
+    t.setWaiting (true);
+    QVERIFY (wait->isVisible () && wait->text ().contains ("transmission ends"));
+    t.setWaiting (false);
+    QVERIFY (!wait->isVisible ());
     t.setUse (Use::Msk144);                       // non c'e' ancora
     QCOMPARE (t.use (), Use::Eme);
     auto * page = new QLabel {"msk"};
@@ -282,6 +288,7 @@ private Q_SLOTS:
         {
           bar->setCurrentIndex (i);
           t.setClash (clashText (Clash::Radio, vhf (116e6)));
+          t.setWaiting (true);
           QVERIFY2 (t.minimumSizeHint ().width () <= 900, qPrintable (QString::number (t.minimumSizeHint ().width ())));
           QVERIFY2 (t.heightForWidth (900) <= 200, qPrintable (QString::number (t.heightForWidth (900))));
         }

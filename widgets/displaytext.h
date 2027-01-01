@@ -41,6 +41,7 @@ namespace nbm
     QStringList huntQueue;
     // IC8TEM-Claude (4/12, C13): voci della scheda Notifications di JTDX (scheda Notifiche)
     QColor otherStd {0x80, 0x80, 0x80}; // JTDX colorStandardCall: altri messaggi standard e righe del mio DX con altri (C2)
+    bool contrast {false};              // voce 864: tema ad alto contrasto, il testo di ogni riga si legge sempre
     bool inverse {false};               // JTDX txtColor: scambia testo e sfondo delle righe ricevute
     bool markMyCall {false};            // JTDX redMarker: segno rosso a fine riga se c'e' il mio nominativo
     bool markPartner {false};           // JTDX blueMarker: segno blu se chi mi chiama e' il DX del QSO in corso
@@ -144,6 +145,13 @@ public:
   // nbmSmallHashRows rifa' le righe gia' scritte
   static void setNbmSmallHash (bool on) {s_nbmSmallHash = on;}
   void nbmSmallHashRows ();
+  // IC8TEM-Claude (31/12, voce 862, IC8TEM: «righe alterne in Attività di banda, scelta spenta di serie»): una riga si' e una no
+  // su un fondo appena diverso. Solo disegno (paintEvent), niente nel documento: i colori delle righe restano sopra
+  void setNbmStripes (bool on) {if (on != m_nbmStripes) {m_nbmStripes = on; viewport ()->update ();}}
+  static QColor nbmStripeColor (QColor const& base, QColor const& text);
+  bool nbmStriped (QTextBlock const& block) const;
+  // IC8TEM-Claude (31/12, voce 863, IC8TEM: «Ctrl e rotella cambiano la grandezza del carattere»): +1 o -1 a ogni scatto
+  Q_SIGNAL void nbmZoom (int step);
   // IC8TEM-Claude (22/12, voce 650, Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB; IC8TEM: «le decodifiche a video restano»):
   // il cambio di profilo completo ricrea la finestra; il documento delle righe (testo, colori, segni) passa intero a quella nuova.
   // nbmTakeLines: al massimo maxLines righe, le piu' nuove; nullptr = pannello vuoto; il documento diventa di chi chiama.
@@ -212,8 +220,6 @@ public:
   Q_SLOT void highlight_callsign (QString const& callsign, QColor const& bg, QColor const& fg, bool last_period_only);
 
 private:
-  void AudioAlerts();
-  QTimer alertsTimer;
   QString leftJustifyAppendage (QString message, QString const& appendage) const;
   void captureClick (QMouseEvent const *);
   void mousePressEvent (QMouseEvent *) override;
@@ -224,6 +230,9 @@ private:
   void nbmReadableOn (QColor const& oldBase);   // voce 650
   bool m_nbmWholeLines {false};
   bool m_nbmElide {false};
+  bool m_nbmStripes {false};   // voce 862
+  int m_nbmZoomAngle {0};      // voce 863: frazioni di scatto (rotelle hi-res e touchpad)
+  void wheelEvent (QWheelEvent *) override;
   bool viewportEvent (QEvent *) override;   // voce 109: fumetto con la riga intera sopra una riga tagliata
   void paintEvent (QPaintEvent *) override;   // NBMODES: linea spessa, rombo, tratteggio delle doppie righe
 
@@ -281,6 +290,8 @@ public:
   bool nbmUpgradeSourceMark (QString const& hms, QString const& msg);
   // IC8TEM-Claude (16/12, voce 450): segno del doppio ascolto «[S+R]», «[R]» in fondo a una riga della radio gia' scritta
   bool nbmAppendLineMark (QString const& hms, QString const& msg, QString const& mark);
+  // IC8TEM-Claude (31/12, voce 771): la radio ha trovato dopo una riga data come «solo S»: il suo «[S]» diventa «[S+R]»
+  bool nbmUpgradeSdrMark (QString const& hms, QString const& msg, QString const& mark);
 private:
   QColor m_nbmMarkColor;   // IC8TEM-Claude (4/12, C13): colore del segno «altri messaggi standard» (bit 32)
   // stesso mittente, stesso periodo, stessa frequenza: resta solo l'ultima decodifica (30/11)

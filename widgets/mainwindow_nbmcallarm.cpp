@@ -337,6 +337,7 @@ void MainWindow::nbmWaitCallBusyStop ()
                                                    m_nbmHuntOn || m_nbmMaOn, m_nbmWaitCallTx, maxTx);
   {
     QScopedValueRollback<bool> keep {m_nbmWaitCallKeep, AfterBusyStop::Keep == after};
+    m_nbmWpStay.mayRearm ();   // voce 859
     requestTxStop (TxEvidence::TxStopReason::DxQsoOnTxFrequency);
   }
   if (AfterBusyStop::Keep == after && ui->DX_Call_Button->isChecked ())

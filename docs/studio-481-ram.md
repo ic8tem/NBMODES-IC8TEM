@@ -48,7 +48,7 @@ Le crescite legittime restano sotto la soglia:
 Prove:
 
 - `test_nbm_gpu_leak_guard`: 14 casi PASS. Fra questi: la perdita di IK0LYL, una perdita più lenta, +17 MB l'ora per 24 ore (non scatta), picchi di 450 MB per 50 s (non scattano), crescite giuste a gradini, prova al rilascio anche nell'ordine di MainWindow, spegnimento senza perdita;
-- nel programma vero, `--test-mode` con `NBM_TEST_GPU_LEAK=23` (la perdita di IK0LYL simulata):
+- nel programma vero, `--test-mode` con `NBM_TEST_GPU_LEAK=23` (la perdita di IK0LYL simulata; comando tolto l'1/1 con la voce 886, A13):
   - GPU accesa alle 17:39:08, scatto alle 17:43:15 con +414 MB, cascata alla CPU;
   - la memoria torna da 953 a 392 MB impegnati (244 in uso) e resta piatta;
   - nel .ini `GpuLeakCard=Intel(R) HD Graphics 630|2026-12-17`;

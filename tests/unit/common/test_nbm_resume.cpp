@@ -6,6 +6,9 @@
 #include <CoreFoundation/CoreFoundation.h>
 #include <time.h>
 #endif
+#ifdef Q_OS_WIN
+#include <windows.h>
+#endif
 
 using nbm::resume::Detector;
 using nbm::resume::kGapMs;
@@ -59,6 +62,33 @@ private Q_SLOTS:
     nbm::power::install ([] (nbm::power::Event) {});   // la seconda sostituisce solo la funzione
     QVERIFY (nbm::power::systemEventsInstalled ());
     QCOMPARE (calls, 0);
+#endif
+  }
+
+  // voce 934: PC sveglio finche' si riceve o si trasmette; fra RX e TX nessun buco; si lascia a Monitor spento e in chiusura
+  void awakeWhileMonitoring ()
+  {
+    nbm::power::AwakeHold h;
+    QVERIFY (!h.want (false, false, false, 1000));
+    QVERIFY (h.want (true, false, false, 2000));
+    QVERIFY (h.want (false, false, false, 3000));                  // PTT che sale: ne' RX ne' TX
+    QVERIFY (h.want (false, true, false, 4000));
+    QVERIFY (h.want (true, false, false, 9000000));                // risveglio dopo ore
+    QVERIFY (h.want (false, false, false, 9000000 + 29999));
+    QVERIFY (!h.want (false, false, false, 9000000 + 30000));      // Monitor spento dall'operatore
+    QVERIFY (!h.want (false, false, false, 9000000 + 31000));
+    QVERIFY (h.want (true, false, false, 9100000));
+    QVERIFY (!h.want (true, false, true, 9101000));                // in chiusura subito
+#ifdef Q_OS_WIN
+    QVERIFY (nbm::power::keepAwake (true));
+    // la richiesta di prima torna indietro: solo il sistema, mai lo schermo
+    EXECUTION_STATE const before = SetThreadExecutionState (ES_CONTINUOUS);
+    QVERIFY (before & ES_SYSTEM_REQUIRED);
+    QVERIFY (!(before & ES_DISPLAY_REQUIRED));
+    QVERIFY (nbm::power::keepAwake (true) && nbm::power::keepAwake (false));
+    QVERIFY (!(SetThreadExecutionState (ES_CONTINUOUS) & ES_SYSTEM_REQUIRED));
+#else
+    QVERIFY (!nbm::power::keepAwake (true));
 #endif
   }
 

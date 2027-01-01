@@ -119,7 +119,7 @@ namespace nbm
     }
 
     // voce 447 A2: nero e scala di Tono/Contrasto (voce 67), calcolati una volta per colonna o per immagine e non per
-    // pixel (std::pow a ogni pixel). Stessi float di mapColour, quindi stessi colori
+    // pixel (std::pow a ogni pixel). Stessi float di prima, quindi stessi colori
     struct ColourScale
     {
       float offset, scale;
@@ -615,6 +615,26 @@ namespace nbm
     auto_->setToolTip (tr ("N1: at the end of each period a small neural network finds meteor and aircraft pings "
                            "(not sparks or carriers) and decodes those areas by itself, as with a left click."));
     head->addWidget (auto_);
+    // voce 908: ping non letti; lo stesso pulsante c'e' nella riga sotto il display (disposizione MSHV)
+    auto lostButton = [this] {
+        auto * b = new QPushButton {this};
+        auto * menu = new QMenu {b};
+        menu->setToolTipsVisible (true);
+        connect (menu, &QMenu::aboutToShow, this, [this, menu] {fillLostMenu (menu);});
+        b->setMenu (menu);
+        b->setToolTip (tr ("The last %1 pings that no decoder has read, with their audio: choose one to read it again with the "
+                           "mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.").arg (kLostMax));
+        return b;
+      };
+    if (channel_ == Channel::First)
+      {
+        lostHead_ = lostButton ();
+        lostHead_->setObjectName ("nbmPingLost");
+        head->addWidget (lostHead_);
+        lostRow_ = lostButton ();
+        lostRow_->setObjectName ("nbmPingLostRow");
+        refreshLost ();
+      }
     connect (auto_, &QCheckBox::toggled, this, [this] (bool on) {
         if (decodeAll_ && decodeAll_->isChecked () != on) {QSignalBlocker b {decodeAll_}; decodeAll_->setChecked (on);}
         Q_EMIT autoChanged (on);
@@ -890,6 +910,7 @@ namespace nbm
           auto * l = new QLabel {label, controls_};
           l->setObjectName ("nbmMuted");
           h->addWidget (l);
+          if (!speedLab_) speedLab_ = l;   // il primo e' «Velocita'» (fitControls)
           auto * s = new QSpinBox {controls_};
           s->setRange (lo, hi);
           s->setSingleStep (step);
@@ -930,9 +951,11 @@ namespace nbm
       connect (save2_, &QPushButton::clicked, this, [this] {savePeriod (previous_, save2_);});
       h->addWidget (save1_);
       h->addWidget (save2_);
+      if (lostRow_) h->addWidget (lostRow_);   // voce 908
       h->addSpacing (8);
       h->addStretch (1);   // il livello della riga bianca, ZAP e NB2 entrano prima di qui (setEmbedded)
       controls_->hide ();
+      controls_->installEventFilter (this);
       v->addWidget (controls_);
     }
     // ---- voce 67: riga del modo (come MSHV: modo, Decodifica tutto, Tempo reale, testo TX, livello)
@@ -953,22 +976,24 @@ namespace nbm
         fh->setContentsMargins (0, 0, 0, 0);
         fh->setSpacing (4);
         auto * l = new QLabel {tr ("Threshold"), fskBox_};
+        fskThresholdLab_ = l;
         l->setObjectName ("nbmMuted");
         fskThreshold_ = new QSpinBox {fskBox_};
         fskThreshold_->setObjectName ("nbmFskThreshold");
-        fskThreshold_->setRange (-2, 6);
-        fskThreshold_->setValue (-1);
+        fskThreshold_->setRange (nbm::fsk441rx::kThresholdAuto, nbm::fsk441rx::kThresholdMax);
+        fskThreshold_->setSpecialValueText (tr ("Auto", "FSK441 threshold following the noise"));   // voce 906: sotto -2 dB
+        fskThreshold_->setValue (nbm::fsk441rx::kThresholdDefault);
         fskThreshold_->setSuffix (QStringLiteral (" dB"));
         auto const tip = tr ("FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). "
                              "Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines "
-                             "(shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines");
+                             "(shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. "
+                             "Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down");
         fskThreshold_->setToolTip (tip);
         l->setToolTip (tip);
         fskPartial_ = new BoldToggle {tr ("Partial"), fskBox_};
         fskPartial_->setObjectName ("nbmPingToggle");
         fskPartial_->setCheckable (true);
         fskPartial_->setChecked (true);
-        fskPartial_->setMinimumWidth (QFontMetrics {fskPartial_->font ()}.horizontalAdvance (fskPartial_->text ()) + 24);
         fskPartial_->setToolTip (tr ("FSK441: short pings (up to 120 ms) also show the piece of message they carry, "
                                      "instead of being discarded"));
         fh->addWidget (l);
@@ -985,7 +1010,7 @@ namespace nbm
         fskEngineN_ = new QCheckBox {tr ("2nd decoder (N)"), fskBox_};
         fskEngineN_->setObjectName ("nbmFskEngineN");
         fskEngineN_->setChecked (false);
-        fskEngineN_->setToolTip (tr ("Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard."));
+        fskEngineN_->setToolTip (tr ("Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right."));
         fh->addWidget (fskEngineN_);
         connect (fskEngineN_, &QCheckBox::toggled, this, [this] (bool on) {Q_EMIT fskEngineNChanged (on);});
         // IC8TEM-Claude (11/12, voce 178, proposta 8, IC8TEM: «Sked: 1st/2nd fissati per tutto lo sked; fine sked a tempo»)
@@ -1010,7 +1035,6 @@ namespace nbm
         fskNoClicks_ = new BoldToggle {tr ("No clicks"), fskBox_};
         fskNoClicks_->setObjectName ("nbmPingToggle");
         fskNoClicks_->setCheckable (true);
-        fskNoClicks_->setMinimumWidth (QFontMetrics {fskNoClicks_->font ()}.horizontalAdvance (fskNoClicks_->text ()) + 24);
         fskNoClicks_->setToolTip (tr ("FSK441: pings shorter than about 25 ms with the same energy over the whole band and "
                                       "without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before "
                                       "decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is "
@@ -1096,7 +1120,8 @@ namespace nbm
       txLab_->setObjectName ("nbmPingTxBox");
       txLab_->setTextFormat (Qt::PlainText);
       txLab_->setToolTip (tr ("Message being sent or about to be sent"));
-      txLab_->setMinimumWidth (QFontMetrics {txLab_->font ()}.horizontalAdvance (QStringLiteral ("JL2TAW/P IC8TEM R-15")) + 20);
+      txFullW_ = QFontMetrics {txLab_->font ()}.horizontalAdvance (QStringLiteral ("JL2TAW/P IC8TEM R-15")) + 20;
+      txLab_->setMinimumWidth (txFullW_);
       h->addWidget (txLab_);
       h->addStretch (1);
       levelLab_ = new QLabel {status_};
@@ -1108,6 +1133,7 @@ namespace nbm
           "QPushButton#nbmPingToggle {padding: 3px 10px;}"
           "QPushButton#nbmPingToggle:checked {background: #1f7a2e; color: #e9ffe9; border: 1px solid #2fa443;}"));
       status_->hide ();
+      status_->installEventFilter (this);
       v->addWidget (status_);
     }
     refreshList ();
@@ -1292,8 +1318,6 @@ namespace nbm
   {
     if (fskEngineN_ && fskEngineN_->isChecked () != on) fskEngineN_->setChecked (on);
   }
-
-  bool PingDisplay::fskEngineN () const {return fskEngineN_ && fskEngineN_->isChecked ();}
 
   void PingDisplay::setFskNoClicks (bool on)
   {
@@ -1540,11 +1564,6 @@ namespace nbm
 
   // voce 67: Tono sposta il nero (+/-15 dB), Contrasto cambia la scala (22 dB di serie, da 88 a 5,5 dB).
   // A 50/50 il colore e' quello di prima: (rel - 3) / 22
-  QRgb PingDisplay::mapColour (float rel) const
-  {
-    return ColourScale {tone_, contrast_, palette_} (rel);
-  }
-
   void PingDisplay::rebuildImage (PingPeriod & p) const
   {
     if (p.waterfall.isNull () || p.rel.size () < p.columns * kBinsAll) return;
@@ -1626,10 +1645,98 @@ namespace nbm
     return done;
   }
 
+  // IC8TEM-Claude (1/1, foto della 1.19, FSK441 nella vista MSHV): la riga del modo (Soglia, Parziali, 2° decoder, Sked, No
+  // impulsi, Anche MSK144, ..., livello e Watchdog) non entrava in 1366 punti e Qt stringeva i comandi uno sull'altro: «2° de»,
+  // «No impu», «60 r». Quando non entra si accorciano, in quest'ordine, le scritte che si capiscono anche corte (il suggerimento
+  // resta intero): «(N)», «+MSK144», la parola «Soglia», il riquadro del messaggio TX. Torna lo spazio, tornano intere.
+  int PingDisplay::statusSaved (int level) const
+  {
+    int const gap = 4;   // spazio fra i comandi di fskBox_
+    int w = 0;
+    auto const cut = [] (QWidget const * x, QString const& full, QString const& brief) {
+        QFontMetrics const fm {x->font ()};
+        return std::max (0, fm.horizontalAdvance (full) - fm.horizontalAdvance (brief));
+      };
+    bool const fsk = !fskBox_->isHidden ();
+    if (level >= 1 && fsk && !fskEngineN_->isHidden ()) w += cut (fskEngineN_, tr ("2nd decoder (N)"), QStringLiteral ("(N)"));
+    if (level >= 2 && !mskAlso_->isHidden ()) w += cut (mskAlso_, tr ("Also MSK144"), QStringLiteral ("+MSK144"));
+    if (level >= 3 && fsk) w += fskThresholdLab_->sizeHint ().width () + gap;
+    if (level >= 4) w += std::max (0, txFullW_ - 140);
+    return w;
+  }
+
+  void PingDisplay::setStatusLevel (int level)
+  {
+    if (level == statusLevel_) return;
+    statusLevel_ = level;
+    fskEngineN_->setText (level >= 1 ? QStringLiteral ("(N)") : tr ("2nd decoder (N)"));
+    mskAlso_->setText (level >= 2 ? QStringLiteral ("+MSK144") : tr ("Also MSK144"));
+    fskThresholdLab_->setVisible (level < 3);
+    txLab_->setMinimumWidth (level >= 4 ? std::min (140, txFullW_) : txFullW_);
+  }
+
+  void PingDisplay::fitStatus ()
+  {
+    if (!embedded_ || !status_->layout ()) return;
+    int const have = status_->width ();
+    int const full = status_->layout ()->minimumSize ().width () + statusSaved (statusLevel_);   // quanto vorrebbe tutta intera
+    int level = 0;
+    while (level < 4 && full - statusSaved (level) > have) ++level;
+    // per riallungare ci vuole un po' di spazio in piu': senza, sul filo la riga cambierebbe a ogni giro
+    if (level < statusLevel_)
+      while (level < statusLevel_ && full - statusSaved (level) + 12 > have) ++level;
+    setStatusLevel (level);
+  }
+
+  // IC8TEM-Claude (1/1/2027, prova completa della 1.19, vista MSHV in tedesco a 800x640 in MSK144: il cursore del livello
+  // copriva «0 dB», che usciva dalla riga): col pulsante dei ping non letti (voce 908) la riga sotto il display non ci sta
+  // piu'. Prima sparisce la scritta «Livello della riga bianca», poi «Velocita'»: il fumetto dei comandi dice cosa fanno.
+  int PingDisplay::controlsSaved (int level) const
+  {
+    int w = 0;
+    if (level >= 1) w += levelLabel_->sizeHint ().width () + std::max (0, levelW_->layout ()->spacing ());
+    if (level >= 2) w += speedLab_->sizeHint ().width () + std::max (0, controlsL_->spacing ());
+    return w;
+  }
+
+  void PingDisplay::setControlsLevel (int level)
+  {
+    if (level == controlsLevel_) return;
+    controlsLevel_ = level;
+    levelLabel_->setVisible (level < 1);
+    speedLab_->setVisible (level < 2);
+    levelW_->layout ()->invalidate ();   // la misura nuova vale subito, non al giro dopo
+    levelW_->updateGeometry ();
+  }
+
+  void PingDisplay::fitControls ()
+  {
+    if (!embedded_ || !levelLabel_ || !speedLab_) return;
+    int const have = controls_->width ();
+    int const full = controlsL_->minimumSize ().width () + controlsSaved (controlsLevel_);
+    int level = 0;
+    while (level < 2 && full - controlsSaved (level) > have) ++level;
+    if (level < controlsLevel_)   // come in fitStatus: per riallungare ci vuole un po' di spazio in piu'
+      while (level < controlsLevel_ && full - controlsSaved (level) + 12 > have) ++level;
+    setControlsLevel (level);
+  }
+
+  bool PingDisplay::eventFilter (QObject * o, QEvent * e)
+  {
+    if (e->type () == QEvent::Resize || e->type () == QEvent::LayoutRequest || e->type () == QEvent::Show)
+      {
+        if (o == status_) fitStatus ();
+        else if (o == controls_) fitControls ();
+      }
+    return QWidget::eventFilter (o, e);
+  }
+
   void PingDisplay::setEmbedded (bool on)
   {
     if (embedded_ == on) return;
     embedded_ = on;
+    if (!on) setStatusLevel (0);   // le altre viste copiano queste scritte (voce 815)
+    if (!on) setControlsLevel (0);
     if (on) setMinimumSize (0, 0);   // voce 464: dentro la finestra principale i minimi non sono piu' della finestra a parte
     head_->setVisible (!on);
     stats_->setVisible (!on);
@@ -1974,6 +2081,26 @@ namespace nbm
     QVector<double> times;
     for (auto const& d : p.decodes) times << d.t;
     session_.addPeriod (p.segs, times);
+    // voce 908: i ping rimasti senza riga; un periodo escluso dalla ricezione non conta
+    if (channel_ == Channel::First && !(rxExcluded && rxExcluded (p.utc)))
+      {
+        QVector<PingSeg> unread;   // voce 903
+        for (auto const& s : p.segs)
+          if (!pingDecoded (s, times))
+            {
+              unread << s;
+              LostPing l;
+              l.seg = s;
+              l.utc = p.utc;
+              l.mode = msMode_;
+              l.trPeriod = p.trPeriod;
+              l.samples = p.samples;
+              lost_.prepend (l);
+            }
+        while (lost_.size () > kLostMax) lost_.removeLast ();
+        refreshLost ();
+        if (!unread.isEmpty ()) Q_EMIT unreadPings (unread, p.samples, p.utc, p.trPeriod);
+      }
     // IC8TEM-Claude (11/12, voce 11): esito delle zone che la N1 ha fatto provare (il periodo esce del tutto: le
     // righe della doppia passata e dei clic sono gia' arrivate)
     if (!p.autoZones.isEmpty ())
@@ -1989,6 +2116,72 @@ namespace nbm
           }
         nbm::n1Learn (nbm::n1Calib (), zones, QList<double> (times.cbegin (), times.cend ()));
       }
+  }
+
+  // ---- voce 908
+  void PingDisplay::refreshLost ()
+  {
+    for (auto * b : {lostHead_, lostRow_})
+      if (b)
+        {
+          b->setText (tr ("Unread: %1").arg (lost_.size ()));
+          b->setEnabled (!lost_.isEmpty ());
+        }
+  }
+
+  void PingDisplay::fillLostMenu (QMenu * menu)
+  {
+    menu->clear ();
+    for (int i = 0; i < lost_.size (); ++i)
+      {
+        auto const& l = lost_.at (i);
+        QString text = QStringLiteral ("%1 · %2 s · %3 dB · %4 ms · %5 Hz · %6").arg (l.utc).arg (l.seg.t0, 0, 'f', 1)
+          .arg (QString::asprintf ("%+.0f", l.seg.peakDb)).arg (int ((l.seg.t1 - l.seg.t0) * 1000 + 0.5)).arg (int (l.seg.freqHz + 0.5)).arg (l.mode);
+        if (!l.read.isEmpty ()) text += QStringLiteral (" → ") + l.read;
+        else if (l.tried) text += QStringLiteral (" → ") + tr ("nothing read");
+        auto * a = menu->addAction (text.replace (QLatin1Char ('&'), QStringLiteral ("&&")));
+        connect (a, &QAction::triggered, this, [this, utc = l.utc, t0 = l.seg.t0] {
+            // l'elenco puo' essersi spostato mentre il menu era aperto
+            for (int k = 0; k < lost_.size (); ++k)
+              if (lost_.at (k).utc == utc && lost_.at (k).seg.t0 == t0) {rereadLost (k); return;}
+          });
+      }
+  }
+
+  void PingDisplay::rereadLost (int index)
+  {
+    if (index < 0 || index >= lost_.size ()) return;
+    auto & l = lost_[index];
+    l.tried = true;
+    PingPeriod p;
+    p.samples = l.samples;
+    p.utc = l.utc;
+    p.trPeriod = l.trPeriod;
+    double const t0 = std::max (0.0, l.seg.t0 - 0.1), t1 = std::min (l.trPeriod, l.seg.t1 + 0.1);
+    autoPeriod_ = &p;       // chi riceve pick copia l'audio prima di tornare
+    manualPick_ = true;     // clic dell'operatore
+    Q_EMIT pick (t0, t1, false);
+    manualPick_ = false;
+    autoPeriod_ = nullptr;
+  }
+
+  bool PingDisplay::takeLost (QString const& utc, double t, QString const& message)
+  {
+    if (holdsPeriod (utc)) return false;
+    int at = -1;
+    double best = 1e9;
+    for (int i = 0; i < lost_.size (); ++i)
+      {
+        auto const& l = lost_.at (i);
+        if (l.utc != utc || !l.tried) continue;
+        double const off = t < l.seg.t0 ? l.seg.t0 - t : t > l.seg.t1 ? t - l.seg.t1 : 0.0;
+        if (off < best) {best = off; at = i;}
+      }
+    if (at < 0) return false;
+    auto const text = message.trimmed ();
+    auto & read = lost_[at].read;
+    if (!text.isEmpty () && !read.split (QStringLiteral (" | ")).contains (text)) read += (read.isEmpty () ? QString {} : QStringLiteral (" | ")) + text;
+    return true;
   }
 
   void PingDisplay::listPick (QListWidgetItem * it, bool wide, bool force)

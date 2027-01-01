@@ -19,8 +19,6 @@ public:
   explicit Multiplier (AD1CCty const *);
   ~Multiplier ();
   void reload (CabrilloLog const *);
-  worked_set const& entities_worked () const;
-  worked_set const& grids_worked () const;
 
 private:
   class impl;

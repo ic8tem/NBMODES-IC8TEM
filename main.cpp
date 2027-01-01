@@ -145,6 +145,7 @@
 #include "widgets/NbmIniBackup.hpp"   // IC8TEM-Claude 18/12, voce 499: copia di sicurezza del .ini
 #include "widgets/NbmFullCopy.hpp"   // IC8TEM-Claude 28/12, voce 798: copia completa in un file
 #include "widgets/NbmUpdateRestart.hpp"   // IC8TEM-Claude 20/12, voce 546: riavvio dopo l'aggiornamento
+#include "widgets/NbmEqslSecret.hpp"   // IC8TEM-Claude (1/1/2027, voce 942): password eQSL nel portachiavi
 #include "widgets/NbmFullProfiles.hpp"   // IC8TEM-Claude 22/12, voce 650: --config e --rig-name
 #include "widgets/NbmIqPrograms.hpp"   // voce 650: riavvio se la radio di prima resta bloccata
 #include "widgets/MessageBox.hpp"       // last to avoid nasty MS macro definitions
@@ -161,15 +162,18 @@ namespace
   // IC8TEM-Claude (10/12, voce 203): segreti della Configurazione (chiave API Wavelog/Cloudlog) nel portachiavi del
   // sistema. Un posto per istanza (--rig-name: il nome dell'applicazione lo contiene); in --test-mode un posto a
   // parte, cosi' le prove non toccano mai la chiave vera dell'operatore.
-  QString secretService ()
+  // voce 942: quelli di eQSL hanno gia' l'istanza nel nome (NbmEqslSecret.hpp), e un'altra istanza puo' leggerli per copiarli
+  QString secretService (QString const& account)
   {
-    return QStringLiteral ("NBMODES-IC8TEM/wavelog") + (QStandardPaths::isTestModeEnabled () ? QStringLiteral ("-test") : QString {})
+    auto const test = QStandardPaths::isTestModeEnabled () ? QStringLiteral ("-test") : QString {};
+    if (nbm::eqslsecret::isEqsl (account)) return QStringLiteral ("NBMODES-IC8TEM/eqsl") + test;
+    return QStringLiteral ("NBMODES-IC8TEM/wavelog") + test
       + QStringLiteral ("/") + QCoreApplication::applicationName ();
   }
 
   QString secretLoad (QString const& account)
   {
-    return nbm::keychain::available () ? nbm::keychain::load (secretService (), account) : QString {};
+    return nbm::keychain::available () ? nbm::keychain::load (secretService (account), account) : QString {};
   }
 
   bool secretStore (QString const& account, QString const& secret)
@@ -177,10 +181,10 @@ namespace
     if (!nbm::keychain::available ()) return false;
     if (secret.isEmpty ())
       {
-        nbm::keychain::remove (secretService (), account);
+        nbm::keychain::remove (secretService (account), account);
         return true;
       }
-    return nbm::keychain::store (secretService (), account, secret);
+    return nbm::keychain::store (secretService (account), account, secret);
   }
 
 #if QT_VERSION < QT_VERSION_CHECK (5, 15, 0)
@@ -1630,7 +1634,9 @@ int main(int argc, char *argv[])
         {
           nbm_ini_path = QDir {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)}
             .absoluteFilePath (a.applicationName () + ".ini");
-          nbm_ini_restore = nbm::inibackup::checkAtStartup (nbm_ini_path);
+          // voce 930: con la copia di prima dell'aggiornamento buona, quella di un giorno non serve (e' piu' vecchia)
+          nbm_ini_restore = nbm::inibackup::checkAtStartup (nbm_ini_path, QDateTime::currentDateTime (),
+            nbm::inibackup::Health::Good != nbm::inibackup::checkFile (nbm::updrestart::settingsBackupPath (nbm_ini_path)));
         }
       // IC8TEM-Claude (20/12, voce 546, IU1DOF «ha perso tutte impostazioni», IC8TEM: «recupera le impostazioni»): primo
       // avvio dopo un aggiornamento (c'e' <nome>.ini.nbm-update, scritta da Updater::applyAndRestart). Dopo la voce 499:
@@ -1713,12 +1719,15 @@ int main(int argc, char *argv[])
         {
           if (nbm_ini_restore.restored)
             LOG_WARN ("Impostazioni: " << nbm_ini_path.toStdString () << " era " << nbm::inibackup::healthText (nbm_ini_restore.found)
-                      << ": rimessa l'ultima copia buona (" << nbm::inibackup::backupPath (nbm_ini_path).toStdString ()
+                      << ": rimessa " << (nbm_ini_restore.day.isValid ()
+                                          ? "la copia di un giorno (.lastgood era " + std::string {nbm::inibackup::healthText (nbm_ini_restore.backup)}
+                                            + "; " + nbm::inibackup::dailyPath (nbm_ini_path, nbm_ini_restore.day).toStdString ()
+                                          : "l'ultima copia buona (" + nbm::inibackup::backupPath (nbm_ini_path).toStdString ())
                       << "), quello rovinato tenuto come " << nbm_ini_restore.keptAs.toStdString ());
           else
             LOG_ERROR ("Impostazioni: " << nbm_ini_path.toStdString () << " era " << nbm::inibackup::healthText (nbm_ini_restore.found)
                        << " e la copia di sicurezza e' " << nbm::inibackup::healthText (nbm_ini_restore.backup)
-                       << ": niente da rimettere");
+                       << ", nessuna copia dei giorni scorsi buona: niente da rimettere");
         }
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST
       if (best_sp_test || wait_features_test || operating_band_test)
@@ -1741,10 +1750,10 @@ int main(int argc, char *argv[])
 #ifdef NBM_COLLAUDO_ARIA
           // voce 135: collaudo in aria RX/TX: Multi Answer spento (un QSO alla volta), letture di potenza/ROS/ALC
           // accese (le valuta il collaudo)
-          st->setValue ("NBM/MultiAnswer/On", false);
+          // (voce 933: la Multi Answer parte sempre spenta)
           st->setValue ("Configuration/PWRandSWR", true);
 #else
-          st->setValue ("NBM/MultiAnswer/On", true);
+          // voce 933: la Multi Answer parte sempre spenta, la accende chi collauda
           st->setValue ("NBM/MultiAnswer/MaxSlots", 2);
           st->setValue ("NBM/MultiAnswer/Smsg", true);
 #endif
@@ -1967,7 +1976,12 @@ int main(int argc, char *argv[])
       if (nbm_ini_restore.restored && !automated_test && !nbm_autotest)
         MessageBox::warning_message (nullptr,
           a.translate ("main", "The settings file was damaged (probably the PC was switched off while it was being saved)."),
-          a.translate ("main", "NBMODES has put back the last good copy of your settings by itself. Check the radio and audio "
+          nbm_ini_restore.day.isValid ()
+          // voce 930: anche .lastgood non era buona, si dice di che giorno sono le impostazioni
+          ? a.translate ("main", "The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the "
+                                 "radio and audio settings; changes made since then are missing.\n\nThe damaged file is kept as:\n%2")
+            .arg (QLocale {}.toString (nbm_ini_restore.day, QLocale::ShortFormat), QDir::toNativeSeparators (nbm_ini_restore.keptAs))
+          : a.translate ("main", "NBMODES has put back the last good copy of your settings by itself. Check the radio and audio "
                                "settings; changes made after that copy may be missing.\n\nThe damaged file is kept as:\n%1")
             .arg (QDir::toNativeSeparators (nbm_ini_restore.keptAs)));
 
@@ -2317,6 +2331,12 @@ int main(int argc, char *argv[])
             }
 #endif
           Configuration::set_secret_store (&secretLoad, &secretStore);   // voce 203: prima della Configurazione
+          {
+            auto const eqsl = nbm::eqslsecret::migrate (*multi_settings.settings (), a.applicationName (), &secretLoad, &secretStore);
+            if (eqsl.moved || eqsl.kept)
+              LOG_INFO ("eQSL: password passate dal .ini al portachiavi: " << eqsl.moved << ", rimaste nel .ini: " << eqsl.kept
+                        << ", copie di sicurezza ripulite: " << eqsl.copies << ", non ripulite: " << eqsl.dirty);
+          }
           // IC8TEM-Claude (17/12, voce 481 A14, IC8TEM: «Sì, 2000 righe sui 4 GB»): storico dei pannelli piu' corto sui PC
           // con 4 GB o meno, prima di creare i pannelli
           DisplayText::setNbmMaxLines (nbm::panelMaxLines (nbm::totalRamMB ()));

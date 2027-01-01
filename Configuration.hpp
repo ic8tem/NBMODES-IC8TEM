@@ -154,42 +154,6 @@ public:
   QString Field_Day_Exchange() const;
   QString RTTY_Exchange() const;
   QString Contest_Name() const;
-  QString Blacklist1() const;
-  QString Blacklist2() const;
-  QString Blacklist3() const;
-  QString Blacklist4() const;
-  QString Blacklist5() const;
-  QString Blacklist6() const;
-  QString Blacklist7() const;
-  QString Blacklist8() const;
-  QString Blacklist9() const;
-  QString Blacklist10() const;
-  QString Blacklist11() const;
-  QString Blacklist12() const;
-  QString Whitelist1() const;
-  QString Whitelist2() const;
-  QString Whitelist3() const;
-  QString Whitelist4() const;
-  QString Whitelist5() const;
-  QString Whitelist6() const;
-  QString Whitelist7() const;
-  QString Whitelist8() const;
-  QString Whitelist9() const;
-  QString Whitelist10() const;
-  QString Whitelist11() const;
-  QString Whitelist12() const;
-  QString Pass1() const;
-  QString Pass2() const;
-  QString Pass3() const;
-  QString Pass4() const;
-  QString Pass5() const;
-  QString Pass6() const;
-  QString Pass7() const;
-  QString Pass8() const;
-  QString Pass9() const;
-  QString Pass10() const;
-  QString Pass11() const;
-  QString Pass12() const;
   QString Territory1() const;
   QString Territory2() const;
   QString Territory3() const;
@@ -203,7 +167,6 @@ public:
   bool PWR_and_SWR() const;
   bool check_SWR() const;
 
-  void setEU_VHF_Contest();
   QFont text_font () const;
   QFont decoded_text_font () const;
   qint32 id_interval () const;
@@ -229,7 +192,9 @@ public:
   bool livecq_upload () const;   // voce 811: solo la casella; la frequenza vera la guarda chi manda
   bool send_to_eqsl () const;
   QString eqsl_username () const;
-  QString eqsl_passwd () const;
+  QString eqsl_passwd () const;   // voce 942: dal portachiavi, letta la prima volta che serve
+  // IC8TEM-Claude (1/1/2027, voce 942): utente e password scritti nell'invio a mano. Vero se la password e' nel portachiavi
+  bool set_eqsl_login (QString const& user, QString const& password);
   QString eqsl_nickname () const;
   bool monitor_off_at_startup () const;
   bool monitor_last_used () const;
@@ -295,17 +260,9 @@ public:
   bool single_decode () const;
   bool twoPass() const;
   bool superFox() const;
-  bool bFox() const;
-  bool bHound() const;
   bool bLowSidelobes() const;
   bool x2ToneSpacing() const;
   bool x4ToneSpacing() const;
-  bool MyDx() const;
-  bool CQMyN() const;
-  bool NDxG() const;
-  bool NN() const;
-  bool EMEonly() const;
-  bool post_decodes () const;
   QString opCall() const;
   void opCall (QString const&);
   QString udp_server_name () const;
@@ -320,7 +277,6 @@ public:
   port_type n1mm_server_port () const;
   bool valid_n1mm_info () const;
   bool broadcast_to_n1mm() const;
-  bool broadcast_to_cloudlog() const;
   bool lowSidelobes() const;
   bool accept_udp_requests () const;
   bool udpWindowToFront () const;
@@ -424,7 +380,6 @@ public:
   bool alert_Wanted () const;
   bool alert_QSYmessage () const;
   bool alert_Enabled () const;
-  bool validate_otp_seed(QString);
   QString OTPSeed() const;
   QString OTPUrl() const;
   bool OTPEnabled() const;
@@ -623,7 +578,6 @@ public:
   Q_SLOT void transceiver_rf_power (int percent);   // NBMODES (voce 47): potenza RF 0-100 % via CAT
   Q_SLOT void transceiver_rx_gain_step (int step_db);
   Q_SLOT void transceiver_rx_gain_band (QString const& band);   // IC8TEM-Claude (11/12, voce 256): guadagno per banda   // NBMODES (voce 91): un passo del guadagno RX via TCI
-  Q_SLOT void transceiver_rx_gain_restore ();           // voce 91: guadagno RX com'era all'avvio
   Q_SLOT void requestContinuousReceiveDrain (quint64 requestId);
   Q_SLOT void transceiver_receive_discontinuity (JttyReceiveReason);
 

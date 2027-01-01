@@ -3482,6 +3482,26 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Izslēgtie diapazoni pazūd no joslas Diapazons, no kompaktās joslas diapazonu saraksta un no MSHV izkārtojuma. To frekvences paliek darba frekvenču sarakstā. Tā pati izvēle kā Skats › Režīmu un joslu pogas.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: beigt saukt Fox pēc:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Ja Hound ir ieslēgts un Fox neatbild, Tx apstājas pēc šī laika, skaitot no «Iespējot Tx». Lai turpinātu saukt, vēlreiz nospiediet «Iespējot Tx». Tx sargtaimeris joprojām ir spēkā.</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Bez operatora apturēt Tx pēc:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Ja tik daudz minūšu NBMODES nav lietota pele vai tastatūra, notiekošais QSO tiek pabeigts (ne ilgāk kā dažās minūtēs), pēc tam raidīšana apstājas, līdz nospiežat Iespējot Tx. Tas attiecas arī uz Multi Answer, Medības, Wait and Pounce un automātisko CQ. Tiek ņemti vērā tikai NBMODES logi: citu programmu lietošana šajā datorā vai komandas no JTAlert un GridTracker netiek skaitītas. Netiek izmantots WSPR un FST4W režīmā. Tx sargtaimeris darbojas kā līdz šim (nekad = izslēgts, noklusējums).</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Otrais FSK441 dekoders (N), pēc noklusējuma ieslēgts. Tas darbojas pēc MSHV ar to pašu audio un meklē pingus tikai 4 toņos, ar perioda klusākās sekundes troksni; platjoslas klikšķi tiek atmesti. CPU: apmēram 20 ms uz 30 s periodu jaunā datorā, dažas reizes vairāk vecā. Rindas, ko atradis tikai tas, ir atzīmētas ar (N): tās tiek rādītas un ierakstītas programmas žurnālā. Automātisko secību tās virza tikai tad, ja rinda ir viss DX ziņojums jums un abi izsaukuma signāli ir pareizi.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3939,6 +3959,30 @@ Kļūda: %2 - %3</translation>
 </context>
 <context>
     <name>DisplayText</name>
+    <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>Ticamība: droša. Galvenais dekoders to nolasīja pilnībā, bez palīdzības.</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>Ticamība: laba. Nolasīta pilnībā, bet tikai vēlajā fāzē (L).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>Ticamība: laba. Nolasīta ar jau zināmā palīdzību (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>Ticamība: laba. Nolasīta vēlajā fāzē (L) ar jau zināmā palīdzību (a1, a2…).</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>Ticamība: uz robežas (?). Tā var būt kļūdaina: pārbaudiet pirms atbildes.</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>Ticamība: uz robežas (⚠). Tā var būt kļūdaina: pārbaudiet pirms atbildes.</translation>
+    </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
@@ -7193,6 +7237,34 @@ Kļūda: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR dekodētājs nedarbojas</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>Dekodētāja fails trūkst vai ir bloķēts: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES mēģina vēlreiz katrā periodā.</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Raidīšana ir apturēta: lai to atsāktu, nospiediet Iespējot Tx.</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR dekodētājs atkal darbojas. Raidīšana ir apturēta: lai to atsāktu, nospiediet Iespējot Tx.</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>NBMODES %1 minūtes nav lietota pele vai tastatūra. Lai atkal raidītu, nospiediet Iespējot Tx.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX paliek izslēgts, līdz nospiežat Iespējot TX: to apturēja laika ierobežojums bez operatora</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Skeda frekvence MHz, Dopleru pieskaita NBMODES (piem., 144.125):</translation>
@@ -11171,6 +11243,18 @@ Nomainiet CQ: None uz citu opciju.</translation>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="154"/>
         <source>W&amp;&amp;P</source>
         <translation>W&amp;&amp;P</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>Wait and Pounce paliek gatavībā pēc katras stacijas</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>Pēc QSO vai stacijas, kas neatbild vai strādā ar citu, W&amp;P gaida nākamo CQ. Diapazonā jau nostrādātās stacijas izlaiž. Apstājas, kad izsaukumi bez QSO aizpilda raidīšanas sargsuņa laiku. Raida.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce izslēgts: %1 izsaukumi bez QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
@@ -19423,8 +19507,12 @@ Brīvais split: radio netiek sūtīta Tx frekvence, noskaņojiet to ar roku (rad
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Dubultā klausīšanās (S = SDR, R = radio): rindas, ko dzirdēja abi (S+R), tikai SDR (atzīmētas « S») un tikai radio, 15 minūšu blokos (00, 15, 30, 45), saskaitītas perioda beigās. Detalizētajā žurnālā ir viena rinda katram periodam un kopsavilkums ik pēc 15 minūtēm.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Dubultā klausīšanās (S = SDR, R = radio): rindas, ko dzirdēja abi (S+R), tikai SDR (atzīmētas «[S]») un tikai radio, 15 minūšu blokos (00, 15, 30, 45), saskaitītas perioda beigās. Detalizētajā žurnālā ir viena rinda katram periodam un kopsavilkums ik pēc 15 minūtēm.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Zīmes joslas aktivitātē: «[S]» = dzirdēja tikai SDR; tā kļūst par «[S+R]», ja radio vēlāk atrod to pašu rindu. Radio rindai nav zīmes, ja radio rindu zīmes ir izslēgtas, ja periods vēl nav saskaitīts («[R]» parādās aptuveni pēc trim periodiem), ja SDR nesaņēma vismaz 80% no šī perioda vai ja periods tika izlaists, jo jūs raidījāt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -19508,8 +19596,8 @@ Brīvais split: radio netiek sūtīta Tx frekvence, noskaņojiet to ar roku (rad
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Ar dubulto klausīšanos tajā pašā frekvencē SDR rindas nonāk Joslas aktivitātē, atzīmētas ar « S»: otra MS displeja nav.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Ar dubulto klausīšanos tajā pašā frekvencē SDR rindas nonāk Joslas aktivitātē, atzīmētas ar «[S]»: otra MS displeja nav.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -21900,6 +21988,10 @@ Zvana signāls, SNR dB, attālums vai valsts, azimuts, minūtes atpakaļ. ⧉ at
         <translation>Citi aktīvi brīdinājumi: %1</translation>
     </message>
     <message>
+        <source>%1 of %2</source>
+        <translation>%1 no %2</translation>
+    </message>
+    <message>
         <source>Transmission not started</source>
         <translation>Raidīšana nesākās</translation>
     </message>
@@ -22616,6 +22708,18 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <translation>Q65, Besela metrika (šauri signāli)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>Saglabāt pēdējās 10 skaņas minūtes</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>Vēlreiz dekodēt pēdējās 10 minūtes</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>Pēdējo 10 minūšu mape…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>Iepriekšējo dienu iestatījumi…</translation>
     </message>
@@ -22983,6 +23087,154 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
     <message>
         <source>1 day</source>
         <translation>1 diena</translation>
+    </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekoders ir apturēts: kamēr tas atkal nesāk darboties, nav ne dekodēšanas, ne raidīšanas. Žurnāls un radio turpina darboties.</translation>
+    </message>
+    <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>Tikai MSK144 turpina dekodēt un raidīt.</translation>
+    </message>
+    <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Kamēr tas atkal nesāk darboties, raidīšanas nav, izņemot MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekoders atkal darbojas. Raidīšana ir apturēta: lai to atsāktu, nospiediet Iespējot Tx.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>Dators ir pie robežas</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>%1 dekodēšana joprojām kavējas pat ar dekoderu minimumā (%2 s no pieejamām %3 s): jūsu atbildes var aiziet novēloti.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Izmēģiniet vieglo FT8 dekoderu un aizveriet programmas, kuras nav vajadzīgas.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Aizveriet programmas, kuras nav vajadzīgas.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Maksimālā vieta saglabātajiem WAV failiem</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Bez ierobežojuma</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Saglabātie WAV faili</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Saglabātie WAV faili aizņem %1 GB. No %2 NBMODES dzēsīs vecākos, lai nepārsniegtu %3 GB. Lai paturētu visus: ☰ › Fails › Saglabāt › Maksimālā vieta saglabātajiem WAV failiem › Bez ierobežojuma.</translation>
+    </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>Automātiskā augšupielāde uz %1 apturēta: %2.
+
+QSO paliek rindā un tiek nosūtīti, kad izlabojat eQSL iestatījumus vai nākamajā palaišanā.</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>Izlabots arī augšupielādes rindā: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>Izlabots QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>Izlabots žurnālā: %1.
+
+Sūtīt vēlreiz uz %2?
+
+Ja kļūdainā versija jau ir tiešsaistē, vispirms izdzēsiet to vietnē ar roku: citādi tā tur paliks vai vietne pareizo uzskatīs par dublikātu.</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Dažus no šiem QSO veica %1, bet tagad iestatītie konti pieder %2. Vai tomēr nosūtīt?</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Iespējot Tx</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteoru izkliede: mēģināt spēcīgus nenolasītus pingus citos režīmos</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>Pēc noklusējuma izslēgts. Spēcīgu pingu, ko nav nolasījis neviens dekoders, mēģina vēlreiz citos meteoru izkliedes režīmos (MSK144, FSK441, JTMS, ISCAT, JT6M). Tiek rādītas tikai rindas ar diviem izsaukuma signāliem vai ar CQ un vienu; tās nekad nevirza secību</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>Spēcīgs pings (%1) nolasīts režīmā %2: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 šim datoram ir par smagu (%1 ms no %2): F Tol ir %3 Hz, pamēģiniet %4 Hz</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP un NB2 arī FSK441 režīmā</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>Pēc noklusējuma izslēgts. Kad ieslēgts, ZAP un NB2 (ja tie ir ieslēgti) attīra arī FSK441 dekoderu audio, perioda beigās un pēc klikšķa.</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>izlaisti, bez diapazona un frekvences: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>Pamīšus ēnotas rindas Joslas aktivitātē</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>Dekodējumu teksta izmērs: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>Dekodējumu teksta izmērs kā Iestatījumos</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>pāra %1 · nepāra %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>Vidējošanai līdz šim summētie Q65 periodi, pāra un nepāra secība. «Notīrīt vid.» sāk atkal no nulles.</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>Mēness logs ar %1 beidzas pēc %2 min.</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>Jaunumi NBMODES-IC8TEM %1</translation>
     </message>
 </context>
 <context>
@@ -24065,6 +24317,14 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>Meteor trail</source>
         <translation>Meteora sliede</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>Augsts kontrasts, melns</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>Augsts kontrasts, balts</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>
@@ -24644,6 +24904,30 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
     <message>
         <source>in my list: %1</source>
         <translation>manā sarakstā: %1</translation>
+    </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>Notiek QSO ar %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Notiek raidīšana.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Aizvērt QSO beigās</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Apturēt Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES aizvērsies, kad beigsies QSO ar %1, vēlākais %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Neaizvērt</translation>
     </message>
 </context>
 <context>
@@ -29839,6 +30123,16 @@ Bojātais fails ir saglabāts kā:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Nosaukumā nedrīkst būt \ / , : * ? &quot; &lt; &gt; | un tas nedrīkst beigties ar punktu.</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Arī pēdējo labo kopiju nevarēja izmantot: NBMODES pats atjaunoja %1 iestatījumus. Pārbaudiet radio un skaņas iestatījumus; vēlāk veikto izmaiņu trūkst.
+
+Bojātais fails ir saglabāts kā:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -30098,6 +30392,10 @@ Bojātais fails ir saglabāts kā:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Aizturēt vājus neapstiprinātus AP dekodējumus</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Bez jaunākā PSKReporter saraksta jums adresēts aizturēts dekodējums tiek uzreiz parādīts pelēkā krāsā ar atzīmi [?]: bez automātiskas atbildes un bez brīdinājuma.</translation>
     </message>
 </context>
 <context>
@@ -30365,6 +30663,41 @@ Bojātais fails ir saglabāts kā:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
         <translation>E-pasts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH piekļuve…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>HamQTH.com (bezmaksas) lietotājs un parole, ko izmanto, ja QRZ.com nav konfigurēts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH piekļuve</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Vārds, adrese un lokators nāk no HamQTH.com (bezmaksas konts), ko izmanto, ja QRZ.com nav konfigurēts. Parole tiek glabāta sistēmas atslēgu glabātuvē, nekad iestatījumu failā.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>jūsu lietotājvārds HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH parole</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Tukšs lietotājs un Saglabāt: HamQTH piekļuve tiek noņemta.</translation>
     </message>
 </context>
 <context>
@@ -31805,6 +32138,10 @@ PTT notiek caur CAT.</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>Ja esi pazaudējis marķieri vai atslēgu, izveido jaunu marķieri clublog.org un ievadi to sadaļā «Club Log pilnvara…»</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL noraidīja pieteikšanos (%1). Pārbaudiet lietotāju, paroli un QTH nosaukumu: Iestatījumi, Papildu, eQSL.cc</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32282,6 +32619,58 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Atstāti tukši: %1 (kvadrāts vairākos štatos), %2 (bez lokatora).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Nenosūtītie QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Nenosūtīti (%1)</translation>
+    </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>ASV štati pa diapazoniem…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>ASV štati pa diapazoniem</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>Nostrādāti: %1 no 50 · apstiprināti: %2 no 50</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Visi</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>N</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>Apstiprināts (LoTW vai QSL kartīte)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>Nostrādāts, vēl nav apstiprināts</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>Nostrādāti / apstiprināti</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>N = nostrādāts, A = apstiprināts ar LoTW vai QSL kartīti. DC skaitās kā Merilenda, tāpat kā ARRL diplomā WAS.</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>QSO ar ASV stacijām, kuru štats nav drošs: %1.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -32503,6 +32892,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>Bez atbloķēšanas ir spēkā LZ2HV ierobežojumi: tikai 1 slots HF apakšdiapazonos, Q65 un Eiropas VHF, un tikai standarta protokols. Ar ieslēgtu «FT8 Activity»: 1 slots un bez SMSG. Ar vairākiem slotiem (FT8) jauda tiek sadalīta starp tiem, kā Fox.</translation>
+    </message>
+    <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>Vairāki TX sloti arī FT4 (tie paši ierobežojumi kā FT8, 100 Hz atstatums, bez SMSG)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
@@ -33316,6 +33709,30 @@ Atsevišķi: tie nonāk tikai savā ADIF failā, viens katrai Multi Answer sesij
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>Pēdējie %1 pingi, ko nav nolasījis neviens dekoders, kopā ar to audio: izvēlieties vienu, lai nolasītu to vēlreiz ar pašreizējo režīmu un iestatījumiem. Atbilde parādās Joslas aktivitātē un šeit; tā nekad nevirza secību.</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>Nenolasīti: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>nekas nav nolasīts</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: minimālais pinga stiprums virs trokšņa, lai to dekodētu (MSHV «S dB»: MSHV izmanto +1 dB, NBMODES -1 dB). Samaziniet to (līdz -2 dB) vājiem pingiem: tiek dekodēts vairāk pingu, bet arī vairāk viltus rindu (pelēkas ar ? vai ⚠, tās nevada automātisko secību). Palieliniet to, ja troksnis dod pārāk daudz rindu. Auto (zem -2 dB): -1 dB, ja troksnis ir vienmērīgs, un pats paaugstinās periodos, kad troksnis svārstās</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>Otrais FSK441 dekoders (N), pēc noklusējuma ieslēgts. Tas darbojas pēc MSHV ar to pašu audio un meklē pingus tikai 4 toņos, ar perioda klusākās sekundes troksni; platjoslas klikšķi tiek atmesti. CPU: apmēram 20 ms uz 30 s periodu jaunā datorā, dažas reizes vairāk vecā. Rindas, ko atradis tikai tas, ir atzīmētas ar (N): tās tiek rādītas un ierakstītas programmas žurnālā. Automātisko secību tās virza tikai tad, ja rinda ir viss DX ziņojums jums un abi izsaukuma signāli ir pareizi.</translation>
     </message>
 </context>
 <context>
@@ -35003,6 +35420,42 @@ Rācija tiek pievienota no jauna, kad nospiežat OK: pirms raidīšanas pārbaud
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (NBMODES vienmēr sāk MSK144 ar %2 Hz)</translation>
     </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>Konfigurācijas kā profili…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>lai tās izvēlētos, nospiediet «Konfigurācijas kā profili…»</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>WSJT-X konfigurācijas kā pilni profili</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>Atzīmējiet vajadzīgās konfigurācijas: katra kļūst par pilnu NBMODES profilu ar savu radio, audio, izsaukuma signālu, UDP, režīmu un frekvenci. Krāsas, filtri un viss pārējais tiek kopēts no lietotā profila, kas nemainās.</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>Konfigurācija</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>tiek lietota WSJT-X</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>Izveidot profilus</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>Jauni profili: %1.
+
+Izvēlieties tos profilu izvēlnē (☰ › Profili). Pirmajā reizē pirms raidīšanas pārbaudiet radio un PTT Iestatījumos.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -35531,6 +35984,10 @@ no Costantino IC8TEM</translation>
     <message>
         <source>VHF and up, with transverter</source>
         <translation>VHF un augstāk, ar transverteru</translation>
+    </message>
+    <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>Notiek raidīšana: izmaiņa sāksies pati, kad raidīšana beigsies</translation>
     </message>
     <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
@@ -38839,8 +39296,8 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <translation>Startējot dzēš VISUS saglabāšanas mapes failus, kas vecāki par 30 dienām, ne tikai ierakstus.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Pēc cik dienām saglabātie WAV faili tiek dzēsti. Mūžīgi tos patur, ja vien nav atzīmēts 30 dienu vienums.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Pēc cik dienām tiek dzēsti saglabātie WAV faili. Ar «uz visiem laikiem» tos dzēš tikai maksimālā vieta un 30 dienu izvēle.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -40443,6 +40900,18 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <translation>Tikai Q65: nolasa vairāk vāju signālu ar mazu Doplera izkliedi un iepriekš nezināmiem izsaukuma signāliem, atzīmēti (B). Patērē nedaudz vairāk CPU.</translation>
     </message>
     <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>Diskā glabā tikai pēdējās 10 minūtēs pašreizējā joslā un režīmā uztverto skaņu: apmēram 15 MB.</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>Izslēdz raidīšanu, vēlreiz nolasa pēdējo 10 minūšu skaņu ūdenskritumā un dekoderī, tad atgriežas uztveršanā.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>Atver mapi ar pēdējo 10 minūšu WAV failiem, lai tos noklausītos vēlreiz.</translation>
+    </message>
+    <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Atgriež vienas no pēdējo 7 dienu iestatījumus.</translation>
     </message>
@@ -40513,6 +40982,30 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Ieraksta ASV štatu QSO, kuriem tā nav, pēc lokatora un CALL3. Vispirms jautā.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Kad saglabātie WAV faili aizņem vairāk vietas, vecākie tiek dzēsti. Failus ar jūsu pašu nosaukumiem nekad neaiztiek.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO, kurus noraidīja QRZ, Club Log, eQSL vai LoTW, ar iemeslu. Varat tos sūtīt vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>Spēcīgu nenolasītu pingu mēģina vēlreiz citos meteoru izkliedes režīmos.</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>Izmanto ZAP un NB2 arī pirms FSK441 dekodēšanas.</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>Katra otrā rinda ir uz nedaudz atšķirīga fona, lai acij būtu vieglāk sekot garām rindām. Dekodējumu krāsas paliek virspusē.</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>Ctrl un peles ritenītis virs dekodējumiem palielina vai samazina tekstu; šī izvēle atjauno Iestatījumos izvēlēto izmēru.</translation>
     </message>
 </context>
 <context>
@@ -42245,44 +42738,44 @@ Importēt: tā QSO vienu reizi tiek iekopēti NBMODES žurnālā, bez dublikāti
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>Satelīti: QO-100 tagad ir josla kā pārējās, pilnā dupleksā, ja radio to spēj. Jauna josla RS-44 režīmā FT4 ar automātisku Doplera korekciju (CE3SX).</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: WSJT-X un MSHV dekoderi tagad kopā apstrādā katru pingu, izmantojot arī divus zināmos izsaukuma signālus.</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>Divu veidu profili: vieglie, kā agrāk, un pilnie, kas maina arī radio, audio un visus iestatījumus (IZ5MMT, IU1MJS, IT9RWB).</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 un FT4: vairāk vāju signālu. Robežgadījumu rindas ir pelēkas ar «?» un nesāk automātisku atbildi. FT8 raporti dB tagad ir tādi paši kā WSJT-X.</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>Stacijas maiņa lidojumā FT8 režīmā: jūsu klikšķis uzreiz nonāk ēterā, bez 4,5 sekunžu ierobežojuma. Ar ieslēgtu Multi Answer pirmā ir stacija, uz kuras noklikšķinājāt (IU1DOF).</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>PTT sargs sistēmā Windows: ja NBMODES raidīšanas laikā avarē, neliela atsevišķa programma pārslēdz radio atpakaļ uz uztveršanu.</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>Žurnāls: Multi Answer QSO var saglabāt bez loga Reģistrēt QSO, arī atsevišķā ADIF failā (DK5EW). NBMODES var lasīt citas programmas žurnālu, lai zinātu, kuru jau esat nostrādājis (IW1DQS).</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>Raidīšana var apstāties pati, ja jūsu izvēlēto minūšu laikā neviens nav pieskāries datoram (pēc noklusējuma izslēgts). Multi Answer palaišanas brīdī vienmēr ir izslēgts.</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>Radio vai audio neatbild: Uztveršana tik un tā ieslēdzas, skaņas karte pati restartējas, un paziņojumi redzami visos skatos (IK0NHT).</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>Ja dekoders nepalaižas no jauna, NBMODES paliek atvērts, pārtrauc raidīt un mēģina vēlreiz. MSK144 režīmā var turpināt raidīt.</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>Visos skatos: poga Notīrīt DX, izlaists Tx1 paliek izlaists, ūdenskrituma RX un TX līnijas tā, kā vēlaties (CE3SX). F1 atver NBMODES rokasgrāmatu ar meklēšanu tekstā.</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>Izvēlne vienmēr ir redzama (IK0NHT). Žurnālā jau esošās stacijas ir pārsvītrotas katrā ziņojumā (IZ8EDJ).</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>SDRplay, ExtIO un IC-7610 arī MAP65 un QMAP. Q65: izlaboti raporti dB un klausīšanās vairākos šauros logos vienlaikus (DK5EW).</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>Brīdinājums «jūs sauc» paliek ekrānā, kamēr kāds jūs sauc (IZ0BTV). Divi jauni augsta kontrasta motīvi. Ctrl un peles ritenītis maina dekodējumu izmēru.</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: izlabojām atrastos cēloņus, kāpēc NBMODES aizvērās pats no sevis (DV6YDG, IK0LYL). Ja tas joprojām notiek, atsūtiet mums macOS pārskatu.</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL, QRZ un Club Log: bez tīkla QSO gaida un pēc tam aiziet paši. «Nenosūtīti» žurnāla logā parāda, kuru trūkst un kāpēc.</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>Vieglāks: MSHV dekoderi ar tiem pašiem dekodējumiem izmanto apmēram par 30% mazāk CPU, un Decodium startē tikai tad, kad vajag.</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>Saglabātie WAV faili: ne vairāk kā 5 GB vai jūsu izvēlētais apjoms. Pirmajā reizē brīdinājums parādās trīs dienas pirms dzēšanas.</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>Saglabātie WAV faili tagad tiešām tiek dzēsti pēc 7 dienām. Lai tos paturētu: ☰ › Fails › Saglabāt › Paturēt saglabātos WAV failus › Mūžīgi.</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>NBMODES aizvēršana QSO laikā: varat izvēlēties «Aizvērt QSO beigās».</translation>
     </message>
 </context>
 <context>
@@ -42701,6 +43194,49 @@ NBMODES tagad tiks aizvērts: atveriet to vēlreiz, un tie būs atpakaļ. Pašre
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Lietotie un iecienītie uztvērēji</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Nenosūtītie QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Pakalpojums</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Iemesls</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Sūtīt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Noņemt no saraksta</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Pakalpojumi noraidīja vai TQSL izlaida. Nekas netiek sūtīts, kamēr nenospiežat «Sūtīt vēlreiz»; QSO pazūd no saraksta, kad tas ir pieņemts.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automātiskā augšupielāde ir izslēgta, vispirms ieslēdziet to: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Vai noņemt %1 QSO no šī saraksta? Tie paliek žurnālā.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL izlaida: jau nosūtīts vai ārpus sertifikāta datumiem</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Gaida rindā</translation>
     </message>
 </context>
 </TS>

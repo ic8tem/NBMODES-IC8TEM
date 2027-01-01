@@ -671,8 +671,7 @@ void MainWindow::nbmV655Check (QString const& file)
                 auto const where = QStringLiteral ("%1-%2-%3").arg (QString::fromUtf8 (v.name)).arg (size.width ()).arg (dark ? QStringLiteral ("scuro") : QStringLiteral ("chiaro"));
                 *steps << [=] {mode (ui->actionFT8); nbmDropAlerts (); resize (size); for (auto const& a : v.acts) act (a); resize (size);}
                        << [=] {resize (size);} << [=] {shot (where + QStringLiteral ("-menu"));}
-                       << [=] {ui->cbMenus->setChecked (false);} << [=] {resize (size);} << [=] {shot (where + QStringLiteral ("-senzamenu"));}
-                       << [=] {ui->cbMenus->setChecked (true);};
+                       ;
                 if (dark || (size.width () != 1024 && size.width () != 1366)) continue;
                 for (auto * m : {ui->actionFT4, ui->actionQ65, ui->actionMSK144, ui->actionWSPR})
                   *steps << [=] {mode (m);} << [=] {resize (size);} << [=] {shot (where + QLatin1Char ('-') + m_mode);};

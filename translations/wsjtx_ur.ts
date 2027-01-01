@@ -3508,6 +3508,26 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>بند کیے گئے بینڈز بینڈ پٹی، کمپیکٹ پٹی کی بینڈ فہرست اور MSHV ترتیب سے غائب ہو جاتے ہیں۔ ان کی فریکوئنسیاں کام کی فریکوئنسیوں کی فہرست میں رہتی ہیں۔ یہی انتخاب منظر › موڈ اور بینڈ کے بٹن میں ہے۔</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: اتنے وقت کے بعد Fox کو پکارنا بند کریں:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>جب Hound آن ہو اور Fox جواب نہ دے تو «TX فعال کریں» سے گنے گئے اس وقت کے بعد TX رک جاتا ہے۔ پکارنا جاری رکھنے کے لیے «TX فعال کریں» دوبارہ دبائیں۔ TX واچ ڈاگ پھر بھی لاگو رہتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>آپریٹر کے بغیر Tx اس کے بعد روکیں:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>NBMODES پر اتنے منٹ تک ماؤس یا کی بورڈ استعمال نہ ہو تو جاری QSO مکمل کیا جاتا ہے (زیادہ سے زیادہ چند منٹ میں)، پھر ترسیل رک جاتی ہے جب تک آپ TX فعال کریں نہ دبائیں۔ یہ Multi Answer، Hunt، Wait and Pounce اور خودکار CQ پر بھی لاگو ہوتا ہے۔ صرف NBMODES کی ونڈوز شمار ہوتی ہیں: اس PC پر دوسرے پروگرام استعمال کرنا یا JTAlert اور GridTracker کی کمانڈز شمار نہیں ہوتیں۔ WSPR اور FST4W میں استعمال نہیں ہوتا۔ Tx واچ ڈاگ پہلے کی طرح کام کرتا ہے (کبھی نہیں = بند، طے شدہ)۔</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>FSK441 کا دوسرا ڈیکوڈر (N)، طے شدہ آن۔ یہ اسی آڈیو پر MSHV کے بعد چلتا ہے اور صرف 4 ٹونز پر پنگز ڈھونڈتا ہے، پیریڈ کے سب سے خاموش سیکنڈ کے شور کے ساتھ؛ وسیع بینڈ clicks رد کر دیے جاتے ہیں۔ CPU: حالیہ PC پر ‎30 s پیریڈ فی تقریباً ‎20 ms، پرانے پر کچھ گنا زیادہ۔ صرف اسی کی ملی لائنیں (N) سے نشان زد ہوتی ہیں: دکھائی اور لاگ کی جاتی ہیں۔ یہ خودکار ترتیب کو صرف تب آگے بڑھاتی ہیں جب لائن DX کی طرف سے آپ کے لیے پورا پیغام ہو اور دونوں کال سائن درست ہوں۔</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3931,6 +3951,30 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>DisplayText</name>
+    <message>
+        <source>Confidence: sure. Read in full by the main decoder, with no help.</source>
+        <translation>اعتماد: یقینی۔ مرکزی ڈیکوڈر نے بغیر مدد کے پوری پڑھی۔</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read in full, but only by the late phase (L).</source>
+        <translation>اعتماد: اچھا۔ پوری پڑھی گئی، مگر صرف آخری مرحلے (L) میں۔</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read with the help of what was already known (a1, a2…).</source>
+        <translation>اعتماد: اچھا۔ پہلے سے معلوم باتوں کی مدد سے پڑھی گئی (a1, a2…)۔</translation>
+    </message>
+    <message>
+        <source>Confidence: good. Read by the late phase (L) with the help of what was already known (a1, a2…).</source>
+        <translation>اعتماد: اچھا۔ آخری مرحلے (L) میں پہلے سے معلوم باتوں کی مدد سے پڑھی گئی (a1, a2…)۔</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (?). It may be wrong: check it before answering.</source>
+        <translation>اعتماد: حد پر (?)۔ غلط ہو سکتی ہے: جواب دینے سے پہلے جانچ لیں۔</translation>
+    </message>
+    <message>
+        <source>Confidence: at the limit (⚠). It may be wrong: check it before answering.</source>
+        <translation>اعتماد: حد پر (⚠)۔ غلط ہو سکتی ہے: جواب دینے سے پہلے جانچ لیں۔</translation>
+    </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
@@ -7161,6 +7205,34 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>WSPR decoder not working</source>
+        <translation>WSPR ڈیکوڈر کام نہیں کر رہا</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked: %1</source>
+        <translation>ڈیکوڈر کی ایک فائل غائب یا بلاک ہے: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES tries again at every period.</source>
+        <translation>NBMODES ہر پیریڈ میں دوبارہ کوشش کرتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>ترسیل رکی ہوئی ہے: دوبارہ شروع کرنے کے لیے TX فعال کریں دبائیں۔</translation>
+    </message>
+    <message>
+        <source>The WSPR decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>WSPR ڈیکوڈر دوبارہ کام کر رہا ہے۔ ترسیل رکی ہوئی ہے: دوبارہ شروع کرنے کے لیے TX فعال کریں دبائیں۔</translation>
+    </message>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>%1 منٹ سے NBMODES پر ماؤس یا کی بورڈ استعمال نہیں ہوا۔ دوبارہ ترسیل کے لیے TX فعال کریں دبائیں۔</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX اس وقت تک آف ہے جب تک آپ TX فعال کریں نہ دبائیں: آپریٹر کے بغیر وقت کی حد نے اسے روکا تھا</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>sked کی فریکوئنسی MHz میں، ڈاپلر NBMODES شامل کرتا ہے (مثلاً 144.125):</translation>
@@ -18247,6 +18319,18 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>Wait and Pounce: استعمال کے لیے Settings › General میں «Enable Wait features» آن کریں</translation>
     </message>
     <message>
+        <source>Wait and Pounce stays armed after each station</source>
+        <translation>ہر اسٹیشن کے بعد Wait and Pounce تیار رہتا ہے</translation>
+    </message>
+    <message>
+        <source>After a QSO, or a station that does not answer or works another one, W&amp;P waits for the next CQ. Stations already worked on the band are skipped. It stops when the calls without a QSO fill the Tx watchdog time. Transmits.</source>
+        <translation>QSO کے بعد، یا جب اسٹیشن جواب نہ دے یا کسی اور سے رابطہ کرے، W&amp;P اگلے CQ کا انتظار کرتا ہے۔ بینڈ پر پہلے سے کیے گئے اسٹیشن چھوڑ دیے جاتے ہیں۔ جب QSO کے بغیر کالیں Tx واچ ڈاگ کا وقت پورا کر دیں تو یہ رک جاتا ہے۔ ترسیل کرتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce off: %1 calls without a QSO</source>
+        <translation>Wait and Pounce بند: QSO کے بغیر %1 کالیں</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>جب میں CQ کروں تو سب کو جواب دیں (لاگ میں پہلے سے موجود کو بھی، اس یا دوسرے بینڈز پر)</translation>
@@ -18869,6 +18953,18 @@ This cannot be undone.</source>
         <translation>Q65، بیسل میٹرک (تنگ سگنل)</translation>
     </message>
     <message>
+        <source>Keep the last 10 minutes of audio</source>
+        <translation>آخری 10 منٹ کی آڈیو رکھیں</translation>
+    </message>
+    <message>
+        <source>Decode the last 10 minutes again</source>
+        <translation>آخری 10 منٹ دوبارہ ڈیکوڈ کریں</translation>
+    </message>
+    <message>
+        <source>Folder of the last 10 minutes…</source>
+        <translation>آخری 10 منٹ کا فولڈر…</translation>
+    </message>
+    <message>
         <source>Settings of the past days…</source>
         <translation>پچھلے دنوں کی ترتیبات…</translation>
     </message>
@@ -18915,6 +19011,10 @@ This cannot be undone.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Other active alerts: %1</source>
         <translation>دیگر فعال انتباہات: %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%2 میں سے %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
@@ -20287,8 +20387,12 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>دوہری سماعت (S = SDR، R = ریڈیو): دونوں کی سنی لائنیں (S+R)، صرف SDR کی (« S» نشان) اور صرف ریڈیو کی، 15 منٹ کے بلاکس (00, 15, 30, 45) میں، پیریڈ ختم ہونے پر گنی جاتی ہیں۔ verbose log میں ہر پیریڈ کی ایک لائن اور ہر 15 منٹ پر خلاصہ ہوتا ہے۔</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>دوہری سماعت (S = SDR، R = ریڈیو): دونوں کی سنی لائنیں (S+R)، صرف SDR کی («[S]» نشان) اور صرف ریڈیو کی، 15 منٹ کے بلاکس (00, 15, 30, 45) میں، پیریڈ ختم ہونے پر گنی جاتی ہیں۔ verbose log میں ہر پیریڈ کی ایک لائن اور ہر 15 منٹ پر خلاصہ ہوتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>بینڈ سرگرمی میں نشان: «[S]» = صرف SDR نے سنا؛ اگر ریڈیو وہی سطر بعد میں پا لے تو یہ «[S+R]» بن جاتا ہے۔ ریڈیو کی سطر پر نشان نہیں ہوتا جب ریڈیو کی سطروں کے نشان بند ہوں، جب دورانیہ ابھی شمار نہ ہوا ہو («[R]» تقریباً تین دورانیوں کے بعد آتا ہے)، جب SDR کو اس دورانیے کا کم از کم 80% نہ ملا ہو، یا جب دورانیہ اس لیے چھوڑا گیا ہو کہ آپ نشر کر رہے تھے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20532,8 +20636,8 @@ NBMODES دوبارہ انسٹال کریں: پیکج ڈاؤن لوڈ کریں، 
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>اسی فریکوئنسی پر دوہری سماعت میں SDR لائنیں « S» نشان کے ساتھ بینڈ کی سرگرمی میں جاتی ہیں: دوسرا MS ڈسپلے نہیں۔</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>اسی فریکوئنسی پر دوہری سماعت میں SDR لائنیں «[S]» نشان کے ساتھ بینڈ کی سرگرمی میں جاتی ہیں: دوسرا MS ڈسپلے نہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22980,6 +23084,150 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>1 دن</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>ڈیکوڈر رکا ہوا ہے: دوبارہ چلنے تک نہ ڈیکوڈنگ ہوگی نہ ٹرانسمیشن۔ لاگ اور ریڈیو کام کرتے رہیں گے۔</translation>
+    </message>
+    <message>
+        <source>Only MSK144 keeps decoding and transmitting.</source>
+        <translation>صرف MSK144 ڈیکوڈنگ اور ٹرانسمیشن جاری رکھتا ہے۔</translation>
+    </message>
+    <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>دوبارہ چلنے تک ٹرانسمیشن نہیں ہوگی، سوائے MSK144 کے۔</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>ڈیکوڈر دوبارہ کام کر رہا ہے۔ ترسیل رکی ہوئی ہے: دوبارہ شروع کرنے کے لیے TX فعال کریں دبائیں۔</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC اپنی حد پر ہے</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>ڈیکوڈر کم سے کم سطح پر ہونے کے باوجود %1 ڈیکوڈنگ دیر سے مکمل ہو رہی ہے (دستیاب %3 سیکنڈ میں سے %2 سیکنڈ): آپ کے جواب دیر سے جا سکتے ہیں۔</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>ہلکا FT8 ڈیکوڈر آزمائیں اور غیر ضروری پروگرام بند کریں۔</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>غیر ضروری پروگرام بند کریں۔</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>محفوظ WAV فائلوں کے لیے زیادہ سے زیادہ جگہ</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>کوئی حد نہیں</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>محفوظ WAV فائلیں</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>محفوظ WAV فائلیں %1 GB جگہ لے رہی ہیں۔ %2 سے NBMODES %3 GB کے اندر رہنے کے لیے سب سے پرانی فائلیں حذف کرے گا۔ سب رکھنے کے لیے: ☰ › فائل › محفوظ کریں › محفوظ WAV فائلوں کے لیے زیادہ سے زیادہ جگہ › کوئی حد نہیں۔</translation>
+    </message>
+    <message>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when you correct the eQSL settings or at the next start.</source>
+        <translation>%1 پر خودکار اپ لوڈ رک گیا: %2۔
+
+QSO قطار میں رہتے ہیں اور eQSL کی ترتیبات درست کرنے پر یا اگلی بار چلانے پر بھیجے جاتے ہیں۔</translation>
+    </message>
+    <message>
+        <source>Corrected in the upload queue too: %1</source>
+        <translation>اپ لوڈ قطار میں بھی درست کیے گئے: %1</translation>
+    </message>
+    <message>
+        <source>%1 QSOs</source>
+        <translation>%1 QSO</translation>
+    </message>
+    <message>
+        <source>Corrected QSO</source>
+        <translation>درست کیا گیا QSO</translation>
+    </message>
+    <message>
+        <source>Corrected in the log: %1.
+
+Send again to %2?
+
+If the wrong version is already online, first delete it by hand on the site: otherwise it stays there, or the site takes the correct one for a duplicate.</source>
+        <translation>لاگ میں درست کیا گیا: %1۔
+
+دوبارہ %2 کو بھیجیں؟
+
+اگر غلط نسخہ پہلے سے آن لائن ہے تو پہلے اسے سائٹ پر ہاتھ سے حذف کریں: ورنہ وہ وہیں رہے گا، یا سائٹ درست نسخے کو نقل سمجھے گی۔</translation>
+    </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>ان میں سے کچھ QSO %1 نے کیے تھے، لیکن اس وقت مقرر اکاؤنٹس %2 کے ہیں۔ پھر بھی بھیجیں؟</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>TX فعال کریں</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: try strong unread pings in the other modes</source>
+        <translation>Meteor scatter: نہ پڑھے گئے مضبوط پنگز کو دوسرے موڈز میں آزمائیں</translation>
+    </message>
+    <message>
+        <source>Off by default. A strong ping that no decoder has read is tried again in the other meteor scatter modes (MSK144, FSK441, JTMS, ISCAT, JT6M). Only lines with two callsigns, or CQ and one, are shown; they never move the sequence</source>
+        <translation>بطور طے شدہ آف۔ جو مضبوط پنگ کسی ڈیکوڈر نے نہ پڑھا ہو اسے دوسرے meteor scatter موڈز (MSK144، FSK441، JTMS، ISCAT، JT6M) میں دوبارہ آزمایا جاتا ہے۔ صرف دو کال سائن والی، یا CQ اور ایک کال سائن والی لائنیں دکھائی جاتی ہیں؛ یہ ترتیب کو کبھی آگے نہیں بڑھاتیں</translation>
+    </message>
+    <message>
+        <source>Strong ping of %1 read in %2: %3</source>
+        <translation>%1 کا مضبوط پنگ %2 میں پڑھا گیا: %3</translation>
+    </message>
+    <message>
+        <source>MSK144 is heavy for this PC (%1 ms out of %2): F Tol %3 Hz, try %4 Hz</source>
+        <translation>MSK144 اس PC کے لیے بھاری ہے (‎%2 ms میں سے ‎%1 ms): F Tol ‎%3 Hz ہے، ‎%4 Hz آزمائیں</translation>
+    </message>
+    <message>
+        <source>ZAP and NB2 also in FSK441</source>
+        <translation>ZAP اور NB2، FSK441 میں بھی</translation>
+    </message>
+    <message>
+        <source>Off by default. When it is on, ZAP and NB2 (if they are on) also clean the audio of the FSK441 decoders at the end of the period and on a click.</source>
+        <translation>بطور طے شدہ آف۔ آن ہونے پر ZAP اور NB2 (اگر وہ آن ہوں) پیریڈ کے آخر میں اور کلک کرنے پر FSK441 ڈیکوڈرز کی آڈیو بھی صاف کرتے ہیں۔</translation>
+    </message>
+    <message>
+        <source>skipped, without band and frequency: %1</source>
+        <translation>چھوڑے گئے، بینڈ اور فریکوئنسی کے بغیر: %1</translation>
+    </message>
+    <message>
+        <source>Alternate row shading in Band Activity</source>
+        <translation>بینڈ کی سرگرمی میں ہر دوسری لائن کا ہلکا رنگ</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes: %1 pt</source>
+        <translation>ڈی کوڈز کے متن کا سائز: %1 pt</translation>
+    </message>
+    <message>
+        <source>Text size of the decodes as in Settings</source>
+        <translation>ڈی کوڈز کے متن کا سائز ترتیبات کے مطابق</translation>
+    </message>
+    <message>
+        <source>even %1 · odd %2</source>
+        <translation>جفت %1 · طاق %2</translation>
+    </message>
+    <message>
+        <source>Q65 periods summed so far for averaging, even and odd sequence. «Clear Avg» starts again from zero.</source>
+        <translation>اوسط کے لیے اب تک جمع کیے گئے Q65 پیریڈز، جفت اور طاق ترتیب میں۔ «اوسط صاف کریں» دوبارہ صفر سے شروع کرتا ہے۔</translation>
+    </message>
+    <message>
+        <source>The Moon window with %1 ends in %2 min.</source>
+        <translation>%1 کے ساتھ چاند کی ونڈو %2 منٹ میں ختم ہو گی۔</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24063,6 +24311,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Meteor trail</source>
         <translation>شہابی نشان</translation>
     </message>
+    <message>
+        <source>High contrast, black</source>
+        <translation>زیادہ تضاد، سیاہ</translation>
+    </message>
+    <message>
+        <source>High contrast, white</source>
+        <translation>زیادہ تضاد، سفید</translation>
+    </message>
 </context>
 <context>
     <name>NetworkAccessManager</name>
@@ -24643,6 +24899,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>in my list: %1</source>
         <translation>میری فہرست میں: %1</translation>
+    </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>%1 کے ساتھ QSO جاری ہے۔</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>ٹرانسمیشن جاری ہے۔</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>QSO ختم ہونے پر بند کریں</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>TX روکیں</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>%1 کے ساتھ QSO ختم ہونے پر NBMODES بند ہوگا، زیادہ سے زیادہ %2 تک۔</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>بند نہ کریں</translation>
     </message>
 </context>
 <context>
@@ -29772,6 +30052,16 @@ The damaged file is kept as:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>نام میں \ / , : * ? &quot; &lt; &gt; | نہیں ہو سکتے اور وہ نقطے پر ختم نہیں ہو سکتا۔</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>آخری اچھی نقل بھی استعمال نہ ہو سکی: NBMODES نے %1 کی ترتیبات خود واپس رکھ دی ہیں۔ ریڈیو اور آڈیو کی ترتیبات جانچیں؛ اس کے بعد کی گئی تبدیلیاں موجود نہیں ہیں۔
+
+خراب فائل یوں رکھی ہے:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -30031,6 +30321,10 @@ The damaged file is kept as:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>کمزور غیر مصدقہ AP ڈی کوڈز روکیں</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>تازہ PSKReporter فہرست کے بغیر، آپ کے نام روکا گیا ڈیکوڈ فوراً سرمئی رنگ میں [?] نشان کے ساتھ دکھتا ہے: نہ خودکار جواب، نہ الرٹ۔</translation>
     </message>
 </context>
 <context>
@@ -30311,6 +30605,41 @@ The damaged file is kept as:
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Not found on QRZ.com</source>
         <translation>QRZ.com پر نہیں ملا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH رسائی…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>HamQTH.com (مفت) کا صارف اور پاس ورڈ، QRZ.com سیٹ نہ ہو تو استعمال</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH رسائی</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>نام، پتا اور لوکیٹر HamQTH.com (مفت اکاؤنٹ) سے آتے ہیں، QRZ.com سیٹ نہ ہو تو۔ پاس ورڈ سسٹم keychain میں رکھا جاتا ہے، ترتیبات فائل میں کبھی نہیں۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>HamQTH پر آپ کا صارف نام</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH پاس ورڈ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>صارف خالی اور محفوظ کریں: HamQTH رسائی ہٹ جاتی ہے۔</translation>
     </message>
 </context>
 <context>
@@ -31757,6 +32086,10 @@ PTT بذریعہ CAT جاتا ہے۔</translation>
         <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation>اگر ٹوکن یا کلید گم ہو گئی ہے تو clublog.org پر نیا ٹوکن بنائیں اور اسے «Club Log ٹوکن…» میں لکھیں</translation>
     </message>
+    <message>
+        <source>eQSL refused the login (%1). Check user, password and QTH nickname in Settings, Advanced, eQSL.cc</source>
+        <translation>eQSL نے لاگ ان مسترد کر دیا (%1)۔ ترتیبات، اعلیٰ، eQSL.cc میں صارف، پاس ورڈ اور QTH نام چیک کریں</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -32226,6 +32559,58 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>خالی چھوڑے گئے: %1 (ایک سے زیادہ ریاستوں میں مربع)، %2 (کوئی لوکیٹر نہیں)۔</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>نہ بھیجے گئے QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>نہیں بھیجے گئے (%1)</translation>
+    </message>
+    <message>
+        <source>US states by band…</source>
+        <translation>بینڈ کے لحاظ سے امریکی ریاستیں…</translation>
+    </message>
+    <message>
+        <source>US states by band</source>
+        <translation>بینڈ کے لحاظ سے امریکی ریاستیں</translation>
+    </message>
+    <message>
+        <source>Worked: %1 of 50 · confirmed: %2 of 50</source>
+        <translation>رابطہ شدہ: 50 میں سے %1 · تصدیق شدہ: 50 میں سے %2</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>سب</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>ت</translation>
+    </message>
+    <message>
+        <source>W</source>
+        <translation>ر</translation>
+    </message>
+    <message>
+        <source>Confirmed (LoTW or card)</source>
+        <translation>تصدیق شدہ (LoTW یا QSL کارڈ)</translation>
+    </message>
+    <message>
+        <source>Worked, not confirmed yet</source>
+        <translation>رابطہ ہوا، ابھی تصدیق نہیں ہوئی</translation>
+    </message>
+    <message>
+        <source>Worked / confirmed</source>
+        <translation>رابطہ شدہ / تصدیق شدہ</translation>
+    </message>
+    <message>
+        <source>W = worked, C = confirmed by LoTW or card. DC counts as Maryland, as in the ARRL WAS award.</source>
+        <translation>ر = رابطہ شدہ، ت = LoTW یا QSL کارڈ سے تصدیق شدہ۔ DC کو Maryland شمار کیا جاتا ہے، جیسا کہ ARRL کے WAS ایوارڈ میں ہے۔</translation>
+    </message>
+    <message>
+        <source>QSOs with US stations without a sure state: %1.</source>
+        <translation>امریکی اسٹیشنز کے ساتھ QSOs جن کی ریاست یقینی نہیں: %1۔</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -32382,6 +32767,10 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
         <source>Compound message SMSG (RR73 + report, like the Fox)</source>
         <translation>مرکب پیغام SMSG (RR73 + رپورٹ، جیسے Fox)</translation>
+    </message>
+    <message>
+        <source>Several TX slots in FT4 too (same limits as FT8, 100 Hz apart, no SMSG)</source>
+        <translation>FT4 میں بھی کئی TX سلاٹ (FT8 جیسی حدود، 100 Hz کا فاصلہ، SMSG کے بغیر)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
@@ -33261,6 +33650,30 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <source>S Limit</source>
         <translation>S Limit</translation>
+    </message>
+    <message>
+        <source>The last %1 pings that no decoder has read, with their audio: choose one to read it again with the mode and the settings of now. The answer appears in Band Activity and here; it never moves the sequence.</source>
+        <translation>آخری %1 پنگز جو کسی ڈیکوڈر نے نہیں پڑھے، اپنی آڈیو کے ساتھ: کوئی ایک چنیں تاکہ اسے موجودہ موڈ اور ترتیبات کے ساتھ دوبارہ پڑھا جائے۔ جواب بینڈ کی سرگرمی میں اور یہاں ظاہر ہوتا ہے؛ یہ ترتیب کو کبھی آگے نہیں بڑھاتا۔</translation>
+    </message>
+    <message>
+        <source>Unread: %1</source>
+        <translation>نہ پڑھے گئے: %1</translation>
+    </message>
+    <message>
+        <source>nothing read</source>
+        <translation>کچھ نہیں پڑھا گیا</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>خودکار</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines. Auto (below -2 dB): -1 dB with steady noise, higher by itself in the periods when the noise goes up and down</source>
+        <translation>FSK441: ڈی کوڈنگ کے لیے شور سے اوپر پنگ کی کم از کم طاقت (MSHV «S dB»: MSHV ‎+1 dB استعمال کرتا ہے، NBMODES ‎-1 dB)۔ کمزور پنگز کے لیے اسے کم کریں (‎-2 dB تک): زیادہ پنگز ڈی کوڈ ہوتے ہیں، اور زیادہ غلط لائنیں بھی (? یا ⚠ کے ساتھ سرمئی دکھائی جاتی ہیں، یہ خودکار ترتیب نہیں چلاتیں)۔ اگر شور سے بہت زیادہ لائنیں آئیں تو اسے بڑھائیں۔ خودکار (‎-2 dB سے نیچے): یکساں شور میں ‎-1 dB، اور جن پیریڈز میں شور بڑھتا گھٹتا ہو ان میں خود ہی زیادہ</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), on by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged. They advance the auto-sequence only when the line is a whole message from the DX to you, with both callsigns right.</source>
+        <translation>FSK441 کا دوسرا ڈیکوڈر (N)، طے شدہ آن۔ یہ اسی آڈیو پر MSHV کے بعد چلتا ہے اور صرف 4 ٹونز پر پنگز ڈھونڈتا ہے، پیریڈ کے سب سے خاموش سیکنڈ کے شور کے ساتھ؛ وسیع بینڈ clicks رد کر دیے جاتے ہیں۔ CPU: حالیہ PC پر ‎30 s پیریڈ فی تقریباً ‎20 ms، پرانے پر کچھ گنا زیادہ۔ صرف اسی کی ملی لائنیں (N) سے نشان زد ہوتی ہیں: دکھائی اور لاگ کی جاتی ہیں۔ یہ خودکار ترتیب کو صرف تب آگے بڑھاتی ہیں جب لائن DX کی طرف سے آپ کے لیے پورا پیغام ہو اور دونوں کال سائن درست ہوں۔</translation>
     </message>
 </context>
 <context>
@@ -34951,6 +35364,42 @@ OK دبانے پر ریڈیو دوبارہ جوڑا جاتا ہے: ٹرانسم�
         <source>Message filters</source>
         <translation>پیغام فلٹرز</translation>
     </message>
+    <message>
+        <source>Configurations as profiles…</source>
+        <translation>کنفیگریشنز بطور پروفائلز…</translation>
+    </message>
+    <message>
+        <source>press «Configurations as profiles…» to choose them</source>
+        <translation>انہیں چننے کے لیے «کنفیگریشنز بطور پروفائلز…» دبائیں</translation>
+    </message>
+    <message>
+        <source>WSJT-X configurations as full profiles</source>
+        <translation>WSJT-X کی کنفیگریشنز بطور مکمل پروفائلز</translation>
+    </message>
+    <message>
+        <source>Tick the configurations you want: each one becomes a full profile of NBMODES, with its own radio, audio, callsign, UDP, mode and frequency. Colours, filters and everything else are copied from the profile in use, which does not change.</source>
+        <translation>جو کنفیگریشنز چاہییں ان پر نشان لگائیں: ہر ایک NBMODES کا مکمل پروفائل بن جاتی ہے، اپنے ریڈیو، آڈیو، کال سائن، UDP، موڈ اور فریکوئنسی کے ساتھ۔ رنگ، فلٹرز اور باقی سب کچھ زیرِ استعمال پروفائل سے نقل ہوتا ہے، جو خود نہیں بدلتا۔</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <translation>کنفیگریشن</translation>
+    </message>
+    <message>
+        <source>in use in WSJT-X</source>
+        <translation>WSJT-X میں زیرِ استعمال</translation>
+    </message>
+    <message>
+        <source>Create the profiles</source>
+        <translation>پروفائلز بنائیں</translation>
+    </message>
+    <message>
+        <source>New profiles: %1.
+
+Choose them from the profiles menu (☰ › Profiles). The first time, check the radio and the PTT in Settings before transmitting.</source>
+        <translation>نئے پروفائلز: %1۔
+
+انہیں پروفائلز کے مینو (☰ › پروفائلز) سے چنیں۔ پہلی بار ٹرانسمٹ کرنے سے پہلے ترتیبات میں ریڈیو اور PTT چیک کریں۔</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -35485,6 +35934,10 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
         <translation>VHF اور اوپر، ٹرانسورٹر کے ساتھ</translation>
     </message>
     <message>
+        <source>Transmitting: the change starts by itself when the transmission ends</source>
+        <translation>ترسیل جاری ہے: ترسیل ختم ہونے پر تبدیلی خود بخود شروع ہو جائے گی</translation>
+    </message>
+    <message>
         <source>Only the open tab listens. Each one keeps its own channels and modes</source>
         <translation>صرف کھلا ٹیب سنتا ہے۔ ہر ایک اپنے چینل اور موڈ محفوظ رکھتا ہے</translation>
     </message>
@@ -35583,6 +36036,18 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
         <translation>صرف Q65: کم ڈوپلر پھیلاؤ اور پہلے سے نامعلوم کال سائن والے زیادہ کمزور سگنل پڑھتا ہے، (B) کے نشان کے ساتھ۔ CPU کا استعمال تھوڑا زیادہ ہوتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Keeps on disk only the audio received in the last 10 minutes, on the band and mode in use: about 15 MB.</source>
+        <translation>ڈسک پر صرف آخری 10 منٹ میں موجودہ بینڈ اور موڈ میں موصول آڈیو رکھتا ہے: تقریباً 15 MB۔</translation>
+    </message>
+    <message>
+        <source>Turns TX off, reads the audio of the last 10 minutes again in the waterfall and the decoder, then goes back to listening.</source>
+        <translation>TX بند کرتا ہے، آخری 10 منٹ کی آڈیو واٹرفال اور ڈیکوڈر میں دوبارہ پڑھتا ہے، پھر سننے پر واپس آتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the WAV files of the last 10 minutes, to listen to them again.</source>
+        <translation>آخری 10 منٹ کی WAV فائلوں کا فولڈر کھولتا ہے، تاکہ انہیں دوبارہ سنا جا سکے۔</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
@@ -35737,8 +36202,8 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
         <translation>شروعات پر محفوظ فولڈر کی 30 دن سے پرانی تمام فائلیں حذف کرتا ہے، صرف ریکارڈنگز نہیں۔</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>کتنے دن بعد محفوظ WAV فائلیں حذف ہوں۔ «ہمیشہ» رکھتا ہے، جب تک 30 دن والا اندراج ٹک نہ ہو۔</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>محفوظ WAV فائلیں کتنے دن بعد حذف ہوتی ہیں۔ «ہمیشہ» کی صورت میں انہیں صرف زیادہ سے زیادہ جگہ اور 30 دن والا انتخاب حذف کرتے ہیں۔</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37340,6 +37805,30 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>لوکیٹر اور CALL3 سے امریکی ریاست ان QSO میں لکھتا ہے جن میں یہ نہیں ہے۔ پہلے پوچھتا ہے۔</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>جب محفوظ WAV فائلیں اس سے زیادہ جگہ لیں تو سب سے پرانی حذف ہو جاتی ہیں۔ آپ کے اپنے ناموں والی فائلوں کو کبھی نہیں چھیڑا جاتا۔</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>وہ QSO جنہیں QRZ، Club Log، eQSL یا LoTW نے رد کیا، وجہ سمیت۔ آپ انہیں دوبارہ بھیج سکتے ہیں۔</translation>
+    </message>
+    <message>
+        <source>Tries a strong unread ping again in the other meteor scatter modes.</source>
+        <translation>نہ پڑھے گئے مضبوط پنگ کو دوسرے meteor scatter موڈز میں دوبارہ آزماتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Uses ZAP and NB2 also before decoding FSK441.</source>
+        <translation>FSK441 ڈی کوڈ کرنے سے پہلے بھی ZAP اور NB2 استعمال کرتا ہے۔</translation>
+    </message>
+    <message>
+        <source>One line in two on a slightly different background, to follow long lines with the eye. The colours of the decodes stay on top.</source>
+        <translation>ہر دوسری لائن ذرا مختلف پس منظر پر، تاکہ لمبی لائنوں پر نظر جمی رہے۔ ڈی کوڈز کے رنگ اوپر ہی رہتے ہیں۔</translation>
+    </message>
+    <message>
+        <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
+        <translation>ڈی کوڈز کے اوپر Ctrl اور ماؤس وہیل متن کو بڑا یا چھوٹا کرتے ہیں؛ یہ انتخاب ترتیبات میں چنا ہوا سائز واپس لاتا ہے۔</translation>
     </message>
 </context>
 <context>
@@ -42294,44 +42783,44 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
-        <translation>سیٹلائٹ: QO-100 اب دوسرے بینڈز جیسا بینڈ ہے، ریڈیو کر سکے تو full duplex میں۔ خودکار Doppler کے ساتھ FT4 میں نیا RS-44 بینڈ (CE3SX)۔</translation>
+        <source>MSK144: the WSJT-X and MSHV decoders now work together on every ping, with help from the two known callsigns.</source>
+        <translation>MSK144: WSJT-X اور MSHV کے ڈیکوڈر اب ہر پنگ پر مل کر کام کرتے ہیں، دونوں معلوم کال سائنز کی مدد سے۔</translation>
     </message>
     <message>
-        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
-        <translation>دو قسم کے پروفائلز: ہلکے، پہلے کی طرح، اور مکمل، جو ریڈیو، آڈیو اور تمام ترتیبات بھی بدلتے ہیں (IZ5MMT, IU1MJS, IT9RWB)۔</translation>
+        <source>FT8 and FT4: more weak signals. Borderline lines are grey with «?» and start no automatic reply. FT8 reports in dB are now like those of WSJT-X.</source>
+        <translation>FT8 اور FT4: زیادہ کمزور سگنلز۔ مشکوک لائنیں «?» کے ساتھ سرمئی ہوتی ہیں اور کوئی خودکار جواب شروع نہیں کرتیں۔ FT8 کی dB رپورٹس اب WSJT-X جیسی ہیں۔</translation>
     </message>
     <message>
-        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
-        <translation>FT8 میں چلتے چلتے اسٹیشن بدلیں: آپ کا کلک 4.5 سیکنڈ کی حد کے بغیر فوراً ہوا میں جاتا ہے۔ Multi Answer آن ہو تو کلک کی اسٹیشن پہلے آتی ہے (IU1DOF)۔</translation>
+        <source>PTT guard on Windows: if NBMODES crashes while transmitting, a small separate program puts the radio back to receive.</source>
+        <translation>Windows پر PTT کا محافظ: اگر ٹرانسمٹ کے دوران NBMODES کریش ہو جائے تو ایک چھوٹا الگ پروگرام ریڈیو کو واپس وصولی پر لے آتا ہے۔</translation>
     </message>
     <message>
-        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
-        <translation>لاگ: Multi Answer QSOs، Log QSO ونڈو کے بغیر، الگ ADIF فائل میں بھی محفوظ ہو سکتے ہیں (DK5EW)۔ NBMODES دوسرے پروگرام کا لاگ پڑھ کر جان سکتا ہے کہ آپ نے پہلے کسے کام کیا (IW1DQS)۔</translation>
+        <source>Transmission can stop by itself when nobody has touched the PC for the minutes you choose (off by default). Multi Answer is always off at start.</source>
+        <translation>اگر آپ کے چنے ہوئے منٹوں تک کسی نے PC کو نہ چھوا ہو تو ٹرانسمٹ خود رک سکتا ہے (بطور طے شدہ آف)۔ Multi Answer شروع میں ہمیشہ آف ہوتا ہے۔</translation>
     </message>
     <message>
-        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
-        <translation>ریڈیو یا آڈیو جواب نہ دے: Monitor پھر بھی آن ہوتا ہے، ساؤنڈ کارڈ خود دوبارہ شروع ہوتا ہے اور اطلاعات ہر منظر میں دکھتی ہیں (IK0NHT)۔</translation>
+        <source>If the decoder does not restart, NBMODES stays open, stops transmitting and tries again. In MSK144 you can go on transmitting.</source>
+        <translation>اگر ڈیکوڈر دوبارہ شروع نہ ہو تو NBMODES کھلا رہتا ہے، ٹرانسمٹ روک دیتا ہے اور پھر کوشش کرتا ہے۔ MSK144 میں آپ ٹرانسمٹ جاری رکھ سکتے ہیں۔</translation>
     </message>
     <message>
-        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
-        <translation>ہر منظر میں: DX صاف کریں بٹن، چھوڑا Tx1 چھوڑا رہتا ہے، واٹرفال کی RX و TX لکیریں جیسی آپ چاہیں (CE3SX)۔ F1، NBMODES دستی متن تلاش کے ساتھ کھولتا ہے۔</translation>
+        <source>The menu is always in sight (IK0NHT). Stations already in the log are struck through in every message (IZ8EDJ).</source>
+        <translation>مینو ہمیشہ نظر آتا ہے (IK0NHT)۔ لاگ میں پہلے سے موجود اسٹیشنز ہر پیغام میں کٹے ہوئے دکھائے جاتے ہیں (IZ8EDJ)۔</translation>
     </message>
     <message>
-        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
-        <translation>MAP65 اور QMAP کے لیے بھی SDRplay، ExtIO اور IC-7610۔ Q65: سگنل رپورٹس درست، اور کئی تنگ ونڈوز میں ساتھ سماعت (DK5EW)۔</translation>
+        <source>The «is calling you» warning stays on screen while somebody is calling you (IZ0BTV). Two new high contrast themes. Ctrl and the mouse wheel change the size of the decodes.</source>
+        <translation>«آپ کو پکار رہا ہے» کی اطلاع اس وقت تک اسکرین پر رہتی ہے جب تک کوئی آپ کو پکار رہا ہو (IZ0BTV)۔ زیادہ کنٹراسٹ والے دو نئے تھیمز۔ Ctrl اور ماؤس وہیل ڈی کوڈز کا سائز بدلتے ہیں۔</translation>
     </message>
     <message>
-        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
-        <translation>Mac: NBMODES کے خود بند ہونے کی ملی وجوہات درست کیں (DV6YDG, IK0LYL)۔ اب بھی ہو تو macOS رپورٹ بھیجیں۔</translation>
+        <source>eQSL, QRZ and Club Log: without a network the QSOs wait and go out by themselves. «Not sent», in the Log window, says which ones are missing and why.</source>
+        <translation>eQSL، QRZ اور Club Log: نیٹ ورک نہ ہو تو QSOs انتظار کرتے ہیں اور خود ہی چلے جاتے ہیں۔ لاگ ونڈو میں «نہیں بھیجے گئے» بتاتا ہے کہ کون سے رہ گئے اور کیوں۔</translation>
     </message>
     <message>
-        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
-        <translation>ہلکا: MSHV ڈیکوڈر اسی ڈی کوڈ کے ساتھ تقریباً 30% کم CPU لیتے ہیں، اور Decodium صرف ضرورت پر شروع ہوتا ہے۔</translation>
+        <source>Saved WAV files: 5 GB at most, or the size you choose. The first time you are warned three days before anything is deleted.</source>
+        <translation>محفوظ شدہ WAV فائلیں: زیادہ سے زیادہ ‎5 GB، یا جو سائز آپ چنیں۔ پہلی بار کچھ بھی حذف ہونے سے تین دن پہلے آپ کو خبردار کیا جاتا ہے۔</translation>
     </message>
     <message>
-        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
-        <translation>محفوظ WAV فائلیں اب واقعی 7 دن بعد حذف ہوتی ہیں۔ انہیں رکھنے کے لیے: ☰ › فائل › محفوظ کریں › محفوظ WAV فائلیں رکھیں › ہمیشہ۔</translation>
+        <source>Closing NBMODES during a QSO: you can choose «Close at end of QSO».</source>
+        <translation>QSO کے دوران NBMODES بند کرنا: آپ «QSO ختم ہونے پر بند کریں» چن سکتے ہیں۔</translation>
     </message>
 </context>
 <context>
@@ -42709,6 +43198,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>استعمال شدہ اور پسندیدہ ریسیور</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>نہ بھیجے گئے QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>سروس</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>وجہ</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>دوبارہ بھیجیں</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>فہرست سے ہٹائیں</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>سروسز نے رد کیے یا TQSL نے چھوڑ دیے۔ جب تک آپ «دوبارہ بھیجیں» نہ دبائیں کچھ نہیں بھیجا جاتا؛ قبول ہونے پر QSO فہرست سے نکل جاتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>خودکار اپ لوڈ بند ہے، پہلے اسے چالو کریں: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>اس فہرست سے %1 QSO ہٹائیں؟ وہ لاگ میں رہیں گے۔</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL نے چھوڑ دیا: پہلے ہی بھیجا جا چکا، یا سرٹیفکیٹ کی تاریخوں سے باہر</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>قطار میں منتظر</translation>
     </message>
 </context>
 </TS>

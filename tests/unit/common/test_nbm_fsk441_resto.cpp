@@ -13,6 +13,7 @@
 #include "HvDecoderMs/decoderms.h"
 #undef I
 #include "widgets/NbmFsk441Rx.hpp"
+#include <random>
 
 namespace
 {
@@ -205,6 +206,14 @@ private Q_SLOTS:
     QCOMPARE (clampThreshold (-5), -2);
     QCOMPARE (clampThreshold (1), 1);
     QCOMPARE (clampThreshold (20), 6);
+    // voce 906: «Auto» si salva, il decoder non la riceve mai cosi' com'e'
+    QCOMPARE (savedThreshold (kThresholdAuto), kThresholdAuto);
+    QCOMPARE (savedThreshold (-9), -2);
+    QCOMPARE (savedThreshold (3), 3);
+    QCOMPARE (clampThreshold (kThresholdAuto), -2);
+    QCOMPARE (autoThreshold (0), kThresholdDefault);
+    QCOMPARE (autoThreshold (100), kThresholdMax);
+    for (double s = 0; s < 5; s += 0.1) QVERIFY (autoThreshold (s + 0.1) >= autoThreshold (s));
   }
 
   // (2) soglia bassa: piu' ping deboli decodificati
@@ -300,6 +309,39 @@ private Q_SLOTS:
            off.lines, off.genuineLines, on.lines, on.genuineLines, on.partial);
     QVERIFY (off.found >= 6);
     QCOMPARE (on.genuineLines, off.genuineLines);
+  }
+
+  // voce 906: col rumore fermo la soglia resta quella di serie, anche con ping forti; se il rumore respira sale
+  void autoThresholdFollowsTheNoise ()
+  {
+    using namespace nbm::fsk441rx;
+    int const fs = 11025, n = 30 * fs;
+    auto make = [&] (double fadeDb, int pings, unsigned seed) {
+        std::mt19937 r {seed};
+        std::normal_distribution<double> g {0, 1};
+        std::vector<int> x (n);
+        double slow = 0, a = std::exp (-2 * M_PI * 2 / fs), b = std::sqrt (1 - a * a), lp = 0;
+        for (int i = 0; i < n; ++i)
+          {
+            slow = a * slow + b * g (r);
+            lp = 0.4 * lp + g (r);
+            x[i] = int (300 * lp * std::pow (10, fadeDb * slow / 20));
+          }
+        for (int p = 0; p < pings; ++p)
+          for (int i = 0; i < fs / 4; ++i) x[(2 + 3 * p) * fs + i] += int (3000 * std::sin (2 * M_PI * 1323 * i / fs));
+        return x;
+      };
+    for (unsigned seed : {1u, 2u, 3u})
+      {
+        auto const quiet = make (0, 0, seed), pings = make (0, 8, seed), fading = make (2, 0, seed), fadingPings = make (2, 8, seed);
+        QCOMPARE (autoThreshold (noiseSpreadDb (quiet.data (), n, fs)), kThresholdDefault);
+        QCOMPARE (autoThreshold (noiseSpreadDb (pings.data (), n, fs)), kThresholdDefault);
+        QVERIFY (autoThreshold (noiseSpreadDb (fading.data (), n, fs)) >= 1);
+        QVERIFY (std::abs (autoThreshold (noiseSpreadDb (fadingPings.data (), n, fs)) - autoThreshold (noiseSpreadDb (fading.data (), n, fs))) <= 1);
+      }
+    QCOMPARE (noiseSpreadDb (static_cast<int const *> (nullptr), 0, fs), 0.0);
+    std::vector<int> const zero (n, 0);
+    QCOMPARE (noiseSpreadDb (zero.data (), n, fs), 0.0);
   }
 };
 
