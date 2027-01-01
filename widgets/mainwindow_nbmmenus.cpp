@@ -500,6 +500,11 @@ void MainWindow::nbmMenuTestHooks ()
   auto const act = qEnvironmentVariable ("NBM_ACTION_GRAB").split (QLatin1Char ('|'));
   if (act.size () == 2)
     {
+      // 1/1/2027: <prima voce>+<seconda voce>: la seconda sta nella finestra aperta dalla prima (registro › QSO non inviati)
+      if (act[0].contains (QLatin1Char ('+')))
+        QTimer::singleShot (7000, this, [this, act] {
+            if (auto * a = findChild<QAction *> (act[0].section (QLatin1Char ('+'), 0, 0))) a->trigger ();
+          });
       QTimer::singleShot (9500, this, [this, act] {
           auto const before = QApplication::topLevelWidgets ();
           QTimer::singleShot (1500, qApp, [this, act, before] {
@@ -514,7 +519,10 @@ void MainWindow::nbmMenuTestHooks ()
                   }
               LOG_INFO ("Prova NBM_ACTION_GRAB: " << act[0] << ": nessuna finestra nuova");
             });
-          if (auto * a = findChild<QAction *> (act[0])) a->trigger ();
+          QString const name = act[0].section (QLatin1Char ('+'), -1);
+          QAction * a = findChild<QAction *> (name);
+          for (auto * w : QApplication::topLevelWidgets ()) if (!a) a = w->findChild<QAction *> (name);   // finestra senza padre
+          if (a) a->trigger ();
           else LOG_INFO ("Prova NBM_ACTION_GRAB: voce non trovata " << act[0]);
         });
     }
