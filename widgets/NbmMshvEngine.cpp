@@ -168,8 +168,14 @@ namespace nbm
     // FT8/FT4, 20 canali). Ora la fine si segnala un passo dopo, quando le righe gia' in viaggio sono arrivate.
     // La fine vale solo se e' quella della richiesta in corso: una decodifica vecchia che finisce dopo il
     // timeout di 2 s (o dopo una richiesta piu' nuova) non chiude la richiesta dopo e non da' un secondo finished.
+    // IC8TEM-Claude (1/1, voce 943, seguito): la fine di un ping fermato puo' arrivare quando il periodo e' gia' partito, e
+    // runGen_ e' gia' il suo: il periodo sembrava finito subito, le sue righe uscivano come di un clic e il clic in attesa
+    // partiva prima. Si contano le decodifiche partite (segnale diretto, da SetDecode nel thread della finestra) e non finite
+    pendingEnds_ = 0;
+    connect (dec_, &DecoderMs::EmitDecode, this, [this] (bool on, int) {if (on) ++pendingEnds_;}, Qt::DirectConnection);
     connect (dec_, &DecoderMs::EmitDecode, this, [this] (bool on, int) {
         if (on) return;
+        if (pendingEnds_ > 0 && --pendingEnds_ > 0) return;   // fine di una decodifica vecchia: un'altra e' gia' partita
         int const run = runGen_;
         bool const lost = dec_ && dec_->nbmPeriodLost ();   // voce 713
         QMetaObject::invokeMethod (this, [this, run, lost] {

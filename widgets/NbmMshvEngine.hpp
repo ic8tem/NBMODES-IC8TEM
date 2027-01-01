@@ -139,6 +139,7 @@ namespace nbm
     static bool mskShort_, mskSwl_;                      // voce MSHV 231
     QString qsoMy_, qsoHis_;
     void applyFskRx ();
+    int pendingEnds_ {0};   // voce 943: decodifiche partite di cui non e' ancora arrivata la fine
     int gen_ {0};   // IC8TEM-Claude (5/12, T3): richiesta in attesa del thread di MSHV
     QString reqMode_;   // IC8TEM-Claude (5/12, T3): modo con cui e' stato preparato buf_
     int modeSerial_ {0};   // IC8TEM-Claude (5/12, T3 multimodo): cresce a ogni setMode/release da fuori

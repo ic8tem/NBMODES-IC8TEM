@@ -17,7 +17,7 @@ namespace
 {
   QVector<short> readWav (QString const& name)
   {
-    QFile f {QStringLiteral (NBM_SOURCE_DIR "/samples/MSK144/") + name};
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/samples/") + name};
     if (!f.open (QIODevice::ReadOnly)) return {};
     QByteArray const b = f.readAll ();
     int const at = b.indexOf ("data");
@@ -44,8 +44,8 @@ class TestNbmMshvMsk144 : public QObject
 private Q_SLOTS:
   void initTestCase ()
   {
-    hard_ = readWav ("181211_120500.wav");
-    good_ = readWav ("181211_120800.wav");
+    hard_ = readWav ("MSK144/181211_120500.wav");
+    good_ = readWav ("MSK144/181211_120800.wav");
     QVERIFY (hard_.size () >= 170000 && good_.size () >= 170000);
   }
 
@@ -123,6 +123,27 @@ private Q_SLOTS:
     QTRY_VERIFY_WITH_TIMEOUT (rowsOf (rows, "120801", true) > 0, 60000);
     qInfo ("secondo ping letto dopo %lld ms", w.elapsed ());
     if (firstLive) QVERIFY2 (w.elapsed () < 2500, "il ping nuovo ha aspettato la media di quello prima");
+  }
+
+  // lo stesso motore fa la fase tardiva FT8: ogni periodo finisce una volta sola, anche dopo altri periodi
+  void ft8EndsOncePerPeriod ()
+  {
+    auto const x = readWav ("FT8/210703_133430.wav");
+    QVERIFY (x.size () >= 170000);
+    nbm::MshvEngine e;
+    QVERIFY (e.setMode ("FT8"));
+    QSignalSpy rows {&e, &nbm::MshvEngine::decoded}, ended {&e, &nbm::MshvEngine::finished};
+    for (int i = 1; i <= 3; ++i)
+      {
+        QString const utc = QString::number (133400 + 15 * i);
+        e.decodePeriod (x.constData (), x.size (), utc);
+        QVERIFY (e.busy ());
+        QTRY_VERIFY_WITH_TIMEOUT (ended.size () == i, 60000);
+        QVERIFY (!e.busy ());
+        QVERIFY (rowsOf (rows, utc, false) > 0);
+      }
+    QTest::qWait (300);
+    QCOMPARE (ended.size (), 3);
   }
 };
 
