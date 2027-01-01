@@ -151,6 +151,21 @@ void DXLabSuiteCommanderTransceiver::do_stop ()
   CAT_TRACE ("stopped");
 }
 
+// IC8TEM-Claude (1/1/2027, voce 926): gli stessi due comandi di do_ptt, da una connessione nuova
+bool DXLabSuiteCommanderTransceiver::ptt_guard_plan (nbm::pttguard::Plan& plan) const
+{
+  using namespace nbm::pttguard;
+  if (!use_for_ptt_ || !commander_) return false;
+  QByteArray const off {"<command:5>CmdRX<parameters:0>"}, ask {"<command:9>CmdSendTx<parameters:0>"};
+  auto const host = commander_->peerAddress ().toString ().toLatin1 ();
+  plan.route = Route::tcp;
+  plan.tcpPort = commander_->peerPort ();
+  plan.sendAtLeast = 1;
+  return !host.isEmpty () && plan.tcpPort && put (plan.host, sizeof plan.host, host.constData (), host.size ())
+    && addStep (plan, off.constData (), off.size (), nullptr, 0, 200, false)
+    && addStep (plan, ask.constData (), ask.size (), ">OFF", 4, 1000, true);
+}
+
 void DXLabSuiteCommanderTransceiver::do_ptt (bool on)
 {
   CAT_TRACE (on << ' ' << state ());

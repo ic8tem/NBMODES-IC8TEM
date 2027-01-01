@@ -67,6 +67,7 @@ protected:
   void do_tx_frequency (Frequency, MODE, bool no_ignore) override;
   void do_mode (MODE) override;
   void do_ptt (bool on) override;
+  bool ptt_guard_plan (nbm::pttguard::Plan&) const override;   // voce 926
   void do_poll () override;
   bool frequency_readback_expected (RigFrequency::Path, Frequency) const override;
   // voce 660
@@ -90,6 +91,7 @@ private:
   std::unique_ptr<nbm::nativecat::Driver> driver_;
   std::unique_ptr<TransceiverBase> wrapped_;   // PTT di Hamlib su un'altra porta, puo' essere nullo
   bool cat_ptt_;
+  TransceiverFactory::ParameterPack params_;   // voce 926
   PortLine line_;
   bool rear_audio_;
   bool force_dtr_, dtr_high_, force_rts_, rts_high_, hardware_handshake_;

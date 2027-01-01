@@ -288,6 +288,7 @@
 #include "widgets/NbmNoRigTx.hpp"        // IC8TEM-Claude (22/12, voce 591): niente PTT finche' la radio non risponde
 #include "widgets/NbmRigModeFix.hpp"     // IC8TEM-Claude (22/12, voce 510): lettura di USB con DATA nelle Impostazioni
 #include "widgets/NbmGuiWatch.hpp"       // IC8TEM-Claude (17/12, voce 487): PTT chiesto e arresto della radio
+#include "Transceiver/NbmPttGuard.hpp"   // IC8TEM-Claude (1/1/2027, voce 926)
 #include "Transceiver/NbmRigShare.hpp"   // IC8TEM-Claude (17/12, voce 485): una radio, un solo NBMODES
 #include "widgets/NbmTciRelay.hpp"         // IC8TEM-Claude (19/12, voce 525): porta del server TCI per gli altri programmi
 #include "widgets/NbmTciServerParams.hpp"  // voce 525 seguito: tutti i parametri, gli stessi della finestrina del menu
@@ -1129,6 +1130,7 @@ private:
   Configuration * const self_;  // back pointer to public interface
 
   QThread * transceiver_thread_;
+  std::unique_ptr<nbm::pttguard::Keeper> ptt_keeper_;   // voce 926: lo usa solo il thread della radio
   // IC8TEM-Claude (17/12, voce 479, IK0LYL): «ping» vuoto al thread della radio ogni 5 s (cat_watch_tick)
   QObject * cat_ping_marker_ {nullptr};
   nbm::cat::ThreadWatch cat_watch_;
@@ -4836,6 +4838,8 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
 
   transceiver_thread_ = new QThread {this};
   nbm::applySafeStack (transceiver_thread_);   // IC8TEM-Claude (20/12, voce 551): pila sicura sul Mac (lib/nbm_qt_thread_stack.hpp), su Windows invariata (Hamlib)
+  ptt_keeper_ = nbm::pttguard::makeKeeper ();   // voce 926
+  nbm::pttguard::keeper () = ptt_keeper_.get ();
   transceiver_thread_->start ();
   {
     // IC8TEM-Claude (17/12, voce 479, tester IK0LYL): se il thread della radio resta fermo in una chiamata alla porta
@@ -4907,6 +4911,10 @@ Configuration::impl::~impl ()
         std::_Exit (0);
       }
   }
+  // voce 926: thread della radio finito, chiusura normale: il guardiano finisce senza toccare la radio. Nell'uscita immediata
+  // qui sopra no: li' il PTT puo' essere rimasto acceso
+  nbm::pttguard::keeper () = nullptr;
+  ptt_keeper_.reset ();
   // audio TCI a 12 kHz: dopo la chiusura della radio (do_stop riporta l'SDR a 48000) si salva lo stato vero
   settings_->setValue ("NBM/TciAudio12kSent", nbm::tciopt::sent12k.load ());
   {

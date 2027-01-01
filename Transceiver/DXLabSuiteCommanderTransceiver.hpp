@@ -38,6 +38,7 @@ protected:
   void do_tx_frequency (Frequency, MODE, bool no_ignore) override;
   void do_mode (MODE) override;
   void do_ptt (bool on) override;
+  bool ptt_guard_plan (nbm::pttguard::Plan&) const override;   // voce 926
 
   void do_poll () override;
   bool frequency_readback_expected (RigFrequency::Path, Frequency) const override;

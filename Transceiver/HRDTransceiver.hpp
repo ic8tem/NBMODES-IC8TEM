@@ -49,6 +49,7 @@ protected:
   void do_tx_frequency (Frequency, MODE, bool no_ignore) override;
   void do_mode (MODE) override;
   void do_ptt (bool on) override;
+  bool ptt_guard_plan (nbm::pttguard::Plan&) const override;   // voce 926
 
   // Implement the PollingTransceiver interface.
   void do_poll () override;

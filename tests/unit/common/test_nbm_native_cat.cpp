@@ -1463,6 +1463,65 @@ private slots:
       QVERIFY2 (0x07 != f.at (0) && 0x16 != f.at (0) && !f.startsWith (QByteArray::fromHex ("1A07")), f.toHex (' ').constData ());
   }
 
+  // voce 926: quello che il guardiano del PTT manderebbe alla radio se NBMODES sparisse in TX. Solo il PTT spento
+  void pttGuardPlan ()
+  {
+    namespace guard = nbm::pttguard;
+    struct Recorder final : guard::Keeper
+    {
+      unsigned opening (char const *) override {return 1;}
+      void opened (bool c) override {covered = c;}
+      void closed (unsigned) override {}
+      void keying (guard::Plan const& p) override {plan = p; ++armed;}
+      void released () override {++disarmed;}
+      guard::Plan plan {};
+      bool covered {false};
+      int armed {0}, disarmed {0};
+    };
+    Transceiver::logger_type logger;
+    struct Case {nc::Family family; char const * send; char const * wait; unsigned times, stop;};
+    for (auto const& c : {Case {nc::Family::IcomCiv, "fefe94e01c0000fd", "fefee094fbfd", 1, 1},
+                          Case {nc::Family::Kenwood, "52583b", "", 2, 1},                       // RX;
+                          Case {nc::Family::Yaesu, "5458303b54583b", "5458303b", 1, 2}})        // TX0;TX;
+      for (auto const method : {TransceiverFactory::PTT_method_CAT, TransceiverFactory::PTT_method_RTS})
+        {
+          Recorder recorder;
+          guard::keeper () = &recorder;
+          auto s = std::make_shared<RadioState> ();
+          auto const family = c.family;
+          NbmNativeCatTransceiver rig {&logger, family, [s, family] () -> std::unique_ptr<NbmNativeCatTransceiver::Port> {
+              if (nc::Family::IcomCiv == family) return std::make_unique<FakeIcom> (s, 0x94, true, true);
+              if (nc::Family::Kenwood == family) return std::make_unique<FakeAscii> (s, "023", false, 11);
+              return std::make_unique<FakeAscii> (s, "0761", true, 9);
+            }, nullptr, params ("x", method, "CAT")};
+          rig.guard_key ("cat-com7");
+          rig.start (1);
+          bool const cat = TransceiverFactory::PTT_method_CAT == method;
+          QCOMPARE (recorder.covered, cat);
+          Transceiver::TransceiverState state;
+          state.online (true);
+          state.ptt (true);
+          rig.set (state, 2);
+          QCOMPARE (recorder.armed, cat ? 1 : 0);
+          state.ptt (false);
+          rig.set (state, 3);
+          QCOMPARE (recorder.disarmed, 1);
+          rig.stop ();
+          guard::keeper () = nullptr;
+          if (!cat) continue;
+          auto const& p = recorder.plan;
+          QCOMPARE (int (p.route), int (guard::Route::serial));
+          QCOMPARE (QByteArray {p.radio}, QByteArray {"cat-com7"});
+          QCOMPARE (QByteArray {p.port}, QByteArray {"COM7"});
+          QCOMPARE (p.stepCount, 1u);
+          QCOMPARE (QByteArray (reinterpret_cast<char const *> (p.steps[0].send), p.steps[0].sendSize).toHex (), QByteArray {c.send});
+          QCOMPARE (QByteArray (reinterpret_cast<char const *> (p.steps[0].wait), p.steps[0].waitSize).toHex (), QByteArray {c.wait});
+          QCOMPARE (unsigned (p.sendAtLeast), c.times);
+          QCOMPARE (unsigned (p.stopBits), c.stop);
+          QCOMPARE (unsigned (p.dataBits), 8u);
+        }
+  }
+
   void pttLineClassification ()
   {
     using PL = NbmNativeCatTransceiver::PortLine;

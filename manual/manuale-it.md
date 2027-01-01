@@ -2903,6 +2903,8 @@ Cose nuove nella 1.11.0:
   banda di prima, la barra di stato lo dice; con IC-9700, IC-9100 e IC-910 consiglia di scambiare MAIN e SUB, perché le
   due non possono stare sulla stessa banda.
 
+**Guardiano del PTT (dalla 1.19.0, solo Windows).** Se NBMODES cade o viene chiuso di forza mentre trasmette, un piccolo programma a parte (`nbm-ptt-guard.exe`) toglie il PTT alla radio. Parte da solo col PTT **CAT** e le radio Hamlib, CAT nativo, TCI, Ham Radio Deluxe e DX Lab Commander; non parte con PTT **DTR**, **RTS** o **VOX**, con OmniRig e con Icom LAN. Tieni comunque attivo il limite di tempo in TX della radio (menu TOT o Time-Out Timer), se c'è.
+
 > **Errore comune:** Split «Rig» su una radio che non gestisce bene il VFO B via CAT. Sintomo: trasmetti su una frequenza diversa da quella che vedi. Prova **Simula**.
 
 ### Radio SDR con il TCI

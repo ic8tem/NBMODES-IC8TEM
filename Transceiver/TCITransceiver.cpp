@@ -1798,6 +1798,35 @@ void TCITransceiver::do_blocksize (qint32 blocksize)
   m_samplesPerFFT = blocksize;
 }
 
+// IC8TEM-Claude (1/1/2027, voce 926): un client nuovo saluta il server, legge se il ricevitore e' ancora in TX e solo allora manda
+// lo spento, senza «,tci» come per la TX estranea (voce 509)
+bool TCITransceiver::ptt_guard_plan (nbm::pttguard::Plan& plan) const
+{
+  using namespace nbm::pttguard;
+  auto const host = url_.host ().toLatin1 ();
+  if (!use_for_ptt_ || host.isEmpty () || url_.port () <= 0) return false;
+  auto const hello = "GET / HTTP/1.1\r\nHost: " + host + ':' + QByteArray::number (url_.port ())
+    + "\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: TkJNT0RFUy1ndWFyZGlhbg==\r\n"
+      "Sec-WebSocket-Version: 13\r\n\r\n";
+  auto const idle = "trx:" + rx_.toLatin1 () + ",false", busy = "trx:" + rx_.toLatin1 () + ",true";
+  auto const text = idle + ';';
+  // un messaggio di testo intero, con la maschera obbligatoria per i client (RFC 6455)
+  QByteArray const mask {"NBM6", 4};
+  QByteArray frame;
+  frame.append (char (0x81)).append (char (0x80 | text.size ())).append (mask);
+  for (int i = 0; i < text.size (); ++i) frame.append (char (text[i] ^ mask[i % 4]));
+  plan.route = Route::tcp;
+  plan.tcpPort = url_.port ();
+  plan.repeatFrom = 2;
+  plan.sendAtLeast = 1;
+  return text.size () < 126 && put (plan.host, sizeof plan.host, host.constData (), host.size ())
+    && put (plan.idle, sizeof plan.idle, idle.constData (), idle.size ())
+    && put (plan.busy, sizeof plan.busy, busy.constData (), busy.size ())
+    && addStep (plan, hello.constData (), hello.size (), " 101 ", 5, 2000, true)
+    && addStep (plan, nullptr, 0, "ready;", 6, 2000, false)
+    && addStep (plan, frame.constData (), frame.size (), idle.constData (), idle.size (), 1000, true);
+}
+
 void TCITransceiver::do_ptt (bool on)
 {
   TRACE_CAT ("TCITransceiver", on << state ());

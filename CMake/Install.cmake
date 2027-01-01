@@ -35,6 +35,10 @@ install (TARGETS udp_daemon message_aggregator wsjtx_app_version
   BUNDLE DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT runtime
   )
 
+if (WIN32)   # voce 926
+  install (TARGETS nbm-ptt-guard RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT runtime)
+endif ()
+
 # build-macos.yml stages /usr/local/wsjtx for the macOS package from
 # installed-cli-tools.txt, and collects the programs of the macOS release
 # tarballs from cli-tools.txt. cli-tools.txt also lists every program in

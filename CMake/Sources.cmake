@@ -43,6 +43,7 @@ set (wsjt_qt_CXXSRCS
   Transceiver/EmulateSplitTransceiver.cpp
   Transceiver/TxInhibitTransceiver.cpp
   Transceiver/TransceiverFactory.cpp
+  Transceiver/NbmPttGuard.cpp
   Transceiver/PollingTransceiver.cpp
   Transceiver/HamlibMode.cpp
   Transceiver/HamlibTransceiver.cpp

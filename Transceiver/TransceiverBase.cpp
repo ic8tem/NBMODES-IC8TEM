@@ -182,7 +182,7 @@ void TransceiverBase::set (TransceiverState const& requested_state,
               }
             if (ptt_off)
               {
-                do_ptt (false);
+                key_ptt (false);
                 do_post_ptt (false);
                 if (!requested_.audio()) QThread::msleep (100); // some rigs cannot process CAT
                                        // commands while switching from
@@ -271,7 +271,7 @@ void TransceiverBase::set (TransceiverState const& requested_state,
             }
           if (ptt_on)
             {
-              do_ptt (true);
+              key_ptt (true);
               do_post_ptt (true);
               QThread::msleep (100); // some rigs cannot process CAT
                                      // commands while switching from
@@ -484,6 +484,33 @@ void TransceiverBase::satellite_retry ()
   satellite_held_mode ();
 }
 
+// IC8TEM-Claude (1/1/2027, voce 926, IC8TEM: «Sì, nella 1.19»): il guardiano si arma PRIMA del comando di accensione (NBMODES
+// puo' sparire mentre lo manda) e si disarma solo DOPO uno spegnimento riuscito: con un errore resta pronto
+void TransceiverBase::key_ptt (bool on)
+{
+  auto * const guard = guard_key_.isEmpty () ? nullptr : nbm::pttguard::keeper ();
+  if (!guard)
+    {
+      do_ptt (on);
+      return;
+    }
+  if (on)
+    {
+      nbm::pttguard::Plan plan {};
+      if (ptt_guard_plan (plan) && nbm::pttguard::put (plan.radio, sizeof plan.radio, guard_key_.constData (), guard_key_.size ()))
+        guard->keying (plan);
+      struct Keying
+      {
+        explicit Keying (int& n) : n_ {n} {++n_;}
+        ~Keying () {--n_;}
+        int& n_;
+      } const keying {guard_keying_};
+      do_ptt (true);
+    }
+  else do_ptt (false);
+  if (!guard_keying_ && !actual_.ptt () && ptt_off_delivered ()) guard->released ();
+}
+
 void TransceiverBase::startup ()
 {
   CAT_TRACE ("startup\n");
@@ -495,7 +522,22 @@ void TransceiverBase::startup ()
     {
       actual_.online (true);
       requested_.online (true);
+      auto * const guard = guard_key_.isEmpty () ? nullptr : nbm::pttguard::keeper ();   // voce 926
+      if (guard) guard_token_ = guard->opening (guard_key_.constData ());
+      else if (nbm::pttguard::keeper ())
+        {
+          // radio senza guardiano (Omni-Rig, Icom LAN, nessuna): il piano della radio di prima non vale piu'
+          nbm::pttguard::keeper ()->released ();
+          nbm::pttguard::keeper ()->opened (false);
+        }
       auto res = do_start ();
+      if (guard)
+        {
+          // riaperta dopo un errore in TX: lo spento di allora non era riuscito. Si rimanda e, se riesce, si disarma
+          if (nbm::pttguard::armed ()) key_ptt (false);
+          nbm::pttguard::Plan plan {};
+          guard->opened (ptt_guard_plan (plan));
+        }
       frequency_resolution_ = RigFrequency::resolution_hz (res);
       do_post_start ();
       Q_EMIT resolution (res);
@@ -535,7 +577,7 @@ void TransceiverBase::shutdown ()
       try
         {
           // try and ensure PTT isn't left set
-          do_ptt (false);
+          key_ptt (false);
           do_post_ptt (false);
           // IC8TEM-Claude (22/12, voce 660, IC8TEM): si chiude la radio con la banda satellite scelta: la modalita' satellite
           // e i modi tornano quelli di prima. Se la radio non risponde resta tutto in memoria per la prossima apertura
@@ -555,6 +597,8 @@ void TransceiverBase::shutdown ()
         }
     }
   do_stop();
+  if (guard_token_ && nbm::pttguard::keeper ()) nbm::pttguard::keeper ()->closed (guard_token_);   // voce 926
+  guard_token_ = 0;
   do_post_stop ();
   actual_ = TransceiverState {};
   requested_ = TransceiverState {};
@@ -630,7 +674,7 @@ void TransceiverBase::release_ptt () noexcept
           do_tune (false);
           requested_.tune (false);
         }
-      do_ptt (false);
+      key_ptt (false);
       do_post_ptt (false);
       // revisione avversaria: lo stato vero, come in set, non «spento» per forza: col TCI do_ptt (false) torna senza
       // mandare nulla se l'SDR non e' pronto; cosi' il prossimo set della finestra con il PTT spento lo riprova
@@ -811,7 +855,7 @@ void TransceiverBase::frequency_poll_complete ()
                            << " Hz non ancora confermata: la TX e' finita ma la radio legge ancora il PTT acceso;"
                            " PTT spento ripetuto, attendo altre " << polls_to_stabilize << " letture (restano "
                            << frequency_ptt_tail_waits_remaining_[index] << " attese)");
-              do_ptt (false);
+              key_ptt (false);
               do_post_ptt (false);
               continue;
             }

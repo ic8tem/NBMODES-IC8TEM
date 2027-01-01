@@ -12,6 +12,7 @@
 #include "IcomLanTransceiver.hpp"   // NBMODES-IC8TEM (voce 68)
 #include "NbmNativeCatTransceiver.hpp"   // IC8TEM-Claude (11/12, voce 41)
 #include "EmulateSplitTransceiver.hpp"
+#include "NbmPttGuard.hpp"   // voce 926
 
 #if defined (WIN32)
 #include "OmniRigTransceiver.hpp"
@@ -282,8 +283,16 @@ std::unique_ptr<Transceiver> TransceiverFactory::create (ParameterPack const& pa
 
   // IC8TEM-Claude (22/12, voce 660, IC8TEM): la stessa radio riaperta rimette a posto quello che il satellite ha lasciato
   if (auto * base = qobject_cast<TransceiverBase *> (result.get ()))
-    base->satellite_key (QStringList {params.rig_name, params.serial_port, params.network_port, params.usb_port, params.tci_port}
-                         .join (QLatin1Char ('|')));
+    {
+      base->satellite_key (QStringList {params.rig_name, params.serial_port, params.network_port, params.usb_port, params.tci_port}
+                           .join (QLatin1Char ('|')));
+      // IC8TEM-Claude (1/1/2027, voce 926): anche con PTT RTS, DTR o VOX, perche' il guardiano di un'altra copia sappia che la
+      // radio e' in uso
+      auto const port = CAT_port_type (params.rig_name);
+      base->guard_key (nbm::pttguard::radioKey (params.rig_name, Capabilities::tci == port, params.tci_port
+                                                , Capabilities::serial == port, params.serial_port
+                                                , Capabilities::network == port, params.network_port));
+    }
 
   // IC8TEM-Claude (11/12, voce 41): le radio native non fanno lo split sulla radio: «Rig» diventa «Fake It»
   // voce 660: con «Nessuno» il decoratore serve solo alle bande satellite, che lo split lo vogliono sempre

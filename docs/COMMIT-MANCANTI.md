@@ -36,7 +36,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 **Decoder FT8** (IC8TEM: «fammi 16 domande per ottimizzazione e miglioramento decoder ft8»). Priorità: «Più segnali deboli», fino al 25% di CPU in più sui PC veloci, niente in più sui PC vecchi. Ogni voce entra solo con righe vere in più e nessuna falsa in più, misurate.
 
 - **[1.19, FATTA il 30/12, non provata in aria] 888**, metrica di Bessel in aggiunta alla fase tardiva, automatica sui PC veloci (dalla 762).
-- **[DA FARE, 1.19, decisa il 31/12] 926**, processo guardiano minimo: se NBMODES cade in TX col PTT via CAT, toglie il PTT. Da provare con una radio vera.
+- **[FATTA l'1/1/2027, 1.19, da provare con una radio vera] 926**, guardiano del PTT (`nbm-ptt-guard.exe`, solo Windows): se NBMODES cade in TX col PTT via CAT, toglie il PTT. Prove ed elenco per la radio vera: `docs/STUDIO-926-GUARDIANO-PTT.md`.
 - **[DA FARE, 1.19, decisa il 31/12] 927**, TX ferma dopo N minuti senza mouse o tastiera, a QSO finito; scelta nelle Impostazioni, spenta di serie.
 - **[DA FARE, 1.19, decisa il 31/12] 928**, decoder WSPR guasto o mancante: NBMODES resta aperto, ferma la TX, avvisa e riprova al periodo dopo.
 - **[FATTA l'1/1 per la 1.19, da compilare e guardare a video] 929**, su Windows, decoder che non riparte: riprove a 5, 15 e 60 s come su Mac e Linux, poi NBMODES resta aperto con TX ferma e pulsante «Riprova».

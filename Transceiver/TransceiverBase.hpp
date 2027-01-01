@@ -6,11 +6,13 @@
 #include <memory>
 #include <optional>
 
+#include <QByteArray>
 #include <QString>
 #include <QElapsedTimer>
 
 #include "Logger.hpp"
 #include "Transceiver.hpp"
+#include "Transceiver/NbmPttGuardPlan.hpp"
 
 class QTimer;
 
@@ -103,6 +105,10 @@ public:
   // la prossima apertura della stessa radio
   void satellite_key (QString const&);
 
+  // IC8TEM-Claude (1/1/2027, voce 926): chiave della radio per il guardiano del PTT (nbm::pttguard::radioKey), la da' la
+  // fabbrica alla radio vera e non a quelle avvolte. Vuota = nessun guardiano e nessun annuncio alle altre copie
+  void guard_key (QString const& key) {guard_key_ = key.toLatin1 ();}
+
 protected:
   //
   // Error exception which is thrown to signal unexpected errors.
@@ -134,6 +140,12 @@ protected:
 
   virtual void do_ptt (bool = true) = 0;
   virtual void do_post_ptt (bool = true) {}
+
+  // IC8TEM-Claude (1/1/2027, voce 926): come un altro processo toglie il PTT di questa radio se NBMODES sparisce in TX. Falso =
+  // via non coperta (RTS e DTR, VOX, Omni-Rig, Icom LAN: docs/STUDIO-926-GUARDIANO-PTT.md)
+  virtual bool ptt_guard_plan (nbm::pttguard::Plan&) const {return false;}
+  // falso = il PTT spento appena mandato puo' non essere arrivato alla radio: il guardiano resta pronto
+  virtual bool ptt_off_delivered () const {return true;}
 
   // IC8TEM-Claude (22/12, voce 660, IC8TEM): banda satellite (QO-100, RS-44). RS-44 inverte la banda laterale: discesa in
   // USB, salita in LSB. do_frequency, do_tx_frequency e do_mode ricevono sempre il modo di ricezione; chi scrive il modo sul
@@ -215,6 +227,7 @@ private:
 
   void startup ();
   void shutdown ();
+  void key_ptt (bool on);        // voce 926: do_ptt, con il guardiano avvisato prima dell'ON e dopo l'OFF
   bool maybe_low_resolution (Frequency low_res, Frequency high_res);
   void apply_frequency (TransceiverState const&, RigFrequency::Path, bool force);
   void frequency_evidence (RigFrequency::Path, Frequency, RigFrequency::Basis);
@@ -247,6 +260,9 @@ private:
   // voce 494: release_ptt arrivato dentro un set (il TCI puo' far girare un ciclo di eventi annidato): si fa all'uscita
   bool in_set_ = false;
   bool release_after_set_ = false;
+  QByteArray guard_key_;         // voce 926
+  unsigned guard_token_ {0};     // annuncio «radio in uso» aperto da startup
+  int guard_keying_ {0};         // PTT-on in corso: il TCI puo' far girare un ciclo di eventi annidato con dentro un PTT-off
   TransceiverState last_;
   unsigned last_sequence_number_;    // from set state operation
   RigFrequency::Request active_frequency_[2];
