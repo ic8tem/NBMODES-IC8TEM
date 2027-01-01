@@ -2987,6 +2987,7 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
     else s_static_dat_count = fmin(30*DEC_SAMPLE_RATE,count_q);//max 30sec static dufer for decode thread        
     //////////// END Minimum Count For Decode from mode in 1.46 realy this is from second display data ////////
     nbm_period_lost_ = false; // voce 713
+    nbm_stop_pick_ = false; // voce 943
     thred_busy = true;//critical -> hv need to be after all return
     // IC8TEM-Claude (31/12, voce 925): memoria del periodo secondo il modo; se manca si perde il periodo, come per il thread
     int const nbm_sec = allq65 ? 120 : (s_mode >= 7 && s_mode <= 10) ? 60 : s_mode == 11 ? 16 : s_mode == 13 ? 8 : s_mode == 18 ? 4 : 30;

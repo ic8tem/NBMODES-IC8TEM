@@ -4416,7 +4416,7 @@ Above each panel there is the reminder: **left click: narrow window**, **right c
 3. If nothing comes out, **right-click**: wider decode.
 4. You can also click on the **«Previous period»** panel: that period is decoded.
 
-The click decode always uses maximum depth and runs in a thread of its own: the window does not freeze. If you click many times in a row only the last 3 clicks count, and no decode starts in the second before and after the period change. In MSK144 the clicked stretch also goes to MSHV, so the line can come out (M) or become (WM).
+The click decode always uses maximum depth and runs in a thread of its own: the window does not freeze. If you click many times in a row only the last 3 clicks count, and no decode starts in the second before and after the period change. In MSK144 the clicked stretch also goes to MSHV, so the line can come out (M) or become (WM). If the click is still being worked on when the period ends, MSHV decodes the period first and then resumes the click.
 
 ### Automatic decoding
 
