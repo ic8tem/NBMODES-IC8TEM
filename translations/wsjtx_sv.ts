@@ -1120,6 +1120,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Stoppa Tx utan operatören efter:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Efter så här många minuter utan mus eller tangentbord i NBMODES avslutas pågående QSO (inom högst några minuter), därefter stoppas sändningen tills du trycker på Aktivera Tx. Det gäller även Multi Answer, Jakt, Wait and Pounce och automatiskt CQ. Endast NBMODES fönster räknas: att använda andra program på denna PC, eller kommandon från JTAlert och GridTracker, räknas inte. Används inte i WSPR och FST4W. Tx-vakten fungerar som tidigare (aldrig = av, standard).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Öppna Historikkällor för den fullständiga avsökningsrapporten och diagnostiska detaljer.</translation>
@@ -7260,6 +7268,14 @@ Fel: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>Ingen mus eller tangentbord i NBMODES på %1 minuter. Tryck på Aktivera Tx för att sända igen.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX förblir av tills du trycker på Aktivera Tx: tidsgränsen utan operatör hade stoppat den</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Sked-frekvens i MHz, NBMODES lägger till Doppler (t.ex. 144.125):</translation>

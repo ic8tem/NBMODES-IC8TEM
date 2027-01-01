@@ -1137,6 +1137,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>TX leállítása kezelő nélkül ennyi után:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Ha ennyi percig nem használják az egeret vagy a billentyűzetet az NBMODES-ban, a folyamatban lévő QSO befejeződik (legfeljebb néhány percen belül), majd az adás leáll, amíg meg nem nyomja a TX engedélyezése gombot. Ez a Multi Answer, a Vadászat, a Wait and Pounce és az automatikus CQ esetén is érvényes. Csak az NBMODES ablakai számítanak: más programok használata ezen a PC-n, illetve a JTAlert és a GridTracker parancsai nem. WSPR és FST4W módban nem használatos. A Tx watchdog a korábbiak szerint működik (soha = kikapcsolva, alapértelmezett).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>A teljes beolvasási jelentésért és a hibarészletekért nyissa meg az Előzmény-források ablakot.</translation>
@@ -7229,6 +7237,14 @@ Hiba(%2): %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>%1 perce nem használták az egeret vagy a billentyűzetet az NBMODES-ban. Az újabb adáshoz nyomja meg a TX engedélyezése gombot.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>A TX kikapcsolva marad, amíg meg nem nyomja a TX engedélyezése gombot: a kezelő nélküli időkorlát állította le</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>A sked frekvenciája MHz-ben, a Dopplert az NBMODES adja hozzá (pl. 144.125):</translation>

@@ -1149,6 +1149,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>无人操作时停止发射，等待时间:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>如果在这么多分钟内未在 NBMODES 上使用鼠标或键盘，正在进行的 QSO 会先完成（最多几分钟内），然后停止发射，直到您按“启用发射”。这同样适用于 Multi Answer、猎取、Wait and Pounce 和自动 CQ。只计算 NBMODES 的窗口：在本机使用其他程序，或来自 JTAlert 和 GridTracker 的命令，均不计算。WSPR 和 FST4W 中不使用。发射监管计时器照常工作（从不 = 关闭，默认）。</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>打开&quot;历史来源&quot;可查看完整的扫描报告和诊断详情.</translation>
@@ -7220,6 +7228,14 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>已有 %1 分钟未在 NBMODES 上使用鼠标或键盘。按“启用发射”可重新发射。</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>在您按“启用发射”之前发射保持关闭：此前因无人操作时间限制而停止</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>预约频率 (MHz),多普勒由 NBMODES 加上(例如 144.125):</translation>

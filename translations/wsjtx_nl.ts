@@ -1114,6 +1114,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Tx stoppen zonder operator na:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Na zoveel minuten zonder muis of toetsenbord op NBMODES wordt het lopende QSO afgemaakt (binnen hooguit enkele minuten), daarna stopt het zenden tot je op TX inschakelen drukt. Dit geldt ook voor Multi Answer, Hunt, Wait and Pounce en automatische CQ. Alleen de vensters van NBMODES tellen: andere programma&apos;s op deze pc gebruiken, of opdrachten van JTAlert en GridTracker, tellen niet. Niet gebruikt in WSPR en FST4W. De Tx-watchdog blijft werken zoals voorheen (nooit = uit, standaard).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Open Historiebronnen voor het volledige scanrapport en diagnostische details.</translation>
@@ -7185,6 +7193,14 @@ Fout: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>Al %1 minuten geen muis of toetsenbord op NBMODES. Druk op TX inschakelen om weer te zenden.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX blijft uit tot je op TX inschakelen drukt: de tijdslimiet zonder operator had haar gestopt</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Sked-frequentie in MHz, NBMODES telt de Doppler erbij op (bijv. 144.125):</translation>

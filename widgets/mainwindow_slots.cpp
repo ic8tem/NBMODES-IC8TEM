@@ -153,6 +153,7 @@ bool MainWindow::canEnableAutoTx (TxControlOrigin origin, TxEnableIntent intent)
   // IC8TEM-Claude (12/12, voce 396, registri di IW2DNI): dopo lo stop per ROS alta nessun percorso automatico (Reply UDP
   // di un programma esterno, Aggancio, Wait, Caccia…) riaccende la TX; la riaccende solo l'operatore (origine Local)
   if (origin == TxControlOrigin::Automatic && nbmSwrTxBlocked ()) return false;
+  if (origin == TxControlOrigin::Automatic && m_nbmAway.stopped ()) return false;   // voce 927: tempo senza operatore scaduto
   if (origin == TxControlOrigin::Automatic
       && (m_pendingRigTune || rigTuneTimer.isActive () || m_config.radio_mode_yielded ())) return false;
   if (m_mode != "WSPR" && m_mode != "FST4W"
@@ -163,6 +164,7 @@ bool MainWindow::canEnableAutoTx (TxControlOrigin origin, TxEnableIntent intent)
 
 bool MainWindow::prepareAutoTxEnable (TxControlOrigin origin, TxEnableIntent intent)
 {
+  if (origin == TxControlOrigin::Automatic && nbmAwayRefuses ()) return false;   // voce 927: e lo dice
   if (!canEnableAutoTx (origin, intent)) return false;
   // NBMODES (G4 popup 8): avviso se la TX cade fuori dai limiti impostati per la banda
   if (origin == TxControlOrigin::Local && !nbmTxLimitsOk ()) return false;
@@ -198,6 +200,7 @@ bool MainWindow::setAutoTxEnabled (bool checked, TxControlOrigin origin, TxEnabl
   bool const ok = installAutoTxEnabled (checked);
   // IC8TEM-Claude (4/12, revisione): solo l'operatore (pulsante Abilita TX, tasti F) sblocca la Caccia dopo uno stop
   if (checked && ok && origin == TxControlOrigin::Local) m_nbmHuntTxBlocked = m_nbmMaHalt = false;
+  if (checked && ok && origin == TxControlOrigin::Local) m_nbmAway.touch (nbm::power::uptimeMs ());   // voce 927: anche dal pedale
   // IC8TEM-Claude (12/12, voce 396): solo l'operatore toglie il blocco dei comandi UDP dopo lo stop per ROS
   if (checked && ok && origin == TxControlOrigin::Local && nbmSwrTxBlocked ())
     {

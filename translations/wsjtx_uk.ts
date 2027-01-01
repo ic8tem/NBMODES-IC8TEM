@@ -1125,6 +1125,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Зупинити TX без оператора через:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Якщо стільки хвилин у NBMODES не користувалися мишею чи клавіатурою, поточне QSO завершується (щонайбільше за кілька хвилин), після чого передавання зупиняється, доки ви не натиснете «Дозволити передачу». Це стосується також Multi Answer, Полювання, Wait and Pounce та автоматичного CQ. Враховуються лише вікна NBMODES: робота в інших програмах на цьому ПК чи команди від JTAlert і GridTracker не враховуються. Не використовується у WSPR та FST4W. Сторож передачі працює, як і раніше (ніколи = вимкнено, типово).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Відкрийте «Джерела історії», щоб побачити повний звіт про сканування й діагностичні подробиці.</translation>
@@ -7238,6 +7246,14 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>У NBMODES %1 хв не користувалися мишею чи клавіатурою. Натисніть «Дозволити передачу», щоб передавати знову.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX вимкнена, доки ви не натиснете «Дозволити передачу»: її зупинило обмеження часу без оператора</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Частота скеду в МГц, доплер додасть NBMODES (наприклад, 144.125):</translation>

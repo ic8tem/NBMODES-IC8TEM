@@ -1174,6 +1174,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Ferma la TX senza operatore dopo:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Dopo questi minuti senza mouse o tastiera su NBMODES, il QSO in corso viene concluso (entro pochi minuti al massimo), poi la trasmissione si ferma finché non premi Abilita TX. Vale anche per Multi Answer, Caccia, Wait and Pounce e CQ automatico. Contano solo le finestre di NBMODES: l&apos;uso di altri programmi su questo PC, o i comandi di JTAlert e GridTracker, non conta. Non si usa in WSPR e FST4W. Il Tx watchdog continua a funzionare come prima (mai = spento, predefinito).</translation>
+    </message>
+    <message>
         <source>native CAT</source>
         <translation>CAT nativo</translation>
     </message>
@@ -7572,6 +7580,14 @@ Errore (%2):%3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>Nessun uso di mouse o tastiera su NBMODES da %1 minuti. Premi Abilita TX per trasmettere di nuovo.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>La TX resta spenta finché non premi Abilita TX: l&apos;aveva fermata il limite di tempo senza operatore</translation>
+    </message>
     <message>
         <source>Meteor scatter: try strong unread pings in the other modes</source>
         <translation>Meteor scatter: prova i ping forti non letti negli altri modi</translation>

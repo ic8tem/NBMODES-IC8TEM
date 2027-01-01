@@ -299,6 +299,7 @@ class MMTTYIF;
 #include "NbmShown.hpp"   // nbm::shown (voci 405 e 420)
 #include "NbmAlcGuard.hpp"   // voce 405
 #include "NbmGpuLeakGuard.hpp"   // voce 481
+#include "NbmAwayLimit.hpp"   // voce 927
 #include "Transceiver/NbmTciLink.hpp"   // voce 485: nbm::TciLinkStatus
 #include "widgets/NbmDecoderRestart.hpp"   // voce 496: decoder che si chiude da solo
 #include "widgets/NbmImport.hpp"   // voce 517: nbm::ImportResult dell'importazione in un thread a parte
@@ -4058,6 +4059,14 @@ private:
   nbm::FileAlerts m_nbmFileAlerts;
   void nbmFaultTxHeldNote (char const * what);
   bool m_nbmFaultTxHeld {false};
+  // IC8TEM-Claude (31/12, voce 927): limite alla TX senza operatore (NbmAwayLimit.hpp, mainwindow_v927.cpp)
+  void nbmAwayTick (qint64 now);
+  bool nbmAwayInQso () const;
+  void nbmAwayStop (int minutes);
+  bool nbmAwayRefuses ();
+  nbm::away::Guard m_nbmAway;
+  QPointer<QObject> m_nbmAwayProbe;   // c'e' solo a limite acceso
+  bool m_nbmAwayHeld {false};         // la TX l'ha spenta il limite: solo per dirlo
   bool beginDecode(
       DecodeOwner owner, decoder_params_t const * diagnosticParams = nullptr,
       DecodeOperatingContext const * diagnosticContext = nullptr);

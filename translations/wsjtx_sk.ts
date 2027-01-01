@@ -1115,6 +1115,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>Zastaviť TX bez operátora po:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>Po tomto počte minút bez myši alebo klávesnice v NBMODES sa prebiehajúce QSO dokončí (najviac do niekoľkých minút), potom sa vysielanie zastaví, kým nestlačíte Povoliť TX. Platí to aj pre Multi Answer, Hunt, Wait and Pounce a automatické CQ. Počítajú sa len okná NBMODES: používanie iných programov na tomto PC ani príkazy z JTAlert a GridTracker sa nepočítajú. Nepoužíva sa vo WSPR a FST4W. Watchdog Tx funguje ako doteraz (nikdy = vypnutý, predvolené).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Úplnú správu o skenovaní a diagnostiku otvoríte cez Zdroje histórie.</translation>
@@ -7186,6 +7194,14 @@ Chyba: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>V NBMODES %1 minút nebola použitá myš ani klávesnica. Ak chcete znova vysielať, stlačte Povoliť TX.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX zostáva vypnuté, kým nestlačíte Povoliť TX: zastavil ho časový limit bez operátora</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Frekvencia skedu v MHz, Doppler pridá NBMODES (napr. 144.125):</translation>

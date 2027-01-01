@@ -2761,6 +2761,7 @@ In the **Behavior** box, on the watchdog row, there are the rules that stop or c
 | **Repeats without answer:** | after how many transmissions of the same message without an answer the auto-sequence gives up («never» = 0) | 4 |
 | **then CQ** | off: when the repeats are over, TX stops (Enable TX off, the DX call stays). On: the DX is cleared and it goes back to CQ | off |
 | **MS: give up after:** | in meteor scatter random QSOs (MSK144, FSK441, JTMS, ISCAT, JT6M), with Auto on, after how many minutes without a ping from the station called it goes back to CQ | 10 min |
+| **Stop Tx without the operator after:** | after that many minutes without mouse or keyboard on NBMODES the QSO in progress is finished, then TX stops and only you can enable it again (since 1.19.0, see below) | never |
 | **Stop TX if the DX is not decoded for:** | stops TX (the DX call stays) when the station you are calling is not decoded at all, not even while it works others, for that many periods in a row. Values: «never», then from 2 up | never |
 | **then wait for the DX and call again when decoded** | when the stop above trips, NBMODES waits for that DX (orange frame, as with a right click on Enable TX) and calls it again as soon as it is back. The same rule applies to every new call: if he disappears again for that many periods, TX stops and the wait goes on (since 1.14; before, the new call lasted as long as the Tx watchdog). At most 3 calls as long as the watchdog, or the same number of transmissions | off |
 | **Pause while the DX works another station** | while you call the DX (Tx1/Tx2) and it works someone else, NBMODES does not transmit (Enable TX stays on) and resumes when that QSO ends, or after 4 periods without hearing it | off |
@@ -2772,6 +2773,14 @@ The repeats and the stop for an undecoded DX apply in FT8, FT4 and FT2 with *Aut
 **Example.** You call K1ABC with Repeats without answer 4 and **then CQ** off. After 4 full calls without an answer TX stops, without keying the radio for the fifth, and K1ABC stays in the DX Call: if you hear him again, press Enable TX. If instead K1ABC disappears completely from the waterfall (QSB, QRT), with **Stop TX if the DX is not decoded for: 3** TX already stops after 3 periods in which you do not decode him; with **then wait for the DX…** ticked NBMODES calls him again by itself as soon as he reappears.
 
 > **Repeats or undecoded DX?** «Repeats without answer» counts your calls without an answer, even if the DX is heard very well. Calls (Tx1 and Tx2) made while the DX is working another station are not counted: the count goes on when he is free, and the watchdog remains the limit. They do count if the watchdog is off or if the DX works several stations at once (Multi Answer, Fox). «Stop TX if the DX is not decoded» instead notices a DX that is no longer heard.
+
+**Stop Tx without the operator (since 1.19.0).** The Tx watchdog starts again with every new station: with Multi Answer, W&P+ Hunt, Wait and Pounce or automatic CQ the radio can transmit for hours with nobody there. This box counts the minutes since you last touched mouse or keyboard on NBMODES. When the time is over:
+
+1. no new QSO starts and the one in progress is finished: at most 8 periods, never less than 3 minutes nor more than 15, even if the other station keeps repeating;
+2. TX stops and a red box says why;
+3. only you can start it again, with **Enable Tx**.
+
+Only the NBMODES windows count: using other programs on the same PC, or commands from JTAlert and GridTracker, does not. The Tx watchdog keeps working as before. The limit is not used in WSPR and FST4W.
 
 Other useful boxes in the **Behavior** box:
 

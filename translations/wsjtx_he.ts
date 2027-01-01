@@ -1114,6 +1114,14 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>Stop Tx without the operator after:</source>
+        <translation>עצור Tx ללא המפעיל לאחר:</translation>
+    </message>
+    <message>
+        <source>After this many minutes without mouse or keyboard on NBMODES, the QSO in progress is finished (within a few minutes at most), then transmission stops until you press Enable Tx. It also applies to Multi Answer, Hunt, Wait and Pounce and automatic CQ. Only the NBMODES windows count: using other programs on this PC, or commands from JTAlert and GridTracker, does not. Not used in WSPR and FST4W. The Tx watchdog keeps working as before (never = off, default).</source>
+        <translation>לאחר מספר דקות זה ללא עכבר או מקלדת ב-NBMODES, ה-QSO הנוכחי מסתיים (תוך דקות ספורות לכל היותר), ואז השידור נעצר עד שתלחץ על «אפשר Tx». זה חל גם על Multi Answer, על הציד, על Wait and Pounce ועל CQ אוטומטי. רק החלונות של NBMODES נחשבים: שימוש בתוכנות אחרות במחשב זה, או פקודות מ-JTAlert ומ-GridTracker, אינם נחשבים. לא בשימוש ב-WSPR וב-FST4W. ה-Watchdog של Tx ממשיך לפעול כמקודם (לעולם לא = כבוי, ברירת מחדל).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>פתח את מקורות ההיסטוריה לדוח הסריקה המלא ולפרטי האבחון.</translation>
@@ -7185,6 +7193,14 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>No mouse or keyboard on NBMODES for %1 minutes. Press Enable Tx to transmit again.</source>
+        <translation>לא היה שימוש בעכבר או במקלדת ב-NBMODES במשך %1 דקות. לחץ על «אפשר Tx» כדי לשדר שוב.</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: the time limit without the operator had stopped it</source>
+        <translation>TX נשאר כבוי עד שתלחץ על «אפשר Tx»: מגבלת הזמן ללא מפעיל עצרה אותו</translation>
+    </message>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>תדר ה-sked ב-MHz, ‏NBMODES מוסיף את הדופלר (למשל 144.125):</translation>

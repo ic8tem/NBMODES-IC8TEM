@@ -211,14 +211,17 @@ void MainWindow::nbmFaultTxHoldEnd ()
 {
   if (!m_nbmFaultTxHeld) return;
   m_nbmFaultTxHeld = false;
+  m_nbmAwayHeld = false;   // voce 927
   nbmClearAlert (QStringLiteral ("txheld"));
+  nbmClearAlert (QStringLiteral ("away"));
 }
 
 // chi lascia rispondere NBMODES da solo deve sapere perche' tace. La barra di stato si vede solo nella vista JTDX: nelle altre
 // c'e' il riquadro rosso, che resta finche' la TX non si riaccende
 void MainWindow::nbmFaultTxHeldNote (char const * what)
 {
-  auto const text = tr ("TX stays off until you press Enable Tx: a fault or standby had stopped it");
+  auto const text = m_nbmAwayHeld ? tr ("TX stays off until you press Enable Tx: the time limit without the operator had stopped it")   // voce 927
+    : tr ("TX stays off until you press Enable Tx: a fault or standby had stopped it");
   showStatusRefusal (text);
   static QElapsedTimer last;
   if (last.isValid () && last.elapsed () < 10000) return;   // in MSK144 il DX ripete piu' volte al secondo

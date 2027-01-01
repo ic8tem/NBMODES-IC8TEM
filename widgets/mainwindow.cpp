@@ -20059,6 +20059,7 @@ bool MainWindow::foxTxSequencer()
 
     QVector<SuperFoxTxPlanner::QueuedHound> queuedHounds;
     queuedHounds.reserve(m_houndQueue.size());
+    if (!m_nbmAway.finishing ())   // voce 927
     for (auto const& line : m_houndQueue) {
       queuedHounds.push_back(SuperFoxTxPlanner::parseQueuedHound(line));
     }
@@ -20303,7 +20304,7 @@ list1Done:
     }
   }
 
-  while(!m_houndQueue.isEmpty()) {
+  while (!m_nbmAway.finishing () && !m_houndQueue.isEmpty ()) {   // voce 927: tempo scaduto, solo i QSO aperti
     //Start QSO with a new Hound
     if (list2.size() == (nMaxRemainingSlots - islot))
     {
