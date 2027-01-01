@@ -59,7 +59,7 @@ Un commit per passo, ma build completa e prove sono state fatte **sull'insieme**
 | A11 | Fatto, -33 righe | `80fe5d858` |
 | A4 | Fatto, -454 righe. Prima la prova «salva e rileggi le 36 caselle» | `fda652589`, `c021b5008`, `322a671a7` |
 | A12 | Non fatto: conveniva solo mettendo già mano a quei file, e la prova vera chiede server SDR | |
-| A13 | Non fatto: aspetta la risposta di IC8TEM | |
+| A13 | Fatto dopo la risposta di IC8TEM («Togli quelli inutili»): via 38 ganci, -530 righe circa. Elenco sotto | voce 886, A13 |
 | B1 (885) | Fatto. In ~15 s da 125 a 9 scritture, stesse righe e stessi byte; mediana per riga da ~50-55 a ~29-34 µs. Restano le pause isolate del disco. In un arresto improvviso si possono perdere gli ultimi 2 s, anche nel rapporto del crash. Mac e Linux non provati | `f00fb115f` |
 | B2 | Fatto. Ultima evidenza a 40 righe da ~0,75 a ~0,48 ms, a 100 righe da ~1,23 a ~0,71 ms. **Guadagno piccolo**; con nominativi ripetuti circa il 20%. Che su un PC lento si superi 1 ms a riga è una stima | `5b73f1de0` |
 | B3 | Non serve: dalla voce 502 `highlight_DXcall()` e `highlight_DXgrid()` rispondono sempre `false`, quindi quel codice non gira mai. Si potrebbe togliere | |
@@ -69,9 +69,30 @@ Un commit per passo, ma build completa e prove sono state fatte **sull'insieme**
 | B8 | Non fatto e non misurato: 2-3 MB stimati solo con 50.000 QSO, rischio medio | |
 | B9 | Non fatto e non misurato: solo JT4 e Q65-D/E, manca la prova sui pixel | |
 
+**Elenco di A13 (1/1).** Tolti, tutti col prefisso `NBM_`: B8ADD_PLAUS, CANDTHIN, CLUSTER_DEMO, CLUSTER_GRAB, CQ_MENU_DEMO, EMEDT_DEMO, FSK441_DEMO_MODE, FT8LIGHT_GRAB, GRAB_ABOUT, GRAB_ASTRO, GRAB_DRAG, GRID_DEMO, KST_GRAB, LATE_SELFTEST_AGAIN_MS, LOGWIN_GRAB, LOGWIN_TIP, MA_DEMO, MSHVPAR_STOP_S, MS_MACROS_GRAB, NEWS_GRAB, P7_DEMO, PILEUP_DEMO, PING_AUTO, PING_MODE, POTA_DEMO, POTA_GRAB, PREFILL_DEMO, Q65PRESET_DEMO, RES_DEMO, SDR_NBSMART, SETTINGS_DEBUG, TCI_IQ_FAST, TEST_GPU_LEAK, TEST_OTHER_ADIF, TXLIMIT_DEMO, UI_RAW, V445_DEMO, WSPR_DEMO. Le note vecchie che li citano valgono come storia.
+
+Restano, anche se nessuna prova li usa: quelli degli script di foto e delle sessioni (ACTION_GRAB, GRAB_SDR con SDR_DEMO, AS_DEMO, APHISTORY, TEST_GPU, B8ADD, B8ADD_SRC, RC9), quelli in `lib/ft8*` dove lavora la 889 (FT8SDC, APCHK) e gli interruttori di misura dei decoder (Q65_MERGE, Q65_FADE, Q65_RAW, BENCH_NTOL, BENCH_RX, MSK_SINGLE).
+
 **Prove:** build completa coi plugin senza errori. ctest completa offscreen, 1344 prove: 5 rosse e 21 saltate (le stesse 21 della partenza). Quattro rosse cercano `cty.dat` e falliscono solo per i percorsi della cartella di build, come alla partenza: lanciate dalla cartella dei sorgenti passano. La quinta era la prova nuova delle 36 caselle, sbagliata lei: si aspettava che Annulla rimettesse il testo, cosa che non faceva nemmeno il codice di prima. Corretta (`322a671a7`), passa sul codice vecchio e sul nuovo. Niente provato a video, in aria o su un PC lento.
 
-**Trovato per strada, non toccato:** ogni motore MSHV (`DecoderMs`) impegna circa **390 MB** e ne usa circa 70. Sui PC da 4 GB conta molto più di tutto il resto dello studio: vale una voce a parte.
+**Memoria dei motori MSHV: fatta il 31/12 come voce 925.** Qui c'era scritto che ogni motore (`DecoderMs`) impegna circa 390 MB: **cifra sbagliata**, la misura creava anche i sotto-decoder che NBMODES non crea mai. Le cifre vere, sul PC di sviluppo:
+
+| Memoria impegnata (MB) | Motore nuovo, prima | dopo | Dopo le decodifiche, prima | dopo |
+|---|---|---|---|---|
+| MSK144, MSKMS | 45,4 | 0,9 | 72,5 | 18,8 |
+| JTMS, FSK441, FSK315, JT6M | 21,4 | 1,0 | 47-81 | 5-8 |
+| ISCAT-A, ISCAT-B | 21,4 | 1,0 | 81-87 | 15-32 |
+| FT8 | 42,3 | 10,5 | 109,9 | 31,1 |
+| FT4 | 26,4 | 1,8 | 84,2 | 6,4 |
+| FT2 | 27,6 | 3,0 | 61,3 | 4,1 |
+| NBMODES intero, FT8 con la fase tardiva | | | 235 | 157 |
+| NBMODES intero, FSK441 | | | 223 | 152 |
+
+«Dopo le decodifiche» comprende i buffer delle FFT, comuni a tutti i motori del processo. La RAM usata cala di meno: MSK144 da 38 a 21 MB dopo le decodifiche, FT8 da 34 a 30, il programma intero di 1-4 MB.
+
+Cosa è cambiato: il periodo da decodificare è lungo quanto il modo in uso, non sempre 130 s; le tabelle MSK144 sono lunghe quanto la FFT; i vettori del decoder FT8 «variante» e della decodifica in tre tempi, che NBMODES non accende, nascono solo se servono; dei buffer delle FFT si impegna solo la parte usata (solo Windows: Linux e Mac lo fanno già).
+
+Decodifiche identiche in 37 giri, 5.496 righe: tutti i modi, periodi da 15 e 30 s, cambi di modo sullo stesso motore, due motori insieme, tre tempi, decoder variante, equalizzazione MSK144. In JT65 e Q65, che NBMODES non fa con MSHV, i WAV non danno righe né prima né dopo. Un giro con una pagina vietata in fondo al periodo non trova letture oltre la fine. Tempi uguali entro la variazione da un giro all'altro (mediana di 5 giri alternati, da -4% a +2%).
 
 ## Controllate e scartate
 
@@ -99,7 +120,7 @@ Un commit per passo, ma build completa e prove sono state fatte **sull'insieme**
 7. **B4**, misurando la memoria impegnata prima e dopo.
 8. Prova «salva e rileggi 36 caselle», poi **A4**.
 9. **A10, A11, A12**, solo se si mette già mano a quei file.
-10. **B7, B8, B9, B6**: guadagno piccolo, per ultimi e misurati. **A13** dopo la risposta di IC8TEM.
+10. **B7, B8, B9, B6**: guadagno piccolo, per ultimi e misurati. **A13** fatta l'1/1.
 
 Dopo ogni passo: build completa, plugin compresi, e tutte le prove. Per B4 anche lo stesso gruppo di WAV, con decodifiche identiche.
 

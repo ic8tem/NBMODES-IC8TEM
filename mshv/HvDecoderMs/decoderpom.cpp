@@ -3,6 +3,16 @@
  * May be used under the terms of the GNU General Public License (GPL)
  */
 //#include "decoderms.h"
+#ifdef _WIN32//IC8TEM-Claude (31/12, voce 925): VirtualAlloc, prima di complex.h
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
+#include <algorithm>
 #include <stdlib.h>//IC8TEM: explicit for clang/libc++ (OpenBSD, Windows ARM64)
 #include <atomic>//IC8TEM-Claude (20/12, voce 551)
 #include <cfloat>//IC8TEM-Claude (28/12, voce 809): DBL_MAX
@@ -214,11 +224,33 @@ void HvThr::DestroyPlans(fftw_plan *pc,int &cpc,fftw_plan *pd,int &cpd,bool imid
 // privata di ogni avvio, anche senza modi MS. Ora ognuno si alloca al primo uso del suo thread e non si libera
 // mai (i piani FFTW tengono l'indirizzo); calloc da' gli stessi zeri, l'allineamento a 64 byte non e' minore di
 // quello degli array statici (stessi percorsi SIMD di FFTW)
-template <typename T> static T * hvWorkBuf (T *& p)
+// IC8TEM-Claude (31/12, voce 925): sono lunghi quanto la FFT piu' lunga di Q65 (1440000), 55 MB per posto, ma FT8 ne usa
+// 192000 e i modi MS al massimo 524288. Su Windows calloc impegna tutto, e la memoria impegnata e' quella che manca sui PC
+// da 4 GB: ora si prenota l'indirizzo e si impegna solo la parte che la FFT richiesta usa. Se poi ne serve di piu' si
+// aggiunge in coda: l'indirizzo non cambia, i piani restano buoni. Linux e Mac impegnano gia' solo le pagine toccate
+template <typename T> static T * hvWorkBuf (T *& p, int nfft)
 {
+    enum {ALIGN = 64};
+#ifdef _WIN32
+    // nei primi ALIGN byte la parte gia' impegnata; chi chiama tiene il lucchetto del posto
+    size_t const need = ALIGN + (size_t (std::min (std::max (nfft, 0), int (NPAMAX))) + NPAMA_) * sizeof (T);
+    char * raw = p ? reinterpret_cast<char *> (p) - ALIGN : nullptr;
+    if (!raw || *reinterpret_cast<size_t *> (raw) < need)
+    {
+        char * const base = raw ? raw : static_cast<char *> (VirtualAlloc (nullptr, ALIGN + size_t (NPAMAX+NPAMA_) * sizeof (T), MEM_RESERVE, PAGE_READWRITE));
+        // la parte gia' impegnata non cambia; senza memoria si perde il periodo, come sotto
+        if (!base || !VirtualAlloc (base, need, MEM_COMMIT, PAGE_READWRITE))
+        {
+            if (base && !raw) VirtualFree (base, 0, MEM_RELEASE);
+            throw std::bad_alloc ();
+        }
+        *reinterpret_cast<size_t *> (base) = need;
+        p = reinterpret_cast<T *> (base + ALIGN);
+    }
+#else
+    (void) nfft;
     if (!p)
     {
-        enum {ALIGN = 64};
         char * raw = static_cast<char *> (calloc ((NPAMAX+NPAMA_) * sizeof (T) + ALIGN, 1));
         // IC8TEM-Claude (22/12, voce 551, revisione avversaria): prima tornava nullptr e la FFT ci scriveva sopra (il
         // programma cadeva). Nel thread di decodifica l'eccezione la prende DecoderMs::ThreadDecode: si perde quel periodo.
@@ -226,6 +258,7 @@ template <typename T> static T * hvWorkBuf (T *& p)
         if (!raw) throw std::bad_alloc ();
         p = reinterpret_cast<T *> (raw + (ALIGN - reinterpret_cast<uintptr_t> (raw) % ALIGN));
     }
+#endif
     return p;
 }
 static int nplan_c2c0 = 0;
@@ -250,12 +283,12 @@ void F2a::four2a_c2c(double complex *a,int nfft,int isign,int iform,int thr)
 {
     if (thr<0 || thr>=HV_SLOTS) return;
     std::lock_guard<std::mutex> held(hvSlotMutex(thr));   // voce 551
-    if 		(thr==0) hvSlot[0].four2a_c2c(a,hvWorkBuf (ca_c2c0),plan_c2c0,nplan_c2c0,nfft,isign,iform);
-    else if (thr==1) hvSlot[1].four2a_c2c(a,hvWorkBuf (ca_c2c1),plan_c2c1,nplan_c2c1,nfft,isign,iform);
-    else if (thr==2) hvSlot[2].four2a_c2c(a,hvWorkBuf (ca_c2c2),plan_c2c2,nplan_c2c2,nfft,isign,iform);
-    else if (thr==3) hvSlot[3].four2a_c2c(a,hvWorkBuf (ca_c2c3),plan_c2c3,nplan_c2c3,nfft,isign,iform);
-    else if (thr==4) hvSlot[4].four2a_c2c(a,hvWorkBuf (ca_c2c4),plan_c2c4,nplan_c2c4,nfft,isign,iform);
-    else if (thr==5) hvSlot[5].four2a_c2c(a,hvWorkBuf (ca_c2c5),plan_c2c5,nplan_c2c5,nfft,isign,iform);
+    if 		(thr==0) hvSlot[0].four2a_c2c(a,hvWorkBuf (ca_c2c0, nfft),plan_c2c0,nplan_c2c0,nfft,isign,iform);
+    else if (thr==1) hvSlot[1].four2a_c2c(a,hvWorkBuf (ca_c2c1, nfft),plan_c2c1,nplan_c2c1,nfft,isign,iform);
+    else if (thr==2) hvSlot[2].four2a_c2c(a,hvWorkBuf (ca_c2c2, nfft),plan_c2c2,nplan_c2c2,nfft,isign,iform);
+    else if (thr==3) hvSlot[3].four2a_c2c(a,hvWorkBuf (ca_c2c3, nfft),plan_c2c3,nplan_c2c3,nfft,isign,iform);
+    else if (thr==4) hvSlot[4].four2a_c2c(a,hvWorkBuf (ca_c2c4, nfft),plan_c2c4,nplan_c2c4,nfft,isign,iform);
+    else if (thr==5) hvSlot[5].four2a_c2c(a,hvWorkBuf (ca_c2c5, nfft),plan_c2c5,nplan_c2c5,nfft,isign,iform);
 }
 static int nplan_d2c0 = 0;
 static fftw_plan plan_d2c0[NPMAX+NAMA_];
@@ -285,12 +318,12 @@ void F2a::four2a_d2c(double complex *a,double *d,int nfft,int isign,int iform,in
 {
     if (thr<0 || thr>=HV_SLOTS) return;
     std::lock_guard<std::mutex> held(hvSlotMutex(thr));   // voce 551
-    if 		(thr==0) hvSlot[0].four2a_d2c(a,hvWorkBuf (ca_d2c0),d,hvWorkBuf (da_d2c0),plan_d2c0,nplan_d2c0,nfft,isign,iform);
-    else if (thr==1) hvSlot[1].four2a_d2c(a,hvWorkBuf (ca_d2c1),d,hvWorkBuf (da_d2c1),plan_d2c1,nplan_d2c1,nfft,isign,iform);
-    else if (thr==2) hvSlot[2].four2a_d2c(a,hvWorkBuf (ca_d2c2),d,hvWorkBuf (da_d2c2),plan_d2c2,nplan_d2c2,nfft,isign,iform);
-    else if (thr==3) hvSlot[3].four2a_d2c(a,hvWorkBuf (ca_d2c3),d,hvWorkBuf (da_d2c3),plan_d2c3,nplan_d2c3,nfft,isign,iform);
-    else if (thr==4) hvSlot[4].four2a_d2c(a,hvWorkBuf (ca_d2c4),d,hvWorkBuf (da_d2c4),plan_d2c4,nplan_d2c4,nfft,isign,iform);
-    else if (thr==5) hvSlot[5].four2a_d2c(a,hvWorkBuf (ca_d2c5),d,hvWorkBuf (da_d2c5),plan_d2c5,nplan_d2c5,nfft,isign,iform);
+    if 		(thr==0) hvSlot[0].four2a_d2c(a,hvWorkBuf (ca_d2c0, nfft),d,hvWorkBuf (da_d2c0, nfft),plan_d2c0,nplan_d2c0,nfft,isign,iform);
+    else if (thr==1) hvSlot[1].four2a_d2c(a,hvWorkBuf (ca_d2c1, nfft),d,hvWorkBuf (da_d2c1, nfft),plan_d2c1,nplan_d2c1,nfft,isign,iform);
+    else if (thr==2) hvSlot[2].four2a_d2c(a,hvWorkBuf (ca_d2c2, nfft),d,hvWorkBuf (da_d2c2, nfft),plan_d2c2,nplan_d2c2,nfft,isign,iform);
+    else if (thr==3) hvSlot[3].four2a_d2c(a,hvWorkBuf (ca_d2c3, nfft),d,hvWorkBuf (da_d2c3, nfft),plan_d2c3,nplan_d2c3,nfft,isign,iform);
+    else if (thr==4) hvSlot[4].four2a_d2c(a,hvWorkBuf (ca_d2c4, nfft),d,hvWorkBuf (da_d2c4, nfft),plan_d2c4,nplan_d2c4,nfft,isign,iform);
+    else if (thr==5) hvSlot[5].four2a_d2c(a,hvWorkBuf (ca_d2c5, nfft),d,hvWorkBuf (da_d2c5, nfft),plan_d2c5,nplan_d2c5,nfft,isign,iform);
 }
 void F2a::DestroyPlansAll(bool imid)
 {
@@ -353,7 +386,7 @@ void F2a::DestroyPlansAll(bool imid)
 ////  POMALL ///
 void PomAll::initPomAll()
 {
-    for (int i = 0; i < NMAX_PT+50; ++i) pctile_shell_tmp[i] = 0.0;//int NMAX=141072;
+    // IC8TEM-Claude (31/12, voce 925): pctile_shell_tmp nasce in pctile_shell, grande quanto i punti da ordinare
 }
 double PomAll::peakup(double ym,double y0,double yp)
 {
@@ -670,9 +703,10 @@ double PomAll::pctile_shell(double *x,int npts,int npct)
     }
     if (npts>NMAX_PT) return xpct; // if(npts.gt.NMAX) stop
 
+    if ((int)pctile_shell_tmp.size()<npts) pctile_shell_tmp.resize(npts);//voce 925
     for (j = 0; j < npts; j++) pctile_shell_tmp[j]=x[j];  // tmp(1:npts)=x +beg
 
-    shell(npts,pctile_shell_tmp);
+    shell(npts,pctile_shell_tmp.data());
 
     j=(int)((double)npts*0.01*npct);
     //sort(npts,tmp);
@@ -1598,6 +1632,7 @@ void PomFt::boxit91(bool &reset,bool *e2,int ntau,int npindex,int i1,int i2)
     {
         //patterns=-1
         //sc=-1
+        if (fp_ft8_2.empty()) fp_ft8_2.resize(525020);//voce 925
         for (int i = 0; i < 525000; ++i)
             fp_ft8_2[i]=-1;
         for (int i = 0; i < 5000; ++i)
@@ -1652,7 +1687,7 @@ void PomFt::fetchit91(bool &reset,bool *e2,int ntau,int &i1,int &i2)
         if (e2[i]==1)
             ipat+=(1 << ((ntau-1)-i));//ipat=ipat+ishft(1,ntau-i)
     }
-    int index=fp_ft8_2[ipat];
+    int index=fp_ft8_2.empty() ? -1 : fp_ft8_2[ipat];
     //c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
     if (lastpat_ft8_2!=ipat && index>=0) //hv>=0 if(lastpat.ne.ipat .and. index>0) then  then ! return first set of indices
     {

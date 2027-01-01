@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <atomic>//IC8TEM-Claude (20/12, voce 551): prima di complex.h (che ridefinisce complex)
 #include <mutex>
+#include <vector>
 #include <complex.h>
 #define complex		_Complex
 #include "../mac_complex_shim.h"//macOS: complex shim (VU2CPL)
@@ -73,7 +74,7 @@ public:
     void smo121(double *x,int beg,int nz);
     //bool isStandardCall(char*,int);
 private:
-    double pctile_shell_tmp[NMAX_PT+1024];//141072+50
+    std::vector<double> pctile_shell_tmp;//141072+50; IC8TEM-Claude (31/12, voce 925): cresce quanto serve (era 1,1 MB fissi in ogni PomAll)
     void shell(int n,double*a);
     double determ(double array_[10][10],int norder);
     //bool is_digit(char c);
@@ -113,7 +114,7 @@ private:
     void chkcrc14a(bool *decoded,int &nbadcrc);
     void platanh(double x, double &y);
     int indexes_ft8_2_[2][5020];//5000+20
-    int fp_ft8_2[525020];//525000+20
+    std::vector<int> fp_ft8_2;//525000+20; voce 925: nasce al primo boxit91 (2 MB)
     int np_ft8_2[5020];//5000+20
     void boxit91(bool &reset,bool *e2,int ntau,int npindex,int i1,int i2);
     int lastpat_ft8_2;

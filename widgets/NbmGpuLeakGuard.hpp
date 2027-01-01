@@ -20,8 +20,7 @@
 //    di 25 MB al minuto, che la crescita non vede: quelle si fermano solo quando la RAM libera del PC scende sotto 500 MB.
 //    Limite: un lavoro grosso del programma che finisce nei 40 s dopo lo spegnimento (import di un log molto grande)
 //    sembrerebbe una perdita; costa al piu' la cascata alla CPU per la sessione e, in «Auto», per 7 giorni.
-// Con la perdita di IK0LYL scatta dopo 230 s, con +400 MB invece di +5 GB. Prova: test_nbm_gpu_leak_guard;
-// in --test-mode NBM_TEST_GPU_LEAK simula la perdita (MainWindow::nbmRamWatchdog).
+// Con la perdita di IK0LYL scatta dopo 230 s, con +400 MB invece di +5 GB. Prova: test_nbm_gpu_leak_guard.
 #ifndef NBM_GPU_LEAK_GUARD_HPP
 #define NBM_GPU_LEAK_GUARD_HPP
 

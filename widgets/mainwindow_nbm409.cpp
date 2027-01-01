@@ -95,9 +95,6 @@ void MainWindow::nbmClusterSettings ()
   auto * w = nbm::TelnetWindow::find (this);
   if (!w) return;
   w->showSettings (true);
-  // voce 105: foto di prova, come NBM_FILTER_GRAB
-  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CLUSTER_GRAB"))
-    QTimer::singleShot (1500, w, [w] {w->grab ().save (qEnvironmentVariable ("NBM_CLUSTER_GRAB")); w->close ();});
 }
 
 void MainWindow::nbmAirDataWindow ()

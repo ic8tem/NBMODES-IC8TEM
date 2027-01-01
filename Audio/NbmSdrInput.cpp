@@ -1763,20 +1763,11 @@ namespace nbm
       }
   }
 
-  // voce 50: NB-smart acceso dalla configurazione (nbSmart/nbSmartDb) o, se la chiave non c'e',
-  // dalla variabile d'ambiente NBM_SDR_NBSMART ("1"/"on" = acceso a 14 dB, un numero = soglia in dB)
+  // voce 50: NB-smart acceso dalla configurazione (nbSmart/nbSmartDb)
   void SdrAudioInput::applyNoiseBlanker ()
   {
-    bool on = config_.value ("nbSmart", false).toBool ();
-    double db = config_.value ("nbSmartDb", SmartBlanker::DefaultThresholdDb).toDouble ();
-    if (!config_.contains ("nbSmart"))
-      {
-        auto const env = qEnvironmentVariable ("NBM_SDR_NBSMART").trimmed ().toLower ();
-        bool num = false;
-        double const v = env.toDouble (&num);
-        on = env == "on" || env == "yes" || (num && v > 0);
-        if (num && v >= 6) db = v;
-      }
+    bool const on = config_.value ("nbSmart", false).toBool ();
+    double const db = config_.value ("nbSmartDb", SmartBlanker::DefaultThresholdDb).toDouble ();
     double const fs = backend_ ? backend_->sampleRate () : 0.0;
     QMutexLocker lock {&mutex_};
     if (!on || fs <= 0)

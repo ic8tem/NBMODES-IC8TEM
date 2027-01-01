@@ -147,6 +147,9 @@ DecoderFt8::~DecoderFt8()
     delete [] nbm_xdd_sub;
     delete [] nbm_cx_sub;
     delete [] nbm_x_ds;
+    delete [] dd8;//voce 925
+    delete [] dd8m;
+    delete [] cxx_ft8;
 }
 // IC8TEM-Claude (17/12, voce 462, IC8TEM: «valutare nuove ottimizzazioni cpu gpu ram»): subtractft8 allocava e
 // liberava circa 9 MB a ogni segnale sottratto (cref, cfilt, dphi, xdd, cx) e ft8_downsample 1,5 MB a ogni dato
@@ -2645,6 +2648,7 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
                 }
             }
             s_cou_dd1 = c_dd;
+            if (dd1.empty()) dd1.resize(193000);//voce 925
             for (int i = 0; i < s_cou_dd1; ++i) dd1[i]=dd[i];
             //qDebug()<<"Save count dd1="<<s_cou_dd1;
             return; //goto c900; //return; 2.66 w260rc1
@@ -2653,6 +2657,7 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
         {
             //int n=47*3456; //1=141696 2=162432  3=172800 samples
             //if (decid==1) qDebug()<<"2 162432<"<<s_cou_dd1<<" 3 172800<"<<c_dd;
+            if (dd1.empty()) dd1.resize(193000);//voce 925
             for (int i = 0; i < s_cou_dd1; ++i) dd[i]=dd1[i];//dd(1:n)=dd1(1:n)
             //for (int i = n; i < 181000; ++i) dd[i]=dd1[i];//dd(n+1:)=iwave(n+1:)
             for (int i = 0; i < s_ndecodes; ++i)

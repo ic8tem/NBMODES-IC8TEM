@@ -71,7 +71,7 @@ namespace nbm
   void MshvEngine::ensure ()
   {
     if (dec_) return;
-    DecoderMs::nbm_lazy_subdecoders = true;   // T1: solo i sotto-decoder del modo usato (FSK441: 14 MB invece di 104)
+    DecoderMs::nbm_lazy_subdecoders = true;   // T1: solo i sotto-decoder del modo usato (voce 925: un motore nuovo impegna 1-3 MB, FT8 10)
     // IC8TEM-Claude (4/12, T1 misura): le righe "T1 MSHV: ..." di decoderms vanno nel log verboso
     DecoderMs::nbm_log = [] (QString const& s) {LOG_INFO (s.toStdString ());};
     dec_ = new DecoderMs {""};   // sul heap: l'oggetto ha buffer molto grandi
