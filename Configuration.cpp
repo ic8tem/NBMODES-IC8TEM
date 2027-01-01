@@ -7,6 +7,7 @@
 #include "widgets/NbmExtrasPage.hpp"      // voci 230-237 (idee da Decodium 4): scheda «Varie»
 #include "widgets/NbmCpuLoadPage.hpp"     // voce 531: linguetta «CPU LOAD»
 #include "widgets/NbmCfgMore.hpp"        // voce 526: impostazioni NBMODES nelle linguette di WSJT-X
+#include "widgets/NbmEqslSecret.hpp"   // voce 942: password eQSL nel portachiavi
 #include "widgets/NbmFullProfiles.hpp"   // voce 650: chiave Wavelog di ogni profilo completo
 #include <array>
 #include <memory>
@@ -1430,7 +1431,8 @@ private:
   QDir voice_directory_;
   bool send_to_eqsl_;
   QString eqsl_username_;
-  QString eqsl_passwd_;
+  nbm::eqslsecret::Secret eqsl_passwd_;     // voce 942: nel portachiavi, non nel .ini
+  bool eqsl_box_filled_ {false};            // la sua casella dice il vero solo dopo la prima apertura delle Impostazioni
   QString eqsl_nickname_;
 
   QString OTPUrl_;
@@ -1742,7 +1744,17 @@ bool Configuration::psk_reporter_tcpip () const {return m_->psk_reporter_tcpip_;
 bool Configuration::livecq_upload () const {return m_->livecq_upload_;}
 bool Configuration::send_to_eqsl () const {return m_->send_to_eqsl_;}
 QString Configuration::eqsl_username () const {return m_->eqsl_username_;}
-QString Configuration::eqsl_passwd () const {return m_->eqsl_passwd_;}
+QString Configuration::eqsl_passwd () const {return m_->eqsl_passwd_.value (g_secret_load);}
+bool Configuration::set_eqsl_login (QString const& user, QString const& password)
+{
+  m_->eqsl_username_ = user;
+  m_->eqsl_passwd_.set (password);
+  m_->ui_->eqsluser_edit->setText (user);
+  m_->ui_->eqslpasswd_edit->setText (password);
+  SettingsGroup g {m_->settings_, "Configuration"};
+  m_->settings_->setValue ("EQSLUser", user);
+  return m_->eqsl_passwd_.write (*m_->settings_, QCoreApplication::applicationName (), g_secret_load, g_secret_store);
+}
 QString Configuration::eqsl_nickname () const {return m_->eqsl_nickname_;}
 bool Configuration::monitor_off_at_startup () const {return m_->monitor_off_at_startup_;}
 bool Configuration::monitor_last_used () const {return m_->rig_is_dummy_ || m_->monitor_last_used_;}
@@ -4834,8 +4846,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       });
   }
 
-  ui_->eqsluser_edit->setText (eqsl_username_);
-  ui_->eqslpasswd_edit->setText (eqsl_passwd_);
+  ui_->eqsluser_edit->setText (eqsl_username_);   // voce 942: la password solo aprendo le Impostazioni (exec)
   ui_->eqslnick_edit->setText (eqsl_nickname_);
   construction_trace_.finish ();
 }
@@ -5385,7 +5396,7 @@ void Configuration::impl::read_settings ()
   psk_reporter_tcpip_ = settings_->value ("PSKReporterTCPIP", false).toBool ();
   livecq_upload_ = settings_->value ("LiveCQN6NU", false).toBool ();
   eqsl_username_ = settings_->value ("EQSLUser", "").toString ();
-  eqsl_passwd_ = settings_->value ("EQSLPasswd", "").toString ();
+  eqsl_passwd_.read (*settings_);
   eqsl_nickname_ = settings_->value ("EQSLNick", "").toString ();
   send_to_eqsl_ = settings_->value ("EQSLSend", false).toBool ();
   id_after_73_ = settings_->value ("After73", false).toBool ();
@@ -5863,7 +5874,7 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("LiveCQN6NU", livecq_upload_);
   settings_->setValue ("EQSLSend", send_to_eqsl_);
   settings_->setValue ("EQSLUser", eqsl_username_);
-  settings_->setValue ("EQSLPasswd", eqsl_passwd_);
+  eqsl_passwd_.write (*settings_, QCoreApplication::applicationName (), g_secret_load, g_secret_store);
   settings_->setValue ("EQSLNick", eqsl_nickname_);
   settings_->setValue ("After73", id_after_73_);
   settings_->setValue ("TxQSYAllowed", tx_frequency_corrections_allowed_);
@@ -6981,6 +6992,11 @@ int Configuration::impl::exec ()
   // voce 604: chiave di Wavelog non letta all'avvio perche' manca l'indirizzo: qui serve alla sua casella
   if (cloudLogApiKeyReader_.atSettings ())
     cloudLogApiKey_ = cloudLogApiKeyStored_ = g_secret_load (cloudLogKeyAccount_);
+  // voce 942: a ogni apertura, cosi' quello che si scrive e si annulla non resta per l'OK della volta dopo
+  ui_->eqsluser_edit->setText (eqsl_username_);
+  ui_->eqslpasswd_edit->setText (eqsl_passwd_.value (g_secret_load));
+  eqsl_box_filled_ = true;
+  ui_->eqslnick_edit->setText (eqsl_nickname_);
   fill_port_combo_box (ui_->footswitch_port_combo_box);
 
   nbm_more_ensure ();   // voce 526: prima di initialize_models, che poi li carica
@@ -7603,7 +7619,7 @@ void Configuration::impl::accept ()
   psk_reporter_tcpip_ = ui_->psk_reporter_tcpip_check_box->isChecked ();
   livecq_upload_ = ui_->livecq_check_box->isChecked ();
   eqsl_username_ = ui_->eqsluser_edit->text ();
-  eqsl_passwd_ = ui_->eqslpasswd_edit->text ();
+  if (eqsl_box_filled_) eqsl_passwd_.set (ui_->eqslpasswd_edit->text ());
   eqsl_nickname_ = ui_->eqslnick_edit->text ();
   id_interval_ = ui_->CW_id_interval_spin_box->value ();
   align_steps_ = ui_->align_spin_box->value ();

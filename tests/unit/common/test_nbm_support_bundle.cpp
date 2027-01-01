@@ -112,7 +112,7 @@ private Q_SLOTS:
   {
     QTest::addColumn<QString> ("key");
     QTest::addColumn<bool> ("secret");
-    for (auto const k : {"EQSLPasswd", "Configuration\\EQSLPasswd", "CloudLogApiKey", "wl2_secret", "OTPSeed",
+    for (auto const k : {"EQSLPasswd", "Configuration/EQSLKeyAccount", "Configuration\\EQSLPasswd", "CloudLogApiKey", "wl2_secret", "OTPSeed",
                          "nbmQrzPassword", "IcomLanUser", "IcomLanPassword", "tcp_pass", "wspr_pass", "client_secret",
                          "Email", "NBM/Cluster/Password", "NBM/KST/Password", "LoTWUser", "ApiToken", "Session",
                          "MyEmailAddress", "Other%20config\\Configuration\\EQSLPasswd", "QrzLogin", "AuthHeader"})

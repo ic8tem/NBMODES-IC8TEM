@@ -6853,6 +6853,16 @@ riavvio. NBMODES legge la risposta di eQSL:
   correggi il riquadro e premi OK;
 - ogni QSO parte con la posizione (QTH) che avevi quando lo hai fatto.
 
+Dalla 1.19 (voce 942) la **password di eQSL** sta nel **portachiavi del sistema** (su Windows, Gestione credenziali) e non più in chiaro nel
+file delle impostazioni. È una sola per l'invio automatico e per **Invia i QSO selezionati a › eQSL**; ogni profilo completo ha la sua.
+
+- Il passaggio avviene da solo al primo avvio, per tutti i profili. NBMODES toglie la password dal file solo dopo averla riletta dal
+  portachiavi. Se il portachiavi non funziona resta nel file, come prima, e NBMODES riprova all'avvio dopo.
+- La stessa password viene tolta anche dalle copie di sicurezza delle impostazioni: se ne rimetti una, NBMODES la ritrova nel portachiavi.
+  Una password **diversa**, di prima, resta nelle copie dei giorni vecchi, che si cancellano da sole dopo 7 giorni d'uso.
+- Per toglierla del tutto svuota la casella in *Impostazioni › Avanzate* e premi OK.
+- Se torni a una versione prima della 1.19, o porti le impostazioni su un altro PC, devi riscriverla.
+
 ### LoTW da solo
 
 Con **Manda i QSO a LoTW da solo (TQSL)** (voce 797, spenta di serie; c'è anche in *Impostazioni › Registro e LoTW*) i QSO

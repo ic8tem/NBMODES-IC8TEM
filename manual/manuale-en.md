@@ -6134,6 +6134,16 @@ after a restart. NBMODES reads the answer of eQSL:
   soon as you correct the box and press OK;
 - every QSO goes with the location (QTH) you had when you made it.
 
+From 1.19 (item 942) the **eQSL password** is kept in the **system keychain** (on Windows, Credential Manager) and no longer in clear in the
+settings file. It is the same one for automatic upload and for **Send the selected QSOs to › eQSL**; every full profile has its own.
+
+- It is moved by itself at the first start, for all the profiles. NBMODES removes the password from the file only after reading it back from
+  the keychain. If the keychain does not work it stays in the file, as before, and NBMODES tries again at the next start.
+- The same password is removed from the safety copies of the settings too: if you restore one, NBMODES finds it in the keychain. A
+  **different**, earlier password stays in the copies of the past days, which are deleted by themselves after 7 days of use.
+- To remove it completely empty the box in *Settings › Advanced* and press OK.
+- If you go back to a version before 1.19, or move the settings to another PC, you must type it again.
+
 ### LoTW by itself
 
 With **Send the QSOs to LoTW by itself (TQSL)** (item 797, off by default; also in *Settings › Log and LoTW*) new QSOs go to

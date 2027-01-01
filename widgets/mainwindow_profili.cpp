@@ -43,6 +43,7 @@
 #include "widgets/NbmLogUpload.hpp"
 #include "widgets/NbmLotwAuto.hpp"   // voce 797: qui si distrugge
 #include "widgets/NbmWavelogQueue.hpp"
+#include "widgets/NbmEqslSecret.hpp"
 #include "widgets/NbmCompactBarFit.hpp"
 #include "widgets/logqso.h"
 #include <QCoreApplication>
@@ -735,13 +736,19 @@ void MainWindow::nbmFullDialog (bool create_now, QString const& proposed)
           }
       if (QMessageBox::question (&d, tr ("Delete profile"), ask, QMessageBox::Yes | QMessageBox::No, QMessageBox::No)
           != QMessageBox::Yes) return;
-      QString const secret {QStringLiteral ("Configuration/CloudLogKeyAccount")};
-      auto const account = m_multi_settings->configuration_value (name, secret).toString ();
+      QStringList const secrets {QStringLiteral ("Configuration/CloudLogKeyAccount"), QLatin1String {nbm::eqslsecret::kAccount}};
+      QStringList accounts;
+      for (auto const& k : secrets) accounts << m_multi_settings->configuration_value (name, k).toString ();
       if (!m_multi_settings->remove_configuration (name)) {failed (); return;}
-      // la sua chiave Wavelog nel portachiavi, se era solo sua
-      bool used {account.isEmpty ()};
-      for (auto const& other : m_multi_settings->configurations ()) used |= m_multi_settings->configuration_value (other, secret).toString () == account;
-      if (!used) Configuration::forget_secret (account);
+      // la sua chiave Wavelog e la password eQSL (voce 942) nel portachiavi, se erano solo sue
+      for (int i = 0; i < secrets.size (); ++i)
+        {
+          auto const& account = accounts[i];
+          bool used {account.isEmpty ()};
+          if (nbm::eqslsecret::isEqsl (account)) used |= !nbm::eqslsecret::ours (account, QCoreApplication::applicationName ());
+          for (auto const& other : m_multi_settings->configurations ()) used |= m_multi_settings->configuration_value (other, secrets[i]).toString () == account;
+          if (!used) Configuration::forget_secret (account);
+        }
       LOG_INFO ("PROFILO COMPLETO: eliminato " << shown (name).toStdString ());
       fill (inUse ());
     });

@@ -2941,6 +2941,15 @@ add_executable (test_nbm_eqsl_queue test_nbm_eqsl_queue.cpp
 target_include_directories (test_nbm_eqsl_queue PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
 target_link_libraries (test_nbm_eqsl_queue wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
 add_test (NAME test_nbm_eqsl_queue COMMAND test_nbm_eqsl_queue)
+# IC8TEM-Claude (1/1/2027, voce 942): password di eQSL nel portachiavi (finto; quello vero solo con voci di prova, poi tolte)
+add_executable (test_nbm_eqsl_secret test_nbm_eqsl_secret.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmLogUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogBatchUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKeychain.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_eqsl_secret PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_compile_definitions (test_nbm_eqsl_secret PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_eqsl_secret wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
+add_test (NAME test_nbm_eqsl_secret COMMAND test_nbm_eqsl_secret)
+set_tests_properties (test_nbm_eqsl_secret PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
 # IC8TEM-Claude (1/1/2027, voce 940): QSO corretto nel log mentre aspetta in coda o e' in viaggio
 add_executable (test_nbm_not_sent test_nbm_not_sent.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmNotSentWindow.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogWindow.cpp

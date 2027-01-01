@@ -6594,6 +6594,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               if (!m_nbmBatchUpload)
                 {
                   m_nbmBatchUpload = new nbm::LogBatchUpload {&m_network_manager, m_settings, this};
+                  // voce 942: le stesse di Impostazioni › Avanzate e dell'invio automatico
+                  m_nbmBatchUpload->setEqsl ([this] {return qMakePair (m_config.eqsl_username ().trimmed (), m_config.eqsl_passwd ());},
+                                             [this] (QPair<QString, QString> const& login) {
+                      bool const safe = m_config.set_eqsl_login (login.first, login.second);
+                      if (m_nbmLogUpload) m_nbmLogUpload->refresh (nbm::LogUpload::Service::Eqsl, m_config.send_to_eqsl ());
+                      return safe;
+                    });
                   connect (m_nbmBatchUpload.data (), &nbm::LogBatchUpload::finished, this, [this] (QString t, bool ok, QString d) {
                       auto const line = tr ("Log upload %1: %2").arg (t, ok ? tr ("ok") + " — " + d : tr ("failed — %1").arg (d));
                       if (ok) showStatusMessage (line); else showStatusRefusal (line);
