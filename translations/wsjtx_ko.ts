@@ -23061,6 +23061,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
 
 잘못된 버전이 이미 온라인에 있으면 먼저 사이트에서 직접 삭제하십시오. 그렇지 않으면 그대로 남거나 사이트가 올바른 것을 중복으로 처리합니다.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>이 QSO 중 일부는 %1 호출부호로 이루어졌지만 현재 설정된 계정은 %2의 것입니다. 그래도 보낼까요?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

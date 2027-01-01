@@ -69,6 +69,14 @@ private Q_SLOTS:
     QVERIFY (qsofix::land (q, f));
     QCOMPARE (q, (QStringList {rec ("N0BBD"), rec ("N0CCC"), rec ("N0AAE")}));
     QVERIFY (!qsofix::land (q, f));
+    // due in viaggio, tutti e due corretti e gia' rimandati: nessun doppione
+    q = QStringList {rec ("N0AAA"), rec ("N0BBB"), rec ("N0AAB"), rec ("N0BBC")};
+    f.count = 2;
+    f.newer = {{0, rec ("N0AAB")}, {1, rec ("N0BBC")}};
+    QCOMPARE (qsofix::onDisk (q, f, 0), rec ("N0AAB"));
+    QCOMPARE (qsofix::waiting (q, f).size (), 2);
+    QVERIFY (qsofix::land (q, f));
+    QCOMPARE (q, (QStringList {rec ("N0AAB"), rec ("N0BBC")}));
   }
 
   void heldAndPending ()
@@ -83,6 +91,8 @@ private Q_SLOTS:
     qsofix::ask (pending, {qMakePair (rec ("N0AAA"), rec ("N0AAB"))});
     qsofix::ask (pending, {qMakePair (rec ("N0AAB"), rec ("N0AAC")), qMakePair (rec ("N0BBB"), rec ("N0BBC"))});
     QCOMPARE (pending, (QStringList {rec ("N0AAC"), rec ("N0BBC")}));
+    qsofix::refresh (pending, one (rec ("N0AAC"), rec ("N0AAD")));        // corretto ancora, con la domanda aperta
+    QCOMPARE (pending, (QStringList {rec ("N0AAD"), rec ("N0BBC")}));
   }
 
   void oldVersionNeverLeaves ()
@@ -101,7 +111,7 @@ private Q_SLOTS:
     QVERIFY (slurp (dir.filePath ("coda.adi")).contains ("N0AAB"));
     QVERIFY (up.correct (one (rec ("N0ZZZ"), rec ("N0ZZY"))).isEmpty ());   // non era in coda: da chiedere
     qputenv ("NBM_TEST_UPLOAD_URL", server.url ());
-    up.resend (kQrz, {rec ("N0ZZY")});
+    up.resend (kQrz, {rec ("N0ZZY"), rec ("N0AAB"), rec ("N0ZZY")});      // N0AAB aspetta gia': una volta sola
     up.resend (LogUpload::Service::Eqsl, {rec ("N0ZZY")});              // spento: niente
     QCOMPARE (up.queued (LogUpload::Service::Eqsl), 0);
     QTRY_COMPARE_WITH_TIMEOUT (up.queued (kQrz), 0, 20000);
@@ -122,13 +132,19 @@ private Q_SLOTS:
     LogUpload up {&nam, dir.filePath ("coda.adi")};
     up.setEnabled (kQrz, true);
     bool queued = true;
+    QByteArray onDisk;
     server.beforeReply = [&] {
-        if (server.got.size () == 1) queued = !up.correct (one (rec ("N0AAA"), rec ("N0AAB"))).isEmpty ();
+        if (server.got.size () == 1)
+          {
+            queued = !up.correct (one (rec ("N0AAA"), rec ("N0AAB"))).isEmpty ();
+            onDisk = slurp (dir.filePath ("coda.adi"));                      // se il programma si chiude adesso
+          }
         else server.body = "RESULT=OK&COUNT=1";
       };
     up.submit (rec ("N0AAA") + " <eor>");
     QTRY_COMPARE_WITH_TIMEOUT (up.queued (kQrz), 0, 20000);
     QVERIFY (!queued);
+    QVERIFY (onDisk.contains ("N0AAB") && !onDisk.contains ("N0AAA"));
     QCOMPARE (server.got.size (), 2);
     QVERIFY (server.got[1].contains ("N0AAB"));
     QVERIFY (!QFile::exists (dir.filePath ("uploads-rifiutati.adi")));

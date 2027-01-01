@@ -23187,6 +23187,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
 
 Yanlış sürüm zaten çevrimiçiyse önce sitede elle silin: yoksa orada kalır veya site doğru olanı yinelenen sayar.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Bu QSO&apos;ların bazıları %1 tarafından yapıldı, ancak şu anda ayarlı hesaplar %2 hesapları. Yine de gönderilsin mi?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

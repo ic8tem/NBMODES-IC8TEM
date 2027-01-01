@@ -23064,6 +23064,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
 
 אם הגרסה השגויה כבר מקוונת, מחק אותה תחילה ידנית באתר: אחרת היא תישאר שם, או שהאתר יחשיב את הנכונה ככפולה.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>חלק מה-QSO האלה בוצעו על ידי %1, אך החשבונות המוגדרים כעת שייכים ל-%2. לשלוח אותם בכל זאת?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

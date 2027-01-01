@@ -6135,13 +6135,14 @@ after a restart. NBMODES reads the answer of eQSL:
 - every QSO goes with the location (QTH) you had when you made it.
 
 From 1.19 (item 942) the **eQSL password** is kept in the **system keychain** (on Windows, Credential Manager) and no longer in clear in the
-settings file. It is the same one for automatic upload and for **Send the selected QSOs to › eQSL**; every full profile has its own.
+settings file. It is the same one for automatic upload and for **Send selected QSOs to › eQSL**; every full profile has its own.
 
 - It is moved by itself at the first start, for all the profiles. NBMODES removes the password from the file only after reading it back from
-  the keychain. If the keychain does not work it stays in the file, as before, and NBMODES tries again at the next start.
+  the keychain. If the keychain does not work it stays in the file, as before, and NBMODES tries again the next day.
 - The same password is removed from the safety copies of the settings too: if you restore one, NBMODES finds it in the keychain. A
   **different**, earlier password stays in the copies of the past days, which are deleted by themselves after 7 days of use.
 - To remove it completely empty the box in *Settings › Advanced* and press OK.
+- A full profile deleted and then taken back from a copy of the past days comes back without the password: type it again.
 - If you go back to a version before 1.19, or move the settings to another PC, you must type it again.
 
 ### LoTW by itself
@@ -6179,7 +6180,9 @@ In the log window the **Not sent** button (with the number), or **☰ Menu › Q
 Club Log or eQSL and of those skipped by TQSL, with the reason (item 941, from 1.19). Those set aside by earlier versions are there too.
 
 - **Send again** puts the chosen QSOs back in the queue. Nothing goes out by itself. The service must be on, otherwise NBMODES says so.
-- A QSO leaves the list when the service accepts it; if it is refused again it stays, with the new reason.
+- A QSO leaves the list when the service accepts it; if it is refused again it stays, with the new reason. TQSL skips in the same way the QSOs
+  already sent to LoTW and those outside the dates of the certificate: remove from the list those you know are on LoTW.
+- The list is the same for all the full profiles. If a QSO was made with another callsign NBMODES asks before sending it again.
 - **Remove from the list** removes it only from here: it stays in the log.
 - If the QSO is wrong, correct it in the log first: it is corrected in the list too.
 

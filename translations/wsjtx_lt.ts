@@ -23067,6 +23067,10 @@ Siųsti dar kartą į %2?
 
 Jei klaidinga versija jau internete, pirmiau ištrinkite ją svetainėje rankiniu būdu: kitaip ji ten liks arba svetainė teisingąją palaikys dublikatu.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Kai kuriuos iš šių QSO atliko %1, bet dabar nustatytos paskyros yra %2. Vis tiek siųsti?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

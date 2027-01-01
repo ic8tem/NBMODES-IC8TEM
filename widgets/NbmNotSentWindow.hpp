@@ -23,7 +23,7 @@ namespace nbm
     struct Hooks
     {
       std::function<Entries ()> load;
-      std::function<bool (notsent::Entry const&)> queued;     // gia' rimandato, aspetta in coda
+      std::function<QSet<QString> ()> queued;                 // gia' rimandati, aspettano in coda (notsent::key)
       std::function<QStringList (Entries const&)> resend;     // torna i servizi spenti, dove non e' andato niente
       std::function<void (Entries const&)> remove;
     };

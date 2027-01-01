@@ -23064,6 +23064,10 @@ Senda aftur til %2?
 
 Ef ranga útgáfan er þegar á netinu skaltu fyrst eyða henni handvirkt á vefnum: annars verður hún þar áfram eða vefurinn telur þá réttu tvítekna.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Sum þessara QSO voru gerð af %1, en reikningarnir sem eru stilltir núna tilheyra %2. Senda þau samt?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

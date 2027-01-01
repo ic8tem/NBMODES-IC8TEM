@@ -24743,6 +24743,10 @@ Rimandarlo a %2?
 
 Se la versione sbagliata è già online, prima toglila a mano dal sito: altrimenti resta lì, o il sito prende quella giusta per un doppione.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Alcuni di questi QSO sono stati fatti da %1, ma gli account impostati adesso sono quelli di %2. Mandarli lo stesso?</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>

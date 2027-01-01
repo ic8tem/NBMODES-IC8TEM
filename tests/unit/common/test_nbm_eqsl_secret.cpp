@@ -31,12 +31,13 @@ class TestNbmEqslSecret : public QObject
   QHash<QString, QString> box_;
   bool works_ {true}, lies_ {false};
   int loads_ {0};
+  QString plain (QString const& account) {return get (account, [this] (QString const& a) {return box_.value (a);});}
   Load load () {return [this] (QString const& a) {++loads_; return works_ ? box_.value (a) : QString {};};}
   Store store ()
   {
     return [this] (QString const& a, QString const& v) {
         if (!works_) return false;
-        if (v.isEmpty ()) box_.remove (a); else box_.insert (a, lies_ ? v.left (2) : v);
+        if (v.isEmpty ()) box_.remove (a); else box_.insert (a, lies_ ? v.left (6) : v);
         return true;
       };
   }
@@ -80,9 +81,9 @@ private Q_SLOTS:
     QVERIFY (!slurp (ini).contains ("EQSLPasswd"));
     auto const mine = s.value (kAccount).toString ();
     QVERIFY (ours (mine, kApp));
-    QCOMPARE (box_.value (mine), QString {"fin;ta \"1\""});
+    QCOMPARE (plain (mine), QString {"fin;ta \"1\""});
     QCOMPARE (s.value ("MultiSettings/Club/" + QString {kAccount}).toString (), mine);
-    QCOMPARE (box_.value (s.value ("MultiSettings/" + odd + "/" + kAccount).toString ()), QString::fromUtf8 ("altrà"));
+    QCOMPARE (plain (s.value ("MultiSettings/" + odd + "/" + kAccount).toString ()), QString::fromUtf8 ("altrà"));
     QCOMPARE (box_.size (), 2);
     // le copie restano sane e rimesse al loro posto ritrovano la password
     for (char const * tail : {".lastgood", ".giorno-20261230"})
@@ -137,8 +138,11 @@ private Q_SLOTS:
     s.endGroup ();
     works_ = true;                                   // al prossimo avvio funziona
     lies_ = false;
-    QCOMPARE (migrate (s, kApp, load (), store ()).moved, 2);
-    QCOMPARE (box_.value (s.value (kAccount).toString ()), QString {"nuova"});
+    QCOMPARE (migrate (s, kApp, load (), store ()).moved, 0);        // non lo stesso giorno: l'avvio aspetterebbe di nuovo
+    QVERIFY (box_.isEmpty ());                                       // e la prova non riuscita non resta in giro
+    QCOMPARE (migrate (s, kApp, load (), store (), QDate::currentDate ().addDays (1)).moved, 2);
+    QVERIFY (!s.contains (kTried));
+    QCOMPARE (plain (s.value (kAccount).toString ()), QString {"nuova"});
   }
 
   void settingsBox ()
@@ -154,7 +158,7 @@ private Q_SLOTS:
     p.set ("finta");
     QVERIFY (write (p));
     auto const account = s.value (kAccount).toString ();
-    QCOMPARE (box_.value (account), QString {"finta"});
+    QCOMPARE (plain (account), QString {"finta"});
     QVERIFY (!s.contains (kOld));
 
     Secret q;                                        // avvio dopo, portachiavi bloccato: la casella vuota non cancella
@@ -164,7 +168,8 @@ private Q_SLOTS:
     q.set ({});
     QVERIFY (write (q));
     works_ = true;
-    QCOMPARE (q.value (load ()), QString {"finta"});
+    QCOMPARE (q.value (load ()), QString {});        // un invio non riprova subito
+    QCOMPARE (q.value (load (), true), QString {"finta"});
     loads_ = 0;
     QCOMPARE (q.value (load ()), QString {"finta"});
     QCOMPARE (loads_, 0);
@@ -173,7 +178,7 @@ private Q_SLOTS:
     q.set ("nuova");
     QVERIFY (write (q));
     QVERIFY (s.value (kAccount).toString () != account);
-    QCOMPARE (box_.value (account), QString {"finta"});
+    QCOMPARE (plain (account), QString {"finta"});
     q.set ({});                                      // svuotata dall'operatore: via anche dal portachiavi
     write (q);
     QVERIFY (!s.contains (kAccount) && !s.contains (kOld));
@@ -190,8 +195,23 @@ private Q_SLOTS:
     migrate (s, kApp + " - radio2", load (), store ());
     auto const own = s.value (kAccount).toString ();
     QVERIFY (ours (own, kApp + " - radio2") && !ours (own, kApp));
-    QCOMPARE (box_.value (own), QString {"finta"});
-    QCOMPARE (box_.value ("eqsl/NBMODES-IC8TEM/uno"), QString {"finta"});
+    QCOMPARE (plain (own), QString {"finta"});
+    QCOMPARE (plain ("eqsl/NBMODES-IC8TEM/uno"), QString {"finta"});
+  }
+
+  void oldLoginStaysWhileNeeded ()
+  {
+    QTemporaryDir dir;
+    QSettings s {dir.filePath ("c.ini"), QSettings::IniFormat};
+    s.setValue ("MultiSettings/CurrentName", "Casa");
+    s.setValue ("Configuration/EQSLUser", "N0ME");
+    QVERIFY (!othersNeed (s, "N0ME"));
+    s.setValue ("MultiSettings/Club/Configuration/EQSLUser", "N0CLUB");
+    QVERIFY (!othersNeed (s, "N0ME"));
+    s.setValue ("MultiSettings/Campo/Configuration/EQSLUser", "n0me");
+    QVERIFY (othersNeed (s, "N0ME"));
+    s.setValue ("MultiSettings/Campo/" + QString {kAccount}, "eqsl/NBMODES-IC8TEM/uno");
+    QVERIFY (!othersNeed (s, "N0ME"));
   }
 
   void oldManualLogin ()

@@ -23196,6 +23196,10 @@ Poslati ponovno na %2?
 
 Ako je pogrešna verzija već na mreži, najprije je ručno izbrišite na stranici: inače ostaje ondje ili stranica ispravnu smatra duplikatom.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Neke od ovih QSO-a odradio je %1, ali sada postavljeni računi pripadaju %2. Svejedno ih poslati?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -23825,6 +23825,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
 
 如果錯誤版本已在網上，請先在網站上手動刪除：否則它會留在那裡，或者網站會把正確的當作重複。</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>其中一些 QSO 由 %1 完成，但目前設定的帳號屬於 %2。仍要傳送嗎？</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

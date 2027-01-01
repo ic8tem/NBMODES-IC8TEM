@@ -24356,6 +24356,10 @@ Send igen til %2?
 
 Hvis den forkerte version allerede er online, så slet den først manuelt på webstedet: ellers bliver den der, eller webstedet tager den rigtige for en dublet.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Nogle af disse QSO&apos;er blev kørt af %1, men de konti, der er indstillet nu, tilhører %2. Send dem alligevel?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

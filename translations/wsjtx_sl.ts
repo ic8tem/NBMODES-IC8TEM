@@ -22476,6 +22476,10 @@ Poslati znova na %2?
 
 Če je napačna različica že na spletu, jo najprej ročno izbrišite na strani: sicer ostane tam ali pa stran pravilno šteje za dvojnik.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Nekatere od teh QSO je opravil %1, zdaj nastavljeni računi pa pripadajo %2. Jih vseeno poslati?</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>

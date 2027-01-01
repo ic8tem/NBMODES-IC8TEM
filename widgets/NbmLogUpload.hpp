@@ -52,8 +52,8 @@ namespace nbm
     void submit (QString const& adifRecord);
     // voce 940: gli stessi QSO, gia' corretti nel log, di nuovo a un servizio solo (se e' acceso); lo chiede l'operatore
     void resend (Service s, QStringList const& records);
-    // voce 941: il QSO aspetta gia' in quella coda
-    bool holds (Service s, QString const& record) const;
+    // voce 941: QSO in quella coda (qsofix::key)
+    QSet<QString> held (Service s) const {return qsofix::waiting (lane (s).queue, lane (s).flight, true);}
     // voce 940: QSO corretti nel log: quelli in coda si correggono li'; torna le loro chiavi, servizio per servizio
     QMap<int, QSet<QString>> correct (qsofix::Fixes const& fixes);
     void retryQueued ();
@@ -104,7 +104,7 @@ namespace nbm
                  QByteArray const& sentPrint, qint64 slowMs = uploadpolicy::kRetryMaxMs);
     void stop (Service s, bool forCredentials, QByteArray const& print, QString const& detail);
     void saveQueue ();
-    void saveRejected (Service s, QString const& record, QString const& reason);
+    bool saveRejected (Service s, QString const& record, QString const& reason);
     QNetworkAccessManager * nam_;
     QString queueFile_;
     Lane lanes_[3];

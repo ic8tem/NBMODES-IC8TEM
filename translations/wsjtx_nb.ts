@@ -23064,6 +23064,10 @@ Send på nytt til %2?
 
 Hvis feil versjon allerede er på nett, slett den først manuelt på nettstedet: ellers blir den der, eller nettstedet tar den riktige for et duplikat.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Noen av disse QSO-ene ble kjørt av %1, men kontoene som er satt nå, tilhører %2. Sende dem likevel?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

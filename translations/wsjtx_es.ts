@@ -24364,6 +24364,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
 
 Si la versión errónea ya está en línea, bórrela antes a mano en el sitio: si no, se queda allí, o el sitio toma la correcta por un duplicado.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Algunos de estos QSO los hizo %1, pero las cuentas configuradas ahora son las de %2. ¿Enviarlos de todos modos?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

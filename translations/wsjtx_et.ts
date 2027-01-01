@@ -23193,6 +23193,10 @@ Saata uuesti: %2?
 
 Kui vale versioon on juba veebis, kustutage see enne saidil käsitsi: muidu jääb see sinna või peab sait õiget duplikaadiks.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Osa neist QSO-dest pidas %1, kuid praegu seatud kontod kuuluvad kutsungile %2. Kas saata need ikkagi?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

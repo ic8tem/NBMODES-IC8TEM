@@ -23570,6 +23570,10 @@ Tornar a enviar a %2?
 
 Si la versió incorrecta ja és en línia, primer esborreu-la a mà al lloc web: si no, s&apos;hi queda, o el lloc pren la correcta per un duplicat.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Alguns d&apos;aquests QSO els va fer %1, però els comptes configurats ara són els de %2. Voleu enviar-los igualment?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

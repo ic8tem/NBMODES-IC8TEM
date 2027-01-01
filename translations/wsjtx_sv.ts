@@ -23179,6 +23179,10 @@ Skicka igen till %2?
 
 Om den felaktiga versionen redan är online, ta först bort den för hand på webbplatsen: annars blir den kvar, eller så tar webbplatsen den rätta för en dubblett.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Några av dessa QSO kördes av %1, men kontona som är inställda nu tillhör %2. Skicka dem ändå?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -8,6 +8,7 @@
 #include <QDir>
 #include <QFile>
 #include <QList>
+#include <QRegularExpression>
 #include <QSaveFile>
 #include <QString>
 #include <QStringList>
@@ -26,13 +27,15 @@ namespace nbm
       Kind kind {Kind::Qrz};
       QString record, reason;   // motivo vuoto: non era scritto
     };
-    inline QString key (Entry const& e) {return QString::number (int (e.kind)) + qsofix::key (e.record);}
+    inline QString key (Kind kind, QString const& qso) {return QString::number (int (kind)) + qso;}   // qso = qsofix::key
+    inline QString key (Entry const& e) {return key (e.kind, qsofix::key (e.record));}
 
     inline QString tag (Kind k) {return k == Kind::Qrz ? QStringLiteral ("QRZ") : k == Kind::ClubLog ? QStringLiteral ("CLUB") : k == Kind::Eqsl ? QStringLiteral ("EQSL") : QString {};}
 
     inline QString line (Entry const& e)
     {
-      auto const reason = e.reason.simplified ().left (160);
+      // la risposta puo' essere una pagina: senza «<», se no si confonde col record
+      auto const reason = QString {e.reason}.remove (QRegularExpression {QStringLiteral ("<[^>]*>")}).remove (QLatin1Char ('<')).simplified ().left (160);
       auto const record = QString {e.record}.replace (QLatin1Char ('\n'), QLatin1Char (' ')).replace (QLatin1Char ('\r'), QLatin1Char (' ')).trimmed ();
       return (e.kind == Kind::Lotw ? QString {} : tag (e.kind) + QLatin1Char ('\t')) + record + (reason.isEmpty () ? QString {} : QLatin1Char ('\t') + reason);
     }
@@ -50,6 +53,13 @@ namespace nbm
           else if (t == tag (Kind::Eqsl)) e->kind = Kind::Eqsl;
           else return false;
           l = l.mid (at + 1);
+        }
+      int const end = l.indexOf (QLatin1String ("<EOR>\t"), 0, Qt::CaseInsensitive);   // file di prima: il motivo puo' avere «<»
+      if (end >= 0)
+        {
+          e->record = l.left (end + 5).trimmed ();
+          e->reason = l.mid (end + 6).trimmed ();
+          return !logbook::field (e->record, QStringLiteral ("CALL")).isEmpty ();
         }
       int const at = l.lastIndexOf (QLatin1Char ('\t'));
       // un tab dentro un campo non e' l'inizio del motivo
@@ -80,7 +90,8 @@ namespace nbm
         return out;
       }
 
-      // un QSO sta nell'elenco una volta sola, col motivo piu' recente. Se il file non si legge si accoda e basta: niente si perde
+      // un QSO sta nell'elenco una volta sola, col motivo piu' recente. Se il file non si legge o non si sostituisce si accoda e basta. Falso: non e'
+      // scritto da nessuna parte, chi chiama deve tenerlo
       bool add (QList<Entry> const& entries)
       {
         bool ok = true;
@@ -90,15 +101,18 @@ namespace nbm
             QList<Entry> mine;
             for (auto const& e : entries) if ((e.kind == Kind::Lotw) == lotw) {mine << e; fresh << line (e);}
             if (mine.isEmpty ()) continue;
-            if (!read (lotw, &lines))
+            bool saved = false;
+            if (read (lotw, &lines))
+              {
+                drop (&lines, lotw, mine);
+                saved = write (lotw, lines + fresh);
+              }
+            if (!saved)
               {
                 QFile f {file (lotw)};
                 auto const text = (fresh.join (QLatin1Char ('\n')) + QLatin1Char ('\n')).toUtf8 ();
-                ok = f.open (QIODevice::Append) && f.write (text) == text.size () && ok;
-                continue;
+                ok = f.open (QIODevice::Append) && f.write (text) == text.size () && f.flush () && ok;
               }
-            drop (&lines, lotw, mine);
-            ok = write (lotw, lines + fresh) && ok;
           }
         return ok;
       }

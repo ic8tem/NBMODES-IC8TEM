@@ -243,7 +243,7 @@ namespace nbm
     if (!login.first.isEmpty () && login.second.isEmpty ()) login.second = ask (tr ("eQSL password:"), true);
     auto const& user = login.first;
     auto const& pass = login.second;
-    if (!pass.isEmpty () && login != stored && eqslSave_ && eqslSave_ (login) && adopted)
+    if (!pass.isEmpty () && login != stored && eqslSave_ && eqslSave_ (login) && adopted && !eqslsecret::othersNeed (*settings_, user))
       for (char const * account : {"user", "password"}) keychain::remove (old, account);
     if (pass.isEmpty ()) {Q_EMIT finished (name (Target::Eqsl), false, tr ("credentials missing")); return;}
     // il nome della posizione (QTH nickname) serve solo a chi ne ha piu' d'una: facoltativo

@@ -23064,6 +23064,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
 
 اگر غلط نسخہ پہلے سے آن لائن ہے تو پہلے اسے سائٹ پر ہاتھ سے حذف کریں: ورنہ وہ وہیں رہے گا، یا سائٹ درست نسخے کو نقل سمجھے گی۔</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>ان میں سے کچھ QSO %1 نے کیے تھے، لیکن اس وقت مقرر اکاؤنٹس %2 کے ہیں۔ پھر بھی بھیجیں؟</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

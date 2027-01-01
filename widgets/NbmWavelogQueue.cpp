@@ -58,15 +58,37 @@ namespace nbm
       auto const r = oneLine (adif);
       if (r.trimmed ().isEmpty ()) return;
       records_ << r;
-      saveQueue (file_, records_);
+      save ();
       retries_ = 0;   // un QSO nuovo: si riprova subito anche quelli fermi
       pump ();
+    }
+
+    void Queue::resend (QStringList const& records)
+    {
+      auto already = qsofix::waiting (records_, flight_);
+      for (auto const& record : records)
+        {
+          auto const k = qsofix::key (record);
+          if (already.contains (k)) continue;
+          already << k;
+          records_ << oneLine (qsofix::closed (record).toUtf8 ());
+        }
+      save ();
+      retries_ = 0;
+      pump ();
+    }
+
+    void Queue::save ()
+    {
+      QStringList lines;
+      for (int i = 0; i < records_.size (); ++i) lines << qsofix::onDisk (records_, flight_, i);
+      saveQueue (file_, lines);
     }
 
     QSet<QString> Queue::correct (qsofix::Fixes const& fixes)
     {
       auto const done = qsofix::replace (records_, flight_, fixes);
-      if (!done.isEmpty ()) saveQueue (file_, records_);
+      save ();   // anche la correzione di un QSO in viaggio
       return done;
     }
 
@@ -82,7 +104,7 @@ namespace nbm
       auto const now = QDateTime::currentMSecsSinceEpoch ();
       if (busy_ && now - busySinceMs_ < 120000) return;   // uno alla volta
       timer_->stop ();
-      if (qsofix::land (records_, flight_)) saveQueue (file_, records_);   // risposta mai arrivata
+      if (qsofix::land (records_, flight_)) save ();   // risposta mai arrivata
       flight_.count = 1;
       busy_ = true;
       busySinceMs_ = now;
@@ -103,7 +125,7 @@ namespace nbm
         case Outcome::Done:
           flight_ = {};
           if (!records_.isEmpty ()) records_.removeFirst ();
-          saveQueue (file_, records_);
+          save ();
           retries_ = 0;
           oddTries_ = 0;
           Q_EMIT status (true, message, records_.size ());
@@ -112,14 +134,14 @@ namespace nbm
         case Outcome::Drop:
           // rifiutata la versione sbagliata, corretta mentre era in viaggio: adesso si prova quella giusta
           if (!qsofix::land (records_, flight_) && !records_.isEmpty ()) records_.removeFirst ();
-          saveQueue (file_, records_);
+          save ();
           oddTries_ = 0;
           message = tr ("QSO discarded: %1").arg (message);
           Q_EMIT status (false, message, records_.size ());
           pump ();
           break;
         case Outcome::Retry:
-          if (qsofix::land (records_, flight_)) saveQueue (file_, records_);
+          if (qsofix::land (records_, flight_)) save ();
           Q_EMIT status (false, message, records_.size ());
           scheduleRetry ();
           break;

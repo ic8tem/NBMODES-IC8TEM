@@ -23064,6 +23064,10 @@ Opnieuw verzenden naar %2?
 
 Staat de foute versie al online, verwijder die dan eerst met de hand op de site: anders blijft ze staan, of ziet de site de juiste als een duplicaat.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Sommige van deze QSO&apos;s zijn gemaakt door %1, maar de nu ingestelde accounts zijn die van %2. Toch verzenden?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

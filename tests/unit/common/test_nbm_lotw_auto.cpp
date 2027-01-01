@@ -137,7 +137,7 @@ private Q_SLOTS:
     // voce 941: rimandato e accettato, esce dall'elenco
     qputenv ("NBM_FAKE_TQSL_CODE", "0");
     a.submit (record ("N0AAA"), "N0ME");
-    QVERIFY (a.holds (record ("N0AAA")));
+    QVERIFY (a.held ().contains (qsofix::key (record ("N0AAA"))));
     a.sendNow ();
     QTRY_COMPARE_WITH_TIMEOUT (a.queued (), 0, 15000);
     QVERIFY (!QFile::exists (dir.filePath ("lotw-saltati.adi")));

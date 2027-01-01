@@ -27,6 +27,22 @@ namespace
     return t == Lotw ? QStringLiteral ("LoTW") : t == Wavelog ? QStringLiteral ("Wavelog/Cloudlog") : nbm::LogUpload::name (serviceOf (t));
   }
 
+  // «Non inviati» e' uno solo per tutti i profili completi, gli accessi ai servizi no: un QSO fatto con un altro nominativo finirebbe nel
+  // log sbagliato. A LoTW ci pensa LotwAuto
+  bool confirmCall (QWidget * parent, QStringList const& records, QString const& mine)
+  {
+    QStringList others;
+    for (auto const& r : records)
+      {
+        auto const call = nbm::logbook::field (r, QStringLiteral ("STATION_CALLSIGN")).trimmed ().toUpper ();
+        if (!call.isEmpty () && Radio::base_callsign (call) != Radio::base_callsign (mine.toUpper ()) && !others.contains (call)) others << call;
+      }
+    return others.isEmpty ()
+      || QMessageBox::Yes == QMessageBox::question (parent, MainWindow::tr ("Log upload")
+           , MainWindow::tr ("Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?")
+               .arg (others.join (QStringLiteral (", ")), mine), QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+  }
+
   nbm::notsent::Store notSentStore () {return nbm::notsent::Store {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};}
 
   // le code degli altri profili completi stanno nelle impostazioni (mainwindow_profili.cpp, holdQueues). In done le chiavi corrette
@@ -79,9 +95,10 @@ void MainWindow::nbmQsosCorrected (nbm::qsofix::Pairs const& pairs, bool group)
     for (auto const& p : pairs) if (!done[target].contains (nbm::qsofix::key (p.first))) missing[target] << p;
   LOG_INFO ("Log: " << pairs.size () << " QSO corretti, " << queued.size () << " ancora in una coda di invio e corretti anche li'");
   if (!queued.isEmpty ()) showStatusMessage (tr ("Corrected in the upload queue too: %1").arg (queued.size ()));
+  for (auto it = missing.constBegin (); it != missing.constEnd (); ++it) nbm::qsofix::ask (m_nbmFixAsk[it.key ()], it.value ());
+  for (auto& pending : m_nbmFixAsk) nbm::qsofix::refresh (pending, fixes);
   if (missing.isEmpty ()) return;
 
-  for (auto it = missing.constBegin (); it != missing.constEnd (); ++it) nbm::qsofix::ask (m_nbmFixAsk[it.key ()], it.value ());
   delete m_nbmFixBox;   // una domanda sola, anche per la correzione di prima
   QStringList where;
   QStringList all;
@@ -94,7 +111,7 @@ void MainWindow::nbmQsosCorrected (nbm::qsofix::Pairs const& pairs, bool group)
   auto * box = new QMessageBox {QMessageBox::Question, tr ("Corrected QSO"),
       tr ("Corrected in the log: %1.\n\nSend again to %2?\n\nIf the wrong version is already online, first delete it by hand on the site: "
           "otherwise it stays there, or the site takes the correct one for a duplicate.").arg (what, where.join (QStringLiteral (", "))),
-      QMessageBox::Yes | QMessageBox::No, m_nbmLogWindow ? static_cast<QWidget *> (m_nbmLogWindow.data ()) : this};
+      QMessageBox::Yes | QMessageBox::No, this};   // non della finestra Log: chiudendola la domanda sparirebbe
   box->setObjectName (QStringLiteral ("nbmFixBox"));
   box->setAttribute (Qt::WA_DeleteOnClose);
   box->setDefaultButton (group ? QMessageBox::No : QMessageBox::Yes);
@@ -105,9 +122,13 @@ void MainWindow::nbmQsosCorrected (nbm::qsofix::Pairs const& pairs, bool group)
       m_nbmFixAsk.clear ();
       LOG_INFO ("Log: QSO corretti, rimandati: " << (answer == QMessageBox::Yes ? "si'" : "no"));
       if (answer != QMessageBox::Yes) return;
+      QStringList all;
+      for (auto it = ask.constBegin (); it != ask.constEnd (); ++it) if (it.key () != Lotw) all += it.value ();
+      if (!confirmCall (this, all, m_config.my_callsign ())) return;
       for (auto it = ask.constBegin (); it != ask.constEnd (); ++it) nbmResend (it.key (), it.value ());
     });
   box->show ();
+  box->raise ();
 }
 
 // lo ha chiesto l'operatore; un servizio spento nel frattempo non manda niente
@@ -116,12 +137,14 @@ void MainWindow::nbmResend (int target, QStringList const& records)
   if (target == Lotw)
     {
       if (!m_nbmLotwAuto || !m_nbmLotwAuto->enabled ()) return;
-      for (auto const& r : records) nbmLotwSubmit (nbm::qsofix::closed (r), {});
-      if (m_nbmLotwAuto->stopped ()) nbmLotwSetup ();   // lo chiede l'operatore: si prova anche dopo uno stop
+      // la posizione puo' averla cambiata l'invio a mano; e lo chiede l'operatore: si prova anche dopo uno stop
+      if (m_nbmLotwAuto->stopped ()
+          || m_settings->value ("NBM/Upload/TqslCallLocation").toString () != m_settings->value ("NBM/Upload/TqslLocation").toString ()) nbmLotwSetup ();
+      m_nbmLotwAuto->resend (records, m_config.my_callsign ());
     }
   else if (target == Wavelog)
     {
-      if (m_nbmWavelogQueue && m_config.cloudlog_enabled ()) for (auto const& r : records) m_nbmWavelogQueue->submit (nbm::qsofix::closed (r).toUtf8 ());
+      if (m_nbmWavelogQueue && m_config.cloudlog_enabled ()) m_nbmWavelogQueue->resend (records);
     }
   else if (m_nbmLogUpload) m_nbmLogUpload->resend (serviceOf (target), records);
 }
@@ -140,22 +163,28 @@ void MainWindow::nbmNotSentWindow ()
   if (m_nbmNotSent) {m_nbmNotSent->refresh (); m_nbmNotSent->show (); m_nbmNotSent->raise (); m_nbmNotSent->activateWindow (); return;}
   using nbm::notsent::Entry;
   using nbm::notsent::Kind;
-  auto const queued = [this] (Entry const& e) {
-      return e.kind == Kind::Lotw ? m_nbmLotwAuto && m_nbmLotwAuto->holds (e.record) : m_nbmLogUpload && m_nbmLogUpload->holds (Service (int (e.kind)), e.record);
+  auto const queued = [this] {
+      QSet<QString> keys;
+      auto const add = [&keys] (Kind kind, QSet<QString> const& held) {for (auto const& k : held) keys << nbm::notsent::key (kind, k);};
+      if (m_nbmLogUpload) for (auto s : {Service::Qrz, Service::ClubLog, Service::Eqsl}) add (Kind (int (s)), m_nbmLogUpload->held (s));
+      if (m_nbmLotwAuto) add (Kind::Lotw, m_nbmLotwAuto->held ());
+      return keys;
     };
   nbm::NotSentWindow::Hooks h;
   h.load = [] {return notSentStore ().load ();};
   h.queued = queued;
   h.resend = [this, queued] (nbm::NotSentWindow::Entries const& entries) {
       QMap<int, QStringList> go;
-      QStringList off;
+      QStringList off, all;
+      auto const waiting = queued ();
       for (auto const& e : entries)
         {
           int const target = e.kind == Kind::Lotw ? int (Lotw) : int (targetOf (Service (int (e.kind))));
           bool const on = e.kind == Kind::Lotw ? m_nbmLotwAuto && m_nbmLotwAuto->enabled () : m_nbmLogUpload && m_nbmLogUpload->enabled (Service (int (e.kind)));
           if (!on) {if (!off.contains (nameOf (target))) off << nameOf (target);}
-          else if (!queued (e)) go[target] << e.record;
+          else if (!waiting.contains (nbm::notsent::key (e))) {go[target] << e.record; if (target != Lotw) all << e.record;}
         }
+      if (!confirmCall (m_nbmNotSent, all, m_config.my_callsign ())) return off;
       for (auto it = go.constBegin (); it != go.constEnd (); ++it)
         {
           LOG_INFO ("Non inviati: " << it.value ().size () << " QSO di nuovo a " << nameOf (it.key ()).toStdString ());

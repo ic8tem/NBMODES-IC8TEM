@@ -6857,10 +6857,11 @@ Dalla 1.19 (voce 942) la **password di eQSL** sta nel **portachiavi del sistema*
 file delle impostazioni. È una sola per l'invio automatico e per **Invia i QSO selezionati a › eQSL**; ogni profilo completo ha la sua.
 
 - Il passaggio avviene da solo al primo avvio, per tutti i profili. NBMODES toglie la password dal file solo dopo averla riletta dal
-  portachiavi. Se il portachiavi non funziona resta nel file, come prima, e NBMODES riprova all'avvio dopo.
+  portachiavi. Se il portachiavi non funziona resta nel file, come prima, e NBMODES riprova il giorno dopo.
 - La stessa password viene tolta anche dalle copie di sicurezza delle impostazioni: se ne rimetti una, NBMODES la ritrova nel portachiavi.
   Una password **diversa**, di prima, resta nelle copie dei giorni vecchi, che si cancellano da sole dopo 7 giorni d'uso.
 - Per toglierla del tutto svuota la casella in *Impostazioni › Avanzate* e premi OK.
+- Un profilo completo eliminato e poi ripreso da una copia dei giorni scorsi torna senza password: va riscritta.
 - Se torni a una versione prima della 1.19, o porti le impostazioni su un altro PC, devi riscriverla.
 
 ### LoTW da solo
@@ -6899,7 +6900,9 @@ QRZ, Club Log o eQSL e di quelli saltati da TQSL, col motivo (voce 941, dalla 1.
 di prima.
 
 - **Rimanda** rimette in coda i QSO scelti. Da solo non parte niente. Il servizio deve essere acceso, se no NBMODES te lo dice.
-- Un QSO esce dall'elenco quando il servizio lo accetta; se lo rifiuta di nuovo resta, col motivo nuovo.
+- Un QSO esce dall'elenco quando il servizio lo accetta; se lo rifiuta di nuovo resta, col motivo nuovo. TQSL salta nello stesso modo i QSO
+  già mandati a LoTW e quelli fuori dalle date del certificato: quelli che sai già su LoTW toglili tu dall'elenco.
+- L'elenco è uno per tutti i profili completi. Se un QSO è stato fatto con un altro nominativo NBMODES chiede conferma prima di rimandarlo.
 - **Togli dall'elenco** lo toglie solo da qui: nel log resta.
 - Se il QSO è sbagliato, prima correggilo nel log: si corregge anche nell'elenco.
 

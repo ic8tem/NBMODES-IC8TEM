@@ -23067,6 +23067,10 @@ Se trimite din nou la %2?
 
 Dacă versiunea greșită este deja online, ștergeți-o întâi manual pe site: altfel rămâne acolo sau site-ul o ia pe cea corectă drept duplicat.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Unele dintre aceste QSO-uri au fost făcute de %1, dar conturile setate acum sunt ale lui %2. Le trimiteți oricum?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -1432,7 +1432,7 @@ private:
   bool send_to_eqsl_;
   QString eqsl_username_;
   nbm::eqslsecret::Secret eqsl_passwd_;     // voce 942: nel portachiavi, non nel .ini
-  bool eqsl_box_filled_ {false};            // la sua casella dice il vero solo dopo la prima apertura delle Impostazioni
+  QString eqsl_box_;                        // quello che c'era nella sua casella aprendo le Impostazioni
   QString eqsl_nickname_;
 
   QString OTPUrl_;
@@ -1750,6 +1750,7 @@ bool Configuration::set_eqsl_login (QString const& user, QString const& password
   m_->eqsl_username_ = user;
   m_->eqsl_passwd_.set (password);
   m_->ui_->eqsluser_edit->setText (user);
+  m_->eqsl_box_ = password;
   m_->ui_->eqslpasswd_edit->setText (password);
   SettingsGroup g {m_->settings_, "Configuration"};
   m_->settings_->setValue ("EQSLUser", user);
@@ -6994,8 +6995,8 @@ int Configuration::impl::exec ()
     cloudLogApiKey_ = cloudLogApiKeyStored_ = g_secret_load (cloudLogKeyAccount_);
   // voce 942: a ogni apertura, cosi' quello che si scrive e si annulla non resta per l'OK della volta dopo
   ui_->eqsluser_edit->setText (eqsl_username_);
-  ui_->eqslpasswd_edit->setText (eqsl_passwd_.value (g_secret_load));
-  eqsl_box_filled_ = true;
+  eqsl_box_ = eqsl_passwd_.value (g_secret_load, true);
+  ui_->eqslpasswd_edit->setText (eqsl_box_);
   ui_->eqslnick_edit->setText (eqsl_nickname_);
   fill_port_combo_box (ui_->footswitch_port_combo_box);
 
@@ -7619,7 +7620,8 @@ void Configuration::impl::accept ()
   psk_reporter_tcpip_ = ui_->psk_reporter_tcpip_check_box->isChecked ();
   livecq_upload_ = ui_->livecq_check_box->isChecked ();
   eqsl_username_ = ui_->eqsluser_edit->text ();
-  if (eqsl_box_filled_) eqsl_passwd_.set (ui_->eqslpasswd_edit->text ());
+  // solo se l'ha cambiata l'operatore: a portachiavi bloccato la casella e' vuota, e intanto un invio puo' averla letta
+  if (ui_->eqslpasswd_edit->text () != eqsl_box_) eqsl_passwd_.set (eqsl_box_ = ui_->eqslpasswd_edit->text ());
   eqsl_nickname_ = ui_->eqslnick_edit->text ();
   id_interval_ = ui_->CW_id_interval_spin_box->value ();
   align_steps_ = ui_->align_spin_box->value ();

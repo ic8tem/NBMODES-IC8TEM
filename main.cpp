@@ -2325,7 +2325,7 @@ int main(int argc, char *argv[])
             auto const eqsl = nbm::eqslsecret::migrate (*multi_settings.settings (), a.applicationName (), &secretLoad, &secretStore);
             if (eqsl.moved || eqsl.kept)
               LOG_INFO ("eQSL: password passate dal .ini al portachiavi: " << eqsl.moved << ", rimaste nel .ini: " << eqsl.kept
-                        << ", copie di sicurezza ripulite: " << eqsl.copies);
+                        << ", copie di sicurezza ripulite: " << eqsl.copies << ", non ripulite: " << eqsl.dirty);
           }
           // IC8TEM-Claude (17/12, voce 481 A14, IC8TEM: «Sì, 2000 righe sui 4 GB»): storico dei pannelli piu' corto sui PC
           // con 4 GB o meno, prima di creare i pannelli

@@ -23067,6 +23067,10 @@ Odoslať znova na %2?
 
 Ak je chybná verzia už online, najprv ju na webe ručne vymažte: inak tam zostane alebo web vezme správnu ako duplikát.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Niektoré z týchto QSO urobil %1, ale teraz nastavené účty patria %2. Napriek tomu ich odoslať?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

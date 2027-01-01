@@ -23724,6 +23724,10 @@ Wysłać ponownie do %2?
 
 Jeśli błędna wersja jest już w sieci, najpierw usuń ją ręcznie w serwisie: inaczej tam zostanie albo serwis uzna poprawną za duplikat.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Niektóre z tych QSO przeprowadził %1, ale ustawione teraz konta należą do %2. Wysłać mimo to?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

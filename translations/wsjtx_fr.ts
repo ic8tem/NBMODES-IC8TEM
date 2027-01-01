@@ -23186,6 +23186,10 @@ Renvoyer à %2 ?
 
 Si la mauvaise version est déjà en ligne, supprimez-la d&apos;abord à la main sur le site : sinon elle y reste, ou le site prend la bonne pour un doublon.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Certains de ces QSO ont été faits par %1, mais les comptes configurés actuellement sont ceux de %2. Les envoyer quand même ?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

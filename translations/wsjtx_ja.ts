@@ -24229,6 +24229,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
 
 誤った版がすでにオンラインにある場合は、先にサイトで手動で削除してください。そうしないと残ったままになるか、正しい版が重複とみなされます。</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>これらの QSO の一部は %1 が行ったものですが、現在設定されているアカウントは %2 のものです。それでも送信しますか？</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

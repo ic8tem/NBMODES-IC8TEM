@@ -23387,6 +23387,10 @@ Elküldi újra ide: %2?
 
 Ha a hibás változat már fent van, előbb törölje kézzel a webhelyen: különben ott marad, vagy a webhely a helyeset ismétlődésnek veszi.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>E QSO-k közül néhányat %1 készített, de a most beállított fiókok %2 fiókjai. Mégis elküldi őket?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

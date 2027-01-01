@@ -23068,6 +23068,10 @@ Sūtīt vēlreiz uz %2?
 
 Ja kļūdainā versija jau ir tiešsaistē, vispirms izdzēsiet to vietnē ar roku: citādi tā tur paliks vai vietne pareizo uzskatīs par dublikātu.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Dažus no šiem QSO veica %1, bet tagad iestatītie konti pieder %2. Vai tomēr nosūtīt?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

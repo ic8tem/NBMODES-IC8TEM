@@ -23061,6 +23061,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
 
 หากฉบับที่ผิดออนไลน์อยู่แล้ว ให้ลบด้วยตนเองบนเว็บไซต์ก่อน มิฉะนั้นจะยังอยู่ที่นั่น หรือเว็บไซต์จะถือว่าฉบับที่ถูกเป็นรายการซ้ำ</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>QSO บางรายการทำโดย %1 แต่บัญชีที่ตั้งไว้ตอนนี้เป็นของ %2 ต้องการส่งต่อไปหรือไม่?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

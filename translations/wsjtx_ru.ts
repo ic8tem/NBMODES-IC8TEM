@@ -23408,6 +23408,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
 
 Если неверная версия уже на сайте, сначала удалите её там вручную: иначе она останется или сайт примет правильную за дубликат.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Некоторые из этих QSO проведены позывным %1, но сейчас настроены учётные записи %2. Всё равно отправить?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

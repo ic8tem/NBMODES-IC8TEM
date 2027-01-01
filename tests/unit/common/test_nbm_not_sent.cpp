@@ -76,6 +76,36 @@ private Q_SLOTS:
     QVERIFY (!QFile::exists (lotw));
   }
 
+  // pagina HTML come risposta: il motivo non si confonde col record, nemmeno nei file di prima
+  void htmlReason ()
+  {
+    QTemporaryDir dir;
+    spit (dir.filePath ("uploads-rifiutati.adi"), "CLUB\t" + rec ("N0AAA").toUtf8 () + "\t<html><b>Bad</b> request</html>\n");
+    notsent::Store s {dir.path ()};
+    QCOMPARE (s.load ().value (0).record, rec ("N0AAA"));
+    QVERIFY (s.add ({{Kind::ClubLog, rec ("N0AAA"), "<html><b>Bad</b> request</html>"}}));
+    QCOMPARE (s.load ().size (), 1);
+    QCOMPARE (s.load ()[0].reason, QString {"Bad request"});
+  }
+
+  // elenco che non si scrive (qui al suo posto c'e' una cartella): il QSO rifiutato resta in coda, e dopo tre rifiuti ci si ferma
+  void refusedButNowhereToWrite ()
+  {
+    NbmFakeHttp server;
+    server.body = "RESULT=FAIL&REASON=bad";
+    qputenv ("NBM_TEST_UPLOAD_URL", server.url ());
+    QTemporaryDir dir;
+    QVERIFY (QDir {dir.path ()}.mkdir ("uploads-rifiutati.adi"));
+    QNetworkAccessManager nam;
+    LogUpload up {&nam, dir.filePath ("coda.adi")};
+    QSignalSpy stopped {&up, &LogUpload::stopped};
+    up.setEnabled (kQrz, true);
+    up.submit (rec ("N0AAA"));
+    QTRY_COMPARE_WITH_TIMEOUT (stopped.size (), 1, 30000);
+    QCOMPARE (up.queued (kQrz), 1);
+    QVERIFY (slurp (dir.filePath ("coda.adi")).contains ("N0AAA"));
+  }
+
   void manyAreQuick ()
   {
     QTemporaryDir dir;
@@ -106,7 +136,7 @@ private Q_SLOTS:
     QCOMPARE (up.queued (kQrz), 0);
     server.body = "RESULT=OK&COUNT=1";
     up.resend (kQrz, {s.load ().first ().record});
-    QVERIFY (up.holds (kQrz, rec ("N0AAA")));
+    QVERIFY (up.held (kQrz).contains (qsofix::key (rec ("N0AAA"))));
     QCOMPARE (s.load ().size (), 1);                              // finche' non e' accettato resta
     QTRY_COMPARE_WITH_TIMEOUT (up.queued (kQrz), 0, 15000);
     QVERIFY (s.load ().isEmpty ());
@@ -117,7 +147,7 @@ private Q_SLOTS:
     NotSentWindow::Entries list {{Kind::Eqsl, rec ("N0AAA"), "Invalid band"}, {Kind::Lotw, rec ("N0BBB"), {}}}, sent, removed;
     NotSentWindow::Hooks h;
     h.load = [&] {return list;};
-    h.queued = [&] (Entry const& e) {return !sent.isEmpty () && notsent::key (e) == notsent::key (sent.first ());};
+    h.queued = [&] {return sent.isEmpty () ? QSet<QString> {} : QSet<QString> {notsent::key (sent.first ())};};
     h.resend = [&] (NotSentWindow::Entries const& e) {sent = e; return QStringList {"LoTW"};};
     h.remove = [&] (NotSentWindow::Entries const& e) {removed = e; list.removeLast ();};
     auto * w = new NotSentWindow {h};

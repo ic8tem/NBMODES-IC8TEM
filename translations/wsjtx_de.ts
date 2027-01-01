@@ -23628,6 +23628,10 @@ Erneut an %2 senden?
 
 Ist die falsche Fassung schon online, löschen Sie sie zuerst von Hand auf der Website: sonst bleibt sie dort, oder die Website hält die richtige für ein Duplikat.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Einige dieser QSOs wurden von %1 gefahren, die jetzt eingestellten Konten gehören aber %2. Trotzdem senden?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

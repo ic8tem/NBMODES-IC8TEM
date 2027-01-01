@@ -95,6 +95,7 @@ namespace nbm
     QSet<QString> before;
     for (auto const& e : selected ()) before << notsent::key (e);
     entries_ = hooks_.load ();
+    auto const queued = hooks_.queued ();
     table_->clearSelection ();
     table_->setRowCount (entries_.size ());
     auto const mode = table_->selectionMode ();
@@ -103,8 +104,8 @@ namespace nbm
       {
         auto const& e = entries_[r];
         auto const date = field (e, "QSO_DATE"), time = field (e, "TIME_ON"), sub = field (e, "SUBMODE");
-        auto reason = e.reason.isEmpty () ? tr ("Skipped by TQSL: already sent, or outside the dates of the certificate") : e.reason;
-        if (hooks_.queued (e)) reason = tr ("Waiting in the queue") + QStringLiteral (" · ") + reason;
+        auto reason = e.reason.isEmpty () && e.kind == notsent::Kind::Lotw ? tr ("Skipped by TQSL: already sent, or outside the dates of the certificate") : e.reason;
+        if (queued.contains (notsent::key (e))) reason = tr ("Waiting in the queue") + QStringLiteral (" · ") + reason;
         int c = 0;
         for (auto const& text : {serviceName (e.kind), QStringLiteral ("%1-%2-%3").arg (date.left (4), date.mid (4, 2), date.mid (6, 2)),
                                  QStringLiteral ("%1:%2").arg (time.left (2), time.mid (2, 2)), field (e, "CALL").toUpper (), field (e, "BAND"),

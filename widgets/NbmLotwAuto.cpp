@@ -84,21 +84,41 @@ namespace nbm
     return {"-q", "-l", location, "-a", "compliant", "-u", "-d", "-x", file};
   }
 
-  void LotwAuto::submit (QString const& adifRecord, QString const& myCall)
+  void LotwAuto::submit (QString const& adifRecord, QString const& myCall) {put ({adifRecord}, myCall);}
+
+  void LotwAuto::resend (QStringList const& records, QString const& myCall)
+  {
+    auto already = qsofix::waiting (queue_, flight_);
+    QStringList go;
+    for (auto const& r : records)
+      if (auto const k = qsofix::key (r); !already.contains (k)) {already << k; go << qsofix::closed (r);}
+    put (go, myCall);
+  }
+
+  void LotwAuto::put (QStringList const& records, QString const& myCall)
   {
     if (!on_) return;
-    auto const rec = adifRecord.simplified ();
-    if (rec.isEmpty ()) return;
-    auto call = stationCall (rec);
-    if (call.isEmpty ()) call = myCall.trimmed ().toUpper ();
-    if (!call_.isEmpty () && call != call_)
+    QStringList others;
+    bool added = false;
+    for (auto const& r : records)
       {
-        LOG_INFO ("LOTW automatico: QSO di " << call.toStdString () << " non messo in coda, la posizione di TQSL e' di " << call_.toStdString ());
-        Q_EMIT result (false, tr ("QSO of %1 not sent to LoTW: the TQSL station location is for %2").arg (call, call_));
-        return;
+        auto const rec = r.simplified ();
+        if (rec.isEmpty ()) continue;
+        auto call = stationCall (rec);
+        if (call.isEmpty ()) call = myCall.trimmed ().toUpper ();
+        if (!call_.isEmpty () && call != call_)
+          {
+            LOG_INFO ("LOTW automatico: QSO di " << call.toStdString () << " non messo in coda, la posizione di TQSL e' di " << call_.toStdString ());
+            if (!others.contains (call)) others << call;
+            continue;
+          }
+        if (queue_.isEmpty ()) state_.firstMs = clock_.elapsed ();
+        queue_ << Entry {location_, rec};
+        added = true;
       }
-    if (queue_.isEmpty ()) state_.firstMs = clock_.elapsed ();
-    queue_ << Entry {location_, rec};
+    if (!others.isEmpty ())
+      Q_EMIT result (false, tr ("QSO of %1 not sent to LoTW: the TQSL station location is for %2").arg (others.join (QStringLiteral (", ")), call_));
+    if (!added) return;
     save ();
     pump ();
   }
@@ -106,7 +126,7 @@ namespace nbm
   QSet<QString> LotwAuto::correct (qsofix::Fixes const& fixes)
   {
     auto const done = qsofix::replace (queue_, flight_, fixes);
-    if (!done.isEmpty ()) save ();
+    save ();   // anche la correzione di un QSO in viaggio
     return done;
   }
 
@@ -116,7 +136,7 @@ namespace nbm
     QSaveFile f {queueFile_};
     if (f.open (QIODevice::WriteOnly))
       {
-        for (auto const& e : queue_) f.write ((e.location + '\t' + e.record + '\n').toUtf8 ());
+        for (int i = 0; i < queue_.size (); ++i) f.write ((queue_[i].location + '\t' + qsofix::onDisk (queue_, flight_, i) + '\n').toUtf8 ());
         if (f.commit ()) return;
       }
     LOG_ERROR ("LOTW automatico: la coda non si scrive in " << queueFile_.toStdString ());
@@ -126,16 +146,16 @@ namespace nbm
   QString LotwAuto::skippedFile () const {return QFileInfo {queueFile_}.absoluteDir ().absoluteFilePath (QStringLiteral ("lotw-saltati.adi"));}
 
   // voce 941: col motivo, per la finestra «Non inviati»
-  void LotwAuto::keepSkipped (QString const& why)
+  bool LotwAuto::keepSkipped (QString const& why)
   {
     QList<notsent::Entry> skipped;
     for (int i = 0; i < sent_ && i < queue_.size (); ++i) skipped << notsent::Entry {notsent::Kind::Lotw, queue_[i].record, why};
-    if (!notsent::Store {QFileInfo {queueFile_}.absolutePath ()}.add (skipped)) LOG_ERROR ("LOTW automatico: non si scrive " << skippedFile ().toStdString ());
-  }
-
-  bool LotwAuto::holds (QString const& record) const
-  {
-    return std::any_of (queue_.begin (), queue_.end (), [&record] (Entry const& e) {return qsofix::same (e.record, record);});
+    if (!notsent::Store {QFileInfo {queueFile_}.absolutePath ()}.add (skipped))
+      {
+        LOG_ERROR ("LOTW automatico: non si scrive " << skippedFile ().toStdString () << ", i QSO restano in coda");
+        return false;
+      }
+    return true;
   }
 
   void LotwAuto::pump ()
@@ -222,7 +242,11 @@ namespace nbm
       {
       case Outcome::Done:
       case Outcome::DoneSome:
-        if (o == Outcome::DoneSome) keepSkipped (output);
+        if (o == Outcome::DoneSome)
+          {
+            // disco pieno o file bloccato: restano in coda, e fra 30 minuti TQSL salta da solo quelli gia' mandati
+            if (!keepSkipped (output)) {state_.firstMs = -1; Q_EMIT result (false, detail); break;}
+          }
         else
           {
             QList<notsent::Entry> done;

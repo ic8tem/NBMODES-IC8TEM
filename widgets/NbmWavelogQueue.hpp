@@ -101,6 +101,8 @@ namespace nbm
              QString const& queueFile, QObject * parent = nullptr);
 
       void submit (QByteArray const& adif);
+      // voce 940: gli stessi QSO di nuovo, lo chiede l'operatore; quelli che aspettano gia' no
+      void resend (QStringList const& records);
       void pump ();
       // voce 940: QSO corretti nel log: quelli in coda si correggono li'; torna le loro chiavi
       QSet<QString> correct (qsofix::Fixes const& fixes);
@@ -112,6 +114,7 @@ namespace nbm
     private:
       void finished (Cloudlog::UploadResult const& result);
       void scheduleRetry ();
+      void save ();
 
       Cloudlog * cloudlog_;
       CloudlogConfiguration const * config_;

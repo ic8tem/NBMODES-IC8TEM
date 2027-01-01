@@ -23064,6 +23064,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
 
 Αν η λάθος έκδοση είναι ήδη online, διαγράψτε την πρώτα με το χέρι στον ιστότοπο: αλλιώς μένει εκεί, ή ο ιστότοπος θεωρεί τη σωστή διπλότυπη.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Ορισμένα από αυτά τα QSO έγιναν από %1, αλλά οι λογαριασμοί που έχουν οριστεί τώρα είναι του %2. Αποστολή ούτως ή άλλως;</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

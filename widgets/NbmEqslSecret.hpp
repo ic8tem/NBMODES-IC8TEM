@@ -7,7 +7,9 @@
 #define NBM_EQSL_SECRET_HPP
 
 #include <QByteArray>
+#include <QDate>
 #include <QDir>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QFileInfo>
 #include <QHash>
@@ -19,6 +21,8 @@
 #include <QStringList>
 #include <QUuid>
 #include <functional>
+
+#include "widgets/NbmFullProfiles.hpp"
 
 namespace nbm
 {
@@ -55,9 +59,19 @@ namespace nbm
       return QStringLiteral ("eqsl/%1/%2").arg (app, QUuid::createUuid ().toString (QUuid::WithoutBraces));
     }
 
+    // nel portachiavi in base64: «security» del Mac rende in un altro modo accenti e simboli, e toglie gli spazi in fondo
+    inline QString get (QString const& account, Load const& load)
+    {
+      auto const v = load && !account.isEmpty () ? load (account) : QString {};
+      return v.startsWith (QLatin1String ("b64:")) ? QString::fromUtf8 (QByteArray::fromBase64 (v.mid (4).toLatin1 ())) : v;
+    }
+
     inline bool put (QString const& account, QString const& secret, Load const& load, Store const& store)
     {
-      return load && store && store (account, secret) && load (account) == secret;
+      if (!load || !store || !store (account, QLatin1String ("b64:") + QString::fromLatin1 (secret.toUtf8 ().toBase64 ()))) return false;
+      if (get (account, load) == secret) return true;
+      store (account, {});   // non si rilegge: non deve restare in giro
+      return false;
     }
 
     // password del profilo aperto. Dal portachiavi si legge solo quando serve: su Mac e Linux e' un processo, anche lento (voce 604)
@@ -70,14 +84,18 @@ namespace nbm
         value_ = s.value ("EQSLPasswd").toString ();   // c'e' solo se il portachiavi non l'ha presa: vale questa
         inIni_ = !value_.isEmpty ();
         loaded_ = changed_ = false;
+        failed_.invalidate ();
       }
 
-      QString value (Load const& load) const
+      // now: la vuole l'operatore. Se no, dopo una lettura andata male, si aspettano 5 minuti: a portachiavi bloccato ogni lettura puo'
+      // fermare la finestra 10 s
+      QString value (Load const& load, bool now = false) const
       {
-        if (!known () && load)
+        if (!known () && load && (now || !failed_.isValid () || failed_.elapsed () > 5 * 60 * 1000))
           {
-            value_ = load (account_);
+            value_ = get (account_, load);
             loaded_ = !value_.isEmpty ();
+            if (loaded_) failed_.invalidate (); else failed_.start ();
           }
         return value_;
       }
@@ -120,6 +138,7 @@ namespace nbm
       QString account_;
       mutable QString value_;
       mutable bool loaded_ {false};
+      mutable QElapsedTimer failed_;
       bool inIni_ {false};
       bool changed_ {false};
     };
@@ -183,23 +202,46 @@ namespace nbm
       return out;
     }
 
-    struct Moved {int moved {0}; int kept {0}; int copies {0};};
+    // le credenziali di prima dell'invio a mano erano di tutti: si cancellano quando nessun altro profilo ne ha ancora bisogno
+    inline bool othersNeed (QSettings& s, QString const& user)
+    {
+      auto const current = fullprof::currentName (s);
+      for (auto const& n : fullprof::names (s))
+        {
+          if (n == current) continue;
+          auto const at = fullprof::groupOf (n) + QLatin1Char ('/');
+          auto const theirs = s.value (at + QLatin1String ("Configuration/EQSLUser")).toString ().trimmed ();
+          if (s.value (at + QLatin1String {kAccount}).toString ().isEmpty () && s.value (at + QLatin1String {kOld}).toString ().isEmpty ()
+              && (theirs.isEmpty () || !theirs.compare (user, Qt::CaseInsensitive))) return true;
+        }
+      return false;
+    }
+
+    constexpr char const * kTried = "NBM/EqslMoveTried";   // giorno dell'ultimo passaggio non riuscito
+
+    struct Moved {int moved {0}; int kept {0}; int copies {0}; int dirty {0};};   // dirty: copie non ripulite
 
     // tutti i profili completi del .ini. Nelle copie di sicurezza la stessa password diventa il nome del posto, cosi' un ripristino la
     // ritrova; una password diversa (vecchia) li' resta, perche' e' l'unico posto che la conosce, e scade con la copia
-    inline Moved migrate (QSettings& s, QString const& app, Load const& load, Store const& store)
+    inline Moved migrate (QSettings& s, QString const& app, Load const& load, Store const& store, QDate const& today = QDate::currentDate ())
     {
       Moved r;
       QStringList olds, accounts;
       for (auto const& k : s.allKeys ()) {if (keyIs (k, kOld)) olds << k; else if (keyIs (k, kAccount)) accounts << k;}
+      // un portachiavi bloccato ferma l'avvio fino a 10 s: se non va si riprova una volta al giorno
+      auto const day = today.toString (Qt::ISODate);
+      if (s.value (QLatin1String {kTried}).toString () == day) return r;
+      bool failed = false;
       // profilo copiato dall'istanza principale (--config con --rig-name): un posto suo, senza dipendere dall'altra
       for (auto const& k : accounts)
         {
           auto const from = s.value (k).toString ();
           if (!isEqsl (from) || ours (from, app)) continue;
-          auto const secret = load ? load (from) : QString {};
+          auto const secret = get (from, load);
           auto const own = accountFor (s, from, app);
-          if (!secret.isEmpty () && put (own, secret, load, store)) s.setValue (k, own);
+          failed = secret.isEmpty () || !put (own, secret, load, store);
+          if (failed) break;
+          s.setValue (k, own);
         }
       auto const text = [&s] {QFile f {s.fileName ()}; return f.open (QIODevice::ReadOnly) ? f.readAll () : QByteArray {};};
       QHash<QString, QString> bySecret;
@@ -209,14 +251,14 @@ namespace nbm
         {
           auto const secret = s.value (k).toString ();
           if (secret.isEmpty ()) {s.remove (k); continue;}
-          if (r.kept) {++r.kept; continue;}      // il portachiavi non va: si riprova al prossimo avvio, senza aspettarlo ancora
+          if (failed) {++r.kept; continue;}
           if (before.isEmpty ()) before = text ();
           auto const accountKey = k.left (k.size () - int (qstrlen (kOld))) + QLatin1String {kAccount};
           auto account = bySecret.value (secret);
           if (account.isEmpty ())
             {
               account = accountFor (s, s.value (accountKey).toString (), app);
-              if (!put (account, secret, load, store)) {++r.kept; continue;}
+              if (!put (account, secret, load, store)) {failed = true; ++r.kept; continue;}
               bySecret.insert (secret, account);
             }
           s.setValue (accountKey, account);
@@ -224,6 +266,7 @@ namespace nbm
           done << accountKey;
           ++r.moved;
         }
+      if (failed) s.setValue (QLatin1String {kTried}, day); else s.remove (QLatin1String {kTried});
       if (!r.moved) return r;
       s.sync ();
       if (s.status () != QSettings::NoError) return r;   // sul disco la password c'e' ancora: si rifa' al prossimo avvio
@@ -238,7 +281,7 @@ namespace nbm
       for (auto const& path : copies (s.fileName ()))
         {
           QFile f {path};
-          if (!f.open (QIODevice::ReadOnly)) continue;
+          if (!f.open (QIODevice::ReadOnly)) {++r.dirty; continue;}
           auto const old = f.readAll ();
           f.close ();
           auto const now = eachLine (old, kOld, [&] (QString const&, int at, QByteArray& l) {
@@ -247,7 +290,7 @@ namespace nbm
             });
           if (now == old) continue;
           QSaveFile out {path};
-          if (out.open (QIODevice::WriteOnly) && out.write (now) == now.size () && out.commit ()) ++r.copies;
+          if (out.open (QIODevice::WriteOnly) && out.write (now) == now.size () && out.commit ()) ++r.copies; else ++r.dirty;
         }
       return r;
     }

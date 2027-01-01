@@ -94,6 +94,22 @@ namespace nbm
     }
 
     inline QString& textOf (QString& s) {return s;}
+    inline QString const& textOf (QString const& s) {return s;}
+
+    // da scrivere sul disco: il QSO in viaggio gia' corretto, cosi' chiudendo il programma prima dell'esito non riparte quello sbagliato
+    template<typename Queue> QString onDisk (Queue const& queue, Flight const& flight, int i)
+    {
+      return i < flight.count ? flight.newer.value (i, textOf (queue[i])) : textOf (queue[i]);
+    }
+
+    // QSO in coda e non ancora partiti: rimandarli adesso li farebbe partire due volte. Uno in viaggio non conta, puo' essere la
+    // versione di prima. Con all anche quelli in viaggio
+    template<typename Queue> QSet<QString> waiting (Queue const& queue, Flight const& flight, bool all = false)
+    {
+      QSet<QString> keys;
+      for (int i = all ? 0 : flight.count; i < queue.size (); ++i) keys << key (textOf (queue[i]));
+      return keys;
+    }
 
     // torna le chiavi dei QSO corretti in coda. Gli altri non c'erano (mandati prima, o mai) o sono in viaggio
     template<typename Queue> QSet<QString> replace (Queue& queue, Flight& flight, Fixes const& fixes)
@@ -123,7 +139,7 @@ namespace nbm
           auto const newer = flight.newer.value (i);
           bool again = false;
           for (int j = flight.count; j < queue.size (); ++j) again = again || same (textOf (queue[j]), newer);
-          if (again) queue.removeAt (i); else textOf (queue[i]) = newer;
+          if (again) {queue.removeAt (i); --flight.count;} else textOf (queue[i]) = newer;
         }
       flight = {};
       return !keys.isEmpty ();
@@ -145,6 +161,16 @@ namespace nbm
           if (where) (*where)[l.left (at).trimmed ()] << f.key ();
         }
       return changed ? lines.join (QLatin1Char ('\n')).toUtf8 () : text;
+    }
+
+    // la domanda e' ancora aperta e il QSO si corregge di nuovo: si rimanda l'ultima versione anche se adesso e' in una coda
+    inline void refresh (QStringList& pending, Fixes const& fixes)
+    {
+      for (auto& r : pending)
+        {
+          auto const f = fixes.constFind (key (r));
+          if (f != fixes.constEnd ()) r = apply (r, f->first, f->second);
+        }
     }
 
     // QSO da rimandare in attesa della risposta dell'operatore: una seconda correzione dello stesso prende il posto della prima

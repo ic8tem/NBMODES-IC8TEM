@@ -23061,6 +23061,10 @@ Kirim lagi ke %2?
 
 Jika versi yang salah sudah daring, hapus dulu secara manual di situsnya: jika tidak, versi itu tetap ada, atau situs menganggap yang benar sebagai duplikat.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Sebagian QSO ini dibuat oleh %1, tetapi akun yang diatur sekarang milik %2. Tetap kirim?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

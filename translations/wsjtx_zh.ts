@@ -24135,6 +24135,10 @@ If the wrong version is already online, first delete it by hand on the site: oth
 
 如果错误版本已在网上，请先在网站上手动删除：否则它会留在那里，或者网站会把正确的当作重复。</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>其中一些 QSO 由 %1 完成，但当前设置的账户属于 %2。仍要发送吗？</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

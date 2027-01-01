@@ -94,10 +94,12 @@ namespace nbm
     void setBusyCheck (std::function<bool ()> f) {busy_ = std::move (f);}
     // myCall: vale se il record non ha STATION_CALLSIGN. Un QSO di un altro nominativo non si firma con questa posizione
     void submit (QString const& adifRecord, QString const& myCall);
+    // voce 940: gli stessi QSO di nuovo, lo chiede l'operatore; quelli che aspettano gia' no
+    void resend (QStringList const& records, QString const& myCall);
     // voce 940: QSO corretti nel log: quelli in coda si correggono li'; torna le loro chiavi
     QSet<QString> correct (qsofix::Fixes const& fixes);
     int queued () const {return queue_.size ();}
-    bool holds (QString const& record) const;                  // voce 941: aspetta gia' in coda
+    QSet<QString> held () const {return qsofix::waiting (queue_, flight_, true);}   // voce 941: QSO in coda (qsofix::key)
     bool stopped () const {return state_.stopped;}
     static QString stationCall (QString const& adifRecord);   // vuoto se manca
     static QStringList arguments (QString const& location, QString const& file);
@@ -107,12 +109,14 @@ namespace nbm
   private:
     struct Entry {QString location, record;};
     friend QString& textOf (Entry& e) {return e.record;}   // qsofix
+    friend QString const& textOf (Entry const& e) {return e.record;}
+    void put (QStringList const& records, QString const& myCall);
     void pump ();
     void run ();
     void ended (int code, QString const& output);
     void save ();
     QString skippedFile () const;
-    void keepSkipped (QString const& why);
+    bool keepSkipped (QString const& why);
     QString queueFile_;
     QVector<Entry> queue_;
     bool on_ {false};

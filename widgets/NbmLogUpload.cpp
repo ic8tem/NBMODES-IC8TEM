@@ -18,6 +18,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QSaveFile>
 #include <QStandardPaths>
 #include <QTextStream>
 #include <QUrl>
@@ -91,7 +92,8 @@ namespace nbm
     auto const c = credentials (s);
     if (!c.complete || !uploadpolicy::resumeOnCredentials (l.state, true, l.refusedPrint, print (c))) return;
     LOG_INFO ("INVIO LOG " << serviceName (s).toStdString () << ": credenziali cambiate, la coda riparte");
-    l.state.stopped = false;
+    l.state.stopped = l.state.tooManyRejected = false;
+    l.state.rejectedInARow = 0;
     l.stoppedForCredentials = false;
   }
 
@@ -191,42 +193,50 @@ namespace nbm
 
   void LogUpload::saveQueue ()
   {
-    QFile f {queueFile_};
-    if (std::all_of (std::begin (lanes_), std::end (lanes_), [] (Lane const& l) {return l.queue.isEmpty ();})) {f.remove (); return;}
-    if (!f.open (QIODevice::WriteOnly | QIODevice::Text)) return;
-    QTextStream ts {&f};
-    ts.setCodec ("UTF-8");   // come si rilegge: il nome della posizione di eQSL puo' avere accenti
-    for (auto s : kServices) for (auto const& r : queue (s)) ts << fileTag (s) << r << '\n';
+    if (std::all_of (std::begin (lanes_), std::end (lanes_), [] (Lane const& l) {return l.queue.isEmpty ();})) {QFile::remove (queueFile_); return;}
+    // una scrittura a meta' perderebbe le tre code insieme
+    QSaveFile f {queueFile_};
+    if (f.open (QIODevice::WriteOnly | QIODevice::Text))
+      {
+        // UTF-8 come si rilegge: il nome della posizione di eQSL puo' avere accenti
+        for (auto s : kServices)
+          for (int i = 0; i < queue (s).size (); ++i) f.write ((fileTag (s) + qsofix::onDisk (queue (s), lane (s).flight, i) + '\n').toUtf8 ());
+        if (f.commit ()) return;
+      }
+    LOG_ERROR ("INVIO LOG: la coda non si scrive in " << queueFile_.toStdString ());
   }
 
   // QSO che il servizio non vuole (400, RESULT=FAIL): fuori dalla coda ma non persi, accanto alla coda
-  void LogUpload::saveRejected (Service s, QString const& record, QString const& reason)
+  bool LogUpload::saveRejected (Service s, QString const& record, QString const& reason)
   {
     // voce 941: li mostra la finestra «Non inviati», uno per QSO
-    if (!notsent::Store {QFileInfo {queueFile_}.absolutePath ()}.add ({{notsent::Kind (int (s)), record, oneLine (reason)}}))
-      LOG_ERROR ("INVIO LOG " << serviceName (s).toStdString () << ": non si scrive uploads-rifiutati.adi");
+    if (notsent::Store {QFileInfo {queueFile_}.absolutePath ()}.add ({{notsent::Kind (int (s)), record, oneLine (reason)}})) return true;
+    LOG_ERROR ("INVIO LOG " << serviceName (s).toStdString () << ": non si scrive uploads-rifiutati.adi, il QSO resta in coda");
+    return false;
   }
 
   void LogUpload::enqueue (Service s, QString const& record)
   {
     // eQSL: la posizione (QTH nickname) e' quella di quando il QSO e' stato fatto, non di quando parte
-    auto const nick = s == Service::Eqsl && eqslNickname_ ? eqslNickname_ ().simplified () : QString {};
-    queue (s) << (nick.isEmpty () ? record : logbook::setField (record, QStringLiteral ("APP_EQSL_QTH_NICKNAME"), nick));
+    // Uno rimandato da «Non inviati» ha gia' la sua
+    auto const field = QStringLiteral ("APP_EQSL_QTH_NICKNAME");
+    auto const nick = s == Service::Eqsl && eqslNickname_ && logbook::field (record, field).isEmpty () ? eqslNickname_ ().simplified () : QString {};
+    queue (s) << (nick.isEmpty () ? record : logbook::setField (record, field, nick));
   }
 
   void LogUpload::resend (Service s, QStringList const& records)
   {
     if (!enabled (s)) return;
+    auto already = qsofix::waiting (queue (s), lane (s).flight);
     for (auto r : records)
-      if (r = r.replace ('\n', ' ').trimmed (); !r.isEmpty ()) enqueue (s, qsofix::closed (r));
+      {
+        r = r.replace ('\n', ' ').trimmed ();
+        if (r.isEmpty () || already.contains (qsofix::key (r))) continue;
+        already << qsofix::key (r);
+        enqueue (s, qsofix::closed (r));
+      }
     saveQueue ();
     setEnabled (s, true);   // lo chiede l'operatore: si prova anche dopo uno stop
-  }
-
-  bool LogUpload::holds (Service s, QString const& record) const
-  {
-    auto const& q = lane (s).queue;
-    return std::any_of (q.begin (), q.end (), [&record] (QString const& r) {return qsofix::same (r, record);});
   }
 
   QMap<int, QSet<QString>> LogUpload::correct (qsofix::Fixes const& fixes)
@@ -237,7 +247,7 @@ namespace nbm
         auto const keys = qsofix::replace (queue (s), lane (s).flight, fixes);
         if (!keys.isEmpty ()) done.insert (int (s), keys);
       }
-    if (!done.isEmpty ()) saveQueue ();
+    saveQueue ();   // anche la correzione di un QSO in viaggio
     return done;
   }
 
@@ -492,16 +502,24 @@ namespace nbm
         // rifiutata la versione sbagliata, corretta mentre era in viaggio: adesso si prova quella giusta
         if (!corrected)
           {
+            if (!q.isEmpty () && !saveRejected (s, q.first (), body))
+              {
+                Q_EMIT result (name, false, oneLine (body));   // disco pieno o file bloccato: dopo tre rifiuti la coda si ferma
+                if (!l.state.tooManyRejected) break;
+                stop (s, false, {}, oneLine (body));
+                break;
+              }
             if (!q.isEmpty ())
               {
-                saveRejected (s, q.takeFirst (), body);
+                q.removeFirst ();
                 saveQueue ();
               }
             LOG_WARN ("INVIO LOG " << name.toStdString () << ": QSO rifiutato, tolto dalla coda (uploads-rifiutati.adi)");
             Q_EMIT result (name, false, tr ("QSO refused, set aside in uploads-rifiutati.adi: %1").arg (oneLine (body)));
           }
         if (l.state.tooManyRejected)
-          stop (s, false, {}, tr ("%1 QSOs refused in a row, check callsign and settings (last answer: %2)")
+          // eQSL: riparte quando si correggono le Impostazioni, come dice l'avviso
+          stop (s, s == Service::Eqsl, s == Service::Eqsl ? sentPrint : QByteArray {}, tr ("%1 QSOs refused in a row, check callsign and settings (last answer: %2)")
                 .arg (uploadpolicy::kMaxRejectedInARow).arg (oneLine (body)));
         break;
       case Outcome::SlowDown:
@@ -527,7 +545,7 @@ namespace nbm
         break;
       case Outcome::Stop:
         if (l.state.stopped)
-          stop (s, false, {}, tr ("the service asked to stop (HTTP %1: %2)").arg (http).arg (oneLine (body)));
+          stop (s, s == Service::Eqsl, s == Service::Eqsl ? sentPrint : QByteArray {}, tr ("the service asked to stop (HTTP %1: %2)").arg (http).arg (oneLine (body)));
         else
           LOG_WARN ("INVIO LOG " << name.toStdString () << ": blocco non accettato, si continua uno per uno");
         break;

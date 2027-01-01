@@ -23189,6 +23189,10 @@ Enviar de novo para %2?
 
 Se a versão errada já estiver online, apague-a primeiro à mão no site: caso contrário fica lá, ou o site toma a correta por um duplicado.</translation>
     </message>
+    <message>
+        <source>Some of these QSOs were made by %1, but the accounts set now are those of %2. Send them anyway?</source>
+        <translation>Alguns destes QSO foram feitos por %1, mas as contas definidas agora são as de %2. Enviá-los mesmo assim?</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
