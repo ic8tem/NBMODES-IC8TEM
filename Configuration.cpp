@@ -7,6 +7,7 @@
 #include "widgets/NbmExtrasPage.hpp"      // voci 230-237 (idee da Decodium 4): scheda «Varie»
 #include "widgets/NbmCpuLoadPage.hpp"     // voce 531: linguetta «CPU LOAD»
 #include "widgets/NbmCfgMore.hpp"        // voce 526: impostazioni NBMODES nelle linguette di WSJT-X
+#include "HoundTransmissionPolicy.hpp"   // voce 937: minuti di chiamata dell'Hound
 #include "widgets/NbmFullProfiles.hpp"   // voce 650: chiave Wavelog di ogni profilo completo
 #include <array>
 #include <memory>
@@ -6756,6 +6757,10 @@ void Configuration::impl::nbm_more_build ()
                                             tr ("In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.")));
     full_row (ui_->gridLayout_15, m->check ("NBM/HoundFreqWarn", true, tr ("Warn when Hound is on the FT8 calling frequency"),   // voce 817
                                             tr ("Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.")));
+    label_row (ui_->gridLayout_15, tr ("Hound: stop calling the Fox after:"),   // voce 937
+               m->spin ("NBM/HoundCallMinutes", HoundTransmissionPolicy::defaultCallMinutes, HoundTransmissionPolicy::minCallMinutes,
+                        HoundTransmissionPolicy::maxCallMinutes, tr (" min"),
+                        tr ("With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.")));
     full_row (ui_->gridLayout_15, m->check ("NBM/SuperFoxProbe", QThread::idealThreadCount () >= 4,   // = nbm::cpuCount (), che sta fuori dalla libreria
                                             tr ("Recognize SuperFox in normal FT8"),
                                             tr ("In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.")));

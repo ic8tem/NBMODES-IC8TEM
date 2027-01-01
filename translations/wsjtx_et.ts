@@ -3474,6 +3474,14 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Välja lülitatud sagedusalad kaovad Sagedusala ribalt, kompaktse riba sagedusalade loendist ja MSHV paigutusest. Nende sagedused jäävad töösageduste loendisse. Sama valik mis Vaade › Režiimi- ja sagedusala nupud.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: lõpeta Foxi kutsumine pärast:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Kui Hound on sees ja Fox ei vasta, peatub Tx selle aja möödudes, arvates nupust «Luba Tx». Kutsumise jätkamiseks vajuta uuesti «Luba Tx». Tx valvetaimer kehtib endiselt.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24877,6 +24885,30 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>in my list: %1</source>
         <translation>minu loendis: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO käib jaamaga %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Saade on pooleli.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Sulge QSO lõpus</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Peata Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES sulgub, kui QSO jaamaga %1 lõpeb, hiljemalt kell %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Ära sulge</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30520,6 +30552,10 @@ Kahjustatud fail on säilitatud nimega:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Hoia kinni nõrgad kinnitamata AP dekodeeringud</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Ilma värske PSKReporteri loendita näidatakse sulle suunatud kinnipeetud dekodeeringut kohe hallina märgiga [?]: automaatset vastust ega hoiatust ei ole.</translation>
     </message>
 </context>
 <context>

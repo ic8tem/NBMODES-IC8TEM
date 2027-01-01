@@ -3509,6 +3509,14 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Benzile oprite dispar din bara Bandă, din lista de benzi a barei compacte și din aranjamentul MSHV. Frecvențele lor rămân în lista frecvențelor de lucru. Este aceeași alegere ca în Vizualizare › Butoane mod și bandă.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: oprește apelarea Fox după:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Cu Hound pornit, dacă Fox nu răspunde, Tx se oprește după acest timp, socotit de la «Activează Tx». Apasă din nou «Activează Tx» pentru a continua apelarea. Watchdog-ul Tx rămâne valabil.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24747,6 +24755,30 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>in my list: %1</source>
         <translation>în lista mea: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO în curs cu %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>O transmisie este în curs.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Închide la sfârșitul QSO-ului</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Oprește Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES se închide la sfârșitul QSO-ului cu %1, cel târziu la %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Nu închide</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30144,6 +30176,10 @@ Fișierul deteriorat este păstrat ca:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Reține decodările AP slabe neconfirmate</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Fără o listă PSKReporter recentă, o decodare reținută care vă este adresată apare imediat cu gri și semnul [?]: fără răspuns automat și fără avertizare.</translation>
     </message>
 </context>
 <context>

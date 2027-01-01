@@ -95,6 +95,73 @@ namespace nbm
       return !alreadyClosing && !confirmed && valid && visible && interactive && !windowsSession;
     }
 
+    // IC8TEM-Claude (1/1, voce 935, IC8TEM: «Chiudi a fine QSO»): l'operatore ha chiesto di uscire a QSO finito. Finito vuol dire
+    // registrato (o lasciato) e col mio ultimo messaggio gia' trasmesso: un 73 ancora da mandare parte. Le stazioni nuove (CQ,
+    // Multi Answer) non fanno aspettare. Passato il tetto si ferma la TX e si chiude lo stesso: l'operatore puo' essersene andato
+    class ExitAtEnd
+    {
+    public:
+      enum class Step {Wait, Stop, Close};
+      struct Now
+      {
+        bool qsoOpen {false};        // uno dei QSO che c'erano alla domanda e' ancora aperto
+        bool transmitting {false};
+        bool enableTx {false};
+        bool window {false};         // finestra modale o menu aperti: la principale non si chiude sotto di loro
+      };
+      static constexpr long long kSettleMs = 3000;     // TX spenta, QSO finito
+      static constexpr long long kStopMs = 10000;      // dopo lo stop della TX, al massimo
+      static long long capMs (double periodS)
+      {
+        double const ms = 8000.0 * periodS;
+        return ms < 300000.0 ? 300000 : ms > 1800000.0 ? 1800000 : static_cast<long long> (ms);
+      }
+
+      void arm (long long nowMs, double periodS)
+      {
+        *this = ExitAtEnd {};
+        armed_ = true;
+        startMs_ = nowMs;
+        periodMs_ = static_cast<long long> (1000.0 * periodS);
+        capMs_ = capMs (periodS);
+      }
+      void cancel () {armed_ = false;}
+      bool waiting () const {return armed_ && stopMs_ < 0;}   // un Arresta TX dell'operatore l'annulla; quello di Step::Stop no
+
+      Step step (Now const& s, long long nowMs)
+      {
+        if (!armed_) return Step::Wait;
+        if (txNow_ && !s.transmitting) txEndMs_ = nowMs;
+        txNow_ = s.transmitting;
+        if (stopMs_ >= 0)
+          return s.window || (s.transmitting && nowMs - stopMs_ < kStopMs) ? Step::Wait : Step::Close;
+        if (nowMs - startMs_ < capMs_)
+          {
+            if (s.qsoOpen) doneMs_ = -1;
+            else if (doneMs_ < 0) doneMs_ = nowMs;
+            if (doneMs_ < 0 || s.transmitting) return Step::Wait;
+            // una TX finita col QSO (o dopo) era il mio ultimo messaggio; se no si lascia il tempo a quella che deve partire
+            bool const sent = txEndMs_ >= 0 && txEndMs_ >= doneMs_ - kSettleMs;
+            if (!sent && nowMs - doneMs_ < (s.enableTx ? 2 * periodMs_ : kSettleMs)) return Step::Wait;
+          }
+        if (s.enableTx || s.transmitting)
+          {
+            stopMs_ = nowMs;
+            return Step::Stop;
+          }
+        return s.window ? Step::Wait : Step::Close;
+      }
+    private:
+      bool armed_ {false};
+      bool txNow_ {false};
+      long long startMs_ {0};
+      long long periodMs_ {15000};
+      long long capMs_ {300000};
+      long long doneMs_ {-1};
+      long long txEndMs_ {-1};
+      long long stopMs_ {-1};
+    };
+
     // dove sta il file della Multi Answer divisa: subito a chi ha risposto «Si'», se no al prossimo avvio
     inline bool tellAtExit (bool operatorSaidYes, bool restarting)
     {

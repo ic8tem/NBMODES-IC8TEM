@@ -3507,6 +3507,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>ย่านที่ปิดไว้จะหายไปจากแถบย่าน จากรายการย่านของแถบกะทัดรัด และจากการจัดวางแบบ MSHV ความถี่ของย่านเหล่านั้นยังคงอยู่ในรายการความถี่ใช้งาน เป็นตัวเลือกเดียวกับ มุมมอง › ปุ่มโหมดและแบนด์</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: หยุดเรียก Fox หลังจาก:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>เมื่อเปิด Hound หาก Fox ไม่ตอบ TX จะหยุดหลังเวลานี้ นับจากการกด «เปิดใช้ TX» กด «เปิดใช้ TX» อีกครั้งเพื่อเรียกต่อ ตัวจับเวลาเฝ้าระวัง TX ยังคงมีผล</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24741,6 +24749,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>in my list: %1</source>
         <translation>อยู่ในรายการของฉัน: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>กำลัง QSO กับ %1</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>กำลังส่งอยู่</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>ปิดเมื่อจบ QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>หยุด TX</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES จะปิดเมื่อจบ QSO กับ %1 ไม่เกินเวลา %2</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>ไม่ปิด</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30138,6 +30170,10 @@ The damaged file is kept as:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>กักการถอดรหัส AP ที่อ่อนและยังไม่ยืนยัน</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>หากไม่มีรายการ PSKReporter ล่าสุด การถอดรหัสที่ถูกพักไว้ซึ่งส่งถึงคุณจะแสดงทันทีเป็นสีเทาพร้อมเครื่องหมาย [?]: ไม่มีการตอบอัตโนมัติและไม่มีการแจ้งเตือน</translation>
     </message>
 </context>
 <context>

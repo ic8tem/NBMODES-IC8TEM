@@ -3475,6 +3475,14 @@ Mai durant una transmissió, després d'un error CAT o una fallada, ni mentre NB
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Les bandes desactivades desapareixen de la franja de bandes, de la llista de bandes de la franja compacta i de la disposició MSHV. Les seves freqüències queden a la llista de freqüències de treball. És la mateixa opció que Visualitza › Botons de modes i bandes.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: deixa de cridar la Fox després de:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Amb Hound activat, si la Fox no respon, la TX s&apos;atura passat aquest temps, comptat des d&apos;«Activa TX». Prem «Activa TX» un altre cop per continuar cridant. La seguretat de TX continua vigent.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -25254,6 +25262,30 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>in my list: %1</source>
         <translation>a la meva llista: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO en curs amb %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Hi ha una transmissió en curs.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Tanca en acabar el QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Atura TX</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES es tanca en acabar el QSO amb %1, com a molt tard a les %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>No tanquis</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30937,6 +30969,10 @@ El fitxer malmès es conserva com a:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Retén les descodificacions AP febles no confirmades</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Sense una llista recent de PSKReporter, una descodificació retinguda adreçada a tu es mostra de seguida en gris amb la marca [?]: sense resposta automàtica ni avís.</translation>
     </message>
 </context>
 <context>

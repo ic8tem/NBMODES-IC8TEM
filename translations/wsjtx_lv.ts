@@ -3482,6 +3482,14 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Izslēgtie diapazoni pazūd no joslas Diapazons, no kompaktās joslas diapazonu saraksta un no MSHV izkārtojuma. To frekvences paliek darba frekvenču sarakstā. Tā pati izvēle kā Skats › Režīmu un joslu pogas.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: beigt saukt Fox pēc:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Ja Hound ir ieslēgts un Fox neatbild, Tx apstājas pēc šī laika, skaitot no «Iespējot Tx». Lai turpinātu saukt, vēlreiz nospiediet «Iespējot Tx». Tx sargtaimeris joprojām ir spēkā.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24745,6 +24753,30 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>in my list: %1</source>
         <translation>manā sarakstā: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>Notiek QSO ar %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Notiek raidīšana.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Aizvērt QSO beigās</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Apturēt Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES aizvērsies, kad beigsies QSO ar %1, vēlākais %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Neaizvērt</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30208,6 +30240,10 @@ Bojātais fails ir saglabāts kā:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Aizturēt vājus neapstiprinātus AP dekodējumus</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Bez jaunākā PSKReporter saraksta jums adresēts aizturēts dekodējums tiek uzreiz parādīts pelēkā krāsā ar atzīmi [?]: bez automātiskas atbildes un bez brīdinājuma.</translation>
     </message>
 </context>
 <context>

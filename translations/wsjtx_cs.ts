@@ -3509,6 +3509,14 @@ Nikdy během vysílání, po chybě CAT nebo pádu, ani když NBMODES sdílí r�
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Vypnutá pásma zmizí z lišty pásem, ze seznamu pásem v kompaktní liště a z uspořádání MSHV. Jejich kmitočty zůstávají v seznamu pracovních kmitočtů. Stejná volba jako Zobrazení › Tlačítka módů a pásem.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: přestat volat Fox po:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Se zapnutým Hound se vysílání zastaví po této době od «Povolit Tx», pokud Fox neodpoví. Dalším stisknutím «Povolit Tx» voláte dál. Hlídač vysílání platí i nadále.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24747,6 +24755,30 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <source>in my list: %1</source>
         <translation>v mém seznamu: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>Probíhá QSO s %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Probíhá vysílání.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Zavřít po skončení QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Zastavit Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES se zavře po skončení QSO s %1, nejpozději v %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Nezavírat</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30144,6 +30176,10 @@ Poškozený soubor je uložen jako:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Zadržet slabá nepotvrzená dekódování AP</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Bez čerstvého seznamu PSKReporter se zadržené dekódování určené vám zobrazí hned šedě se značkou [?]: bez automatické odpovědi a bez upozornění.</translation>
     </message>
 </context>
 <context>

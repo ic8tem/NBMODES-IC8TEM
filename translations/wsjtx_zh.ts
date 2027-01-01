@@ -3491,6 +3491,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>关闭的频段会从频段栏、紧凑栏的频段列表和 MSHV 布局中消失。其频率仍保留在工作频率列表中。与 视图 › 模式和频段按钮 中的选择相同。</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound：多久后停止呼叫 Fox：</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Hound 开启时，如果 Fox 没有应答，从“启用发射”算起，到此时间后停止发射。再按一次“启用发射”可继续呼叫。发射监管计时器仍然有效。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -25815,6 +25823,30 @@ Until the file is back, decoding does not start.</source>
         <source>in my list: %1</source>
         <translation>在我的列表中:%1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>正在与 %1 进行 QSO。</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>正在发射。</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>QSO 结束后关闭</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>停止发射</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>与 %1 的 QSO 结束后 NBMODES 将关闭,最迟 %2。</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>不关闭</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -31515,6 +31547,10 @@ The damaged file is kept as:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>暂留未确认的弱 AP 解码</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>没有最近的 PSKReporter 列表时，发给你的被保留的解码会立即以灰色显示并带有 [?] 标记：不自动应答，也不提醒。</translation>
     </message>
 </context>
 <context>

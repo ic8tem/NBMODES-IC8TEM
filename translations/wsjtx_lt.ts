@@ -3509,6 +3509,14 @@ Niekada siuntimo metu, po CAT klaidos ar gedimo arba kol NBMODES dalijasi radiju
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Išjungti diapazonai dingsta iš diapazonų juostos, iš kompaktiškos juostos diapazonų sąrašo ir iš MSHV išdėstymo. Jų dažniai lieka darbinių dažnių sąraše. Tas pats pasirinkimas kaip Rodymas › Režimų ir juostų mygtukai.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: nustoti kviesti Fox po:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Kai Hound įjungtas ir Fox neatsako, Tx sustoja praėjus šiam laikui nuo «Įjungti Tx». Norėdami kviesti toliau, dar kartą paspauskite «Įjungti Tx». Tx sargybinis laikmatis vis tiek galioja.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24747,6 +24755,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>in my list: %1</source>
         <translation>mano sąraše: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>Vyksta QSO su %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Vyksta siuntimas.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Uždaryti pasibaigus QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Stabdyti Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES užsidarys pasibaigus QSO su %1, vėliausiai %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Neuždaryti</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30144,6 +30176,10 @@ Sugadintas failas saugomas kaip:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Sulaikyti silpnus nepatvirtintus AP dekodavimus</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Neturint naujo PSKReporter sąrašo, jums skirtas sulaikytas dekodavimas iškart rodomas pilkai su žyma [?]: be automatinio atsakymo ir be įspėjimo.</translation>
     </message>
 </context>
 <context>

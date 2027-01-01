@@ -3473,6 +3473,14 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Isključeni opsezi nestaju s trake Opseg, s popisa opsega kompaktne trake i iz MSHV rasporeda. Njihove frekvencije ostaju u popisu radnih frekvencija. Isti izbor kao Pogled › Tipke načina rada i opsega.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: prestani zvati Fox nakon:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Kad je Hound uključen, a Fox ne odgovori, TX staje nakon ovog vremena, računajući od «Omogući TX». Ponovno pritisni «Omogući TX» za nastavak pozivanja. TX nadzorni mjerač i dalje vrijedi.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24879,6 +24887,30 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>in my list: %1</source>
         <translation>na mom popisu: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO u tijeku s %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Odašiljanje je u tijeku.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Zatvori na kraju QSO-a</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Zaustavi Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES se zatvara na kraju QSO-a s %1, najkasnije u %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Ne zatvaraj</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30511,6 +30543,10 @@ Oštećena datoteka sačuvana je kao:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Zadrži slaba nepotvrđena AP dekodiranja</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Bez svježeg popisa PSKReportera zadržano dekodiranje upućeno vama prikazuje se odmah sivo s oznakom [?]: bez automatskog odgovora i bez upozorenja.</translation>
     </message>
 </context>
 <context>

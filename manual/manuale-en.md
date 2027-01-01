@@ -2113,6 +2113,17 @@ Since 1.14.0 (item 741) there is no need to go back to the normal view for these
   volume too.
 - In every view a **right click on the Hunt button** opens its options.
 
+## Closing NBMODES during a QSO
+
+From 1.19.0, if you close halfway through a QSO with **Enable Tx** on, the «Do you want to close?» question says who you are in QSO with and has two more buttons:
+
+- **Close at end of QSO** (also the **Enter** key): the window goes away and the QSO goes on. NBMODES closes by itself when the QSO is in the log and your last message has been sent, without starting another one. A small window reminds you that it is about to close and by what time: after 5 minutes (longer in modes with long periods, never more than half an hour) it stops TX and closes even if the QSO is not over. **Do not close**, **Halt Tx** or switching **Enable Tx** off cancels it.
+- **Halt Tx**: stops the transmission at once, without having to answer the question.
+
+If you are only calling CQ there is just **Halt Tx** in addition, and **Enter** means **Yes**.
+
+**Yes** closes at once, as before. When you change configuration, «Close at end of QSO» is not offered. Windows shutdown and the restart for an update ask nothing.
+
 ## Normal view arrangement and small screens
 
 ### More decodes on small screens (item 740, from 1.14)
@@ -2807,6 +2818,7 @@ The **Reporting** tab tells NBMODES what to do after a QSO and which other progr
 
 1. In **Application address:** and **Port:** type where the other program listens (usually `127.0.0.1` and 2237).
 2. Tick **Accept UDP requests** if you want the other program to be able, for example, to pick a station with a click.
+   From 1.19.0 another program can no longer close NBMODES: the closing request («Close») is always ignored.
 3. Press **OK**.
 
 NBMODES options:
@@ -2924,6 +2936,7 @@ The **Advanced** tab holds the WSJT-X options for experts and some NBMODES optio
 **Special operating activity.** At the bottom of the box:
 
 - **Automatic Hound when a Fox is heard** (on by default), **Warn when Hound is on the FT8 calling frequency** (on by default, since 1.18.0) and **Recognize SuperFox in normal FT8** (on by default when the PC has at least 4 processor threads): the same choices as in *☰ › Automation › DXpedition (Fox/Hound)*. See «Automatic Hound and SuperFox» in the chapter «Making a QSO».
+  There is also **Hound: stop calling the Fox after** (since 1.19.0; from 1 to 30 minutes, 5 by default, as before): if the Fox does not answer you, transmission stops after that time. The time starts from **Enable Tx**: press it again to go on calling. In the last two minutes **HWD:2m** and **HWD:1m** appear, then **HWD:0m** when transmission has been stopped (for one minute at most): in the **Status** card, **Activity** row; in the JTDX view at the bottom, in yellow and then in red. The **Tx watchdog** still applies: if it is shorter, it stops first.
 
 > **Old PCs:** on a PC with 2 cores and 4 GB you can turn off **Decode › FT8/FT4 late phase** and choose a limit in **JT65: maximum decodes per period:**.
 
@@ -3299,7 +3312,8 @@ The first two choices are also in the **More…** panel of the listening block: 
    - **[BIS]**: the same message comes back in a later period.
 3. Messages **for you** from the station you are in QSO with (and, with Multi Answer or in **Fox**, from the stations in the slots) are **always shown at once**.
 4. With **Bypass** on it is shown **at once**, in grey with the mark **[BYP]** (from the version after 1.12.0); if it calls you it stays red, but with **[BYP]**. This is only for reading it: it stays held, so no auto-sequence, Multi Answer or spots. When the confirmation arrives, the held line goes away and only the confirmed one stays, with **[PSK]** or **[BIS]**. Exception: the a-priori lines of the second SDR channel, the SDR wide band and the QO-100 comparison: if they are not confirmed they are not shown even with Bypass, and they do not go to ALL.TXT either, only to the detailed log. In **Fox** there is no [BYP] mark: whoever calls you is in the list on the left anyway, and the report (R-12) of a station already in QSO with you always passes at once (from the version after 1.13.0). Lines confirmed later and late lines no longer enter the list on the left.
-5. A line shown later, with any mark, is added: it does not remove from the list the line that the same station already has in that period.
+5. If there is no recent PSK Reporter list (no network, site not answering, first query still in progress, band just changed), a held line that calls **you** is shown **at once**, in grey with the mark **[?]** (since 1.19.0). It is only for reading: no automatic reply, Multi Answer, log, sound alerts or strip of who calls you. If the confirmation then arrives, the red line with **[PSK]** or **[BIS]** takes its place; if it does not, the line stays grey. This does not happen in **Fox**.
+6. A line shown later, with any mark, is added: it does not remove from the list the line that the same station already has in that period.
 
 The same PSK Reporter answer, with no extra requests, also confirms the AP decodes of the SDR wide band and the weak lines (−20 dB or less) of the late phase. It is always and only a confirmation: a missing sender is never discarded for that. With `--test-mode` the program sends no spots to PSK Reporter.
 
@@ -3316,7 +3330,7 @@ The same PSK Reporter answer, with no extra requests, also confirms the AP decod
 ### Common mistakes
 
 - «AP lines arrive late»: it is the filter. If it bothers you, lower the threshold (for example −24 dB: it holds fewer lines) instead of switching it off.
-- Answering a **[PSK]**, **[MAN]**, **[FID]**, **[OFF]** or **[BYP]** line and expecting the auto-sequence: these lines are only for reading, call yourself.
+- Answering a **[PSK]**, **[MAN]**, **[FID]**, **[OFF]**, **[BYP]** or **[?]** line and expecting the auto-sequence: these lines are only for reading, call yourself.
 
 ## Compound callsigns and hashes
 
@@ -3398,6 +3412,7 @@ Other marks you may find on the line:
 | **(L)** | late phase line |
 | **d** at the end of the line | recovered with drift recovery |
 | **[PSK] [BIS] [MAN] [FID] [OFF]** | a-priori decode confirmed or shown by hand (see «A-priori decodes») |
+| **[?]**, grey line | a-priori decode still held that calls you, without a recent PSK Reporter list to check it |
 | **[BYP]**, grey line (red if it calls you) | a-priori decode still held: you see it only because Bypass is on |
 | **✓PSK** | sender confirmed active on PSK Reporter |
 
@@ -3877,7 +3892,7 @@ Use it when you call CQ. To call stations yourself (W&P) use **Hunt W&P+** inste
 
 ## Where to find it
 
-- **☰ › Automation › Multi Answer**: switches it on and off. The choice is kept from one start to the next.
+- **☰ › Automation › Multi Answer**: switches it on and off. From 1.19.0 NBMODES **always starts with Multi Answer off**, also after an update or a change of configuration: you switch it on. Its options are still saved, and changing the view leaves it as it is.
 - **☰ › Automation › Multi Answer options…**: the options.
 - The same items are also in **☰ › Accessories › FT8/FT4**. In the compact view there is also a **Multi Answer** tab with its own switch.
 - **With Fox or SuperFox the Multi Answer switches off by itself** (since 1.11.0) and cannot be switched on again: the message says «Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8.». Going back to normal FT8 or to Hound it comes back on, with Enable Tx off.
@@ -6434,6 +6449,7 @@ Since 1.11.0 NBMODES notices many faults and puts them right by itself, without 
 
 - **Program stuck while transmitting** (item 494). If NBMODES stays stuck for more than **15 seconds** while transmitting, it releases PTT and audio by itself and turns **Enable TX** off: transmission does not start again until you turn it on again.
 - **Stopped audio** (item 495). If the audio stops, a warning appears after 5 seconds and NBMODES tries to open it again.
+- **PC awake while Monitor is on** (from 1.19.0, Windows). While **Monitor** is on, or you transmit, the PC does not go to standby by itself; the screen can still switch off. With Monitor off the Windows settings apply again. Standby that you ask for (Start menu, lid, button) always works. On Linux and Mac the system decides.
 - **After standby** (item 495). When the PC wakes up from standby NBMODES turns **Enable TX** off and reconnects radio and audio. A correction of the PC clock is not a standby and does none of this.
 - **UDP port already taken** (item 495). If another program holds the UDP port, a window offers new ports or looks for other free ones.
 - **CAT COM port gone** (item 499). If the radio's port disappears (for example the USB cable pulled out), NBMODES closes the CAT and stops TX; when the port comes back it reconnects by itself. TX stays off until you turn it on again.

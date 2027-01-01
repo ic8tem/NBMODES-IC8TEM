@@ -3477,6 +3477,14 @@ Nunca durante uma transmissão, após um erro CAT ou uma falha, nem enquanto o N
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>As bandas desligadas desaparecem da barra Banda, da lista de bandas da barra compacta e da disposição MSHV. As suas frequências ficam na lista das frequências de trabalho. É a mesma escolha de Ver › Botões de modo e banda.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: deixar de chamar a Fox após:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Com Hound ligado, se a Fox não responder, a TX para ao fim deste tempo, contado desde «Ativar TX». Prima «Ativar TX» de novo para continuar a chamar. O watchdog de TX continua a aplicar-se.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24873,6 +24881,30 @@ Enquanto o ficheiro não voltar, a descodificação não arranca.</translation>
         <source>in my list: %1</source>
         <translation>na minha lista: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO em curso com %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Há uma transmissão em curso.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Fechar no fim do QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Parar Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>O NBMODES fecha no fim do QSO com %1, o mais tardar às %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Não fechar</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30547,6 +30579,10 @@ O ficheiro danificado foi guardado como:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Reter as AP fracas não confirmadas</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Sem uma lista recente do PSKReporter, uma descodificação retida dirigida a si é mostrada logo a cinzento com a marca [?]: sem resposta automática nem aviso.</translation>
     </message>
 </context>
 <context>

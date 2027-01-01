@@ -209,6 +209,8 @@ bool MainWindow::setAutoTxEnabled (bool checked, TxControlOrigin origin, TxEnabl
   // spegnimento automatico (fine QSO, Wait, ...) non la ferma: la TX la riaccende lei al passo dopo
   if (!checked && origin == TxControlOrigin::Local && wasAuto) m_nbmMaHalt = true;
   if (!checked && origin == TxControlOrigin::Local && wasAuto) nbmWpStayEnd ("Abilita TX tolto dall'operatore");   // voce 859
+  // voce 935, seguito: come Arresta TX. Senza, il QSO lasciato a meta' sembrava finito e NBMODES si chiudeva dopo 3 s
+  if (!checked && origin == TxControlOrigin::Local && wasAuto && m_nbmExitAtEnd.waiting ()) nbmExitAtEndDrop ("Abilita TX tolto dall'operatore");
   if (checked && ok) m_nbmTxOffWhy.clear ();   // voce 843
   else if (origin == TxControlOrigin::Local && wasAuto) m_nbmTxOffWhy = "Abilita TX tolto dall'operatore";
   if (!checked && origin != TxControlOrigin::Local && wasAuto && m_nbmMaOn)
@@ -776,6 +778,9 @@ void MainWindow::on_stopTxButton_clicked()                    // Stop Tx
 
 void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
 {
+  // voce 935: Arresta TX annulla «Chiudi a fine QSO»: l'operatore e' alla radio e il QSO non finisce piu' da solo
+  // (seguito) non lo stop dell'auto-sequenza a QSO finito: passa da Arresta TX, ma e' la fine che si aspettava
+  if (reason == TxEvidence::TxStopReason::UserHalt && !m_nbmSequenceStop && m_nbmExitAtEnd.waiting ()) nbmExitAtEndDrop ("Arresta TX");
   nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): dopo uno stop le ripetizioni ripartono da capo
   nbmQsoDoneStop ();      // voce 770
   nbmSpotCallCancel ();   // giro 31: uno stop ferma anche la chiamata che aspetta la radio

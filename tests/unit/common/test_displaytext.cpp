@@ -1165,6 +1165,32 @@ private slots:
     QVERIFY (show ("060715 -24  0.3  904 ~  IC8TEM F4ABC RR73                    a4  [BYP]", 31));
     QCOMPARE (display.nbmCallsMe ().entries ().size (), 1);
     QVERIFY (display.nbmCallsMe ().entries ().first ().text.contains ("F4ABC -05"));
+
+    // 7) voce 938: per me ma senza elenco PSK Reporter: grigia col «?», non rossa, non nella striscia, neanche con «solo CQ»
+    display.clear ();
+    auto const toMe = [&] (QString const& mark, bool cqOnly) {
+        display.setNbmHeldRow (32);
+        bool const shown = display.displayDecodedText (DecodedText {"060730 -24  0.3  900 ~  IC8TEM F4ABC JN18                    a2  " + mark},
+                                                       "IC8TEM", "FT8", true, logbook, "20m", false, cqOnly);
+        display.setNbmHeldRow (0);
+        return shown;
+      };
+    int const strip = display.nbmCallsMe ().entries ().size ();
+    QVERIFY (toMe ("[?]", false));
+    auto const unsure = display.document ()->lastBlock ();
+    QVERIFY (unsure.text ().contains ("[?]") && unsure.text ().contains ("a2") && grey (unsure));
+    QCOMPARE (DisplayText::nbmHeldRow (unsure), quint64 (32));
+    QVERIFY (!toMe ("[?]", true));
+    style.inverse = true;   // resta grigia anche con «Inverti testo e sfondo»
+    QVERIFY (toMe ("[?]", false));
+    QVERIFY (grey (display.document ()->lastBlock ()));
+    style.inverse = false;
+    QCOMPARE (display.nbmCallsMe ().entries ().size (), strip);
+    // la conferma prende il suo posto, rossa
+    QVERIFY (display.nbmRemoveHeldRow (32));
+    QVERIFY (show ("060730 -24  0.3  900 ~  IC8TEM F4ABC JN18                    a2  [PSK]"));
+    QVERIFY (!grey (display.document ()->lastBlock ()));
+    QCOMPARE (display.nbmCallsMe ().entries ().size (), 1);
     style = nbm::WorkedStyle {};
 
     // ne' il posto di un'altra stazione: tre posti in tutto

@@ -3472,6 +3472,14 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Kapatılan bantlar Bant şeridinden, kompakt şeridin bant listesinden ve MSHV düzeninden kaybolur. Frekansları çalışma frekansları listesinde kalır. Görünüm › Mod ve bant düğmeleri ile aynı seçimdir.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: Fox&apos;u çağırmayı şu süreden sonra bırak:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Hound açıkken Fox yanıt vermezse TX, «TX Etkinleştir» düğmesinden itibaren sayılan bu süre sonunda durur. Çağırmaya devam etmek için «TX Etkinleştir» düğmesine yeniden basın. TX bekçi zamanlayıcısı yine geçerlidir.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24870,6 +24878,30 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>in my list: %1</source>
         <translation>listemde: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>%1 ile QSO sürüyor.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Gönderim sürüyor.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>QSO bitince kapat</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>TX&apos;i durdur</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES, %1 ile QSO bitince, en geç %2 itibarıyla kapanır.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Kapatma</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30489,6 +30521,10 @@ Bozuk dosya şu adla saklandı:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Zayıf onaylanmamış AP çözümlerini beklet</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Güncel bir PSKReporter listesi yoksa size gönderilen bekletilmiş çözümleme hemen gri renkte [?] işaretiyle gösterilir: otomatik yanıt ve uyarı yoktur.</translation>
     </message>
 </context>
 <context>

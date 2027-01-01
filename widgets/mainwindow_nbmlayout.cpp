@@ -6309,7 +6309,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           m_nbmLatePending = true;
           nbmLateMaybeStart ();
         });
-    if (m_settings->value ("NBM/MultiAnswer/On", false).toBool ()) m_nbmMaAct->setChecked (true);
+    // IC8TEM-Claude (1/1, voce 933, IC8TEM: «Multi Answer sempre spenta all'avvio»): ogni finestra principale nuova parte con la
+    // MA spenta: avvio, riavvio dopo un aggiornamento, cambio di configurazione o di profilo completo. Il cambio di vista non
+    // rifa' la finestra e non la tocca. La chiave delle versioni di prima si toglie; le opzioni (NBM/MultiAnswer/...) restano
+    m_settings->remove ("NBM/MultiAnswer/On");
     // solo per le schermate di prova: NBM_MA_DEMO=<png> riempie slot e coda e salva il waterfall
     if (qEnvironmentVariableIsSet ("NBM_MA_DEMO"))
       QTimer::singleShot (2500, this, [this] {
@@ -23233,10 +23236,11 @@ void MainWindow::nbmHuntComplete ()
   int bestScore = -1;
   int bestPath = 0;   // voce 200: tratta del migliore, per lo spareggio
   QString bestReason;
-  bool const answerCq = m_nbmHunt.autoAnswer && !(m_nbmHunt.alternate && !m_nbmHuntLastCq && m_nbmHunt.autoCq);
+  bool const closing = m_nbmExitAtEnd.waiting ();   // voce 935: si chiude a fine QSO, nessuno di nuovo
+  bool const answerCq = !closing && m_nbmHunt.autoAnswer && !(m_nbmHunt.alternate && !m_nbmHuntLastCq && m_nbmHunt.autoCq);
   if (m_logBook.countries ()) m_nbmHunt.myContinent = AD1CCty::continent (m_logBook.countries ()->lookup (m_config.my_callsign ()).continent);
   std::vector<DecodedText> cands;   // vive fino alla scelta (best punta qui)
-  bool const answerCallers = m_nbmHunt.answerCallers || m_nbmHunt.answerAllCallers;   // voce 133
+  bool const answerCallers = !closing && (m_nbmHunt.answerCallers || m_nbmHunt.answerAllCallers);   // voce 133
   if (answerCq || answerCallers)
     {
       cands = m_nbmHuntCands;

@@ -2515,6 +2515,17 @@ poi torna la scritta di prima:
 - **Un clic sull'avviso** apre **Ultimi avvisi**: gli ultimi 20, con l'ora UTC. Lo stesso elenco è in **☰ › Aiuto › Ultimi avvisi**.
 - Nessun suono. I riquadri rossi in alto («Nessun audio in ricezione» e simili) non cambiano.
 
+## Chiudere NBMODES durante un QSO
+
+Dalla 1.19.0, se chiudi a metà di un QSO con **Abilita TX** acceso, la domanda «Vuoi chiudere?» dice con chi sei in QSO e ha due pulsanti in più:
+
+- **Chiudi a fine QSO** (è anche il tasto **Invio**): la finestra sparisce e il QSO va avanti. NBMODES si chiude da solo quando il QSO è nel log e il tuo ultimo messaggio è partito, senza cominciarne un altro. Una finestrella ricorda che sta per chiudersi e a che ora al massimo: dopo 5 minuti (di più nei modi con periodi lunghi, mai oltre mezz'ora) ferma la TX e si chiude anche se il QSO non è finito. **Non chiudere**, **Ferma TX** o togliere **Abilita TX** annullano.
+- **Ferma TX**: ferma subito la trasmissione senza dover rispondere alla domanda.
+
+Se stai solo chiamando CQ c'è in più soltanto **Ferma TX**, e **Invio** vale **Sì**.
+
+**Sì** chiude subito, come prima. Chi cambia configurazione non trova «Chiudi a fine QSO». Lo spegnimento di Windows e il riavvio per un aggiornamento non fanno domande.
+
 ## Disposizione della vista normale e schermi piccoli
 
 **Vista › Disposizione finestra** offre tre scelte per la vista normale:
@@ -3225,6 +3236,7 @@ La scheda **Segnalazione** dice a NBMODES cosa fare dopo un QSO e con quali altr
 
 1. In **Indirizzo dell'applicazione:** e **Porta:** scrivi dove ascolta l'altro programma (di solito `127.0.0.1` e 2237).
 2. Spunta **Accetta richieste UDP** se vuoi che l'altro programma possa, per esempio, scegliere una stazione con un clic.
+   Dalla 1.19.0 un altro programma non può più chiudere NBMODES: la richiesta di chiusura («Close») si ignora sempre.
 3. Premi **OK**.
 
 Opzioni di NBMODES:
@@ -3342,6 +3354,7 @@ La scheda **Avanzate** raccoglie le opzioni che servono di rado. Oltre a quelle 
   - **Fase tardiva: motore MSHV** (accesa di serie): si usa solo con la fase tardiva accesa (vedi «FT8 e FT4 in tre tempi»). Spegnerla fa risparmiare CPU sui PC vecchi.
 - **Parametri di decodifica JT65 VHF/UHF/Microonde › JT65: massimo di decodifiche per periodo:** **Tutte** (di serie), 4, 8, 16 o 32. Il JT65 si ferma dopo tante decodifiche in un periodo, come «Max decoded signals» di MSHV: sui PC lenti il decoder finisce in tempo.
 - **Attività operativa speciale**, in fondo: **Hound automatico quando si sente una Fox** (accesa di serie), **Avvisa se l'Hound è sulla frequenza di chiamata FT8** (accesa di serie, dalla 1.18.0) e **Riconosci SuperFox in FT8 normale** (accesa di serie solo sui PC con almeno 4 processori logici). Sono le stesse voci del menu DXpedition: vedi «Hound automatico e SuperFox».
+  C'è anche **Hound: smetti di chiamare la Fox dopo** (dalla 1.19.0; da 1 a 30 minuti, 5 di serie, come prima): se la Fox non ti risponde, dopo quel tempo la trasmissione si ferma. Il tempo parte da **Abilita TX**: premilo di nuovo per continuare a chiamare. Negli ultimi due minuti compaiono **HWD:2m** e **HWD:1m**, poi **HWD:0m** quando la trasmissione è stata fermata (resta al massimo un minuto): nella scheda **Stato**, riga **Attività**; nella Vista JTDX in basso, in giallo e poi in rosso. Il **Tx watchdog** vale comunque: se è più corto, ferma lui.
 
 > **PC vecchi:** se le decodifiche arrivano tardi, prova a spegnere la **Fase tardiva FT8/FT4** e **Riconosci SuperFox in FT8 normale**. Tutte le opzioni pesanti sono anche nella scheda **CPU LOAD**.
 
@@ -3720,7 +3733,8 @@ Le prime due scelte sono anche nel pannello **Altro…** del blocco di ascolto: 
    - **[BIS]**: lo stesso messaggio torna in un periodo successivo.
 3. I messaggi **per te** della stazione con cui sei in QSO (e, con la Multi Answer o in **Fox**, delle stazioni negli slot) si mostrano **sempre subito**.
 4. Con **Bypass** acceso si vede **subito**, in grigio con la marca **[BYP]** (dalla versione dopo la 1.12.0); se chiama te resta rossa, ma con **[BYP]**. È solo per leggerla: resta trattenuta, quindi niente auto-sequenza, Multi Answer e spot. Quando arriva la conferma, la riga trattenuta sparisce e resta solo quella confermata, con **[PSK]** o **[BIS]**. Fanno eccezione le righe a priori del secondo canale SDR, della banda larga SDR e del confronto QO-100: se non sono confermate non si vedono neanche con Bypass e non vanno nemmeno in ALL.TXT, solo nel registro dettagliato. In **Fox** la marca [BYP] non c'è: chi ti chiama è comunque nell'elenco a sinistra, e il rapporto (R-12) di chi è già in QSO con te passa sempre subito (dalla versione dopo la 1.13.0). Nell'elenco a sinistra non entrano più le righe confermate dopo né quelle tardive.
-5. Una riga mostrata dopo, con qualunque marca, si aggiunge: non toglie dalla lista la riga che la stessa stazione ha già in quel periodo.
+5. Se non c'è un elenco recente di PSK Reporter (senza rete, sito che non risponde, prima richiesta ancora in corso, banda appena cambiata), una riga trattenuta che chiama **te** si vede **subito**, in grigio con la marca **[?]** (dalla 1.19.0). È solo per leggerla: niente risposta automatica, Multi Answer, log, avvisi sonori né striscia di chi ti chiama. Se poi arriva la conferma, al suo posto compare la riga rossa con **[PSK]** o **[BIS]**; se non arriva resta grigia. In **Fox** non succede.
+6. Una riga mostrata dopo, con qualunque marca, si aggiunge: non toglie dalla lista la riga che la stessa stazione ha già in quel periodo.
 
 La stessa risposta di PSK Reporter, senza richieste in più, conferma anche le AP della banda larga SDR e le righe deboli (−20 dB o meno) della fase tardiva. È sempre e solo una conferma: un mittente assente non viene mai scartato per questo. Con `--test-mode` il programma non invia spot a PSK Reporter.
 
@@ -3737,7 +3751,7 @@ La stessa risposta di PSK Reporter, senza richieste in più, conferma anche le A
 ### Errori comuni
 
 - «Le righe AP arrivano in ritardo»: è il filtro. Se ti dà fastidio abbassa la soglia (per esempio −24 dB: ne trattiene meno) invece di spegnerlo.
-- Rispondere a una riga **[PSK]**, **[MAN]**, **[FID]**, **[OFF]** o **[BYP]** aspettandosi l'auto-sequenza: queste righe si leggono soltanto, chiama tu.
+- Rispondere a una riga **[PSK]**, **[MAN]**, **[FID]**, **[OFF]**, **[BYP]** o **[?]** aspettandosi l'auto-sequenza: queste righe si leggono soltanto, chiama tu.
 
 ## Nominativi composti e hash
 
@@ -3822,6 +3836,7 @@ Altri segni che puoi trovare sulla riga:
 | **(L)** | riga della fase tardiva |
 | **d** a fine riga | recuperata col drift |
 | **[PSK] [BIS] [MAN] [FID] [OFF]** | decodifica a priori confermata o mostrata a mano (vedi «Decodifiche a priori») |
+| **[?]**, riga grigia | decodifica a priori ancora trattenuta che chiama te, senza un elenco recente di PSK Reporter per verificarla |
 | **[BYP]**, riga grigia (rossa se chiama te) | decodifica a priori ancora trattenuta: la vedi solo perché è acceso Bypass |
 | **✓PSK** | mittente confermato attivo su PSK Reporter |
 
@@ -4299,7 +4314,7 @@ Usala quando fai CQ. Per chiamare tu le stazioni (W&P) usa invece la **Caccia W&
 
 ## Dove si trova
 
-- **☰ › Automatismi › Multi Answer**: accende e spegne. La scelta resta fra un avvio e l'altro.
+- **☰ › Automatismi › Multi Answer**: accende e spegne. Dalla 1.19.0 NBMODES parte **sempre con la Multi Answer spenta**, anche dopo un aggiornamento o un cambio di configurazione: la accendi tu. Le sue opzioni restano salvate, e cambiando vista resta com'è.
 - **☰ › Automatismi › Opzioni Multi Answer…**: le opzioni.
 - Le stesse voci sono anche in **☰ › Accessori › FT8/FT4**. Nella vista compatta c'è anche una scheda **Multi Answer** con il suo interruttore.
 - **Col Fox o col SuperFox la Multi Answer si spegne da sola** (dalla 1.11.0) e non si può riaccendere: il messaggio dice «La Multi Answer non funziona col Fox o col SuperFox: si riaccende con l'FT8 normale.». Tornando all'FT8 normale o in Hound si riaccende, con Abilita TX spento.
@@ -7162,6 +7177,9 @@ l'elenco, con le voci dei lavori fra parentesi.
 - **Audio fermo** (voce 495). Se l'audio si ferma compare un avviso dopo 5 secondi e NBMODES riprova ad aprirlo.
 - **Dopo lo standby** (voce 495). Quando il PC si risveglia dallo standby NBMODES spegne **Abilita TX** e riconnette radio e
   audio. Una correzione dell'ora del PC non è uno standby e non fa niente di tutto questo.
+- **PC sveglio col Monitor acceso** (dalla 1.19.0, Windows). Finché **Monitor** è acceso, o si trasmette, il PC non va in standby da
+  solo; lo schermo può spegnersi. A Monitor spento torna tutto come nelle impostazioni di Windows. Lo standby che chiedi tu (menu
+  Start, coperchio, pulsante) funziona sempre. Su Linux e Mac decide il sistema.
 - **Porta UDP già occupata** (voce 495). Se un altro programma tiene la porta UDP, compare una finestra che propone
   porte nuove oppure ne cerca altre libere.
 - **Porta COM del CAT sparita** (voce 499). Se la porta della radio sparisce (per esempio il cavo USB staccato),

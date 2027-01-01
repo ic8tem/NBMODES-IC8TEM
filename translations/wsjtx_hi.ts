@@ -3508,6 +3508,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>बंद किए गए बैंड बैंड पट्टी से, कॉम्पैक्ट पट्टी की बैंड सूची से और MSHV व्यवस्था से गायब हो जाते हैं। उनकी आवृत्तियाँ कार्य आवृत्तियों की सूची में रहती हैं। यह वही विकल्प है जो दृश्य › मोड और बैंड बटन में है।</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: Fox को पुकारना इतने समय बाद बंद करें:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Hound चालू होने पर, यदि Fox उत्तर नहीं देता, तो «Enable Tx» से गिने गए इस समय के बाद Tx रुक जाता है। पुकारना जारी रखने के लिए «Enable Tx» फिर दबाएँ। Tx वॉचडॉग फिर भी लागू रहता है।</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24744,6 +24752,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>in my list: %1</source>
         <translation>मेरी सूची में: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>%1 के साथ QSO जारी है।</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>प्रसारण जारी है।</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>QSO समाप्त होने पर बंद करें</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Tx रोकें</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>%1 के साथ QSO समाप्त होने पर NBMODES बंद होगा, अधिकतम %2 तक।</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>बंद न करें</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30141,6 +30173,10 @@ The damaged file is kept as:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>कमज़ोर अपुष्ट AP डिकोड रोकें</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>हाल की PSKReporter सूची के बिना, आपके लिए भेजा गया रोका हुआ डिकोड तुरंत धूसर रंग में [?] चिह्न के साथ दिखता है: न स्वचालित उत्तर, न चेतावनी।</translation>
     </message>
 </context>
 <context>

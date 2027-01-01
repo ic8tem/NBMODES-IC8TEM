@@ -3663,6 +3663,14 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Le bande spente spariscono dalla fascia Banda, dalla tendina delle bande della fascia compatta e dalla disposizione MSHV. Le loro frequenze restano nell&apos;elenco delle frequenze di lavoro. È la stessa scelta di Vista › Pulsanti dei modi e delle bande.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: smetti di chiamare la Fox dopo:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Con Hound acceso, se la Fox non risponde, la TX si ferma dopo questo tempo, contato da «Abilita TX». Premi di nuovo «Abilita TX» per continuare a chiamare. Il Tx watchdog vale comunque.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -26601,6 +26609,30 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <source>in my list: %1</source>
         <translation>nel mio elenco: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO in corso con %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Trasmissione in corso.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Chiudi a fine QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Ferma TX</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES si chiude alla fine del QSO con %1, al più tardi alle %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Non chiudere</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -32578,6 +32610,10 @@ Il file rovinato è conservato come:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Trattieni le AP deboli non confermate</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Senza un elenco recente di PSKReporter una decodifica trattenuta diretta a te si vede subito in grigio con la marca [?]: niente risposta automatica e nessun avviso.</translation>
     </message>
 </context>
 <context>

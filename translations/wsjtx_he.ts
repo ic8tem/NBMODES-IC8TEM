@@ -3508,6 +3508,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>פסים כבויים נעלמים מרצועת הפסים, מרשימת הפסים של הרצועה הקומפקטית ומסידור MSHV. התדרים שלהם נשארים ברשימת תדרי העבודה. זו אותה בחירה כמו בתצוגה › כפתורי מצבים ופסים.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: להפסיק לקרוא ל-Fox אחרי:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>כאשר Hound פועל ו-Fox אינו עונה, השידור נעצר לאחר זמן זה, הנמדד מלחיצה על «אפשר Tx». לחצו שוב על «אפשר Tx» כדי להמשיך לקרוא. טיימר ההשגחה של השידור עדיין בתוקף.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24744,6 +24752,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>in my list: %1</source>
         <translation>ברשימה שלי: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO פעיל עם %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>שידור מתבצע כעת.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>סגור בסיום ה-QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>עצור Tx</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>‏NBMODES ייסגר בסיום ה-QSO עם %1, לכל המאוחר בשעה %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>אל תסגור</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30141,6 +30173,10 @@ The damaged file is kept as:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>החזק פענוחי AP חלשים שלא אושרו</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>ללא רשימת PSKReporter עדכנית, פענוח מוחזק שמופנה אליך מוצג מיד באפור עם הסימון [?]: ללא תשובה אוטומטית וללא התראה.</translation>
     </message>
 </context>
 <context>

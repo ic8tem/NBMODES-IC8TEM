@@ -3296,6 +3296,9 @@ private:
   qint64 m_nbmTxCardCheckMs {0};
   nbm::resume::Detector m_nbmResume;
   qint64 m_nbmSuspendNoticeMs {0};            // avviso di standby gia' gestito (arriva a ogni finestra)
+  nbm::power::AwakeHold m_nbmAwakeHold;       // voce 934: PC sveglio col Monitor acceso
+  bool m_nbmAwake {false};
+  void nbmAwakeUpdate ();
   // IC8TEM-Claude (18/12, voce 495, IC8TEM: «popup con richiesta nuove porte o ricerca altre»): porte UDP gia' usate da
   // un altro NBMODES aperto sullo stesso PC
   QList<nbm::udpports::Use> nbmUdpPortsMine () const;
@@ -3322,9 +3325,19 @@ private:
   qint64 m_nbmDecodeClockShiftMs {0};         // orologio della decodifica riportato al periodo finito
   bool nbmTryShortPeriodDecode ();
   qint64 nbmDecodeClockMs () const;
-  bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
-  bool    m_nbmExitByProgram=false;  // voce 584: Close via UDP arrivato col popup di uscita aperto (l'operatore non ha risposto)
+  bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata
+  bool    m_nbmExitByProgram=false;  // voce 584: Windows si spegne col popup di uscita aperto (l'operatore non ha risposto)
   bool    m_nbmExtractAtClose=false; // voce 584: estratto dell'FT8 Activity chiesto nel popup, salvato a TX ferma
+  nbm::closing::ExitAtEnd m_nbmExitAtEnd;   // voce 935: «Chiudi a fine QSO»
+  QStringList m_nbmExitAtEndCalls;
+  bool    m_nbmExitAtEndExtract=false;
+  QPointer<QDialog> m_nbmExitAtEndWindow;
+  bool    m_nbmSequenceStop=false;   // lo stop in corso e' la fine del QSO, non un gesto dell'operatore
+  QStringList nbmOpenQsoCalls () const;
+  bool    nbmExitAtEndAllows (QString const& call) const;
+  void    nbmExitAtEndArm (bool extract);
+  void    nbmExitAtEndDrop (char const * why);
+  void    nbmExitAtEndTick ();
   bool    m_nbmUserExit=false;       // IC8TEM-Claude (16/12, voce 413): uscita confermata dall'utente nel popup (non crash, aggiornamento, cambio configurazione, UDP)
   bool    m_txFirst;
   bool    m_tx1_enabled_preference {true};   // scelta dell'operatore (falso = Tx1 saltato): cambia solo in nbmSetTx1Wanted

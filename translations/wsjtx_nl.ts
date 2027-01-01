@@ -3508,6 +3508,14 @@ Nooit tijdens een uitzending, na een CAT-fout of crash, of terwijl NBMODES de ra
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Uitgeschakelde banden verdwijnen uit de bandbalk, uit de bandlijst van de compacte balk en uit de MSHV-indeling. Hun frequenties blijven in de lijst met werkfrequenties. Dezelfde keuze als Beeld › Modus- en bandknoppen.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: stop met aanroepen van de Fox na:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Met Hound aan stopt TX na deze tijd, gerekend vanaf «TX inschakelen», als de Fox niet antwoordt. Druk opnieuw op «TX inschakelen» om te blijven roepen. De TX-watchdog blijft gelden.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24744,6 +24752,30 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <source>in my list: %1</source>
         <translation>in mijn lijst: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>QSO bezig met %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Er wordt uitgezonden.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Sluiten na het QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>TX stoppen</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES sluit na het QSO met %1, uiterlijk om %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Niet sluiten</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30141,6 +30173,10 @@ Het beschadigde bestand is bewaard als:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Zwakke onbevestigde AP-decodes vasthouden</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Zonder recente PSKReporter-lijst wordt een vastgehouden decodering die aan jou gericht is meteen grijs getoond met het teken [?]: geen automatisch antwoord en geen waarschuwing.</translation>
     </message>
 </context>
 <context>

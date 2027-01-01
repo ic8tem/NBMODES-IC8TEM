@@ -3511,6 +3511,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>オフにしたバンドは、バンド列、コンパクト列のバンドリスト、MSHV 配置から消えます。その周波数は運用周波数のリストに残ります。表示 › モードとバンドのボタン と同じ設定です。</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: Foxの呼び出しをやめるまでの時間:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Houndがオンのとき、Foxから応答がなければ、「送信許可」からこの時間が経つと送信を停止します。呼び出しを続けるには「送信許可」をもう一度押してください。送信ウォッチドッグは引き続き有効です。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -25921,6 +25929,30 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>in my list: %1</source>
         <translation>自分のリスト: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>%1 と交信中です。</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>送信中です。</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>QSO 終了時に閉じる</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>送信停止</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>%1 との QSO が終わると NBMODES を終了します(遅くとも %2)。</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>終了しない</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -31656,6 +31688,10 @@ The damaged file is kept as:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>弱い未確認の AP デコードを保留</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>最近のPSKReporterリストがない場合、自局宛ての保留中のデコードは [?] 印付きの灰色ですぐに表示されます。自動応答も警告もありません。</translation>
     </message>
 </context>
 <context>

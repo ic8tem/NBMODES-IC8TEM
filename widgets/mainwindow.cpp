@@ -1341,15 +1341,14 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
     });
   connect (m_messageClient, &MessageClient::reply, this, &MainWindow::replyToCQ);
-  // chiusura via UDP: nessun popup. IC8TEM-Claude (20/12, voce 543, IK0LYL su macOS «si chiude ripetutamente» con RUMlog
-  // aperto): prima non restava nessuna traccia; ora una riga nel registro dice che la chiusura e' venuta da fuori
-  connect (m_messageClient, &MessageClient::close, this, [this] {
-      LOG_WARN ("UDP: chiusura chiesta da fuori (messaggio Close di un programma collegato, es. un logger, oppure server UDP "
-                "senza indirizzo nelle Impostazioni): NBMODES si chiude");
-      m_nbmExitConfirmed = true;
-      // voce 584: con la domanda di uscita gia' a video close () qui sotto non fa niente e NBMODES aspettava l'operatore
-      if (nbmAcceptExitPrompt ()) m_nbmExitByProgram = true;
-      close ();
+  // IC8TEM-Claude (1/1, voce 936, IC8TEM: «ignorato sempre»): un altro programma non chiude piu' NBMODES (voce 543, IK0LYL:
+  // «si chiude ripetutamente» con RUMlog aperto). Una riga nel registro, al massimo una al minuto. Nessuna prova ne' script
+  // nostro lo usa: vale anche in --test-mode
+  connect (m_messageClient, &MessageClient::close, this, [last = qint64 {0}] () mutable {
+      qint64 const now = nbm::power::uptimeMs ();
+      if (last > 0 && now - last < 60000) return;
+      last = now;
+      LOG_WARN ("UDP: un programma collegato (es. un logger) ha chiesto di chiudere NBMODES (messaggio Close): ignorato");
     });
   connect (m_messageClient, &MessageClient::replay, this, &MainWindow::replayDecodes);
   connect (m_messageClient, &MessageClient::location, this, &MainWindow::locationChange);
@@ -7094,20 +7093,42 @@ void MainWindow::closeEvent(QCloseEvent * e)
       // anche: vuoi l'estratto adif del log da inviare? così gli chiedi dove salvarlo e lo apri»)
       bool const act = m_nbmActActive || (m_nbmFt8Activity && m_nbmFt8Activity->isChecked ());
       bool wantExtract = false;
-      if (!nbm::confirmExit (this, act ? tr ("Do you want the ADIF extract of the log to send (FT8 Activity)?") : QString {},
-                             &wantExtract))
+      // voce 935: in TX o a meta' QSO si dice con chi, con Arresta TX e «Chiudi a fine QSO»
+      nbmExitAtEndDrop ("nuova domanda di uscita");
+      bool const canWait = !(m_multi_settings && m_multi_settings->restarting ());
+      nbm::ExitQuestion question;
+      if (act) question.extraQuestion = tr ("Do you want the ADIF extract of the log to send (FT8 Activity)?");
+      question.state = [this, canWait] {
+          nbm::ExitState s;
+          s.calls = nbmOpenQsoCalls ();
+          if (!s.calls.isEmpty ()) m_nbmExitAtEndCalls = s.calls;   // i nomi per la finestrella, anche se il QSO finisce proprio ora
+          s.onAir = m_transmitting || m_tune || g_iptt == 1;
+          s.txOn = s.onAir || m_auto;
+          s.canWait = canWait;
+          return s;
+        };
+      question.haltTx = [this] {on_stopTxButton_clicked ();};
+      auto const answer = nbm::confirmExit (this, question, &wantExtract);
+      if (answer == nbm::ExitAnswer::AtQsoEnd)
+        {
+          m_nbmExitConfirmed = false;
+          nbmExitAtEndArm (wantExtract);
+          e->ignore ();
+          return;
+        }
+      if (answer == nbm::ExitAnswer::No)
         {
           // voce 569: «No» a un cambio di configurazione o a un «Azzera»: niente resta in sospeso; la chiusura vera di dopo
           // apre la sua traccia PERF shutdown
           if (m_multi_settings && m_multi_settings->cancelRestart ()) m_startup_trace_run = PerformanceTrace::current_run ();
-          m_nbmExitConfirmed = false;   // un Close via UDP a popup aperto l'aveva messo: la prossima chiusura chiede ancora
+          m_nbmExitConfirmed = false;   // la prossima chiusura chiede ancora
           e->ignore ();
           return;
         }
       m_nbmExitConfirmed = true;
       if (m_nbmExitByProgram)
         {
-          // voce 584: ha risposto un Close via UDP, non l'operatore: si esce e basta (niente altre finestre, radio accesa,
+          // voce 584: ha risposto Windows che si spegne, non l'operatore: si esce e basta (niente altre finestre, radio accesa,
           // niente cambio di configurazione rimasto in sospeso)
           if (m_multi_settings && m_multi_settings->cancelRestart ()) m_startup_trace_run = PerformanceTrace::current_run ();
         }
@@ -7117,6 +7138,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
           m_nbmExtractAtClose = wantExtract;
         }
     }
+  nbmExitAtEndDrop (nullptr);   // voce 935: si chiude adesso
   // IC8TEM-Claude (16/12, voce 413): lo stato della TX si prende prima di fermare Tune e taratura ALC: chi
   // chiude mentre trasmette o con la TX abilitata non spegne la radio
   // (revisione: anche nei 200 ms di coda del PTT e con l'accordatore della radio in corso)
@@ -7145,6 +7167,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
   // partivano piu' (e un Tune della taratura ALC non si fermava col suo pulsante)
   blocked = false;
   m_closing = true;
+  nbmAwakeUpdate ();   // voce 934: da qui il PC puo' addormentarsi
   // IC8TEM-Claude (22/12, voci 553 e 584): chiudere col log diviso e QSO non ancora detti e' la fine della sessione MA
   nbmMaSplitSessionEnd (true);
   // IC8TEM-Claude (17/12, voce 487): la chiusura confermata non e' un blocco (aspetta la radio fino a 10 s, voce 479)
@@ -7172,8 +7195,8 @@ void MainWindow::closeEvent(QCloseEvent * e)
   {
     PerformanceTrace::Phase rig_shutdown {"rig.shutdown_request"};
     // voce 413 (IZ0BTV): «Spegni la radio alla chiusura» solo qui e solo per l'uscita confermata dall'utente nel
-    // popup: mai per il cambio di configurazione, il riavvio dopo l'aggiornamento, il decodificatore guasto o la
-    // chiusura via UDP; mai se NBMODES fa da server Rigctl o TCI per altri programmi
+    // popup: mai per il cambio di configurazione, il riavvio dopo l'aggiornamento, il decodificatore guasto o
+    // Windows che si spegne; mai se NBMODES fa da server Rigctl o TCI per altri programmi
     bool const nbmUserExit = m_nbmUserExit && !(m_multi_settings && m_multi_settings->restarting ());
     if (nbmUserExit)
       m_config.transceiver_power_off_and_offline (nbmTxBusyAtClose, nbmRadioSharedWithOthers ());
@@ -12228,16 +12251,21 @@ void MainWindow::guiUpdate()
     if(m_mode=="FST4") chk_FST4_freq_range();
     if( SpecOp::HOUND == m_specOp ) {
       qint32 tHound=QDateTime::currentMSecsSinceEpoch()/1000 - m_tAutoOn;
-      //To keep calling Fox, Hound must reactivate Enable Tx at least once every 2 minutes
+      //To keep calling Fox, Hound must reactivate Enable Tx from time to time
       if(m_ntx==1 and m_auto) {
-        if(tHound >= 180 and tHound < 240 and !normalWatchdogWarningActive ()) {
+        // IC8TEM-Claude (1/1, voce 937): i minuti si scelgono nelle Impostazioni (erano 5 fissi)
+        using HoundTransmissionPolicy::CallTime;
+        int const limit = m_settings->value (QStringLiteral ("NBM/HoundCallMinutes"), HoundTransmissionPolicy::defaultCallMinutes).toInt ();
+        auto const left = HoundTransmissionPolicy::callTime (tHound, limit);
+        if(left == CallTime::TwoMinutes and !normalWatchdogWarningActive ()) {
           watchdog_label.setText (" HWD:2m ");
         }
-        if(tHound >= 240 and tHound < 300) {
+        if(left == CallTime::OneMinute) {
           nbmSetStyleSheet (watchdog_label, "QLabel{color: #000000; background-color: #ffff00}");
           watchdog_label.setText (" HWD:1m ");
         }
-        if(tHound >= 300) {
+        if(left == CallTime::Over) {
+          LOG_INFO ("Hound: Fox chiamato per " << tHound << " s senza risposta (limite " << limit << " min): TX fermata");
           auto_tx_mode(false);
           statusUpdate ();
           nbmSetStyleSheet (watchdog_label, "QLabel{color: #ffffff; background-color: #ff0000}");
@@ -12831,6 +12859,7 @@ void MainWindow::stopTx2()
   if (m_mode == "JT9" && m_bFast9
       && nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ()
       && m_ntx == 5 && m_nTx73 >= 5) {
+    QScopedValueRollback<bool> qsoEnd {m_nbmSequenceStop, true};   // voce 935
     on_stopTxButton_clicked ();
     m_nTx73 = 0;
   }
@@ -13825,6 +13854,7 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
   case Effect::Kind::StopTx:
     {
       QScopedValueRollback<bool> byItself {m_nbmWpAutoStop, true};   // voce 859
+      QScopedValueRollback<bool> qsoEnd {m_nbmSequenceStop, true};   // voce 935
       on_stopTxButton_clicked();
     }
     break;
@@ -13902,7 +13932,10 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
     startWaitRetry(false, effect.intValue, m_mode == "MSK144" ? m_dateTimeSeqStart : m_activeJt9Decode.context.sequenceStart);
     break;
   case Effect::Kind::ScheduleStopTx:
-    QTimer::singleShot(effect.intValue, this, [this] {on_stopTxButton_clicked();});
+    QTimer::singleShot(effect.intValue, this, [this] {
+      QScopedValueRollback<bool> qsoEnd {m_nbmSequenceStop, true};   // voce 935
+      on_stopTxButton_clicked();
+    });
     break;
   case Effect::Kind::ScheduleNcccAutoReset:
     QTimer::singleShot(effect.intValue, this, [this] {
@@ -19462,7 +19495,10 @@ bool MainWindow::nbmHoundLine (DecodedText const& line, DecodedText const& shown
   if (h.closes && !DecodedMessageReaction::isDoubtfulForeignSignoff (line, my, dxText))
     {
       note ("ferma la TX e registra il QSO");
-      ui->stopTxButton->click ();
+      {
+        QScopedValueRollback<bool> byItself {m_nbmSequenceStop, true};   // voce 935
+        ui->stopTxButton->click ();
+      }
       scheduleLogQso ();
     }
   if (!h.report.isEmpty ())
@@ -20037,7 +20073,7 @@ bool MainWindow::foxTxSequencer()
 
     QVector<SuperFoxTxPlanner::QueuedHound> queuedHounds;
     queuedHounds.reserve(m_houndQueue.size());
-    for (auto const& line : m_houndQueue) {
+    if (!m_nbmExitAtEnd.waiting ()) for (auto const& line : m_houndQueue) {   // voce 935: si chiude a fine QSO, nessuno di nuovo
       queuedHounds.push_back(SuperFoxTxPlanner::parseQueuedHound(line));
     }
 
@@ -20281,7 +20317,7 @@ list1Done:
     }
   }
 
-  while(!m_houndQueue.isEmpty()) {
+  while(!m_nbmExitAtEnd.waiting () && !m_houndQueue.isEmpty()) {   // voce 935: si chiude a fine QSO, nessuno di nuovo
     //Start QSO with a new Hound
     if (list2.size() == (nMaxRemainingSlots - islot))
     {
@@ -22298,6 +22334,12 @@ std::array<QRegularExpression, 4> const& MainWindow::nbmDxCallRegex (QString con
 bool MainWindow::tryAutomaticSelection(DecodedText const& message, bool * block_right_display)
 {
   if (nbmGridDoubtHolds (message)) return false;   // voce 840: solo il clic dell'operatore
+  if (m_nbmExitAtEnd.waiting ())   // voce 935: si chiude a fine QSO, nessuno di nuovo (W&P, risposta automatica)
+    {
+      QString call, grid;
+      message.deCallAndGrid (call, grid);
+      if (!nbmExitAtEndAllows (call)) return false;
+    }
   auto snapshot = qsoReactionSnapshot(Qt::NoModifier, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
   snapshot.doubleClicked = true;
   snapshot.quickCall = false;

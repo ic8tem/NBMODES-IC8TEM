@@ -3448,6 +3448,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>Вимкнені діапазони зникають зі смуги «Діапазон», зі списку діапазонів компактної смуги та з розкладки MSHV. Їхні частоти лишаються у списку робочих частот. Це той самий вибір, що й Вигляд › Кнопки режимів і діапазонів.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: припинити викликати Fox через:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Якщо Hound увімкнено, а Fox не відповідає, передача зупиняється через цей час, рахуючи від «Дозволити передачу». Натисніть «Дозволити передачу» ще раз, щоб викликати далі. Сторожовий таймер передачі продовжує діяти.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24820,6 +24828,30 @@ Until the file is back, decoding does not start.</source>
         <source>in my list: %1</source>
         <translation>у моєму списку: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>Триває QSO з %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Триває передача.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Закрити після QSO</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Припинити передачу</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>NBMODES закриється після завершення QSO з %1, не пізніше %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Не закривати</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30390,6 +30422,10 @@ The damaged file is kept as:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Утримувати слабкі непідтверджені AP-декодування</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Без свіжого списку PSKReporter затримане декодування, адресоване вам, одразу показується сірим із позначкою [?]: без автоматичної відповіді та без сповіщення.</translation>
     </message>
 </context>
 <context>

@@ -3507,6 +3507,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>꺼진 밴드는 밴드 표시줄, 컴팩트 표시줄의 밴드 목록 및 MSHV 배치에서 사라집니다. 해당 주파수는 작업 주파수 목록에 남습니다. 보기 › 모드 및 밴드 버튼과 같은 선택입니다.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: Fox 호출 중지까지의 시간:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Hound가 켜져 있을 때 Fox가 응답하지 않으면 «Enable Tx»부터 이 시간이 지난 뒤 송신이 멈춥니다. 계속 호출하려면 «Enable Tx»를 다시 누르세요. Tx 워치독은 그대로 적용됩니다.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24741,6 +24749,30 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>in my list: %1</source>
         <translation>내 목록에 있음: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>%1 국과 QSO 진행 중입니다.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>송신 중입니다.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>QSO가 끝나면 닫기</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>Halt TX</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>%1 국과의 QSO가 끝나면 NBMODES가 닫힙니다(늦어도 %2).</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>닫지 않기</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30138,6 +30170,10 @@ The damaged file is kept as:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>확인되지 않은 약한 AP 디코딩 보류</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>최근 PSKReporter 목록이 없으면 나에게 보낸 보류된 디코드가 [?] 표시와 함께 회색으로 바로 표시됩니다: 자동 응답과 알림은 없습니다.</translation>
     </message>
 </context>
 <context>

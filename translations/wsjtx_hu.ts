@@ -3450,6 +3450,14 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
         <translation>A kikapcsolt sávok eltűnnek a Sáv gombsorból, a kompakt gombsor sávlistájából és az MSHV elrendezésből. A frekvenciáik a munkafrekvenciák listájában maradnak. Ugyanaz a beállítás, mint a Nézet › Üzemmód- és sávgombok.</translation>
     </message>
+    <message>
+        <source>Hound: stop calling the Fox after:</source>
+        <translation>Hound: a Fox hívásának leállítása ennyi idő után:</translation>
+    </message>
+    <message>
+        <source>With Hound on, if the Fox does not answer, Tx stops after this time, counted from Enable Tx. Press Enable Tx again to go on calling. The Tx watchdog still applies.</source>
+        <translation>Bekapcsolt Hound mellett, ha a Fox nem válaszol, a TX a «TX engedélyezése» gombtól számított ennyi idő után leáll. A hívás folytatásához nyomd meg újra a «TX engedélyezése» gombot. A Tx időfigyelő továbbra is érvényes.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -25067,6 +25075,30 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <source>in my list: %1</source>
         <translation>a listámon: %1</translation>
     </message>
+    <message>
+        <source>QSO in progress with %1.</source>
+        <translation>Folyamatban lévő QSO: %1.</translation>
+    </message>
+    <message>
+        <source>A transmission is in progress.</source>
+        <translation>Adás van folyamatban.</translation>
+    </message>
+    <message>
+        <source>Close at end of QSO</source>
+        <translation>Bezárás a QSO végén</translation>
+    </message>
+    <message>
+        <source>Halt Tx</source>
+        <translation>TX leállítása</translation>
+    </message>
+    <message>
+        <source>NBMODES closes at the end of the QSO with %1, at %2 at the latest.</source>
+        <translation>Az NBMODES a QSO végén bezárul (%1), legkésőbb ekkor: %2.</translation>
+    </message>
+    <message>
+        <source>Do not close</source>
+        <translation>Ne zárja be</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -30657,6 +30689,10 @@ A sérült fájl ezen a néven maradt meg:
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Gyenge, meg nem erősített AP dekódolások visszatartása</translation>
+    </message>
+    <message>
+        <source>Without a recent PSKReporter list, a held decode addressed to you is shown at once in grey with the mark [?]: no automatic reply and no alert.</source>
+        <translation>Friss PSKReporter-lista nélkül a neked szóló visszatartott dekódolás azonnal megjelenik szürkén, [?] jellel: nincs automatikus válasz és nincs riasztás.</translation>
     </message>
 </context>
 <context>
