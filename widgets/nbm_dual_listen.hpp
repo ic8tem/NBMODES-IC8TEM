@@ -104,6 +104,27 @@ namespace nbm
     // la passata finale dello stesso periodo (su un PC a 2 core la radio trova le deboli verso i 16-17 s). Se la radio
     // non l'ha ancora e sta decodificando, la riga aspetta la fine della decodifica (o 4 s) e si ricontrolla.
     enum class Sr {Both, Hold, SdrOnly};
+
+    // IC8TEM-Claude (31/12, voce 771, IK0NHT: «Manca il flag [S]?»): segno in fondo alla riga sentita solo dall'SDR, dopo le 37
+    // colonne del messaggio. Prima era una «S» nuda. E' solo per la vista e per ALL.TXT: agli altri programmi va la riga senza
+    inline QString sdrMark () {return QStringLiteral ("[S]");}
+    inline QString withoutSdrMark (QString line)
+    {
+      auto const mark = QLatin1Char (' ') + sdrMark ();
+      if (!line.endsWith (mark)) return line;
+      line.chop (mark.size ());
+      return line.trimmed ();   // senza il riempimento: il Reply di un altro programma torna solo se il testo e' uguale
+    }
+
+    // la riga doppia di una DXpedition, «A RR73; B <LUI> -10», a video sono due righi (DisplayText::displayDecodedText)
+    inline QStringList shownRows (QString const& msg)
+    {
+      static QRegularExpression const compound {R"(^(\S+) RR73; (\S+) (<[^>]+>)\s*([+-]\d+)?)"};
+      auto const m = compound.match (msg.trimmed ());
+      if (!m.hasMatch ()) return {msg};
+      return {m.captured (1) + ' ' + m.captured (3) + QStringLiteral (" RR73"),
+              (m.captured (2) + ' ' + m.captured (3) + ' ' + m.captured (4)).trimmed ()};
+    }
     inline Sr srVerdict (bool radioHasIt, bool radioDecoding)
     {
       if (radioHasIt) return Sr::Both;

@@ -1016,6 +1016,77 @@ private slots:
     QVERIFY (!off);
   }
 
+  // IC8TEM-Claude (31/12, voce 771, IK0NHT: «Manca il flag [S]?»): segno del solo SDR nel doppio ascolto
+  void sdrOnlyMark ()
+  {
+    createConfigurationAllHighlights ();
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    DisplayText display;
+    display.set_configuration (configuration_.get (), true);
+    auto const line = [] (char const * head, char const * msg, bool sdr) {
+        return QString {head} + QString {msg}.leftJustified (37) + (sdr ? " [S]" : "");
+      };
+    auto const show = [&] (QString const& l) {
+        return display.displayDecodedText (DecodedText {l}, "IC8TEM", "FT8", true, logbook, "20m");
+      };
+    auto const text = [&] (int n) {return display.document ()->findBlockByNumber (n).text ();};
+    for (char const * msg : {"W1XX N5AAA -12", "CQ N5AAA EM12"})
+      {
+        display.clear ();
+        QVERIFY (show (line ("060515 -12  0.3 1900 ~  ", msg, true)));
+        QCOMPARE (display.document ()->blockCount (), 1);
+        // il segno sta dopo lo spazio fisso: il doppio clic legge lo stesso messaggio della riga senza segno
+        QVERIFY (text (0).contains ("[S]") && text (0).indexOf ("[S]") > text (0).indexOf (QChar::Nbsp));
+        DecodedText const clicked {DisplayText::nbmLineText (display.document ()->firstBlock ())};
+        QCOMPARE (clicked.message ().trimmed (), QString {msg});
+        QVERIFY (clicked.isStandardMessage ());
+        // un'altra riga non prende il segno; la sua si', una volta sola
+        QVERIFY (!display.nbmUpgradeSdrMark ("060515", "W1XX N5AAA RR73", "S+R"));
+        QVERIFY (!display.nbmUpgradeSdrMark ("060530", msg, "S+R"));
+        QVERIFY (display.nbmUpgradeSdrMark ("060515", msg, "S+R, S +3 dB"));
+        QVERIFY (text (0).contains ("[S+R, S +3 dB]") && !text (0).contains ("[S]"));
+        QVERIFY (!display.nbmUpgradeSdrMark ("060515", msg, "S+R"));
+        QVERIFY (display.nbmAppendLineMark ("060515", msg, "S+R"));   // gia' segnata: niente secondo segno
+        QCOMPARE (text (0).count ("[S+R"), 1);
+        // la riga della radio, stessa frequenza, prende il posto di quella dell'SDR e poi il segno
+        QVERIFY (show (line ("060515 -15  0.3 1902 ~  ", msg, false)));
+        QCOMPARE (display.document ()->blockCount (), 1);
+        QCOMPARE (text (0).count ("[S"), 1);   // lo stesso messaggio: il segno gia' messo resta
+        QVERIFY (text (0).contains ("[S+R, S +3 dB]"));
+        // se il segno e' ancora «[S]» la riga della radio parte senza, e lo prende subito dopo
+        display.clear ();
+        QVERIFY (show (line ("060515 -12  0.3 1900 ~  ", msg, true)));
+        QVERIFY (show (line ("060515 -15  0.3 1902 ~  ", msg, false)));
+        QCOMPARE (display.document ()->blockCount (), 1);
+        QVERIFY (!text (0).contains ("[S"));
+        QVERIFY (display.nbmAppendLineMark ("060515", msg, "S+R"));
+        QVERIFY (text (0).endsWith ("[S+R]"));
+        // due ping dello stesso messaggio, lontani in frequenza: cambiano segno tutti e due
+        display.clear ();
+        QVERIFY (show (line ("060515 -12  0.3 1500 ~  ", msg, true)));
+        QVERIFY (show (line ("060515 -12  0.3 1900 ~  ", msg, true)));
+        QCOMPARE (display.document ()->blockCount (), 2);
+        QVERIFY (display.nbmUpgradeSdrMark ("060515", msg, "S+R"));
+        QVERIFY (text (0).contains ("[S+R]") && text (1).contains ("[S+R]"));
+      }
+    // DXpedition con due messaggi: il segno su tutti e due i righi
+    display.clear ();
+    QVERIFY (show (line ("060515 -12  0.3  700 ~  ", "K1ABC RR73; W9XYZ <KH1DX> -10", true)));
+    QCOMPARE (display.document ()->blockCount (), 2);
+    QVERIFY (text (0).contains ("[S]") && text (1).contains ("[S]"));
+    QVERIFY (display.nbmUpgradeSdrMark ("060515", "K1ABC RR73; W9XYZ <KH1DX> -10", "S+R"));
+    QVERIFY (text (0).contains ("[S+R]") && text (1).contains ("[S+R]"));
+    display.clear ();
+    QVERIFY (show (line ("060515 -12  0.3  700 ~  ", "K1ABC RR73; W9XYZ <KH1DX> -10", false)));
+    QVERIFY (display.nbmAppendLineMark ("060515", "K1ABC RR73; W9XYZ <KH1DX> -10", "S+R"));
+    QVERIFY (text (0).endsWith ("[S+R]") && text (1).endsWith ("[S+R]"));
+  }
+
   // voce 646: con Bypass le a priori non confermate si vedono grigie. Non prendono il posto di quella buona della stessa stazione,
   // e quando arriva la conferma si tolgono senza toccare le righe accanto
   void heldRowIsGreyAndLeavesOnConfirmation ()

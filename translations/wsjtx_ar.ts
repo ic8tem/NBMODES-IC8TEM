@@ -20355,8 +20355,12 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>الاستماع المزدوج (S = SDR، R = الراديو): الأسطر المسموعة من كليهما (S+R)، ومن SDR فقط (معلّمة « S»)، ومن الراديو فقط، في كتل 15 دقيقة (00, 15, 30, 45)، تُعد عند انتهاء الفترة. في السجل المفصل سطر لكل فترة وملخص كل 15 دقيقة.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>الاستماع المزدوج (S = SDR، R = الراديو): الأسطر المسموعة من كليهما (S+R)، ومن SDR فقط (معلّمة «[S]»)، ومن الراديو فقط، في كتل 15 دقيقة (00, 15, 30, 45)، تُعد عند انتهاء الفترة. في السجل المفصل سطر لكل فترة وملخص كل 15 دقيقة.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>العلامات في نشاط النطاق: «[S]» = سُمع بواسطة SDR فقط؛ وتصبح «[S+R]» إذا وجد جهاز الراديو السطر نفسه لاحقًا. لا تحمل سطور الراديو علامة عندما تكون علامات سطور الراديو مطفأة، أو عندما لم تُحتسب الفترة بعد (تظهر «[R]» بعد نحو ثلاث فترات)، أو عندما لم يستقبل SDR ما لا يقل عن 80% من تلك الفترة، أو عندما تُخطّيت الفترة لأنك كنت ترسل.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20600,8 +20604,8 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>مع الاستماع المزدوج على التردد نفسه تذهب أسطر SDR إلى نشاط النطاق معلّمة « S»: لا يوجد عرض MS ثانٍ.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>مع الاستماع المزدوج على التردد نفسه تذهب أسطر SDR إلى نشاط النطاق معلّمة «[S]»: لا يوجد عرض MS ثانٍ.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

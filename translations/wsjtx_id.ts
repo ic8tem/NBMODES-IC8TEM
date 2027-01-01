@@ -20345,8 +20345,12 @@ Stasiun yang memanggil Anda, DX saat ini, antrean hunt, panggilan otomatis Wante
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Dengar ganda (S = SDR, R = radio): baris yang terdengar oleh keduanya (S+R), hanya oleh SDR (ditandai « S») dan hanya oleh radio, dalam blok 15 menit (00, 15, 30, 45), dihitung saat periode selesai. Log rinci memuat satu baris per periode dan ringkasan setiap 15 menit.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Dengar ganda (S = SDR, R = radio): baris yang terdengar oleh keduanya (S+R), hanya oleh SDR (ditandai «[S]») dan hanya oleh radio, dalam blok 15 menit (00, 15, 30, 45), dihitung saat periode selesai. Log rinci memuat satu baris per periode dan ringkasan setiap 15 menit.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Tanda di Aktivitas Band: «[S]» = hanya didengar oleh SDR; menjadi «[S+R]» jika radio menemukan baris yang sama kemudian. Baris radio tidak bertanda bila tanda pada baris radio dimatikan, bila periode belum dihitung («[R]» muncul setelah sekitar tiga periode), bila SDR tidak menerima sedikitnya 80% periode itu, atau bila periode dilewati karena Anda sedang memancar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20590,8 +20594,8 @@ Selama file belum kembali, dekode tidak dimulai.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Dengan dengar ganda pada frekuensi yang sama, baris SDR masuk ke Aktivitas band, ditandai « S»: tidak ada tampilan MS kedua.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Dengan dengar ganda pada frekuensi yang sama, baris SDR masuk ke Aktivitas band, ditandai «[S]»: tidak ada tampilan MS kedua.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

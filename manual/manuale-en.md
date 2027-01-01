@@ -5582,7 +5582,8 @@ receivers. A weak station heard by only one of the two is not lost. It works in 
 **What you see.**
 
 - The radio's lines stay as always.
-- The lines that **only the SDR** decoded end with an **«S»** in Band Activity.
+- The lines that **only the SDR** decoded have the mark **«[S]»** in Band Activity, next to the country. If
+  the radio finds the same line later, the mark becomes «[S+R]».
 - A line that both have read (in the same period or in the next one, also in FT4) appears only once, as a radio line: it
   is an «S+R».
 - The **SDR** row of the **Status** card counts the lines of the current 15-minute block (00, 15, 30, 45) on the radio's
@@ -5595,7 +5596,9 @@ receivers. A weak station heard by only one of the two is not lost. It works in 
   blocks of 15 minutes.
 - The **«Dual listening available»** window has two boxes, off by default. The first puts a mark at the end of the radio
   lines: «[S+R]» if the SDR heard it too, «[S+R, S +3 dB]» if the SDR heard it 3 dB better, «[R]» if only the radio heard
-  it. Double click, answer and log do not change. The second saves the SDR audio of each period next to the radio WAV,
+  it. Double click, answer and log do not change. **A line without a mark** is a radio line: either the box is off, or the
+  period is not counted yet («[R]» comes after about three periods), or the SDR did not receive at least 80% of that
+  period, or the period was skipped because you were transmitting. The second saves the SDR audio of each period next to the radio WAV,
   as «yymmdd_hhmmss_S.wav». It works only with File › Save › «Save all».
 - **Remote receiver.** If the second channel comes from a distant receiver, the «S only» lines start **nothing
   automatic**: Wait features, W&P and answer to CQ. The same goes for answers that come from other programs via UDP: a
@@ -5615,7 +5618,7 @@ receivers. A weak station heard by only one of the two is not lost. It works in 
   to the second decoder.
 
 **Example.** Your callsign is IK0NHT and you use a SunSDR via TCI next to the radio. With dual listening, «K1ABC IK0NHT
--18» appears in Band Activity with the «S» at the end: only the SDR decoded that answer.
+-18» appears in Band Activity with the mark «[S]»: only the SDR decoded that answer.
 
 > **Old PCs.** The CPU load is **about double**. On a PC with 2 cores and 4 GB try it first in FT8 and look at
 > *Help › Resources (RAM and CPU)…*.

@@ -771,6 +771,7 @@ if (UPDATE_TRANSLATIONS)
     QM_FILES ${wsjt_qt_UISRCS} ${wsjtx_UISRCS} ${wsjt_qt_CXXSRCS} ${wsjtx_CXXSRCS}
     # IC8TEM-Claude (4/12, L2a): anche il file aggiunto sotto con target_sources (testi della scheda QSO)
     widgets/mainwindow_qso.cpp
+    widgets/NbmIqSource.cpp widgets/NbmIqPrograms.cpp   # voce 709: libreria nbm_iq_source
     ${TS_FILES}
     OPTIONS -I${CMAKE_CURRENT_SOURCE_DIR}
     )

@@ -20345,8 +20345,12 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>การฟังคู่ (S = SDR, R = วิทยุ): บรรทัดที่ได้ยินทั้งคู่ (S+R) เฉพาะ SDR (มี « S») และเฉพาะวิทยุ ในบล็อก 15 นาที (00, 15, 30, 45) นับเมื่อคาบจบ verbose log มีหนึ่งบรรทัดต่อคาบและสรุปทุก 15 นาที</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>การฟังคู่ (S = SDR, R = วิทยุ): บรรทัดที่ได้ยินทั้งคู่ (S+R) เฉพาะ SDR (มี «[S]») และเฉพาะวิทยุ ในบล็อก 15 นาที (00, 15, 30, 45) นับเมื่อคาบจบ verbose log มีหนึ่งบรรทัดต่อคาบและสรุปทุก 15 นาที</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>เครื่องหมายในกิจกรรมของแบนด์: «[S]» = SDR ได้ยินเท่านั้น และจะเปลี่ยนเป็น «[S+R]» หากวิทยุพบบรรทัดเดียวกันในภายหลัง บรรทัดของวิทยุไม่มีเครื่องหมายเมื่อปิดเครื่องหมายของบรรทัดวิทยุ เมื่อยังไม่ได้นับคาบนั้น («[R]» จะมาหลังจากประมาณสามคาบ) เมื่อ SDR รับได้ไม่ถึง 80% ของคาบนั้น หรือเมื่อข้ามคาบนั้นเพราะคุณกำลังส่ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20590,8 +20594,8 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>เมื่อฟังคู่บนความถี่เดียวกัน บรรทัด SDR ไปที่กิจกรรมย่านพร้อม « S»: ไม่มีจอ MS ที่สอง</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>เมื่อฟังคู่บนความถี่เดียวกัน บรรทัด SDR ไปที่กิจกรรมย่านพร้อม «[S]»: ไม่มีจอ MS ที่สอง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

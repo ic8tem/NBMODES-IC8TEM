@@ -1,5 +1,6 @@
 //---------------------------------------------------------- MainWindow
 #include "mainwindow.h"
+#include "widgets/nbm_dual_listen.hpp"   // voce 771: segno «[S]»
 #include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "Audio/NbmTxDumpFilter.hpp"   // voce 396
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 148): macro MS
@@ -18182,7 +18183,7 @@ void MainWindow::postDecode (bool is_new, QString const& message, bool doubtful)
           if (!cq && !toMe) return;
         }
     }
-  auto const& decode = message.trimmed ();
+  auto const& decode = nbm::dual::withoutSdrMark (message.trimmed ());   // voce 771: il segno «[S]» resta in casa
   auto const& parts = decode.left (22).split (' ', SkipEmptyParts);
   if (parts.size () >= 5)
     {

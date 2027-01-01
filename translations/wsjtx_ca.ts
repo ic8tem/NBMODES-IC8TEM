@@ -19970,8 +19970,12 @@ Split lliure: no s'envia cap freqüència TX a l'equip, sintonitza'l a mà (dial
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Escolta doble (S = SDR, R = ràdio): línies sentides per tots dos (S+R), només per l'SDR (marcades «S») i només per la ràdio, en blocs de 15 minuts (00, 15, 30, 45), comptades quan acaba el període. El log detallat té una línia per període i un resum cada 15 minuts.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Escolta doble (S = SDR, R = ràdio): línies sentides per tots dos (S+R), només per l'SDR (marcades «[S]») i només per la ràdio, en blocs de 15 minuts (00, 15, 30, 45), comptades quan acaba el període. El log detallat té una línia per període i un resum cada 15 minuts.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Marques a l&apos;Activitat de banda: «[S]» = escoltat només per l&apos;SDR; passa a «[S+R]» si la ràdio troba la mateixa línia més tard. Una línia de la ràdio no té marca quan les marques de les línies de la ràdio estan desactivades, quan el període encara no s&apos;ha comptat («[R]» arriba al cap d&apos;uns tres períodes), quan l&apos;SDR no ha rebut almenys el 80% d&apos;aquell període o quan el període s&apos;ha saltat perquè estaves transmetent.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20055,8 +20059,8 @@ Split lliure: no s'envia cap freqüència TX a l'equip, sintonitza'l a mà (dial
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Amb l'escolta doble a la mateixa freqüència, les línies SDR van a Activitat de banda, marcades «S»: no hi ha segona pantalla MS.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Amb l'escolta doble a la mateixa freqüència, les línies SDR van a Activitat de banda, marcades «[S]»: no hi ha segona pantalla MS.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

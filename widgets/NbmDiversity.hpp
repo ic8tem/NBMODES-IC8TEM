@@ -211,6 +211,14 @@ namespace nbm
       QString hms, msg;              // riga della radio, per il segno S+R
     };
 
+    // voce 771: riga gia' data come «solo S» che la radio ha trovato dopo: a video il suo [S] diventa [S+R]
+    struct LateHit
+    {
+      bool found {false};
+      int sdrDb {0};
+      QString hms, msg;              // riga dell'SDR, come a video
+    };
+
     class Ledger
     {
     public:
@@ -234,28 +242,31 @@ namespace nbm
 
       // riga della radio (anche della fase tardiva); chiave = nbm::dual::key del messaggio. Se l'SDR aveva gia' dato
       // la stessa riga come «solo S» (la radio l'ha trovata dopo, nella fase tardiva), diventa S+R (revisione, punto 4)
-      void noteRadio (qint64 lineMsUtc, QString const& band, QString const& key, QString const& hms,
-                      QString const& msg, int db)
+      LateHit noteRadio (qint64 lineMsUtc, QString const& band, QString const& key, QString const& hms,
+                         QString const& msg, int db)
       {
+        LateHit late;
         auto * p = rec (lineMsUtc, band);
-        if (!p) return;
-        if (p->radio.size () >= kMaxRadio || p->radio.contains (key)) return;
+        if (!p) return late;
+        if (p->radio.size () >= kMaxRadio || p->radio.contains (key)) return late;
         RadioLine line {hms, msg, db, false};
         qint64 const idx = periodIndex (lineMsUtc, periodMs_);
         for (qint64 i : {idx, idx - 1, idx + 1})
           {
             auto it = open_.find (i);
             if (it == open_.end ()) continue;
-            auto s = it->second.sdrOnlyDb.find (key);
-            if (s == it->second.sdrOnlyDb.end ()) continue;
+            auto s = it->second.sdrOnly.find (key);
+            if (s == it->second.sdrOnly.end ()) continue;
             auto& t = it->second.tally;
             --t.sdrOnly;
-            addBoth (t, s.value (), db);
-            it->second.sdrOnlyDb.erase (s);
+            addBoth (t, s->db, db);
+            late = {true, s->db, s->hms, s->msg};
+            it->second.sdrOnly.erase (s);
             line.matched = true;
             break;
           }
         p->radio.insert (key, line);
+        return late;
       }
 
       // riga dell'SDR gia' riconosciuta S+R (regole del doppio ascolto): si cerca la riga della radio nello stesso
@@ -283,12 +294,14 @@ namespace nbm
         return hit;
       }
 
-      void noteSdrOnly (qint64 lineMsUtc, QString const& band, QString const& key, int sdrDb)
+      // hms e msg: la riga come sta a video, per cambiarle il segno se la radio la trova dopo (voce 771)
+      void noteSdrOnly (qint64 lineMsUtc, QString const& band, QString const& key, int sdrDb,
+                        QString const& hms = {}, QString const& msg = {})
       {
         auto * p = rec (lineMsUtc, band);
         if (!p || !firstSdr (*p, key)) return;
         ++p->tally.sdrOnly;
-        if (p->sdrOnlyDb.size () < kMaxRadio) p->sdrOnlyDb.insert (key, sdrDb);
+        if (p->sdrOnly.size () < kMaxRadio) p->sdrOnly.insert (key, {hms, msg, sdrDb, false});
       }
 
       // il secondo canale ha mandato il periodo intero al decoder (non saltato per la TX, almeno l'80% dell'audio):
@@ -334,7 +347,7 @@ namespace nbm
         QString band;
         Tally tally;
         QHash<QString, RadioLine> radio;
-        QHash<QString, int> sdrOnlyDb;   // righe «solo S» col loro dB (diventano S+R se la radio le trova dopo)
+        QHash<QString, RadioLine> sdrOnly;   // righe «solo S» col loro dB (diventano S+R se la radio le trova dopo)
         QSet<QString> sdrKeys;           // righe dell'SDR gia' contate in questo periodo
       };
       static int constexpr kMaxRadio = 500;

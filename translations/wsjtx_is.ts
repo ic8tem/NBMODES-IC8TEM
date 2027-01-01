@@ -20347,8 +20347,12 @@ Stöðvar sem kalla á þig, núverandi DX, veiðiröðin, sjálfvirka kallið �
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Tvöföld hlustun (S = SDR, R = talstöð): línur sem báðar heyra (S+R), aðeins SDR heyrir (merktar „ S“) og aðeins talstöðin heyrir, í 15 mínútna blokkum (00, 15, 30, 45), taldar þegar tímabilinu lýkur. Ítarlega loggið hefur eina línu á tímabil og samantekt á 15 mínútna fresti.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Tvöföld hlustun (S = SDR, R = talstöð): línur sem báðar heyra (S+R), aðeins SDR heyrir (merktar „[S]“) og aðeins talstöðin heyrir, í 15 mínútna blokkum (00, 15, 30, 45), taldar þegar tímabilinu lýkur. Ítarlega loggið hefur eina línu á tímabil og samantekt á 15 mínútna fresti.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Merki í bandvirkni: „[S]“ = aðeins SDR heyrði; það verður „[S+R]“ ef talstöðin finnur sömu línu síðar. Lína talstöðvarinnar hefur ekkert merki þegar slökkt er á merkjum þeirra lína, þegar lotan hefur ekki enn verið talin („[R]“ kemur eftir um þrjár lotur), þegar SDR tók ekki á móti að minnsta kosti 80% af lotunni eða þegar lotunni var sleppt vegna þess að þú varst að senda.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20592,8 +20596,8 @@ Afkóðun hefst ekki fyrr en skráin er komin aftur.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Með tvöfaldri hlustun á sömu tíðni fara SDR línurnar í Virkni á bandi, merktar „ S“: það er enginn annar MS-skjár.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Með tvöfaldri hlustun á sömu tíðni fara SDR línurnar í Virkni á bandi, merktar „[S]“: það er enginn annar MS-skjár.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

@@ -19807,8 +19807,12 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Двойной приём (S = SDR, R = радио): строки, услышанные обоими (S+R), только SDR (помечены « S») и только радио, блоками по 15 минут (00, 15, 30, 45), подсчёт по окончании периода. В подробном журнале одна строка на период и сводка каждые 15 минут.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Двойной приём (S = SDR, R = радио): строки, услышанные обоими (S+R), только SDR (помечены «[S]») и только радио, блоками по 15 минут (00, 15, 30, 45), подсчёт по окончании периода. В подробном журнале одна строка на период и сводка каждые 15 минут.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Метки в активности диапазона: «[S]» = принято только SDR; метка меняется на «[S+R]», если радиостанция позже найдёт ту же строку. У строки радиостанции нет метки, когда метки строк радиостанции выключены, когда период ещё не подсчитан («[R]» появляется примерно через три периода), когда SDR принял менее 80% этого периода или когда период пропущен, потому что вы передавали.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -19892,8 +19896,8 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>При двойном приёме на той же частоте строки SDR идут в Активность диапазона с пометкой « S»: второго дисплея MS нет.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>При двойном приёме на той же частоте строки SDR идут в Активность диапазона с пометкой «[S]»: второго дисплея MS нет.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

@@ -6277,7 +6277,8 @@ debole sentita da uno solo dei due non si perde. Vale in **FT8, FT4 e MSK144**.
 **Cosa si vede.**
 
 - Le righe della radio restano come sempre.
-- Le righe che **solo l'SDR** ha decodificato finiscono con una **«S»** in Attività di banda.
+- Le righe che **solo l'SDR** ha decodificato hanno il segno **«[S]»** in Attività di banda, accanto al
+  paese. Se la radio trova la stessa riga più tardi, il segno diventa «[S+R]».
 - Una riga che hanno letto tutte e due (nello stesso periodo o in quello accanto, anche in FT4) compare una volta sola,
   come riga della radio: è una «S+R».
 - La riga **SDR** del riquadro **Stato** conta le righe del blocco di 15 minuti in corso (00, 15, 30, 45) sulla banda
@@ -6290,7 +6291,9 @@ debole sentita da uno solo dei due non si perde. Vale in **FT8, FT4 e MSK144**.
   blocchi di 15 minuti.
 - Nella finestra **«Doppio ascolto disponibile»** ci sono due caselle, spente di serie. La prima mette un segno in fondo
   alle righe della radio: «[S+R]» se l'ha sentita anche l'SDR, «[S+R, S +3 dB]» se l'SDR l'ha sentita 3 dB meglio, «[R]»
-  se l'ha sentita solo la radio. Doppio clic, risposta e log non cambiano. La seconda salva l'audio dell'SDR di ogni
+  se l'ha sentita solo la radio. Doppio clic, risposta e log non cambiano. **Una riga senza segno** è una riga della radio:
+  o la casella è spenta, o il periodo non è ancora contato (l'«[R]» arriva dopo circa tre periodi), o l'SDR non ha
+  ricevuto almeno l'80% di quel periodo, o il periodo è stato saltato perché trasmettevi. La seconda salva l'audio dell'SDR di ogni
   periodo accanto al WAV della radio, come «aammgg_hhmmss_S.wav». Vale solo con File › Salva › «Salva tutto l'audio».
 - **Ricevitore remoto.** Se il secondo canale viene da un ricevitore lontano, le righe «solo S» non fanno partire
   **niente di automatico**: funzioni Wait, W&P e risposta al CQ. Lo stesso vale per le risposte che arrivano da altri
@@ -6311,7 +6314,7 @@ debole sentita da uno solo dei due non si perde. Vale in **FT8, FT4 e MSK144**.
   decoder.
 
 **Esempio.** Il tuo nominativo è IK0NHT e usi un SunSDR via TCI accanto alla radio. Con il doppio ascolto in Attività di
-banda compare «K1ABC IK0NHT -18» con la «S» in fondo: quella risposta l'ha decodificata solo l'SDR.
+banda compare «K1ABC IK0NHT -18» con il segno «[S]»: quella risposta l'ha decodificata solo l'SDR.
 
 > **PC vecchi.** Il carico della CPU è **circa doppio**. Su un PC a 2 core con 4 GB provalo prima in FT8 e guarda
 > *Aiuto › Risorse (RAM e CPU)…*.

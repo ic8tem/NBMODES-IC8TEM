@@ -19586,8 +19586,12 @@ Split libre : aucune fréquence TX n'est envoyée à la radio, accordez-la à la
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Double écoute (S = SDR, R = radio) : lignes entendues par les deux (S+R), seulement par le SDR (marquées « S») et seulement par la radio, par tranches de 15 minutes (00, 15, 30, 45), comptées à la fin de la période. Le log détaillé a une ligne par période et un résumé toutes les 15 minutes.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Double écoute (S = SDR, R = radio) : lignes entendues par les deux (S+R), seulement par le SDR (marquées «[S]») et seulement par la radio, par tranches de 15 minutes (00, 15, 30, 45), comptées à la fin de la période. Le log détaillé a une ligne par période et un résumé toutes les 15 minutes.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Marques dans l&apos;activité de bande : « [S] » = entendu seulement par le SDR ; elle devient « [S+R] » si la radio trouve la même ligne plus tard. Une ligne de la radio n&apos;a pas de marque quand les marques des lignes de la radio sont désactivées, quand la période n&apos;est pas encore comptée (« [R] » arrive après environ trois périodes), quand le SDR n&apos;a pas reçu au moins 80 % de cette période ou quand la période a été sautée parce que vous étiez en émission.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -19671,8 +19675,8 @@ Split libre : aucune fréquence TX n'est envoyée à la radio, accordez-la à la
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Avec la double écoute sur la même fréquence, les lignes SDR vont dans Activité de la bande, marquées « S» : il n'y a pas de second affichage MS.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Avec la double écoute sur la même fréquence, les lignes SDR vont dans Activité de la bande, marquées «[S]» : il n'y a pas de second affichage MS.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

@@ -20347,8 +20347,12 @@ Stations die jou roepen, de huidige DX, de jachtwachtrij, de automatische oproep
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Dubbel meeluisteren (S = SDR, R = radio): regels door beide gehoord (S+R), alleen door de SDR (gemarkeerd « S») en alleen door de radio, in blokken van 15 minuten (00, 15, 30, 45), geteld als de periode voorbij is. Het uitgebreide log heeft één regel per periode en elke 15 minuten een samenvatting.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Dubbel meeluisteren (S = SDR, R = radio): regels door beide gehoord (S+R), alleen door de SDR (gemarkeerd «[S]») en alleen door de radio, in blokken van 15 minuten (00, 15, 30, 45), geteld als de periode voorbij is. Het uitgebreide log heeft één regel per periode en elke 15 minuten een samenvatting.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Tekens in Bandactiviteit: «[S]» = alleen door de SDR gehoord; het wordt «[S+R]» als de radio dezelfde regel later vindt. Een regel van de radio heeft geen teken als de tekens voor de radioregels uit staan, als de periode nog niet geteld is («[R]» komt na ongeveer drie perioden), als de SDR niet minstens 80% van die periode heeft ontvangen of als de periode is overgeslagen omdat u aan het zenden was.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20592,8 +20596,8 @@ Zolang het bestand niet terug is, start het decoderen niet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Bij dubbel meeluisteren op dezelfde frequentie gaan de SDR-regels naar Bandactiviteit, gemarkeerd « S»: er is geen tweede MS-weergave.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Bij dubbel meeluisteren op dezelfde frequentie gaan de SDR-regels naar Bandactiviteit, gemarkeerd «[S]»: er is geen tweede MS-weergave.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

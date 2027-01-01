@@ -20123,8 +20123,12 @@ Wolny split: do radia nie jest wysyłana żadna częstotliwość TX, ustaw ją r
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Podwójny nasłuch (S = SDR, R = radio): linie słyszane przez oba (S+R), tylko przez SDR (oznaczone „ S”) i tylko przez radio, w blokach po 15 minut (00, 15, 30, 45), liczone po zakończeniu okresu. Szczegółowy dziennik ma jedną linię na okres i podsumowanie co 15 minut.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Podwójny nasłuch (S = SDR, R = radio): linie słyszane przez oba (S+R), tylko przez SDR (oznaczone „[S]”) i tylko przez radio, w blokach po 15 minut (00, 15, 30, 45), liczone po zakończeniu okresu. Szczegółowy dziennik ma jedną linię na okres i podsumowanie co 15 minut.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Znaki w Aktywności na paśmie: „[S]” = usłyszane tylko przez SDR; zmienia się w „[S+R]”, jeśli radio później znajdzie ten sam wiersz. Wiersz radia nie ma znaku, gdy znaki wierszy radia są wyłączone, gdy okres nie został jeszcze policzony („[R]” pojawia się po około trzech okresach), gdy SDR nie odebrał co najmniej 80% tego okresu lub gdy okres pominięto, bo trwało nadawanie.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20208,8 +20212,8 @@ Wolny split: do radia nie jest wysyłana żadna częstotliwość TX, ustaw ją r
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Przy podwójnym nasłuchu na tej samej częstotliwości linie SDR trafiają do Aktywność pasma, oznaczone „ S”: nie ma drugiego wyświetlacza MS.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Przy podwójnym nasłuchu na tej samej częstotliwości linie SDR trafiają do Aktywność pasma, oznaczone „[S]”: nie ma drugiego wyświetlacza MS.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

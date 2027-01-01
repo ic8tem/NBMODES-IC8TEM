@@ -57,6 +57,7 @@
 #include "models/DecodeHighlightingModel.hpp"
 #include "logbook/logbook.h"
 #include "Logger.hpp"
+#include "widgets/nbm_dual_listen.hpp"   // voce 771: segno «[S]»
 #include "widgets/NbmLineTime.hpp"   // IC8TEM-Claude (17/12, voce 457, R3-8): fine della ricerca dei segni
 #include "widgets/NbmFullProfiles.hpp"      // IC8TEM-Claude (22/12, voce 650): righe del profilo di prima
 #include "widgets/NbmJtdxLineOptions.hpp"   // IC8TEM-Claude (17/12, voce 465): TX interrotte, prefisso accanto al paese
@@ -1178,6 +1179,13 @@ bool DisplayText::nbmUpgradeSourceMark (QString const& hms, QString const& msg)
 bool DisplayText::nbmAppendLineMark (QString const& hms, QString const& msg, QString const& mark)
 {
   if (hms.trimmed ().isEmpty () || msg.trimmed ().isEmpty () || mark.isEmpty ()) return false;
+  auto const rows = nbm::dual::shownRows (msg);
+  if (rows.size () > 1)   // voce 771: riga doppia di una DXpedition, il segno su tutti e due i righi
+    {
+      bool any = false;
+      for (auto const& row : rows) any = nbmAppendLineMark (hms, row, mark) || any;
+      return any;
+    }
   auto const tag = QStringLiteral ("[") + mark + QStringLiteral ("]");
   auto const tryBlock = [&] (QTextBlock const& b) {
       auto const t = b.text ();
@@ -1197,6 +1205,32 @@ bool DisplayText::nbmAppendLineMark (QString const& hms, QString const& msg, QSt
       if (nbm::linetime::olderThan (b.text (), hms, 60)) return false;   // 60 s: righe tardive fuori ordine
     }
   return false;
+}
+
+bool DisplayText::nbmUpgradeSdrMark (QString const& hms, QString const& msg, QString const& mark)
+{
+  if (hms.trimmed ().isEmpty () || msg.trimmed ().isEmpty () || mark.isEmpty ()) return false;
+  auto const rows = nbm::dual::shownRows (msg);
+  bool any = false;   // tutti i righi, non solo il primo: piu' ping MSK144 dello stesso messaggio, righe doppie
+  int n = 0;
+  for (auto b = document ()->lastBlock (); b.isValid () && n < 300; b = b.previous (), ++n)
+    {
+      auto const t = b.text ();
+      int const nb = t.indexOf (QChar::Nbsp);   // il segno sta dopo lo spazio fisso, mai nel messaggio
+      int const at = nb >= 0 ? t.indexOf (nbm::dual::sdrMark (), nb) : -1;
+      if (at >= 0 && t.startsWith (hms)
+          && std::any_of (rows.begin (), rows.end (), [&t] (QString const& row) {return t.contains (row);}))
+        {
+          QTextCursor c {b};
+          c.setPosition (b.position () + at + 1);
+          c.setPosition (b.position () + at + 2, QTextCursor::KeepAnchor);   // la «S» fra le parentesi
+          c.insertText (mark);
+          m_nbmCallsMe.retext (t.trimmed (), b.text ().trimmed ());
+          any = true;
+        }
+      if (nbm::linetime::olderThan (t, hms, 60)) break;
+    }
+  return any;
 }
 
 void DisplayText::captureClick (QMouseEvent const * event)
@@ -2033,6 +2067,11 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   auto const nbmApMarkAt = nbmApMarkRe.match (message);
   auto const nbmApMark = nbmApMarkAt.captured (1);
   if (!nbmApMark.isEmpty ()) message = message.left (nbmApMarkAt.capturedStart ());
+  // IC8TEM-Claude (31/12, voce 771): «[S]» del doppio ascolto, anche lui accanto al paese e dopo lo spazio fisso. A parte dalle
+  // marche a priori: quelle non tolgono la riga gia' scritta, una riga dell'SDR si comporta come prima
+  bool const nbmSdrOnly = message.endsWith (QLatin1Char (' ') + nbm::dual::sdrMark ());
+  if (nbmSdrOnly) message = nbm::dual::withoutSdrMark (message).trimmed ();
+  auto const nbmRowMark = nbmSdrOnly ? nbm::dual::sdrMark () : nbmApMark;
   auto ap_pos = message.lastIndexOf (ap_regexp);
   // IC8TEM-Claude (6/12): «a7 (L)»: la ricerca dal fondo trova solo «(L)»; se prima c'e' la sigla AP la si prende insieme
   if (ap_pos > 0 && (message.mid (ap_pos).trimmed () == QLatin1String ("(L)") || message.mid (ap_pos).trimmed () == QLatin1String ("(N)")
@@ -2059,7 +2098,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         }
       message = message.left (ap_pos).trimmed ();
     }
-  if (!nbmApMark.isEmpty ()) extra += nbmApMark + QChar {' '};
+  if (!nbmRowMark.isEmpty ()) extra += nbmRowMark + QChar {' '};
   // IC8TEM-Claude (25/12, voce 787, IC8TEM: «per il DT potremmo non mettere avviso. al massimo possiamo scrivere EME? se il
   // DT è lungo»): Q65 e JT65 con «Decode after EME delay», ritardo della Luna (~2,5 s): «EME». Con gli altri DT niente
   if (nbm::emedt::moonDelay (nbm::emedt::active (mode, m_config->enable_VHF_features (), m_config->decode_at_52s ()), decodedText.dt ())
@@ -2387,7 +2426,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   if ((mode == "FT8" || mode == "FT4") && !nbmHeld)
     {
       auto const raw = decodedText.string ();
-      auto const line = raw.left (raw.indexOf (QChar::Nbsp) < 0 ? raw.size () : raw.indexOf (QChar::Nbsp));
+      auto const line = nbm::dual::withoutSdrMark (raw.left (raw.indexOf (QChar::Nbsp) < 0 ? raw.size () : raw.indexOf (QChar::Nbsp)));
       nbm::N2Verdict n2;
       bool n2On = false;
       {
@@ -2467,6 +2506,12 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       if (nbmHasOther && nbmApMark.isEmpty ())
         {
           auto c = it->at;
+          // voce 771: lo stesso messaggio riletto nel periodo (un altro ping): il segno «[S+R]» gia' messo non si perde
+          static QRegularExpression const bothRe {R"(\[S\+R[^\]]*\])"};
+          auto const both = bothRe.match (c.block ().text ()).captured (0);
+          auto const sameText = decodedText.message0 ().trimmed ();
+          if (!both.isEmpty () && !sameText.isEmpty () && c.block ().text ().contains (sameText))
+            message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ") : QString {QChar::Nbsp} + ' ') + both;
           auto const above = nbmSaveMarks (c.block ().previous ());
           c.movePosition (QTextCursor::StartOfBlock);
           c.movePosition (QTextCursor::EndOfBlock, QTextCursor::KeepAnchor);
@@ -2611,7 +2656,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
             if (nbmJtdxStyle) m_nbmCompact = nbm::jtdxLine::compactHeader (&row);
             return row;
           };
-        insertText (compactRow (prefix + m.captured (2) + ' ' + fox + " RR73" + (nbmApMark.isEmpty () ? QString {} : QString {QChar::Nbsp} + ' ' + nbmApMark)),
+        insertText (compactRow (prefix + m.captured (2) + ' ' + fox + " RR73" + (nbmRowMark.isEmpty () ? QString {} : QString {QChar::Nbsp} + ' ' + nbmRowMark)),
                     bg, fg, decodedText.call (), dxCall);   // voce 646, revisione: la marca su tutti e due i righi
         m_nbmPskUnderline = keepPsk;
         m_nbmStrike = keepStrike;

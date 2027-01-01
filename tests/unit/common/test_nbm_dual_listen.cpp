@@ -96,6 +96,20 @@ private slots:
     QVERIFY (srVerdict (false, false) == Sr::SdrOnly);  // radio ferma (anche al ricontrollo): riga «S»
   }
 
+  // voce 771: il segno «[S]» resta in casa, agli altri programmi va la riga di prima
+  void sdrMarkStaysHome ()
+  {
+    using nbm::dual::withoutSdrMark;
+    auto const msg = QStringLiteral ("K1ABC W9XYZ -10").leftJustified (37);
+    QCOMPARE (withoutSdrMark (msg + ' ' + nbm::dual::sdrMark ()), QStringLiteral ("K1ABC W9XYZ -10"));   // come una riga normale
+    QCOMPARE (withoutSdrMark (msg), msg);
+    QCOMPARE (withoutSdrMark ("K1ABC W9XYZ S"), QStringLiteral ("K1ABC W9XYZ S"));
+    QCOMPARE (withoutSdrMark ({}), QString {});
+    using nbm::dual::shownRows;
+    QCOMPARE (shownRows ("K1ABC RR73; W9XYZ <KH1DX> -10"), (QStringList {"K1ABC <KH1DX> RR73", "W9XYZ <KH1DX> -10"}));
+    QCOMPARE (shownRows ("K1ABC W9XYZ RR73"), QStringList {"K1ABC W9XYZ RR73"});
+  }
+
   void txDumpKeepsOnlyTheSession ()
   {
     QString const dump = QStringLiteral (

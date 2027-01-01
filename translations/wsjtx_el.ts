@@ -20347,8 +20347,12 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Διπλή ακρόαση (S = SDR, R = ραδιόφωνο): γραμμές που ακούστηκαν και από τα δύο (S+R), μόνο από το SDR (σημειωμένες « S») και μόνο από το ραδιόφωνο, σε μπλοκ 15 λεπτών (00, 15, 30, 45), μετρημένες όταν τελειώσει η περίοδος. Το αναλυτικό log έχει μία γραμμή ανά περίοδο και σύνοψη κάθε 15 λεπτά.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Διπλή ακρόαση (S = SDR, R = ραδιόφωνο): γραμμές που ακούστηκαν και από τα δύο (S+R), μόνο από το SDR (σημειωμένες «[S]») και μόνο από το ραδιόφωνο, σε μπλοκ 15 λεπτών (00, 15, 30, 45), μετρημένες όταν τελειώσει η περίοδος. Το αναλυτικό log έχει μία γραμμή ανά περίοδο και σύνοψη κάθε 15 λεπτά.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Σημάδια στη Δραστηριότητα μπάντας: «[S]» = ακούστηκε μόνο από το SDR· γίνεται «[S+R]» αν ο ασύρματος βρει την ίδια γραμμή αργότερα. Μια γραμμή του ασυρμάτου δεν έχει σημάδι όταν τα σημάδια των γραμμών του ασυρμάτου είναι κλειστά, όταν η περίοδος δεν έχει μετρηθεί ακόμη (το «[R]» έρχεται μετά από περίπου τρεις περιόδους), όταν το SDR δεν έλαβε τουλάχιστον το 80% της περιόδου ή όταν η περίοδος παραλείφθηκε επειδή εκπέμπατε.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20592,8 +20596,8 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Με διπλή ακρόαση στην ίδια συχνότητα οι γραμμές SDR πηγαίνουν στη Δραστηριότητα μπάντας, σημειωμένες « S»: δεν υπάρχει δεύτερη οθόνη MS.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Με διπλή ακρόαση στην ίδια συχνότητα οι γραμμές SDR πηγαίνουν στη Δραστηριότητα μπάντας, σημειωμένες «[S]»: δεν υπάρχει δεύτερη οθόνη MS.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

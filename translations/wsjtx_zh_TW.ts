@@ -20226,8 +20226,12 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>雙重接收(S = SDR,R = 電台):兩者都收到的行(S+R)、僅 SDR 收到的行(標記 « S»)與僅電台收到的行,以 15 分鐘為單位(00、15、30、45),在週期結束時統計。詳細日誌每個週期一行,每 15 分鐘一次摘要。</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>雙重接收(S = SDR,R = 電台):兩者都收到的行(S+R)、僅 SDR 收到的行(標記 «[S]»)與僅電台收到的行,以 15 分鐘為單位(00、15、30、45),在週期結束時統計。詳細日誌每個週期一行,每 15 分鐘一次摘要。</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>波段活動中的標記:«[S]» = 僅 SDR 聽到;若電台稍後找到同一行,則變為 «[S+R]»。以下情況電台的行沒有標記:電台行的標記已關閉;該週期尚未統計(«[R]» 約在三個週期後出現);SDR 未收到該週期至少 80% 的訊號;或因您正在發射而跳過了該週期。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20311,8 +20315,8 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>在同一頻率上雙重接收時,SDR 的行會進入波段活動並標記 « S»:沒有第二個 MS 顯示。</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>在同一頻率上雙重接收時,SDR 的行會進入波段活動並標記 «[S]»:沒有第二個 MS 顯示。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

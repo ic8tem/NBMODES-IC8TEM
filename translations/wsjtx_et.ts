@@ -19593,8 +19593,12 @@ Vaba split: raadiole ei saadeta Tx sagedust, häälesta see käsitsi (raadio ska
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Topeltkuulamine (S = SDR, R = raadio): read, mida kuulsid mõlemad (S+R), ainult SDR (märgitud « S») ja ainult raadio, 15-minutiliste plokkidena (00, 15, 30, 45), loendatud perioodi lõppedes. Detailses logis on üks rida perioodi kohta ja kokkuvõte iga 15 minuti järel.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Topeltkuulamine (S = SDR, R = raadio): read, mida kuulsid mõlemad (S+R), ainult SDR (märgitud «[S]») ja ainult raadio, 15-minutiliste plokkidena (00, 15, 30, 45), loendatud perioodi lõppedes. Detailses logis on üks rida perioodi kohta ja kokkuvõte iga 15 minuti järel.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Märgid sagedusala tegevuses: «[S]» = kuulis ainult SDR; sellest saab «[S+R]», kui raadio leiab sama rea hiljem. Raadio real pole märki, kui raadio ridade märgid on välja lülitatud, kui periood pole veel arvestatud («[R]» tuleb umbes kolme perioodi pärast), kui SDR ei võtnud vastu vähemalt 80% sellest perioodist või kui periood jäeti vahele, sest olid saates.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -19678,8 +19682,8 @@ Vaba split: raadiole ei saadeta Tx sagedust, häälesta see käsitsi (raadio ska
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Topeltkuulamisel samal sagedusel lähevad SDR-i read Sagedusala tegevusse, märgitud « S»: teist MS kuva pole.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Topeltkuulamisel samal sagedusel lähevad SDR-i read Sagedusala tegevusse, märgitud «[S]»: teist MS kuva pole.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

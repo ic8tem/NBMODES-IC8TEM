@@ -20349,8 +20349,12 @@ Stațiile care te cheamă, DX-ul curent, coada de vânătoare, apelul automat al
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Ascultare dublă (S = SDR, R = radio): linii auzite de ambele (S+R), doar de SDR (marcate « S») și doar de radio, în blocuri de 15 minute (00, 15, 30, 45), numărate după încheierea perioadei. Jurnalul detaliat are o linie pe perioadă și un rezumat la fiecare 15 minute.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Ascultare dublă (S = SDR, R = radio): linii auzite de ambele (S+R), doar de SDR (marcate «[S]») și doar de radio, în blocuri de 15 minute (00, 15, 30, 45), numărate după încheierea perioadei. Jurnalul detaliat are o linie pe perioadă și un rezumat la fiecare 15 minute.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Semne în Activitatea benzii: «[S]» = auzit doar de SDR; devine «[S+R]» dacă stația găsește același rând mai târziu. Un rând al stației nu are semn când semnele rândurilor stației sunt oprite, când perioada nu a fost încă numărată («[R]» apare după aproximativ trei perioade), când SDR-ul nu a recepționat cel puțin 80% din acea perioadă sau când perioada a fost sărită deoarece emiteați.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20594,8 +20598,8 @@ Până revine fișierul, decodarea nu pornește.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>Cu ascultarea dublă pe aceeași frecvență liniile SDR merg în Activitate pe bandă, marcate « S»: nu există un al doilea afișaj MS.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>Cu ascultarea dublă pe aceeași frecvență liniile SDR merg în Activitate pe bandă, marcate «[S]»: nu există un al doilea afișaj MS.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

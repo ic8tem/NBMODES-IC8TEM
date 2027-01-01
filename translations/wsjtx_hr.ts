@@ -19595,8 +19595,12 @@ Slobodni split: uređaju se ne šalje TX frekvencija, ugodite ga ručno (skala u
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
-        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
-        <translation>Dvostruko slušanje (S = SDR, R = radio): redci koje čuju oba (S+R), samo SDR (označeni „ S”) i samo radio, u blokovima od 15 minuta (00, 15, 30, 45), broje se kad razdoblje završi. Detaljni dnevnik ima jedan redak po razdoblju i sažetak svakih 15 minuta.</translation>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked «[S]») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Dvostruko slušanje (S = SDR, R = radio): redci koje čuju oba (S+R), samo SDR (označeni „[S]”) i samo radio, u blokovima od 15 minuta (00, 15, 30, 45), broje se kad razdoblje završi. Detaljni dnevnik ima jedan redak po razdoblju i sažetak svakih 15 minuta.</translation>
+    </message>
+    <message>
+        <source>Marks in Band Activity: «[S]» = heard only by the SDR; it becomes «[S+R]» if the radio finds the same line later. A radio line has no mark when the marks of the radio lines are off, when the period is not counted yet («[R]» comes after about three periods), when the SDR did not receive at least 80% of that period, or when the period was skipped because you were transmitting.</source>
+        <translation>Oznake u Aktivnosti na opsegu: „[S]” = čuo samo SDR; postaje „[S+R]” ako radio kasnije pronađe isti redak. Redak radija nema oznaku kada su oznake redaka radija isključene, kada razdoblje još nije ubrojeno („[R]” dolazi nakon otprilike tri razdoblja), kada SDR nije primio barem 80 % tog razdoblja ili kada je razdoblje preskočeno jer ste odašiljali.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -19680,8 +19684,8 @@ Slobodni split: uređaju se ne šalje TX frekvencija, ugodite ga ručno (skala u
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
-        <translation>S dvostrukim slušanjem na istoj frekvenciji SDR retci idu u Aktivnost na opsegu, označeni „ S”: nema drugog MS prikaza.</translation>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked «[S]»: there is no second MS display.</source>
+        <translation>S dvostrukim slušanjem na istoj frekvenciji SDR retci idu u Aktivnost na opsegu, označeni „[S]”: nema drugog MS prikaza.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
