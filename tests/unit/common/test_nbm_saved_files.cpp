@@ -125,6 +125,49 @@ private:
       QCOMPARE (settings.value (QStringLiteral ("NBM/WavKeepDays"), 7).toInt (), 0);
     }
   }
+
+  // voce 932: chi ha gia' piu' di 5 GB si avvisa 3 giorni prima della prima cancellazione
+  Q_SLOT void capWarnsBeforeTheFirstDeletion ()
+  {
+    using namespace nbm::savedfiles;
+    QDate const today {2027, 1, 1};
+    QVERIFY (!capMayDelete ({}, today));                              // mai avvisato: mai
+    auto const from = capStart ({}, today);
+    QCOMPARE (from, today.addDays (3));
+    QVERIFY (!capMayDelete (from, today) && !capMayDelete (from, today.addDays (2)));
+    QCOMPARE (capStart (from, today.addDays (1)), from);              // la data promessa non si sposta
+    QVERIFY (capMayDelete (from, today.addDays (3)) && capMayDelete (from, today.addDays (60)));
+    QCOMPARE (capStart (QDate {2099, 1, 1}, today), today.addDays (3));   // promessa fatta con l'orologio sbagliato
+    // orologio tornato al 2010, poi corretto: la promessa di allora non vale
+    QVERIFY (!capDayOk (QDate {2010, 1, 1}) && !capDayOk ({}) && capDayOk (today));
+    QVERIFY (!capMayDelete (QDate {2010, 1, 4}, today));
+    QCOMPARE (capStart (QDate {2010, 1, 4}, today), today.addDays (3));
+    QTemporaryDir dir;
+    QSettings s {dir.filePath ("prova.ini"), QSettings::IniFormat};
+    qint64 const gb = qint64 {1024} * 1024 * 1024;
+    QCOMPARE (capBytes (s), 5 * gb);                                  // di serie
+    s.setValue ("NBM/WavCapGB", 0);
+    QCOMPARE (capBytes (s), qint64 (0));
+    s.setValue ("NBM/WavCapGB", -4);
+    QCOMPARE (capBytes (s), qint64 (0));
+    s.setValue ("NBM/WavCapGB", 100);
+    QCOMPARE (capBytes (s), 100 * gb);
+  }
+
+  Q_SLOT void overSpaceTakesTheOldest ()
+  {
+    using namespace nbm::savedfiles;
+    QDateTime const now {QDate {2027, 1, 1}, QTime {12, 0}};
+    QVector<SavedWav> const files {{"c.wav", now.addSecs (-7200), 10}, {"a.wav", now.addDays (-9), 10}, {"b.wav", now.addDays (-1), 10},
+                                   {"adesso.wav", now.addSecs (-60), 10}, {"futuro.wav", now.addDays (2), 10}};
+    QCOMPARE (overSpace (files, 50, now), QVector<int> {});           // giusto al tetto
+    QCOMPARE (overSpace (files, 49, now), QVector<int> {1});
+    QCOMPARE (overSpace (files, 30, now), (QVector<int> {1, 2}));
+    QCOMPARE (overSpace (files, 30, now, "A.WAV"), (QVector<int> {2, 0}));   // quello in uso resta
+    QCOMPARE (overSpace (files, 1, now), (QVector<int> {1, 2, 0}));   // mai l'ultima ora, mai una data futura
+    QCOMPARE (overSpace (files, 0, now), QVector<int> {});            // nessun limite
+    QCOMPARE (overSpace (files, 1, QDateTime {}), QVector<int> {});
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmSavedFiles)

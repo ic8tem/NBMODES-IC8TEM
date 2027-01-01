@@ -23164,6 +23164,46 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>1 day</source>
         <translation>1 dan</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekoder je zaustavljen: nema dekodiranja ni odašiljanja dok se ponovno ne pokrene. Dnevnik i radio rade dalje.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC na granici</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Dekodiranje %1 i dalje kasni čak i s dekoderom na minimumu (%2 s od raspoloživih %3 s): vaši odgovori mogu krenuti kasno.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Isprobajte lagani FT8 dekoder i zatvorite programe koji vam ne trebaju.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Zatvorite programe koji vam ne trebaju.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Najveći prostor za spremljene WAV datoteke</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Bez ograničenja</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Spremljene WAV datoteke</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Spremljene WAV datoteke zauzimaju %1 GB. Od %2 NBMODES će brisati najstarije kako bi ostao unutar %3 GB. Da ih sve zadržite: ☰ › Datoteka › Spremanje › Najveći prostor za spremljene WAV datoteke › Bez ograničenja.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30201,6 +30241,16 @@ Oštećena datoteka sačuvana je kao:
     <message>
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Naziv ne smije sadržavati \ / , : * ? &quot; &lt; &gt; | niti završavati točkom.</translation>
+    </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Ni posljednja dobra kopija nije se mogla upotrijebiti: NBMODES je sam vratio postavke od %1. Provjerite postavke radija i zvuka; promjene napravljene nakon toga nedostaju.
+
+Oštećena datoteka sačuvana je kao:
+%2</translation>
     </message>
 </context>
 <context>
@@ -39210,8 +39260,8 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <translation>Pri pokretanju briše SVE datoteke starije od 30 dana u mapi za spremanje, ne samo snimke.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Nakon koliko dana se spremljene WAV datoteke brišu. Zauvijek ih čuva, osim ako je označena stavka 30 dana.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Nakon koliko dana se brišu spremljene WAV datoteke. Uz «zauvijek» brišu ih samo najveći prostor i stavka od 30 dana.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -40896,6 +40946,10 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Upisuje američku državu u QSO-e koji je nemaju, prema lokatoru i CALL3. Najprije pita.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Kad spremljene WAV datoteke zauzmu više od ovoga, brišu se najstarije. Datoteke s vašim imenima nikad se ne diraju.</translation>
     </message>
 </context>
 <context>

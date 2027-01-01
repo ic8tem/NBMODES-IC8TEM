@@ -23029,6 +23029,46 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>1 วัน</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>ตัวถอดรหัสหยุดทำงาน: จะไม่มีการถอดรหัสและไม่มีการส่งจนกว่าจะเริ่มทำงานอีกครั้ง บันทึกและวิทยุยังทำงานต่อไป</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC ถึงขีดจำกัดแล้ว</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>การถอดรหัส %1 ยังล่าช้าแม้ตัวถอดรหัสจะอยู่ที่ระดับต่ำสุด (%2 วินาที จากที่มี %3 วินาที): คำตอบของคุณอาจส่งออกช้า</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>ลองใช้ตัวถอดรหัส FT8 แบบเบา และปิดโปรแกรมที่ไม่จำเป็น</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>ปิดโปรแกรมที่ไม่จำเป็น</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>พื้นที่สูงสุดสำหรับไฟล์ WAV ที่บันทึกไว้</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>ไม่จำกัด</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>ไฟล์ WAV ที่บันทึกไว้</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>ไฟล์ WAV ที่บันทึกไว้ใช้พื้นที่ %1 GB ตั้งแต่ %2 NBMODES จะลบไฟล์เก่าที่สุดเพื่อให้อยู่ภายใน %3 GB หากต้องการเก็บไว้ทั้งหมด: ☰ › ไฟล์ › บันทึก › พื้นที่สูงสุดสำหรับไฟล์ WAV ที่บันทึกไว้ › ไม่จำกัด</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29829,6 +29869,16 @@ The damaged file is kept as:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>ชื่อห้ามมี \ / , : * ? &quot; &lt; &gt; | หรือลงท้ายด้วยจุด</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>สำเนาที่ดีล่าสุดก็ใช้ไม่ได้เช่นกัน: NBMODES ได้นำการตั้งค่าของวันที่ %1 กลับมาใช้เอง โปรดตรวจสอบการตั้งค่าวิทยุและเสียง การเปลี่ยนแปลงที่ทำหลังจากนั้นหายไป
+
+ไฟล์ที่เสียเก็บไว้เป็น:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -35811,8 +35861,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>ตอนเริ่มจะลบไฟล์ทั้งหมดที่เก่ากว่า 30 วันในโฟลเดอร์บันทึก ไม่เฉพาะการบันทึกเสียง</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>ลบไฟล์ WAV ที่บันทึกหลังกี่วัน ตลอดไป = เก็บไว้ เว้นแต่ติ๊กข้อ 30 วัน</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>ลบไฟล์ WAV ที่บันทึกไว้หลังจากกี่วัน หากเลือก «ตลอดไป» จะมีเพียงพื้นที่สูงสุดและตัวเลือก 30 วันที่ลบไฟล์</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37414,6 +37464,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>เขียนรัฐของสหรัฐฯ ใน QSO ที่ยังไม่มี จากโลเคเตอร์และ CALL3 โดยถามก่อน</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>เมื่อไฟล์ WAV ที่บันทึกไว้ใช้พื้นที่มากกว่านี้ ไฟล์เก่าที่สุดจะถูกลบ ไฟล์ที่คุณตั้งชื่อเองจะไม่ถูกแตะต้อง</translation>
     </message>
 </context>
 <context>

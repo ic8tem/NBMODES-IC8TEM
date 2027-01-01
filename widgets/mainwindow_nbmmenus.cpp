@@ -243,7 +243,7 @@ void MainWindow::nbmMenuTree ()
   auto * saveEvents = newSub (ui->menuSave, "nbmMenuEventLog", tr ("Event log"));
   place (saveEvents, {ui->actionDefault_event_logging, ui->actionDiagnostic_mode, ui->actionDisable_event_logging});
   place (ui->menuSave, {ui->actionNone, ui->actionSave_decoded, ui->actionSave_all, ui->actionRemove_after_30days,
-                        sub ("nbmMenuKeepWav"), ui->actionDelete_all_wav_files_in_SaveDir, SEP,
+                        sub ("nbmMenuKeepWav"), sub ("nbmMenuWavCap"), ui->actionDelete_all_wav_files_in_SaveDir, SEP,
                         saveAllTxt->menuAction (), saveEvents->menuAction ()});
   auto * fileLog = newSub (ui->menuFile, "nbmMenuLog", tr ("Log"));
   // voce 99: la finestra Log (come MSHV-IC8TEM) in cima a File › Log, non lasciata in fondo a File

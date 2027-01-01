@@ -22444,6 +22444,46 @@ Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ o
         <source>1 day</source>
         <translation>1 dan</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekoder je ustavljen: dokler se znova ne zažene, ni dekodiranja ne oddajanja. Dnevnik in radio delujeta naprej.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>Računalnik je na meji</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Dekodiranje %1 še vedno zamuja, tudi ko je dekoder na minimumu (%2 s od razpoložljivih %3 s): vaši odgovori lahko odidejo prepozno.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Preizkusite lahki dekoder FT8 in zaprite programe, ki jih ne potrebujete.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Zaprite programe, ki jih ne potrebujete.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Največji prostor za shranjene datoteke WAV</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Brez omejitve</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Shranjene datoteke WAV</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Shranjene datoteke WAV zasedajo %1 GB. Od %2 bo NBMODES brisal najstarejše, da ostane znotraj %3 GB. Če želite obdržati vse: ☰ › Datoteka › Shrani › Največji prostor za shranjene datoteke WAV › Brez omejitve.</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -29399,6 +29439,16 @@ Poškodovana datoteka je shranjena kot:
     <message>
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Ime ne sme vsebovati \ / , : * ? &quot; &lt; &gt; | in se ne sme končati s piko.</translation>
+    </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Tudi zadnje dobre kopije ni bilo mogoče uporabiti: NBMODES je sam vrnil nastavitve z dne %1. Preverite nastavitve radia in zvoka; poznejše spremembe manjkajo.
+
+Poškodovana datoteka je shranjena kot:
+%2</translation>
     </message>
 </context>
 <context>
@@ -39222,8 +39272,8 @@ NBMODES se zdaj zapre: znova ga odprite in vse bo tam.</translation>
         <translation>Ob zagonu izbriše VSE datoteke, starejše od 30 dni, v mapi za shranjevanje, ne samo posnetkov.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Po koliko dneh se shranjene datoteke WAV izbrišejo. »Za vedno« jih ohrani, razen če je označen vnos 30 dni.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Po koliko dneh se izbrišejo shranjene datoteke WAV. Pri izbiri «za vedno» jih brišeta le največji prostor in možnost 30 dni.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -40905,6 +40955,10 @@ NBMODES se zdaj zapre: znova ga odprite in vse bo tam.</translation>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Zapiše zvezno državo ZDA v QSO, ki je nimajo, iz lokatorja in CALL3. Najprej vpraša.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Ko shranjene datoteke WAV zasedejo več prostora, se izbrišejo najstarejše. Datotek z vašimi imeni se program nikoli ne dotakne.</translation>
     </message>
 </context>
 <context>

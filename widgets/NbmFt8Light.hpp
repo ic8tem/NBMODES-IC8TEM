@@ -39,6 +39,12 @@ namespace nbm
       return Kind::Other;
     }
 
+    // voce 931: si propone il leggero solo a chi ha scelto un decoder piu' pesante (non a chi e' gia' a 1 ciclo)
+    inline bool lightWouldHelp (Decoder const& d)
+    {
+      return !d.multithread || d.cycles > 1 || d.sensitivity > 2;
+    }
+
     inline bool alreadyChosen (Decoder const& d)
     {
       return kindOf (d) != Kind::Full || d.threads != 0 || d.thinning != 0 || d.swlCycles != 0;

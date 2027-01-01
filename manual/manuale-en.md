@@ -3105,6 +3105,8 @@ In the status bar:
 - «Headroom available (decode 1.8 s): decoder raised to …»;
 - «Decoder back to your settings (last decode … s)».
 
+From 1.19.0, if in FT8 or FT4 the decoder is already at its minimum and is still late (4 times in the last 6), the red box **PC at its limit** says so once per session. In FT8 you can open **Light or full FT8 decoder…** from there; in any case close the programs you do not need.
+
 In the log the **NBM decode load level** lines tell the step (0 = your settings).
 
 **Example.** IK0NHT uses a laptop with Windows 7, 4 GB and two cores. On 40 m in the evening, with the band full, the status bar shows «PC at its limit… candidates 60%». He does not have to do anything: after a few quieter periods «Decoder back to your settings» appears.
@@ -6445,13 +6447,14 @@ Since 1.11.0 NBMODES notices many faults and puts them right by itself, without 
 ### Decoder, files and windows
 
 - **The decoder closes** (item 496): it restarts by itself.
+- **The decoder does not restart** (item 929, from 1.19.0): NBMODES tries again after 5, 15 and 60 seconds, on Windows too. If that is not enough it stays open: log and radio work, but it does not decode and does not transmit. Press **Retry** in the window or in the red box. Once the decoder is running again, you turn **Enable Tx** on yourself.
 - **Decoder left running** (item 549, after 1.12.0): if NBMODES closes suddenly, on macOS and Linux too the decoder ends by itself within a few seconds. If one is still there at the next start, NBMODES starts anyway and does not close anyone else's programs (WSJT-X, JTDX, another NBMODES).
 - **ADIF log locked** (item 496): NBMODES writes to a spare file and tries again.
 - **Windows off screen** (item 496): they come back onto the screen.
 - **Antivirus** (item 496). If the antivirus quarantines the decoder or one of its DLLs, NBMODES does not close: a warning says which file is missing, how to restore it (or reinstall) and there is **Retry**. While the file is missing, a fixed red text reminds you and clicking it opens the warning again. On Mac and Linux the warning tells you to install NBMODES again.
 - **Fault messages and transmission** (item 651, after 1.12.0). If the decoder is missing or cannot start, if the transmit sound card fails, or if the radio fails while Settings is open, NBMODES stops transmission, Tune, Multi Answer, Hunt and call lock before opening the message. While the message is open nothing turns them on again, not even JTAlert or the footswitch. If the message ends with «NBMODES will now close.», NBMODES closes after OK. If the radio fails while Settings is closed no message opens: there is the red box and NBMODES reconnects by itself.
 - **Who turns transmission on again after a fault** (item 651, after 1.12.0). If transmission was on and a fault (sound card, radio, no receive audio, window not responding) or standby turned it off, you turn **Enable Tx** on again yourself. Until then the Wait features, Hound mode and call lock do not answer by themselves, and a reply from JTAlert or GridTracker selects the callsign without transmitting. The red **Transmission stopped** box says so: «TX stays off until you press Enable Tx: a fault or standby had stopped it». If you arm call lock or **DX Call** (Wait & Call) after the fault, NBMODES answers by itself again as always.
-- **Safety copy of the .ini** (item 499): NBMODES keeps a copy of the last healthy settings file (`.ini.lastgood`). If at start the file is empty, cut or damaged, it puts the copy back, keeps the damaged one with a name ending in `.rovinato-<date>` and warns you.
+- **Safety copy of the .ini** (item 499): NBMODES keeps a copy of the last healthy settings file (`.ini.lastgood`). If at start the file is empty, cut or damaged, it puts the copy back, keeps the damaged one with a name ending in `.rovinato-<date>` and warns you. From 1.19.0, if the copy is damaged too, it puts back the settings of the latest day with a good copy (item 930) and tells you which day they are from. Check radio and audio: what you changed later is missing.
 - **Last 10 minutes of audio** (from 1.19.0, off by default): with **☰ › File › Keep the last 10 minutes of audio** NBMODES keeps the audio just received on disk, about 15 MB. **Decode the last 10 minutes again** reads it again in the waterfall and the decoder, for example after changing the decoding options: it turns TX off and goes back to listening at the end. Nothing is received while it reads. **Folder of the last 10 minutes** is for listening to them again. Changing band or mode starts afresh.
 - **Settings of the past days** (item 739, from 1.14): NBMODES keeps a copy of the settings for each of the last 7 days you used it. With **☰ › File › Settings of the past days…** choose the day and press **Go back to this day…**: NBMODES closes, and when you open it again you find the radio, audio, profiles and options of that day. The log and ALL.TXT are not touched. The settings you had before stay in the same list, so you can go back to those too.
 - **Full copy in one file** (item 798, from 1.17), to change PC: **☰ › File › Full copy in one file…** puts settings, log and lists in a `.zip` file. On the other PC install NBMODES and choose **Put back a full copy…**: the program closes, and when you open it again you find everything. The QSOs that were only on that PC stay in the log, and the files of before go into a folder `prima-della-copia-<date>`. Before transmitting check radio, ports and sound card. Passwords, keys and tokens are not in the copy: enter them again. The file holds personal data (callsign, locator, contacts, log): do not share it. ALL.TXT and the WAV files are not there.
@@ -6561,18 +6564,24 @@ to one source only.
 ## Saved files and folder cleaning
 
 NBMODES can save the audio of the periods (**☰ › File › Save**) and, so as not to fill the disk, delete the old files.
-The two cleanings are:
+The cleanings are:
 
 - **☰ › File › Save › Keep saved WAV files** › 1, 3, 7, 14, 30 days or Forever (**7 days** by default, chosen at the first
   start together with «Save all»);
+- **☰ › File › Save › Maximum space for saved WAV files** › No limit, 1, 2, 5, 10, 20, 50 or 100 GB (from 1.19.0, **5 GB** by
+  default): beyond that space the oldest ones are deleted, even if you chose «Forever»;
 - **☰ › File › Save › Remove saved files after 30 days** (off by default).
 
+**If you already have more than 5 GB**, the first time NBMODES deletes nothing: the red box **Saved WAV files** says how much
+they take and from which day it starts, three days later. To keep them all choose **No limit**. If you change the limit or
+the folder of the saved files, the warning and the three days start again. The WAV files of the last hour and the read-only ones are not touched.
+
 **Since 1.11.0 they delete only the files that the program itself saved**, recognised by their name: `yymmdd_hhmmss.wav`,
-`yymmdd_hhmm.wav` and `yymmdd_hhmm.c2`, `yymmdd_hhmmss_S.wav` (dual listening) and, only for the first one, the pieces of
+`yymmdd_hhmm.wav` and `yymmdd_hhmm.c2`, `yymmdd_hhmmss_S.wav` (dual listening) and, for the days and for the maximum space, the pieces of
 the MSK144 pings (`yymmdd_hhmmss_ss.ss.wav`). Every other file in the folder stays where it is. Before, «Remove saved
 files after 30 days» deleted **all** the old files in the folder, even the ones you had put there.
 
-The check starts one minute after start-up and then every 6 hours; the detailed log says how many files it deleted and
+The check starts one minute after start-up and then every hour (every 6 hours before 1.19.0); the detailed log says how many files it deleted and
 how many it left.
 
 > **Tip:** do not keep your own recordings in the folder of the saved files. They are safe now, but a separate folder is

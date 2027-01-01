@@ -23538,6 +23538,46 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>1 day</source>
         <translation>1 dia</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>El descodificador està aturat: sense descodificació ni transmissió fins que torni a arrencar. El registre i la ràdio continuen funcionant.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC al límit</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>La descodificació %1 encara arriba tard fins i tot amb el descodificador al mínim (%2 s de %3 s disponibles): les teves respostes poden sortir tard.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Prova el descodificador FT8 lleuger i tanca els programes que no necessites.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Tanca els programes que no necessites.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Espai màxim per als WAV desats</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Sense límit</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Fitxers WAV desats</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Els WAV desats ocupen %1 GB. A partir del %2 NBMODES esborrarà els més antics per no passar de %3 GB. Per conservar-los tots: ☰ › Fitxer › Guardar › Espai màxim per als WAV desats › Sense límit.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30627,6 +30667,16 @@ El fitxer malmès es conserva com a:
     <message>
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>El nom no pot contenir \ / , : * ? &quot; &lt; &gt; | ni acabar amb un punt.</translation>
+    </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>L&apos;última còpia bona tampoc no es podia fer servir: NBMODES ha tornat a posar tot sol la configuració del %1. Comprova els ajustos de la ràdio i de l&apos;àudio; hi falten els canvis fets des de llavors.
+
+El fitxer malmès es conserva com a:
+%2</translation>
     </message>
 </context>
 <context>
@@ -39631,8 +39681,8 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
         <translation>En iniciar esborra TOTS els fitxers de més de 30 dies de la carpeta de desament, no només els enregistraments.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Després de quants dies s'esborren els fitxers WAV desats. Sempre els conserva, tret que l'opció de 30 dies estigui marcada.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Al cap de quants dies s&apos;esborren els WAV desats. Amb «per sempre» només els esborren l&apos;espai màxim i l&apos;opció dels 30 dies.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -41317,6 +41367,10 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Escriu l&apos;estat dels EUA als QSO que no el tenen, a partir del locator i de CALL3. Primer ho demana.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Quan els WAV desats ocupen més que això, s&apos;esborren els més antics. Els fitxers amb noms teus no es toquen mai.</translation>
     </message>
 </context>
 <context>

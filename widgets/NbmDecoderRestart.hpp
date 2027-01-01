@@ -82,7 +82,7 @@ namespace nbm
 
     // revisione: il decoder nuovo che non riesce a partire (esce o non risponde durante l'avvio) dopo un'uscita da solo.
     // Prima era la chiusura di NBMODES col messaggio sull'avvio; ora altri tentativi dopo 5, 15 e 60 s. Restituisce
-    // l'attesa prima del tentativo n (1, 2, 3); 0 = basta tentativi, si torna al messaggio e alla chiusura di prima
+    // l'attesa prima del tentativo n (1, 2, 3); 0 = basta tentativi: NBMODES resta aperto, TX ferma e «Riprova» (voce 929)
     static constexpr int kStartRetries = 3;
     inline int startRetryDelayMs (int attempt)
     {
@@ -100,37 +100,30 @@ namespace nbm
     // bloccato (10 s senza progressi in FT8, 6 s in FT4) si riavvia da solo; se il sostituto non finiva l'avvio in 30 s
     // NBMODES si chiudeva col messaggio sull'avvio. Ora fuori da Windows ogni riavvio automatico arma le stesse
     // riprove (5, 15, 60 s). Il contatore si azzera solo al primo riavvio: le riprove passano di nuovo da qui e non
-    // devono ripartire da capo (revisione avversaria). Su Windows come prima.
-    inline constexpr bool retriesOnAutomaticRestart ()
-    {
-#ifdef _WIN32
-      return false;
-#else
-      return true;
-#endif
-    }
+    // devono ripartire da capo (revisione avversaria).
+    // IC8TEM-Claude (1/1/2027, voce 929, IC8TEM: «riprove a 5, 15 e 60 s come su Mac e Linux»): anche su Windows
     inline void armOnAutomaticRestart (bool& pending, int& retries)
     {
-      if (!retriesOnAutomaticRestart () || pending) return;
+      if (pending) return;
       pending = true;
       retries = 0;
     }
 
     // IC8TEM-Claude (22/12, voce 551, seconda revisione): attesa del decoder nuovo, dopo tanti avvii di fila scaduti.
     // Con lo stesso limite ogni volta (30 s), un Mac dove l'avvio ne chiede 35 falliva anche le tre riprove, e NBMODES
-    // si chiudeva lo stesso. Fuori da Windows raddoppia: 30, 60, 120 s. Da capo quando il decoder e' pronto
+    // si chiudeva lo stesso. Raddoppia: 30, 60, 120 s (voce 929: anche su Windows). Da capo quando il decoder e' pronto
     inline int startLimitMs (int baseMs, int timeouts)
     {
-      if (!retriesOnAutomaticRestart () || timeouts <= 0) return baseMs;
+      if (timeouts <= 0) return baseMs;
       return timeouts == 1 ? 2 * baseMs : 4 * baseMs;
     }
 
     // Avvio rifiutato dal sistema durante un riavvio automatico, con l'eseguibile al suo posto: con troppi processi o
-    // senza memoria (fork non riuscita) Mac e Linux danno lo stesso errore di un file bloccato dall'antivirus. Prima le
-    // riprove, poi il popup del file mancante. Al primo avvio, su Windows o se il file manca davvero: subito il popup
+    // senza memoria il sistema da' lo stesso errore di un file bloccato dall'antivirus. Prima le riprove, poi il popup del
+    // file mancante. Al primo avvio o se il file manca davvero: subito il popup
     inline bool retryBeforeMissingPopup (bool automaticRestart, bool startError, bool exeExists)
     {
-      return retriesOnAutomaticRestart () && automaticRestart && startError && exeExists;
+      return automaticRestart && startError && exeExists;
     }
   }
 }

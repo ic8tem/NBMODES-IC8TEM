@@ -307,8 +307,27 @@ private Q_SLOTS:
     auto const messages = source ("widgets/mainwindow_show_messages.cpp");
     for (auto name : {"bool MainWindow::subProcessFailed (QString", "void MainWindow::subProcessError (QString"})
       QVERIFY2 (body (messages, name).contains ("tr (\"NBMODES will now close.\")"), name);
-    int const stop = text.indexOf ("The decoder subprocess could not be stopped.");
-    QVERIFY (stop > 0 && text.mid (stop, 200).contains ("tr (\"NBMODES will now close.\")"));
+  }
+
+  // IC8TEM-Claude (1/1/2027, voce 929): decoder che non riparte dopo le riprove: NBMODES resta aperto, con la TX ferma
+  void decoderFermoNbmodesAperto ()
+  {
+    auto const v496 = source ("widgets/mainwindow_v496.cpp");
+    auto const failed = body (v496, "bool MainWindow::nbmDecoderReplacementFailed");
+    for (auto part : {"Kind::StopFailed == failure.kind", "Kind::StateUnavailable == failure.kind", "nbmDecoderStaysDown (failure, !popup);"})
+      QVERIFY2 (failed.contains (part), part);
+    auto const down = body (v496, "void MainWindow::nbmDecoderStaysDown");
+    QVERIFY (down.contains ("nbmMessageStopTx (") && down.contains ("m_nbmDecoderDown = true;"));
+    QVERIFY (!down.contains ("close ()") && !down.contains ("m_valid"));
+    // niente finestra che blocca log e radio
+    auto const box = body (v496, "void MainWindow::nbmDecoderDownBox");
+    QVERIFY (box.contains ("Qt::NonModal") && !box.contains ("exec ()") && box.contains ("nbmDecoderRetry ()"));
+    // la TX resta ferma da ogni strada finche' il decoder non e' pronto
+    QVERIFY (body (v496, "bool MainWindow::nbmTxHeldByMessage").contains ("m_nbmDecoderDown"));
+    QCOMPARE (v496.count ("m_nbmDecoderDown = false;"), 1);
+    QVERIFY (body (v496, "void MainWindow::nbmV496Setup").contains ("m_nbmDecoderDown = false;"));
+    // «Riprova» anche nel riquadro rosso, che in questo caso non si chiude
+    QVERIFY (source ("widgets/mainwindow_nbmlayout.cpp").contains ("nbmDecoderRetryOffered ()) html += link (\"decoderretry\""));
   }
 
   // voce 651: i testi della finestra d'avvio dicono il nome di questo programma

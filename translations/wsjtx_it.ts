@@ -24711,6 +24711,46 @@ Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elen
         <source>1 day</source>
         <translation>1 giorno</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Il decoder è fermo: niente decodifica e niente trasmissione finché non riparte. Log e radio continuano a funzionare.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC al limite</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>La decodifica %1 arriva ancora in ritardo anche col decoder al minimo (%2 s su %3 s utili): le tue risposte possono partire tardi.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Prova il decoder FT8 leggero e chiudi i programmi che non ti servono.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Chiudi i programmi che non ti servono.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Spazio massimo per i WAV salvati</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Nessun limite</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>WAV salvati</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>I WAV salvati occupano %1 GB. Dal %2 NBMODES cancellerà i più vecchi per restare entro %3 GB. Per tenerli tutti: ☰ › File › Salva › Spazio massimo per i WAV salvati › Nessun limite.</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -32141,6 +32181,16 @@ The damaged file is kept as:
 
 Il file rovinato è conservato come:
 %1</translation>
+    </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Non si poteva usare nemmeno l&apos;ultima copia buona: NBMODES ha rimesso da solo le impostazioni del %1. Controlla le impostazioni della radio e dell&apos;audio: le modifiche fatte da allora mancano.
+
+Il file rovinato è conservato come:
+%2</translation>
     </message>
 </context>
 <context>
@@ -42186,8 +42236,8 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
         <translation>All&apos;avvio cancella TUTTI i file più vecchi di 30 giorni nella cartella di salvataggio, non solo gli audio.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Dopo quanti giorni cancellare i WAV salvati. «Per sempre» li tiene, salvo la voce dei 30 giorni.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Dopo quanti giorni cancellare i WAV salvati. Con «Per sempre» li cancellano solo lo spazio massimo e la voce dei 30 giorni.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -43873,6 +43923,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
     <message>
         <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
         <translation>Ctrl e rotella del mouse sulle decodifiche ingrandiscono o rimpiccioliscono il testo; questa voce riporta la grandezza scelta nelle Impostazioni.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Quando i WAV salvati occupano più di così, si cancellano i più vecchi. I file con nomi tuoi non si toccano mai.</translation>
     </message>
 </context>
 <context>

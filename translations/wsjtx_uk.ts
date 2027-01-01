@@ -23109,6 +23109,46 @@ Until the file is back, decoding does not start.</source>
         <source>1 day</source>
         <translation>1 день</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Декодер зупинено: ні декодування, ні передачі, доки він не запуститься знову. Журнал і радіо працюють далі.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>ПК на межі</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Декодування %1 запізнюється, навіть коли декодер на мінімумі (%2 с із доступних %3 с): ваші відповіді можуть виходити із запізненням.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Спробуйте полегшений декодер FT8 і закрийте непотрібні програми.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Закрийте непотрібні програми.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Максимальне місце для збережених WAV</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Без обмеження</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 ГБ</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Збережені файли WAV</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Збережені файли WAV займають %1 ГБ. З %2 NBMODES видалятиме найстаріші, щоб вкластися у %3 ГБ. Щоб зберегти всі: ☰ › Файл › Зберегти › Максимальне місце для збережених WAV › Без обмеження.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30080,6 +30120,16 @@ The damaged file is kept as:
     <message>
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Назва не може містити \ / , : * ? &quot; &lt; &gt; | або закінчуватися крапкою.</translation>
+    </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Останню справну копію теж не вдалося використати: NBMODES сам повернув налаштування від %1. Перевірте налаштування радіо та звуку; пізніших змін немає.
+
+Пошкоджений файл збережено як:
+%2</translation>
     </message>
 </context>
 <context>
@@ -39088,8 +39138,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>Під час запуску видаляє ВСІ файли, старші за 30 днів, у теці збереження, а не лише записи.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Через скільки днів видаляються збережені файли WAV. «Назавжди» зберігає їх, якщо не позначено пункт 30 днів.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Через скільки днів видаляються збережені файли WAV. За вибору «назавжди» їх видаляють лише максимальне місце та пункт 30 днів.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -40774,6 +40824,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Записує штат США в QSO, у яких його немає, за локатором і CALL3. Спершу запитує.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Коли збережені файли WAV займають більше місця, найстаріші видаляються. Файли з вашими власними назвами ніколи не зачіпаються.</translation>
     </message>
 </context>
 <context>

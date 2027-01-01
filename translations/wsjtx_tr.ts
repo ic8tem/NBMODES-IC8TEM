@@ -23155,6 +23155,46 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>1 day</source>
         <translation>1 gün</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Kod çözücü durdu: yeniden başlayana kadar kod çözme ve gönderme yok. Kayıt defteri ve telsiz çalışmaya devam ediyor.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>Bilgisayar sınırda</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Kod çözücü en düşük düzeydeyken bile %1 kod çözme gecikiyor (kullanılabilir %3 sn içinde %2 sn): yanıtlarınız geç gidebilir.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Hafif FT8 kod çözücüyü deneyin ve gerekmeyen programları kapatın.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Gerekmeyen programları kapatın.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Kaydedilen WAV dosyaları için en fazla alan</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Sınırsız</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Kaydedilen WAV dosyaları</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Kaydedilen WAV dosyaları %1 GB yer kaplıyor. %2 tarihinden itibaren NBMODES, %3 GB içinde kalmak için en eskileri silecek. Hepsini tutmak için: ☰ › Dosya › Kaydet › Kaydedilen WAV dosyaları için en fazla alan › Sınırsız.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30179,6 +30219,16 @@ Bozuk dosya şu adla saklandı:
     <message>
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Ad \ / , : * ? &quot; &lt; &gt; | içeremez ve nokta ile bitemez.</translation>
+    </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Son sağlam kopya da kullanılamadı: NBMODES %1 tarihli ayarları kendiliğinden geri koydu. Telsiz ve ses ayarlarını denetleyin; o zamandan beri yapılan değişiklikler eksik.
+
+Bozuk dosya şu adla saklandı:
+%2</translation>
     </message>
 </context>
 <context>
@@ -39180,8 +39230,8 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>Açılışta kayıt klasöründeki 30 günden eski TÜM dosyaları siler, yalnızca kayıtları değil.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Kaydedilen WAV dosyalarının kaç gün sonra silineceği. Süresiz onları tutar, 30 gün seçeneği işaretli değilse.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Kaydedilen WAV dosyalarının kaç gün sonra silineceği. «Sonsuza dek» seçiliyken onları yalnızca en fazla alan ve 30 gün seçeneği siler.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -40866,6 +40916,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Eyaleti olmayan QSO&apos;lara lokatör ve CALL3&apos;ten ABD eyaletini yazar. Önce sorar.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Kaydedilen WAV dosyaları bundan fazla yer kaplayınca en eskileri silinir. Kendi adlarınızı verdiğiniz dosyalara asla dokunulmaz.</translation>
     </message>
 </context>
 <context>

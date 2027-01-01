@@ -24197,6 +24197,46 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>1 day</source>
         <translation>1日</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>デコーダーが停止しています。再び起動するまで、デコードも送信も行いません。ログと無線機は引き続き使えます。</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC の性能が限界です</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>デコーダーを最小にしても %1 のデコードが間に合っていません（使用可能 %3 秒に対し %2 秒）。応答の送信が遅れることがあります。</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>軽量 FT8 デコーダーを試し、不要なプログラムを閉じてください。</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>不要なプログラムを閉じてください。</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>保存した WAV ファイルの最大容量</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>制限なし</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>保存した WAV ファイル</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>保存した WAV ファイルが %1 GB を使っています。%2 から、%3 GB 以内に収めるため NBMODES が古いものから削除します。すべて残すには: ☰ › ファイル › 保存 › 保存した WAV ファイルの最大容量 › 制限なし。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31346,6 +31386,16 @@ The damaged file is kept as:
     <message>
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>名前に \ / , : * ? &quot; &lt; &gt; | は使えません。また、末尾をドットにはできません。</translation>
+    </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>最後の正常なコピーも使えなかったため、 NBMODES が %1 の設定を自動で戻しました。無線機とオーディオの設定を確認してください。それ以降の変更は含まれていません。
+
+壊れたファイルは次の名前で保管されています：
+%2</translation>
     </message>
 </context>
 <context>
@@ -40346,8 +40396,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>起動時に保存フォルダ内の30日より古いファイルをすべて削除します(録音だけではありません)。</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>保存した WAV ファイルを何日後に削除するか。「永久」は保存し続けます(30日の項目がチェックされていない場合)。</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>保存した WAV ファイルを何日後に削除するか。「無期限」の場合は、最大容量と30日の項目だけが削除します。</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -42032,6 +42082,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>州のない QSO に、ロケーターと CALL3 から米国の州を書き込みます。先に確認します。</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>保存した WAV ファイルがこの容量を超えると、古いものから削除されます。自分で名前を付けたファイルには決して触れません。</translation>
     </message>
 </context>
 <context>

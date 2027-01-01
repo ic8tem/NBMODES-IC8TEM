@@ -23035,6 +23035,46 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>1 d.</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekoderis sustabdytas: kol jis vėl nepasileis, nebus nei dekodavimo, nei perdavimo. Žurnalas ir radijas veikia toliau.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>Kompiuteris ties riba</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>%1 dekodavimas vis dar vėluoja, net kai dekoderis veikia minimaliai (%2 s iš galimų %3 s): jūsų atsakymai gali būti išsiųsti pavėluotai.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Išbandykite lengvąjį FT8 dekoderį ir uždarykite nereikalingas programas.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Uždarykite nereikalingas programas.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Didžiausia vieta įrašytiems WAV failams</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Be apribojimo</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Įrašyti WAV failai</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Įrašyti WAV failai užima %1 GB. Nuo %2 NBMODES trins seniausius, kad neviršytų %3 GB. Norėdami palikti visus: ☰ › Failas › Saugoti › Didžiausia vieta įrašytiems WAV failams › Be apribojimo.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29835,6 +29875,16 @@ Sugadintas failas saugomas kaip:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Pavadinime negali būti \ / , : * ? &quot; &lt; &gt; | ir jis negali baigtis tašku.</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Paskutinės geros kopijos taip pat nebuvo galima naudoti: NBMODES pati grąžino %1 nustatymus. Patikrinkite radijo ir garso nustatymus; vėlesnių pakeitimų nėra.
+
+Sugadintas failas saugomas kaip:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -35823,8 +35873,8 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <translation>Paleidžiant ištrina VISUS įrašymo aplanko failus, senesnius nei 30 dienų, ne tik įrašus.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Po kiek dienų ištrinami įrašyti WAV failai. „Visada“ juos palieka, nebent pažymėtas 30 dienų punktas.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Po kiek dienų ištrinami įrašyti WAV failai. Pasirinkus «visam laikui» juos trina tik didžiausia vieta ir 30 dienų punktas.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37426,6 +37476,10 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Įrašo JAV valstiją į QSO, kurie jos neturi, pagal lokatorių ir CALL3. Pirma klausia.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Kai įrašyti WAV failai užima daugiau vietos, seniausi ištrinami. Failai jūsų pačių pavadinimais niekada neliečiami.</translation>
     </message>
 </context>
 <context>

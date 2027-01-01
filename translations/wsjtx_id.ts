@@ -23029,6 +23029,46 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>1 day</source>
         <translation>1 hari</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekoder berhenti: tidak ada dekode dan tidak ada pancaran sampai dekoder berjalan lagi. Log dan radio tetap bekerja.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC sudah di batasnya</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Dekode %1 masih terlambat walaupun dekoder sudah di tingkat minimum (%2 dtk dari %3 dtk yang tersedia): jawaban Anda bisa terkirim terlambat.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Coba dekoder FT8 ringan dan tutup program yang tidak Anda perlukan.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Tutup program yang tidak Anda perlukan.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Ruang maksimum untuk berkas WAV tersimpan</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Tanpa batas</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Berkas WAV tersimpan</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Berkas WAV tersimpan memakai %1 GB. Mulai %2 NBMODES akan menghapus yang paling lama agar tetap dalam %3 GB. Untuk menyimpan semuanya: ☰ › File › Simpan › Ruang maksimum untuk berkas WAV tersimpan › Tanpa batas.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29829,6 +29869,16 @@ File yang rusak disimpan sebagai:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Nama tidak boleh berisi \ / , : * ? &quot; &lt; &gt; | atau diakhiri titik.</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Salinan baik terakhir juga tidak dapat dipakai: NBMODES sendiri telah mengembalikan pengaturan tanggal %1. Periksa pengaturan radio dan audio; perubahan yang dibuat sejak itu tidak ada.
+
+File yang rusak disimpan sebagai:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -35811,8 +35861,8 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <translation>Saat mulai menghapus SEMUA file yang lebih lama dari 30 hari di folder simpan, bukan hanya rekaman.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Setelah berapa hari file WAV tersimpan dihapus. Selamanya mempertahankannya, kecuali entri 30 hari dicentang.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Setelah berapa hari berkas WAV tersimpan dihapus. Dengan «selamanya» hanya ruang maksimum dan pilihan 30 hari yang menghapusnya.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37414,6 +37464,10 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Menulis negara bagian AS di QSO yang belum memilikinya, dari lokator dan CALL3. Bertanya dulu.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Bila berkas WAV tersimpan memakai ruang lebih dari ini, yang paling lama dihapus. Berkas dengan nama Anda sendiri tidak pernah disentuh.</translation>
     </message>
 </context>
 <context>

@@ -2176,6 +2176,7 @@ private:
   bool m_nbmCall3Whole {false};   // voce 566: la prossima fusione di CALL3.TXT si fa anche a fonti uguali
   QAction * m_nbmAdaptLoad {nullptr};      // NBMODES-IC8TEM: adatta il decoder alla potenza del PC
   nbm::DecodeLoadGovernor m_nbmLoad;
+  nbm::FloorLateWatch m_nbmFloorLate;        // voce 931: decoder al minimo e ancora in ritardo
   // IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa»): decodifica fino a 3000 Hz invece di 4000
   // sui PC dove il decoder non finisce in tempo (widgets/NbmDecodeBand.hpp)
   nbm::decodeband::BandGuard m_nbmBandGuard;
@@ -2510,10 +2511,13 @@ private:
   void nbmSaveFamilyWindows (QString const& family);
   void nbmRestoreFamilyWindows (QString const& family);
   void nbmPruneSavedWav ();
+  void nbmWavCapNotice (qint64 totalBytes, QString const& dir);   // voce 932
+  QDate nbmWavCapFrom (QString const& dir) const;    // giorno promesso per questa cartella; non valido = mai avvisato
   // IC8TEM-Claude (22/12, voce 566, punto 2): la pulizia gira in un thread suo, una alla volta e mai insieme a quella del
   // disco quasi pieno (voce 494)
   nbm::savedfiles::Pruner m_nbmWavPruner;
   QFutureWatcher<nbm::savedfiles::Pruned> * m_nbmWavPruneWatch {nullptr};
+  QDate m_nbmWavCapSaid;                             // voce 932: avviso del tetto gia' dato oggi
   bool m_nbmWavPruneAgain {false};                   // scelta nuova nel menu durante una pulizia: si rifa' con quella
   QFutureWatcherBase * m_nbmLowDiskWatch {nullptr};
   bool configureModeSetup (QString const& mode);
@@ -3230,6 +3234,7 @@ private:
   // IC8TEM-Claude (23/12, voce 742): decoder FT8 leggero o pieno, domanda al primo avvio sui PC lenti e dal menu
   void nbmFt8LightSetup (bool firstRunNow, bool testModeWithoutGui);
   void nbmFt8LightWindow ();
+  bool nbmFt8LightOffered () const;          // voce 931: in FT8 e non ancora col decoder leggero
   nbm::ft8light::Decoder nbmFt8LightNow () const;
   void nbmImportQsosDialog (int kind);
   // IC8TEM-Claude (22/12, voce 560, IW1DQS): ADIF di un altro programma, dal menu e come proposta a chi parte senza log
@@ -4090,6 +4095,13 @@ private:
   void nbmDecoderExitRestart (int tries);
   void nbmDecoderExitWav ();
   bool nbmDecoderReplacementFailed (DecoderBackend::Failure const& failure);
+  // IC8TEM-Claude (1/1/2027, voce 929): finite le riprove NBMODES resta aperto, senza decoder e con la TX ferma
+  void nbmDecoderStaysDown (DecoderBackend::Failure const& failure, bool withBox);
+  void nbmDecoderDownBox (QString const& detail);
+  void nbmDecoderRetry ();
+  bool nbmDecoderRetryOffered () const {return m_nbmDecoderDown && !m_nbmDecExitPending;}
+  bool m_nbmDecoderDown {false};              // finche' il decoder non e' di nuovo pronto la TX non si accende
+  QPointer<QMessageBox> m_nbmDecoderDownBox;
   // IC8TEM-Claude (18/12, voce 496 pezzo 4, IC8TEM: «Spiego cosa fare»): decoder che manca (antivirus)
   bool nbmDecoderFileMissing (DecoderBackend::Failure const& failure);
   bool nbmDecoderStartRefused (DecoderBackend::Failure const& failure) const;   // IC8TEM-Claude (22/12, voce 551)

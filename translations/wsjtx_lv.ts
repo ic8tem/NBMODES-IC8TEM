@@ -23036,6 +23036,46 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>1 day</source>
         <translation>1 diena</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekoders ir apturēts: kamēr tas atkal nesāk darboties, nav ne dekodēšanas, ne raidīšanas. Žurnāls un radio turpina darboties.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>Dators ir pie robežas</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>%1 dekodēšana joprojām kavējas pat ar dekoderu minimumā (%2 s no pieejamām %3 s): jūsu atbildes var aiziet novēloti.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Izmēģiniet vieglo FT8 dekoderu un aizveriet programmas, kuras nav vajadzīgas.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Aizveriet programmas, kuras nav vajadzīgas.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Maksimālā vieta saglabātajiem WAV failiem</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Bez ierobežojuma</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Saglabātie WAV faili</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Saglabātie WAV faili aizņem %1 GB. No %2 NBMODES dzēsīs vecākos, lai nepārsniegtu %3 GB. Lai paturētu visus: ☰ › Fails › Saglabāt › Maksimālā vieta saglabātajiem WAV failiem › Bez ierobežojuma.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29898,6 +29938,16 @@ Bojātais fails ir saglabāts kā:
     <message>
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Nosaukumā nedrīkst būt \ / , : * ? &quot; &lt; &gt; | un tas nedrīkst beigties ar punktu.</translation>
+    </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Arī pēdējo labo kopiju nevarēja izmantot: NBMODES pats atjaunoja %1 iestatījumus. Pārbaudiet radio un skaņas iestatījumus; vēlāk veikto izmaiņu trūkst.
+
+Bojātais fails ir saglabāts kā:
+%2</translation>
     </message>
 </context>
 <context>
@@ -38907,8 +38957,8 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <translation>Startējot dzēš VISUS saglabāšanas mapes failus, kas vecāki par 30 dienām, ne tikai ierakstus.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Pēc cik dienām saglabātie WAV faili tiek dzēsti. Mūžīgi tos patur, ja vien nav atzīmēts 30 dienu vienums.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Pēc cik dienām tiek dzēsti saglabātie WAV faili. Ar «uz visiem laikiem» tos dzēš tikai maksimālā vieta un 30 dienu izvēle.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -40593,6 +40643,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Ieraksta ASV štatu QSO, kuriem tā nav, pēc lokatora un CALL3. Vispirms jautā.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Kad saglabātie WAV faili aizņem vairāk vietas, vecākie tiek dzēsti. Failus ar jūsu pašu nosaukumiem nekad neaiztiek.</translation>
     </message>
 </context>
 <context>

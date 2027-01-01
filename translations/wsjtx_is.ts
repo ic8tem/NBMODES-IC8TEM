@@ -23032,6 +23032,46 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <source>1 day</source>
         <translation>1 dagur</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Afkóðarinn er stöðvaður: engin afkóðun og engin sending fyrr en hann fer aftur í gang. Dagbók og talstöð virka áfram.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>Tölvan er við mörkin</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>%1-afkóðun er enn of sein þótt afkóðarinn sé í lágmarki (%2 s af %3 s tiltækum): svörin þín geta farið seint út.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Prófaðu létta FT8-afkóðarann og lokaðu forritum sem þú þarft ekki.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Lokaðu forritum sem þú þarft ekki.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Hámarkspláss fyrir vistaðar WAV-skrár</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Engin mörk</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Vistaðar WAV-skrár</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Vistuðu WAV-skrárnar taka %1 GB. Frá %2 eyðir NBMODES þeim elstu til að haldast innan %3 GB. Til að halda þeim öllum: ☰ › Skrá › Vista › Hámarkspláss fyrir vistaðar WAV-skrár › Engin mörk.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29832,6 +29872,16 @@ Skemmda skráin er geymd sem:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Nafnið má ekki innihalda \ / , : * ? &quot; &lt; &gt; | eða enda á punkti.</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Síðasta góða afritið var heldur ekki nothæft: NBMODES setti sjálft aftur inn stillingarnar frá %1. Athugaðu stillingar talstöðvar og hljóðs; breytingar sem gerðar voru síðan vantar.
+
+Skemmda skráin er geymd sem:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -35817,8 +35867,8 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <translation>Við ræsingu eyðir ÖLLUM skrám eldri en 30 daga í vistunarmöppunni, ekki aðeins upptökum.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Eftir hve marga daga vistuðum WAV skrám er eytt. Alltaf geymir þær, nema 30 daga færslan sé hökuð.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Eftir hve marga daga vistuðum WAV-skrám er eytt. Með «að eilífu» eyða aðeins hámarksplássið og 30 daga valkosturinn þeim.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37420,6 +37470,10 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Skrifar bandaríska ríkið í QSO sem hafa það ekki, út frá lokator og CALL3. Spyr fyrst.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Þegar vistaðar WAV-skrár taka meira pláss en þetta er þeim elstu eytt. Aldrei er átt við skrár með þínum eigin nöfnum.</translation>
     </message>
 </context>
 <context>

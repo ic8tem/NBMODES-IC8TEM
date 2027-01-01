@@ -7,6 +7,7 @@
 // (<nome>.ini.rovinato-<data>) e avvisa. Le configurazioni multiple stanno dentro lo stesso .ini, e ogni istanza con
 // --rig-name ha il suo .ini: la copia vale per tutte. Un .ini che manca non si rimette: puo' essere stato tolto apposta
 // per ripartire da capo.
+// Voce 930: se e' rovinata anche .lastgood si prova con le copie giornaliere (voce 739), dalla piu' recente.
 // Leggero: una lettura del file (decine di kB) quando cambia, nessun thread. Le regole le prova test_nbm_ini_backup.
 #ifndef NBM_INI_BACKUP_HPP
 #define NBM_INI_BACKUP_HPP
@@ -22,6 +23,7 @@
 #include <QSettings>
 #include <QString>
 #include <QStringList>
+#include <QThread>
 #include <QVariant>
 #include <QVector>
 
@@ -112,35 +114,6 @@ namespace nbm
       if (!out.open (QIODevice::WriteOnly)) return false;
       if (out.write (data) != data.size ()) {out.cancelWriting (); return false;}
       return out.commit ();
-    }
-
-    struct Restore
-    {
-      Health found {Health::Good};    // com'era il .ini
-      bool restored {false};          // copia rimessa
-      Health backup {Health::Missing};
-      QString keptAs;                 // dove e' rimasto quello rovinato
-    };
-
-    // all'avvio, prima di aprire il .ini. now = data e ora per il nome del file rovinato
-    inline Restore checkAtStartup (QString const& ini, QDateTime const& now = QDateTime::currentDateTime ())
-    {
-      Restore r;
-      r.found = checkFile (ini);
-      // sano, assente (tolto apposta) o solo bloccato in lettura (antivirus, OneDrive: il contenuto puo' essere buono)
-      if (r.found == Health::Good || r.found == Health::Missing || r.found == Health::Unreadable) return r;
-      QByteArray good;
-      r.backup = checkFile (backupPath (ini), &good);
-      if (r.backup != Health::Good) return r;
-      // quello rovinato si tiene per capire cosa e' successo (e non si perde niente se la copia e' vecchia)
-      QString const kept = ini + QStringLiteral (".rovinato-") + now.toString (QStringLiteral ("yyyyMMdd-HHmmss"));
-      if (!QFile::copy (ini, kept)) return r;   // senza la copia di quello rovinato non si sovrascrive niente
-      r.keptAs = kept;
-      QSaveFile out {ini};
-      if (!out.open (QIODevice::WriteOnly)) return r;
-      if (out.write (good) != good.size ()) {out.cancelWriting (); return r;}
-      r.restored = out.commit ();
-      return r;
     }
 
     // ---------------------------------------------------------------- copie giornaliere (voce 739)
@@ -253,6 +226,64 @@ namespace nbm
       r.copy = checkFile (pending, &good);
       r.restored = r.copy == Health::Good && writeWhole (ini, good);
       if (r.restored) QFile::remove (pending);
+      return r;
+    }
+
+    struct Restore
+    {
+      Health found {Health::Good};    // com'era il .ini
+      bool restored {false};          // copia rimessa
+      Health backup {Health::Missing};
+      QString keptAs;                 // dove e' rimasto quello rovinato
+      QDate day;                      // voce 930: valida se la copia rimessa e' quella di un giorno, non .lastgood
+    };
+
+    // IC8TEM-Claude (1/1/2027, voce 930, IC8TEM: «rimettere da solo la copia giornaliera buona piu' recente e dirlo»): le
+    // copie da provare, dalla piu' recente. Con l'orologio sbagliato (batteria scarica dopo un colpo di corrente, il caso
+    // tipico del .ini rovinato) quelle vere sembrano del futuro: si provano lo stesso, dopo quelle fino a oggi
+    inline QVector<QDate> daysToTry (QVector<QDate> const& newestFirst, QDate const& today)
+    {
+      QVector<QDate> past, future;
+      for (auto const& day : newestFirst) (day > today ? future : past) << day;
+      return past + future;
+    }
+
+    // all'avvio, prima di aprire il .ini. now = data e ora per il nome del file rovinato. daily = false: niente copie dei
+    // giorni (c'e' quella di prima dell'aggiornamento, piu' recente: la rimette recoverAfterUpdate). I QSO in attesa (isHeldQso)
+    // della copia restano, come con .lastgood: quelli di adesso sono persi col .ini, e un doppione lo scartano i log in rete
+    inline Restore checkAtStartup (QString const& ini, QDateTime const& now = QDateTime::currentDateTime (), bool daily = true)
+    {
+      Restore r;
+      r.found = checkFile (ini);
+      // sano, assente (tolto apposta) o solo bloccato in lettura (antivirus, OneDrive: il contenuto puo' essere buono)
+      if (r.found == Health::Good || r.found == Health::Missing || r.found == Health::Unreadable) return r;
+      QByteArray good;
+      r.backup = checkFile (backupPath (ini), &good);
+      // revisione: bloccata un momento dall'antivirus non e' rovinata, e vale piu' della copia di un giorno
+      for (int i = 0; i < 5 && Health::Unreadable == r.backup; ++i)
+        {
+          QThread::msleep (200);
+          r.backup = checkFile (backupPath (ini), &good);
+        }
+      QDate from;
+      if (r.backup != Health::Good)
+        {
+          good.clear ();
+          if (daily)
+            for (auto const& day : daysToTry (dailyDays (ini), now.date ()))
+              {
+                if (checkFile (dailyPath (ini, day), &good) != Health::Good) continue;
+                from = day;
+                break;
+              }
+          if (!from.isValid ()) return r;
+        }
+      // quello rovinato si tiene per capire cosa e' successo (e non si perde niente se la copia e' vecchia)
+      QString const kept = ini + QStringLiteral (".rovinato-") + now.toString (QStringLiteral ("yyyyMMdd-HHmmss"));
+      if (!QFile::copy (ini, kept)) return r;   // senza la copia di quello rovinato non si sovrascrive niente
+      r.keptAs = kept;
+      r.restored = writeWhole (ini, good);
+      if (r.restored) r.day = from;
       return r;
     }
 

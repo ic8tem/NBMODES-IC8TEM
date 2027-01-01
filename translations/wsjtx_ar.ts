@@ -23044,6 +23044,46 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>1 day</source>
         <translation>يوم واحد</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>توقف برنامج فك الترميز: لا فك ترميز ولا إرسال حتى يعمل من جديد. يستمر السجل والراديو في العمل.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>الحاسوب عند أقصى طاقته</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>ما زال فك ترميز %1 يتأخر حتى مع ضبط برنامج فك الترميز على الحد الأدنى (%2 ث من %3 ث متاحة): قد تنطلق ردودك متأخرة.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>جرّب برنامج فك ترميز FT8 الخفيف وأغلق البرامج التي لا تحتاجها.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>أغلق البرامج التي لا تحتاجها.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>أقصى مساحة لملفات WAV المحفوظة</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>بلا حد</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 غ.ب</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>ملفات WAV المحفوظة</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>تشغل ملفات WAV المحفوظة %1 غ.ب. ابتداءً من %2 سيحذف NBMODES أقدمها للبقاء ضمن %3 غ.ب. للإبقاء عليها كلها: ☰ › ملف › حفظ › أقصى مساحة لملفات WAV المحفوظة › بلا حد.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29844,6 +29884,16 @@ The damaged file is kept as:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>لا يمكن أن يحتوي الاسم على \ / , : * ? &quot; &lt; &gt; | ولا أن ينتهي بنقطة.</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>لم يمكن استخدام آخر نسخة سليمة أيضًا: أعاد NBMODES من تلقاء نفسه إعدادات يوم %1. تحقق من إعدادات الراديو والصوت؛ التغييرات التي أُجريت منذ ذلك الحين مفقودة.
+
+يُحفظ الملف التالف باسم:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -35841,8 +35891,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>عند التشغيل يحذف كل الملفات الأقدم من 30 يومًا في مجلد الحفظ، لا التسجيلات فقط.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>بعد كم يومًا تُحذف ملفات WAV المحفوظة. «للأبد» يبقيها ما لم يُؤشَّر خيار 30 يومًا.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>بعد كم يومًا تُحذف ملفات WAV المحفوظة. مع «للأبد» لا يحذفها إلا حد المساحة وخيار 30 يومًا.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37444,6 +37494,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>يكتب الولاية الأمريكية في الاتصالات التي لا تحتوي عليها، من محدد الموقع وCALL3. يسأل أولاً.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>عندما تشغل ملفات WAV المحفوظة مساحة أكبر من هذه، تُحذف أقدمها. لا تُمس أبدًا الملفات التي سميتها بنفسك.</translation>
     </message>
 </context>
 <context>

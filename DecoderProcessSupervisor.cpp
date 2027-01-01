@@ -80,6 +80,9 @@ DecoderProcessSupervisor::DecoderProcessSupervisor (Transport& transport,
           m_killTimer.start (500);
           return;
         }
+      // IC8TEM-Claude (1/1/2027, voce 929): Failed e non piu' Killing, se no nessun altro riavvio sarebbe possibile
+      // (restartInProgress). Il prossimo restart () riprova a fermarlo, o riparte subito se nel frattempo e' finito
+      m_phase = Phase::Failed;
       Q_EMIT failed (failure (DecoderBackend::Failure::Kind::StopFailed));
     });
   m_startTimer.setSingleShot (true);
@@ -154,6 +157,7 @@ void DecoderProcessSupervisor::restart ()
     {
       if (!m_transport.prepareReplacement ())
         {
+          m_phase = Phase::Failed;   // voce 929: si puo' riprovare
           Q_EMIT failed (failure (DecoderBackend::Failure::Kind::StateUnavailable));
           return;
         }
@@ -300,6 +304,7 @@ void DecoderProcessSupervisor::processFinished (int exitCode, QProcess::ExitStat
       m_process.readAllStandardOutput ();
       if (!m_transport.prepareReplacement ())
         {
+          m_phase = Phase::Failed;   // voce 929
           Q_EMIT failed (failure (DecoderBackend::Failure::Kind::StateUnavailable));
           return;
         }

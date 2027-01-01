@@ -23035,6 +23035,46 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <source>1 day</source>
         <translation>1 den</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Dekodér je zastaven: dokud se znovu nespustí, nedekóduje se ani nevysílá. Deník a rádio fungují dál.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC na hranici možností</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Dekódování %1 se opožďuje, i když je dekodér na minimu (%2 s z dostupných %3 s): vaše odpovědi mohou odejít pozdě.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Zkuste lehký dekodér FT8 a zavřete programy, které nepotřebujete.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Zavřete programy, které nepotřebujete.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Maximální místo pro uložené soubory WAV</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Bez omezení</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Uložené soubory WAV</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Uložené soubory WAV zabírají %1 GB. Od %2 bude NBMODES mazat nejstarší, aby se vešel do %3 GB. Chcete-li ponechat všechny: ☰ › Soubor › Uložit › Maximální místo pro uložené soubory WAV › Bez omezení.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29835,6 +29875,16 @@ Poškozený soubor je uložen jako:
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Název nesmí obsahovat \ / , : * ? &quot; &lt; &gt; | ani končit tečkou.</translation>
     </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>Ani poslední dobrou kopii nešlo použít: NBMODES sám vrátil nastavení ze dne %1. Zkontrolujte nastavení rádia a zvuku; pozdější změny chybí.
+
+Poškozený soubor je uložen jako:
+%2</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -35823,8 +35873,8 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
         <translation>Při spuštění smaže VŠECHNY soubory starší než 30 dní ve složce pro ukládání, nejen nahrávky.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Po kolika dnech se uložené soubory WAV mažou. Navždy je ponechá, není-li zaškrtnuta položka 30 dní.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Po kolika dnech se mažou uložené soubory WAV. Při volbě natrvalo je maže jen maximální místo a položka 30 dnů.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -37426,6 +37476,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Zapíše stát USA do QSO, která ho nemají, podle lokátoru a CALL3. Nejprve se zeptá.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Když uložené soubory WAV zaberou více místa, smažou se nejstarší. Soubory s vlastními názvy se nikdy nemažou.</translation>
     </message>
 </context>
 <context>

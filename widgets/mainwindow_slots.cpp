@@ -352,7 +352,7 @@ void MainWindow::on_DecodeButton_clicked (bool /* checked */) //Decode request
         {
           ui->DecodeButton->setChecked (false);
           // voce 496 pezzo 4: decoder fermo perche' manca un file, la scritta fissa nella barra lo dice gia'
-          if (m_nbmMissingFile.isEmpty ()) showStatusRefusal (tr ("Decoder is starting; decode request skipped."));
+          if (m_nbmMissingFile.isEmpty () && !m_nbmDecoderDown) showStatusRefusal (tr ("Decoder is starting; decode request skipped."));
           return;
         }
       m_manualDecode=true;

@@ -3526,6 +3526,8 @@ Nella barra di stato:
 - «C'è margine (decodifica 1,8 s): decoder rialzato a …»;
 - «Decoder di nuovo alle tue impostazioni (ultima decodifica … s)».
 
+Dalla 1.19.0, se in FT8 o FT4 il decoder è già al minimo e arriva ancora tardi (4 volte nelle ultime 6), il riquadro rosso **PC al limite** lo dice una volta per sessione. In FT8 da lì apri **Decoder FT8 leggero o pieno…**; in ogni caso chiudi i programmi che non ti servono.
+
 Nel registro le righe **NBM decode load level** dicono il gradino (0 = le tue impostazioni).
 
 **Esempio.** IK0NHT usa un portatile con Windows 7, 4 GB e due core. Sui 40 m la sera, con la banda piena, la barra di stato scrive «PC al limite… candidati 60%». Non deve fare niente: dopo qualche periodo più tranquillo compare «Decoder di nuovo alle tue impostazioni».
@@ -7176,6 +7178,9 @@ l'elenco, con le voci dei lavori fra parentesi.
 ### Decoder, file e finestre
 
 - **Il decoder si chiude** (voce 496): riparte da solo.
+- **Il decoder non riparte** (voce 929, dalla 1.19.0): NBMODES riprova dopo 5, 15 e 60 secondi, anche su Windows. Se non basta
+  resta aperto: log e radio funzionano, ma non decodifica e non trasmette. Premi **Riprova** nella finestra o nel riquadro
+  rosso. Quando il decoder è ripartito, **Abilita TX** lo riaccendi tu.
 - **Decoder rimasto acceso** (voce 549, dopo la 1.12.0): se NBMODES si chiude di colpo, anche su macOS e Linux il decoder
   finisce da solo in pochi secondi. Se all'avvio dopo ce n'è ancora uno, NBMODES parte lo stesso e non chiude i programmi
   degli altri (WSJT-X, JTDX, un altro NBMODES).
@@ -7197,7 +7202,9 @@ l'elenco, con le voci dei lavori fra parentesi.
   **Nominativo DX** (Wait & Call), NBMODES torna a rispondere da solo come sempre.
 - **Copia di sicurezza del .ini** (voce 499): NBMODES tiene una copia dell'ultimo file delle impostazioni sano
   (`.ini.lastgood`). Se all'avvio il file è vuoto, tagliato o rovinato, rimette la copia, tiene quello rovinato con un
-  nome che finisce in `.rovinato-<data>` e avvisa.
+  nome che finisce in `.rovinato-<data>` e avvisa. Dalla 1.19.0, se è rovinata anche la copia, rimette le impostazioni
+  dell'ultimo giorno con una copia buona (voce 930) e ti dice di che giorno sono. Controlla radio e audio: quello che hai
+  cambiato dopo manca.
 - **Ultimi 10 minuti di audio** (dalla 1.19.0, spento di serie): con **☰ › File › Tieni gli ultimi 10 minuti di audio** NBMODES
   conserva su disco l'audio appena ricevuto, circa 15 MB. **Decodifica di nuovo gli ultimi 10 minuti** lo rilegge nella cascata e
   nel decoder, per esempio dopo aver cambiato le opzioni di decodifica: spegne la TX, e alla fine torna in ascolto. Mentre rilegge non
@@ -7325,18 +7332,25 @@ una fonte sola.
 ## File salvati e pulizia della cartella
 
 NBMODES può salvare l'audio dei periodi (**☰ › File › Salva**) e, per non riempire il disco, cancellare i file vecchi.
-Le due pulizie sono:
+Le pulizie sono:
 
 - **☰ › File › Salva › Conserva i WAV salvati** › 1, 3, 7, 14, 30 giorni o Per sempre (**7 giorni** di serie, scelti al
   primo avvio insieme a «Salva tutto l'audio»);
+- **☰ › File › Salva › Spazio massimo per i WAV salvati** › Nessun limite, 1, 2, 5, 10, 20, 50 o 100 GB (dalla 1.19.0,
+  **5 GB** di serie): oltre quello spazio si cancellano i più vecchi, anche se hai scelto «Per sempre»;
 - **☰ › File › Salva › Rimuovi i file salvati dopo 30 giorni** (spenta di serie).
 
+**Se hai già più di 5 GB**, la prima volta NBMODES non cancella niente: il riquadro rosso **WAV salvati** dice quanto occupano
+e da che giorno comincia, tre giorni dopo. Per tenerli tutti scegli **Nessun limite**. Se cambi il limite o la cartella dei
+salvati, l'avviso e i tre giorni ripartono.
+I WAV dell'ultima ora e quelli di sola lettura non si toccano.
+
 **Dalla 1.11.0 cancellano solo i file che il programma stesso ha salvato**, riconosciuti dal nome: `aammgg_hhmmss.wav`,
-`aammgg_hhmm.wav` e `aammgg_hhmm.c2`, `aammgg_hhmmss_S.wav` (doppio ascolto) e, solo per la prima, gli spezzoni dei ping
+`aammgg_hhmm.wav` e `aammgg_hhmm.c2`, `aammgg_hhmmss_S.wav` (doppio ascolto) e, per i giorni e per lo spazio massimo, gli spezzoni dei ping
 MSK144 (`aammgg_hhmmss_ss.ss.wav`). Ogni altro file della cartella resta dov'è. Prima «Rimuovi i file salvati dopo 30
 giorni» cancellava **tutti** i file vecchi della cartella, anche quelli messi lì da te.
 
-Il controllo parte un minuto dopo l'avvio e poi ogni 6 ore; il registro dettagliato dice quanti file ha cancellato e
+Il controllo parte un minuto dopo l'avvio e poi ogni ora (ogni 6 ore prima della 1.19.0); il registro dettagliato dice quanti file ha cancellato e
 quanti ne ha lasciati.
 
 > **Consiglio:** non tenere registrazioni tue nella cartella dei file salvati. Ora sono al sicuro, ma una cartella a

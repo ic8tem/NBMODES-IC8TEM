@@ -23154,6 +23154,46 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <source>1 day</source>
         <translation>1 jour</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>Le décodeur est arrêté : ni décodage ni émission tant qu&apos;il n&apos;a pas redémarré. Le journal et la radio continuent de fonctionner.</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>PC à sa limite</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>Le décodage %1 arrive encore en retard même avec le décodeur au minimum (%2 s sur %3 s disponibles) : vos réponses peuvent partir en retard.</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>Essayez le décodeur FT8 léger et fermez les programmes dont vous n&apos;avez pas besoin.</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>Fermez les programmes dont vous n&apos;avez pas besoin.</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>Espace maximal pour les WAV enregistrés</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Aucune limite</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 Go</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>Fichiers WAV enregistrés</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>Les WAV enregistrés occupent %1 Go. À partir du %2, NBMODES supprimera les plus anciens pour rester sous %3 Go. Pour tous les garder : ☰ › Fichier › Enregistrer › Espace maximal pour les WAV enregistrés › Aucune limite.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30196,6 +30236,16 @@ Le fichier endommagé est conservé sous le nom :
     <message>
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>Le nom ne peut pas contenir \ / , : * ? &quot; &lt; &gt; | ni se terminer par un point.</translation>
+    </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>La dernière bonne copie n&apos;était pas utilisable non plus : NBMODES a remis tout seul les paramètres du %1. Vérifiez les paramètres de la radio et de l&apos;audio ; les modifications faites depuis manquent.
+
+Le fichier endommagé est conservé sous le nom :
+%2</translation>
     </message>
 </context>
 <context>
@@ -39201,8 +39251,8 @@ Mon suffixe = %O   Son suffixe = %H   Chiffre séparateur + mon suffixe = %SO   
         <translation>Au démarrage, supprime TOUS les fichiers de plus de 30 jours du dossier d'enregistrement, pas seulement les enregistrements.</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>Après combien de jours les fichiers WAV enregistrés sont supprimés. Toujours les garde, sauf si l'option 30 jours est cochée.</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>Après combien de jours les WAV enregistrés sont supprimés. Avec « pour toujours », seuls l&apos;espace maximal et l&apos;option des 30 jours les suppriment.</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -40887,6 +40937,10 @@ Mon suffixe = %O   Son suffixe = %H   Chiffre séparateur + mon suffixe = %SO   
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Écrit l&apos;État américain dans les QSO qui n&apos;en ont pas, d&apos;après le locator et CALL3. Demande d&apos;abord.</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>Quand les WAV enregistrés occupent plus que cela, les plus anciens sont supprimés. Les fichiers portant vos propres noms ne sont jamais touchés.</translation>
     </message>
 </context>
 <context>

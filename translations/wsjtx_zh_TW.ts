@@ -23793,6 +23793,46 @@ Until the file is back, decoding does not start.</source>
         <source>1 day</source>
         <translation>1 天</translation>
     </message>
+    <message>
+        <source>The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.</source>
+        <translation>解碼器已停止：在它重新啟動之前，不解碼也不發射。日誌和電台繼續運作。</translation>
+    </message>
+    <message>
+        <source>PC at its limit</source>
+        <translation>電腦已達極限</translation>
+    </message>
+    <message>
+        <source>%1 decoding is still late even with the decoder at its minimum (%2 s of %3 s available): your answers may go out late.</source>
+        <translation>即使解碼器已降到最低，%1 解碼仍然延遲（可用 %3 秒，用了 %2 秒）：您的回應可能會較晚發送。</translation>
+    </message>
+    <message>
+        <source>Try the light FT8 decoder and close the programs you do not need.</source>
+        <translation>請試用輕量 FT8 解碼器，並關閉不需要的程式。</translation>
+    </message>
+    <message>
+        <source>Close the programs you do not need.</source>
+        <translation>請關閉不需要的程式。</translation>
+    </message>
+    <message>
+        <source>Maximum space for saved WAV files</source>
+        <translation>已儲存 WAV 檔案的最大空間</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>無限制</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Saved WAV files</source>
+        <translation>已儲存的 WAV 檔案</translation>
+    </message>
+    <message>
+        <source>The saved WAV files take %1 GB. From %2 NBMODES will delete the oldest ones to stay within %3 GB. To keep them all: ☰ › File › Save › Maximum space for saved WAV files › No limit.</source>
+        <translation>已儲存的 WAV 檔案占用 %1 GB。從 %2 起，NBMODES 會刪除最舊的檔案，以維持在 %3 GB 以內。要全部保留請選：☰ › 檔案 › 儲存 › 已儲存 WAV 檔案的最大空間 › 無限制。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30930,6 +30970,16 @@ The damaged file is kept as:
     <message>
         <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
         <translation>名稱不可包含 \ / , : * ? &quot; &lt; &gt; |，也不可以句點結尾。</translation>
+    </message>
+    <message>
+        <source>The last good copy could not be used either: NBMODES has put back the settings of %1 by itself. Check the radio and audio settings; changes made since then are missing.
+
+The damaged file is kept as:
+%2</source>
+        <translation>最後一份完好的副本也無法使用：NBMODES 已自動還原 %1 的設定。請檢查電台和音訊設定；此後所做的變更已缺失。
+
+損壞的檔案保存為：
+%2</translation>
     </message>
 </context>
 <context>
@@ -39930,8 +39980,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>啟動時刪除儲存資料夾中所有超過 30 天的檔案,不只是錄音。</translation>
     </message>
     <message>
-        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
-        <translation>儲存的 WAV 檔案在幾天後刪除。「永久」會保留,除非勾選了 30 天項目。</translation>
+        <source>After how many days saved WAV files are deleted. With Forever only the maximum space and the 30 days entry delete them.</source>
+        <translation>儲存的 WAV 檔案在多少天後刪除。選擇「永久」時，只有最大空間和 30 天選項會刪除它們。</translation>
     </message>
     <message>
         <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
@@ -41616,6 +41666,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>依網格定位和 CALL3,為沒有州的 QSO 寫入美國州。會先詢問。</translation>
+    </message>
+    <message>
+        <source>When the saved WAV files take more space than this, the oldest ones are deleted. Files with names of your own are never touched.</source>
+        <translation>當已儲存的 WAV 檔案占用超過此空間時，會刪除最舊的檔案。您自己命名的檔案絕不會被更動。</translation>
     </message>
 </context>
 <context>
