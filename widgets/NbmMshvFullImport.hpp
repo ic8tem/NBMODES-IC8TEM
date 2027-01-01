@@ -106,7 +106,8 @@ namespace nbm
         "default_w", "default_h", "his_call_tx", "my_qrg_tx", "tx_fi", "mon_call1", "mon_call2", "def_radec",
         "default_band", "tcp_pass", "tcps_club_log_all", "tcps_qrz_log_all", "tcp_eqsl_log_all", "udp_server",
         "udp_port", "def_df1500_Ft", "def_log_fict_reset", "flex_native_last_all", "ms_pwrswr/geom", "ms_pwrswr/visible", "def_dl_colw",
-        "log_qsos_limit_gt9999_lt500001", "def_gbk_t", "st_info_all", "add_to_log_prop_all", "def_wr_status"};
+        "log_qsos_limit_gt9999_lt500001", "def_gbk_t", "st_info_all", "add_to_log_prop_all", "def_wr_status",
+        "multi_answer_mod"};   // voce 933: la Multi Answer c'e', ma parte sempre spenta
       return exact.contains (key) || key.startsWith (QLatin1String ("def_desk_"));
     }
 

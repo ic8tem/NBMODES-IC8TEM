@@ -164,7 +164,7 @@ private slots:
     QCOMPARE (target (r, "NBM/MsNb").toBool (), true);
     QCOMPARE (target (r, "NBM/MsZap").toBool (), false);
     QVERIFY (!target (r, "NBM/MultiAnswer/On").isValid ());   // voce 933: parte sempre spenta
-    QVERIFY (r.unavailable.contains ("multi_answer_mod"));
+    QVERIFY (r.never.contains ("multi_answer_mod") && !r.unavailable.contains ("multi_answer_mod"));   // NBMODES ce l'ha
     QVERIFY (!r.unavailable.contains ("defaut_zap"));
   }
 
