@@ -771,6 +771,9 @@ public:
     // voce 713: l'ultimo periodo chiesto non e' stato decodificato (thread rifiutato, errore interno): zero righe non vuol
     // dire «niente segnali»
     bool nbmPeriodLost () const {return nbm_period_lost_;}
+    // IC8TEM-Claude (1/1, voce 943, seguito): smette la media «da operatore» di un clic MSK144 (opdetmsk144, secondi interi
+    // se il ping non si legge), perche' il periodo intero non aspetti. Vale per la sola decodifica in corso, mai per i periodi
+    void nbmStopPick () {nbm_stop_pick_ = true;}
     // IC8TEM-Claude (20/12, voce 551, IC8TEM: «più programmi aperti sul mac mandino in crisi nbmodes»): thread di
     // decodifica ancora vivi. Dopo thred_busy = false il thread toccava ancora l'oggetto (pthread_detach (pt->th), e
     // con il buffer FT8 SETftBuff): MshvEngine::release cancellava dopo 2 s «fermo», e un thread sospeso piu' a lungo
@@ -1474,6 +1477,7 @@ private:
 protected:
     std::atomic<bool> thred_busy {false};   // voce 551: atomico (sugli Apple Silicon un bool semplice non ordina le altre scritture)
     std::atomic<bool> nbm_period_lost_ {false};   // voce 713, vedi nbmPeriodLost
+    std::atomic<bool> nbm_stop_pick_ {false};     // voce 943, vedi nbmStopPick
     int nbm_next_mode_ {-1};                // voce 551, vedi nbmApplyNextMode (solo thread della finestra)
     std::atomic<int> nbm_live_threads_ {0};   // voce 551, vedi nbmLiveThreads
     void nbmThreadEnd ();                     // voce 551: ultima cosa che fa un thread di decodifica

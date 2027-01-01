@@ -330,6 +330,17 @@ namespace nbm
   {
     QString const m = mode.isEmpty () ? mode_ : mode.toUpper ();   // IC8TEM-Claude (5/12, T3 multimodo)
     if (!dec_ || mode_.isEmpty () || m.isEmpty () || n < 12000) return;
+    // IC8TEM-Claude (1/1, voce 943, seguito): in MSK144 un ping che non si legge costa a MSHV da 2 a 7 s di media «da
+    // operatore» (misurati sulle registrazioni vere, i7-7700; il periodo intero 0,2-0,5 s). Il periodo aspettava il thread 2 s e
+    // poi si perdeva intero. Ora passa avanti: la media si ferma. Il clic dell'operatore riparte, una volta, dopo il periodo;
+    // la decodifica partita da sola no, perche' il suo ping e' gia' nel periodo
+    if (averagingPick ())
+      {
+        dec_->nbmStopPick ();
+        bool const again = !pickLive_ && !pickResumed_ && !pendingPick_.valid && reqSerial_ == modeSerial_;
+        if (again) pendingPick_ = PendingPick {std::move (buf_), pickUtc_, pickIstart_, pickSide_, modeSerial_, true, false};
+        LOG_INFO ("Modi MS di MSHV: periodo " << utc << ", la decodifica del ping si ferma" << (again ? " e riparte dopo" : ""));
+      }
     if (m == "MSK144" || m == "MSKMS" || m == "FT8" || m == "FT4" || m == "FT2") buf_.assign (x, x + n);   // MSHV: 12000 Hz
     else buf_ = resample12kTo11025 (x, n);
     if (m == "JT6M") jt6m::normalize (buf_);   // IC8TEM-Claude (10/12, voce 148): livello fisso (NbmJt6mLevel.hpp)
@@ -365,7 +376,7 @@ namespace nbm
       }
     if (dec_->nbmThreadBusy ())
       {
-        if (attempt < 100)
+        if (attempt < (averagingPick () ? 1000 : 100))   // voce 943: in MSK144 un ping aspetta il clic dell'operatore fino a 20 s (conta solo l'ultimo chiesto)
           {
             QTimer::singleShot (20, this, [this, utc, istart, side, attempt, gen] {startDecode (utc, istart, side, attempt + 1, gen);});
             return;
@@ -408,7 +419,7 @@ namespace nbm
     dec_->SetDecode (buf_.data (), int (buf_.size ()), utc, istart, side, false, false, false);
   }
 
-  void MshvEngine::decodePick (short const * x, int n, double t0, double t1, bool wide, QString const& utc)
+  void MshvEngine::decodePick (short const * x, int n, double t0, double t1, bool wide, QString const& utc, bool live)
   {
     if (!dec_ || mode_.isEmpty ()) return;
     int const a = std::max (0, int (t0 * 12000)), b = std::min (n, int (t1 * 12000));
@@ -435,7 +446,8 @@ namespace nbm
     // (Unione 1.10.0: sostituisce il «clic lasciato cadere» della revisione delle unioni, stesso caso.)
     if (busy_ && !picking_ && QDateTime::currentMSecsSinceEpoch () - busySinceMs_ < 60000)
       {
-        pendingPick_ = PendingPick {std::move (v), utc, istart, side, modeSerial_, true};
+        if (live && pendingPick_.valid && !pendingPick_.live) return;   // voce 943: il clic dell'operatore in attesa resta
+        pendingPick_ = PendingPick {std::move (v), utc, istart, side, modeSerial_, true, live};
         LOG_INFO ("Modi MS di MSHV: clic sul display in attesa della decodifica del periodo");
         return;
       }
@@ -443,12 +455,31 @@ namespace nbm
     // attesa: senza svuotarlo, startPendingPick (in coda dopo la fine del periodo) rimetteva il clic vecchio (++gen_) e
     // quello nuovo si perdeva in silenzio
     pendingPick_ = PendingPick {};
+    // voce 943, seguito (IC8TEM: «se incontra un ping lo deve decodificare all'istante»): il ping nuovo ferma la media di
+    // quello prima (anche 11 s di attesa misurati); un ping partito da solo non ferma pero' il clic dell'operatore
+    if (averagingPick () && (pickLive_ || !live)) dec_->nbmStopPick ();
     buf_ = std::move (v);
     picking_ = true;
+    notePick (utc, istart, side, live, false);
     ++gen_;   // sostituisce un clic precedente che aspettava ancora il thread
     reqMode_ = mode_;
     reqSerial_ = modeSerial_;
     startDecode (utc, istart, side, 0, gen_);
+  }
+
+  // voce 943: il thread sta decodificando un ping in MSK144 (l'unico modo con la media lunga di opdetmsk144)
+  bool MshvEngine::averagingPick () const
+  {
+    return picking_ && (mode_ == QLatin1String ("MSK144") || mode_ == QLatin1String ("MSKMS")) && dec_ && dec_->nbmThreadBusy ();
+  }
+
+  void MshvEngine::notePick (QString const& utc, int istart, int side, bool live, bool resumed)
+  {
+    pickUtc_ = utc;
+    pickIstart_ = istart;
+    pickSide_ = side;
+    pickLive_ = live;
+    pickResumed_ = resumed;
   }
 
   void MshvEngine::startPendingPick ()
@@ -460,6 +491,7 @@ namespace nbm
     LOG_INFO ("Modi MS di MSHV: periodo decodificato, parte il clic sul display che aspettava");
     buf_ = std::move (p.buf);
     picking_ = true;
+    notePick (p.utc, p.istart, p.side, p.live, true);
     ++gen_;
     reqMode_ = mode_;
     reqSerial_ = modeSerial_;

@@ -8637,7 +8637,7 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
       auto const& per = m_nbmPing->pickSource ();
       LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": clic " << (wide ? "destro " : "sinistro ") << t0 << "-" << t1 << " s");
       auto const audio = nbmMsAudio (per);   // voce 907
-      m_nbmMshv->decodePick (audio.constData (), audio.size (), t0, t1, wide, per.utc);
+      m_nbmMshv->decodePick (audio.constData (), audio.size (), t0, t1, wide, per.utc, m_nbmPing->livePicking ());
       return;
     }
   if (!m_nbmPing || (m_mode != "MSK144" && !qEnvironmentVariableIsSet ("NBM_PING_DEMO"))) {refused (); return;}
@@ -8706,7 +8706,7 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
   // stampare la decodifica»): lo stesso tratto va anche a MSHV (nel suo thread), non solo a fine periodo; la riga di
   // MSHV arriva come (M) o trasforma la (W) gia' stampata in (WM)
   if (m_nbmMshv && (m_nbmMsk144Dual || m_nbmMsk144MshvOnly) && m_nbmMshv->mode () == "MSK144")
-    m_nbmMshv->decodePick (per.samples.constData (), per.samples.size (), t0, t1, wide, per.utc);
+    m_nbmMshv->decodePick (per.samples.constData (), per.samples.size (), t0, t1, wide, per.utc, live);
   QString const utc = per.utc;
   QVector<double> const coeffs = m_phaseEqCoefficients;
   QPointer<MainWindow> self {this};

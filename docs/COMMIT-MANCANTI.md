@@ -19,7 +19,7 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
   - **929** riprove del decoder e «Riprova»; **930** copia buona delle impostazioni; **931** avviso «PC al limite»; **932** tetto dei WAV salvati.
   - **933** Multi Answer spenta all'avvio; **934** PC sveglio col Monitor; **935** «Chiudi a fine QSO»; **936** «Close» via UDP ignorato; **937** minuti dell'Hound; **938** righe a priori in grigio senza rete.
   - **939** coda eQSL su disco; **940** QSO corretto da rimandare; **941** «Non inviati»; **942** password eQSL nel portachiavi (Mac e Linux non provati).
-  - **943** il decoder MSHV lavora davvero in MSK144 (provato con ping registrati).
+  - **943** il decoder MSHV lavora davvero in MSK144 (provato con ping registrati); col seguito il periodo e il ping nuovo passano avanti alla media di un ping non letto (`test_nbm_mshv_msk144`). Da provare in aria e su un PC vecchio: un ping non letto occupa un core anche per secondi.
 
 **Decoder FT8** (IC8TEM: «fammi 16 domande per ottimizzazione e miglioramento decoder ft8»). Priorità: «Più segnali deboli», fino al 25% di CPU in più sui PC veloci, niente in più sui PC vecchi. Ogni voce entra solo con righe vere in più e nessuna falsa in più, misurate.
 

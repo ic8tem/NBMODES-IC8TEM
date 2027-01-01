@@ -4942,7 +4942,8 @@ rosse segnano le decodifiche.
 
 La decodifica del clic usa sempre la profondità massima e gira in un thread tutto suo: la finestra non si blocca. Se
 clicchi molte volte di fila contano solo gli ultimi 3 clic, e nessuna decodifica parte nel secondo prima e dopo il
-cambio di periodo. In MSK144 il tratto cliccato va anche a MSHV, così la riga può uscire (M) o diventare (WM).
+cambio di periodo. In MSK144 il tratto cliccato va anche a MSHV, così la riga può uscire (M) o diventare (WM). Se il
+clic è ancora in lavorazione quando finisce il periodo, MSHV decodifica prima il periodo e poi riprende il clic.
 
 ### Decodifica automatica
 

@@ -1378,6 +1378,7 @@ void DecoderMs::opdetmsk144(double complex *cbig,int n,double s_istart,int &nmes
         double bestf=0.0;
         for (int ifr = -ntol; ifr < ntol; ifr++)
         {//do if=-ntol,ntol   //! search for frequency that maximizes sync correlation
+            if (nbm_stop_pick_) return; // NBMODES voce 943: aspetta un periodo intero
             double ferr=(double)ifr;
 
             //! shift analytic signal to baseband
@@ -2890,7 +2891,7 @@ void DecoderMs::msk_144_40_decode(double *dat,int npts_in,double s_istart,bool r
     if ( nmessages == 0 && (s_mousebutton == 1 || s_mousebutton == 3)) //&& s_decoder_deep>1 if( nline .eq. 0 .and. t0 .gt. 0 ) then  !Operator detected signal - try averaging 7 frames
         opdetmsk144(c,npts,s_istart,nmessages);//opdetmsk144(c,npts,line,nline,nutc,ntol,t0)
 
-    if (nmessages == 0 && G_ShOpt)
+    if (nmessages == 0 && G_ShOpt && !nbm_stop_pick_) // voce 943
         detectmsk40(c,npts,s_istart);
 
     //qDebug()<<"DXCall="<<dxcall_sq;
