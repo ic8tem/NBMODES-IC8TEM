@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Manuale d'uso"
-subtitle: "Versione 1.18.0 · dicembre 2026"
+subtitle: "Versione 1.19.0 · gennaio 2027"
 lang: it
 toc-title: "Indice"
 ---
@@ -232,6 +232,55 @@ In questo manuale i comandi sono scritti come appaiono in italiano: *Menu › So
 ## Come leggere le novità
 
 I capitoli che seguono raccontano cosa è cambiato versione per versione, dalla più nuova alla più vecchia. Per ogni novità c'è una spiegazione breve e il rimando al capitolo dove la funzione è descritta per intero. Se usi NBMODES per la prima volta puoi saltarli e andare a **Installazione e primo avvio**. I numeri tra parentesi («voce 350») sono quelli dell'elenco dei lavori di IC8TEM: servono quando segnali un problema.
+
+# Novità della 1.19.0
+
+## Decodifica
+
+- **MSK144:** il decoder MSHV lavora anche in MSK144, accanto a quello di WSJT-X. In più: aiuto coi due nominativi noti (sigla «a2»), ricerca del segnale debole sotto quello forte e correzione più profonda. Tutto si aggiunge a quello che si decodificava prima.
+- **FSK441:** una riga «(N)» intera coi due nominativi giusti manda avanti il QSO. Le righe senza niente di riconoscibile sono in grigio. **Non letti: N** tiene gli ultimi 20 ping non letti: con un clic si riprova.
+- **FT8, più segnali deboli:** passaggi in più nella fase tardiva, i più pesanti solo sui PC veloci. I segnali al limite sono in grigio con «?»: non fanno partire risposte automatiche e non vanno a PSK Reporter.
+- **FT8, dB come WSJT-X:** i rapporti mandati alle stazioni forti sono più alti di prima.
+- **FT4:** un passaggio in più per i segnali deboli e meno lavoro per il PC. Il motore sensibile è sempre acceso e non c'è niente da scegliere.
+- **QO-100 e satelliti:** con **Recupero drift** acceso si recuperano i segnali FT8 che scivolano in frequenza, da 144 MHz in su. Spento di serie, solo PC veloci.
+- **Q65:** si vede quanti periodi sono sommati. In EME un avviso arriva 10, 3 e 1 minuto prima della fine della finestra comune della Luna.
+- **Quanto è sicura una riga:** ferma il mouse su una riga FT8 o FT4 e il fumetto dice «sicura», «buona» o «al limite».
+
+## Sicurezza in trasmissione
+
+- **Guardiano del PTT** (Windows): un piccolo programma a parte toglie il PTT se NBMODES cade o viene chiuso di forza.
+- **TX senza operatore:** si ferma dopo i minuti che scegli tu. Spento di serie, in Impostazioni › Generale.
+- **Decoder che non riparte:** NBMODES resta aperto, ferma la TX e riprova dopo 5, 15 e 60 secondi. In MSK144 si può continuare a trasmettere.
+- **Multi Answer** è sempre spenta all'avvio di NBMODES.
+- **Chiusura durante un QSO:** puoi scegliere **Chiudi a fine QSO**.
+- **Hound:** i minuti di chiamata si scelgono nelle Impostazioni.
+
+## Finestre
+
+- **Menu sempre in vista** (IK0NHT, Pierluigi): la casella che lo nascondeva non c'è più.
+- **Già lavorati barrati in ogni messaggio** (IZ8EDJ, Oreste), non solo in CQ e 73.
+- **Avviso «ti chiama»** (IZ0BTV, Simone): con «CQ: nessuno» resta a video finché qualcuno ti chiama. Se gli avvisi sono più d'uno si vedono a turno.
+- **Due temi ad alto contrasto**, nero e bianco, e temi scuri più leggibili.
+- **Ctrl e rotella del mouse** cambiano la grandezza delle decodifiche. Le righe alterne sono nel menu Vista.
+- **Doppio ascolto** (IK0NHT): «[S]» segna le righe sentite solo dall'SDR. L'ascolto a banda larga arriva anche a 160 e 80 metri.
+
+## Log, rete e file
+
+- **eQSL, QRZ e Club Log:** senza rete i QSO aspettano e partono da soli. **Non inviati**, nella finestra Log, dice quali mancano e perché. Dopo una correzione NBMODES chiede se rimandare il QSO.
+- **Password di eQSL** nel portachiavi del sistema, non più in chiaro. Se torni a una versione più vecchia devi riscriverla.
+- **Stati USA per banda:** tabella degli stati lavorati e confermati, nel menu della finestra Log.
+- **JTAlert e GridTracker** ricevono anche le righe nascoste dai filtri. Un altro programma non può più chiudere NBMODES.
+- **KiwiSDR:** quello che sente non va più a PSK Reporter né a LiveCQ.
+- **WAV salvati:** al massimo 5 GB, o quanto scegli tu. La prima volta un avviso arriva tre giorni prima di cancellare.
+- **Ultimi 10 minuti di audio** da decodificare di nuovo. Spento di serie.
+- **Impostazioni rovinate:** NBMODES rimette da solo la copia di un giorno prima e lo dice.
+- **Configurazioni di WSJT-X** importate come profili completi.
+
+## Più leggero
+
+- I motori MSHV impegnano 71-78 MB di memoria in meno e il registro si scrive molto meno spesso sul disco.
+
+Queste funzioni sono provate al PC, non ancora in aria. Se le usi, dicci com'è andata.
 
 # Novità della 1.18.0
 

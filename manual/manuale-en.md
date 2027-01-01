@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — User manual"
-subtitle: "Version 1.18.0 · December 2026"
+subtitle: "Version 1.19.0 · January 2027"
 lang: en
 toc-title: "Contents"
 ---
@@ -230,6 +230,55 @@ In this manual commands are written as they appear in English: *Menu › Submenu
 ## How to read the «What is new» chapters
 
 The chapters that follow tell what changed version by version, from the newest to the oldest. For each new feature there is a short explanation and a reference to the chapter where the function is described in full. If you are using NBMODES for the first time you can skip them and go to **Installation and first start**. The numbers in brackets («item 350») are those of IC8TEM's work list: they are useful when you report a problem.
+
+# New in 1.19.0
+
+## Decoding
+
+- **MSK144:** the MSHV decoder now works in MSK144 too, next to the WSJT-X one. Also new: help from the two known callsigns («a2» mark), a search for the weak signal under the strong one, and deeper error correction. Everything adds to what was decoded before.
+- **FSK441:** a complete «(N)» line with the two right callsigns moves the QSO forward. Lines with nothing recognisable are grey. **Unread: N** keeps the last 20 pings that were not read: one click tries again.
+- **FT8, more weak signals:** more passes in the late phase, the heavier ones only on fast PCs. Borderline signals are grey with «?»: they start no automatic reply and do not go to PSK Reporter.
+- **FT8, dB like WSJT-X:** the reports sent to strong stations are higher than before.
+- **FT4:** one more pass for weak signals, and less work for the PC. The sensitive engine is always on and there is nothing to choose.
+- **QO-100 and satellites:** with **Drift recovery** on, FT8 signals that slide in frequency are recovered from 144 MHz up. Off by default, fast PCs only.
+- **Q65:** you can see how many periods are averaged. In EME a warning comes 10, 3 and 1 minutes before the end of the common Moon window.
+- **How safe a line is:** rest the mouse on an FT8 or FT4 line and the tooltip says «sure», «good» or «borderline».
+
+## Transmit safety
+
+- **PTT guard** (Windows): a small separate program releases the PTT if NBMODES crashes or is closed by force.
+- **TX without the operator:** it stops after the minutes you choose. Off by default, in Settings › General.
+- **Decoder that does not restart:** NBMODES stays open, stops TX and tries again after 5, 15 and 60 seconds. In MSK144 you can go on transmitting.
+- **Multi Answer** is always off when NBMODES starts.
+- **Closing during a QSO:** you can choose **Close at end of QSO**.
+- **Hound:** the minutes of calling are set in the Settings.
+
+## Windows
+
+- **Menu always in sight** (IK0NHT, Pierluigi): the box that hid it is gone.
+- **Worked stations struck through in every message** (IZ8EDJ, Oreste), not only in CQ and 73.
+- **«Is calling you» warning** (IZ0BTV, Simone): with «CQ: None» it stays on screen while somebody is calling you. If there are several warnings they take turns.
+- **Two high contrast themes**, black and white, and dark themes that are easier to read.
+- **Ctrl and the mouse wheel** change the size of the decodes. Alternate row shading is in the View menu.
+- **Dual listening** (IK0NHT): «[S]» marks the lines heard only by the SDR. Wide band listening also covers 160 and 80 metres.
+
+## Log, network and files
+
+- **eQSL, QRZ and Club Log:** without a network the QSOs wait and go out by themselves. **Not sent**, in the Log window, says which ones are missing and why. After a correction NBMODES asks whether to send the QSO again.
+- **eQSL password** in the system keychain, no longer in clear text. If you go back to an older version you must type it again.
+- **US states by band:** a table of worked and confirmed states, in the menu of the Log window.
+- **JTAlert and GridTracker** also receive the lines hidden by the filters. Another program can no longer close NBMODES.
+- **KiwiSDR:** what it hears no longer goes to PSK Reporter or LiveCQ.
+- **Saved WAV files:** 5 GB at most, or the size you choose. The first time a warning comes three days before anything is deleted.
+- **Last 10 minutes of audio** to decode again. Off by default.
+- **Damaged settings:** NBMODES puts back the copy of a previous day by itself and tells you.
+- **WSJT-X configurations** can be imported as full profiles.
+
+## Lighter
+
+- The MSHV engines reserve 71-78 MB less memory, and the log is written to disk much less often.
+
+These features have been tested on a PC, not yet on the air. If you use them, please tell us how it went.
 
 # New in 1.18.0
 

@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Wait and Pounce"
-subtitle: "Manuale dedicato · versione 1.13.0 · dicembre 2026"
+subtitle: "Manuale dedicato · versione 1.19.0 · gennaio 2027"
 lang: it
 toc-title: "Indice"
 ---
