@@ -23653,6 +23653,14 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <translation>Nur MSK144 dekodiert und sendet weiter.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Keine Aussendung, bis er wieder startet, außer in MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Der Decoder funktioniert wieder. Das Senden ist gestoppt: Drücken Sie Tx aktivieren, um es wieder zu starten.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC am Limit</translation>
     </message>

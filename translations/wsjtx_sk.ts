@@ -23092,6 +23092,14 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
         <translation>Iba MSK144 ďalej dekóduje a vysiela.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Kým sa znova nespustí, nevysiela sa, okrem MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekodér opäť funguje. Vysielanie je zastavené: znova ho spustíte tlačidlom Povoliť TX.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC na hranici možností</translation>
     </message>

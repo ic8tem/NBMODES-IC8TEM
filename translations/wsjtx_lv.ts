@@ -23093,6 +23093,14 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <translation>Tikai MSK144 turpina dekodēt un raidīt.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Kamēr tas atkal nesāk darboties, raidīšanas nav, izņemot MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekoders atkal darbojas. Raidīšana ir apturēta: lai to atsāktu, nospiediet Iespējot Tx.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Dators ir pie robežas</translation>
     </message>

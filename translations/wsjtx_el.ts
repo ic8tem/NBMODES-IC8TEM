@@ -23089,6 +23089,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>Μόνο το MSK144 συνεχίζει να αποκωδικοποιεί και να εκπέμπει.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Καμία εκπομπή μέχρι να ξεκινήσει ξανά, εκτός από το MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Ο αποκωδικοποιητής λειτουργεί ξανά. Η εκπομπή έχει σταματήσει: πατήστε Ενεργοποίηση TX για να ξεκινήσει ξανά.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Ο υπολογιστής είναι στα όριά του</translation>
     </message>

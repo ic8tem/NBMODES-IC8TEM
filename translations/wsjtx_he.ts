@@ -23089,6 +23089,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>רק MSK144 ממשיך לפענח ולשדר.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>אין שידור עד שיופעל מחדש, למעט ב-MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>המפענח פועל שוב. השידור נעצר: לחץ על «אפשר Tx» כדי להפעילו שוב.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>המחשב בקצה גבול היכולת</translation>
     </message>

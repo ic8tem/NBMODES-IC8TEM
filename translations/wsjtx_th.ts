@@ -23086,6 +23086,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>มีเพียง MSK144 ที่ยังถอดรหัสและส่งต่อไป</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>จะไม่มีการส่งจนกว่าจะเริ่มทำงานอีกครั้ง ยกเว้นใน MSK144</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>ตัวถอดรหัส กลับมาทำงานแล้ว การส่งหยุดอยู่: กด «เปิดใช้ TX» เพื่อเริ่มใหม่</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC ถึงขีดจำกัดแล้ว</translation>
     </message>

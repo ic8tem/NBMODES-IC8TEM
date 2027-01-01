@@ -23850,6 +23850,14 @@ Until the file is back, decoding does not start.</source>
         <translation>只有 MSK144 繼續解碼和發射。</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>在它重新啟動之前不發射，MSK144 除外。</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>解碼器已恢復運作。發送已停止：按下「啟用發送」重新開始。</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>電腦已達極限</translation>
     </message>

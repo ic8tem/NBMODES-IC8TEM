@@ -23204,6 +23204,14 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <translation>Endast MSK144 fortsätter att avkoda och sända.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Ingen sändning förrän den startar igen, utom i MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Avkodaren fungerar igen. Sändningen är stoppad: tryck på Aktivera Tx för att starta den igen.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Datorn är vid sin gräns</translation>
     </message>

@@ -23412,6 +23412,14 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <translation>Csak az MSK144 dekódol és ad tovább.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Amíg újra el nem indul, nincs adás, kivéve MSK144-ben.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>A dekóder ismét működik. Az adás leállt: az újraindításhoz nyomja meg a TX engedélyezése gombot.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>A PC a határán van</translation>
     </message>

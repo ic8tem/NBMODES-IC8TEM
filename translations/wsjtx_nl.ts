@@ -23089,6 +23089,14 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <translation>Alleen MSK144 blijft decoderen en uitzenden.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Geen uitzending totdat hij weer start, behalve in MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>De decoder werkt weer. Het zenden is gestopt: druk op TX inschakelen om het weer te starten.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC aan zijn limiet</translation>
     </message>

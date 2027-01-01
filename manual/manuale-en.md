@@ -6522,7 +6522,7 @@ Since 1.11.0 NBMODES notices many faults and puts them right by itself, without 
 ### Decoder, files and windows
 
 - **The decoder closes** (item 496): it restarts by itself.
-- **The decoder does not restart** (item 929, from 1.19.0): NBMODES tries again after 5, 15 and 60 seconds, on Windows too. If that is not enough it stays open: log and radio work, but it does not decode and does not transmit. Only MSK144 keeps receiving and transmitting, because it decodes without that program; if you change to another mode, TX stops. Press **Retry** in the window or in the red box. Once the decoder is running again, you turn **Enable Tx** on yourself.
+- **The decoder does not restart** (item 929, from 1.19.0): NBMODES tries again after 5, 15 and 60 seconds, on Windows too, and stops TX at the first failed attempt. If that is not enough it stays open: log and radio work, but it does not decode and does not transmit. Only MSK144 keeps receiving and transmitting, because it decodes without that program; if you change to another mode, TX stops. Press **Retry** in the window or in the red box. Once the decoder is running again a box tells you so, and you turn **Enable Tx** on yourself.
 - **Decoder left running** (item 549, after 1.12.0): if NBMODES closes suddenly, on macOS and Linux too the decoder ends by itself within a few seconds. If one is still there at the next start, NBMODES starts anyway and does not close anyone else's programs (WSJT-X, JTDX, another NBMODES).
 - **ADIF log locked** (item 496): NBMODES writes to a spare file and tries again.
 - **Windows off screen** (item 496): they come back onto the screen.

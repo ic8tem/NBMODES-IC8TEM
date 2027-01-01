@@ -24254,6 +24254,14 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <translation>MSK144 だけは、デコードと送信を続けます。</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>再び起動するまで送信しません（MSK144 を除く）。</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>デコーダーが再び動作しています。送信は停止しています。再開するには「送信許可」を押してください。</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC の性能が限界です</translation>
     </message>

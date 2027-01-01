@@ -22501,6 +22501,14 @@ Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ o
         <translation>Samo MSK144 še naprej dekodira in oddaja.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Dokler se znova ne zažene, ni oddajanja, razen v MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekoder spet deluje. Oddajanje je ustavljeno: za ponovni zagon pritisnite Omogoči TX.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Računalnik je na meji</translation>
     </message>

@@ -23089,6 +23089,14 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <translation>Aðeins MSK144 heldur áfram að afkóða og senda.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Engin sending fyrr en hann fer aftur í gang, nema í MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Afkóðarinn virkar aftur. Sending er stöðvuð: ýttu á Leyfa TX til að hefja hana aftur.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Tölvan er við mörkin</translation>
     </message>

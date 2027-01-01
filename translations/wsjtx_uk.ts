@@ -23166,6 +23166,14 @@ Until the file is back, decoding does not start.</source>
         <translation>Лише MSK144 продовжує декодувати й передавати.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Передачі не буде, доки він не запуститься знову, крім MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Декодер знову працює. Передавання зупинено: натисніть «Дозволити передачу», щоб відновити його.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>ПК на межі</translation>
     </message>

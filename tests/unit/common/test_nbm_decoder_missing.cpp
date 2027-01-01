@@ -317,7 +317,19 @@ private Q_SLOTS:
     for (auto part : {"Kind::StopFailed == failure.kind", "Kind::StateUnavailable == failure.kind", "nbmDecoderStaysDown (failure, !popup);"})
       QVERIFY2 (failed.contains (part), part);
     auto const down = body (v496, "void MainWindow::nbmDecoderStaysDown");
-    QVERIFY (down.contains ("nbmMessageStopTx (") && down.contains ("m_nbmDecoderDown = true;"));
+    // «Sì, fermala subito»: la TX si ferma al primo tentativo fallito, prima di contare le riprove
+    int const stop = failed.indexOf ("if (nbm::decrestart::txBlocked (true, m_mode)) nbmMessageStopTx (");
+    int const flag = failed.indexOf ("m_nbmDecoderDown = true;");
+    QVERIFY (failed.indexOf ("if (!m_nbmDecoderDown)") > 0 && stop > failed.indexOf ("if (!m_nbmDecoderDown)"));
+    QVERIFY (stop < flag && flag < failed.indexOf ("startRetryDelayMs ("));
+    QCOMPARE (v496.count ("m_nbmDecoderDown = true;"), 1);
+    // un decoder mai pronto e WSPR che tiene la decodifica: resta «Riprova»
+    QVERIFY (body (v496, "void MainWindow::nbmDecoderExitRestart").contains ("m_nbmDecExitPending = false;"));
+    // ripartito: si dice che la TX e' rimasta spenta, ma solo se era accesa
+    auto const ready = body (v496, "void MainWindow::nbmV496Setup");
+    QVERIFY (ready.indexOf ("wasDown = m_nbmDecoderDown;") > 0
+             && ready.indexOf ("wasDown = m_nbmDecoderDown;") < ready.indexOf ("m_nbmDecoderDown = false;"));
+    QVERIFY (ready.contains ("if (wasDown && m_nbmFaultTxHeld)"));
     QVERIFY (!down.contains ("close ()") && !down.contains ("m_valid"));
     // niente finestra che blocca log e radio
     auto const box = body (v496, "void MainWindow::nbmDecoderDownBox");
@@ -326,7 +338,6 @@ private Q_SLOTS:
     QVERIFY (body (v496, "bool MainWindow::nbmTxHeldByMessage").contains ("m_nbmDecoderDown"));
     // tranne in MSK144, che decodifica dentro NBMODES («Sì, in MSK144 resta»); uscendone la TX si ferma
     QVERIFY (body (v496, "bool MainWindow::nbmTxHeldByMessage").contains ("txBlocked (m_nbmDecoderDown, m_mode)"));
-    QVERIFY (down.contains ("if (nbm::decrestart::txBlocked (true, m_mode)) nbmMessageStopTx ("));
     auto const change = body (source ("widgets/mainwindow_modes.cpp"), "bool MainWindow::configureMode (QString");
     int const before = change.indexOf ("txAllowed = !nbm::decrestart::txBlocked");
     int const setup = change.indexOf ("configureModeSetup (mode)");

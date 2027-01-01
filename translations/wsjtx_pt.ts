@@ -23214,6 +23214,14 @@ Enquanto o ficheiro não voltar, a descodificação não arranca.</translation>
         <translation>Só o MSK144 continua a descodificar e a transmitir.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Sem transmissão até voltar a arrancar, exceto em MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>O descodificador voltou a funcionar. A transmissão está parada: prima Ativar TX para a retomar.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC no limite</translation>
     </message>

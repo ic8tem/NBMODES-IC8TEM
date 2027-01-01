@@ -24768,6 +24768,14 @@ Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elen
         <translation>Solo MSK144 continua a decodificare e a trasmettere.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Niente trasmissione finché non riparte, tranne in MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Il decoder funziona di nuovo. La trasmissione è ferma: premi Abilita TX per riavviarla.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC al limite</translation>
     </message>

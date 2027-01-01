@@ -23092,6 +23092,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>Tik MSK144 toliau dekoduoja ir perduoda.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Kol jis vėl nepasileis, perdavimo nebus, išskyrus MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekoderis vėl veikia. Siuntimas sustabdytas: norėdami vėl pradėti, paspauskite „Įjungti Tx“.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Kompiuteris ties riba</translation>
     </message>

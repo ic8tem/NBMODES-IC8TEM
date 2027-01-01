@@ -23086,6 +23086,14 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <translation>Hanya MSK144 yang tetap mendekode dan memancar.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Tidak ada pancaran sampai dekoder berjalan lagi, kecuali di MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekoder berfungsi kembali. Pancaran dihentikan: tekan Aktifkan Tx untuk memulainya lagi.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC sudah di batasnya</translation>
     </message>

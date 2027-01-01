@@ -23092,6 +23092,14 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <translation>Jen MSK144 dál dekóduje a vysílá.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Dokud se znovu nespustí, nevysílá se, kromě MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekodér opět funguje. Vysílání je zastaveno: znovu ho spustíte tlačítkem Povolit Tx.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC na hranici možností</translation>
     </message>

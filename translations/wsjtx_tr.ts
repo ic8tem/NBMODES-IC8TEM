@@ -23212,6 +23212,14 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <translation>Yalnızca MSK144 kod çözmeye ve göndermeye devam eder.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Yeniden başlayana kadar gönderme yok, MSK144 hariç.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Kod çözücü yeniden çalışıyor. Gönderme durduruldu: yeniden başlatmak için TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Bilgisayar sınırda</translation>
     </message>

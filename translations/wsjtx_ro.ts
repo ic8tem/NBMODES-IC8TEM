@@ -23092,6 +23092,14 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <translation>Doar MSK144 continuă să decodeze și să emită.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Fără emisie până când repornește, cu excepția MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Decodorul funcționează din nou. Emisia este oprită: apasă Activează Tx pentru a o reporni.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC la limită</translation>
     </message>

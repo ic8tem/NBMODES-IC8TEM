@@ -23595,6 +23595,14 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <translation>Només MSK144 continua descodificant i transmetent.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Sense transmissió fins que torni a arrencar, excepte en MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>El descodificador torna a funcionar. La transmissió està aturada: premeu Activa TX per tornar-la a engegar.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC al límit</translation>
     </message>

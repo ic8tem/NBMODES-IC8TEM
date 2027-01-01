@@ -99,6 +99,13 @@ void MainWindow::nbmDecoderExited (DecoderBackend::Failure const& failure)
     showStatusMessage (tr ("Decoder closed by itself: restarted"));
 }
 
+// voce 929: nel riquadro rosso e nella finestra con «Riprova»
+static QString nbmDecoderDownText ()
+{
+  return MainWindow::tr ("The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.")
+    + QLatin1Char {' '} + MainWindow::tr ("Only MSK144 keeps decoding and transmitting.");
+}
+
 void MainWindow::nbmDecoderExitRestart (int tries)
 {
   if (m_closing) return;
@@ -109,7 +116,16 @@ void MainWindow::nbmDecoderExitRestart (int tries)
   if (DecodeOwner::Wsprd == m_decodeOwner)
     {
       if (tries < 150) QTimer::singleShot (2000, this, [this, tries] {nbmDecoderExitRestart (tries + 1);});
-      else LOG_WARN ("DECODER: non riavviato, WSPR occupa la decodifica da 5 minuti");
+      else
+        {
+          LOG_WARN ("DECODER: non riavviato, WSPR occupa la decodifica da 5 minuti");
+          if (m_nbmDecoderDown)   // voce 929: TX ferma, senza «Riprova» non ripartirebbe piu'
+            {
+              m_nbmDecExitPending = false;
+              nbmShowAlert (QStringLiteral ("decoder"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Decoder Error"),
+                            nbmDecoderDownText ());
+            }
+        }
       return;
     }
   requestDecoderRestart ("decoder exited by itself (voce 496)");
@@ -126,6 +142,14 @@ bool MainWindow::nbmDecoderReplacementFailed (DecoderBackend::Failure const& fai
     || Kind::HandshakeRefused == failure.kind || Kind::HandshakeMalformed == failure.kind
     || Kind::StopFailed == failure.kind || Kind::StateUnavailable == failure.kind;   // voce 929
   if (!startup || !m_nbmDecExitPending || m_closing || m_automated_test) return false;
+  // IC8TEM-Claude (1/1/2027, voce 929, IC8TEM: «Sì, fermala subito»): la TX si ferma gia' al primo tentativo fallito. Prima, con
+  // gli avvii che scadono (30, 60 e 120 s) e le attese, si chiamava senza decodificare fino a circa 7 minuti. In MSK144 no
+  if (!m_nbmDecoderDown)
+    {
+      if (nbm::decrestart::txBlocked (true, m_mode)) nbmMessageStopTx (tr ("Decoder Error"));
+      else LOG_INFO ("DECODER: in " << m_mode.toStdString () << " la TX resta permessa, la decodifica e' dentro NBMODES");
+      m_nbmDecoderDown = true;
+    }
   auto const delay = nbm::decrestart::startRetryDelayMs (++m_nbmDecStartRetries);
   if (delay <= 0)
     {
@@ -143,7 +167,8 @@ bool MainWindow::nbmDecoderReplacementFailed (DecoderBackend::Failure const& fai
   // IC8TEM-Claude (22/12, voce 551, seconda revisione): si arriva qui anche con un decoder fermato da
   // NBMODES (bloccato sotto carico) e uno nuovo che non e' ancora partito: «si e' chiuso da solo: riavviato» diceva il
   // contrario. Nel riquadro rosso, che si vede in ogni vista; lo toglie il decoder pronto (nbmV496Setup)
-  nbmShowAlert (QStringLiteral ("decoder"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Decoder Error"), tr ("The decoder did not start: new attempt in %1 s").arg (delay / 1000));
+  nbmShowAlert (QStringLiteral ("decoder"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Decoder Error"), tr ("The decoder did not start: new attempt in %1 s").arg (delay / 1000)
+                + QLatin1Char {'\n'} + tr ("No transmission until it starts again, except in MSK144."));
   QTimer::singleShot (delay, this, [this] {nbmDecoderExitRestart (0);});
   return true;
 }
@@ -153,12 +178,6 @@ bool MainWindow::nbmDecoderReplacementFailed (DecoderBackend::Failure const& fai
 // chiamerebbe alla cieca) e niente la riaccende finche' il decoder non torna. «Riprova» sta nel messaggio, che non blocca la
 // finestra, e nel riquadro rosso, che per questo avviso non si chiude: se no non ci sarebbe piu' modo di riprovare.
 // «Sì, in MSK144 resta»: MSK144 decodifica dentro NBMODES, li' la TX non si tocca (nbm::decrestart::txBlocked)
-static QString nbmDecoderDownText ()
-{
-  return MainWindow::tr ("The decoder is stopped: no decoding and no transmission until it starts again. Log and radio keep working.")
-    + QLatin1Char {' '} + MainWindow::tr ("Only MSK144 keeps decoding and transmitting.");
-}
-
 void MainWindow::nbmDecoderStaysDown (DecoderBackend::Failure const& failure, bool withBox)
 {
   using Kind = DecoderBackend::Failure::Kind;
@@ -169,10 +188,7 @@ void MainWindow::nbmDecoderStaysDown (DecoderBackend::Failure const& failure, bo
   auto const detail = m_decoderBackend->failureDetail (reason).trimmed ();
   LOG_ERROR ("DECODER: fermo dopo tutte le riprove, NBMODES resta aperto senza decodifica: "
              << detail.simplified ().toStdString ());
-  if (nbm::decrestart::txBlocked (true, m_mode)) nbmMessageStopTx (tr ("Decoder Error"));
-  else LOG_INFO ("DECODER: in " << m_mode.toStdString () << " la TX resta permessa, la decodifica e' dentro NBMODES");
-  m_nbmDecoderDown = true;
-  m_nbmDecStartRetries = 0;
+  m_nbmDecStartRetries = 0;   // la TX e' ferma dal primo tentativo fallito (nbmDecoderReplacementFailed)
   nbmClearAlert (QStringLiteral ("decoder"), true);   // anche se l'operatore aveva chiuso quello delle riprove
   nbmShowAlert (QStringLiteral ("decoder"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Decoder Error"),
                 nbmDecoderDownText (), nbm::alerts::kFrontMs);
@@ -678,10 +694,17 @@ void MainWindow::nbmV496Setup ()
       if (m_nbmDecExitPending) LOG_INFO ("DECODER: ripartito dopo l'uscita da solo o il riavvio automatico");   // voce 551
       m_nbmDecExitPending = false;
       m_nbmDecStartRetries = 0;
-      if (m_nbmDecoderDown) LOG_INFO ("DECODER: di nuovo pronto dopo «Riprova»; la TX la riaccende l'operatore");   // voce 929
+      bool const wasDown = m_nbmDecoderDown;   // voce 929
       m_nbmDecoderDown = false;
       if (m_nbmDecoderDownBox) m_nbmDecoderDownBox->close ();
       nbmClearAlert (QStringLiteral ("decoder"));   // voce 551
+      // voce 929: il riquadro sparisce, e chi aveva la TX accesa deve sapere che e' rimasta spenta (come nella voce 928)
+      if (wasDown && m_nbmFaultTxHeld)
+        {
+          LOG_INFO ("DECODER: di nuovo pronto; la TX la riaccende l'operatore");
+          nbmShowAlert (QStringLiteral ("txheld"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Transmission stopped"),
+                        tr ("The decoder works again. Transmission is stopped: press Enable Tx to start it again."));
+        }
       if (!m_nbmMissingFile.isEmpty ())
         {
           LOG_INFO ("DECODER: il file che mancava e' tornato, decoder pronto");

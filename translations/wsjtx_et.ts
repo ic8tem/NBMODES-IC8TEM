@@ -23218,6 +23218,14 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <translation>Ainult MSK144 dekodeerib ja saadab edasi.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Kuni see uuesti käivitub, ei saadeta, välja arvatud MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekooder töötab jälle. Saatmine on peatatud: taaskäivitamiseks vajuta Luba Tx.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Arvuti on piiri peal</translation>
     </message>

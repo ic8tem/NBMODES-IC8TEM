@@ -23211,6 +23211,14 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <translation>Seul MSK144 continue à décoder et à émettre.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Pas d&apos;émission tant qu&apos;il n&apos;a pas redémarré, sauf en MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Le décodeur fonctionne à nouveau. L&apos;émission est arrêtée : appuyez sur Activer Tx pour la relancer.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC à sa limite</translation>
     </message>

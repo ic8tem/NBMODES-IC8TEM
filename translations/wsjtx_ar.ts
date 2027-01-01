@@ -23101,6 +23101,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>يستمر MSK144 وحده في فك الترميز والإرسال.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>لا إرسال حتى يعمل من جديد، باستثناء MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>عاد مفكك الترميز إلى العمل. الإرسال متوقف: اضغط «تفعيل TX» لبدئه من جديد.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>الحاسوب عند أقصى طاقته</translation>
     </message>

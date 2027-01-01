@@ -23089,6 +23089,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>केवल MSK144 डिकोडिंग और प्रसारण जारी रखता है।</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>इसके फिर से शुरू होने तक प्रसारण नहीं होगा, MSK144 को छोड़कर।</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>डिकोडर फिर से काम कर रहा है। प्रसारण रुका है: इसे फिर शुरू करने के लिए Enable Tx दबाएँ।</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC अपनी सीमा पर</translation>
     </message>

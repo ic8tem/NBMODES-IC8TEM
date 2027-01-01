@@ -23089,6 +23089,14 @@ Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner he
         <translation>Bare MSK144 fortsetter å dekode og sende.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Ingen sending før den starter igjen, unntatt i MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekoderen virker igjen. Sendingen er stoppet: trykk Aktiver Tx for å starte den igjen.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC-en er på grensen</translation>
     </message>

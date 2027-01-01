@@ -23086,6 +23086,14 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <translation>MSK144만 디코딩과 송신을 계속합니다.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>다시 시작될 때까지 송신하지 않습니다(MSK144 제외).</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>디코더가 다시 작동합니다. 송신이 중지되었습니다. 다시 시작하려면 Enable Tx를 누르십시오.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC가 한계에 도달함</translation>
     </message>

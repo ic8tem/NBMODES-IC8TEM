@@ -24381,6 +24381,14 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <translation>Kun MSK144 dekoder og sender fortsat.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Ingen sending, før den starter igen, undtagen i MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekoderen virker igen. Udsendelsen er stoppet: tryk på Aktiver Tx for at starte den igen.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>PC&apos;en er ved grænsen</translation>
     </message>

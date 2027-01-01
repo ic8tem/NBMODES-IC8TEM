@@ -23749,6 +23749,14 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <translation>Tylko MSK144 nadal dekoduje i nadaje.</translation>
     </message>
     <message>
+        <source>No transmission until it starts again, except in MSK144.</source>
+        <translation>Brak nadawania, dopóki nie uruchomi się ponownie, z wyjątkiem MSK144.</translation>
+    </message>
+    <message>
+        <source>The decoder works again. Transmission is stopped: press Enable Tx to start it again.</source>
+        <translation>Dekoder znów działa. Nadawanie zostało zatrzymane: naciśnij „Włącz TX”, aby je wznowić.</translation>
+    </message>
+    <message>
         <source>PC at its limit</source>
         <translation>Komputer na granicy możliwości</translation>
     </message>
