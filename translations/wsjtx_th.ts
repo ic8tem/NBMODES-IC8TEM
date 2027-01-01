@@ -32319,6 +32319,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>เว้นว่างไว้: %1 (กริดคร่อมหลายรัฐ), %2 (ไม่มีโลเคเตอร์)</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO ที่ยังไม่ได้ส่ง…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>ยังไม่ได้ส่ง (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -37450,6 +37458,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>เขียนรัฐของสหรัฐฯ ใน QSO ที่ยังไม่มี จากโลเคเตอร์และ CALL3 โดยถามก่อน</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO ที่ QRZ, Club Log, eQSL หรือ LoTW ปฏิเสธ พร้อมสาเหตุ คุณสามารถส่งอีกครั้งได้</translation>
     </message>
 </context>
 <context>
@@ -42818,6 +42830,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>ตัวรับที่เคยใช้และรายการโปรด</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO ที่ยังไม่ได้ส่ง</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>บริการ</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>สาเหตุ</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>ส่งอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>นำออกจากรายการ</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>ถูกบริการปฏิเสธ หรือถูก TQSL ข้าม จะไม่มีการส่งใด ๆ จนกว่าคุณจะกด «ส่งอีกครั้ง» และ QSO จะออกจากรายการเมื่อได้รับการยอมรับ</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>การอัปโหลดอัตโนมัติปิดอยู่ กรุณาเปิดก่อน: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>นำ %1 QSO ออกจากรายการนี้หรือไม่? QSO จะยังอยู่ในล็อก</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL ข้าม: ส่งไปแล้ว หรืออยู่นอกช่วงวันที่ของใบรับรอง</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>รออยู่ในคิว</translation>
     </message>
 </context>
 </TS>

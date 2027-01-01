@@ -33107,6 +33107,14 @@ Els estats que ja són al registre no canvien. Es conserva una còpia del regist
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Deixats buits: %1 (quadrat en més d&apos;un estat), %2 (sense locator).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO no enviats…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>No enviats (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -41354,6 +41362,10 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Escriu l&apos;estat dels EUA als QSO que no el tenen, a partir del locator i de CALL3. Primer ho demana.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>Els QSO rebutjats per QRZ, Club Log, eQSL o LoTW, amb el motiu. Els podeu tornar a enviar.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43541,6 +43553,49 @@ NBMODES es tanca ara: torneu-lo a obrir i la trobareu. La configuració actual e
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Receptors usats i preferits</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO no enviats</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Servei</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Motiu</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Torna a enviar</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Treu de la llista</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Rebutjats pels serveis o omesos per TQSL. No s&apos;envia res fins que premeu «Torna a enviar»; un QSO surt de la llista quan s&apos;accepta.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>La pujada automàtica està desactivada, activeu-la primer: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Treure %1 QSO d&apos;aquesta llista? Es queden al registre.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Omès per TQSL: ja enviat o fora de les dates del certificat</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>En espera a la cua</translation>
     </message>
 </context>
 </TS>

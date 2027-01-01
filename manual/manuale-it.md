@@ -6698,7 +6698,7 @@ registro di **MSHV** (LZ2HV), adattata.
   il log non cambia. Se la data non è valida diventa rossa e non filtra niente.
 - La tabella: Data, Inizio, Fine, Nominativo, Locatore, Inv., Ric., Modo, Banda, Freq kHz, Prop, Distanza, Commento.
   Clic su un titolo per ordinare; **doppio clic** su una riga per modificarla.
-- In basso: **Modifica QSO**, **Aggiungi QSO a mano**, **Elimina selezionati**, **Ordine predefinito**, **Chiudi**.
+- In basso: **Modifica QSO**, **Aggiungi QSO a mano**, **Elimina selezionati**, **Ordine predefinito**, **Non inviati** (dalla 1.19), **Chiudi**.
 - Dalla 1.18.0 la tabella è in ordine di **data e ora insieme**, col QSO più recente in alto. Un clic su **Data**, **Inizio** o
   **Fine** ordina per data e ora e non mescola i giorni. Cambia solo la vista: il file ADIF resta com'è.
 
@@ -6865,7 +6865,7 @@ nuovi partono da soli per LoTW:
   la coda resta ferma finché non spegni e riaccendi la voce, o al prossimo avvio;
 - la posizione vale per un nominativo solo: i QSO fatti con un altro (per esempio /P) non partono, e la barra di stato lo dice;
 - se il certificato ha una password TQSL la chiede ogni volta: dopo 5 minuti senza risposta NBMODES rinuncia e avvisa;
-- i QSO che TQSL salta (già mandati, o fuori dalle date del certificato) restano copiati in `lotw-saltati.adi`.
+- i QSO che TQSL salta (già mandati, o fuori dalle date del certificato) restano copiati in `lotw-saltati.adi` e li trovi in **Non inviati**.
 
 ### Come lavora la coda
 
@@ -6877,10 +6877,21 @@ Le regole vengono da **Club Log Universal Listener** di IK2JUB, riscritte:
   minuti;
 - senza rete, o con il servizio occupato, la coda riprova da sola con attese crescenti (10, 20, 40… secondi, poi ogni 5
   minuti);
-- un QSO che il servizio rifiuta per sempre va in `uploads-rifiutati.adi`, accanto alla coda;
+- un QSO che il servizio rifiuta per sempre va in `uploads-rifiutati.adi`, accanto alla coda, e lo trovi in **Non inviati**;
 - all'avvio la coda rimasta riparte dopo 30 secondi, non mentre il programma si apre.
 
 Con i **sottoprofili** ogni QSO parte col suo nominativo (STATION_CALLSIGN); vedi «Sottoprofili per nominativo».
+
+### QSO non inviati
+
+Nella finestra del log il pulsante **Non inviati** (col numero), o **☰ Menu › QSO non inviati…**, apre l'elenco dei QSO rifiutati da
+QRZ, Club Log o eQSL e di quelli saltati da TQSL, col motivo (voce 941, dalla 1.19). Ci sono anche quelli messi da parte dalle versioni
+di prima.
+
+- **Rimanda** rimette in coda i QSO scelti. Da solo non parte niente. Il servizio deve essere acceso, se no NBMODES te lo dice.
+- Un QSO esce dall'elenco quando il servizio lo accetta; se lo rifiuta di nuovo resta, col motivo nuovo.
+- **Togli dall'elenco** lo toglie solo da qui: nel log resta.
+- Se il QSO è sbagliato, prima correggilo nel log: si corregge anche nell'elenco.
 
 ### QSO corretto nel log
 

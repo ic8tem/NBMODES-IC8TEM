@@ -52,8 +52,10 @@ namespace nbm
     void submit (QString const& adifRecord);
     // voce 940: gli stessi QSO, gia' corretti nel log, di nuovo a un servizio solo (se e' acceso); lo chiede l'operatore
     void resend (Service s, QStringList const& records);
-    // voce 940: QSO corretto nel log. Se e' in coda si corregge li'; torna i servizi accesi che non l'avevano in coda
-    QList<Service> correct (QString const& from, QString const& to);
+    // voce 941: il QSO aspetta gia' in quella coda
+    bool holds (Service s, QString const& record) const;
+    // voce 940: QSO corretti nel log: quelli in coda si correggono li'; torna le loro chiavi, servizio per servizio
+    QMap<int, QSet<QString>> correct (qsofix::Fixes const& fixes);
     void retryQueued ();
     int queued (Service s) const {return lane (s).queue.size ();}
     static QString service (Service s)

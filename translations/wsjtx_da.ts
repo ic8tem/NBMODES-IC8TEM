@@ -33957,6 +33957,14 @@ Stater, der allerede er i loggen, ændres ikke. En kopi af loggen gemmes.</trans
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Ladt tomme: %1 (felt i mere end én stat), %2 (ingen lokator).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO&apos;er, der ikke er sendt…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Ikke sendt (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -42204,6 +42212,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Skriver den amerikanske stat i de QSO&apos;er, der mangler den, ud fra lokatoren og CALL3. Spørger først.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO&apos;er afvist af QRZ, Club Log, eQSL eller LoTW, med årsagen. Du kan sende dem igen.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -44391,6 +44403,49 @@ NBMODES lukker nu: åbn det igen, så finder du dem. De nuværende indstillinger
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Brugte modtagere og favoritter</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO&apos;er, der ikke er sendt</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Tjeneste</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Årsag</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Send igen</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Fjern fra listen</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Afvist af tjenesterne eller sprunget over af TQSL. Intet sendes, før du trykker på «Send igen»; en QSO forlader listen, når den accepteres.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automatisk upload er slået fra, slå den til først: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Fjern %1 QSO&apos;er fra denne liste? De bliver i loggen.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Sprunget over af TQSL: allerede sendt eller uden for certifikatets datoer</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Venter i køen</translation>
     </message>
 </context>
 </TS>

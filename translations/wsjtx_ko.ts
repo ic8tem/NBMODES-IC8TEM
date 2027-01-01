@@ -32319,6 +32319,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>비워 둠: %1(여러 주에 걸친 그리드), %2(로케이터 없음).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>전송되지 않은 QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>미전송 (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -37450,6 +37458,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>주가 없는 QSO에 로케이터와 CALL3으로 미국 주를 기록합니다. 먼저 묻습니다.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QRZ, Club Log, eQSL 또는 LoTW에서 거부한 QSO와 그 이유입니다. 다시 보낼 수 있습니다.</translation>
     </message>
 </context>
 <context>
@@ -42743,6 +42755,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>사용한 수신기 및 즐겨찾기</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>전송되지 않은 QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>서비스</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>이유</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>다시 보내기</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>목록에서 제거</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>서비스에서 거부했거나 TQSL이 건너뛴 항목입니다. «다시 보내기»를 누르기 전에는 아무것도 전송되지 않으며, 수락된 QSO는 목록에서 빠집니다.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>자동 업로드가 꺼져 있습니다. 먼저 켜십시오: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>이 목록에서 QSO %1개를 제거할까요? 로그에는 남습니다.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL이 건너뜀: 이미 전송되었거나 인증서 날짜 범위를 벗어남</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>대기열에서 대기 중</translation>
     </message>
 </context>
 </TS>

@@ -32334,6 +32334,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>تُركت فارغة: %1 (مربع يمتد على أكثر من ولاية)، %2 (بلا محدد موقع).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO غير المرسلة…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>غير المرسلة (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -37480,6 +37488,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>يكتب الولاية الأمريكية في الاتصالات التي لا تحتوي عليها، من محدد الموقع وCALL3. يسأل أولاً.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>اتصالات QSO التي رفضها QRZ أو Club Log أو eQSL أو LoTW، مع السبب. يمكنك إعادة إرسالها.</translation>
     </message>
 </context>
 <context>
@@ -42778,6 +42790,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>المستقبلات المستخدمة والمفضلة</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO غير المرسلة</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>الخدمة</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>السبب</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>إعادة الإرسال</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>إزالة من القائمة</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>رفضتها الخدمات أو تخطّاها TQSL. لا يُرسل شيء حتى تضغط «إعادة الإرسال»؛ ويخرج QSO من القائمة عند قبوله.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>الرفع التلقائي متوقف، شغّله أولًا: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>هل تريد إزالة %1 QSO من هذه القائمة؟ ستبقى في السجل.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>تخطّاه TQSL: أُرسل من قبل، أو خارج تواريخ الشهادة</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>في قائمة الانتظار</translation>
     </message>
 </context>
 </TS>

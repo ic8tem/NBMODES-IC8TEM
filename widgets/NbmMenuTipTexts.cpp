@@ -421,6 +421,7 @@ namespace nbm
         {"nbmActLogCabrillo", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the log in Cabrillo format for a contest."), nullptr, false, false},
         {"nbmActLogEdi", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the log in EDI format for VHF and UHF contests."), nullptr, false, false},
         {"nbmActLogStates", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first."), nullptr, false, false},   // voce 858
+        {"nbmActLogNotSent", QT_TRANSLATE_NOOP ("NbmMenuTips", "The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again."), nullptr, false, false},   // voce 941
         {"nbmActLogOqrs", QT_TRANSLATE_NOOP ("NbmMenuTips", "Extracts the QSOs with one station, to answer a QSL request."), nullptr, false, false},
         {"nbmMenuLogSend", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sends the selected QSOs (or all, after a confirmation) to this service. Needs the Internet."), nullptr, true, false},
         {"nbmActPingNarrow", QT_TRANSLATE_NOOP ("NbmMenuTips", "Decodes again only this ping, with a narrow window."), nullptr, false, false},

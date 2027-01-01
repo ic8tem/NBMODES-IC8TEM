@@ -11,6 +11,7 @@
 
 #include "Logger.hpp"
 #include "widgets/NbmLogBatchUpload.hpp"
+#include "widgets/NbmNotSent.hpp"
 #include "moc_NbmLotwAuto.cpp"
 
 #ifdef Q_OS_WIN
@@ -102,11 +103,11 @@ namespace nbm
     pump ();
   }
 
-  bool LotwAuto::correct (QString const& from, QString const& to)
+  QSet<QString> LotwAuto::correct (qsofix::Fixes const& fixes)
   {
-    if (!qsofix::replace (queue_, flight_, from, to)) return false;
-    save ();
-    return true;
+    auto const done = qsofix::replace (queue_, flight_, fixes);
+    if (!done.isEmpty ()) save ();
+    return done;
   }
 
   void LotwAuto::save ()
@@ -124,12 +125,17 @@ namespace nbm
   // TQSL usa gli stessi codici per «gia' mandati» e «fuori dalle date del certificato»: quei QSO si tengono da parte, non si perdono
   QString LotwAuto::skippedFile () const {return QFileInfo {queueFile_}.absoluteDir ().absoluteFilePath (QStringLiteral ("lotw-saltati.adi"));}
 
-  void LotwAuto::keepSkipped ()
+  // voce 941: col motivo, per la finestra «Non inviati»
+  void LotwAuto::keepSkipped (QString const& why)
   {
-    QFile f {skippedFile ()};
-    QByteArray data;
-    for (int i = 0; i < sent_ && i < queue_.size (); ++i) data += queue_[i].record.toUtf8 () + '\n';
-    if (!f.open (QIODevice::Append) || f.write (data) != data.size ()) LOG_ERROR ("LOTW automatico: non si scrive " << f.fileName ().toStdString ());
+    QList<notsent::Entry> skipped;
+    for (int i = 0; i < sent_ && i < queue_.size (); ++i) skipped << notsent::Entry {notsent::Kind::Lotw, queue_[i].record, why};
+    if (!notsent::Store {QFileInfo {queueFile_}.absolutePath ()}.add (skipped)) LOG_ERROR ("LOTW automatico: non si scrive " << skippedFile ().toStdString ());
+  }
+
+  bool LotwAuto::holds (QString const& record) const
+  {
+    return std::any_of (queue_.begin (), queue_.end (), [&record] (Entry const& e) {return qsofix::same (e.record, record);});
   }
 
   void LotwAuto::pump ()
@@ -216,7 +222,13 @@ namespace nbm
       {
       case Outcome::Done:
       case Outcome::DoneSome:
-        if (o == Outcome::DoneSome) keepSkipped ();
+        if (o == Outcome::DoneSome) keepSkipped (output);
+        else
+          {
+            QList<notsent::Entry> done;
+            for (int i = 0; i < sent_ && i < queue_.size (); ++i) done << notsent::Entry {notsent::Kind::Lotw, queue_[i].record, {}};
+            notsent::Store {QFileInfo {queueFile_}.absolutePath ()}.remove (done);
+          }
         queue_.remove (0, qMin (sent_, int (queue_.size ())));
         save ();
         Q_EMIT result (true, o == Outcome::Done ? tr ("%1 QSOs signed and sent to LoTW").arg (sent_)

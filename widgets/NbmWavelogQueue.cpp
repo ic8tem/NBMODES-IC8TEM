@@ -63,11 +63,11 @@ namespace nbm
       pump ();
     }
 
-    bool Queue::correct (QString const& from, QString const& to)
+    QSet<QString> Queue::correct (qsofix::Fixes const& fixes)
     {
-      if (!qsofix::replace (records_, flight_, from, to)) return false;
-      saveQueue (file_, records_);
-      return true;
+      auto const done = qsofix::replace (records_, flight_, fixes);
+      if (!done.isEmpty ()) saveQueue (file_, records_);
+      return done;
     }
 
     void Queue::pump ()

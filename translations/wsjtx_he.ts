@@ -32322,6 +32322,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>נשארו ריקים: %1 (ריבוע ביותר ממדינה אחת), %2 (ללא לוקייטור).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO שלא נשלחו…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>לא נשלחו (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -37456,6 +37464,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>כותב את המדינה בארה&quot;ב בקשרים שאין להם, לפי הלוקייטור ו-CALL3. שואל קודם.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>רשומות QSO שנדחו על ידי QRZ,‏ Club Log,‏ eQSL או LoTW, עם הסיבה. אפשר לשלוח אותן שוב.</translation>
     </message>
 </context>
 <context>
@@ -42750,6 +42762,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>מקלטים שהיו בשימוש ומועדפים</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO שלא נשלחו</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>שירות</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>סיבה</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>שלח שוב</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>הסר מהרשימה</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>נדחו על ידי השירותים או דולגו על ידי TQSL. דבר לא נשלח עד שתלחץ על «שלח שוב»; QSO יוצא מהרשימה כשהוא מתקבל.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>ההעלאה האוטומטית כבויה, הפעל אותה תחילה: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>להסיר %1 QSO מרשימה זו? הם נשארים ביומן.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>דולג על ידי TQSL: כבר נשלח, או מחוץ לתאריכי התעודה</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>ממתין בתור</translation>
     </message>
 </context>
 </TS>

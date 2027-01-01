@@ -32690,6 +32690,14 @@ Logis juba olevaid osariike ei muudeta. Logist säilitatakse koopia.</translatio
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Tühjaks jäetud: %1 (ruut mitmes osariigis), %2 (lokaatorita).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Saatmata QSO-d…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Saatmata (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -40938,6 +40946,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Kirjutab USA osariigi QSOdesse, millel seda pole, lokaatori ja CALL3 järgi. Enne küsib.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QRZ, Club Logi, eQSL-i või LoTW tagasi lükatud QSO-d koos põhjusega. Saate need uuesti saata.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43200,6 +43212,49 @@ NBMODES sulgub nüüd: avage see uuesti ja leiate need eest. Praegused seaded s�
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Kasutatud ja lemmikvastuvõtjad</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Saatmata QSO-d</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Teenus</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Põhjus</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Saada uuesti</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Eemalda loendist</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Teenuste poolt tagasi lükatud või TQSL-i vahele jäetud. Midagi ei saadeta enne, kui vajutate «Saada uuesti»; QSO lahkub loendist, kui see vastu võetakse.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automaatne üleslaadimine on välja lülitatud, lülitage see esmalt sisse: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Kas eemaldada sellest loendist %1 QSO-d? Need jäävad logisse.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL jättis vahele: juba saadetud või väljaspool sertifikaadi kuupäevi</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Ootab järjekorras</translation>
     </message>
 </context>
 </TS>

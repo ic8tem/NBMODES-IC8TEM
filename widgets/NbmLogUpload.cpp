@@ -7,6 +7,7 @@
 #include "widgets/NbmKeychain.hpp"
 #include "widgets/NbmLogBatchUpload.hpp"
 #include "widgets/NbmLogBook.hpp"
+#include "widgets/NbmNotSent.hpp"
 #include "Network/eqsl.h"
 #include <QCoreApplication>
 #include <QCryptographicHash>
@@ -201,11 +202,9 @@ namespace nbm
   // QSO che il servizio non vuole (400, RESULT=FAIL): fuori dalla coda ma non persi, accanto alla coda
   void LogUpload::saveRejected (Service s, QString const& record, QString const& reason)
   {
-    QFile f {QFileInfo {queueFile_}.absolutePath () + QStringLiteral ("/uploads-rifiutati.adi")};
-    if (!f.open (QIODevice::Append | QIODevice::Text)) return;
-    QTextStream ts {&f};
-    ts.setCodec ("UTF-8");
-    ts << fileTag (s) << record << '\t' << oneLine (reason) << '\n';
+    // voce 941: li mostra la finestra «Non inviati», uno per QSO
+    if (!notsent::Store {QFileInfo {queueFile_}.absolutePath ()}.add ({{notsent::Kind (int (s)), record, oneLine (reason)}}))
+      LOG_ERROR ("INVIO LOG " << serviceName (s).toStdString () << ": non si scrive uploads-rifiutati.adi");
   }
 
   void LogUpload::enqueue (Service s, QString const& record)
@@ -221,23 +220,25 @@ namespace nbm
     for (auto r : records)
       if (r = r.replace ('\n', ' ').trimmed (); !r.isEmpty ()) enqueue (s, qsofix::closed (r));
     saveQueue ();
-    uploadpolicy::newQso (lane (s).state);
-    resumeIfChanged (s);
-    pump ();
+    setEnabled (s, true);   // lo chiede l'operatore: si prova anche dopo uno stop
   }
 
-  QList<LogUpload::Service> LogUpload::correct (QString const& from, QString const& to)
+  bool LogUpload::holds (Service s, QString const& record) const
   {
-    QList<Service> missing;
-    bool changed = false;
+    auto const& q = lane (s).queue;
+    return std::any_of (q.begin (), q.end (), [&record] (QString const& r) {return qsofix::same (r, record);});
+  }
+
+  QMap<int, QSet<QString>> LogUpload::correct (qsofix::Fixes const& fixes)
+  {
+    QMap<int, QSet<QString>> done;
     for (auto s : kServices)
       {
-        bool const queued = qsofix::replace (queue (s), lane (s).flight, from, to);
-        changed = changed || queued;
-        if (enabled (s) && !queued) missing << s;
+        auto const keys = qsofix::replace (queue (s), lane (s).flight, fixes);
+        if (!keys.isEmpty ()) done.insert (int (s), keys);
       }
-    if (changed) saveQueue ();
-    return missing;
+    if (!done.isEmpty ()) saveQueue ();
+    return done;
   }
 
   // la richiesta parte coi primi «count» della coda
@@ -477,6 +478,10 @@ namespace nbm
         {
           // i QSO mandati sono i primi della coda: nel frattempo se ne possono essere aggiunti solo in fondo
           int const n = std::min (count, int (q.size ()));
+          // voce 941: accettati, quindi fuori dall'elenco dei non inviati
+          QList<notsent::Entry> sent;
+          for (auto const& r : q.mid (0, n)) sent << notsent::Entry {notsent::Kind (int (s)), r, {}};
+          notsent::Store {QFileInfo {queueFile_}.absolutePath ()}.remove (sent);
           q.erase (q.begin (), q.begin () + n);
           saveQueue ();
           Q_EMIT result (name, true, batch ? tr ("%1 QSOs accepted (Club Log processes them within a minute)").arg (n)

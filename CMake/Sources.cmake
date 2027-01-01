@@ -336,6 +336,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmClubLogDxccFetch.cpp
   widgets/NbmDxccOnline.cpp
   widgets/NbmLogWindow.cpp
+  widgets/NbmNotSentWindow.cpp   # voce 941: QSO non inviati
   widgets/NbmLogBatchUpload.cpp
   widgets/NbmLotwAuto.cpp   # voce 797: invio automatico a LoTW
   widgets/NbmFullCopy.cpp   # voce 798: copia completa in un file

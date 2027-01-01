@@ -32325,6 +32325,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Palikta tuščių: %1 (kvadratas keliose valstijose), %2 (be lokatoriaus).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Neišsiųsti QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Neišsiųsta (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -37462,6 +37470,10 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Įrašo JAV valstiją į QSO, kurie jos neturi, pagal lokatorių ir CALL3. Pirma klausia.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO, kuriuos atmetė QRZ, Club Log, eQSL arba LoTW, su priežastimi. Galite juos išsiųsti dar kartą.</translation>
     </message>
 </context>
 <context>
@@ -42832,6 +42844,49 @@ Importuoti: jo QSO vieną kartą nukopijuojami į NBMODES žurnalą be pasikarto
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Naudoti ir mėgstami imtuvai</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Neišsiųsti QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Paslauga</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Priežastis</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Siųsti dar kartą</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Šalinti iš sąrašo</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Atmesti paslaugų arba praleisti TQSL. Niekas nesiunčiama, kol nepaspausite «Siųsti dar kartą»; QSO pašalinamas iš sąrašo, kai jis priimamas.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automatinis įkėlimas išjungtas, pirmiausia jį įjunkite: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Pašalinti %1 QSO iš šio sąrašo? Jie lieka žurnale.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL praleido: jau išsiųsta arba nepatenka į sertifikato datas</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Laukia eilėje</translation>
     </message>
 </context>
 </TS>

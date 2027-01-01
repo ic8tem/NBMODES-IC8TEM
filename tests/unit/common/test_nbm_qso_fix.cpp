@@ -19,6 +19,7 @@ namespace
     return QStringLiteral ("<CALL:%1>%2 <MODE:4>MFSK <SUBMODE:3>FT4 <RST_SENT:3>%3 <QSO_DATE:8>20270101 <TIME_ON:6>%4 <BAND:3>20m")
       .arg (call.size ()).arg (call, rst, time);
   }
+  qsofix::Fixes one (QString const& from, QString const& to) {return qsofix::fixes ({qMakePair (from, to)});}
   QByteArray slurp (QString const& path) {QFile f {path}; return f.open (QIODevice::ReadOnly) ? f.readAll () : QByteArray {};}
 }
 
@@ -55,15 +56,15 @@ private Q_SLOTS:
     QStringList q {rec ("N0AAA"), rec ("N0BBB"), rec ("N0CCC")};
     qsofix::Flight f;
     f.count = 1;
-    QVERIFY (!qsofix::replace (q, f, rec ("N0AAA"), rec ("N0AAB")));   // in viaggio
-    QVERIFY (!qsofix::replace (q, f, rec ("N0AAB"), rec ("N0AAC")));   // corretto due volte
+    QVERIFY (qsofix::replace (q, f, one (rec ("N0AAA"), rec ("N0AAB"))).isEmpty ());   // in viaggio
+    QVERIFY (qsofix::replace (q, f, one (rec ("N0AAB"), rec ("N0AAC"))).isEmpty ());   // corretto due volte
     QCOMPARE (q[0], rec ("N0AAA"));
-    QVERIFY (qsofix::replace (q, f, rec ("N0BBB"), rec ("N0BBD")));
+    QCOMPARE (qsofix::replace (q, f, one (rec ("N0BBB"), rec ("N0BBD"))), QSet<QString> {qsofix::key (rec ("N0BBB"))});
     QVERIFY (qsofix::land (q, f));
     QCOMPARE (q, (QStringList {rec ("N0AAC"), rec ("N0BBD"), rec ("N0CCC")}));
     // rimandato dall'operatore mentre era in viaggio: una volta sola
     f.count = 1;
-    qsofix::replace (q, f, rec ("N0AAC"), rec ("N0AAE"));
+    qsofix::replace (q, f, one (rec ("N0AAC"), rec ("N0AAE")));
     q << rec ("N0AAE");
     QVERIFY (qsofix::land (q, f));
     QCOMPARE (q, (QStringList {rec ("N0BBD"), rec ("N0CCC"), rec ("N0AAE")}));
@@ -73,11 +74,11 @@ private Q_SLOTS:
   void heldAndPending ()
   {
     QByteArray const text = "QRZ\t" + rec ("N0AAA").toUtf8 () + " <eor>\nEQSL\t" + rec ("N0BBB").toUtf8 () + "\n";
-    QStringList where;
-    auto const fixed = qsofix::fixHeld (text, {qMakePair (rec ("N0AAA"), rec ("N0AAB"))}, &where);
-    QCOMPARE (where, QStringList {"QRZ"});
+    QMap<QString, QSet<QString>> where;
+    auto const fixed = qsofix::fixHeld (text, one (rec ("N0AAA"), rec ("N0AAB")), &where);
+    QCOMPARE (where.keys (), QStringList {"QRZ"});
     QCOMPARE (fixed, QByteArray {text}.replace ("N0AAA", "N0AAB"));
-    QCOMPARE (qsofix::fixHeld (text, {qMakePair (rec ("N0ZZZ"), rec ("N0ZZY"))}), text);
+    QCOMPARE (qsofix::fixHeld (text, one (rec ("N0ZZZ"), rec ("N0ZZY"))), text);
     QStringList pending;
     qsofix::ask (pending, {qMakePair (rec ("N0AAA"), rec ("N0AAB"))});
     qsofix::ask (pending, {qMakePair (rec ("N0AAB"), rec ("N0AAC")), qMakePair (rec ("N0BBB"), rec ("N0BBC"))});
@@ -96,9 +97,9 @@ private Q_SLOTS:
     QSignalSpy result {&up, &LogUpload::result};
     up.submit (rec ("N0AAA") + " <eor>");
     QTRY_COMPARE_WITH_TIMEOUT (result.size (), 1, 15000);               // senza rete: resta in coda
-    QVERIFY (up.correct (rec ("N0AAA"), rec ("N0AAB")).isEmpty ());
+    QCOMPARE (up.correct (one (rec ("N0AAA"), rec ("N0AAB"))).keys (), QList<int> {int (kQrz)});
     QVERIFY (slurp (dir.filePath ("coda.adi")).contains ("N0AAB"));
-    QCOMPARE (up.correct (rec ("N0ZZZ"), rec ("N0ZZY")), QList<LogUpload::Service> {kQrz});   // non era in coda: da chiedere
+    QVERIFY (up.correct (one (rec ("N0ZZZ"), rec ("N0ZZY"))).isEmpty ());   // non era in coda: da chiedere
     qputenv ("NBM_TEST_UPLOAD_URL", server.url ());
     up.resend (kQrz, {rec ("N0ZZY")});
     up.resend (LogUpload::Service::Eqsl, {rec ("N0ZZY")});              // spento: niente
@@ -120,14 +121,14 @@ private Q_SLOTS:
     QNetworkAccessManager nam;
     LogUpload up {&nam, dir.filePath ("coda.adi")};
     up.setEnabled (kQrz, true);
-    int asked = 0;
+    bool queued = true;
     server.beforeReply = [&] {
-        if (server.got.size () == 1) asked = up.correct (rec ("N0AAA"), rec ("N0AAB")).size ();
+        if (server.got.size () == 1) queued = !up.correct (one (rec ("N0AAA"), rec ("N0AAB"))).isEmpty ();
         else server.body = "RESULT=OK&COUNT=1";
       };
     up.submit (rec ("N0AAA") + " <eor>");
     QTRY_COMPARE_WITH_TIMEOUT (up.queued (kQrz), 0, 20000);
-    QCOMPARE (asked, 1);
+    QVERIFY (!queued);
     QCOMPARE (server.got.size (), 2);
     QVERIFY (server.got[1].contains ("N0AAB"));
     QVERIFY (!QFile::exists (dir.filePath ("uploads-rifiutati.adi")));
@@ -139,8 +140,8 @@ private Q_SLOTS:
     LotwAuto a {dir.filePath ("lotw.adi")};
     a.setup (true, "manca", "Casa", "");
     a.submit (rec ("N0AAA") + " <eor>", "N0ME");
-    QVERIFY (a.correct (rec ("N0AAA"), rec ("N0AAB")));
-    QVERIFY (!a.correct (rec ("N0AAA"), rec ("N0AAC")));
+    QCOMPARE (a.correct (one (rec ("N0AAA"), rec ("N0AAB"))).size (), 1);
+    QVERIFY (a.correct (one (rec ("N0AAA"), rec ("N0AAC"))).isEmpty ());
     QCOMPARE (a.queued (), 1);
     QVERIFY (slurp (dir.filePath ("lotw.adi")).startsWith ("Casa\t<CALL:5>N0AAB"));
   }

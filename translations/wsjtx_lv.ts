@@ -32378,6 +32378,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Atstāti tukši: %1 (kvadrāts vairākos štatos), %2 (bez lokatora).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Nenosūtītie QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Nenosūtīti (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -40630,6 +40638,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Ieraksta ASV štatu QSO, kuriem tā nav, pēc lokatora un CALL3. Vispirms jautā.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO, kurus noraidīja QRZ, Club Log, eQSL vai LoTW, ar iemeslu. Varat tos sūtīt vēlreiz.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42817,6 +42829,49 @@ NBMODES tagad tiks aizvērts: atveriet to vēlreiz, un tie būs atpakaļ. Pašre
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Lietotie un iecienītie uztvērēji</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Nenosūtītie QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Pakalpojums</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Iemesls</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Sūtīt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Noņemt no saraksta</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Pakalpojumi noraidīja vai TQSL izlaida. Nekas netiek sūtīts, kamēr nenospiežat «Sūtīt vēlreiz»; QSO pazūd no saraksta, kad tas ir pieņemts.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automātiskā augšupielāde ir izslēgta, vispirms ieslēdziet to: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Vai noņemt %1 QSO no šī saraksta? Tie paliek žurnālā.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL izlaida: jau nosūtīts vai ārpus sertifikāta datumiem</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Gaida rindā</translation>
     </message>
 </context>
 </TS>

@@ -102,8 +102,8 @@ namespace nbm
 
       void submit (QByteArray const& adif);
       void pump ();
-      // voce 940: QSO corretto nel log; vero se era in coda e adesso e' corretto anche li'
-      bool correct (QString const& from, QString const& to);
+      // voce 940: QSO corretti nel log: quelli in coda si correggono li'; torna le loro chiavi
+      QSet<QString> correct (qsofix::Fixes const& fixes);
       int pending () const {return records_.size ();}
 
       // ok, messaggio gia' senza chiave, QSO ancora in coda

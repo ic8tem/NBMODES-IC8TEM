@@ -32325,6 +32325,14 @@ Státy, které už v deníku jsou, se nemění. Kopie deníku se uloží.</trans
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Ponecháno prázdné: %1 (čtverec ve více státech), %2 (bez lokátoru).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Neodeslaná QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Neodesláno (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -37462,6 +37470,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Zapíše stát USA do QSO, která ho nemají, podle lokátoru a CALL3. Nejprve se zeptá.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO odmítnutá službami QRZ, Club Log, eQSL nebo LoTW s důvodem. Můžete je odeslat znovu.</translation>
     </message>
 </context>
 <context>
@@ -42757,6 +42769,49 @@ Importovat: jeho QSO se jednou zkopírují do logu NBMODES, bez duplicit.</trans
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Použité a oblíbené přijímače</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Neodeslaná QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Služba</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Důvod</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Odeslat znovu</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Odebrat ze seznamu</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Odmítnutá službami nebo přeskočená TQSL. Nic se neodešle, dokud nestisknete «Odeslat znovu»; QSO ze seznamu zmizí po přijetí.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automatické odesílání je vypnuté, nejprve ho zapněte: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Odebrat %1 QSO z tohoto seznamu? V deníku zůstanou.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Přeskočeno TQSL: již odesláno nebo mimo platnost certifikátu</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Čeká ve frontě</translation>
     </message>
 </context>
 </TS>

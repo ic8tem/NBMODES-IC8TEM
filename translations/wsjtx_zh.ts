@@ -33685,6 +33685,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>留空：%1（网格跨越多个州），%2（没有网格定位）。</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>未发送的 QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>未发送（%1）</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -41928,6 +41936,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>根据网格定位和 CALL3，为没有州的 QSO 写入美国州。会先询问。</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>被 QRZ、Club Log、eQSL 或 LoTW 拒绝的 QSO 及原因。您可以重新发送。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -44115,6 +44127,49 @@ NBMODES 现在将关闭：重新打开后即可看到这些设置。当前设置
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>用过的和收藏的接收机</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>未发送的 QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>服务</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>原因</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>重新发送</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>从列表中移除</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>被各服务拒绝或被 TQSL 跳过。在您按下«重新发送»之前不会发送任何内容；QSO 被接受后会从列表中移除。</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>自动上传已关闭，请先开启：%1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>从此列表中移除 %1 个 QSO？它们仍保留在日志中。</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>已被 TQSL 跳过：已发送过，或超出证书日期范围</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>正在队列中等待</translation>
     </message>
 </context>
 </TS>

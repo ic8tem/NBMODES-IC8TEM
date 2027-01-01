@@ -32325,6 +32325,14 @@ Statele deja în log nu se schimbă. Se păstrează o copie a logului.</translat
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Lăsate goale: %1 (careu în mai multe state), %2 (fără locator).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO-uri netrimise…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Netrimise (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -37462,6 +37470,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Scrie statul SUA în QSO-urile care nu îl au, din locator și CALL3. Întreabă mai întâi.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO-urile refuzate de QRZ, Club Log, eQSL sau LoTW, cu motivul. Le puteți trimite din nou.</translation>
     </message>
 </context>
 <context>
@@ -42832,6 +42844,49 @@ Importă: QSO-urile lui sunt copiate o dată în jurnalul NBMODES, fără duplic
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Receptoare folosite și favorite</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO-uri netrimise</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Serviciu</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Motiv</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Trimite din nou</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Elimină din listă</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Refuzate de servicii sau omise de TQSL. Nu pleacă nimic până nu apăsați «Trimite din nou»; un QSO iese din listă când este acceptat.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Încărcarea automată este oprită, porniți-o mai întâi: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Eliminați %1 QSO-uri din această listă? Ele rămân în log.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Omis de TQSL: deja trimis sau în afara datelor certificatului</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>În așteptare în coadă</translation>
     </message>
 </context>
 </TS>

@@ -134,6 +134,13 @@ private Q_SLOTS:
     a.sendNow ();
     QTRY_COMPARE_WITH_TIMEOUT (a.queued (), 0, 15000);
     QVERIFY (slurp (dir.filePath ("lotw-saltati.adi")).contains ("N0AAA"));
+    // voce 941: rimandato e accettato, esce dall'elenco
+    qputenv ("NBM_FAKE_TQSL_CODE", "0");
+    a.submit (record ("N0AAA"), "N0ME");
+    QVERIFY (a.holds (record ("N0AAA")));
+    a.sendNow ();
+    QTRY_COMPARE_WITH_TIMEOUT (a.queued (), 0, 15000);
+    QVERIFY (!QFile::exists (dir.filePath ("lotw-saltati.adi")));
   }
 
   // posizione svuotata nelle Impostazioni: si avvisa, e al riavvio il QSO c'e' ancora

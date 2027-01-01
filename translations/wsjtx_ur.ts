@@ -32322,6 +32322,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>خالی چھوڑے گئے: %1 (ایک سے زیادہ ریاستوں میں مربع)، %2 (کوئی لوکیٹر نہیں)۔</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>نہ بھیجے گئے QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>نہیں بھیجے گئے (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -37456,6 +37464,10 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>لوکیٹر اور CALL3 سے امریکی ریاست ان QSO میں لکھتا ہے جن میں یہ نہیں ہے۔ پہلے پوچھتا ہے۔</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>وہ QSO جنہیں QRZ، Club Log، eQSL یا LoTW نے رد کیا، وجہ سمیت۔ آپ انہیں دوبارہ بھیج سکتے ہیں۔</translation>
     </message>
 </context>
 <context>
@@ -42825,6 +42837,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>استعمال شدہ اور پسندیدہ ریسیور</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>نہ بھیجے گئے QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>سروس</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>وجہ</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>دوبارہ بھیجیں</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>فہرست سے ہٹائیں</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>سروسز نے رد کیے یا TQSL نے چھوڑ دیے۔ جب تک آپ «دوبارہ بھیجیں» نہ دبائیں کچھ نہیں بھیجا جاتا؛ قبول ہونے پر QSO فہرست سے نکل جاتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>خودکار اپ لوڈ بند ہے، پہلے اسے چالو کریں: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>اس فہرست سے %1 QSO ہٹائیں؟ وہ لاگ میں رہیں گے۔</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL نے چھوڑ دیا: پہلے ہی بھیجا جا چکا، یا سرٹیفکیٹ کی تاریخوں سے باہر</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>قطار میں منتظر</translation>
     </message>
 </context>
 </TS>

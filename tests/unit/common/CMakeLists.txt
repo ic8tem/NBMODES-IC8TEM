@@ -2942,6 +2942,18 @@ target_include_directories (test_nbm_eqsl_queue PRIVATE ${CMAKE_SOURCE_DIR} ${CM
 target_link_libraries (test_nbm_eqsl_queue wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
 add_test (NAME test_nbm_eqsl_queue COMMAND test_nbm_eqsl_queue)
 # IC8TEM-Claude (1/1/2027, voce 940): QSO corretto nel log mentre aspetta in coda o e' in viaggio
+add_executable (test_nbm_not_sent test_nbm_not_sent.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmNotSentWindow.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogWindow.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmImport.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmAircraft.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmResources.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmLogUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogBatchUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKeychain.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp)   # voce 941: elenco dei QSO non inviati
+target_include_directories (test_nbm_not_sent PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_not_sent wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Sql Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
+if (WIN32)
+  target_link_libraries (test_nbm_not_sent psapi)
+endif ()
+add_test (NAME test_nbm_not_sent COMMAND test_nbm_not_sent)
+set_tests_properties (test_nbm_not_sent PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
 add_executable (test_nbm_qso_fix test_nbm_qso_fix.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmLogUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogBatchUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKeychain.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmLotwAuto.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)

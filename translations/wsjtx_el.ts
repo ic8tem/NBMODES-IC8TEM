@@ -32322,6 +32322,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Έμειναν κενά: %1 (τετράγωνο σε περισσότερες πολιτείες), %2 (χωρίς locator).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO που δεν στάλθηκαν…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Δεν στάλθηκαν (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -37456,6 +37464,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Γράφει την πολιτεία ΗΠΑ στα QSO που δεν την έχουν, από το locator και το CALL3. Ρωτά πρώτα.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>Τα QSO που απορρίφθηκαν από QRZ, Club Log, eQSL ή LoTW, με την αιτία. Μπορείτε να τα στείλετε ξανά.</translation>
     </message>
 </context>
 <context>
@@ -42825,6 +42837,49 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Χρησιμοποιημένοι και αγαπημένοι δέκτες</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO που δεν στάλθηκαν</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Υπηρεσία</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Αιτία</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Νέα αποστολή</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Αφαίρεση από τη λίστα</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Απορρίφθηκαν από τις υπηρεσίες ή παραλείφθηκαν από το TQSL. Τίποτα δεν στέλνεται μέχρι να πατήσετε «Νέα αποστολή»· ένα QSO φεύγει από τη λίστα όταν γίνει δεκτό.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Η αυτόματη αποστολή είναι ανενεργή, ενεργοποιήστε την πρώτα: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Αφαίρεση %1 QSO από αυτή τη λίστα; Παραμένουν στο ημερολόγιο.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Παραλείφθηκε από το TQSL: έχει ήδη σταλεί ή είναι εκτός των ημερομηνιών του πιστοποιητικού</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Αναμονή στην ουρά</translation>
     </message>
 </context>
 </TS>

@@ -158,6 +158,8 @@ namespace nbm
             ++target;
           }
       }
+    if (hooks_.notSent)   // voce 941
+      connect (nbm::named (menu->addAction (tr ("QSOs not sent…")), "nbmActLogNotSent"), &QAction::triggered, this, [this] {hooks_.notSent ();});
     menu->addSeparator ();
     connect (menu->addAction (tr ("Find and delete duplicate QSOs…")), &QAction::triggered, this, [this] {findDuplicates ();});
     if (hooks_.isUsa && hooks_.usState)
@@ -212,6 +214,14 @@ namespace nbm
     auto * sort = new QPushButton {tr ("Default sort"), this};
     auto * close = new QPushButton {tr ("Close"), this};
     for (auto * b : {edit, add, del, sort}) buttons->addWidget (b);
+    if (hooks_.notSent)   // voce 941
+      {
+        notSent_ = new QPushButton {this};
+        notSent_->setObjectName (QStringLiteral ("nbmLogNotSent"));
+        buttons->addWidget (notSent_);
+        connect (notSent_, &QPushButton::clicked, this, [this] {hooks_.notSent ();});
+        refreshNotSent ();
+      }
     buttons->addStretch (1);
     buttons->addWidget (close);
     v->addLayout (buttons);
@@ -236,6 +246,11 @@ namespace nbm
         if (hooks_.fictChanged) hooks_.fictChanged ();
       });
     reload ();
+  }
+
+  void LogWindow::refreshNotSent ()
+  {
+    if (notSent_) notSent_->setText (tr ("Not sent (%1)").arg (hooks_.notSentCount ? hooks_.notSentCount () : 0));
   }
 
   void LogWindow::reload ()

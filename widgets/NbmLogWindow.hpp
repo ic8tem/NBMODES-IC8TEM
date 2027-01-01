@@ -16,6 +16,7 @@
 class QCheckBox;
 class QLabel;
 class QLineEdit;
+class QPushButton;
 class QSettings;
 class QTableWidget;
 
@@ -38,6 +39,9 @@ namespace nbm
       std::function<QString (QString const& call, QString const& grid)> usState;         // stato sicuro oppure vuoto
       // voce 940: QSO appena corretti (com'erano, come sono). group = tanti insieme: una domanda sola
       std::function<void (qsofix::Pairs const& pairs, bool group)> corrected;
+      // voce 941: QSO non inviati, quanti e finestra con l'elenco
+      std::function<int ()> notSentCount;
+      std::function<void ()> notSent;
       std::function<void ()> fictChanged;                // azzeramento fittizio cambiato (vale anche per il «gia' lavorato»)
     };
     LogWindow (QString const& adifPath, QSettings * settings, Hooks hooks, QWidget * parent = nullptr);
@@ -46,6 +50,7 @@ namespace nbm
     // finestra e' aperta e non ha modifiche a meta' (prima bisognava richiuderla e riaprirla dal menu)
     void refreshIfIdle ();
     QString path () const {return path_;}
+    void refreshNotSent ();   // voce 941: il numero sul pulsante
 
   private:
     void fill ();
@@ -78,6 +83,7 @@ namespace nbm
     QCheckBox * fictOn_;
     QLineEdit * fictWhen_;
     QLabel * count_;
+    QPushButton * notSent_ {nullptr};
   };
 }
 

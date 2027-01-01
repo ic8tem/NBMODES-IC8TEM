@@ -211,14 +211,15 @@ private:
     bool on = false;
     nbm::wavelog::Queue q {&cl, &conf, [&on] {return on;}, file};
     q.submit ((base.arg ("IK1A") + " <eor>").toUtf8 ());
-    QVERIFY (!q.correct (base.arg ("IK9Z"), base.arg ("IK9Y")));
-    QVERIFY (q.correct (base.arg ("IK1A"), base.arg ("IK1B")));
+    auto const one = [&base] (char const * from, char const * to) {return nbm::qsofix::fixes ({qMakePair (base.arg (from), base.arg (to))});};
+    QVERIFY (q.correct (one ("IK9Z", "IK9Y")).isEmpty ());
+    QCOMPARE (q.correct (one ("IK1A", "IK1B")).size (), 1);
     QCOMPARE (nbm::wavelog::loadQueue (file), QStringList {base.arg ("IK1B").replace ("call", "CALL") + " <eor>"});
     on = true;
     nam.next << Resp {200, R"({"status":"failed","reason":"bad"})", QNetworkReply::NoError};
     nam.next << Resp {201, R"({"status":"created"})", QNetworkReply::NoError};
     q.pump ();
-    QVERIFY (!q.correct (base.arg ("IK1B"), base.arg ("IK1C")));   // gia' partito
+    QVERIFY (q.correct (one ("IK1B", "IK1C")).isEmpty ());   // gia' partito
     QTRY_COMPARE_WITH_TIMEOUT (q.pending (), 0, 3000);             // rifiutato quello vecchio, mandato quello giusto
     QCOMPARE (nam.payloads.size (), 2);
     QVERIFY (nam.payloads.at (0).contains ("IK1B"));

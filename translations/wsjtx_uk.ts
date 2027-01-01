@@ -32560,6 +32560,14 @@ States already in the log are not changed. A copy of the log is kept.</source>
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Залишено порожніми: %1 (квадрат у кількох штатах), %2 (без локатора).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Ненадіслані QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Не надіслано (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -40811,6 +40819,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Записує штат США в QSO, у яких його немає, за локатором і CALL3. Спершу запитує.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO, відхилені QRZ, Club Log, eQSL або LoTW, із зазначенням причини. Їх можна надіслати знову.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42998,6 +43010,49 @@ NBMODES зараз закриється: відкрийте програму з�
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Використані та обрані приймачі</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Ненадіслані QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Сервіс</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Причина</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Надіслати знову</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Прибрати зі списку</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Відхилені сервісами або пропущені TQSL. Нічого не надсилається, доки ви не натиснете «Надіслати знову»; QSO зникає зі списку після прийняття.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Автоматичне надсилання вимкнено, спершу увімкніть його: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Прибрати %1 QSO з цього списку? Вони залишаться в журналі.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Пропущено TQSL: уже надіслано або поза датами сертифіката</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Очікує в черзі</translation>
     </message>
 </context>
 </TS>

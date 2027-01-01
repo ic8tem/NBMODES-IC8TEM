@@ -196,7 +196,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class WideFeeds; class KstChat; class KstDialog; struct KstUser; struct KstSettings; struct KstStationRow;}
 namespace nbm {namespace livecq {class Sender; class Reader;}}   // voci 811 e 824
 class QLocalServer;
-namespace nbm {class LotwAuto; class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow; class Map65Window;}
+namespace nbm {class LotwAuto; class NotSentWindow; class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow; class Map65Window;}
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace nbm {namespace listen {class Hub; class Panel;}}   // IC8TEM-Claude (16/12, voce 410)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
@@ -2088,6 +2088,11 @@ private:
   // voce 940: QSO corretti nella finestra Log (com'erano, come sono), code di invio e domanda per rimandarli
   void nbmQsosCorrected (QList<QPair<QString, QString>> const& pairs, bool group);
   void nbmResend (int target, QStringList const& records);
+  // voce 941: QSO non inviati (mainwindow_v940.cpp)
+  int nbmNotSentCount () const;
+  void nbmNotSentWindow ();
+  void nbmNotSentRefresh ();
+  QPointer<nbm::NotSentWindow> m_nbmNotSent;
   QPointer<QMessageBox> m_nbmFixBox;
   QMap<int, QStringList> m_nbmFixAsk;
   void nbmLotwSetup ();

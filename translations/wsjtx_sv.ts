@@ -32640,6 +32640,14 @@ Delstater som redan finns i loggen ändras inte. En kopia av loggen sparas.</tra
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Lämnade tomma: %1 (ruta i mer än en delstat), %2 (ingen lokator).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO:n som inte skickats…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Inte skickade (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -40888,6 +40896,10 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Skriver den amerikanska delstaten i QSO:n som saknar den, från lokatorn och CALL3. Frågar först.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO:n som avvisats av QRZ, Club Log, eQSL eller LoTW, med orsaken. Du kan skicka dem igen.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43150,6 +43162,49 @@ NBMODES stängs nu: öppna det igen så hittar du dem. De nuvarande inställning
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Använda mottagare och favoriter</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO:n som inte skickats</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Tjänst</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Orsak</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Skicka igen</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Ta bort från listan</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Avvisade av tjänsterna eller överhoppade av TQSL. Inget skickas förrän du trycker på «Skicka igen»; ett QSO lämnar listan när det godkänns.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automatisk uppladdning är avstängd, slå på den först: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Ta bort %1 QSO:n från den här listan? De finns kvar i loggen.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Överhoppat av TQSL: redan skickat eller utanför certifikatets datum</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Väntar i kön</translation>
     </message>
 </context>
 </TS>

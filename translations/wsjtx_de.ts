@@ -33132,6 +33132,14 @@ Bereits eingetragene Staaten werden nicht geändert. Eine Kopie des Logs bleibt 
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Leer gelassen: %1 (Feld in mehreren Staaten), %2 (kein Locator).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Nicht gesendete QSOs…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Nicht gesendet (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -41379,6 +41387,10 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Trägt den US-Staat in QSOs ohne Angabe ein, aus Locator und CALL3. Fragt vorher.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>Die von QRZ, Club Log, eQSL oder LoTW abgelehnten QSOs mit dem Grund. Sie können sie erneut senden.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43566,6 +43578,49 @@ NBMODES wird jetzt beendet: Öffnen Sie es wieder, dann sind sie da. Die aktuell
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Benutzte Empfänger und Favoriten</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Nicht gesendete QSOs</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Dienst</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Grund</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Erneut senden</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Aus der Liste entfernen</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Von den Diensten abgelehnt oder von TQSL übersprungen. Nichts wird gesendet, bis Sie «Erneut senden» drücken; ein QSO verlässt die Liste, sobald es angenommen wird.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Der automatische Upload ist aus, bitte zuerst einschalten: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>%1 QSOs aus dieser Liste entfernen? Sie bleiben im Log.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Von TQSL übersprungen: bereits gesendet oder außerhalb der Gültigkeitsdaten des Zertifikats</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Wartet in der Warteschlange</translation>
     </message>
 </context>
 </TS>

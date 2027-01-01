@@ -8,11 +8,13 @@
 #include "NbmLogUpload.hpp"
 #include "NbmLogWindow.hpp"
 #include "NbmLotwAuto.hpp"
+#include "NbmNotSentWindow.hpp"
 #include "NbmQsoFix.hpp"
 #include "NbmWavelogQueue.hpp"
 
 #include <QMessageBox>
 #include <QSettings>
+#include <QStandardPaths>
 
 namespace
 {
@@ -25,11 +27,12 @@ namespace
     return t == Lotw ? QStringLiteral ("LoTW") : t == Wavelog ? QStringLiteral ("Wavelog/Cloudlog") : nbm::LogUpload::name (serviceOf (t));
   }
 
-  // le code degli altri profili completi stanno nelle impostazioni (mainwindow_profili.cpp, holdQueues)
-  QList<int> fixHeldQueues (QSettings& s, nbm::qsofix::Pairs const& pairs)
+  nbm::notsent::Store notSentStore () {return nbm::notsent::Store {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};}
+
+  // le code degli altri profili completi stanno nelle impostazioni (mainwindow_profili.cpp, holdQueues). In done le chiavi corrette
+  void fixHeldQueues (QSettings& s, nbm::qsofix::Fixes const& fixes, QMap<int, QSet<QString>>& done)
   {
     using namespace nbm::fullprof;
-    QList<int> found;
     auto const current = currentName (s);
     for (auto const& n : names (s))
       for (char const * held : {"/NBM/Held/Uploads", "/NBM/Held/Wavelog"})
@@ -38,13 +41,13 @@ namespace
           auto const key = groupOf (n) + QLatin1String {held};
           auto const text = s.value (key).toByteArray ();
           if (text.isEmpty ()) continue;
-          QStringList where;
-          auto const fixed = nbm::qsofix::fixHeld (text, pairs, &where);
+          QMap<QString, QSet<QString>> where;
+          auto const fixed = nbm::qsofix::fixHeld (text, fixes, &where);
           if (where.isEmpty ()) continue;
           s.setValue (key, fixed);
-          for (auto const& w : where) found << (w == QLatin1String {"QRZ"} ? Qrz : w == QLatin1String {"CLUB"} ? ClubLog : w == QLatin1String {"EQSL"} ? Eqsl : Wavelog);
+          for (auto it = where.constBegin (); it != where.constEnd (); ++it)
+            done[it.key () == QLatin1String {"QRZ"} ? Qrz : it.key () == QLatin1String {"CLUB"} ? ClubLog : it.key () == QLatin1String {"EQSL"} ? Eqsl : Wavelog] += it.value ();
         }
-    return found;
   }
 }
 
@@ -52,27 +55,30 @@ void MainWindow::nbmQsosCorrected (nbm::qsofix::Pairs const& pairs, bool group)
 {
   if (pairs.isEmpty ()) return;
   if (!m_nbmFixBox) m_nbmFixAsk.clear ();   // la domanda di prima non c'e' piu'
-  QMap<int, nbm::qsofix::Pairs> missing;
-  int queued = 0;
-  for (auto const& p : pairs)
+  auto const fixes = nbm::qsofix::fixes (pairs);
+  notSentStore ().correct (fixes);          // voce 941
+  nbmNotSentRefresh ();
+  QMap<int, QSet<QString>> done;            // servizio, QSO corretti in coda
+  fixHeldQueues (*m_settings, fixes, done);
+  QList<int> on;
+  if (m_nbmLogUpload)
     {
-      auto const held = fixHeldQueues (*m_settings, {p});
-      bool here = !held.isEmpty ();
-      auto const note = [&] (int target, bool on, bool inQueue) {
-          here = here || inQueue;
-          if (on && !inQueue && !held.contains (target)) missing[target] << p;
-        };
-      if (m_nbmLogUpload)
+      auto const here = m_nbmLogUpload->correct (fixes);
+      for (auto s : {Service::Qrz, Service::ClubLog, Service::Eqsl})
         {
-          auto const without = m_nbmLogUpload->correct (p.first, p.second);
-          for (auto s : {Service::Qrz, Service::ClubLog, Service::Eqsl}) note (targetOf (s), m_nbmLogUpload->enabled (s), m_nbmLogUpload->enabled (s) && !without.contains (s));
+          done[targetOf (s)] += here.value (int (s));
+          if (m_nbmLogUpload->enabled (s)) on << targetOf (s);
         }
-      if (m_nbmLotwAuto) {bool const on = m_nbmLotwAuto->enabled (); note (Lotw, on, m_nbmLotwAuto->correct (p.first, p.second));}
-      if (m_nbmWavelogQueue) note (Wavelog, m_config.cloudlog_enabled (), m_nbmWavelogQueue->correct (p.first, p.second));
-      if (here) ++queued;
     }
-  LOG_INFO ("Log: " << pairs.size () << " QSO corretti, " << queued << " ancora in una coda di invio e corretti anche li'");
-  if (queued) showStatusMessage (tr ("Corrected in the upload queue too: %1").arg (queued));
+  if (m_nbmLotwAuto) {done[Lotw] += m_nbmLotwAuto->correct (fixes); if (m_nbmLotwAuto->enabled ()) on << Lotw;}
+  if (m_nbmWavelogQueue) {done[Wavelog] += m_nbmWavelogQueue->correct (fixes); if (m_config.cloudlog_enabled ()) on << Wavelog;}
+  QMap<int, nbm::qsofix::Pairs> missing;
+  QSet<QString> queued;
+  for (auto const& keys : done) queued += keys;
+  for (int target : on)
+    for (auto const& p : pairs) if (!done[target].contains (nbm::qsofix::key (p.first))) missing[target] << p;
+  LOG_INFO ("Log: " << pairs.size () << " QSO corretti, " << queued.size () << " ancora in una coda di invio e corretti anche li'");
+  if (!queued.isEmpty ()) showStatusMessage (tr ("Corrected in the upload queue too: %1").arg (queued.size ()));
   if (missing.isEmpty ()) return;
 
   for (auto it = missing.constBegin (); it != missing.constEnd (); ++it) nbm::qsofix::ask (m_nbmFixAsk[it.key ()], it.value ());
@@ -109,11 +115,59 @@ void MainWindow::nbmResend (int target, QStringList const& records)
 {
   if (target == Lotw)
     {
-      if (m_nbmLotwAuto && m_nbmLotwAuto->enabled ()) for (auto const& r : records) nbmLotwSubmit (nbm::qsofix::closed (r), {});
+      if (!m_nbmLotwAuto || !m_nbmLotwAuto->enabled ()) return;
+      for (auto const& r : records) nbmLotwSubmit (nbm::qsofix::closed (r), {});
+      if (m_nbmLotwAuto->stopped ()) nbmLotwSetup ();   // lo chiede l'operatore: si prova anche dopo uno stop
     }
   else if (target == Wavelog)
     {
       if (m_nbmWavelogQueue && m_config.cloudlog_enabled ()) for (auto const& r : records) m_nbmWavelogQueue->submit (nbm::qsofix::closed (r).toUtf8 ());
     }
   else if (m_nbmLogUpload) m_nbmLogUpload->resend (serviceOf (target), records);
+}
+
+// ---- voce 941
+int MainWindow::nbmNotSentCount () const {return notSentStore ().load ().size ();}
+
+void MainWindow::nbmNotSentRefresh ()
+{
+  if (m_nbmLogWindow) m_nbmLogWindow->refreshNotSent ();
+  if (m_nbmNotSent) m_nbmNotSent->refresh ();
+}
+
+void MainWindow::nbmNotSentWindow ()
+{
+  if (m_nbmNotSent) {m_nbmNotSent->refresh (); m_nbmNotSent->show (); m_nbmNotSent->raise (); m_nbmNotSent->activateWindow (); return;}
+  using nbm::notsent::Entry;
+  using nbm::notsent::Kind;
+  auto const queued = [this] (Entry const& e) {
+      return e.kind == Kind::Lotw ? m_nbmLotwAuto && m_nbmLotwAuto->holds (e.record) : m_nbmLogUpload && m_nbmLogUpload->holds (Service (int (e.kind)), e.record);
+    };
+  nbm::NotSentWindow::Hooks h;
+  h.load = [] {return notSentStore ().load ();};
+  h.queued = queued;
+  h.resend = [this, queued] (nbm::NotSentWindow::Entries const& entries) {
+      QMap<int, QStringList> go;
+      QStringList off;
+      for (auto const& e : entries)
+        {
+          int const target = e.kind == Kind::Lotw ? int (Lotw) : int (targetOf (Service (int (e.kind))));
+          bool const on = e.kind == Kind::Lotw ? m_nbmLotwAuto && m_nbmLotwAuto->enabled () : m_nbmLogUpload && m_nbmLogUpload->enabled (Service (int (e.kind)));
+          if (!on) {if (!off.contains (nameOf (target))) off << nameOf (target);}
+          else if (!queued (e)) go[target] << e.record;
+        }
+      for (auto it = go.constBegin (); it != go.constEnd (); ++it)
+        {
+          LOG_INFO ("Non inviati: " << it.value ().size () << " QSO di nuovo a " << nameOf (it.key ()).toStdString ());
+          nbmResend (it.key (), it.value ());
+        }
+      return off;
+    };
+  h.remove = [this] (nbm::NotSentWindow::Entries const& entries) {
+      LOG_INFO ("Non inviati: " << entries.size () << " QSO tolti dall'elenco");
+      notSentStore ().remove (entries);
+      if (m_nbmLogWindow) m_nbmLogWindow->refreshNotSent ();
+    };
+  m_nbmNotSent = new nbm::NotSentWindow {h, m_nbmLogWindow ? static_cast<QWidget *> (m_nbmLogWindow.data ()) : this};
+  m_nbmNotSent->show ();
 }

@@ -32322,6 +32322,14 @@ Staten die al in het log staan veranderen niet. Er wordt een kopie van het log b
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Leeg gelaten: %1 (vak in meer dan één staat), %2 (geen locator).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Niet verzonden QSO&apos;s…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Niet verzonden (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -37456,6 +37464,10 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Schrijft de Amerikaanse staat in QSO&apos;s die er geen hebben, op basis van locator en CALL3. Vraagt eerst.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>De door QRZ, Club Log, eQSL of LoTW geweigerde QSO&apos;s, met de reden. U kunt ze opnieuw verzenden.</translation>
     </message>
 </context>
 <context>
@@ -42750,6 +42762,49 @@ Importeren: de QSO&apos;s worden eenmaal in het NBMODES-log gekopieerd, zonder d
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Gebruikte ontvangers en favorieten</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Niet verzonden QSO&apos;s</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Dienst</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Reden</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Opnieuw verzenden</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Uit de lijst verwijderen</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Geweigerd door de diensten of overgeslagen door TQSL. Er wordt niets verzonden tot u op «Opnieuw verzenden» drukt; een QSO verdwijnt uit de lijst zodra het is geaccepteerd.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automatisch uploaden staat uit, zet het eerst aan: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>%1 QSO&apos;s uit deze lijst verwijderen? Ze blijven in het log.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Overgeslagen door TQSL: al verzonden of buiten de datums van het certificaat</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Wacht in de wachtrij</translation>
     </message>
 </context>
 </TS>

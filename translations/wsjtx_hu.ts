@@ -32827,6 +32827,14 @@ A naplóban már szereplő államok nem változnak. A naplóról másolat kész�
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Üresen maradt: %1 (több államba eső négyzet), %2 (nincs lokátor).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>El nem küldött QSO-k…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>El nem küldött (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -41070,6 +41078,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Beírja az USA-államot azokba a QSO-kba, amelyekben nincs, a lokátor és a CALL3 alapján. Előbb kérdez.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>A QRZ, a Club Log, az eQSL vagy a LoTW által elutasított QSO-k az okkal együtt. Újra elküldheti őket.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43257,6 +43269,49 @@ Az NBMODES most bezárul: nyissa meg újra, és ott lesznek. A jelenlegi beáll�
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Használt és kedvenc vevők</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>El nem küldött QSO-k</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Szolgáltatás</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Ok</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Küldés újra</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Eltávolítás a listáról</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>A szolgáltatások elutasították, vagy a TQSL kihagyta. Semmi sem megy ki, amíg meg nem nyomja a «Küldés újra» gombot; a QSO elfogadáskor lekerül a listáról.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Az automatikus feltöltés ki van kapcsolva, előbb kapcsolja be: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Eltávolít %1 QSO-t erről a listáról? A naplóban megmaradnak.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>A TQSL kihagyta: már elküldve, vagy a tanúsítvány dátumain kívül esik</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Várakozik a sorban</translation>
     </message>
 </context>
 </TS>

@@ -32659,6 +32659,14 @@ Kayıtta zaten bulunan eyaletler değişmez. Kaydın bir kopyası saklanır.</tr
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Boş bırakılan: %1 (birden çok eyalette kalan kare), %2 (lokatör yok).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Gönderilmeyen QSO&apos;lar…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Gönderilmeyen (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -40903,6 +40911,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Eyaleti olmayan QSO&apos;lara lokatör ve CALL3&apos;ten ABD eyaletini yazar. Önce sorar.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QRZ, Club Log, eQSL veya LoTW tarafından reddedilen QSO&apos;lar ve nedeni. Yeniden gönderebilirsiniz.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43090,6 +43102,49 @@ NBMODES şimdi kapanıyor: yeniden açtığınızda bunları bulacaksınız. Şi
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Kullanılan ve favori alıcılar</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Gönderilmeyen QSO&apos;lar</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Hizmet</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Neden</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Yeniden gönder</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Listeden kaldır</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Hizmetlerce reddedilen veya TQSL tarafından atlanan kayıtlar. «Yeniden gönder» düğmesine basmadıkça hiçbir şey gönderilmez; QSO kabul edilince listeden çıkar.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Otomatik yükleme kapalı, önce açın: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Bu listeden %1 QSO kaldırılsın mı? Kayıtta kalırlar.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL atladı: zaten gönderilmiş veya sertifika tarihlerinin dışında</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Kuyrukta bekliyor</translation>
     </message>
 </context>
 </TS>

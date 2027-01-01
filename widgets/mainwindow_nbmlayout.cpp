@@ -61,6 +61,8 @@
 #include "NbmNotifyPage.hpp"
 #include "NbmLogWindow.hpp"
 #include "NbmLogBatchUpload.hpp"
+#include "NbmLogUpload.hpp"
+#include "NbmLotwAuto.hpp"
 #include "NbmDefaults.hpp"
 #include "NbmNotifyColors.hpp"
 #include "NbmBandRules.hpp"
@@ -6619,8 +6621,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               return nbm::sureUsState (QStringLiteral ("K"), nbm::usState (*m_logBook.countries (), call, grid));
             };
           h.corrected = [this] (nbm::qsofix::Pairs const& pairs, bool group) {nbmQsosCorrected (pairs, group);};   // voce 940
+          h.notSentCount = [this] {return nbmNotSentCount ();};   // voce 941
+          h.notSent = [this] {nbmNotSentWindow ();};
           m_nbmLogWindow = new nbm::LogWindow {m_config.adif_log_file_path (), m_settings, h, this};
           m_nbmLogWindow->show ();
+          // la risposta di un servizio cambia il numero e l'elenco
+          if (m_nbmLogUpload) connect (m_nbmLogUpload.data (), &nbm::LogUpload::result, m_nbmLogWindow.data (), [this] {nbmNotSentRefresh ();});
+          if (m_nbmLotwAuto) connect (m_nbmLotwAuto.data (), &nbm::LotwAuto::result, m_nbmLogWindow.data (), [this] {nbmNotSentRefresh ();});
         });
       ui->menuFile->insertAction (ui->menuFile->actions ().value (1), logAct);
       addAction (logAct);

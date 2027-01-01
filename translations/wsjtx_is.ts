@@ -32322,6 +32322,14 @@ Ríki sem eru þegar í logginu breytast ekki. Afrit af logginu er geymt.</trans
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Skilið eftir autt: %1 (reitur í fleiri en einu ríki), %2 (enginn lokator).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Ósend QSO…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Ósend (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -37456,6 +37464,10 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Skrifar bandaríska ríkið í QSO sem hafa það ekki, út frá lokator og CALL3. Spyr fyrst.</translation>
+    </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO sem QRZ, Club Log, eQSL eða LoTW höfnuðu, ásamt ástæðu. Þú getur sent þau aftur.</translation>
     </message>
 </context>
 <context>
@@ -42825,6 +42837,49 @@ Flytja hana inn: QSO-in eru afrituð einu sinni í NBMODES loggið, án tvítekn
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Notuð viðtæki og uppáhald</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Ósend QSO</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Þjónusta</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Ástæða</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Senda aftur</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Fjarlægja af listanum</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Hafnað af þjónustunum eða sleppt af TQSL. Ekkert er sent fyrr en þú ýtir á «Senda aftur»; QSO fer af listanum þegar það er samþykkt.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Sjálfvirk upphleðsla er óvirk, kveiktu fyrst á henni: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Fjarlægja %1 QSO af þessum lista? Þau verða áfram í dagbókinni.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL sleppti: þegar sent eða utan gildistíma skírteinisins</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Bíður í röðinni</translation>
     </message>
 </context>
 </TS>

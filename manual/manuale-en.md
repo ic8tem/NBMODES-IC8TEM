@@ -5982,7 +5982,7 @@ The log is an **ADIF** file, as in WSJT-X. «Worked before» is read directly fr
   change. If the date is not valid it turns red and filters nothing.
 - The table: Date, Start, End, Callsign, Locator, Sent, Rcvd, Mode, Band, Freq kHz, Prop, Distance, Comment. Click on a
   heading to sort; **double click** on a row to edit it.
-- At the bottom: **Edit QSO**, **Add QSO manually**, **Delete selected**, **Default sort**, **Close**.
+- At the bottom: **Edit QSO**, **Add QSO manually**, **Delete selected**, **Default sort**, **Not sent** (since 1.19), **Close**.
 - Since 1.18.0 the table is sorted by **date and time together**, with the latest QSO at the top. A click on **Date**, **Start** or
   **End** sorts by date and time and does not mix the days. Only the view changes: the ADIF file stays as it is.
 
@@ -6146,7 +6146,7 @@ LoTW by themselves:
   the queue stays still until you turn the item off and on, or until the next start;
 - the location is for one callsign only: QSOs made with another one (for example /P) are not sent, and the status bar says so;
 - if the certificate has a password TQSL asks for it every time: after 5 minutes without an answer NBMODES gives up and warns;
-- the QSOs that TQSL skips (already sent, or outside the dates of the certificate) are kept in `lotw-saltati.adi`.
+- the QSOs that TQSL skips (already sent, or outside the dates of the certificate) are kept in `lotw-saltati.adi` and are listed in **Not sent**.
 
 ### How the queue works
 
@@ -6158,10 +6158,20 @@ The rules come from **Club Log Universal Listener** by IK2JUB, rewritten:
   most one every 5 minutes;
 - without network, or with the service busy, the queue retries by itself with growing waits (10, 20, 40… seconds, then
   every 5 minutes);
-- a QSO that the service refuses for good goes into `uploads-rifiutati.adi`, next to the queue;
+- a QSO that the service refuses for good goes into `uploads-rifiutati.adi`, next to the queue, and is listed in **Not sent**;
 - at start-up the remaining queue starts again after 30 seconds, not while the program is opening.
 
 With **sub-profiles** every QSO is sent with its own callsign (STATION_CALLSIGN); see «Sub-profiles per callsign».
+
+### QSOs not sent
+
+In the log window the **Not sent** button (with the number), or **☰ Menu › QSOs not sent…**, opens the list of the QSOs refused by QRZ,
+Club Log or eQSL and of those skipped by TQSL, with the reason (item 941, from 1.19). Those set aside by earlier versions are there too.
+
+- **Send again** puts the chosen QSOs back in the queue. Nothing goes out by itself. The service must be on, otherwise NBMODES says so.
+- A QSO leaves the list when the service accepts it; if it is refused again it stays, with the new reason.
+- **Remove from the list** removes it only from here: it stays in the log.
+- If the QSO is wrong, correct it in the log first: it is corrected in the list too.
 
 ### QSO corrected in the log
 

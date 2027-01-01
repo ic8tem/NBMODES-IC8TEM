@@ -34817,6 +34817,14 @@ Gli stati già nel log non cambiano. Resta una copia del log.</translation>
         <source>QSOs with US stations without a sure state: %1.</source>
         <translation>QSO con stazioni USA senza uno stato sicuro: %1.</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>QSO non inviati…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Non inviati (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -43910,6 +43918,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
         <source>Ctrl and the mouse wheel over the decodes make the text larger or smaller; this puts back the size chosen in Settings.</source>
         <translation>Ctrl e rotella del mouse sulle decodifiche ingrandiscono o rimpiccioliscono il testo; questa voce riporta la grandezza scelta nelle Impostazioni.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>I QSO rifiutati da QRZ, Club Log, eQSL o LoTW, con il motivo. Puoi rimandarli.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -45604,6 +45616,49 @@ NBMODES adesso si chiude: riaprilo e le ritrovi. Quelle di adesso si conservano 
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Ricevitori usati e preferiti</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>QSO non inviati</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Servizio</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Motivo</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Rimanda</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Togli dall&apos;elenco</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Rifiutati dai servizi o saltati da TQSL. Non parte nulla finché non premi «Rimanda»; un QSO esce dall&apos;elenco quando viene accettato.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>L&apos;invio automatico è spento, prima accendilo: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Togliere %1 QSO da questo elenco? Restano nel log.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>Saltato da TQSL: già inviato o fuori dalle date del certificato</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>In attesa nella coda</translation>
     </message>
 </context>
 </TS>

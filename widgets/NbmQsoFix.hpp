@@ -7,8 +7,10 @@
 
 #include <QHash>
 #include <QList>
+#include <QMap>
 #include <QPair>
 #include <QRegularExpression>
+#include <QSet>
 #include <QString>
 #include <QStringList>
 #include <algorithm>
@@ -39,13 +41,13 @@ namespace nbm
     }
 
     // la coda ha il record scritto a fine QSO, il file del log puo' averne uno con piu' campi: conta che sia lo stesso collegamento
-    inline bool same (QString const& a, QString const& b)
+    inline QString key (QString const& record)
     {
-      auto const f = [] (QString const& r, char const * name) {return logbook::field (r, QLatin1String (name)).trimmed ().toUpper ();};
-      auto const mode = [&f] (QString const& r) {auto const s = f (r, "SUBMODE"); return s.isEmpty () ? f (r, "MODE") : s;};
-      return f (a, "CALL") == f (b, "CALL") && f (a, "QSO_DATE") == f (b, "QSO_DATE") && f (a, "TIME_ON").left (4) == f (b, "TIME_ON").left (4)
-        && f (a, "BAND") == f (b, "BAND") && mode (a) == mode (b);
+      auto const f = [&record] (char const * name) {return logbook::field (record, QLatin1String (name)).trimmed ().toUpper ();};
+      auto const sub = f ("SUBMODE");
+      return QStringList {f ("CALL"), f ("QSO_DATE"), f ("TIME_ON").left (4), f ("BAND"), sub.isEmpty () ? f ("MODE") : sub}.join (QLatin1Char ('|'));
     }
+    inline bool same (QString const& a, QString const& b) {return key (a) == key (b);}
 
     // record chiuso da <EOR>: nel file del log manca, ai servizi serve
     inline QString closed (QString const& record)
@@ -81,20 +83,32 @@ namespace nbm
       QHash<int, QString> newer;
     };
 
+    // correzioni per chiave del QSO com'era: con migliaia di QSO insieme (stati USA) la finestra non deve fermarsi
+    using Fixes = QHash<QString, QPair<QString, QString>>;
+    inline Fixes fixes (Pairs const& pairs)
+    {
+      Fixes f;
+      f.reserve (pairs.size ());
+      for (auto const& p : pairs) f.insert (key (p.first), p);
+      return f;
+    }
+
     inline QString& textOf (QString& s) {return s;}
 
-    // vero = la coda ha gia' la correzione. Falso = il QSO non c'era (mandato prima, o mai) o e' in viaggio
-    template<typename Queue> bool replace (Queue& queue, Flight& flight, QString const& from, QString const& to)
+    // torna le chiavi dei QSO corretti in coda. Gli altri non c'erano (mandati prima, o mai) o sono in viaggio
+    template<typename Queue> QSet<QString> replace (Queue& queue, Flight& flight, Fixes const& fixes)
     {
-      bool queued = false;
+      QSet<QString> done;
       for (int i = 0; i < queue.size (); ++i)
         {
           auto const now = i < flight.count ? flight.newer.value (i, textOf (queue[i])) : textOf (queue[i]);
-          if (!same (now, from)) continue;
-          if (i < flight.count) flight.newer.insert (i, apply (now, from, to));
-          else {textOf (queue[i]) = apply (now, from, to); queued = true;}
+          auto const f = fixes.constFind (key (now));
+          if (f == fixes.constEnd ()) continue;
+          auto const fixed = apply (now, f->first, f->second);
+          if (i < flight.count) flight.newer.insert (i, fixed);
+          else {textOf (queue[i]) = fixed; done << f.key ();}
         }
-      return queued;
+      return done;
     }
 
     // l'invio non e' riuscito: in coda resta la versione corretta, una volta sola anche se intanto l'operatore l'ha rimandata.
@@ -116,7 +130,7 @@ namespace nbm
     }
 
     // le code tenute da parte negli altri profili completi: righe «QRZ\t<record>» o solo il record. where = servizi trovati
-    inline QByteArray fixHeld (QByteArray const& text, Pairs const& pairs, QStringList * where = nullptr)
+    inline QByteArray fixHeld (QByteArray const& text, Fixes const& fixes, QMap<QString, QSet<QString>> * where = nullptr)
     {
       auto lines = QString::fromUtf8 (text).split (QLatin1Char ('\n'));
       bool changed = false;
@@ -124,13 +138,11 @@ namespace nbm
         {
           int const at = l.indexOf (QLatin1Char ('<'));
           if (at < 0) continue;
-          for (auto const& p : pairs)
-            if (same (l.mid (at), p.first))
-              {
-                l = l.left (at) + apply (l.mid (at), p.first, p.second);
-                changed = true;
-                if (where) *where << l.left (at).trimmed ();
-              }
+          auto const f = fixes.constFind (key (l.mid (at)));
+          if (f == fixes.constEnd ()) continue;
+          l = l.left (at) + apply (l.mid (at), f->first, f->second);
+          changed = true;
+          if (where) (*where)[l.left (at).trimmed ()] << f.key ();
         }
       return changed ? lines.join (QLatin1Char ('\n')).toUtf8 () : text;
     }
@@ -138,12 +150,12 @@ namespace nbm
     // QSO da rimandare in attesa della risposta dell'operatore: una seconda correzione dello stesso prende il posto della prima
     inline void ask (QStringList& pending, Pairs const& pairs)
     {
-      int const before = pending.size ();
+      QHash<QString, int> at;
+      for (int i = 0; i < pending.size (); ++i) at.insert (key (pending[i]), i);
       for (auto const& p : pairs)
         {
-          bool there = false;
-          for (int i = 0; i < before && !there; ++i) if (same (pending[i], p.first)) {pending[i] = p.second; there = true;}
-          if (!there) pending << p.second;
+          int const i = at.isEmpty () ? -1 : at.value (key (p.first), -1);
+          if (i >= 0) pending[i] = p.second; else pending << p.second;
         }
     }
   }

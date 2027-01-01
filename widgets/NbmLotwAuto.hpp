@@ -94,9 +94,10 @@ namespace nbm
     void setBusyCheck (std::function<bool ()> f) {busy_ = std::move (f);}
     // myCall: vale se il record non ha STATION_CALLSIGN. Un QSO di un altro nominativo non si firma con questa posizione
     void submit (QString const& adifRecord, QString const& myCall);
-    // voce 940: QSO corretto nel log; vero se era in coda e adesso e' corretto anche li'
-    bool correct (QString const& from, QString const& to);
+    // voce 940: QSO corretti nel log: quelli in coda si correggono li'; torna le loro chiavi
+    QSet<QString> correct (qsofix::Fixes const& fixes);
     int queued () const {return queue_.size ();}
+    bool holds (QString const& record) const;                  // voce 941: aspetta gia' in coda
     bool stopped () const {return state_.stopped;}
     static QString stationCall (QString const& adifRecord);   // vuoto se manca
     static QStringList arguments (QString const& location, QString const& file);
@@ -111,7 +112,7 @@ namespace nbm
     void ended (int code, QString const& output);
     void save ();
     QString skippedFile () const;
-    void keepSkipped ();
+    void keepSkipped (QString const& why);
     QString queueFile_;
     QVector<Entry> queue_;
     bool on_ {false};

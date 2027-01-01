@@ -32681,6 +32681,14 @@ Države koje su već u dnevniku ne mijenjaju se. Čuva se kopija dnevnika.</tran
         <source>Left empty: %1 (square across more than one state), %2 (no locator).</source>
         <translation>Ostavljeno prazno: %1 (kvadrat u više država), %2 (bez lokatora).</translation>
     </message>
+    <message>
+        <source>QSOs not sent…</source>
+        <translation>Neposlane QSO veze…</translation>
+    </message>
+    <message>
+        <source>Not sent (%1)</source>
+        <translation>Neposlano (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -40933,6 +40941,10 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <source>Writes the US state in the QSOs that have none, from the locator and CALL3. Asks first.</source>
         <translation>Upisuje američku državu u QSO-e koji je nemaju, prema lokatoru i CALL3. Najprije pita.</translation>
     </message>
+    <message>
+        <source>The QSOs refused by QRZ, Club Log, eQSL or LoTW, with the reason. You can send them again.</source>
+        <translation>QSO veze koje su odbili QRZ, Club Log, eQSL ili LoTW, s razlogom. Možete ih poslati ponovno.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43120,6 +43132,49 @@ NBMODES se sada zatvara: ponovno ga otvorite i naći ćete ih. Trenutačne posta
         <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
         <source>Receivers used and favorites</source>
         <translation>Korišteni i omiljeni prijemnici</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotSentWindow</name>
+    <message>
+        <source>QSOs not sent</source>
+        <translation>Neposlane QSO veze</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Usluga</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Razlog</translation>
+    </message>
+    <message>
+        <source>Send again</source>
+        <translation>Pošalji ponovno</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>Ukloni s popisa</translation>
+    </message>
+    <message>
+        <source>Refused by the services, or skipped by TQSL. Nothing goes out until you press «Send again»; a QSO leaves the list when it is accepted.</source>
+        <translation>Odbili su ih servisi ili ih je TQSL preskočio. Ništa se ne šalje dok ne pritisnete «Pošalji ponovno»; QSO napušta popis kada bude prihvaćen.</translation>
+    </message>
+    <message>
+        <source>Automatic upload is off, turn it on first: %1</source>
+        <translation>Automatsko slanje je isključeno, najprije ga uključite: %1</translation>
+    </message>
+    <message>
+        <source>Remove %1 QSOs from this list? They stay in the log.</source>
+        <translation>Ukloniti %1 QSO-a s ovog popisa? Ostaju u dnevniku.</translation>
+    </message>
+    <message>
+        <source>Skipped by TQSL: already sent, or outside the dates of the certificate</source>
+        <translation>TQSL preskočio: već poslano ili izvan datuma certifikata</translation>
+    </message>
+    <message>
+        <source>Waiting in the queue</source>
+        <translation>Čeka u redu</translation>
     </message>
 </context>
 </TS>
